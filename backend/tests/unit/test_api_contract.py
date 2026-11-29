@@ -33,6 +33,7 @@ TOPIC_PATHS = [
     "/subjects/{subject_id}/activity/topics",
     "/subjects/{subject_id}/documents/{document_id}/topics",
 ]
+SIGNAL_PATHS = ["/subjects/{subject_id}/activity/signals"]
 Spec = Mapping[str, Any]
 
 
@@ -235,6 +236,31 @@ def test_the_application_publishes_the_topic_contract(spec: Spec, schema_name: s
     )
 
     assert found == []
+
+
+@pytest.mark.parametrize("schema_name", ["LearningSignalsResponse", "SignalTopic"])
+def test_the_application_publishes_the_learning_signals_contract(
+    spec: Spec, schema_name: str
+) -> None:
+    app = create_app(build_settings("postgresql+psycopg://user:pw@localhost:5432/contract_test"))
+
+    found = contract_differences(
+        spec, app.openapi(), SIGNAL_PATHS, server_prefix(spec), schema_name=schema_name
+    )
+
+    assert found == []
+
+
+def test_the_learning_signals_contract_has_no_field_for_text_or_a_student(spec: Spec) -> None:
+    schemas = spec["components"]["schemas"]
+    fields = set(schemas["LearningSignalsResponse"]["properties"]) | set(
+        schemas["SignalTopic"]["properties"]
+    )
+
+    assert not {f for f in fields if f.endswith("_id")} - {"topic_id", "document_id"}
+    assert not fields & {"content", "text", "question", "answer", "student", "students"}
+    assert spec["paths"][SIGNAL_PATHS[0]].keys() <= {"parameters", "get"}  # read only
+    assert "requestBody" not in spec["paths"][SIGNAL_PATHS[0]]["get"]
 
 
 def test_the_activity_schemas_have_no_property_with_an_unexpected_key(spec: Spec) -> None:

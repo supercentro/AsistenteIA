@@ -1,0 +1,6746 @@
+[
+ {
+  "id": "h001",
+  "turns": [
+   [
+    0,
+    "qué es la primera forma normal?",
+    [
+     "N"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "N"
+   ]
+  ],
+  "asked": [
+   "N"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h002",
+  "turns": [
+   [
+    0,
+    "Hola! cómo se define una clave foránea en SQL?",
+    [
+     "K"
+    ]
+   ],
+   [
+    3,
+    "y se puede borrar después?",
+    [
+     "K"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "K"
+   ],
+   [
+    "K"
+   ]
+  ],
+  "asked": [
+   "K"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h003",
+  "turns": [
+   [
+    0,
+    "que significa ACID",
+    [
+     "T"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "T"
+   ]
+  ],
+  "asked": [
+   "T"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h004",
+  "turns": [
+   [
+    0,
+    "diferencia entre tcp y udp",
+    [
+     "R"
+    ]
+   ],
+   [
+    2,
+    "cual usa dns",
+    [
+     "R"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "R"
+   ],
+   [
+    "R"
+   ]
+  ],
+  "asked": [
+   "R"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h005",
+  "turns": [
+   [
+    0,
+    "para qué sirve un índice",
+    [
+     "I"
+    ]
+   ],
+   [
+    4,
+    "dame un ejemplo",
+    []
+   ]
+  ],
+  "topics": [
+   [
+    "I"
+   ],
+   [
+    "I"
+   ]
+  ],
+  "asked": [
+   "I"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h006",
+  "turns": [
+   [
+    0,
+    "¿Qué es un bloqueo exclusivo?",
+    [
+     "C"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "C"
+   ]
+  ],
+  "asked": [
+   "C"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h007",
+  "turns": [
+   [
+    0,
+    "como paso a 3fn una tabla con ciudad y codigo postal",
+    [
+     "N"
+    ]
+   ],
+   [
+    6,
+    "gracias, y la clave de la tabla nueva cual seria",
+    [
+     "K",
+     "N"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "N"
+   ],
+   [
+    "K",
+    "N"
+   ]
+  ],
+  "asked": [
+   "K",
+   "N"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h008",
+  "turns": [
+   [
+    0,
+    "cuales son los niveles de aislamiento",
+    [
+     "T",
+     "C"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "C",
+    "T"
+   ]
+  ],
+  "asked": [
+   "C",
+   "T"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h009",
+  "turns": [
+   [
+    0,
+    "que es una mascara de subred",
+    [
+     "R"
+    ]
+   ],
+   [
+    5,
+    "y cuantos hosts entran en /24",
+    [
+     "R"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "R"
+   ],
+   [
+    "R"
+   ]
+  ],
+  "asked": [
+   "R"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h010",
+  "turns": [
+   [
+    0,
+    "Buenas, ¿qué es una superclave?",
+    [
+     "K"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "K"
+   ]
+  ],
+  "asked": [
+   "K"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h011",
+  "turns": [
+   [
+    0,
+    "sintaxis de create index",
+    [
+     "I"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "I"
+   ]
+  ],
+  "asked": [
+   "I"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h012",
+  "turns": [
+   [
+    0,
+    "que hace rollback",
+    [
+     "T"
+    ]
+   ],
+   [
+    2,
+    "y savepoint?",
+    [
+     "T"
+    ]
+   ],
+   [
+    7,
+    "se pueden anidar",
+    []
+   ]
+  ],
+  "topics": [
+   [
+    "T"
+   ],
+   [
+    "T"
+   ],
+   []
+  ],
+  "asked": [
+   "T"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h013",
+  "turns": [
+   [
+    0,
+    "¿Cómo funciona DHCP?",
+    [
+     "R"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "R"
+   ]
+  ],
+  "asked": [
+   "R"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h014",
+  "turns": [
+   [
+    0,
+    "qué es un deadlock",
+    [
+     "C"
+    ]
+   ],
+   [
+    4,
+    "como lo detecta el motor",
+    [
+     "C"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "C"
+   ],
+   [
+    "C"
+   ]
+  ],
+  "asked": [
+   "C"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h015",
+  "turns": [
+   [
+    0,
+    "definicion de dependencia funcional",
+    [
+     "N"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "N"
+   ]
+  ],
+  "asked": [
+   "N"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h016",
+  "turns": [
+   [
+    0,
+    "índice agrupado vs no agrupado",
+    [
+     "I"
+    ]
+   ],
+   [
+    3,
+    "cuantos agrupados puede tener una tabla",
+    [
+     "I"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "I"
+   ],
+   [
+    "I"
+   ]
+  ],
+  "asked": [
+   "I"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h017",
+  "turns": [
+   [
+    0,
+    "que es la capa de transporte",
+    [
+     "R"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "R"
+   ]
+  ],
+  "asked": [
+   "R"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h018",
+  "turns": [
+   [
+    0,
+    "clave primaria puede ser null?",
+    [
+     "K"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "K"
+   ]
+  ],
+  "asked": [
+   "K"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h019",
+  "turns": [
+   [
+    0,
+    "qué es BCNF",
+    [
+     "N"
+    ]
+   ],
+   [
+    5,
+    "un ejemplo porfa",
+    [
+     "N"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "N"
+   ],
+   [
+    "N"
+   ]
+  ],
+  "asked": [
+   "N"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h020",
+  "turns": [
+   [
+    0,
+    "¿qué es el protocolo de bloqueo en dos fases?",
+    [
+     "C"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "C"
+   ]
+  ],
+  "asked": [
+   "C"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h021",
+  "turns": [
+   [
+    0,
+    "que es write ahead logging",
+    [
+     "T"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "T"
+   ]
+  ],
+  "asked": [
+   "T"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h022",
+  "turns": [
+   [
+    0,
+    "para qué sirve ARP",
+    [
+     "R"
+    ]
+   ],
+   [
+    1,
+    "gracias",
+    []
+   ]
+  ],
+  "topics": [
+   [
+    "R"
+   ],
+   []
+  ],
+  "asked": [
+   "R"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h023",
+  "turns": [
+   [
+    0,
+    "cuando conviene un índice compuesto",
+    [
+     "I"
+    ]
+   ],
+   [
+    8,
+    "importa el orden de las columnas?",
+    [
+     "I"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "I"
+   ],
+   [
+    "I"
+   ]
+  ],
+  "asked": [
+   "I"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h024",
+  "turns": [
+   [
+    0,
+    "que es on delete set null",
+    [
+     "K"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "K"
+   ]
+  ],
+  "asked": [
+   "K"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h025",
+  "turns": [
+   [
+    0,
+    "¿Qué es una lectura fantasma?",
+    [
+     "C"
+    ]
+   ],
+   [
+    3,
+    "qué nivel la evita",
+    [
+     "C",
+     "T"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "C"
+   ],
+   [
+    "C",
+    "T"
+   ]
+  ],
+  "asked": [
+   "C",
+   "T"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h026",
+  "turns": [
+   [
+    0,
+    "anomalias de insercion que son",
+    [
+     "N"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "N"
+   ]
+  ],
+  "asked": [
+   "N"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h027",
+  "turns": [
+   [
+    0,
+    "que puerto usa smtp",
+    [
+     "R"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "R"
+   ]
+  ],
+  "asked": [
+   "R"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h028",
+  "turns": [
+   [
+    0,
+    "qué es la atomicidad",
+    [
+     "T"
+    ]
+   ],
+   [
+    2,
+    "y la consistencia",
+    [
+     "T"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "T"
+   ],
+   [
+    "T"
+   ]
+  ],
+  "asked": [
+   "T"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h029",
+  "turns": [
+   [
+    0,
+    "como funciona un arbol B+",
+    [
+     "I"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "I"
+   ]
+  ],
+  "asked": [
+   "I"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h030",
+  "turns": [
+   [
+    0,
+    "clave candidata: definición",
+    [
+     "K"
+    ]
+   ],
+   [
+    4,
+    "y clave alternativa",
+    [
+     "K"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "K"
+   ],
+   [
+    "K"
+   ]
+  ],
+  "asked": [
+   "K"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h031",
+  "turns": [
+   [
+    0,
+    "¿cuáles son las capas de TCP/IP?",
+    [
+     "R"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "R"
+   ]
+  ],
+  "asked": [
+   "R"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h032",
+  "turns": [
+   [
+    0,
+    "que es una planificacion serializable",
+    [
+     "C"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "C"
+   ]
+  ],
+  "asked": [
+   "C"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h033",
+  "turns": [
+   [
+    0,
+    "qué diferencia hay entre 1FN y 2FN",
+    [
+     "N"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "N"
+   ]
+  ],
+  "asked": [
+   "N"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h034",
+  "turns": [
+   [
+    0,
+    "para que es el comando explain",
+    [
+     "I"
+    ]
+   ],
+   [
+    6,
+    "como leo el costo",
+    [
+     "I"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "I"
+   ],
+   [
+    "I"
+   ]
+  ],
+  "asked": [
+   "I"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h035",
+  "turns": [
+   [
+    0,
+    "qué es una dirección MAC",
+    [
+     "R"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "R"
+   ]
+  ],
+  "asked": [
+   "R"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h036",
+  "turns": [
+   [
+    0,
+    "autocommit que es",
+    [
+     "T"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "T"
+   ]
+  ],
+  "asked": [
+   "T"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h037",
+  "turns": [
+   [
+    0,
+    "¿Qué es una clave subrogada?",
+    [
+     "K"
+    ]
+   ],
+   [
+    2,
+    "ventajas?",
+    [
+     "K"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "K"
+   ],
+   [
+    "K"
+   ]
+  ],
+  "asked": [
+   "K"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h038",
+  "turns": [
+   [
+    0,
+    "que es mvcc",
+    [
+     "C"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "C"
+   ]
+  ],
+  "asked": [
+   "C"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h039",
+  "turns": [
+   [
+    0,
+    "cómo funciona el handshake de tcp",
+    [
+     "R"
+    ]
+   ],
+   [
+    4,
+    "y el cierre de la conexión?",
+    [
+     "R"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "R"
+   ],
+   [
+    "R"
+   ]
+  ],
+  "asked": [
+   "R"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h040",
+  "turns": [
+   [
+    0,
+    "que es desnormalizar",
+    [
+     "N"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "N"
+   ]
+  ],
+  "asked": [
+   "N"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h041",
+  "turns": [
+   [
+    0,
+    "un indice unico es lo mismo que una restriccion unique?",
+    [
+     "I",
+     "K"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "I",
+    "K"
+   ]
+  ],
+  "asked": [
+   "I",
+   "K"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h042",
+  "turns": [
+   [
+    0,
+    "que es el grafo de espera",
+    [
+     "C"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "C"
+   ]
+  ],
+  "asked": [
+   "C"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h043",
+  "turns": [
+   [
+    0,
+    "¿Qué hace un router?",
+    [
+     "R"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "R"
+   ]
+  ],
+  "asked": [
+   "R"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h044",
+  "turns": [
+   [
+    0,
+    "que es un checkpoint en la recuperación",
+    [
+     "T"
+    ]
+   ],
+   [
+    9,
+    "cada cuanto se hace",
+    [
+     "T"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "T"
+   ],
+   [
+    "T"
+   ]
+  ],
+  "asked": [
+   "T"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h045",
+  "turns": [
+   [
+    0,
+    "como se hace una fk compuesta",
+    [
+     "K"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "K"
+   ]
+  ],
+  "asked": [
+   "K"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h046",
+  "turns": [
+   [
+    0,
+    "qué es la cuarta forma normal",
+    [
+     "N"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "N"
+   ]
+  ],
+  "asked": [
+   "N"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h047",
+  "turns": [
+   [
+    0,
+    "que es nat y para que sirve",
+    [
+     "R"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "R"
+   ]
+  ],
+  "asked": [
+   "R"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h048",
+  "turns": [
+   [
+    0,
+    "índice de cobertura?",
+    [
+     "I"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "I"
+   ]
+  ],
+  "asked": [
+   "I"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h049",
+  "turns": [
+   [
+    0,
+    "que hace select for update",
+    [
+     "C"
+    ]
+   ],
+   [
+    3,
+    "y for share",
+    [
+     "C"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "C"
+   ],
+   [
+    "C"
+   ]
+  ],
+  "asked": [
+   "C"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h050",
+  "turns": [
+   [
+    0,
+    "¿Qué significa durabilidad?",
+    [
+     "T"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "T"
+   ]
+  ],
+  "asked": [
+   "T"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h051",
+  "turns": [
+   [
+    0,
+    "que es una dependencia multivaluada",
+    [
+     "N"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "N"
+   ]
+  ],
+  "asked": [
+   "N"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h052",
+  "turns": [
+   [
+    0,
+    "diferencia entre ipv4 e ipv6",
+    [
+     "R"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "R"
+   ]
+  ],
+  "asked": [
+   "R"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h053",
+  "turns": [
+   [
+    0,
+    "qué es la integridad referencial",
+    [
+     "K"
+    ]
+   ],
+   [
+    5,
+    "mostrame cómo se viola",
+    [
+     "K"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "K"
+   ],
+   [
+    "K"
+   ]
+  ],
+  "asked": [
+   "K"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h054",
+  "turns": [
+   [
+    0,
+    "cuando se usa un indice hash",
+    [
+     "I"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "I"
+   ]
+  ],
+  "asked": [
+   "I"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h055",
+  "turns": [
+   [
+    0,
+    "qué es la 3FN",
+    [
+     "N"
+    ]
+   ],
+   [
+    3,
+    "no la entiendo, me la explicas de otra forma?",
+    []
+   ]
+  ],
+  "topics": [
+   [
+    "N"
+   ],
+   []
+  ],
+  "asked": [
+   "N"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h056",
+  "turns": [
+   [
+    0,
+    "no entiendo los deadlocks",
+    [
+     "C"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "C"
+   ]
+  ],
+  "asked": [
+   "C"
+  ],
+  "signalled": [
+   "C"
+  ]
+ },
+ {
+  "id": "h057",
+  "turns": [
+   [
+    0,
+    "como funciona el subneteo",
+    [
+     "R"
+    ]
+   ],
+   [
+    6,
+    "me perdi en el paso de los bits prestados",
+    [
+     "R"
+    ]
+   ],
+   [
+    9,
+    "sigo igual",
+    []
+   ]
+  ],
+  "topics": [
+   [
+    "R"
+   ],
+   [
+    "R"
+   ],
+   []
+  ],
+  "asked": [
+   "R"
+  ],
+  "signalled": [
+   "R"
+  ]
+ },
+ {
+  "id": "h058",
+  "turns": [
+   [
+    0,
+    "Hola, disculpá. No me queda claro qué diferencia una clave candidata de una primaria.",
+    [
+     "K"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "K"
+   ]
+  ],
+  "asked": [
+   "K"
+  ],
+  "signalled": [
+   "K"
+  ]
+ },
+ {
+  "id": "h059",
+  "turns": [
+   [
+    0,
+    "explicame 2PL",
+    [
+     "C"
+    ]
+   ],
+   [
+    4,
+    "nah no cazo nada",
+    []
+   ]
+  ],
+  "topics": [
+   [
+    "C"
+   ],
+   []
+  ],
+  "asked": [
+   "C"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h060",
+  "turns": [
+   [
+    0,
+    "qué es un índice B+",
+    [
+     "I"
+    ]
+   ],
+   [
+    5,
+    "y las hojas?",
+    [
+     "I"
+    ]
+   ],
+   [
+    11,
+    "la verdad no me entra",
+    [
+     "R"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "I"
+   ],
+   [
+    "I"
+   ],
+   [
+    "R"
+   ]
+  ],
+  "asked": [
+   "I",
+   "R"
+  ],
+  "signalled": [
+   "R"
+  ]
+ },
+ {
+  "id": "h061",
+  "turns": [
+   [
+    0,
+    "me cuesta muchísimo entender los niveles de aislamiento",
+    [
+     "T",
+     "C"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "C",
+    "T"
+   ]
+  ],
+  "asked": [
+   "C",
+   "T"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h062",
+  "turns": [
+   [
+    0,
+    "que es una dependencia transitiva",
+    [
+     "N"
+    ]
+   ],
+   [
+    2,
+    "dame un ejemplo",
+    []
+   ],
+   [
+    7,
+    "ok pero no veo por qué eso es transitivo, no lo veo",
+    []
+   ]
+  ],
+  "topics": [
+   [
+    "N"
+   ],
+   [
+    "N"
+   ],
+   []
+  ],
+  "asked": [
+   "N"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h063",
+  "turns": [
+   [
+    0,
+    "no se que onda el tcp, entiendo cero",
+    [
+     "R"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "R"
+   ]
+  ],
+  "asked": [
+   "R"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h064",
+  "turns": [
+   [
+    0,
+    "cómo funciona write ahead log",
+    [
+     "T"
+    ]
+   ],
+   [
+    8,
+    "no comprendo para qué escribir dos veces",
+    []
+   ]
+  ],
+  "topics": [
+   [
+    "T"
+   ],
+   []
+  ],
+  "asked": [
+   "T"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h065",
+  "turns": [
+   [
+    0,
+    "estoy re mareado con las FK",
+    [
+     "K"
+    ]
+   ],
+   [
+    3,
+    "va en la tabla del 1 o del muchos? no me sale pensarlo",
+    [
+     "K"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "K"
+   ],
+   [
+    "K"
+   ]
+  ],
+  "asked": [
+   "K"
+  ],
+  "signalled": [
+   "K"
+  ]
+ },
+ {
+  "id": "h066",
+  "turns": [
+   [
+    0,
+    "qué es BCNF",
+    [
+     "N"
+    ]
+   ],
+   [
+    5,
+    "no entendí",
+    []
+   ]
+  ],
+  "topics": [
+   [
+    "N"
+   ],
+   [
+    "N"
+   ]
+  ],
+  "asked": [
+   "N"
+  ],
+  "signalled": [
+   "N"
+  ]
+ },
+ {
+  "id": "h067",
+  "turns": [
+   [
+    0,
+    "serializabilidad por conflictos",
+    [
+     "C"
+    ]
+   ],
+   [
+    10,
+    "esto es chino para mi",
+    []
+   ],
+   [
+    12,
+    "podes ir mas despacio",
+    []
+   ]
+  ],
+  "topics": [
+   [
+    "C"
+   ],
+   [],
+   []
+  ],
+  "asked": [
+   "C"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h068",
+  "turns": [
+   [
+    0,
+    "Por más que releo, no logro captar cuándo el optimizador usa el índice y cuándo no.",
+    [
+     "I"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "I"
+   ]
+  ],
+  "asked": [
+   "I"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h069",
+  "turns": [
+   [
+    0,
+    "como se calcula la direccion de red",
+    [
+     "R"
+    ]
+   ],
+   [
+    4,
+    "ahh no, me trabé con el AND, ni idea",
+    [
+     "R"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "R"
+   ],
+   [
+    "R"
+   ]
+  ],
+  "asked": [
+   "R"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h070",
+  "turns": [
+   [
+    0,
+    "que es commit",
+    [
+     "T"
+    ]
+   ],
+   [
+    2,
+    "que es rollback",
+    [
+     "T"
+    ]
+   ],
+   [
+    9,
+    "se me mezcla todo cuando hay un error en el medio",
+    [
+     "T"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "T"
+   ],
+   [
+    "T"
+   ],
+   [
+    "T"
+   ]
+  ],
+  "asked": [
+   "T"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h071",
+  "turns": [
+   [
+    0,
+    "no entiendo nada de normalizacion y el parcial es el lunes",
+    [
+     "N"
+    ]
+   ],
+   [
+    1,
+    "por donde empiezo",
+    []
+   ]
+  ],
+  "topics": [
+   [
+    "N"
+   ],
+   []
+  ],
+  "asked": [
+   "N"
+  ],
+  "signalled": [
+   "N"
+  ]
+ },
+ {
+  "id": "h072",
+  "turns": [
+   [
+    0,
+    "explica superclave",
+    [
+     "K"
+    ]
+   ],
+   [
+    3,
+    "y candidata",
+    [
+     "K"
+    ]
+   ],
+   [
+    6,
+    "me hago un lío, son lo mismo?? no capto",
+    [
+     "K"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "K"
+   ],
+   [
+    "K"
+   ],
+   [
+    "K"
+   ]
+  ],
+  "asked": [
+   "K"
+  ],
+  "signalled": [
+   "K"
+  ]
+ },
+ {
+  "id": "h073",
+  "turns": [
+   [
+    0,
+    "qué es lectura no repetible",
+    [
+     "C"
+    ]
+   ],
+   [
+    4,
+    "qué es lectura fantasma",
+    [
+     "C"
+    ]
+   ],
+   [
+    8,
+    "no veo la diferencia, estoy confundida",
+    []
+   ]
+  ],
+  "topics": [
+   [
+    "C"
+   ],
+   [
+    "C"
+   ],
+   []
+  ],
+  "asked": [
+   "C"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h074",
+  "turns": [
+   [
+    0,
+    "dns recursivo e iterativo",
+    [
+     "R"
+    ]
+   ],
+   [
+    5,
+    "no me cierra",
+    []
+   ]
+  ],
+  "topics": [
+   [
+    "R"
+   ],
+   [
+    "R"
+   ]
+  ],
+  "asked": [
+   "R"
+  ],
+  "signalled": [
+   "R"
+  ]
+ },
+ {
+  "id": "h075",
+  "turns": [
+   [
+    0,
+    "índices agrupados",
+    [
+     "I"
+    ]
+   ],
+   [
+    2,
+    "no entedi",
+    []
+   ]
+  ],
+  "topics": [
+   [
+    "I"
+   ],
+   [
+    "I"
+   ]
+  ],
+  "asked": [
+   "I"
+  ],
+  "signalled": [
+   "I"
+  ]
+ },
+ {
+  "id": "h076",
+  "turns": [
+   [
+    0,
+    "perdón, soy lento: lo de la atomicidad no lo agarro",
+    [
+     "T"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "T"
+   ]
+  ],
+  "asked": [
+   "T"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h077",
+  "turns": [
+   [
+    0,
+    "como descompongo R(A,B,C,D) con A->B y B->C",
+    [
+     "N"
+    ]
+   ],
+   [
+    7,
+    "hice lo que decís pero no entiendo por qué se parte así",
+    [
+     "N"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "N"
+   ],
+   [
+    "N"
+   ]
+  ],
+  "asked": [
+   "N"
+  ],
+  "signalled": [
+   "N"
+  ]
+ },
+ {
+  "id": "h078",
+  "turns": [
+   [
+    0,
+    "que son los bloqueos de intención",
+    [
+     "C"
+    ]
+   ],
+   [
+    3,
+    "ni idea, no lo pillo",
+    [
+     "K"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "C"
+   ],
+   [
+    "K"
+   ]
+  ],
+  "asked": [
+   "C",
+   "K"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h079",
+  "turns": [
+   [
+    0,
+    "control de congestión tcp",
+    [
+     "R"
+    ]
+   ],
+   [
+    6,
+    "y slow start",
+    [
+     "R"
+    ]
+   ],
+   [
+    14,
+    "me quedé afuera hace rato, no sigo la explicación",
+    []
+   ]
+  ],
+  "topics": [
+   [
+    "R"
+   ],
+   [
+    "R"
+   ],
+   []
+  ],
+  "asked": [
+   "R"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h080",
+  "turns": [
+   [
+    0,
+    "No termino de entender por qué un índice puede empeorar los inserts.",
+    [
+     "I"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "I"
+   ]
+  ],
+  "asked": [
+   "I"
+  ],
+  "signalled": [
+   "I"
+  ]
+ },
+ {
+  "id": "h081",
+  "turns": [
+   [
+    0,
+    "qué es integridad referencial",
+    [
+     "K"
+    ]
+   ],
+   [
+    4,
+    "en criollo? porque así no lo entiendo",
+    []
+   ]
+  ],
+  "topics": [
+   [
+    "K"
+   ],
+   []
+  ],
+  "asked": [
+   "K"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h082",
+  "turns": [
+   [
+    0,
+    "que es 2FN",
+    [
+     "N"
+    ]
+   ],
+   [
+    3,
+    "ejemplo",
+    [
+     "N"
+    ]
+   ],
+   [
+    8,
+    "sigo sin ver la dependencia parcial :/",
+    []
+   ]
+  ],
+  "topics": [
+   [
+    "N"
+   ],
+   [
+    "N"
+   ],
+   []
+  ],
+  "asked": [
+   "N"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h083",
+  "turns": [
+   [
+    0,
+    "tengo dudas grandes con recuperabilidad, no la comprendo",
+    [
+     "T",
+     "C"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "C",
+    "T"
+   ]
+  ],
+  "asked": [
+   "C",
+   "T"
+  ],
+  "signalled": [
+   "C",
+   "T"
+  ]
+ },
+ {
+  "id": "h084",
+  "turns": [
+   [
+    0,
+    "no entiendo como se relacionan las claves foraneas con la normalizacion",
+    [
+     "K",
+     "N"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "K",
+    "N"
+   ]
+  ],
+  "asked": [
+   "K",
+   "N"
+  ],
+  "signalled": [
+   "K",
+   "N"
+  ]
+ },
+ {
+  "id": "h085",
+  "turns": [
+   [
+    0,
+    "modelo OSI",
+    [
+     "R"
+    ]
+   ],
+   [
+    2,
+    "no me acuerdo ni entiendo para que son tantas capas",
+    [
+     "R"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "R"
+   ],
+   [
+    "R"
+   ]
+  ],
+  "asked": [
+   "R"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h086",
+  "turns": [
+   [
+    0,
+    "grafo de precedencia como se arma",
+    [
+     "C"
+    ]
+   ],
+   [
+    5,
+    "no me salio, no entiendo de donde salen las flechas",
+    [
+     "C"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "C"
+   ],
+   [
+    "C"
+   ]
+  ],
+  "asked": [
+   "C"
+  ],
+  "signalled": [
+   "C"
+  ]
+ },
+ {
+  "id": "h087",
+  "turns": [
+   [
+    0,
+    "qué es un índice hash",
+    [
+     "I"
+    ]
+   ],
+   [
+    3,
+    "y por qué no sirve para rangos",
+    [
+     "I"
+    ]
+   ],
+   [
+    7,
+    "mmm no, no me queda",
+    []
+   ]
+  ],
+  "topics": [
+   [
+    "I"
+   ],
+   [
+    "I"
+   ],
+   []
+  ],
+  "asked": [
+   "I"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h088",
+  "turns": [
+   [
+    0,
+    "cuándo es el parcial",
+    []
+   ],
+   [
+    1,
+    "ok. che, los checkpoints no los entiendo ni a palos",
+    [
+     "T"
+    ]
+   ]
+  ],
+  "topics": [
+   [],
+   [
+    "T"
+   ]
+  ],
+  "asked": [
+   "T"
+  ],
+  "signalled": [
+   "T"
+  ]
+ },
+ {
+  "id": "h089",
+  "turns": [
+   [
+    0,
+    "clausura de atributos",
+    [
+     "N",
+     "K"
+    ]
+   ],
+   [
+    4,
+    "qué?? no entendí nada",
+    []
+   ]
+  ],
+  "topics": [
+   [
+    "K",
+    "N"
+   ],
+   []
+  ],
+  "asked": [
+   "K",
+   "N"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h090",
+  "turns": [
+   [
+    0,
+    "ventana deslizante",
+    [
+     "R"
+    ]
+   ],
+   [
+    9,
+    "se me escapa el concepto",
+    []
+   ]
+  ],
+  "topics": [
+   [
+    "R"
+   ],
+   []
+  ],
+  "asked": [
+   "R"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h091",
+  "turns": [
+   [
+    0,
+    "timestamp ordering explicame",
+    [
+     "C"
+    ]
+   ],
+   [
+    6,
+    "leí la respuesta dos veces y quedé peor",
+    []
+   ]
+  ],
+  "topics": [
+   [
+    "C"
+   ],
+   []
+  ],
+  "asked": [
+   "C"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h092",
+  "turns": [
+   [
+    0,
+    "para que sirve una clave subrogada si ya tengo el dni, no lo entiendo",
+    [
+     "K"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "K"
+   ]
+  ],
+  "asked": [
+   "K"
+  ],
+  "signalled": [
+   "K"
+  ]
+ },
+ {
+  "id": "h093",
+  "turns": [
+   [
+    0,
+    "que es la 4FN",
+    [
+     "N"
+    ]
+   ],
+   [
+    2,
+    "y multivaluada",
+    [
+     "N"
+    ]
+   ],
+   [
+    5,
+    "me superó, no la entiendo",
+    []
+   ]
+  ],
+  "topics": [
+   [
+    "N"
+   ],
+   [
+    "N"
+   ],
+   []
+  ],
+  "asked": [
+   "N"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h094",
+  "turns": [
+   [
+    0,
+    "qué hace NAT",
+    [
+     "R"
+    ]
+   ],
+   [
+    3,
+    "no comprendo cómo sabe a quién devolverle la respuesta",
+    [
+     "R"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "R"
+   ],
+   [
+    "R"
+   ]
+  ],
+  "asked": [
+   "R"
+  ],
+  "signalled": [
+   "R"
+  ]
+ },
+ {
+  "id": "h095",
+  "turns": [
+   [
+    0,
+    "el apunte dice que serializable es el mas estricto. No entiendo en que consiste esa rigurosidad",
+    [
+     "T"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "T"
+   ]
+  ],
+  "asked": [
+   "T"
+  ],
+  "signalled": [
+   "T"
+  ]
+ },
+ {
+  "id": "h096",
+  "turns": [
+   [
+    0,
+    "selectividad de un indice",
+    [
+     "I"
+    ]
+   ],
+   [
+    4,
+    "ni la más pálida idea de lo que me estás diciendo",
+    []
+   ]
+  ],
+  "topics": [
+   [
+    "I"
+   ],
+   []
+  ],
+  "asked": [
+   "I"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h097",
+  "turns": [
+   [
+    0,
+    "bloqueo compartido",
+    [
+     "C"
+    ]
+   ],
+   [
+    2,
+    "exclusivo",
+    [
+     "C"
+    ]
+   ],
+   [
+    5,
+    "un ejemplo",
+    []
+   ],
+   [
+    10,
+    "no logro darme cuenta cual va en cada caso, estoy perdido",
+    [
+     "C"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "C"
+   ],
+   [
+    "C"
+   ],
+   [
+    "C"
+   ],
+   [
+    "C"
+   ]
+  ],
+  "asked": [
+   "C"
+  ],
+  "signalled": [
+   "C"
+  ]
+ },
+ {
+  "id": "h098",
+  "turns": [
+   [
+    0,
+    "cómo se hace el ejercicio de enrutamiento estático",
+    [
+     "R"
+    ]
+   ],
+   [
+    12,
+    "no me sale y tampoco entiendo la tabla",
+    [
+     "R"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "R"
+   ],
+   [
+    "R"
+   ]
+  ],
+  "asked": [
+   "R"
+  ],
+  "signalled": [
+   "R"
+  ]
+ },
+ {
+  "id": "h099",
+  "turns": [
+   [
+    0,
+    "entiendo atomicidad pero aislamiento no me entra",
+    [
+     "T"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "T"
+   ]
+  ],
+  "asked": [
+   "T"
+  ],
+  "signalled": [
+   "T"
+  ]
+ },
+ {
+  "id": "h100",
+  "turns": [
+   [
+    0,
+    "¿qué es una anomalía de borrado?",
+    [
+     "N"
+    ]
+   ],
+   [
+    6,
+    "ya. lo que no entiendo es cómo la clave elegida la provoca",
+    [
+     "K",
+     "N"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "N"
+   ],
+   [
+    "K",
+    "N"
+   ]
+  ],
+  "asked": [
+   "K",
+   "N"
+  ],
+  "signalled": [
+   "K",
+   "N"
+  ]
+ },
+ {
+  "id": "h101",
+  "turns": [
+   [
+    0,
+    "no kacho nada de indices",
+    [
+     "I"
+    ]
+   ],
+   [
+    1,
+    "explicalo como para un nene",
+    []
+   ]
+  ],
+  "topics": [
+   [
+    "I"
+   ],
+   []
+  ],
+  "asked": [
+   "I"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h102",
+  "turns": [
+   [
+    0,
+    "ayuda con claves compuestas, estoy en blanco",
+    [
+     "K"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "K"
+   ]
+  ],
+  "asked": [
+   "K"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h103",
+  "turns": [
+   [
+    0,
+    "que es mvcc",
+    [
+     "C"
+    ]
+   ],
+   [
+    3,
+    "como que varias versiones? no me cabe",
+    [
+     "C"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "C"
+   ],
+   [
+    "C"
+   ]
+  ],
+  "asked": [
+   "C"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h104",
+  "turns": [
+   [
+    0,
+    "puertos y sockets",
+    [
+     "R"
+    ]
+   ],
+   [
+    8,
+    "confieso que no distingo una cosa de la otra, no me quedó",
+    [
+     "R"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "R"
+   ],
+   [
+    "R"
+   ]
+  ],
+  "asked": [
+   "R"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h105",
+  "turns": [
+   [
+    0,
+    "qué es la 1FN",
+    [
+     "N"
+    ]
+   ],
+   [
+    20,
+    "ahora transacciones: qué es un savepoint",
+    [
+     "T"
+    ]
+   ],
+   [
+    23,
+    "eso no lo entendí",
+    []
+   ]
+  ],
+  "topics": [
+   [
+    "N"
+   ],
+   [
+    "T"
+   ],
+   [
+    "T"
+   ]
+  ],
+  "asked": [
+   "N",
+   "T"
+  ],
+  "signalled": [
+   "T"
+  ]
+ },
+ {
+  "id": "h106",
+  "turns": [
+   [
+    0,
+    "índice compuesto orden de columnas",
+    [
+     "I"
+    ]
+   ],
+   [
+    5,
+    "entonces cual pongo primero? la verdad no le encuentro la vuelta",
+    []
+   ]
+  ],
+  "topics": [
+   [
+    "I"
+   ],
+   []
+  ],
+  "asked": [
+   "I"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h107",
+  "turns": [
+   [
+    0,
+    "no estoy entendiendo la diferencia entre switch y router",
+    [
+     "R"
+    ]
+   ],
+   [
+    7,
+    "gracias, igual me sigue costando",
+    []
+   ]
+  ],
+  "topics": [
+   [
+    "R"
+   ],
+   []
+  ],
+  "asked": [
+   "R"
+  ],
+  "signalled": [
+   "R"
+  ]
+ },
+ {
+  "id": "h108",
+  "turns": [
+   [
+    0,
+    "cómo se evita un interbloqueo con wait-die",
+    [
+     "C"
+    ]
+   ],
+   [
+    4,
+    "me confunde quién espera y quién muere, no lo entiendo",
+    [
+     "C"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "C"
+   ],
+   [
+    "C"
+   ]
+  ],
+  "asked": [
+   "C"
+  ],
+  "signalled": [
+   "C"
+  ]
+ },
+ {
+  "id": "h109",
+  "turns": [
+   [
+    0,
+    "haceme un resumen de normalizacion",
+    [
+     "N"
+    ]
+   ],
+   [
+    5,
+    "ahora las formas normales en una lista",
+    [
+     "N"
+    ]
+   ],
+   [
+    9,
+    "un ejemplo de cada una",
+    [
+     "N"
+    ]
+   ],
+   [
+    15,
+    "preguntame algo para practicar",
+    []
+   ]
+  ],
+  "topics": [
+   [
+    "N"
+   ],
+   [
+    "N"
+   ],
+   [
+    "N"
+   ],
+   []
+  ],
+  "asked": [
+   "N"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h110",
+  "turns": [
+   [
+    0,
+    "propiedades ACID",
+    [
+     "T"
+    ]
+   ],
+   [
+    2,
+    "ampliá atomicidad",
+    [
+     "T"
+    ]
+   ],
+   [
+    5,
+    "ampliá consistencia",
+    [
+     "T"
+    ]
+   ],
+   [
+    8,
+    "ampliá aislamiento",
+    [
+     "T",
+     "C"
+    ]
+   ],
+   [
+    11,
+    "ampliá durabilidad",
+    [
+     "T"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "T"
+   ],
+   [
+    "T"
+   ],
+   [
+    "T"
+   ],
+   [
+    "C",
+    "T"
+   ],
+   [
+    "T"
+   ]
+  ],
+  "asked": [
+   "C",
+   "T"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h111",
+  "turns": [
+   [
+    0,
+    "tipos de índices que hay",
+    [
+     "I"
+    ]
+   ],
+   [
+    4,
+    "contame más del bitmap",
+    [
+     "I"
+    ]
+   ],
+   [
+    7,
+    "y gist?",
+    [
+     "I"
+    ]
+   ],
+   [
+    10,
+    "curiosidad: cuál usa postgres por defecto",
+    [
+     "I"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "I"
+   ],
+   [
+    "I"
+   ],
+   [
+    "I"
+   ],
+   [
+    "I"
+   ]
+  ],
+  "asked": [
+   "I"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h112",
+  "turns": [
+   [
+    0,
+    "estoy repasando redes, empecemos por capa física",
+    [
+     "R"
+    ]
+   ],
+   [
+    6,
+    "enlace",
+    [
+     "R"
+    ]
+   ],
+   [
+    12,
+    "red",
+    [
+     "R"
+    ]
+   ],
+   [
+    19,
+    "transporte",
+    [
+     "R"
+    ]
+   ],
+   [
+    25,
+    "aplicación",
+    [
+     "R"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "R"
+   ],
+   [
+    "R"
+   ],
+   [
+    "R"
+   ],
+   [
+    "R"
+   ],
+   [
+    "R"
+   ]
+  ],
+  "asked": [
+   "R"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h113",
+  "turns": [
+   [
+    0,
+    "todos los tipos de claves",
+    [
+     "K"
+    ]
+   ],
+   [
+    3,
+    "comparalas en una tabla",
+    [
+     "K"
+    ]
+   ],
+   [
+    8,
+    "dame ejercicios",
+    [
+     "K"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "K"
+   ],
+   [
+    "K"
+   ],
+   [
+    "K"
+   ]
+  ],
+  "asked": [
+   "K"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h114",
+  "turns": [
+   [
+    0,
+    "problemas de concurrencia que existen",
+    [
+     "C"
+    ]
+   ],
+   [
+    4,
+    "ejemplo de lectura sucia",
+    [
+     "C"
+    ]
+   ],
+   [
+    6,
+    "ejemplo de actualización perdida",
+    [
+     "C"
+    ]
+   ],
+   [
+    9,
+    "ejemplo de fantasma",
+    [
+     "C"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "C"
+   ],
+   [
+    "C"
+   ],
+   [
+    "C"
+   ],
+   [
+    "C"
+   ]
+  ],
+  "asked": [
+   "C"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h115",
+  "turns": [
+   [
+    0,
+    "qué es 5FN, solo por saber",
+    [
+     "N"
+    ]
+   ],
+   [
+    3,
+    "y existe una sexta?",
+    [
+     "N"
+    ]
+   ],
+   [
+    5,
+    "se usa en la industria?",
+    []
+   ]
+  ],
+  "topics": [
+   [
+    "N"
+   ],
+   [
+    "N"
+   ],
+   []
+  ],
+  "asked": [
+   "N"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h116",
+  "turns": [
+   [
+    0,
+    "protocolos de aplicación",
+    [
+     "R"
+    ]
+   ],
+   [
+    2,
+    "http",
+    [
+     "R"
+    ]
+   ],
+   [
+    4,
+    "https",
+    [
+     "R"
+    ]
+   ],
+   [
+    6,
+    "ftp",
+    [
+     "R"
+    ]
+   ],
+   [
+    8,
+    "smtp",
+    [
+     "R"
+    ]
+   ],
+   [
+    10,
+    "pop e imap",
+    [
+     "R"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "R"
+   ],
+   [
+    "R"
+   ],
+   [
+    "R"
+   ],
+   [
+    "R"
+   ],
+   [
+    "R"
+   ],
+   [
+    "R"
+   ]
+  ],
+  "asked": [
+   "R"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h117",
+  "turns": [
+   [
+    0,
+    "haceme un cuadro de niveles de aislamiento vs anomalías",
+    [
+     "T",
+     "C"
+    ]
+   ],
+   [
+    7,
+    "genial, cuál es el default de mysql",
+    [
+     "T"
+    ]
+   ],
+   [
+    9,
+    "y de oracle",
+    []
+   ]
+  ],
+  "topics": [
+   [
+    "C",
+    "T"
+   ],
+   [
+    "T"
+   ],
+   []
+  ],
+  "asked": [
+   "C",
+   "T"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h118",
+  "turns": [
+   [
+    0,
+    "quiero profundizar en B+",
+    [
+     "I"
+    ]
+   ],
+   [
+    6,
+    "cómo se hace un split",
+    [
+     "I"
+    ]
+   ],
+   [
+    13,
+    "y un merge",
+    [
+     "I"
+    ]
+   ],
+   [
+    18,
+    "dame un ejemplo",
+    []
+   ]
+  ],
+  "topics": [
+   [
+    "I"
+   ],
+   [
+    "I"
+   ],
+   [
+    "I"
+   ],
+   [
+    "I"
+   ]
+  ],
+  "asked": [
+   "I"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h119",
+  "turns": [
+   [
+    0,
+    "dame 3 ejercicios de subneteo",
+    [
+     "R"
+    ]
+   ],
+   [
+    15,
+    "resolví el primero: me da 14 hosts, está bien?",
+    [
+     "R"
+    ]
+   ],
+   [
+    24,
+    "el segundo 62",
+    [
+     "R"
+    ]
+   ],
+   [
+    30,
+    "otros más difíciles",
+    []
+   ]
+  ],
+  "topics": [
+   [
+    "R"
+   ],
+   [
+    "R"
+   ],
+   [
+    "R"
+   ],
+   []
+  ],
+  "asked": [
+   "R"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h120",
+  "turns": [
+   [
+    0,
+    "preguntame sobre transacciones como en un oral",
+    [
+     "T"
+    ]
+   ],
+   [
+    3,
+    "es una unidad lógica de trabajo",
+    [
+     "T"
+    ]
+   ],
+   [
+    6,
+    "siguiente",
+    []
+   ],
+   [
+    9,
+    "deshace los cambios",
+    [
+     "T"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "T"
+   ],
+   [
+    "T"
+   ],
+   [],
+   [
+    "T"
+   ]
+  ],
+  "asked": [
+   "T"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h121",
+  "turns": [
+   [
+    0,
+    "historia del modelo relacional",
+    [
+     "K"
+    ]
+   ],
+   [
+    4,
+    "que aportó Codd",
+    [
+     "N"
+    ]
+   ],
+   [
+    8,
+    "cuáles son sus reglas",
+    []
+   ]
+  ],
+  "topics": [
+   [
+    "K"
+   ],
+   [
+    "N"
+   ],
+   []
+  ],
+  "asked": [
+   "K",
+   "N"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h122",
+  "turns": [
+   [
+    0,
+    "resumen de claves foraneas",
+    [
+     "K"
+    ]
+   ],
+   [
+    3,
+    "opciones de on delete",
+    [
+     "K"
+    ]
+   ],
+   [
+    6,
+    "opciones de on update",
+    [
+     "K"
+    ]
+   ],
+   [
+    9,
+    "ejemplo con cascade",
+    [
+     "K"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "K"
+   ],
+   [
+    "K"
+   ],
+   [
+    "K"
+   ],
+   [
+    "K"
+   ]
+  ],
+  "asked": [
+   "K"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h123",
+  "turns": [
+   [
+    0,
+    "protocolos de bloqueo",
+    [
+     "C"
+    ]
+   ],
+   [
+    5,
+    "2PL estricto",
+    [
+     "C"
+    ]
+   ],
+   [
+    8,
+    "2PL riguroso",
+    [
+     "C"
+    ]
+   ],
+   [
+    12,
+    "comparación",
+    []
+   ]
+  ],
+  "topics": [
+   [
+    "C"
+   ],
+   [
+    "C"
+   ],
+   [
+    "C"
+   ],
+   []
+  ],
+  "asked": [
+   "C"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h124",
+  "turns": [
+   [
+    0,
+    "machete de puertos",
+    [
+     "R"
+    ]
+   ],
+   [
+    2,
+    "agregá ssh y dns",
+    [
+     "R"
+    ]
+   ],
+   [
+    3,
+    "ordenalos por número",
+    []
+   ]
+  ],
+  "topics": [
+   [
+    "R"
+   ],
+   [
+    "R"
+   ],
+   []
+  ],
+  "asked": [
+   "R"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h125",
+  "turns": [
+   [
+    0,
+    "cómo pasar a 1FN",
+    [
+     "N"
+    ]
+   ],
+   [
+    8,
+    "ahora a 2FN la misma tabla",
+    [
+     "N"
+    ]
+   ],
+   [
+    17,
+    "ahora a 3FN",
+    [
+     "N"
+    ]
+   ],
+   [
+    26,
+    "y a BCNF cambia algo?",
+    [
+     "N"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "N"
+   ],
+   [
+    "N"
+   ],
+   [
+    "N"
+   ],
+   [
+    "N"
+   ]
+  ],
+  "asked": [
+   "N"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h126",
+  "turns": [
+   [
+    0,
+    "ventajas de los índices",
+    [
+     "I"
+    ]
+   ],
+   [
+    3,
+    "desventajas",
+    [
+     "I"
+    ]
+   ],
+   [
+    7,
+    "cuándo no conviene",
+    [
+     "I"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "I"
+   ],
+   [
+    "I"
+   ],
+   [
+    "I"
+   ]
+  ],
+  "asked": [
+   "I"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h127",
+  "turns": [
+   [
+    0,
+    "estados de una transacción",
+    [
+     "T"
+    ]
+   ],
+   [
+    4,
+    "y de ahí a cuál puede pasar",
+    [
+     "T"
+    ]
+   ],
+   [
+    8,
+    "hacé un diagrama en texto",
+    []
+   ]
+  ],
+  "topics": [
+   [
+    "T"
+   ],
+   [
+    "T"
+   ],
+   []
+  ],
+  "asked": [
+   "T"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h128",
+  "turns": [
+   [
+    0,
+    "que es ethernet",
+    [
+     "R"
+    ]
+   ],
+   [
+    3,
+    "y wifi cómo se compara",
+    [
+     "R"
+    ]
+   ],
+   [
+    6,
+    "qué es csma/cd",
+    [
+     "R",
+     "C"
+    ]
+   ],
+   [
+    9,
+    "y csma/ca",
+    [
+     "R"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "R"
+   ],
+   [
+    "R"
+   ],
+   [
+    "C",
+    "R"
+   ],
+   [
+    "R"
+   ]
+  ],
+  "asked": [
+   "C",
+   "R"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h129",
+  "turns": [
+   [
+    0,
+    "control optimista",
+    [
+     "C"
+    ]
+   ],
+   [
+    5,
+    "fases",
+    [
+     "C"
+    ]
+   ],
+   [
+    9,
+    "contra el pesimista cuál rinde más",
+    [
+     "C"
+    ]
+   ],
+   [
+    14,
+    "en qué casos",
+    []
+   ]
+  ],
+  "topics": [
+   [
+    "C"
+   ],
+   [
+    "C"
+   ],
+   [
+    "C"
+   ],
+   []
+  ],
+  "asked": [
+   "C"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h130",
+  "turns": [
+   [
+    0,
+    "axiomas de Armstrong",
+    [
+     "N"
+    ]
+   ],
+   [
+    6,
+    "los derivados también",
+    [
+     "N"
+    ]
+   ],
+   [
+    11,
+    "ejercicio de clausura",
+    [
+     "N",
+     "K"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "N"
+   ],
+   [
+    "N"
+   ],
+   [
+    "K",
+    "N"
+   ]
+  ],
+  "asked": [
+   "K",
+   "N"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h131",
+  "turns": [
+   [
+    0,
+    "explain analyze",
+    [
+     "I"
+    ]
+   ],
+   [
+    4,
+    "qué es seq scan",
+    [
+     "I"
+    ]
+   ],
+   [
+    6,
+    "index scan",
+    [
+     "I"
+    ]
+   ],
+   [
+    8,
+    "bitmap heap scan",
+    [
+     "I"
+    ]
+   ],
+   [
+    11,
+    "interesante, algo más para mirar?",
+    []
+   ]
+  ],
+  "topics": [
+   [
+    "I"
+   ],
+   [
+    "I"
+   ],
+   [
+    "I"
+   ],
+   [
+    "I"
+   ],
+   []
+  ],
+  "asked": [
+   "I"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h132",
+  "turns": [
+   [
+    0,
+    "tipos de recuperación ante fallas",
+    [
+     "T"
+    ]
+   ],
+   [
+    5,
+    "redo y undo",
+    [
+     "T"
+    ]
+   ],
+   [
+    10,
+    "qué es ARIES, me dio curiosidad",
+    [
+     "T"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "T"
+   ],
+   [
+    "T"
+   ],
+   [
+    "T"
+   ]
+  ],
+  "asked": [
+   "T"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h133",
+  "turns": [
+   [
+    0,
+    "ipv6 formato",
+    [
+     "R"
+    ]
+   ],
+   [
+    3,
+    "cómo se abrevia",
+    [
+     "R"
+    ]
+   ],
+   [
+    7,
+    "tipos de direcciones",
+    [
+     "R"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "R"
+   ],
+   [
+    "R"
+   ],
+   [
+    "R"
+   ]
+  ],
+  "asked": [
+   "R"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h134",
+  "turns": [
+   [
+    0,
+    "claves naturales vs subrogadas pros y contras",
+    [
+     "K"
+    ]
+   ],
+   [
+    6,
+    "y uuid como pk?",
+    [
+     "K",
+     "I"
+    ]
+   ],
+   [
+    10,
+    "qué opina el apunte",
+    []
+   ]
+  ],
+  "topics": [
+   [
+    "K"
+   ],
+   [
+    "I",
+    "K"
+   ],
+   []
+  ],
+  "asked": [
+   "I",
+   "K"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h135",
+  "turns": [
+   [
+    0,
+    "repaso rápido de todo concurrencia",
+    [
+     "C"
+    ]
+   ],
+   [
+    4,
+    "deadlock: las 4 condiciones",
+    [
+     "C"
+    ]
+   ],
+   [
+    8,
+    "estrategias de prevención",
+    [
+     "C"
+    ]
+   ],
+   [
+    12,
+    "listo, ahora un quiz",
+    []
+   ]
+  ],
+  "topics": [
+   [
+    "C"
+   ],
+   [
+    "C"
+   ],
+   [
+    "C"
+   ],
+   []
+  ],
+  "asked": [
+   "C"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h136",
+  "turns": [
+   [
+    0,
+    "cuándo es el parcial?",
+    []
+   ],
+   [
+    2,
+    "entran redes?",
+    []
+   ]
+  ],
+  "topics": [
+   [],
+   []
+  ],
+  "asked": [],
+  "signalled": []
+ },
+ {
+  "id": "h137",
+  "turns": [
+   [
+    0,
+    "no entiendo cómo subir el TP, dónde está el botón",
+    []
+   ]
+  ],
+  "topics": [
+   []
+  ],
+  "asked": [],
+  "signalled": []
+ },
+ {
+  "id": "h138",
+  "turns": [
+   [
+    0,
+    "qué es 3FN",
+    [
+     "N"
+    ]
+   ],
+   [
+    5,
+    "ahhh ahora sí lo entendí, gracias",
+    []
+   ]
+  ],
+  "topics": [
+   [
+    "N"
+   ],
+   []
+  ],
+  "asked": [
+   "N"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h139",
+  "turns": [
+   [
+    0,
+    "el profe dijo \"nadie entiende los deadlocks la primera vez\". qué es un deadlock?",
+    [
+     "C"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "C"
+   ]
+  ],
+  "asked": [
+   "C"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h140",
+  "turns": [
+   [
+    0,
+    "un compañero no entiende las claves foráneas, tenés una analogía para explicarle?",
+    [
+     "K"
+    ]
+   ],
+   [
+    4,
+    "buenísima, se la paso",
+    []
+   ]
+  ],
+  "topics": [
+   [
+    "K"
+   ],
+   []
+  ],
+  "asked": [
+   "K"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h141",
+  "turns": [
+   [
+    0,
+    "esta app es un desastre, no se entiende lo que contesta con ese formato",
+    []
+   ],
+   [
+    2,
+    "las tablas salen todas rotas",
+    []
+   ]
+  ],
+  "topics": [
+   [],
+   []
+  ],
+  "asked": [],
+  "signalled": []
+ },
+ {
+  "id": "h142",
+  "turns": [
+   [
+    0,
+    "a qué hora es la consulta del jueves",
+    []
+   ]
+  ],
+  "topics": [
+   []
+  ],
+  "asked": [],
+  "signalled": []
+ },
+ {
+  "id": "h143",
+  "turns": [
+   [
+    0,
+    "entiendo que UDP no garantiza entrega, es así?",
+    [
+     "R"
+    ]
+   ],
+   [
+    3,
+    "perfecto, tal cual pensaba",
+    []
+   ]
+  ],
+  "topics": [
+   [
+    "R"
+   ],
+   []
+  ],
+  "asked": [
+   "R"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h144",
+  "turns": [
+   [
+    0,
+    "por si más adelante me pierdo, en qué unidad están los índices?",
+    [
+     "I"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "I"
+   ]
+  ],
+  "asked": [
+   "I"
+  ],
+  "signalled": [
+   "I"
+  ]
+ },
+ {
+  "id": "h145",
+  "turns": [
+   [
+    0,
+    "antes no entendía subneteo, pero ayer lo saqué. cuántos hosts da /27, para confirmar",
+    [
+     "R"
+    ]
+   ],
+   [
+    2,
+    "30, joya, como me daba",
+    []
+   ]
+  ],
+  "topics": [
+   [
+    "R"
+   ],
+   []
+  ],
+  "asked": [
+   "R"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h146",
+  "turns": [
+   [
+    0,
+    "en el foro todos dicen que no entienden concurrencia jaja",
+    []
+   ],
+   [
+    1,
+    "en qué pdf está?",
+    [
+     "C"
+    ]
+   ]
+  ],
+  "topics": [
+   [],
+   [
+    "C"
+   ]
+  ],
+  "asked": [
+   "C"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h147",
+  "turns": [
+   [
+    0,
+    "no entiendo por qué me pusieron ausente",
+    []
+   ]
+  ],
+  "topics": [
+   []
+  ],
+  "asked": [],
+  "signalled": []
+ },
+ {
+  "id": "h148",
+  "turns": [
+   [
+    0,
+    "qué dice textualmente el apunte: \"la confusión entre 2FN y 3FN es habitual\"?",
+    [
+     "N"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "N"
+   ]
+  ],
+  "asked": [
+   "N"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h149",
+  "turns": [
+   [
+    0,
+    "la cita de la página no coincide, revisalo",
+    []
+   ],
+   [
+    2,
+    "pregunté por transacciones y me mandaste a redes",
+    [
+     "R"
+    ]
+   ]
+  ],
+  "topics": [
+   [],
+   [
+    "R"
+   ]
+  ],
+  "asked": [
+   "R"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h150",
+  "turns": [
+   [
+    0,
+    "quiero ayudar a mi hermana que está perdida con redes, qué temas van primero",
+    [
+     "R"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "R"
+   ]
+  ],
+  "asked": [
+   "R"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h151",
+  "turns": [
+   [
+    0,
+    "capaz sea una pregunta obvia, pero ¿la PK crea un índice sola?",
+    [
+     "K",
+     "I"
+    ]
+   ],
+   [
+    3,
+    "ok, lo suponía",
+    []
+   ]
+  ],
+  "topics": [
+   [
+    "I",
+    "K"
+   ],
+   []
+  ],
+  "asked": [
+   "I",
+   "K"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h152",
+  "turns": [
+   [
+    0,
+    "no sé si el TP de transacciones es en grupo",
+    []
+   ],
+   [
+    1,
+    "ni cuándo se entrega",
+    []
+   ]
+  ],
+  "topics": [
+   [],
+   []
+  ],
+  "asked": [],
+  "signalled": []
+ },
+ {
+  "id": "h153",
+  "turns": [
+   [
+    0,
+    "explicame índices",
+    [
+     "I"
+    ]
+   ],
+   [
+    6,
+    "clarísimo!! no me quedan dudas",
+    []
+   ]
+  ],
+  "topics": [
+   [
+    "I"
+   ],
+   []
+  ],
+  "asked": [
+   "I"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h154",
+  "turns": [
+   [
+    0,
+    "el pdf de la unidad 5 no carga",
+    []
+   ],
+   [
+    4,
+    "sigo sin poder verlo",
+    []
+   ]
+  ],
+  "topics": [
+   [],
+   []
+  ],
+  "asked": [],
+  "signalled": []
+ },
+ {
+  "id": "h155",
+  "turns": [
+   [
+    0,
+    "soy ayudante: qué error de concepto es más común en normalización?",
+    [
+     "N"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "N"
+   ]
+  ],
+  "asked": [
+   "N"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h156",
+  "turns": [
+   [
+    0,
+    "me cuesta leer la fuente tan chica de la pantalla, se puede agrandar?",
+    []
+   ]
+  ],
+  "topics": [
+   []
+  ],
+  "asked": [],
+  "signalled": []
+ },
+ {
+  "id": "h157",
+  "turns": [
+   [
+    0,
+    "no entendí el mail de la cátedra, cambió el aula?",
+    []
+   ]
+  ],
+  "topics": [
+   []
+  ],
+  "asked": [],
+  "signalled": []
+ },
+ {
+  "id": "h158",
+  "turns": [
+   [
+    0,
+    "qué es un bloqueo compartido",
+    [
+     "C"
+    ]
+   ],
+   [
+    4,
+    "ya caí, era más simple de lo que creía",
+    []
+   ]
+  ],
+  "topics": [
+   [
+    "C"
+   ],
+   []
+  ],
+  "asked": [
+   "C"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h159",
+  "turns": [
+   [
+    0,
+    "para el examen alcanza con entender ACID o hay que saberlo de memoria?",
+    [
+     "T"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "T"
+   ]
+  ],
+  "asked": [
+   "T"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h160",
+  "turns": [
+   [
+    0,
+    "\"no comprendo\" en inglés técnico cómo se dice? es para un informe",
+    []
+   ]
+  ],
+  "topics": [
+   []
+  ],
+  "asked": [],
+  "signalled": []
+ },
+ {
+  "id": "h161",
+  "turns": [
+   [
+    0,
+    "se me borró la conversación de ayer, no entiendo qué pasó",
+    []
+   ],
+   [
+    3,
+    "se puede recuperar?",
+    [
+     "T"
+    ]
+   ]
+  ],
+  "topics": [
+   [],
+   [
+    "T"
+   ]
+  ],
+  "asked": [
+   "T"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h162",
+  "turns": [
+   [
+    0,
+    "cuánto vale el parcial de bases",
+    []
+   ],
+   [
+    2,
+    "y si desapruebo hay recuperatorio?",
+    [
+     "T"
+    ]
+   ],
+   [
+    3,
+    "gracias",
+    []
+   ]
+  ],
+  "topics": [
+   [],
+   [
+    "T"
+   ],
+   []
+  ],
+  "asked": [
+   "T"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h163",
+  "turns": [
+   [
+    0,
+    "que es 3fn",
+    [
+     "N"
+    ]
+   ],
+   [
+    3,
+    "que es 3fn con ejemplo",
+    [
+     "N"
+    ]
+   ],
+   [
+    7,
+    "otro ejemplo",
+    []
+   ],
+   [
+    11,
+    "y la 3fn entonces cual es",
+    [
+     "N"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "N"
+   ],
+   [
+    "N"
+   ],
+   [
+    "N"
+   ],
+   [
+    "N"
+   ]
+  ],
+  "asked": [
+   "N"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h164",
+  "turns": [
+   [
+    0,
+    "como calculo los hosts de /26",
+    [
+     "R"
+    ]
+   ],
+   [
+    5,
+    "entonces son 26?",
+    [
+     "R"
+    ]
+   ],
+   [
+    8,
+    "o 64? en la guia dice 62",
+    [
+     "R"
+    ]
+   ],
+   [
+    12,
+    "y de donde sale el 62",
+    []
+   ]
+  ],
+  "topics": [
+   [
+    "R"
+   ],
+   [
+    "R"
+   ],
+   [
+    "R"
+   ],
+   []
+  ],
+  "asked": [
+   "R"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h165",
+  "turns": [
+   [
+    0,
+    "la fk tiene que ser unica?",
+    [
+     "K"
+    ]
+   ],
+   [
+    4,
+    "pero si es clave por que se repite",
+    [
+     "K"
+    ]
+   ],
+   [
+    9,
+    "entonces le pongo primary key a la fk?",
+    [
+     "K"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "K"
+   ],
+   [
+    "K"
+   ],
+   [
+    "K"
+   ]
+  ],
+  "asked": [
+   "K"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h166",
+  "turns": [
+   [
+    0,
+    "que es un deadlock",
+    [
+     "C"
+    ]
+   ],
+   [
+    2,
+    "es cuando una transaccion tarda mucho?",
+    [
+     "C"
+    ]
+   ],
+   [
+    6,
+    "entonces con un timeout nunca existió?",
+    []
+   ],
+   [
+    9,
+    "que es un deadlock",
+    [
+     "C"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "C"
+   ],
+   [
+    "C"
+   ],
+   [],
+   [
+    "C"
+   ]
+  ],
+  "asked": [
+   "C"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h167",
+  "turns": [
+   [
+    0,
+    "rollback guarda los cambios?",
+    [
+     "T"
+    ]
+   ],
+   [
+    3,
+    "y commit los borra?",
+    [
+     "T"
+    ]
+   ],
+   [
+    8,
+    "pero entonces cual uso si salio todo bien",
+    [
+     "T"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "T"
+   ],
+   [
+    "T"
+   ],
+   [
+    "T"
+   ]
+  ],
+  "asked": [
+   "T"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h168",
+  "turns": [
+   [
+    0,
+    "puse indice en todas las columnas y anda mas lento, pongo mas?",
+    [
+     "I"
+    ]
+   ],
+   [
+    5,
+    "el insert tarda un montón",
+    [
+     "I"
+    ]
+   ],
+   [
+    9,
+    "agrego otro indice para el insert?",
+    [
+     "I"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "I"
+   ],
+   [
+    "I"
+   ],
+   [
+    "I"
+   ]
+  ],
+  "asked": [
+   "I"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h169",
+  "turns": [
+   [
+    0,
+    "explicame dependencia parcial",
+    [
+     "N"
+    ]
+   ],
+   [
+    4,
+    "más simple",
+    []
+   ],
+   [
+    7,
+    "más simple todavía",
+    []
+   ],
+   [
+    12,
+    "con otro ejemplo",
+    [
+     "K"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "N"
+   ],
+   [],
+   [],
+   [
+    "K"
+   ]
+  ],
+  "asked": [
+   "K",
+   "N"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h170",
+  "turns": [
+   [
+    0,
+    "diferencia switch router",
+    [
+     "R"
+    ]
+   ],
+   [
+    6,
+    "el switch usa ip no?",
+    [
+     "R"
+    ]
+   ],
+   [
+    10,
+    "y el router mac?",
+    [
+     "R"
+    ]
+   ],
+   [
+    15,
+    "otra vez la diferencia",
+    []
+   ]
+  ],
+  "topics": [
+   [
+    "R"
+   ],
+   [
+    "R"
+   ],
+   [
+    "R"
+   ],
+   []
+  ],
+  "asked": [
+   "R"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h171",
+  "turns": [
+   [
+    0,
+    "read committed evita fantasmas?",
+    [
+     "C",
+     "T"
+    ]
+   ],
+   [
+    4,
+    "y read uncommitted es mas seguro que ese?",
+    [
+     "T"
+    ]
+   ],
+   [
+    9,
+    "cual evita todo entonces, read?",
+    [
+     "T"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "C",
+    "T"
+   ],
+   [
+    "T"
+   ],
+   [
+    "T"
+   ]
+  ],
+  "asked": [
+   "C",
+   "T"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h172",
+  "turns": [
+   [
+    0,
+    "clave candidata",
+    [
+     "K"
+    ]
+   ],
+   [
+    3,
+    "clave candidata ejemplo",
+    [
+     "K"
+    ]
+   ],
+   [
+    5,
+    "en el ejemplo cual es la candidata",
+    []
+   ],
+   [
+    9,
+    "pero no era la primaria esa?",
+    [
+     "K"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "K"
+   ],
+   [
+    "K"
+   ],
+   [],
+   [
+    "K"
+   ]
+  ],
+  "asked": [
+   "K"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h173",
+  "turns": [
+   [
+    0,
+    "el ejercicio 4 me da distinto, tengo la tabla en 3fn?",
+    [
+     "N"
+    ]
+   ],
+   [
+    10,
+    "la separé en dos y repetí todas las columnas, asi?",
+    [
+     "N"
+    ]
+   ],
+   [
+    18,
+    "sigue dando mal",
+    []
+   ]
+  ],
+  "topics": [
+   [
+    "N"
+   ],
+   [
+    "N"
+   ],
+   []
+  ],
+  "asked": [
+   "N"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h174",
+  "turns": [
+   [
+    0,
+    "tcp manda confirmacion?",
+    [
+     "R"
+    ]
+   ],
+   [
+    3,
+    "y si no llega la confirmacion de la confirmacion",
+    [
+     "R"
+    ]
+   ],
+   [
+    7,
+    "entonces nunca termina el handshake?",
+    [
+     "R"
+    ]
+   ],
+   [
+    11,
+    "???",
+    []
+   ]
+  ],
+  "topics": [
+   [
+    "R"
+   ],
+   [
+    "R"
+   ],
+   [
+    "R"
+   ],
+   []
+  ],
+  "asked": [
+   "R"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h175",
+  "turns": [
+   [
+    0,
+    "que es indice agrupado",
+    [
+     "I"
+    ]
+   ],
+   [
+    2,
+    "puedo tener cinco agrupados?",
+    [
+     "I"
+    ]
+   ],
+   [
+    6,
+    "por que me tira error el segundo",
+    [
+     "I"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "I"
+   ],
+   [
+    "I"
+   ],
+   [
+    "I"
+   ]
+  ],
+  "asked": [
+   "I"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h176",
+  "turns": [
+   [
+    0,
+    "si dos transacciones suman 10 a la vez queda 20 siempre no",
+    [
+     "C"
+    ]
+   ],
+   [
+    5,
+    "a mi me quedó 10",
+    [
+     "C"
+    ]
+   ],
+   [
+    8,
+    "es un bug de la base?",
+    []
+   ]
+  ],
+  "topics": [
+   [
+    "C"
+   ],
+   [
+    "C"
+   ],
+   []
+  ],
+  "asked": [
+   "C"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h177",
+  "turns": [
+   [
+    0,
+    "atomicidad es que es muy chiquita la transaccion?",
+    [
+     "T"
+    ]
+   ],
+   [
+    4,
+    "o sea una sola consulta",
+    [
+     "T"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "T"
+   ],
+   [
+    "T"
+   ]
+  ],
+  "asked": [
+   "T"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h178",
+  "turns": [
+   [
+    0,
+    "qué es superclave",
+    [
+     "K"
+    ]
+   ],
+   [
+    2,
+    "y eso",
+    []
+   ],
+   [
+    3,
+    "en criollo",
+    []
+   ],
+   [
+    5,
+    "otra forma",
+    [
+     "R"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "K"
+   ],
+   [
+    "K"
+   ],
+   [],
+   [
+    "R"
+   ]
+  ],
+  "asked": [
+   "K",
+   "R"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h179",
+  "turns": [
+   [
+    0,
+    "mascara 255.255.255.0 cuantas redes son 255?",
+    [
+     "R"
+    ]
+   ],
+   [
+    6,
+    "y el 0 es la red que no existe?",
+    [
+     "R"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "R"
+   ],
+   [
+    "R"
+   ]
+  ],
+  "asked": [
+   "R"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "h180",
+  "turns": [
+   [
+    0,
+    "como se arma el grafo de precedencia",
+    [
+     "C"
+    ]
+   ],
+   [
+    5,
+    "paso a paso",
+    [
+     "C"
+    ]
+   ],
+   [
+    11,
+    "hice las flechas entre lecturas, esta bien?",
+    [
+     "C"
+    ]
+   ],
+   [
+    16,
+    "de nuevo el paso a paso",
+    []
+   ]
+  ],
+  "topics": [
+   [
+    "C"
+   ],
+   [
+    "C"
+   ],
+   [
+    "C"
+   ],
+   []
+  ],
+  "asked": [
+   "C"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "c01",
+  "turns": [
+   [
+    0,
+    "No entiendo la tercera forma normal",
+    [
+     "N"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "N"
+   ]
+  ],
+  "asked": [
+   "N"
+  ],
+  "signalled": [
+   "N"
+  ]
+ },
+ {
+  "id": "c02",
+  "turns": [
+   [
+    0,
+    "¿Qué es la tercera forma normal?",
+    [
+     "N"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "N"
+   ]
+  ],
+  "asked": [
+   "N"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "c03",
+  "turns": [
+   [
+    0,
+    "¿Qué es la 3FN?",
+    [
+     "N"
+    ]
+   ],
+   [
+    2,
+    "No entendí",
+    []
+   ]
+  ],
+  "topics": [
+   [
+    "N"
+   ],
+   [
+    "N"
+   ]
+  ],
+  "asked": [
+   "N"
+  ],
+  "signalled": [
+   "N"
+  ]
+ },
+ {
+  "id": "c04",
+  "turns": [
+   [
+    0,
+    "¿Qué es la 3FN?",
+    [
+     "N"
+    ]
+   ],
+   [
+    2,
+    "No entendí, ¿me das un ejemplo?",
+    [
+     "I"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "N"
+   ],
+   [
+    "N"
+   ]
+  ],
+  "asked": [
+   "N"
+  ],
+  "signalled": [
+   "N"
+  ]
+ },
+ {
+  "id": "c05",
+  "turns": [
+   [
+    0,
+    "¿Qué es la 3FN?",
+    [
+     "N"
+    ]
+   ],
+   [
+    2,
+    "dame un ejemplo",
+    []
+   ],
+   [
+    4,
+    "¿y por qué?",
+    []
+   ],
+   [
+    6,
+    "otro ejemplo",
+    []
+   ]
+  ],
+  "topics": [
+   [
+    "N"
+   ],
+   [
+    "N"
+   ],
+   [
+    "N"
+   ],
+   [
+    "N"
+   ]
+  ],
+  "asked": [
+   "N"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "c06",
+  "turns": [
+   [
+    0,
+    "¿Qué es la 3FN?",
+    [
+     "N"
+    ]
+   ],
+   [
+    2,
+    "dame un ejemplo",
+    []
+   ],
+   [
+    4,
+    "¿y por qué?",
+    []
+   ]
+  ],
+  "topics": [
+   [
+    "N"
+   ],
+   [
+    "N"
+   ],
+   [
+    "N"
+   ]
+  ],
+  "asked": [
+   "N"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "c07",
+  "turns": [
+   [
+    0,
+    "¿Qué es la 1FN?",
+    [
+     "N"
+    ]
+   ],
+   [
+    3,
+    "¿Y la 2FN?",
+    [
+     "N"
+    ]
+   ],
+   [
+    6,
+    "¿Qué es BCNF?",
+    [
+     "N"
+    ]
+   ],
+   [
+    9,
+    "¿Cuándo conviene desnormalizar?",
+    [
+     "N"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "N"
+   ],
+   [
+    "N"
+   ],
+   [
+    "N"
+   ],
+   [
+    "N"
+   ]
+  ],
+  "asked": [
+   "N"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "c08",
+  "turns": [
+   [
+    0,
+    "Definí transacción",
+    [
+     "T"
+    ]
+   ],
+   [
+    1,
+    "Definí atomicidad",
+    [
+     "T"
+    ]
+   ],
+   [
+    2,
+    "Definí durabilidad",
+    [
+     "T"
+    ]
+   ],
+   [
+    3,
+    "Definí rollback",
+    [
+     "T"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "T"
+   ],
+   [
+    "T"
+   ],
+   [
+    "T"
+   ],
+   [
+    "T"
+   ]
+  ],
+  "asked": [
+   "T"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "c09",
+  "turns": [
+   [
+    0,
+    "¿Qué es la 3FN?",
+    [
+     "N"
+    ]
+   ],
+   [
+    31,
+    "dame un ejemplo",
+    []
+   ],
+   [
+    33,
+    "¿y por qué?",
+    []
+   ],
+   [
+    35,
+    "otro ejemplo",
+    []
+   ]
+  ],
+  "topics": [
+   [
+    "N"
+   ],
+   [],
+   [],
+   []
+  ],
+  "asked": [
+   "N"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "c10",
+  "turns": [
+   [
+    0,
+    "¿Qué es la 3FN?",
+    [
+     "N"
+    ]
+   ],
+   [
+    25,
+    "¿Y la 2FN?",
+    [
+     "N"
+    ]
+   ],
+   [
+    50,
+    "¿Y BCNF?",
+    [
+     "N"
+    ]
+   ],
+   [
+    75,
+    "¿Y la 1FN?",
+    [
+     "N"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "N"
+   ],
+   [
+    "N"
+   ],
+   [
+    "N"
+   ],
+   [
+    "N"
+   ]
+  ],
+  "asked": [
+   "N"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "c11",
+  "turns": [
+   [
+    0,
+    "¿Qué es la 3FN?",
+    [
+     "N"
+    ]
+   ],
+   [
+    31,
+    "¿Y la 2FN?",
+    [
+     "N"
+    ]
+   ],
+   [
+    62,
+    "¿Y BCNF?",
+    [
+     "N"
+    ]
+   ],
+   [
+    93,
+    "¿Y la 1FN?",
+    [
+     "N"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "N"
+   ],
+   [
+    "N"
+   ],
+   [
+    "N"
+   ],
+   [
+    "N"
+   ]
+  ],
+  "asked": [
+   "N"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "c12",
+  "turns": [
+   [
+    0,
+    "¿Qué es una clave primaria?",
+    [
+     "K"
+    ]
+   ],
+   [
+    1,
+    "¿Y una foránea?",
+    [
+     "K"
+    ]
+   ],
+   [
+    2,
+    "¿Qué es un deadlock?",
+    [
+     "C"
+    ]
+   ],
+   [
+    3,
+    "¿Puede ser nula la foránea?",
+    [
+     "K"
+    ]
+   ],
+   [
+    4,
+    "¿Y compuesta?",
+    [
+     "K"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "K"
+   ],
+   [
+    "K"
+   ],
+   [
+    "C"
+   ],
+   [
+    "K"
+   ],
+   [
+    "K"
+   ]
+  ],
+  "asked": [
+   "C",
+   "K"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "c13",
+  "turns": [
+   [
+    0,
+    "¿Qué es el 2PL?",
+    [
+     "C"
+    ]
+   ],
+   [
+    1,
+    "dame un ejemplo",
+    []
+   ],
+   [
+    2,
+    "¿cuándo es el parcial?",
+    []
+   ],
+   [
+    3,
+    "¿y por qué?",
+    []
+   ],
+   [
+    4,
+    "otro ejemplo",
+    []
+   ]
+  ],
+  "topics": [
+   [
+    "C"
+   ],
+   [
+    "C"
+   ],
+   [],
+   [],
+   []
+  ],
+  "asked": [
+   "C"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "c14",
+  "turns": [
+   [
+    0,
+    "¿Qué es un índice hash?",
+    [
+     "I"
+    ]
+   ],
+   [
+    2,
+    "¿cuándo es el parcial?",
+    []
+   ]
+  ],
+  "topics": [
+   [
+    "I"
+   ],
+   []
+  ],
+  "asked": [
+   "I"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "c15",
+  "turns": [
+   [
+    0,
+    "No entiendo cuándo es la entrega",
+    []
+   ]
+  ],
+  "topics": [
+   []
+  ],
+  "asked": [],
+  "signalled": []
+ },
+ {
+  "id": "c16",
+  "turns": [
+   [
+    0,
+    "¿Qué es un índice B-tree?",
+    [
+     "I"
+    ]
+   ],
+   [
+    2,
+    "No entiendo cuándo es la entrega",
+    []
+   ]
+  ],
+  "topics": [
+   [
+    "I"
+   ],
+   []
+  ],
+  "asked": [
+   "I"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "c17",
+  "turns": [
+   [
+    0,
+    "¿Qué es una transacción?",
+    [
+     "T"
+    ]
+   ],
+   [
+    2,
+    "No entiendo los índices hash",
+    [
+     "I"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "T"
+   ],
+   [
+    "I"
+   ]
+  ],
+  "asked": [
+   "I",
+   "T"
+  ],
+  "signalled": [
+   "I"
+  ]
+ },
+ {
+  "id": "c18",
+  "turns": [
+   [
+    0,
+    "Si no entiendo mal, un hash no sirve para rangos, ¿no?",
+    [
+     "I"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "I"
+   ]
+  ],
+  "asked": [
+   "I"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "c19",
+  "turns": [
+   [
+    0,
+    "¿Qué es un deadlock?",
+    [
+     "C"
+    ]
+   ],
+   [
+    1,
+    "no me queda claro",
+    []
+   ]
+  ],
+  "topics": [
+   [
+    "C"
+   ],
+   [
+    "C"
+   ]
+  ],
+  "asked": [
+   "C"
+  ],
+  "signalled": [
+   "C"
+  ]
+ },
+ {
+  "id": "c20",
+  "turns": [
+   [
+    0,
+    "¿Qué es un deadlock?",
+    [
+     "C"
+    ]
+   ],
+   [
+    1,
+    "Sigo sin cazar una",
+    []
+   ]
+  ],
+  "topics": [
+   [
+    "C"
+   ],
+   []
+  ],
+  "asked": [
+   "C"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "c21",
+  "turns": [
+   [
+    0,
+    "¿Cómo se relacionan claves y normalización?",
+    [
+     "K",
+     "N"
+    ]
+   ],
+   [
+    1,
+    "no entendí",
+    []
+   ]
+  ],
+  "topics": [
+   [
+    "K",
+    "N"
+   ],
+   [
+    "K",
+    "N"
+   ]
+  ],
+  "asked": [
+   "K",
+   "N"
+  ],
+  "signalled": [
+   "K",
+   "N"
+  ]
+ },
+ {
+  "id": "c22",
+  "turns": [
+   [
+    0,
+    "no entendí",
+    []
+   ]
+  ],
+  "topics": [
+   []
+  ],
+  "asked": [],
+  "signalled": []
+ },
+ {
+  "id": "c23",
+  "turns": [
+   [
+    0,
+    "¿Qué es la atomicidad?",
+    [
+     "T"
+    ]
+   ],
+   [
+    1,
+    "¿y la durabilidad?",
+    [
+     "T"
+    ]
+   ],
+   [
+    2,
+    "ahora sí entendí, gracias",
+    []
+   ],
+   [
+    3,
+    "¿y el aislamiento?",
+    [
+     "T"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "T"
+   ],
+   [
+    "T"
+   ],
+   [],
+   [
+    "T"
+   ]
+  ],
+  "asked": [
+   "T"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "c24",
+  "turns": [
+   [
+    0,
+    "¿Qué es la 3FN?",
+    [
+     "N"
+    ]
+   ],
+   [
+    2,
+    "Ya entendí, gracias",
+    []
+   ]
+  ],
+  "topics": [
+   [
+    "N"
+   ],
+   []
+  ],
+  "asked": [
+   "N"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "c25",
+  "turns": [
+   [
+    0,
+    "¿Qué es el 2PL?",
+    [
+     "C"
+    ]
+   ],
+   [
+    1,
+    "explicalo más fácil",
+    [
+     "C"
+    ]
+   ],
+   [
+    2,
+    "todavía no entiendo",
+    []
+   ]
+  ],
+  "topics": [
+   [
+    "C"
+   ],
+   [
+    "C"
+   ],
+   [
+    "C"
+   ]
+  ],
+  "asked": [
+   "C"
+  ],
+  "signalled": [
+   "C"
+  ]
+ },
+ {
+  "id": "c26",
+  "turns": [
+   [
+    0,
+    "Resumime transacciones",
+    [
+     "T"
+    ]
+   ],
+   [
+    1,
+    "dame un ejemplo",
+    []
+   ],
+   [
+    2,
+    "otro ejemplo",
+    []
+   ],
+   [
+    3,
+    "mas ejemplos",
+    []
+   ]
+  ],
+  "topics": [
+   [
+    "T"
+   ],
+   [
+    "T"
+   ],
+   [
+    "T"
+   ],
+   [
+    "T"
+   ]
+  ],
+  "asked": [
+   "T"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "c27",
+  "turns": [
+   [
+    0,
+    "¿Qué es un savepoint?",
+    []
+   ],
+   [
+    1,
+    "¿Qué es un savepoint en SQL?",
+    []
+   ],
+   [
+    2,
+    "savepoint definicion",
+    []
+   ],
+   [
+    3,
+    "explicá savepoint",
+    []
+   ]
+  ],
+  "topics": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "asked": [],
+  "signalled": []
+ },
+ {
+  "id": "c28",
+  "turns": [
+   [
+    0,
+    "¿Qué es la 3FN?",
+    [
+     "N"
+    ]
+   ],
+   [
+    5,
+    "¿Me das otra definición de 3FN?",
+    [
+     "N"
+    ]
+   ],
+   [
+    10,
+    "¿Cómo sé si una tabla está en 3FN?",
+    [
+     "N"
+    ]
+   ],
+   [
+    15,
+    "¿Esta tabla está en 3FN: alumno(id, curso, profesor)?",
+    [
+     "N"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "N"
+   ],
+   [
+    "N"
+   ],
+   [
+    "N"
+   ],
+   [
+    "N"
+   ]
+  ],
+  "asked": [
+   "N"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "c29",
+  "turns": [
+   [
+    0,
+    "¿Qué es la 3FN?",
+    [
+     "N"
+    ]
+   ],
+   [
+    1440,
+    "¿Qué es la 3FN?",
+    [
+     "N"
+    ]
+   ],
+   [
+    2880,
+    "¿Qué es la 3FN?",
+    [
+     "N"
+    ]
+   ]
+  ],
+  "topics": [
+   [
+    "N"
+   ],
+   [
+    "N"
+   ],
+   [
+    "N"
+   ]
+  ],
+  "asked": [
+   "N"
+  ],
+  "signalled": []
+ },
+ {
+  "id": "c30",
+  "turns": [
+   [
+    0,
+    "No entiendo las claves",
+    [
+     "K"
+    ]
+   ],
+   [
+    1,
+    "ah, ya está, entendido",
+    []
+   ]
+  ],
+  "topics": [
+   [
+    "K"
+   ],
+   []
+  ],
+  "asked": [
+   "K"
+  ],
+  "signalled": [
+   "K"
+  ]
+ }
+]

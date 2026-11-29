@@ -783,6 +783,77 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/subjects/{subject_id}/activity/signals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                subject_id: components["parameters"]["SubjectId"];
+            };
+            cookie?: never;
+        };
+        /**
+         * Topics worth reviewing for the owning teacher (experimental, disabled by default)
+         * @description Per topic of the PDF material, how many students asked about it and how many of them wrote at least
+         *     once a phrase of a fixed Spanish catalogue: that something was not understood or does not work out,
+         *     or a request to be told again. **Something to check with the class, never a finding**: the catalogue
+         *     and its rules are not validated pedagogically, miss many ways of saying it and can count students who
+         *     meant something else. Common denials ("no estoy perdido") are not counted; other ways of denying may
+         *     be. Of a question over 600 characters only the first and last 300 are read. A question without a subject of its own takes only the topics
+         *     of the previous turn of its conversation, at most `inheritance_gap_minutes` earlier, and has none
+         *     otherwise; any other question takes the topics of the pages its answer cited.
+         *
+         *     Switched off unless `TEACHER_ACTIVITY_ENABLED`, `TEACHER_TOPICS_ENABLED` and `TEACHER_SIGNALS_ENABLED`
+         *     are all `true` (default `false`): while off a teacher gets 404; a student or an anonymous caller is
+         *     refused (403, 401) whatever the settings are. Another teacher's subject and an unknown or malformed id
+         *     answer the same 404. **No request parameter exists**: the window is the one of the topic ranking, and
+         *     with no whole week, no topic or fewer than twice `minimum_group` students asking, no text is read.
+         *
+         *     A topic is listed only with at least `minimum_group` (5) students with a signal and as many without;
+         *     the response says nothing about the others. Topics are ordered by document and page, never by the
+         *     figures. Computed on read and stored nowhere; only the text of questions is analysed (of answers only
+         *     their citation markers); no text of a question or an answer, no student identifier and no per-student
+         *     figure is returned. Nothing is sent to a model or an external service.
+         *
+         *     **These figures are not anonymous (open risks, `docs/technical-debt.md`).** With accounts it controls,
+         *     or by comparing reads of different weeks, a teacher can learn that one student asked about a topic and
+         *     wrote a phrase of the catalogue. Use with fictitious data only.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    subject_id: components["parameters"]["SubjectId"];
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Topics worth reviewing */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["LearningSignalsResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorized"];
+                403: components["responses"]["Forbidden"];
+                404: components["responses"]["NotFound"];
+                500: components["responses"]["InternalError"];
+                503: components["responses"]["ServiceUnavailable"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/subjects/{subject_id}/documents/{document_id}/topics": {
         parameters: {
             query?: never;
@@ -1571,6 +1642,33 @@ export interface components {
             minimum_group: number;
             topics_defined: number;
             topics: components["schemas"]["RankedTopic"][];
+            documents_without_topics: components["schemas"]["DocumentWithoutTopics"][];
+            restarted_documents: components["schemas"]["RestartedDocument"][];
+        };
+        SignalTopic: {
+            /** Format: uuid */
+            topic_id: string;
+            title: string;
+            /** Format: uuid */
+            document_id: string;
+            filename: string;
+            start_page: number;
+            end_page: number;
+            /** Format: date */
+            counted_since: string;
+            /** @description Students with at least one question of the topic */
+            students_asked: number;
+            /** @description Of those, students who wrote at least once a phrase of the catalogue */
+            students_with_signal: number;
+        };
+        LearningSignalsResponse: {
+            window: components["schemas"]["ActivityWindow"];
+            /** @description Fewest students on each side of a listed topic (5) */
+            minimum_group: number;
+            inheritance_gap_minutes: number;
+            catalogue_version: string;
+            topics_defined: number;
+            topics: components["schemas"]["SignalTopic"][];
             documents_without_topics: components["schemas"]["DocumentWithoutTopics"][];
             restarted_documents: components["schemas"]["RestartedDocument"][];
         };
