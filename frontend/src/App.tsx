@@ -6,7 +6,7 @@ import { DEFAULT_HOME, RedirectIfAuthenticated } from './components/RedirectIfAu
 import { RequireAuth } from './components/RequireAuth'
 import { RequireConsent } from './components/RequireConsent'
 import { RequireRole } from './components/RequireRole'
-import { teacherActivityEnabled, teacherTopicsEnabled } from './lib/features'
+import { teacherActivityEnabled, teacherSignalsEnabled, teacherTopicsEnabled } from './lib/features'
 import { strings } from './lib/strings.es'
 
 // Each area is its own chunk: a visitor does not download screens they cannot open.
@@ -19,6 +19,7 @@ const TeacherSubjectPage = lazy(() => import('./pages/TeacherSubjectPage'))
 const TeacherActivityPage = lazy(() => import('./pages/TeacherActivityPage'))
 const TeacherTopicsPage = lazy(() => import('./pages/TeacherTopicsPage'))
 const DocumentTopicsPage = lazy(() => import('./pages/DocumentTopicsPage'))
+const TeacherSignalsPage = lazy(() => import('./pages/TeacherSignalsPage'))
 const ChatPage = lazy(() => import('./pages/ChatPage'))
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
 
@@ -55,6 +56,12 @@ export default function App() {
                       element={<DocumentTopicsPage />}
                     />
                   </>
+                ) : null}
+                {teacherSignalsEnabled() ? (
+                  <Route
+                    path="/subjects/:subjectId/activity/signals"
+                    element={<TeacherSignalsPage />}
+                  />
                 ) : null}
               </Route>
               <Route element={<RequireRole roles={['student']} />}>
