@@ -1,0 +1,977 @@
+[
+ {
+  "text": "¿Qué es la tercera forma normal?",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "no entiendo la diferencia entre 2FN y 3FN",
+  "declares": true,
+  "context_dependent": false
+ },
+ {
+  "text": "¿cuándo es el parcial de redes?",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "dame todas las formas normales en orden con un ejemplo cada una",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "Hola, perdón que moleste, pero la verdad que lo de los bloqueos no me queda claro",
+  "declares": true,
+  "context_dependent": false
+ },
+ {
+  "text": "entonces la clave foranea tiene que ser unica no?",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "como se define una clave primaria compuesta en sql",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "ahh ahora sí entendí lo de los índices, gracias!",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "me perdí con lo de serializabilidad",
+  "declares": true,
+  "context_dependent": false
+ },
+ {
+  "text": "explicame qué hace el protocolo TCP",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "qué otros niveles de aislamiento hay además de read committed?",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "che no cazo una de normalizacion",
+  "declares": true,
+  "context_dependent": false
+ },
+ {
+  "text": "el profe dijo en clase \"el que no entiende ACID no aprueba\", en qué página está ACID?",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "¿Para qué sirve un índice B+?",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "y por qué la tabla no está en 3FN si ya no tiene grupos repetidos??",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "Leí tres veces la parte de deadlock y sigo sin captarla",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "diferencia entre UDP y TCP",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "no entiendo por qué la app tarda tanto en responder",
+  "declares": true,
+  "context_dependent": false
+ },
+ {
+  "text": "no me entra en la cabeza cómo funciona el two phase locking",
+  "declares": true,
+  "context_dependent": false
+ },
+ {
+  "text": "estoy repasando para el final, haceme un resumen de transacciones",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "qué significa DNS",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "estoy re confundido con las claves candidatas y las superclaves",
+  "declares": true,
+  "context_dependent": false
+ },
+ {
+  "text": "mi compañero no entiende qué es una clave foránea, cómo se lo explico?",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "¿Podés darme la definición de dependencia funcional?",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "nose que es una dependencia transitiva, osea lo lei pero ni idea",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "pero que es un commit",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "me da curiosidad, quién inventó el modelo relacional?",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "Disculpá, no logro comprender el handshake de tres vías.",
+  "declares": true,
+  "context_dependent": false
+ },
+ {
+  "text": "cuales son las capas del modelo OSI",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "entiendo que el índice agrupado ordena físicamente los datos, correcto?",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "lo de las mascaras de subred me mata, no la saco",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "como creo un indice unico",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "hay clase el feriado?",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "sigo sin entender :(",
+  "declares": true,
+  "context_dependent": true
+ },
+ {
+  "text": "ok y que mas dice el apunte sobre BCNF",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "¿Qué es una lectura sucia?",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "no termino de entender cuando conviene desnormalizar",
+  "declares": true,
+  "context_dependent": false
+ },
+ {
+  "text": "de nuevo, que es un deadlock",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "quizás después me cueste la parte de concurrencia, qué temas incluye?",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "no comprendo por qué el nivel serializable evita los fantasmas",
+  "declares": true,
+  "context_dependent": false
+ },
+ {
+  "text": "que puerto usa https",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "enumerame las propiedades ACID",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "me quedé trabado en calcular el broadcast, no se como se hace",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "Buenas! ¿cómo se hace un rollback hasta un savepoint?",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "el pdf de la unidad 4 no me abre, alguien más?",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "la explicación del apunte sobre 2PL es chino básico para mí",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "qué es el control de concurrencia optimista",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "entonces TCP no confirma nada, es como UDP pero con otro nombre?",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "ni idea como pasar esta tabla a 3fn, estoy en cero",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "y los índices hash? y los bitmap? contame de cada uno",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "definición de superclave",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "en el parcial pasado muchos no entendieron concurrencia, qué se suele preguntar?",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "No me queda para nada claro qué diferencia hay entre bloqueo compartido y exclusivo",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "explica el modelo cliente servidor",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "me hago un lío bárbaro con las claves foraneas",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "antes no entendía el DNS pero con el ejemplo quedó clarísimo",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "cuando se usa on delete cascade",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "mi consulta sigue lenta aunque puse indice en todas las columnas, pongo mas indices?",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "podrias explicarlo mas facil? no lo pesqué",
+  "declares": true,
+  "context_dependent": false
+ },
+ {
+  "text": "comparame B-tree vs hash en una tabla",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "¿Qué es una anomalía de actualización?",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "honestly no entendi nada de la clase de transacciones",
+  "declares": true,
+  "context_dependent": false
+ },
+ {
+  "text": "la respuesta anterior está mal citada, la página 12 no habla de eso",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "para que sirve el protocolo ARP",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "Hace rato que intento y no consigo entender cómo se arma el grafo de precedencia",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "qué pasa si hay tres transacciones en vez de dos? curiosidad",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "como se normaliza una tabla de facturas",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "la 1FN es la que saca dependencias transitivas verdad",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "nunca entendí bien qué es una subred",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "capaz que no entendí mal, pero el TP se entrega el viernes?",
+  "declares": true,
+  "context_dependent": false
+ },
+ {
+  "text": "que es el aislamiento en una transaccion",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "se me mezcla todo entre lectura no repetible y fantasma",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "dame 5 preguntas de práctica sobre claves",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "¿cuál es la diferencia entre switch y router?",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "explicame de nuevo xq no entendi",
+  "declares": true,
+  "context_dependent": false
+ },
+ {
+  "text": "cómo borro el historial de esta conversación?",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "sintaxis para begin transaction",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "me cuesta horrores el tema de enrutamiento, no lo termino de agarrar",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "un ejemplo mas por favor",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "hacé un cuadro con los protocolos de la capa de aplicación",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "qué es un índice compuesto y cuándo conviene",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "Perdoná la pregunta tonta: no entiendo para qué existe la BCNF si ya está la tercera.",
+  "declares": true,
+  "context_dependent": false
+ },
+ {
+  "text": "\"no entiendo nada\" es lo que dijo mi grupo jaja, bueno, qué es una vista?",
+  "declares": true,
+  "context_dependent": false
+ },
+ {
+  "text": "que significa atomicidad",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "no veo por qué esa dependencia rompe la 2FN, no lo veo",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "seguí con el siguiente punto de la unidad",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "¿Cómo funciona el timestamp ordering?",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "q onda con el slow start?? no lo entiendo ni a palos",
+  "declares": true,
+  "context_dependent": false
+ },
+ {
+  "text": "si alguien no entiende la normalización, el apunte tiene ejercicios resueltos?",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "cuantos bits tiene una direccion ipv6",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "estoy perdida con los índices agrupados y no agrupados",
+  "declares": true,
+  "context_dependent": false
+ },
+ {
+  "text": "entonces con /26 tengo 26 hosts?",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "no entedi la parte del log de escritura anticipada",
+  "declares": true,
+  "context_dependent": false
+ },
+ {
+  "text": "qué es la integridad referencial",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "quiero profundizar en MVCC, qué más hay?",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "no sé si entra redes en el segundo parcial, sabés?",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "Por más que lo leo, el concepto de clave candidata se me escapa.",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "diferencia entre where y having",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "auxilio, no comprendo nada de subneteo y rindo mañana",
+  "declares": true,
+  "context_dependent": false
+ },
+ {
+  "text": "no entiendo el enunciado del ejercicio 3, ¿es individual o grupal?",
+  "declares": true,
+  "context_dependent": false
+ },
+ {
+  "text": "que es un socket",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "no era que rollback guardaba los cambios?",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "entiendo el commit pero lo del checkpoint no",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "y después de 5FN hay algo más?",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "¿Qué diferencia hay entre clave natural y subrogada?",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "todavía no me cierra por qué el índice hace más lentos los insert",
+  "declares": true,
+  "context_dependent": false
+ },
+ {
+  "text": "entendí perfecto, pasemos a otra cosa",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "como funciona dhcp",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "no c como se resuelve un deadlock, no me quedó",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "qué es la durabilidad",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "listame los códigos de estado http más comunes",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "La verdad no estoy entendiendo cómo se eligen los índices para una consulta.",
+  "declares": true,
+  "context_dependent": false
+ },
+ {
+  "text": "pero entonces para que sirve la clave primaria",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "esta app no entiende nada de lo que le pregunto",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "me explicas que es NAT?",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "tengo un quilombo en la cabeza con los niveles de aislamiento",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "que hace select for update",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "dale, otro ejercicio de subredes pero más difícil",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "no caigo en cómo el DNS recursivo es distinto del iterativo",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "¿Cuál es el objetivo de la normalización?",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "el ayudante explica rápido y varios no lo siguen, hay videos?",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "me sigue costando ver la dependencia parcial, no la identifico",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "otra vez la diferencia entre switch y router porfa",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "que es una transaccion distribuida",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "En serio, no tengo la menor idea de qué es la planificación recuperable.",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "ya que estamos, cómo lo implementa postgres?",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "como se calcula la cantidad de hosts de una red",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "me parece que ya lo tengo, igual confirmame: la FK apunta a la PK",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "nah, me re perdí, empezá de cero con las claves",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "¿qué ventajas tiene un índice de cobertura?",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "hacemos un repaso oral? preguntame sobre redes",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "no me doy cuenta de cómo aplicar el algoritmo de descomposición, no lo entiendo",
+  "declares": true,
+  "context_dependent": false
+ },
+ {
+  "text": "que es ICMP",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "cuántas faltas puedo tener antes de quedar libre?",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "ese ejemplo me dejó más mareado que antes",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "además de eso, qué otras anomalías existen",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "cómo se declara una restricción unique",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "si hago dos updates a la vez se suman solos, no?",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "lo de la ventana deslizante no hay caso, no lo agarro",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "no se entiende la letra del diagrama escaneado, se puede subir de nuevo?",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "qué es un trigger",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "armame un machete con puertos y protocolos",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "Buen día. Estuve estudiando la unidad 3 y confieso que la concurrencia no la comprendo.",
+  "declares": true,
+  "context_dependent": false
+ },
+ {
+  "text": "no me sale, me da 62 hosts y en la guia dice 30",
+  "declares": true,
+  "context_dependent": false
+ },
+ {
+  "text": "para qué sirve explain en una consulta",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "contame la historia de ethernet",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "q es esto de la clausura de atributos, no entiendo naaada",
+  "declares": true,
+  "context_dependent": false
+ },
+ {
+  "text": "¿Qué es la latencia de red?",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "y eso en criollo como seria",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "creo que no estoy entendiendo bien lo que es un índice",
+  "declares": true,
+  "context_dependent": false
+ },
+ {
+  "text": "No entiendo qué es la tercera forma normal",
+  "declares": true,
+  "context_dependent": false
+ },
+ {
+  "text": "no entendi lo de las claves foraneas",
+  "declares": true,
+  "context_dependent": false
+ },
+ {
+  "text": "Sigo sin entender las dependencias transitivas.",
+  "declares": true,
+  "context_dependent": false
+ },
+ {
+  "text": "No me queda claro cuándo usar commit y cuándo rollback",
+  "declares": true,
+  "context_dependent": false
+ },
+ {
+  "text": "¿Me lo explicás de nuevo? Lo del bloqueo en dos fases",
+  "declares": true,
+  "context_dependent": false
+ },
+ {
+  "text": "Explicame más fácil qué es un deadlock",
+  "declares": true,
+  "context_dependent": false
+ },
+ {
+  "text": "Me confunde la diferencia entre 2FN y 3FN",
+  "declares": true,
+  "context_dependent": false
+ },
+ {
+  "text": "No me sale calcular la máscara de subred",
+  "declares": true,
+  "context_dependent": false
+ },
+ {
+  "text": "estoy confundida con las capas del modelo OSI",
+  "declares": true,
+  "context_dependent": false
+ },
+ {
+  "text": "No logro entender para qué sirve la atomicidad",
+  "declares": true,
+  "context_dependent": false
+ },
+ {
+  "text": "No comprendo el álgebra relacional",
+  "declares": true,
+  "context_dependent": false
+ },
+ {
+  "text": "Me pierdo con los niveles de aislamiento",
+  "declares": true,
+  "context_dependent": false
+ },
+ {
+  "text": "todavía no me cierra lo del saludo de tres vías",
+  "declares": true,
+  "context_dependent": false
+ },
+ {
+  "text": "no estoy entendiendo nada de normalización",
+  "declares": true,
+  "context_dependent": false
+ },
+ {
+  "text": "Me cuesta entender el producto cartesiano",
+  "declares": true,
+  "context_dependent": false
+ },
+ {
+  "text": "noentiendo las claves primarias",
+  "declares": true,
+  "context_dependent": false
+ },
+ {
+  "text": "no entindo la clave foranea",
+  "declares": true,
+  "context_dependent": false
+ },
+ {
+  "text": "Estoy re perdido con las subredes",
+  "declares": true,
+  "context_dependent": false
+ },
+ {
+  "text": "¿Podrías repetirlo con otras palabras?",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "No capto la diferencia entre TCP y UDP",
+  "declares": true,
+  "context_dependent": false
+ },
+ {
+  "text": "Ni idea de cómo funciona un índice B-tree",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "Me trabo con la tercera forma normal",
+  "declares": true,
+  "context_dependent": false
+ },
+ {
+  "text": "No le encuentro la vuelta al CIDR",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "Sigo con dudas sobre la durabilidad",
+  "declares": true,
+  "context_dependent": false
+ },
+ {
+  "text": "I don't understand foreign keys",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "¿Qué es la tercera forma normal?",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "Dame un ejemplo de clave foránea",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "Si no entiendo mal, la 3FN elimina dependencias transitivas, ¿no?",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "¿Por qué el compilador no entiende esta consulta?",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "Ahora sí entendí la normalización, ¿qué sigue?",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "¿Qué significa en inglés 'no entiendo'?",
+  "declares": true,
+  "context_dependent": false
+ },
+ {
+  "text": "Un router que no comprende la dirección de destino, ¿qué hace?",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "¿Qué pasa si no me queda claro el enunciado en el parcial, puedo preguntar?",
+  "declares": true,
+  "context_dependent": false
+ },
+ {
+  "text": "No me sale el botón para subir el trabajo práctico",
+  "declares": true,
+  "context_dependent": false
+ },
+ {
+  "text": "¿Podés confirmar que entendí bien los índices hash?",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "El enunciado dice: 'explicalo de nuevo el protocolo'. ¿Qué debo responder?",
+  "declares": true,
+  "context_dependent": false
+ },
+ {
+  "text": "¿Cuál es la diferencia entre un deadlock y una lectura sucia?",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "Mi compañero dice que no entiendo la 3FN, ¿podés tomarme una pregunta?",
+  "declares": true,
+  "context_dependent": false
+ },
+ {
+  "text": "Me pierdo la clase del jueves, ¿qué temas se ven?",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "¿Cómo se explica de nuevo una conexión TCP después de caerse?",
+  "declares": true,
+  "context_dependent": false
+ },
+ {
+  "text": "¿Qué confunde un switch con un hub en la práctica?",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "Listo, ya no me confundo más con las claves. Gracias",
+  "declares": true,
+  "context_dependent": false
+ },
+ {
+  "text": "¿Qué errores comunes tienen quienes no entienden la normalización?",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "Antes no entendía los bloqueos, pero ya está. ¿Qué es un savepoint?",
+  "declares": false,
+  "context_dependent": false
+ },
+ {
+  "text": "¿Para qué sirve el log WAL?",
+  "declares": false,
+  "context_dependent": false
+ }
+]

@@ -141,6 +141,9 @@ class Settings(WorkerSettings):
     # Topics of the PDF material and their ranking (change frequent-questions-and-topics). Needs the
     # setting above as well; used with fictitious data only until its open risks are closed.
     teacher_topics_enabled: bool = False
+    # Topics worth reviewing, from matches with a catalogue of expressions of difficulty (change
+    # learning-difficulty-signals). Experimental, needs both settings above, fictitious data only.
+    teacher_signals_enabled: bool = False
 
     @field_validator("cors_origins", mode="before")
     @classmethod

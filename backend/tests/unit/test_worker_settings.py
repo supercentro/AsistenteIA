@@ -54,6 +54,7 @@ API_ONLY = {
     "chat_rate_limit",
     "teacher_activity_enabled",
     "teacher_topics_enabled",
+    "teacher_signals_enabled",
 }
 
 

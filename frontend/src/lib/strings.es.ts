@@ -463,6 +463,41 @@ export const strings = {
       },
     },
   },
+  // Copy of change `learning-difficulty-signals`, approved by the owner on 2026-11-29.
+  signals: {
+    link: 'Ver temas para revisar',
+    title: 'Temas para revisar',
+    experimental:
+      'Función experimental. Las frases y las reglas que usa todavía no fueron revisadas por docentes.',
+    back: 'Volver a la asignatura',
+    loading: 'Cargando temas para revisar…',
+    rule: 'En «Preguntaron» figuran los estudiantes que preguntaron sobre el tema. En «Usaron esas frases», los que además escribieron al menos una vez una frase de una lista fija sobre no entender, no poder resolver algo o pedir otra explicación, por ejemplo «no entiendo», «no me sale» o «explicámelo más fácil». Cada estudiante cuenta una sola vez por tema.',
+    linking: (minutes: number) =>
+      `Una pregunta se vincula con un tema por las páginas que citó su respuesta. Si no nombra un asunto propio, como «no entendí», toma el tema de la pregunta anterior de la misma conversación, hecha hasta ${minutes} minutos antes.`,
+    caption: 'Temas en los que algunos estudiantes usaron esas frases',
+    topic: 'Tema y documento',
+    asked: 'Preguntaron',
+    withSignal: 'Usaron esas frases',
+    notEnough: 'No hay datos suficientes para mostrar temas.',
+    notEnoughNote: 'Esto no significa que no haya temas para repasar.',
+    noteHeading: 'Cómo leer esta información',
+    check:
+      'Son un punto de partida para conversar con la clase. No son evidencia de que los estudiantes no hayan entendido.',
+    explanations:
+      'También pueden deberse a una respuesta que no ayudó, a material que falta, a una semana de evaluación, a la forma de estudiar o a la manera de escribir. No todos los que tienen dudas lo dicen.',
+    limits: (minimumGroup: number) => [
+      'La lista es incompleta.',
+      `Un tema necesita al menos ${2 * minimumGroup} estudiantes que hayan preguntado: ${minimumGroup} que hayan usado esas frases y ${minimumGroup} que no.`,
+      'Por esa regla, puede no mostrarse un tema en el que casi todos las hayan usado.',
+      'El conteo puede omitir estudiantes y también incluir a quienes quisieron decir otra cosa, como una queja sobre la aplicación, o a quienes ya resolvieron su duda.',
+      'Algunas negaciones, como «no estoy perdido», no se cuentan. Otras sí pueden contarse por error, y a veces se puede descartar una frase que sí expresaba una duda.',
+      'En mensajes de más de 600 caracteres solo se leen el principio y el final.',
+      'Una misma pregunta puede contar en varios temas.',
+      'Solo se cuentan semanas completas y estudiantes inscriptos.',
+    ],
+    anonymity:
+      'Las cifras son agregadas, pero no son anónimas: en grupos pequeños, al comparar consultas de distintas semanas o con cuentas de estudiante creadas a propósito podría deducirse información sobre una persona.',
+  },
   activity: {
     link: 'Ver actividad',
     back: 'Volver a la asignatura',

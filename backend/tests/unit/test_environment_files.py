@@ -11,6 +11,7 @@ from urllib.parse import urlsplit
 
 import pytest
 
+from app.core.config import Settings
 from tests.db_support import BACKEND_DIR
 from tests.unit.test_deployment_files import REPO, example_assignments, git_ignores
 
@@ -156,3 +157,13 @@ def test_no_new_real_file_is_tracked_and_no_image_can_contain_one() -> None:
     for name in (".env.migrate", ".env.roles", ".env.test"):
         assert not (REPO / "backend" / name).is_relative_to(REPO / "frontend")
     assert Path(REPO / ".gitignore").read_text(encoding="utf-8").count(".env.*") >= 1
+
+
+def test_the_experimental_signals_are_off_in_the_examples_and_in_the_code() -> None:
+    """Change `learning-difficulty-signals`: nothing switches it on without a deliberate edit."""
+    backend = example_assignments(BACKEND_DIR / ".env.example")
+    frontend = example_assignments(REPO / "frontend" / ".env.example")
+
+    assert backend["TEACHER_SIGNALS_ENABLED"] == (True, "false")
+    assert frontend["VITE_TEACHER_SIGNALS_ENABLED"] == (True, "false")
+    assert Settings.model_fields["teacher_signals_enabled"].default is False

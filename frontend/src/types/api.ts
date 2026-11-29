@@ -27,6 +27,7 @@ export type ChatResponse = Omit<components['schemas']['ChatResponse'], 'sources'
 export type DocumentStatus = Document['status']
 export type ActivityResponse = components['schemas']['ActivityResponse']
 export type TopicRankingResponse = components['schemas']['TopicRankingResponse']
+export type LearningSignalsResponse = components['schemas']['LearningSignalsResponse']
 export type DocumentTopicsResponse = components['schemas']['DocumentTopicsResponse']
 export type DocumentTopicsUpdate = components['schemas']['DocumentTopicsUpdate']
 export type TokenResponse = components['schemas']['TokenResponse']

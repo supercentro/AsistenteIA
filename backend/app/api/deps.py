@@ -16,6 +16,7 @@ from app.models.user import User, UserRole
 from app.rag.embedder import Embedder
 from app.repositories.activity_repository import ActivityRepository
 from app.repositories.enrollment_repository import EnrollmentRepository
+from app.repositories.signal_repository import SignalRepository
 from app.repositories.subject_repository import SubjectRepository
 from app.repositories.topic_repository import TopicRepository
 from app.repositories.user_repository import UserRepository
@@ -23,6 +24,7 @@ from app.services.activity_service import ActivityService
 from app.services.auth_service import AuthService
 from app.services.consent_service import ConsentService
 from app.services.enrollment_service import EnrollmentService
+from app.services.signal_service import LearningSignalService
 from app.services.subject_service import SubjectService
 from app.services.topic_ranking_service import TopicRankingService
 from app.services.topic_service import DocumentTopicService
@@ -184,6 +186,15 @@ def require_teacher_topics(
     return teacher
 
 
+def require_teacher_signals(
+    teacher: Annotated[User, Depends(require_teacher_topics)], settings: AppSettings
+) -> User:
+    """As `require_teacher_topics`, with the switch of the learning signals also on."""
+    if not settings.teacher_signals_enabled:
+        raise NotFoundError("Resource not found")
+    return teacher
+
+
 def get_document_topic_service(db: DbSession) -> DocumentTopicService:
     return DocumentTopicService(TopicRepository(db))
 
@@ -233,6 +244,23 @@ def get_topic_ranking_service(
     db: Annotated[Session, Depends(get_topic_ranking_db)],
 ) -> TopicRankingService:
     return TopicRankingService(SubjectRepository(db), ActivityRepository(db), TopicRepository(db))
+
+
+def get_learning_signal_db(
+    request: Request,
+    teacher: Annotated[User, Depends(require_teacher_signals)],
+    request_db: DbSession,
+) -> Iterator[Session]:
+    """The snapshot of the activity read, opened only when the three switches are on."""
+    yield from get_activity_db(request, teacher, request_db)
+
+
+def get_learning_signal_service(
+    db: Annotated[Session, Depends(get_learning_signal_db)],
+) -> LearningSignalService:
+    return LearningSignalService(
+        SubjectRepository(db), ActivityRepository(db), TopicRepository(db), SignalRepository(db)
+    )
 
 
 def get_activity_service(db: Annotated[Session, Depends(get_activity_db)]) -> ActivityService:

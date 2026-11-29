@@ -5,6 +5,7 @@ interface ImportMetaEnv {
   /** Public build-time switch of the teacher activity page; any value but "true" keeps it off. */
   readonly VITE_TEACHER_ACTIVITY_ENABLED?: string
   readonly VITE_TEACHER_TOPICS_ENABLED?: string
+  readonly VITE_TEACHER_SIGNALS_ENABLED?: string
 }
 
 interface ImportMeta {

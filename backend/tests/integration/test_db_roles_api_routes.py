@@ -12,6 +12,7 @@ the worker role, and retrieved with `find_similar` under the application role.
 import uuid
 from collections.abc import Iterator
 from contextlib import contextmanager
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
 from fastapi.testclient import TestClient
@@ -40,6 +41,7 @@ from tests.pdf_support import pdf_with_pages
 from tests.service_support import built_service
 from tests.sql_support import insert_chunk as insert_chunk_row
 from tests.sql_support import insert_document as insert_document_row
+from tests.sql_support import run
 
 API = "/api/v1"
 CURRENT = "2026-10-v1"
@@ -85,6 +87,10 @@ SCENARIOS = {
         "GET",
         f"{API}/subjects/{{subject_id}}/activity/topics",
     ): "test_topics_are_written_read_and_ranked_under_the_app_role",
+    (
+        "GET",
+        f"{API}/subjects/{{subject_id}}/activity/signals",
+    ): "test_the_learning_signals_are_read_under_the_app_role_and_write_nothing",
     (
         "GET",
         f"{API}/subjects/{{subject_id}}/documents/{{document_id}}/topics",
@@ -518,6 +524,48 @@ def test_topics_are_written_read_and_ranked_under_the_app_role(
         deleted = client.delete(f"{API}/subjects/{subject}/documents/{document}", headers=headers)
         assert deleted.status_code == 204, deleted.text
         assert one(cluster, own_database, "SELECT count(*) FROM document_topic_sets") == 0
+
+
+def test_the_learning_signals_are_read_under_the_app_role_and_write_nothing(
+    cluster: Cluster, own_database: str
+) -> None:
+    switches = {
+        "teacher_activity_enabled": True,
+        "teacher_topics_enabled": True,
+        "teacher_signals_enabled": True,
+    }
+    with api(cluster, own_database, **switches) as client:
+        teacher, headers, _ = teacher_and_subject(cluster, own_database, client)
+        room = Classroom(cluster.admin(own_database), students=10, teacher=uuid.UUID(teacher.id))
+        subject, document = room.subject, room.document_a
+        created = client.put(
+            f"{API}/subjects/{subject}/documents/{document}/topics",
+            json={"revision": 0, "topics": [{"title": "Unit", "start_page": 1, "end_page": 1}]},
+            headers=headers,
+        )
+        assert created.status_code == 200, created.text
+        ended = datetime.now(UTC) - timedelta(days=14)  # inside an ended week
+        for index, student in enumerate(room.students):
+            room.turn(student, ended, "cited")
+            if index < 5:  # the helper writes a fixed question: five students declare instead
+                run(
+                    cluster.admin(own_database),
+                    "UPDATE messages SET content = 'no entiendo este contenido' "
+                    "WHERE role = 'user' AND conversation_id = :c",
+                    c=room.conversation(student),
+                )
+        before = [
+            one(cluster, own_database, f"SELECT count(*) FROM {table}") for table in ACTIVITY_TABLES
+        ]
+
+        response = client.get(f"{API}/subjects/{subject}/activity/signals", headers=headers)
+
+        assert response.status_code == 200, response.text
+        # not an empty answer: the role really read the question text
+        assert [t["students_with_signal"] for t in response.json()["topics"]] == [5]
+        assert before == [
+            one(cluster, own_database, f"SELECT count(*) FROM {table}") for table in ACTIVITY_TABLES
+        ]
 
 
 def test_the_teacher_activity_route_reads_under_the_app_role_and_writes_nothing(

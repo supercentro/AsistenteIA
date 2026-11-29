@@ -15,3 +15,11 @@ export function teacherActivityEnabled(): boolean {
 export function teacherTopicsEnabled(): boolean {
   return teacherActivityEnabled() && import.meta.env.VITE_TEACHER_TOPICS_ENABLED === 'true'
 }
+
+/**
+ * Switch of the experimental view of topics worth reviewing (change `learning-difficulty-signals`):
+ * needs the two above. Public and not a security control; `TEACHER_SIGNALS_ENABLED` decides.
+ */
+export function teacherSignalsEnabled(): boolean {
+  return teacherTopicsEnabled() && import.meta.env.VITE_TEACHER_SIGNALS_ENABLED === 'true'
+}
