@@ -1,0 +1,62 @@
+catalogue v3-draft
+
+== sentences, all n=270
+TP 53 FP 10 FN 76 TN 131 | positives 63 | precision 0.841 (95 % Wilson 0.73 to 0.91) | recall 0.411
+
+== sentences not marked ambiguous
+TP 52 FP 6 FN 55 TN 109 | positives 58 | precision 0.897 (95 % Wilson 0.79 to 0.95) | recall 0.486
+
+by kind: n | labelled yes | predicted yes | false positives | false negatives
+  ambiguous               30 |  15 |   1 |   1 |  15
+  asks_again              30 |  18 |   6 |   1 |  13
+  denies                  60 |   0 |   6 |   6 |   0
+  long                    10 |   6 |   5 |   0 |   1
+  negation_but_trouble    30 |  30 |  16 |   0 |  14
+  noise                   20 |   0 |   2 |   2 |   0
+  plain                   30 |   0 |   0 |   0 |   0
+  states                  60 |  60 |  27 |   0 |  33
+    FN asks_again ambiguous 'explicamelo como si tuviera 10 años'
+    FN asks_again ambiguous '¿Podrías explicarlo con otras palabras?'
+    FN asks_again  'de nuevo pero con un ejemplo, que así en abstracto no lo veo'
+    FN asks_again ambiguous 'mas simple'
+    FP asks_again ambiguous 'explicame de nuevo la 3FN que me la olvidé'
+    FN asks_again  'otra vez porfa que no cacé'
+    FN asks_again ambiguous 'en criollo?'
+    FN asks_again  'no se entiende así, reformulalo'
+    FN asks_again ambiguous 'explicalo distinto'
+    FN asks_again  'muy técnico eso, bajalo a tierra'
+    FN asks_again  'y si me lo explicas con un dibujito en texto? porque sino no lo veo'
+    FN asks_again  'va de nuevo, tercera vez que pregunto lo mismo: qué es un esquema conflicto serializable'
+    FN asks_again  'Más despacio por favor, fue demasiada información junta y me mareé'
+    FN asks_again ambiguous 'explicalo sin tantas palabras raras'
+    FP denies  'ni ahi estoy trabado, solo chequeo'
+    FP denies  'Antes de que pienses que no entendí: sí entendí. Solo pregunto la sintaxis.'
+    FP denies  'no entendí mal entonces: la 2FN exige dependencia total de la clave, ok'
+    FP denies  'yo no diría que no entiendo, más bien quiero repasar'
+    FP denies  'no vayas a creer que estoy perdido, cursé redes el año pasado'
+    FP denies ambiguous 'no entiendo de qué sirve preocuparse, si está facilísimo'
+    FN negation_but_trouble  'no estoy perdido en todo, pero con BCNF sí'
+    FN negation_but_trouble  'no no, sigo sin cazarlo'
+    FN negation_but_trouble  'no es que sea difícil el apunte, soy yo que no lo engancho'
+    FN negation_but_trouble  'No quiero otro ejemplo, quiero entender el porqué, que todavía se me escapa.'
+    FN negation_but_trouble  'ni con el ejemplo lo entendí'
+    FN negation_but_trouble  'no te voy a decir que entendí porque no'
+    FN negation_but_trouble  'No puedo decir que lo tenga claro.'
+    FN negation_but_trouble  'No estoy seguro de haber entendido nada de lo de ventanas deslizantes.'
+    FN negation_but_trouble  'tampoco entendi lo segundo'
+    FN negation_but_trouble  'no, la parte de claves bien. la de dependencias no la agarro'
+    FN negation_but_trouble  'nunca logro que me salga el cálculo de la máscara, no se que hago mal'
+    FN negation_but_trouble  'no está nada claro para mí'
+    FN negation_but_trouble  'No es mentira si te digo que me tiene mareado el aislamiento.'
+    FN negation_but_trouble  'no me alcanzó la explicación, sigo en la nebulosa'
+
+== conversations n=200 (student x topic x conversation)
+TP 39 FP 3 FN 44 TN 0 | positives 42 | precision 0.929 (95 % Wilson 0.81 to 0.98) | recall 0.470
+
+== same, without the 'silent' kind
+TP 39 FP 3 FN 24 TN 0 | positives 42 | precision 0.929 (95 % Wilson 0.81 to 0.98) | recall 0.619
+  denies   predicted   1 | false positives   1 | missed   0
+  silent   predicted   0 | false positives   0 | missed  20
+  states   predicted  41 | false positives   2 | missed  24
+
+PROTOCOL VERDICT (conversations): PASS

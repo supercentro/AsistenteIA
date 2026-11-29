@@ -1,0 +1,5 @@
+previous  sentences precision 0.771 recall 0.419 | denials counted 12 of 60
+corrected sentences precision 0.841 recall 0.411 | denials counted 6 of 60
+true cases the corrections lost: ['no estoy perdido en todo, pero con BCNF sí']
+true cases gained: []
+previous  conversations TP 39 FP 6 FN 44 precision 0.867 recall 0.470
