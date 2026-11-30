@@ -6,7 +6,12 @@ import { DEFAULT_HOME, RedirectIfAuthenticated } from './components/RedirectIfAu
 import { RequireAuth } from './components/RequireAuth'
 import { RequireConsent } from './components/RequireConsent'
 import { RequireRole } from './components/RequireRole'
-import { teacherActivityEnabled, teacherSignalsEnabled, teacherTopicsEnabled } from './lib/features'
+import {
+  teacherActivityEnabled,
+  teacherRecommendationsEnabled,
+  teacherSignalsEnabled,
+  teacherTopicsEnabled,
+} from './lib/features'
 import { strings } from './lib/strings.es'
 
 // Each area is its own chunk: a visitor does not download screens they cannot open.
@@ -20,6 +25,7 @@ const TeacherActivityPage = lazy(() => import('./pages/TeacherActivityPage'))
 const TeacherTopicsPage = lazy(() => import('./pages/TeacherTopicsPage'))
 const DocumentTopicsPage = lazy(() => import('./pages/DocumentTopicsPage'))
 const TeacherSignalsPage = lazy(() => import('./pages/TeacherSignalsPage'))
+const TeacherRecommendationsPage = lazy(() => import('./pages/TeacherRecommendationsPage'))
 const ChatPage = lazy(() => import('./pages/ChatPage'))
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
 
@@ -61,6 +67,12 @@ export default function App() {
                   <Route
                     path="/subjects/:subjectId/activity/signals"
                     element={<TeacherSignalsPage />}
+                  />
+                ) : null}
+                {teacherRecommendationsEnabled() ? (
+                  <Route
+                    path="/subjects/:subjectId/activity/recommendations"
+                    element={<TeacherRecommendationsPage />}
                   />
                 ) : null}
               </Route>
