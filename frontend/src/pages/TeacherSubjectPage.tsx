@@ -10,7 +10,11 @@ import { useEnrollments } from '../hooks/useEnrollments'
 import { useSession } from '../hooks/useSession'
 import { useSubject } from '../hooks/useSubject'
 import { ApiError, messageFor } from '../lib/apiError'
-import { teacherActivityEnabled, teacherSignalsEnabled } from '../lib/features'
+import {
+  teacherActivityEnabled,
+  teacherRecommendationsEnabled,
+  teacherSignalsEnabled,
+} from '../lib/features'
 import { strings } from '../lib/strings.es'
 import ForbiddenPage from './ForbiddenPage'
 
@@ -94,6 +98,14 @@ function SubjectContent({ subjectId }: { subjectId: string }) {
             to={`/subjects/${subjectId}/activity/signals`}
           >
             {strings.signals.link}
+          </Link>
+        ) : null}
+        {teacherRecommendationsEnabled() ? (
+          <Link
+            className="text-sm text-slate-900 underline"
+            to={`/subjects/${subjectId}/activity/recommendations`}
+          >
+            {strings.recommendations.link}
           </Link>
         ) : null}
       </header>

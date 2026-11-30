@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { teacherActivityEnabled } from './features'
+import { teacherActivityEnabled, teacherRecommendationsEnabled } from './features'
 
 describe('teacherActivityEnabled', () => {
   afterEach(() => {
@@ -20,5 +20,40 @@ describe('teacherActivityEnabled', () => {
     vi.stubEnv('VITE_TEACHER_ACTIVITY_ENABLED', 'true')
 
     expect(teacherActivityEnabled()).toBe(true)
+  })
+})
+
+describe('teacherRecommendationsEnabled', () => {
+  afterEach(() => {
+    vi.unstubAllEnvs()
+  })
+
+  function all(activity: string, topics: string, signals: string, view: string) {
+    vi.stubEnv('VITE_TEACHER_ACTIVITY_ENABLED', activity)
+    vi.stubEnv('VITE_TEACHER_TOPICS_ENABLED', topics)
+    vi.stubEnv('VITE_TEACHER_SIGNALS_ENABLED', signals)
+    vi.stubEnv('VITE_TEACHER_RECOMMENDATIONS_ENABLED', view)
+  }
+
+  it('is off when no variable is set', () => {
+    expect(teacherRecommendationsEnabled()).toBe(false)
+  })
+
+  it.each(['', 'false', 'TRUE', '1', 'yes', ' true'])('is off for %j', (value) => {
+    all('true', 'true', 'true', value)
+
+    expect(teacherRecommendationsEnabled()).toBe(false)
+  })
+
+  it('needs its own switch and the three it builds on', () => {
+    all('true', 'true', 'true', 'true')
+    expect(teacherRecommendationsEnabled()).toBe(true)
+
+    for (const off of [0, 1, 2]) {
+      const values: [string, string, string, string] = ['true', 'true', 'true', 'true']
+      values[off] = 'false'
+      all(...values)
+      expect(teacherRecommendationsEnabled()).toBe(false)
+    }
   })
 })

@@ -498,6 +498,40 @@ export const strings = {
     anonymity:
       'Las cifras son agregadas, pero no son anónimas: en grupos pequeños, al comparar consultas de distintas semanas o con cuentas de estudiante creadas a propósito podría deducirse información sobre una persona.',
   },
+  recommendations: {
+    link: 'Ver sugerencias para la clase',
+    title: 'Sugerencias para la clase',
+    loading: 'Cargando sugerencias…',
+    experimental: 'Función experimental. Estas sugerencias no fueron validadas por docentes.',
+    decision: 'Son ideas opcionales. Vos decidís si corresponde hacer algo.',
+    deepenHeading: 'Para profundizar (temas más consultados)',
+    interest: 'Que se consulte mucho muestra interés, no dificultad.',
+    deepenText: 'Podrías profundizar este tema.',
+    deepenEvidence: (answers: number) => `${answers} respuestas citaron material de este tema.`,
+    practiceInterest: (from: number, to: number) =>
+      from === to
+        ? `Idea de práctica, por interés: proponer una actividad de aplicación sobre la página ${from}.`
+        : `Idea de práctica, por interés: proponer una actividad de aplicación sobre las páginas ${from} a ${to}.`,
+    reinforceHeading: 'Para reforzar (posible dificultad, a verificar)',
+    counted:
+      'Se cuenta con una lista fija de expresiones: puede omitir estudiantes y también incluir a quienes quisieron decir otra cosa o ya resolvieron su duda. No es evidencia de que no hayan entendido.',
+    reinforceText: 'Conviene verificar este tema con la clase y, si hace falta, reforzarlo.',
+    reinforceEvidence: (asked: number, withSignal: number) =>
+      `De ${asked} estudiantes que preguntaron sobre este tema, ${withSignal} usaron al menos una vez una frase de no entender, de no poder resolver algo o de pedir otra explicación.`,
+    practiceDifficulty: (from: number, to: number) =>
+      from === to
+        ? `Idea de práctica, por posible dificultad: proponer un ejercicio breve sobre la página ${from} y revisarlo en clase.`
+        : `Idea de práctica, por posible dificultad: proponer un ejercicio breve sobre las páginas ${from} a ${to} y revisarlo en clase.`,
+    noReinforce:
+      'No hay datos suficientes para sugerir temas para reforzar. Esto no significa que no haya temas para repasar.',
+    absence: (minimum: number) =>
+      `Que un tema no aparezca en una lista no significa que se haya entendido. Para profundizar se muestran como máximo cinco temas. Para reforzar se necesitan al menos ${minimum} estudiantes que hayan usado esas frases y ${minimum} que no: puede no mostrarse un tema con pocos estudiantes o en el que casi todos las hayan usado.`,
+    changed: 'Los datos cambiaron entre las dos consultas. Volvé a intentar.',
+    limits:
+      'Las listas son incompletas: solo hay temas de documentos con temas, el ranking muestra hasta cinco y los grupos chicos no se muestran. Solo se cuentan semanas completas y estudiantes inscriptos. Las cifras pueden deberse a una evaluación cercana, a material que falta, a una respuesta que no ayudó o a la forma de preguntar.',
+    anonymity:
+      'Las cifras son agregadas, pero no son anónimas. Al combinarlas, al comparar consultas de distintas semanas o con cuentas de estudiante creadas a propósito podría deducirse información sobre una persona, sobre todo en grupos pequeños.',
+  },
   activity: {
     link: 'Ver actividad',
     back: 'Volver a la asignatura',

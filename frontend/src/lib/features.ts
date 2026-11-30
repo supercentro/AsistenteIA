@@ -23,3 +23,12 @@ export function teacherTopicsEnabled(): boolean {
 export function teacherSignalsEnabled(): boolean {
   return teacherTopicsEnabled() && import.meta.env.VITE_TEACHER_SIGNALS_ENABLED === 'true'
 }
+
+/**
+ * Switch of the suggestions to the teacher (change `teacher-pedagogical-recommendations`): needs
+ * the three above, because it is made from the ranking and the learning signals. Public and not a
+ * security control; the backend settings decide whether any figure is returned.
+ */
+export function teacherRecommendationsEnabled(): boolean {
+  return teacherSignalsEnabled() && import.meta.env.VITE_TEACHER_RECOMMENDATIONS_ENABLED === 'true'
+}

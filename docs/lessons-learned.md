@@ -602,3 +602,10 @@ Sources: `openspec/changes/archive/2026-10-27-project-scaffold/` and `.../2026-1
 - **Preventive measure:** when work moves between layers, measure it with extreme values of each column it now processes, not only of the one that motivated the change.
 - **Status:** implemented (figures and cases in `openspec/changes/learning-difficulty-signals/reports/2026-11-29-round-2-corrections.md`; risk TD-082).
 - **Evidence:** `openspec/changes/learning-difficulty-signals/reports/2026-11-29-step-11-adversarial-review.md`.
+
+### L62. A consistency check has to come from what can change, and test data from what the backend can produce
+
+- **What happened:** to combine two reads, the view compared only the window and the number of topics, and the design said that this caught a change of topics. A range edit between the reads passed it. The shared fixtures of the two reads described one topic with different pages, which no backend can produce, so no test noticed. Found by the independent review.
+- **Preventive measure:** before composing separate reads, list every write that can happen between them and what each changes in both responses; compare those values and write down what stays undetected. Give paired fixtures the invariants the backend guarantees. A "with or without" clause of a specification needs a test of the "without" case.
+- **Status:** implemented in `teacher-pedagogical-recommendations` (design D4; the shared fixtures of the other views are unchanged).
+- **Evidence:** `openspec/changes/teacher-pedagogical-recommendations/reports/2026-11-30-step-8-adversarial-review.md`.
