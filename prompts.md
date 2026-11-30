@@ -1055,3 +1055,60 @@ Correcciones de la IA reconocidas:
 ### 17.5 Riesgos residuales
 
 TD-062 sigue abierta: «citado» significa que la respuesta lleva un marcador válido, no que la fuente respalde la afirmación; el efecto con Gemini real no está medido (la línea base 3.3b de `rag-golden-set-evaluation` está pendiente y no se hicieron llamadas reales). TD-068 queda en observación. El bloque plegado de fuentes recuperadas no se probó con un lector de pantalla real. Una respuesta anterior al primer corte cuyo único marcador cubría todos los rangos se deriva como citada, con los mismos rangos mostrados.
+
+---
+
+## 18. Sugerencias pedagógicas para docentes (`teacher-pedagogical-recommendations`)
+
+**Herramientas:** Claude Code (Claude Sonnet 5.5, según la transcripción), OpenSpec y SpecBoot; revisión adversarial con un subagente independiente de contexto limpio.
+
+Las citas entre comillas son fragmentos textuales comprobados contra la transcripción de la sesión (se indica la línea y la hora UTC). El resto son resúmenes, no palabras del usuario.
+
+### 18.1 Prompts y decisiones del usuario
+
+**Prompt 1 — implementación (texto pegado por el usuario; transcripción, línea 136815, 2026-11-30 18:17; fragmento textual):**
+
+```
+implementar Feature 7 conforme a los artefactos OpenSpec validados, reutilizando exclusivamente los datos agregados de las Features 3 y 4
+```
+
+**Prompt 2 — textos finales y publicación (transcripción, línea 138367, 2026-11-30 20:10; mensaje textual):**
+
+```
+Apruebo los textos finales; hacé el commit y abrí el PR.
+```
+
+**Prompt 3 — fusión (transcripción, línea 138494, 2026-11-30 20:51; mensaje textual):**
+
+```
+mergeá el PR 41
+```
+
+**Decisiones del usuario (resumidas, no textuales):** exploración de solo lectura y luego planificación antes de implementar; composición en el navegador, determinista y de solo lectura, sin LLM, persistencia, puntajes ni perfiles individuales; interruptor propio apagado por defecto; fundamentos de frecuencia de consultas y de posible dificultad separados; sin ejercicios generados ni acciones sobre estudiantes; sin uso con estudiantes reales; archive y publicación del PR del archive.
+
+### 18.2 Correcciones, desviaciones y hallazgos
+
+1. La primera ronda de la revisión adversarial dio *FAIL* (ningún bloqueante, 4 mayores): la comparación entre las dos lecturas era débil y el diseño afirmaba lo contrario; los textos sobre anonimato y ausencia eran incompletos; y faltaban pruebas que fallaran para varios requisitos. Corregidos, la segunda ronda dio *PASS WITH GAPS* (ningún bloqueante ni mayor). Los hallazgos menores corregidos después de esa ronda (documentación y pruebas) no se volvieron a revisar.
+2. **Desviación del proceso TDD:** tres pruebas de componente (clave de caché compartida, caché conservada al salir y composición durante una lectura), un caso unitario de título vacío u hostil y la especificación de Playwright se escribieron después del código. Las pruebas y mutaciones posteriores aportaron evidencia sobre esas garantías, pero **no subsanan la desviación**: no hubo una ejecución en rojo previa. El caso del título vacío u hostil no tiene mutación propia.
+3. Las correcciones de la revisión sí tuvieron una ejecución en rojo antes del código. Dos comprobaciones (fin de la ventana y cantidad de temas) sobrevivieron a una primera ronda de mutaciones porque otra comparación ya las cubría en los datos de prueba; se aislaron los casos.
+
+### 18.3 Resultados de validación
+
+- Local, sobre la implementación: 811 pruebas de frontend aprobadas y 1 omitida (97,72 % de líneas); `tsc`, ESLint, Prettier, tipos de la API y build limpios; 41 pruebas de Playwright aprobadas y 9 omitidas; OpenSpec 31 de 31; 26 de 26 mutaciones detectadas.
+- Recorrido con curl y navegador sobre un entorno desechable con datos ficticios.
+- CI verde en el PR #41 y en `main` (`a07c804`).
+
+**Verificaciones omitidas o limitadas:**
+
+- `npm ci`, `npm audit` y los trabajos del backend no se ejecutaron localmente; los ejecutó el CI. `npm audit` no bloquea el CI, así que su verde no demuestra una auditoría sin hallazgos.
+- Las 9 pruebas de navegador que necesitan el backend real no se ejecutaron (el CI corre solo las simuladas).
+- En el recorrido manual no se aceptó el consentimiento con el estudiante; ese rol quedó cubierto por la prueba simulada y por la respuesta 403 de la API.
+- El revisor independiente no ejecutó Playwright ni un entorno completo; sus afirmaciones sobre el backend salen de leer el código.
+
+### 18.4 Riesgos residuales
+
+- **TD-083, abierta (ni mitigada ni aceptada):** las cifras son agregadas pero no anónimas, y los riesgos de inferencia de las dos fuentes se juntan en una pantalla.
+- Un cambio que no se vea en los datos comparados entre las dos lecturas (por ejemplo, solo de títulos) no se detecta: el contrato no tiene versión del material.
+- No hay validación pedagógica ni evaluación legal; la activación con estudiantes reales sigue bloqueada. El interruptor público no es un control de seguridad.
+- La observación del revisor de que «Que se consulte mucho muestra interés, no dificultad» afirma de más quedó abierta; el usuario mantuvo el texto.
+- Los cambios de las Features 3 (`frequent-questions-and-topics`) y 4 (`learning-difficulty-signals`) siguen sin archivar: sus specs no están en `openspec/specs`, aunque la de Feature 7 se apoya en ellas.
