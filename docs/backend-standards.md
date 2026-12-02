@@ -74,7 +74,7 @@ External providers (LLM, embeddings) are accessed through small interfaces (`LLM
 - MUST: JWT HS256 signed with `JWT_SECRET` (≥ 32 bytes, placeholders rejected in every environment), claims `sub`, `iat`, `exp`, `iss`, `aud` all required and validated, short expiry (default 60 min); `sub` = user id, `role` re-read from the database on every request (no role claim is issued or trusted).
 - MUST: role guards as dependencies (`require_teacher`, `require_student`). Ownership/enrolment is enforced by actor-scoped repository methods (`SubjectRepository.get_for_teacher`, `get_for_student`, `delete_for_teacher`, `EnrollmentRepository.list_for_teacher_subject`, ...) that take the acting user, so no unscoped read exists on request paths; services turn a missing result into the same 404 for "does not exist" and "not accessible" (`SubjectService`, `EnrollmentService`).
 - MUST: public registration creates only students; teacher accounts come from a seed/CLI command.
-- MUST: `/chat` requires recorded consent (`consent_accepted_at` not null).
+- MUST: `/chat` requires current consent: `consent_version` equals the configured policy version. A withdrawal empties `consent_version` and keeps `consent_accepted_at` as evidence, so `consent_accepted_at` alone must never decide it. The consent is read in the read phase, again right before the provider call, and under a shared lock of the user row when the turn is stored.
 
 ## 6. RAG Pipeline
 
@@ -160,6 +160,7 @@ The contract is `api-spec.yml` and the behaviour is specified in `openspec/chang
 ## 9. Privacy (GDPR) Implementation Rules
 
 - MUST: consent version + timestamp stored before first chat; privacy text names Gemini as a processor.
+- MUST: the person can withdraw the consent (`DELETE /users/me/consent`: the accepted version moves to `consent_withdrawn_version`, `consent_version` is emptied, `consent_withdrawn_at` is set and `consent_accepted_at` stays) and delete the account (`DELETE /users/me` with the current password, limited per account by `ACCOUNT_DELETE_RATE_LIMIT`). Both commit explicitly before answering and log only the account identifier, after the commit. A user is deleted only through `UserRepository.delete_by_id` (by primary key, with the id of the token), guarded by `tests/unit/test_user_delete_guard.py`.
 - MUST: deletion endpoints perform physical deletion (see cascades in `data-model.md`), covered by tests that assert rows are gone.
 - MUST: logs contain ids only, never message text.
 - SHOULD: document in the privacy text whether the Gemini tier used trains on submitted data (verify the current provider terms).

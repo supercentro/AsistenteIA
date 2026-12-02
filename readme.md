@@ -185,8 +185,8 @@ Esta combinación se eligió por ser gestionada (sin necesidad de administrar se
 - **Protección frente a prompt injection:** los documentos subidos y las preguntas se tratan como datos no confiables: el prompt delimita el contexto recuperado, instruye responder solo con él, el modelo no recibe herramientas y no se registran contenidos en logs.
 - **Protección de datos (GDPR):**
   - Minimización de datos: solo se almacena lo estrictamente necesario para el funcionamiento (identificador de usuario, mensajes de la conversación, asignatura asociada), sin datos sensibles adicionales.
-  - Consentimiento explícito: el usuario acepta el tratamiento de sus datos conversacionales en el primer login (aceptación de política de privacidad); se guarda la versión y la fecha de aceptación, y el chat se bloquea hasta aceptar. La política informa que los mensajes y fragmentos recuperados se envían a Gemini (encargado de tratamiento).
-  - Derecho al olvido: el estudiante puede eliminar una conversación, todo su historial o su cuenta desde la propia aplicación; el borrado es físico (funcionalidad ya listada en 1.2).
+  - Consentimiento explícito: el usuario acepta el tratamiento de sus datos conversacionales en el primer login (aceptación de política de privacidad); se guarda la versión y la fecha de aceptación, y el chat se bloquea hasta aceptar. El consentimiento puede retirarse en cualquier momento desde «Mi cuenta»: no borra datos y el chat queda bloqueado hasta aceptar de nuevo; se conservan la fecha de la aceptación anterior y la del retiro. La política informa que los mensajes y fragmentos recuperados se envían a Gemini (encargado de tratamiento).
+  - Derecho al olvido: el estudiante puede eliminar una conversación, todo su historial o su cuenta desde la propia aplicación (la cuenta se elimina confirmando la contraseña actual; un docente con asignaturas a su cargo no puede eliminarla); el borrado es físico (funcionalidad ya listada en 1.2). Las copias de seguridad y los registros técnicos no se modifican con el borrado.
   - Cifrado en tránsito: comunicación exclusivamente vía HTTPS entre frontend, backend y base de datos.
   - Cifrado en reposo: gestionado por el proveedor de base de datos (Supabase Postgres).
   - Retención: los datos conversacionales se conservan solo mientras la cuenta esté activa o hasta que el usuario solicite su borrado.
@@ -232,6 +232,8 @@ erDiagram
         string role "teacher | student"
         string consent_version "nullable"
         datetime consent_accepted_at "nullable"
+        string consent_withdrawn_version "nullable"
+        datetime consent_withdrawn_at "nullable"
         datetime created_at
     }
 
@@ -302,7 +304,7 @@ erDiagram
 ### **3.2. Descripción de entidades principales:**
 
 - **User**: docentes y estudiantes.
-  - `id` (PK, uuid), `name` (not null), `email` (unique, not null), `password_hash` (argon2, not null), `role` (enum `teacher` | `student`, not null), `consent_version` y `consent_accepted_at` (evidencia de aceptación de la política de privacidad, nullable hasta aceptar), `created_at`.
+  - `id` (PK, uuid), `name` (not null), `email` (unique, not null), `password_hash` (argon2, not null), `role` (enum `teacher` | `student`, not null), `consent_version` y `consent_accepted_at` (evidencia de aceptación de la política de privacidad, nullable hasta aceptar), `consent_withdrawn_version` y `consent_withdrawn_at` (evidencia del último retiro, nullable), `created_at`.
   - El registro público crea solo estudiantes; las cuentas de docente se crean por seed/CLI para evitar auto-asignación de rol.
 
 - **Subject** (asignatura): creada por un docente.
@@ -517,7 +519,7 @@ paths:
           description: Conversación no encontrada o no pertenece al usuario autenticado
 ```
 
-Para no revelar la existencia de conversaciones de otros usuarios, el acceso a una conversación ajena responde 404 (no 403). El borrado de todo el historial (`DELETE /users/me/conversations`) y de la cuenta (`DELETE /users/me`) están en `docs/api-spec.yml`.
+Para no revelar la existencia de conversaciones de otros usuarios, el acceso a una conversación ajena responde 404 (no 403). El borrado de todo el historial (`DELETE /users/me/conversations`), el retiro del consentimiento (`DELETE /users/me/consent`) y la eliminación de la cuenta (`DELETE /users/me`, con la contraseña actual en el cuerpo) están en `docs/api-spec.yml`.
 
 ---
 
