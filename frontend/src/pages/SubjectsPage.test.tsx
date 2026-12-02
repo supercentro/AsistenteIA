@@ -121,6 +121,7 @@ describe('SubjectsPage - content', () => {
     expect(buttons).toEqual([strings.nav.signOut, strings.chat.history.action])
     expect(screen.getAllByRole('link').map((link) => link.textContent)).toEqual([
       strings.nav.subjects,
+      strings.nav.account,
       strings.chat.openChat('Algebra'),
     ])
     expect(screen.queryByRole('textbox')).not.toBeInTheDocument()
@@ -144,8 +145,12 @@ describe('SubjectsPage - content', () => {
     const buttons = screen.getAllByRole('button').map((button) => button.textContent)
     expect(buttons).toEqual([strings.nav.signOut, strings.subjects.create.submit])
     const links = screen.getAllByRole('link')
-    expect(links.map((link) => link.textContent)).toEqual([strings.nav.subjects, 'Algebra'])
-    expect(links[1]).toHaveAttribute('href', `/subjects/${subject().id}`)
+    expect(links.map((link) => link.textContent)).toEqual([
+      strings.nav.subjects,
+      strings.nav.account,
+      'Algebra',
+    ])
+    expect(links[2]).toHaveAttribute('href', `/subjects/${subject().id}`)
   })
 
   it('uses a cache key per user', async () => {
@@ -172,8 +177,11 @@ describe('Application shell', () => {
 
     expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent(title)
     const nav = screen.getByRole('navigation', { name: strings.nav.label })
-    expect(within(nav).getAllByRole('link')).toHaveLength(1)
-    expect(within(nav).getByRole('link', { name: strings.nav.subjects })).toBeInTheDocument()
+    expect(
+      within(nav)
+        .getAllByRole('link')
+        .map((link) => link.textContent),
+    ).toEqual([strings.nav.subjects, strings.nav.account])
     expect(screen.getByText(strings.nav.signedInAs(user.name ?? ''))).toBeInTheDocument()
     expect(screen.getByRole('banner')).toHaveTextContent(strings.app.name)
   })

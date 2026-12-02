@@ -97,8 +97,11 @@ def get_auth_service(
     return AuthService(users, passwords, request.app.state.settings)
 
 
-def get_consent_service(settings: AppSettings) -> ConsentService:
-    return ConsentService(settings)
+def get_consent_service(
+    settings: AppSettings,
+    users: Annotated[UserRepository, Depends(get_user_repository)],
+) -> ConsentService:
+    return ConsentService(settings, users)
 
 
 def _client_key(request: Request) -> str:

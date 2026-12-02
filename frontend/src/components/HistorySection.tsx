@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useDeleteHistory } from '../hooks/useDeleteHistory'
 import { ApiError, messageFor } from '../lib/apiError'
+import { outcomeUnknown } from '../lib/outcome'
 import { strings } from '../lib/strings.es'
 import { Alert } from './Alert'
 import { ConfirmPanel } from './ConfirmPanel'
@@ -35,7 +36,11 @@ export function HistorySection({ userId }: HistorySectionProps) {
       </h2>
       {showError ? (
         <Alert variant="error">
-          {error instanceof ApiError ? messageFor(error) : strings.errors.unknown}
+          {outcomeUnknown(error)
+            ? text.unknownOutcome
+            : error instanceof ApiError
+              ? messageFor(error)
+              : strings.errors.unknown}
         </Alert>
       ) : null}
       {done ? <Alert variant="success">{text.done}</Alert> : null}

@@ -17,3 +17,4 @@ class UserResponse(BaseModel):
     role: UserRole
     consent_version: str | None
     consent_accepted_at: datetime | None
+    consent_withdrawn_at: datetime | None

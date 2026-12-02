@@ -67,6 +67,8 @@ describe('keyboard use', () => {
     await user.tab()
     expect(screen.getByRole('link', { name: strings.nav.subjects })).toHaveFocus()
     await user.tab()
+    expect(screen.getByRole('link', { name: strings.nav.account })).toHaveFocus()
+    await user.tab()
     expect(screen.getByRole('button', { name: strings.nav.signOut })).toHaveFocus()
     await user.keyboard('{Enter}')
 

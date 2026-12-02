@@ -19,6 +19,12 @@ export function AppShell() {
             >
               {strings.nav.subjects}
             </NavLink>
+            <NavLink
+              to="/account"
+              className="rounded px-2 py-1 text-sm font-medium text-slate-700 underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 aria-[current=page]:text-slate-900 aria-[current=page]:underline"
+            >
+              {strings.nav.account}
+            </NavLink>
           </nav>
           <div className="flex items-center gap-3">
             {user ? (

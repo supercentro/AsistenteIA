@@ -25,6 +25,7 @@ export const student: User = {
   role: 'student',
   consent_version: POLICY_VERSION,
   consent_accepted_at: '2026-11-17T10:00:00Z',
+  consent_withdrawn_at: null,
 }
 
 /** A student who never accepted the privacy policy. */
@@ -32,6 +33,7 @@ export const unconsentedStudent: User = {
   ...student,
   consent_version: null,
   consent_accepted_at: null,
+  consent_withdrawn_at: null,
 }
 
 export const teacher: User = {
@@ -41,6 +43,7 @@ export const teacher: User = {
   role: 'teacher',
   consent_version: null,
   consent_accepted_at: null,
+  consent_withdrawn_at: null,
 }
 
 export function subject(overrides: Partial<Subject> = {}): Subject {

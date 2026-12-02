@@ -72,6 +72,7 @@ def _build_service(
     user = MagicMock()
     user.consent_version = consent_version
     mock_user_repo.get_by_id.return_value = user
+    mock_user_repo.lock_for_consent_read.return_value = user  # what the persist phase reads
 
     mock_enrollment_repo = MagicMock()
     mock_enrollment_repo.is_enrolled.return_value = is_enrolled
@@ -509,7 +510,7 @@ def test_persist_rejects_a_conversation_deleted_during_generation() -> None:
 
 def test_persist_rejects_a_user_deleted_during_generation() -> None:
     service, mocks, context = _prepared()
-    mocks["user_repo"].get_by_id.return_value = None
+    mocks["user_repo"].lock_for_consent_read.return_value = None
 
     with pytest.raises(UnauthorizedError):
         service.persist(context, "answer")
@@ -604,7 +605,7 @@ def test_persist_takes_the_enrollment_lock_first_and_exactly_once() -> None:
         return True
 
     mocks["enrollment_repo"].lock_student_subject.side_effect = locked
-    mocks["user_repo"].get_by_id.side_effect = consent
+    mocks["user_repo"].lock_for_consent_read.side_effect = consent
     mocks["enrollment_repo"].is_enrolled.side_effect = enrolled
 
     service.persist(context, "answer")

@@ -13,6 +13,7 @@ export const studentUser: User = {
   role: 'student',
   consent_version: PRIVACY_POLICY_VERSION,
   consent_accepted_at: '2026-11-17T10:00:00Z',
+  consent_withdrawn_at: null,
 }
 
 /** A student who never accepted the privacy policy. */
@@ -20,6 +21,7 @@ export const unconsentedStudent: User = {
   ...studentUser,
   consent_version: null,
   consent_accepted_at: null,
+  consent_withdrawn_at: null,
 }
 
 /** A student whose accepted version is not the current one. */
@@ -27,6 +29,7 @@ export const outdatedStudent: User = {
   ...studentUser,
   consent_version: '2025-01-v0',
   consent_accepted_at: '2025-01-10T10:00:00Z',
+  consent_withdrawn_at: null,
 }
 
 export const teacherUser: User = {
@@ -36,6 +39,7 @@ export const teacherUser: User = {
   role: 'teacher',
   consent_version: '2026-10-v1',
   consent_accepted_at: '2026-10-28T10:00:00Z',
+  consent_withdrawn_at: null,
 }
 
 export const TOKEN_VALUE = 'eyJhbGciOiJIUzI1NiJ9.test-secret-payload.test-secret-signature'

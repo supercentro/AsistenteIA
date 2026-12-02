@@ -27,6 +27,7 @@ const DocumentTopicsPage = lazy(() => import('./pages/DocumentTopicsPage'))
 const TeacherSignalsPage = lazy(() => import('./pages/TeacherSignalsPage'))
 const TeacherRecommendationsPage = lazy(() => import('./pages/TeacherRecommendationsPage'))
 const ChatPage = lazy(() => import('./pages/ChatPage'))
+const AccountPage = lazy(() => import('./pages/AccountPage'))
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
 
 export default function App() {
@@ -41,6 +42,12 @@ export default function App() {
         <Route element={<RequireAuth />}>
           <Route path="/" element={<Navigate to={DEFAULT_HOME} replace />} />
           <Route path="/consent" element={<ConsentPage />} />
+          {/* Outside the consent gate: a held student may withdraw or delete from here. */}
+          <Route element={<AppShell />}>
+            <Route element={<RequireRole roles={['student', 'teacher']} />}>
+              <Route path="/account" element={<AccountPage />} />
+            </Route>
+          </Route>
           <Route element={<RequireConsent />}>
             <Route element={<AppShell />}>
               <Route element={<RequireRole roles={['student', 'teacher']} />}>

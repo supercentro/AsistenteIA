@@ -36,6 +36,7 @@ def test_register_creates_a_student_with_lowercase_email(client: TestClient, cle
     assert body["role"] == "student"
     assert body["consent_version"] is None
     assert body["consent_accepted_at"] is None
+    assert body["consent_withdrawn_at"] is None
     assert set(body) == {
         "id",
         "name",
@@ -43,6 +44,7 @@ def test_register_creates_a_student_with_lowercase_email(client: TestClient, cle
         "role",
         "consent_version",
         "consent_accepted_at",
+        "consent_withdrawn_at",
     }
     assert rows(clean_db, "SELECT count(*) FROM users") == [(1,)]
 

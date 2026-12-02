@@ -55,6 +55,7 @@ describe('Consent gate - students are held until consent is current', () => {
   })
 
   it('shows the changed-policy notice to a student with an outdated version', async () => {
+    server.use(handlers.me(outdatedStudent))
     renderApp({ route: '/subjects', session: { user: outdatedStudent } })
 
     expect(await screen.findByText(strings.consent.changed)).toBeVisible()
@@ -111,6 +112,7 @@ describe('Consent gate - the policy changes during the session', () => {
       http.get(`${API}/subjects`, () =>
         HttpResponse.json(errorBody('CONSENT_REQUIRED'), { status: 403 }),
       ),
+      handlers.me(outdatedStudent),
     )
     const { currentLocation } = renderApp({ route: '/subjects', session: { user: studentUser } })
 

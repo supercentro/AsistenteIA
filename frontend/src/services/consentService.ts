@@ -9,4 +9,10 @@ export const consentService = {
     })
     return data
   },
+
+  /** Withdraws the caller's consent; deletes nothing. The API answers with the updated profile. */
+  async withdraw(): Promise<User> {
+    const { data } = await apiClient.delete<User>('/users/me/consent')
+    return data
+  },
 }

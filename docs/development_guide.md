@@ -76,6 +76,24 @@ The experimental suggestions for the teacher (change `teacher-pedagogical-recomm
 
 > **Migration `0009` and a mounted working tree:** the Compose services mount `backend/app` and `docker compose up` runs `migrate`. Starting this code against an existing volume applies `0009` to it, and a worker that restarts with this code against a database without `0009` fails the ingestion of every PDF that has bookmark topics. Until applying it to a database is authorised, run it in disposable containers, or from a separate git worktree that no running container mounts.
 
+> **Migration `0010` and a mounted working tree:** this code reads two new columns of `users` on every authenticated request, so running it against a database without `0010` breaks sign-in for everybody. A mounted checkout that switches to it must apply the migration first (it has **not** been applied to any persistent database; that needs its own authorisation and a verified backup).
+
+#### Consent withdrawal: rolling back and restoring (change `personal-data-erasure`)
+
+A withdrawal empties `users.consent_version` and keeps the version in `consent_withdrawn_version`, so the release before `0010` also refuses a withdrawn user (verified on a disposable cluster: that release signed the user in, showed no accepted version and answered the chat 403 `CONSENT_REQUIRED`).
+
+- **Reverting only the code** needs no data step, but at `0010` the earlier release's `db-migrate` fails (`CommandError`, it does not know the revision) and its `db-verify` reports the extra column privileges of the new columns. Because `backend` waits for `migrate` to succeed, a plain `docker compose up` of that release would not start the API (inferred from `docker-compose.yml`, not run with Compose).
+- **Returning to the earlier schema**, in this order: stop `backend` and `worker`; export the withdrawal evidence if it must be kept (`SELECT id, consent_withdrawn_at, consent_withdrawn_version, consent_accepted_at FROM users WHERE consent_withdrawn_at IS NOT NULL`, into a restricted location with a stated retention); run `db-migrate --downgrade 0009` **with the new code**; only then switch to the earlier code and run its `db-migrate`. The downgrade drops the two columns and nothing else: withdrawn users stay without an accepted version. After a later upgrade they are shown the "policy changed" wording.
+- **After restoring a backup**, withdrawals made after the backup are lost and those users count as consenting again. Apply them again from the application log lines `consent withdrawn id=<uuid>` written since the backup, unless a later `consent recorded` line exists for the same account (both lines are written only after the commit). For each one, as the migrator or the administrator, with the time of the log line:
+
+  ```sql
+  UPDATE users
+     SET consent_withdrawn_version = consent_version, consent_version = NULL, consent_withdrawn_at = '<time of the log line>'
+   WHERE id = '<uuid>' AND consent_version IS NOT NULL;
+  ```
+
+  This is possible only while those logs exist (container logs are lost when the container is recreated). The statement has not been rehearsed on a restored backup.
+
 > **Local databases created before migration `0002` was final:** the migration gained the `ck_users_email_ascii` check before being merged; run `docker compose exec backend alembic downgrade -1 && docker compose exec backend alembic upgrade head` (it drops the `users` table, so only for development data).
 
 > **Upgrading an existing checkout:** the backend now refuses to start without a valid `JWT_SECRET`. Add one to your local `backend/.env` (never commit it) and run `alembic upgrade head`.

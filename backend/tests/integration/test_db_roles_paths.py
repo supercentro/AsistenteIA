@@ -190,6 +190,16 @@ UNGRANTED = [
         "VALUES ('c', 'c2@example.com', 'h', now())",
     ),
     (
+        "app",
+        "INSERT INTO users (name, email, password_hash, consent_withdrawn_at) "
+        "VALUES ('c', 'c4@example.com', 'h', now())",
+    ),
+    (
+        "app",
+        "INSERT INTO users (name, email, password_hash, consent_withdrawn_version) "
+        "VALUES ('c', 'c5@example.com', 'h', '2026-10-v1')",
+    ),
+    (
         "cli",
         "INSERT INTO users (name, email, password_hash, role, consent_version) "
         "VALUES ('c', 'c3@example.com', 'h', 'teacher', '2026-10-v1')",

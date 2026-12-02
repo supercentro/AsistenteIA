@@ -78,6 +78,7 @@ describe('ConsentPage - explicit and recorded consent', () => {
   })
 
   it('shows the changed-policy notice to a student with an outdated version', async () => {
+    server.use(handlers.me(outdatedStudent))
     renderApp({ route: '/consent', session: { user: outdatedStudent } })
     expect(await screen.findByText(strings.consent.changed)).toBeVisible()
   })

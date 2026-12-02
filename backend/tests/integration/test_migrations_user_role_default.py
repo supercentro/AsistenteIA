@@ -16,15 +16,16 @@ def role_default(url: str) -> str | None:
     return columns(url, "users")["role"][2]
 
 
-def test_0006_follows_0005_and_0009_is_the_head() -> None:
+def test_0006_follows_0005_and_0010_is_the_head() -> None:
     script = ScriptDirectory.from_config(alembic_config("postgresql+psycopg://x/y_test"))
 
-    assert script.get_heads() == ["0009"]
+    assert script.get_heads() == ["0010"]
     for revision_id, parent in (
         ("0006", "0005"),
         ("0007", "0006"),
         ("0008", "0007"),
         ("0009", "0008"),
+        ("0010", "0009"),
     ):
         revision = script.get_revision(revision_id)
         assert revision is not None

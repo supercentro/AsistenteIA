@@ -32,6 +32,8 @@ erDiagram
         enum role "teacher | student"
         string consent_version "nullable until accepted"
         timestamptz consent_accepted_at "nullable"
+        timestamptz consent_withdrawn_at "nullable"
+        string consent_withdrawn_version "nullable"
         timestamptz created_at
     }
     SUBJECTS {
@@ -124,9 +126,10 @@ erDiagram
 ### users
 - `id` uuid PK (default `gen_random_uuid()`); `name` varchar(100) not null; `email` varchar(255) unique not null (ASCII only and stored lowercase, enforced by check constraints `ck_users_email_lowercase`: `email = lower(email)` and `ck_users_email_ascii`: `octet_length(email) = char_length(email)`; internationalised domains are stored in punycode); `password_hash` text not null (Argon2id); `role` PostgreSQL enum type `user_role` (`teacher`, `student`) not null, with the server default `'student'` (migration `0006`).
 - `consent_version` varchar(20) and `consent_accepted_at` timestamptz: evidence of the privacy-policy acceptance; only the latest acceptance is stored (re-acceptance overwrites both). The recorded version must equal the currently configured policy version (`PRIVACY_POLICY_VERSION`). The API must refuse chat usage until consent for the current version is recorded (enforced by the chat change).
+- `consent_withdrawn_at` timestamptz and `consent_withdrawn_version` varchar(20), both nullable (migration `0010`, change `personal-data-erasure`): a withdrawal moves the accepted version into `consent_withdrawn_version`, empties `consent_version` and sets the time; `consent_accepted_at` stays. A new acceptance empties both columns, so only the latest cycle is kept. Valid consent is decided by `consent_version` alone, never by `consent_accepted_at` (which survives a withdrawal) nor by the withdrawal columns, which is why code that predates the migration also refuses a withdrawn user. `consent_withdrawn_version` is stored evidence and is not returned by the API. The downgrade drops both columns and nothing else.
 - Teacher accounts are created only by the `python -m app.cli create-teacher` and `seed` commands (public registration creates students), so a role can never be self-assigned. This is also enforced by the database (change `database-least-privilege`, option A of DD-9): the registration code does not name `role`, PostgreSQL supplies `student`, and the application role has no `INSERT` or `UPDATE` privilege on `users.role`; the commands run under a separate CLI role (`asistente_cli`, credential in `backend/.env.cli`) that the API never holds.
 - Validation: email format and ASCII-only characters (look-alike Unicode addresses cannot become separate accounts); password length 10-128 (validated at the API layer, never stored; passwords are not Unicode-normalized).
-- Created by migration `0002` (downgrade drops the table, then the `user_role` type). Migration `0006` adds the default `'student'` to `role` (its downgrade drops only the default; no row changes). `consent_version` and `consent_accepted_at` are declared `FetchedValue()` in the model (no DDL, no migration): the code never sets them on insert, so the ORM leaves them out of the `INSERT`; the application and CLI roles have no `INSERT` privilege on them, and the consent endpoint `UPDATE`s them.
+- Created by migration `0002` (downgrade drops the table, then the `user_role` type). Migration `0006` adds the default `'student'` to `role` (its downgrade drops only the default; no row changes). The four consent columns are declared `FetchedValue()` in the model (no DDL for that declaration): the code never sets them on insert, so the ORM leaves them out of the `INSERT`; the application and CLI roles have no `INSERT` privilege on them, and the consent endpoints `UPDATE` them. Both consent writes re-read the row locked `FOR NO KEY UPDATE`; storing a chat turn reads it `FOR SHARE`.
 
 ### subjects
 - `teacher_id` FK → users (must have role `teacher`, enforced in the service layer), `ON DELETE RESTRICT`. Unique `(teacher_id, name)`; names are compared exactly (case-sensitive) after trimming.
@@ -253,7 +256,7 @@ Column lists are exact; `SELECT *` means every column of the table. A blank cell
 
 | Table | `asistente_app` (API) | `asistente_worker` | `asistente_cli` |
 |---|---|---|---|
-| `users` | SELECT *; INSERT (`name`, `email`, `password_hash`); UPDATE (`consent_version`, `consent_accepted_at`) | | SELECT *; INSERT (`name`, `email`, `password_hash`, `role`) |
+| `users` | SELECT *; INSERT (`name`, `email`, `password_hash`); UPDATE (`consent_version`, `consent_accepted_at`, `consent_withdrawn_at`, `consent_withdrawn_version`) | | SELECT *; INSERT (`name`, `email`, `password_hash`, `role`) |
 | `subjects` | SELECT *; INSERT (`name`, `description`, `teacher_id`); UPDATE (`description`, which also carries the row lock of `SELECT ... FOR UPDATE`, and `last_unenrolment_at`, written only by the removal of an enrolment); DELETE | | |
 | `enrollments` | SELECT *; INSERT (`subject_id`, `student_id`); DELETE | | |
 | `documents` | SELECT *; INSERT (`subject_id`, `filename`, `content_type`, `size_bytes`, `status`); DELETE | SELECT (`id`, `subject_id`, `filename`, `content_type`, `status`); UPDATE (`status`, `chunks_count`, `error_code`, `error_message`) | |

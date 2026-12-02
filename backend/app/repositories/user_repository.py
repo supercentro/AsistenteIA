@@ -30,5 +30,24 @@ class UserRepository:
     def get_by_id(self, user_id: uuid.UUID) -> User | None:
         return self._session.get(User, user_id)
 
+    def lock_for_consent_write(self, user_id: uuid.UUID) -> User | None:
+        """Re-read the row locked until the transaction ends, replacing what was already loaded.
+
+        `FOR NO KEY UPDATE`: two consent writes of one account wait for each other and for a chat
+        turn being stored, without blocking inserts that only reference the user.
+        """
+        statement = select(User).where(User.id == user_id).with_for_update(key_share=True)
+        return self._session.execute(
+            statement.execution_options(populate_existing=True)
+        ).scalar_one_or_none()
+
+    def lock_for_consent_read(self, user_id: uuid.UUID) -> User | None:
+        """Re-read the row with a shared lock: no consent write can commit before this
+        transaction ends."""
+        statement = select(User).where(User.id == user_id).with_for_update(read=True)
+        return self._session.execute(
+            statement.execution_options(populate_existing=True)
+        ).scalar_one_or_none()
+
     def get_by_email(self, email: str) -> User | None:
         return self._session.execute(select(User).where(User.email == email)).scalar_one_or_none()

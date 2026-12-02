@@ -303,7 +303,38 @@ export interface paths {
                 503: components["responses"]["ServiceUnavailable"];
             };
         };
-        delete?: never;
+        /**
+         * Withdraw the consent to the privacy policy
+         * @description Acts only on the account of the token. The accepted version is moved aside (kept as stored
+         *     evidence, not returned), `consent_version` becomes null, `consent_withdrawn_at` is set and
+         *     `consent_accepted_at` is kept. Nothing is deleted. From then on the chat answers 403
+         *     `CONSENT_REQUIRED`; a turn in flight is not stored. Without an accepted version nothing
+         *     changes and the answer is still 200. What was already sent to the model provider is not
+         *     recalled. Accepting again uses `POST /users/me/consent`.
+         */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The updated profile */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["User"];
+                    };
+                };
+                401: components["responses"]["Unauthorized"];
+                500: components["responses"]["InternalError"];
+                503: components["responses"]["ServiceUnavailable"];
+            };
+        };
         options?: never;
         head?: never;
         patch?: never;
@@ -1436,9 +1467,18 @@ export interface components {
             email: string;
             /** @enum {string} */
             role: "teacher" | "student";
+            /** @description Accepted policy version; null before accepting and after a withdrawal */
             consent_version: string | null;
-            /** Format: date-time */
+            /**
+             * Format: date-time
+             * @description Time of the latest acceptance; kept after a withdrawal
+             */
             consent_accepted_at: string | null;
+            /**
+             * Format: date-time
+             * @description Time of the latest withdrawal; cleared by a new acceptance. Consent is valid only if consent_version is the current one
+             */
+            consent_withdrawn_at: string | null;
         };
         SubjectCreate: {
             /** @description Trimmed single-line text without control or direction characters; unique per teacher (case-sensitive) */

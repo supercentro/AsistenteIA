@@ -24,6 +24,7 @@ describe('useSession', () => {
         role: 'teacher',
         consent_version: null,
         consent_accepted_at: null,
+        consent_withdrawn_at: null,
       }),
     )
     expect(result.current.status).toBe('authenticated')

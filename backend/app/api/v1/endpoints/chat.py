@@ -42,6 +42,25 @@ def _read_phase(
         db.close()
 
 
+def _consent_phase(
+    factory: sessionmaker[Session],
+    settings: Settings,
+    embedder: Embedder,
+    llm: LLMService,
+    student_id: uuid.UUID,
+) -> None:
+    """Consent again, in a session of its own that is closed before the provider is called."""
+    from app.api.chat_deps import build_rag_service
+
+    session = factory()
+    try:
+        build_rag_service(
+            db=session, settings=settings, embedder=embedder, llm=llm
+        ).check_consent_before_generation(student_id)
+    finally:
+        session.close()
+
+
 def _persist_phase(
     factory: sessionmaker[Session],
     settings: Settings,
@@ -81,6 +100,15 @@ async def ask_question(
 
     service = build_rag_service(db=db, settings=settings, embedder=embedder)
     context = await run_in_threadpool(_read_phase, service, db, student.id, body)
+    if context.chunks:  # without material the provider is never called
+        await run_in_threadpool(
+            _consent_phase,
+            request.app.state.session_factory,
+            settings,
+            embedder,
+            service.llm,
+            context.student_id,
+        )
     answer_text = await service.generate(context)  # no database session is open here
     result = await run_in_threadpool(
         _persist_phase,
