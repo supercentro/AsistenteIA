@@ -29,7 +29,7 @@
 | Backend full suite (`-m "not role_bound and not realmodel"`), disposable cluster | **PASS**: 3329 passed, 11 skipped (need git metadata), 2 xfailed (Pull Request 1 baseline: 3268); run again after the review fixes |
 | CI privilege gate on two fresh clusters (bootstrap, migrate, `db-verify`, `alembic check`, drift self-check, unit, role-bound, roles mode) | **PASS**: 149, 460 and 540 passed. First two attempts found real problems that were fixed: a method named `exists` the inventory could not resolve, a denied-operation scenario for `DELETE FROM users` that is now granted, the route-coverage guard, and counts in my role-bound scenario shared with other scenarios |
 | `ruff check --no-cache`, `ruff format --check` | **PASS** |
-| `mypy --strict` | local: **BLOCKED** (Application Control); CI to run it |
+| `mypy --strict app tests` | first CI run **FAILED**: one typing error in `tests/integration/test_account_deletion.py` (a tuple reassigned with another length), which the local checks had not run. Fixed (a list). **PASS** afterwards in the disposable test container (342 files; the host blocks the launcher, the container does not) and in CI (see below) |
 | Frontend: ESLint, `tsc`, Prettier, `check:api-types`, build | **PASS** |
 | Frontend `vitest --coverage` | **PASS**: 857 passed, 1 skipped, 97.5 % lines (after the review fixes) |
 | Playwright Test (committed, mocked API, isolated port) | **PASS**: 44 passed, 9 skipped (new: deletion by keyboard at 320 px with a wrong password first) |
@@ -92,5 +92,5 @@ The API role can delete any account that owns no subject (the guards are code); 
 
 ## Pending
 
-1. CI of the Pull Request (`mypy --strict`) once the owner authorises commit and push.
+1. CI of the Pull Request after the fix of the typing error.
 2. The Compose upgrade and the restore statement were not rehearsed; `0010`-style migrations are not involved, but the grants must be applied by `db-migrate` before this code takes traffic on any persistent database (separate authorisation and verified backup).

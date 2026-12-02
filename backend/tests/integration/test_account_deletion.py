@@ -80,8 +80,16 @@ def add_conversation(
 
 
 def tables(url: str) -> dict[str, int]:
-    names = ("users", "subjects", "enrollments", "documents", "document_chunks")
-    names += ("conversations", "messages", "message_sources")
+    names = [
+        "users",
+        "subjects",
+        "enrollments",
+        "documents",
+        "document_chunks",
+        "conversations",
+        "messages",
+        "message_sources",
+    ]
     return {name: count(url, name) for name in names}
 
 
