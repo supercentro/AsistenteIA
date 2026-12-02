@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Gives a signed-in person one place to withdraw consent or delete their data, saying before each action what it removes and what it does not. Delivery is in two steps: scenarios marked (deletion) belong to the second, and until then the page neither offers nor announces deleting the account in the application.
+Gives a signed-in person one place to withdraw consent or delete their data, saying before each action what it removes and what it does not. Delivered in two Pull Requests (#43 and #44): the scenarios marked (deletion) were the second step.
 
 ## ADDED Requirements
 

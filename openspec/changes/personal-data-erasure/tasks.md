@@ -67,4 +67,5 @@ Report files go in `reports/` with the pattern of `docs/openspec-tasks-mandatory
 
 - Applying `0010` and the grants to any persistent database needs its own authorisation and a verified backup.
 - Reconcile the items of E7 when `privacy-consent-ui` is archived: the table of what changes and the proposed wording are in `reports/2026-12-02-closure-ci-and-e7-reconciliation.md`; the other change is not edited here and applies it at its own update or archive.
+- Spec sync prepared and simulated without conflicts, document corrections done, TD-086 recorded: `reports/2026-12-02-spec-sync-preparation.md`. `/opsx:sync` and the archive need their own authorisation.
 - Feature 5 starts only after this change and its own approvals.
