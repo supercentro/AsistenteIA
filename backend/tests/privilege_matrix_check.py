@@ -25,10 +25,6 @@ AHEAD_OF_INVENTORY: dict[tuple[str, str, str], frozenset[str]] = {
     # joinedload(Message.sources) in list_by_conversation is reached by api
     # but the inventory cannot see the implicit SELECT on message_sources.
     (APP, "message_sources", "SELECT"): frozenset(KNOWN_COLUMNS["message_sources"]),
-    # CLI erasure tooling: planned but no CLI command exists yet.
-    (CLI, "conversations", "SELECT"): frozenset(KNOWN_COLUMNS["conversations"]),
-    (CLI, "conversations", "DELETE"): frozenset(),
-    (CLI, "messages", "SELECT"): frozenset(KNOWN_COLUMNS["messages"]),
 }
 
 _KINDS = (("select", "SELECT"), ("insert", "INSERT"), ("update", "UPDATE"))

@@ -96,6 +96,8 @@ def test_every_route_is_really_called_by_the_scenarios() -> None:
     helpers = {  # requests made through a helper of the module
         ("POST", "/api/v1/auth/login"): "login_token(client",
         ("POST", "/api/v1/subjects/{subject_id}/documents"): "upload(client",
+        # a body on DELETE: the test client's `delete` cannot carry one, `request` can
+        ("DELETE", "/api/v1/users/me"): '"DELETE", f"{API}/users/me", json=',
     }
     for method, path in api_scenarios.SCENARIOS:
         if (method, path) in helpers:

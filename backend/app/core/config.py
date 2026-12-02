@@ -134,6 +134,9 @@ class Settings(WorkerSettings):
     chat_relevance_threshold: float = Field(default=0.3, ge=0.0, le=1.0)
     chat_history_messages: int = Field(default=10, ge=0, le=50)
     chat_rate_limit: str = "20/minute"
+    # Password attempts to delete an account, counted per authenticated account (change
+    # personal-data-erasure, E4). In memory and per process, like the other limits.
+    account_delete_rate_limit: str = "5/minute"
 
     # Aggregate activity for teachers (change activity-events-and-metrics). Switched off until the
     # privacy text, the legal review and the consent version are in place (design D-M2).
@@ -165,7 +168,11 @@ class Settings(WorkerSettings):
         return value
 
     @field_validator(
-        "login_rate_limit", "register_rate_limit", "upload_rate_limit", "chat_rate_limit"
+        "login_rate_limit",
+        "register_rate_limit",
+        "upload_rate_limit",
+        "chat_rate_limit",
+        "account_delete_rate_limit",
     )
     @classmethod
     def _check_rate_limit(cls, value: str) -> str:

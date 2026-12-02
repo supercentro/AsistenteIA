@@ -195,6 +195,10 @@ def test_full_column_sets_become_table_level_and_partial_ones_stay_column_level(
         in sql
     )
     assert f'GRANT DELETE ON TABLE "public"."subjects" TO {app}' in sql
+    assert f'GRANT DELETE ON TABLE "public"."users" TO {app}' in sql
+    assert not any(
+        "DELETE" in s and "users" in s and s.endswith(f'TO "{DEFAULT_NAMES.worker}"') for s in sql
+    )
 
 
 def test_nothing_is_granted_beyond_the_matrix() -> None:
@@ -213,9 +217,6 @@ def test_nothing_is_granted_beyond_the_matrix() -> None:
         [
             f'GRANT SELECT ON TABLE "public"."users" TO {cli}',
             f'GRANT INSERT ("email", "name", "password_hash", "role") ON TABLE "public"."users" TO {cli}',  # noqa: E501
-            f'GRANT SELECT ON TABLE "public"."conversations" TO {cli}',
-            f'GRANT DELETE ON TABLE "public"."conversations" TO {cli}',
-            f'GRANT SELECT ON TABLE "public"."messages" TO {cli}',
         ]
     )
 

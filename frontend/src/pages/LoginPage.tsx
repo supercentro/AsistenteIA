@@ -15,6 +15,7 @@ const SESSION_NOTICES: Record<EndReason, string> = {
   expired: strings.auth.notices.expired,
   unauthorized: strings.auth.notices.unauthorized,
   'signed-out': strings.auth.notices.signedOut,
+  'account-deleted': strings.auth.notices.accountDeleted,
   'login-failed': strings.auth.notices.loginFailed,
 }
 

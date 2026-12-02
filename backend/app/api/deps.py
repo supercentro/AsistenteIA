@@ -20,6 +20,7 @@ from app.repositories.signal_repository import SignalRepository
 from app.repositories.subject_repository import SubjectRepository
 from app.repositories.topic_repository import TopicRepository
 from app.repositories.user_repository import UserRepository
+from app.services.account_service import AccountService
 from app.services.activity_service import ActivityService
 from app.services.auth_service import AuthService
 from app.services.consent_service import ConsentService
@@ -104,6 +105,14 @@ def get_consent_service(
     return ConsentService(settings, users)
 
 
+def get_account_service(
+    request: Request,
+    users: Annotated[UserRepository, Depends(get_user_repository)],
+) -> AccountService:
+    passwords: PasswordService = request.app.state.password_service
+    return AccountService(users, passwords)
+
+
 def _client_key(request: Request) -> str:
     """Connection peer address; forwarding headers are never consulted."""
     return request.client.host if request.client else "unknown"
@@ -122,6 +131,12 @@ def enforce_register_rate_limit(request: Request) -> None:
 def enforce_chat_rate_limit(request: Request) -> None:
     limiter: RateLimiter = request.app.state.chat_rate_limiter
     limiter.check(_client_key(request))
+
+
+def enforce_account_delete_rate_limit(request: Request, user: User) -> None:
+    """Per authenticated account, never per address: users behind one proxy share an address."""
+    limiter: RateLimiter = request.app.state.account_delete_rate_limiter
+    limiter.check(str(user.id))
 
 
 def authenticate(

@@ -2,6 +2,7 @@ import { join } from 'node:path'
 import { expect, test, type Page } from '@playwright/test'
 import {
   POLICY_VERSION,
+  errorBody,
   mockApi,
   signInHandlers,
   student,
@@ -102,6 +103,59 @@ test('a student withdraws by keyboard at 320 px, is held and can accept again', 
   await page.getByRole('checkbox').check()
   await page.getByRole('button', { name: 'Aceptar y continuar' }).click()
   await expect(page.getByRole('heading', { level: 1, name: 'Mis asignaturas' })).toBeVisible()
+})
+
+test('a student deletes the account by keyboard at 320 px after a wrong password', async ({
+  page,
+}) => {
+  const sent: unknown[] = []
+  await mockApi(page, {
+    ...signInHandlers(student, [subject({ name: 'Algebra Lineal' })]),
+    'DELETE /users/me': (request) => {
+      const body = request.postDataJSON() as { password: string }
+      sent.push(body)
+      return body.password === 'the-right-password'
+        ? { status: 204 }
+        : { status: 403, body: errorBody('PASSWORD_CONFIRMATION_FAILED') }
+    },
+  })
+  await page.setViewportSize({ width: 320, height: 700 })
+  await page.goto('/login')
+  await signIn(page)
+  await page.getByRole('link', { name: 'Mi cuenta' }).click()
+
+  await page.getByRole('button', { name: 'Eliminar la cuenta', exact: true }).focus()
+  await page.keyboard.press('Enter')
+  const group = page.getByRole('group', { name: '¿Eliminar la cuenta de forma definitiva?' })
+  await expect(group).toBeFocused()
+  await expect(
+    group.getByRole('button', { name: 'Eliminar la cuenta definitivamente' }),
+  ).toBeDisabled()
+  await group.getByLabel('Contraseña actual').fill('a-wrong-password-1')
+  await expectNoSeriousViolations(page)
+  await group.getByRole('button', { name: 'Eliminar la cuenta definitivamente' }).click()
+
+  await expect(
+    page.getByText('La contraseña no es correcta. La cuenta no se eliminó.'),
+  ).toBeVisible()
+  await expect(page.getByLabel('Contraseña actual')).toHaveValue('')
+  await expect(page).toHaveURL(/\/account$/)
+  await expectNoSeriousViolations(page)
+
+  await page.getByLabel('Contraseña actual').fill('the-right-password')
+  await page.getByRole('button', { name: 'Eliminar la cuenta definitivamente' }).click()
+
+  await expect(page).toHaveURL(/\/login$/)
+  await expect(
+    page.getByText('La cuenta se eliminó. Ya no se puede iniciar sesión con ella.'),
+  ).toBeVisible()
+  expect(sent).toEqual([{ password: 'a-wrong-password-1' }, { password: 'the-right-password' }])
+  expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(
+    false,
+  )
+  expect(
+    await page.evaluate(() => JSON.stringify({ ...localStorage, ...sessionStorage })),
+  ).not.toContain('password')
 })
 
 test('cancelling the confirmation sends nothing', async ({ page }) => {

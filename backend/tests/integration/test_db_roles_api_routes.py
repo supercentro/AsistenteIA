@@ -61,6 +61,10 @@ SCENARIOS = {
         "DELETE",
         f"{API}/users/me/consent",
     ): "test_registration_login_profile_and_consent_are_persisted",
+    (
+        "DELETE",
+        f"{API}/users/me",
+    ): "test_an_account_is_deleted_under_the_app_role_with_its_dependants",
     ("GET", f"{API}/subjects"): "test_subjects_and_enrollments_are_persisted_and_cascade",
     ("POST", f"{API}/subjects"): "test_subjects_and_enrollments_are_persisted_and_cascade",
     (
@@ -483,6 +487,82 @@ def test_chat_and_conversations_are_persisted_and_cascade(
 
         assert client.delete(f"{API}/users/me/conversations", headers=headers).status_code == 204
         assert (count("conversations"), count("messages"), count("message_sources")) == (0, 0, 0)
+
+
+def test_an_account_is_deleted_under_the_app_role_with_its_dependants(
+    cluster: Cluster, own_database: str
+) -> None:
+    """E3: the app role holds `DELETE` on `users` only; the foreign keys remove the rest."""
+    admin = cluster.admin(own_database)
+    teacher = insert_user(admin, "erase.teacher@example.com", UserRole.TEACHER)
+    student = insert_user(admin, "erase.student@example.com", UserRole.STUDENT)
+    other = insert_user(admin, "erase.other@example.com", UserRole.STUDENT)
+    subject = insert_subject(admin, teacher.id)
+    insert_enrollment(admin, subject, student.id)
+    insert_enrollment(admin, subject, other.id)
+    content = "limits describe the value a function approaches"
+    vector = "[" + ",".join(repr(v) for v in FakeEmbedder().embed([content])[0]) + "]"
+    document = insert_document_row(admin, uuid.UUID(subject), "limits.pdf", "ready")
+    insert_chunk_row(
+        admin, document, uuid.UUID(subject), embedding=vector, content=content, page_number=4
+    )
+
+    def count(table: str, where: str = "true") -> int:
+        return int(one(cluster, own_database, f"SELECT count(*) FROM {table} WHERE {where}"))
+
+    with api(cluster, own_database) as client:
+        for person in (student, other):
+            headers = bearer(login_token(client, person.email, DEFAULT_PASSWORD))
+            client.post(
+                f"{API}/users/me/consent", json={"consent_version": CURRENT}, headers=headers
+            )
+            asked = client.post(
+                f"{API}/chat", json={"subject_id": subject, "message": content}, headers=headers
+            )
+            assert asked.status_code == 200, asked.text
+        headers = bearer(login_token(client, student.email, DEFAULT_PASSWORD))
+        scoped = f"subject_id = '{subject}'"
+        assert count("conversations", scoped) == 2
+
+        wrong = client.request(
+            "DELETE", f"{API}/users/me", json={"password": "not-the-password-1"}, headers=headers
+        )
+        deleted = client.request(
+            "DELETE", f"{API}/users/me", json={"password": DEFAULT_PASSWORD}, headers=headers
+        )
+        again = client.request(
+            "DELETE", f"{API}/users/me", json={"password": DEFAULT_PASSWORD}, headers=headers
+        )
+        owner = bearer(login_token(client, teacher.email, DEFAULT_PASSWORD))
+        refused = client.request(
+            "DELETE", f"{API}/users/me", json={"password": DEFAULT_PASSWORD}, headers=owner
+        )
+
+    assert (wrong.status_code, deleted.status_code, again.status_code) == (403, 204, 401)
+    assert refused.status_code == 409
+    assert count("users", f"id = '{student.id}'") == 0
+    assert count("enrollments", f"student_id = '{student.id}'") == 0
+    assert count("conversations", f"student_id = '{student.id}'") == 0
+    # the other student, the teacher, the subject and the material are untouched
+    # the database is shared with other scenarios of the module: count only this scenario's rows
+    ours = f"'{teacher.id}', '{student.id}', '{other.id}'"
+    after = (
+        count("users", f"id IN ({ours})"),
+        count("enrollments", f"subject_id = '{subject}'"),
+        count("subjects", f"id = '{subject}'"),
+    )
+    assert after == (2, 1, 1), after
+    mine = f"conversation_id IN (SELECT id FROM conversations WHERE subject_id = '{subject}')"
+    kept = (
+        count("conversations", f"subject_id = '{subject}'"),
+        count("messages", mine),
+        count("message_sources", f"message_id IN (SELECT id FROM messages WHERE {mine})"),
+    )
+    assert kept == (1, 2, 1), kept
+    assert (
+        count("documents", f"subject_id = '{subject}'"),
+        count("document_chunks", f"subject_id = '{subject}'"),
+    ) == (1, 1)
 
 
 ACTIVITY_TABLES = (

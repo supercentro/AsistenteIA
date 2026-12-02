@@ -42,7 +42,7 @@ Priority follows the owner's order where dependencies allow; two changes are adv
 | 5 Integration and institution | `lms-integration-foundation` (parallel track), `institutional-assistant` | **8, 9** |
 
 ### R0. Foundations (prerequisites, not new features)
-- `personal-data-erasure` + consent withdrawal (TD-064): every later feature stores more personal data, so erasure must exist first. `DELETE /users/me` is in the contract and not implemented. **Status 2026-11-30:** change `personal-data-erasure` planned in two Pull Requests, for development with fictitious data only; the first (consent withdrawal and account page) is implemented and not merged; account deletion is not implemented.
+- `personal-data-erasure` + consent withdrawal (TD-064): every later feature stores more personal data, so erasure must exist first. `DELETE /users/me` was in the contract and not implemented. **Status 2026-12-02:** change `personal-data-erasure` in two Pull Requests, for development with fictitious data only; the first (consent withdrawal and account page) is merged (#43); the second (account deletion, `DELETE /users/me` with the current password) is implemented and not merged. Neither migration nor grants were applied to any persistent database.
 - `llm-usage-metering`: record model, tokens in/out, latency and failures per call (no content) and a budget alarm. Needed to price features 3–7 and 9. Needs a table (migration) → approval.
 - `e2e-and-quality-closure` and `deployment-and-delivery-docs` (plan items 12 and 13): CI-level main-flow E2E and a deployable stack; LMS integration (8) cannot start without a public HTTPS deployment.
 - Paid-tier or alternative provider decision for real students (TD-063, R-D2). Not code, but gates the pilot.

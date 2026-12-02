@@ -94,6 +94,20 @@ A withdrawal empties `users.consent_version` and keeps the version in `consent_w
 
   This is possible only while those logs exist (container logs are lost when the container is recreated). The statement has not been rehearsed on a restored backup.
 
+#### Account deletion: grants, backups and restore (change `personal-data-erasure`)
+
+`DELETE /users/me` (current password in the body, `ACCOUNT_DELETE_RATE_LIMIT`, default `5/minute` per account, in memory and per process) needs no migration, but the API role needs the `DELETE` grant on `users`: run `python -m app.cli db-migrate` (it applies the matrix) and a clean `python -m app.cli db-verify` **before** the API of this version takes traffic, because without the grant a deletion answers 500 and rolls back. The same run removes the three unused CLI grants on the conversation tables (TD-058). Neither has been applied to any persistent database; that needs its own authorisation and a verified backup.
+
+- **Backups are not rewritten.** A deletion does not touch dead tuples, the write-ahead log, dumps or replicas made earlier (as TD-029), and restoring a backup brings deleted accounts and withdrawn consents back.
+- **After restoring a backup**, apply again the deletions made since it: the application logs `account deleted id=<uuid>` only after the commit. For each such line, with the migrator or administrator identity (the API role must not be used for this):
+
+  ```sql
+  DELETE FROM users WHERE id = '<uuid>';
+  ```
+
+  Apply the withdrawals logged since the backup first or after, as described above, but never a withdrawal for an account that is gone. This is possible only while those logs exist (container logs are lost when the container is recreated). The statement has not been rehearsed on a restored backup.
+- A teacher who owns subjects cannot delete the account (409): someone with database access must delete or reassign the subjects first, which also deletes their material and their students' conversations.
+
 > **Local databases created before migration `0002` was final:** the migration gained the `ck_users_email_ascii` check before being merged; run `docker compose exec backend alembic downgrade -1 && docker compose exec backend alembic upgrade head` (it drops the `users` table, so only for development data).
 
 > **Upgrading an existing checkout:** the backend now refuses to start without a valid `JWT_SECRET`. Add one to your local `backend/.env` (never commit it) and run `alembic upgrade head`.
@@ -340,7 +354,7 @@ The MVP is run by its developer with fictitious users, documents and data only. 
 
 Checked on 2026-11-18 against the running stack with Gemini: 34 of 34 checks of the circuit above (including the authorization negatives, unenrolment and re-enrolment, and deletion) passed. The script is not part of the repository.
 
-**Limits of the MVP to know when testing:** chat is limited to 20 requests per minute per client by default (`CHAT_RATE_LIMIT`); the teacher activity route (`GET /subjects/{id}/activity`) answers 404 unless `TEACHER_ACTIVITY_ENABLED=true`, which a real installation must not set before the privacy text, the legal review and the consent version are in place (TD-069); retrieval uses only the current message, so an elliptic follow-up such as "and in the dark phase?" answers `no_material`; the citation markers of the model are not guaranteed (TD-062); `gemini-2.5-flash` and `gemini-2.5-flash-lite` answer 404 for new keys and a high-demand 503 shows as `LLM_UNAVAILABLE`; accounts created in tests cannot be deleted through the API (`DELETE /users/me` is not implemented, TD-064); `docker compose up --build` is needed to run the current code in `worker`.
+**Limits of the MVP to know when testing:** chat is limited to 20 requests per minute per client by default (`CHAT_RATE_LIMIT`) and account deletion to 5 attempts per minute per account (`ACCOUNT_DELETE_RATE_LIMIT`); the teacher activity route (`GET /subjects/{id}/activity`) answers 404 unless `TEACHER_ACTIVITY_ENABLED=true`, which a real installation must not set before the privacy text, the legal review and the consent version are in place (TD-069); retrieval uses only the current message, so an elliptic follow-up such as "and in the dark phase?" answers `no_material`; the citation markers of the model are not guaranteed (TD-062); `gemini-2.5-flash` and `gemini-2.5-flash-lite` answer 404 for new keys and a high-demand 503 shows as `LLM_UNAVAILABLE`; an account can be deleted through the API with its password (`DELETE /users/me`; a teacher who owns subjects gets 409, see TD-085); `docker compose up --build` is needed to run the current code in `worker`.
 
 ### Login and registration rate limiting: limitations
 

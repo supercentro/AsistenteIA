@@ -108,13 +108,13 @@ describe('Account page - who can reach it', () => {
 })
 
 describe('Account page - the actions', () => {
-  it('offers a student both conversation deletion and withdrawal, and no account deletion', async () => {
+  it('offers a student conversation deletion, withdrawal and account deletion', async () => {
     api(studentUser)
     open(studentUser)
 
     expect(await screen.findByRole('button', { name: text.action })).toBeVisible()
     expect(screen.getByRole('button', { name: strings.chat.history.action })).toBeVisible()
-    expect(screen.queryByRole('button', { name: /eliminar (la )?cuenta/i })).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: strings.account.deletion.action })).toBeVisible()
   })
 
   it('offers a teacher no conversation deletion', async () => {

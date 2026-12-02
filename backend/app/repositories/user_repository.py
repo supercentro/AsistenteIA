@@ -1,7 +1,8 @@
 import uuid
+from typing import Any, cast
 
 from psycopg import errors as pg_errors
-from sqlalchemy import select
+from sqlalchemy import CursorResult, delete, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -30,6 +31,11 @@ class UserRepository:
     def get_by_id(self, user_id: uuid.UUID) -> User | None:
         return self._session.get(User, user_id)
 
+    def is_registered(self, user_id: uuid.UUID) -> bool:
+        """True while the account is in the database. A query of its own, never the identity map:
+        an instance loaded earlier says nothing about a row deleted since."""
+        return self._session.execute(select(User.id).where(User.id == user_id)).first() is not None
+
     def lock_for_consent_write(self, user_id: uuid.UUID) -> User | None:
         """Re-read the row locked until the transaction ends, replacing what was already loaded.
 
@@ -48,6 +54,26 @@ class UserRepository:
         return self._session.execute(
             statement.execution_options(populate_existing=True)
         ).scalar_one_or_none()
+
+    def delete_by_id(self, user_id: uuid.UUID) -> bool:
+        """Delete one account by primary key; its dependants go with it (`ON DELETE CASCADE`).
+
+        The only place where a user is deleted. Returns False when no row matched (the account is
+        already gone). A teacher who still owns a subject raises `ConflictError`: the subject
+        foreign key is `RESTRICT`, and the refusal comes from this very statement, not from a count
+        taken earlier.
+        """
+        try:
+            with self._session.begin_nested():
+                result = cast(
+                    "CursorResult[Any]",
+                    self._session.execute(delete(User).where(User.id == user_id)),
+                )
+        except IntegrityError as exc:
+            if isinstance(exc.orig, pg_errors.ForeignKeyViolation):
+                raise ConflictError("The account owns subjects and cannot be deleted") from None
+            raise
+        return bool(result.rowcount == 1)
 
     def get_by_email(self, email: str) -> User | None:
         return self._session.execute(select(User).where(User.email == email)).scalar_one_or_none()

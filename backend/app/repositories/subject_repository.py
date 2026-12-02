@@ -5,7 +5,8 @@ from sqlalchemy import delete, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from app.core.errors import ConflictError
+from app.core.errors import ConflictError, UnauthorizedError
+from app.core.security import TOKEN_ERROR_MESSAGE
 from app.models.subject import Enrollment, Subject
 
 
@@ -24,6 +25,11 @@ class SubjectRepository:
         except IntegrityError as exc:
             if isinstance(exc.orig, pg_errors.UniqueViolation):
                 raise ConflictError("You already have a subject with this name") from None
+            if isinstance(exc.orig, pg_errors.ForeignKeyViolation):
+                # The teacher's account was deleted after the token was accepted.
+                raise UnauthorizedError(
+                    TOKEN_ERROR_MESSAGE, headers={"WWW-Authenticate": "Bearer"}
+                ) from None
             raise
         return subject
 

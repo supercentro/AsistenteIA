@@ -55,7 +55,7 @@ test('the policy page is public and has no horizontal scrolling at 320 px', asyn
   await expect(
     page.getByRole('heading', { level: 1, name: 'Política de privacidad' }),
   ).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'Cómo borrar las conversaciones' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Cómo borrar los datos' })).toBeVisible()
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth > window.innerWidth,
   )

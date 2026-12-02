@@ -50,6 +50,11 @@ def create_app(
     app.state.chat_rate_limiter = RateLimiter(
         settings.chat_rate_limit, "chat", "Too many chat requests. Try again later."
     )
+    app.state.account_delete_rate_limiter = RateLimiter(
+        settings.account_delete_rate_limit,
+        "account-delete",
+        "Too many attempts to delete the account. Try again later.",
+    )
     app.state.upload_slots = UploadSlots(settings.upload_max_in_flight)
     app.state.embedder = build_embedder(settings)
 

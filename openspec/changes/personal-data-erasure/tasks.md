@@ -50,18 +50,18 @@ Report files go in `reports/` with the pattern of `docs/openspec-tasks-mandatory
 
 ## 8. Account deletion (Pull Request 2)
 
-- [ ] 8.0 Gate: Pull Request 1 is merged with its own authorisation; branch `feature/personal-data-erasure-deletion` from `main` (a stated deviation from `feature/<change-name>`: the change has two Pull Requests); the owner confirms the default of `ACCOUNT_DELETE_RATE_LIMIT`
-- [ ] 8.1 Failing tests first for every `account-erasure` scenario, including the password, its per-account limit, concurrency against a real PostgreSQL (with real chunks, document and subject deletion) and a refused commit; record the failing run
-- [ ] 8.2 Privilege matrix: `DELETE` on `users` for the API role and removal of the three CLI grants with their inventory exemptions and the tests that list them; extend the table-lock test and TD-052 R4; matrix, inventory and role-bound tests pass
-- [ ] 8.3 Repository (delete by id, zero rows gives 401, 409 from the foreign key) with the syntax-tree test of E3 and its mutation check, password verification, setting `ACCOUNT_DELETE_RATE_LIMIT` with `.env.example`, service and endpoint; map the concurrent failures of consent, subject creation, enrolment and chat; classify the route in the commit-failure test; tests of 8.1 pass
-- [ ] 8.4 Add a test that fails when a table gains a reference to `users` without a stated deletion rule
-- [ ] 8.5 Update `docs/api-spec.yml` (body, `403`, `422`, `429`, `500`, `503`) and `docs/data-model.md`; check the generated types and a real server with the `DELETE` body
-- [ ] 8.6 Frontend failing tests first (deletion, wrong password, 429, 409, 500, 503, no answer in time, late answer after another sign-in, cleared session and cache), then the confirmation with a password input that is not kept after sending, and the "account deleted" notice
-- [ ] 8.7 Spanish copy and policy draft about account deletion, approved by the owner
-- [ ] 8.8 Repeat sections 3 to 6 for account deletion, with their reports
-- [ ] 8.9 Independent adversarial review with a privacy focus; no open Blocker or Major
-- [ ] 8.10 Update `docs/development_guide.md` (backups, restore, grants), `docs/technical-debt.md` (TD-029, TD-052, TD-058, TD-064, the separate-role decision before real data and new risks) and the roadmap
-- [ ] 8.11 All MUST gates of `docs/base-standards.md` §9 after the last change; `openspec validate --all` passes
+- [x] 8.0 Gate: Pull Request 1 is merged with its own authorisation; branch `feature/personal-data-erasure-deletion` from `main` (a stated deviation from `feature/<change-name>`: the change has two Pull Requests); the owner confirmed `ACCOUNT_DELETE_RATE_LIMIT` at `5/minute` on 2026-12-02
+- [x] 8.1 Failing tests first for every `account-erasure` scenario, including the password, its per-account limit, concurrency against a real PostgreSQL (with real chunks, document and subject deletion) and a refused commit; record the failing run
+- [x] 8.2 Privilege matrix: `DELETE` on `users` for the API role and removal of the three CLI grants with their inventory exemptions and the tests that list them; extend the table-lock test and TD-052 R4; matrix, inventory and role-bound tests pass
+- [x] 8.3 Repository (delete by id, zero rows gives 401, 409 from the foreign key) with the syntax-tree test of E3 and its mutation check, password verification, setting `ACCOUNT_DELETE_RATE_LIMIT` with `.env.example`, service and endpoint; map the concurrent failures of consent, subject creation, enrolment and chat; classify the route in the commit-failure test; tests of 8.1 pass
+- [x] 8.4 Add a test that fails when a table gains a reference to `users` without a stated deletion rule
+- [x] 8.5 Update `docs/api-spec.yml` (body, `403`, `422`, `429`, `500`, `503`) and `docs/data-model.md`; check the generated types and a real server with the `DELETE` body
+- [x] 8.6 Frontend failing tests first (deletion, wrong password, 429, 409, 500, 503, no answer in time, late answer after another sign-in, cleared session and cache), then the confirmation with a password input that is not kept after sending, and the "account deleted" notice
+- [x] 8.7 Spanish copy and policy draft about account deletion, approved by the owner
+- [x] 8.8 Repeat sections 3 to 6 for account deletion, with their reports
+- [x] 8.9 Independent adversarial review with a privacy focus; no open Blocker or Major
+- [x] 8.10 Update `docs/development_guide.md` (backups, restore, grants), `docs/technical-debt.md` (TD-029, TD-052, TD-058, TD-064, the separate-role decision before real data and new risks) and the roadmap
+- [ ] 8.11 All MUST gates of `docs/base-standards.md` §9 after the last change; `openspec validate --all` passes (local gates done; only the CI run of `mypy --strict` remains)
 
 ## Workflow follow-up
 

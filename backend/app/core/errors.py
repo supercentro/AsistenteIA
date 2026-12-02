@@ -34,6 +34,15 @@ class ForbiddenError(AppError):
     code = "FORBIDDEN"
 
 
+class PasswordConfirmationFailedError(ForbiddenError):
+    """The password sent to confirm an irreversible action is not the caller's.
+
+    A 403 and not a 401: the interface ends the session on a 401.
+    """
+
+    code = "PASSWORD_CONFIRMATION_FAILED"
+
+
 class NotFoundError(AppError):
     status_code = 404
     code = "NOT_FOUND"

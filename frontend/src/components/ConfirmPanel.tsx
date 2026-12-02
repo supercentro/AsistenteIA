@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Button } from './Button'
 
 interface ConfirmPanelProps {
@@ -15,6 +15,12 @@ interface ConfirmPanelProps {
   /** Some action of the list is in flight: no confirm control may be used meanwhile. */
   busy: boolean
   onConfirm: () => void
+  /** Extra content between the explanation and the controls, e.g. a field. */
+  children?: ReactNode
+  /** Called when the confirmation is cancelled, e.g. to forget what was typed in `children`. */
+  onCancel?: () => void
+  /** The action cannot be confirmed yet (for example, a required field is empty). */
+  confirmDisabled?: boolean
 }
 
 /**
@@ -33,6 +39,9 @@ export function ConfirmPanel({
   pending,
   busy,
   onConfirm,
+  children,
+  onCancel,
+  confirmDisabled = false,
 }: ConfirmPanelProps) {
   const [confirming, setConfirming] = useState(false)
   const panelRef = useRef<HTMLDivElement>(null)
@@ -51,6 +60,7 @@ export function ConfirmPanel({
   function cancel() {
     returnFocus.current = true
     setConfirming(false)
+    onCancel?.()
   }
 
   if (!confirming) {
@@ -81,8 +91,9 @@ export function ConfirmPanel({
         {question}
       </p>
       <p className="text-sm text-red-900">{body}</p>
+      {children}
       <div className="flex flex-wrap gap-2">
-        <Button pending={pending} disabled={busy} onClick={onConfirm}>
+        <Button pending={pending} disabled={busy || confirmDisabled} onClick={onConfirm}>
           {pending ? workingLabel : confirmLabel}
         </Button>
         <Button variant="secondary" disabled={pending} onClick={cancel}>

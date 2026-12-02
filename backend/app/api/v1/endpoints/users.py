@@ -1,13 +1,22 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Response, status
+from fastapi import APIRouter, Depends, Request, Response, status
 
-from app.api.deps import CurrentUser, DbSession, get_consent_service, require_student
+from app.api.deps import (
+    CurrentUser,
+    DbSession,
+    enforce_account_delete_rate_limit,
+    get_account_service,
+    get_consent_service,
+    require_student,
+)
 from app.api.transaction import commit_or_rollback
 from app.models.user import User
 from app.repositories.conversation_repository import ConversationRepository
+from app.schemas.account import AccountDeleteRequest
 from app.schemas.consent import ConsentRequest
 from app.schemas.user import UserResponse
+from app.services.account_service import AccountService
 from app.services.consent_service import ConsentService
 
 router = APIRouter(prefix="/users", tags=["Auth"])
@@ -52,6 +61,28 @@ def withdraw_consent(
     if changed:
         service.log_withdrawal(updated)
     return UserResponse.model_validate(updated)
+
+
+@router.delete("/me", status_code=status.HTTP_204_NO_CONTENT)
+def delete_account(
+    body: AccountDeleteRequest,
+    user: CurrentUser,
+    request: Request,
+    service: Annotated[AccountService, Depends(get_account_service)],
+    db: DbSession,
+) -> Response:
+    """Delete the caller's account and everything that depends on it (right to erasure).
+
+    Nothing in the request chooses the account: it is the token's owner. The attempt is counted
+    here, after the body was validated, so a malformed request does not use one. Committed before
+    the response; logged only once the database has accepted it.
+    """
+    account_id = user.id  # read now: the instance is expired by the commit and its row is gone
+    enforce_account_delete_rate_limit(request, user)
+    service.delete(user, body.password)
+    commit_or_rollback(db)
+    service.log_deletion(account_id)
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 
 @router.delete("/me/conversations", status_code=status.HTTP_204_NO_CONTENT)
