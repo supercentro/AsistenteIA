@@ -62,8 +62,28 @@ def test_the_decided_least_privilege_properties() -> None:
     assert "role" not in MATRIX[APP]["users"].update
     assert MATRIX[APP]["subjects"].lock_carrier == "description"
     assert not any(g.delete for g in MATRIX[WORKER].values())
-    cli_allowed = {"users", "conversations", "messages"}
+    cli_allowed = {"users"}  # E9: the three unused grants on conversations and messages are gone
     assert not any(MATRIX[CLI][t] != TableGrant() for t in TABLES if t not in cli_allowed)
+
+
+def test_only_the_api_role_may_delete_and_it_may_delete_users_nothing_else_new() -> None:
+    """E3 and E9 (change `personal-data-erasure`): `DELETE` on `users` for the API role only."""
+    deleting = sorted(
+        (role, table) for role, tables in MATRIX.items() for table, g in tables.items() if g.delete
+    )
+    assert deleting == [
+        (APP, "conversations"),
+        (APP, "document_topics"),
+        (APP, "documents"),
+        (APP, "enrollments"),
+        (APP, "subjects"),
+        (APP, "users"),
+    ]
+    assert MATRIX[APP]["users"].delete
+    for table in ("messages", "message_sources"):
+        assert not MATRIX[APP][table].delete  # dependants are removed by the foreign keys only
+    assert MATRIX[CLI]["conversations"] == TableGrant()
+    assert MATRIX[CLI]["messages"] == TableGrant()
 
 
 def test_no_known_gap_remains_after_task_8_4(inventory: Inventory) -> None:

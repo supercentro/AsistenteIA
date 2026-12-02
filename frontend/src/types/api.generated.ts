@@ -217,7 +217,19 @@ export interface paths {
         };
         put?: never;
         post?: never;
-        /** Delete the account and all associated personal data (right to erasure) */
+        /**
+         * Delete the account and all associated personal data (right to erasure)
+         * @description Acts only on the account of the token; no identifier is read from the request. The caller
+         *     confirms with the current password in the JSON body (a body on `DELETE` is unusual: clients
+         *     and proxies that drop it cannot use this operation). In one transaction the account, its
+         *     enrolments and its conversations with their messages and sources are removed, whatever the
+         *     state of the consent. Subjects, documents and topics remain. A teacher who owns a subject
+         *     gets 409. Every request with a well-formed body counts toward a limit per account
+         *     (`ACCOUNT_DELETE_RATE_LIMIT`, default 5/minute; in memory, per process). A wrong password is
+         *     403 and not 401, because the interface ends the session on a 401. A token of a deleted
+         *     account is answered 401. Deleting does not rewrite backups, and a restore brings the
+         *     account back (see the operations guide). A 503 means the outcome is uncertain.
+         */
         delete: {
             parameters: {
                 query?: never;
@@ -225,7 +237,13 @@ export interface paths {
                 path?: never;
                 cookie?: never;
             };
-            requestBody?: never;
+            requestBody: {
+                content: {
+                    "application/json": {
+                        password: string;
+                    };
+                };
+            };
             responses: {
                 /** @description Account and data deleted */
                 204: {
@@ -235,7 +253,16 @@ export interface paths {
                     content?: never;
                 };
                 401: components["responses"]["Unauthorized"];
-                /** @description A teacher must delete or reassign their subjects first */
+                /** @description The password is not the caller's (code `PASSWORD_CONFIRMATION_FAILED`); nothing is deleted */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description A teacher who owns subjects cannot delete the account; nothing changes */
                 409: {
                     headers: {
                         [name: string]: unknown;
@@ -244,6 +271,20 @@ export interface paths {
                         "application/json": components["schemas"]["Error"];
                     };
                 };
+                422: components["responses"]["ValidationError"];
+                /** @description Too many attempts for this account (code `RATE_LIMITED`); nothing is deleted */
+                429: {
+                    headers: {
+                        /** @description Seconds until another attempt is allowed */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                500: components["responses"]["InternalError"];
+                503: components["responses"]["ServiceUnavailable"];
             };
         };
         options?: never;

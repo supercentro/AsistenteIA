@@ -10,8 +10,13 @@ export function RequireAuth() {
   const location = useLocation()
 
   if (status === 'anonymous') {
-    // After a deliberate sign-out the next person must not be sent to the previous user's page.
-    const from = peekNotice() === 'signed-out' ? undefined : location.pathname + location.search
+    // After a deliberate sign-out or a deleted account the next person must not be sent to the
+    // previous user's page.
+    const reason = peekNotice()
+    const from =
+      reason === 'signed-out' || reason === 'account-deleted'
+        ? undefined
+        : location.pathname + location.search
     return <Navigate to="/login" replace state={{ from }} />
   }
   if (status === 'loading-profile') {

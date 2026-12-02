@@ -289,9 +289,16 @@ class RAGService:
     def _check_enrollment(self, student_id: uuid.UUID, subject_id: uuid.UUID) -> None:
         if self._enrollment_repo.is_enrolled(student_id=student_id, subject_id=subject_id):
             return
+        self._raise_if_account_is_gone(student_id)
         if not self._subject_repo.subject_exists(subject_id):
             raise NotFoundError("Subject not found")
         raise ForbiddenError("Student is not enrolled in the subject")
+
+    def _raise_if_account_is_gone(self, student_id: uuid.UUID) -> None:
+        """A deleted account loses its enrolments and conversations with it: a lookup that finds
+        nothing must not be reported as a missing enrolment or conversation."""
+        if not self._user_repo.is_registered(student_id):
+            raise UnauthorizedError(TOKEN_ERROR_MESSAGE, headers={"WWW-Authenticate": "Bearer"})
 
     def _load_history(
         self, conversation_id: uuid.UUID, student_id: uuid.UUID
@@ -314,5 +321,6 @@ class RAGService:
             conversation_id, student_id, subject_id=subject_id
         )
         if conv is None:
+            self._raise_if_account_is_gone(student_id)
             raise NotFoundError("Conversation not found")
         return conv

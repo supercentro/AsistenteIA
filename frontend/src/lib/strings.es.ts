@@ -45,6 +45,7 @@ export const strings = {
       expired: 'La sesión expiró. Es necesario iniciar sesión de nuevo.',
       unauthorized: 'La sesión ya no es válida. Es necesario iniciar sesión de nuevo.',
       signedOut: 'La sesión se cerró correctamente.',
+      accountDeleted: 'La cuenta se eliminó. Ya no se puede iniciar sesión con ella.',
       loginFailed: 'No se pudo completar el inicio de sesión. Inténtelo de nuevo.',
     },
     errors: {
@@ -139,13 +140,15 @@ export const strings = {
         items: [] as readonly string[],
       },
       deletion: {
-        heading: 'Cómo borrar las conversaciones',
+        heading: 'Cómo borrar los datos',
         paragraphs: [] as readonly string[],
         items: [
           'Se puede borrar una conversación concreta: se eliminan sus mensajes y las fuentes asociadas de la base de datos de la aplicación.',
           'Se pueden borrar todas las conversaciones de una vez.',
+          'Se puede eliminar la cuenta desde la página «Mi cuenta», con la contraseña actual: se borran la cuenta (nombre, correo electrónico y contraseña), el registro del consentimiento, las inscripciones y todas las conversaciones. No se puede deshacer. Una cuenta docente con asignaturas a su cargo no se puede eliminar.',
         ],
         notes: [
+          'Eliminar la cuenta no modifica las copias de seguridad ni los registros técnicos de la aplicación, que pueden conservar el identificador de la cuenta.',
           '[A COMPLETAR POR LA INSTITUCIÓN: si existen copias de seguridad, cuánto tiempo se conservan y cuándo dejan de contener los datos borrados.]',
         ],
       },
@@ -161,16 +164,19 @@ export const strings = {
           'Si el responsable no responde o la respuesta es insuficiente, puede acudirse a la acción de hábeas data (arts. 14, 16 y 33 y siguientes).',
         ],
         notes: [
-          'El consentimiento se puede retirar en la página «Mi cuenta». Retirarlo no borra datos: para quien estudia, el asistente, las asignaturas y las conversaciones dejan de estar disponibles hasta aceptar de nuevo, aunque desde esa página se puede borrar todo el historial. Lo que ya se envió a Gemini no se recupera.',
+          'El consentimiento se puede retirar y la cuenta se puede eliminar en la página «Mi cuenta». Retirarlo no borra datos: para quien estudia, el asistente, las asignaturas y las conversaciones dejan de estar disponibles hasta aceptar de nuevo, aunque desde esa página se puede borrar todo el historial. Lo que ya se envió a Gemini no se recupera.',
           'También puede dirigirse a la autoridad de control en materia de protección de datos personales.',
         ],
       },
       notSelfService: {
         heading: 'Lo que todavía no se puede hacer sin ayuda',
         paragraphs: [] as readonly string[],
-        items: ['Eliminar la cuenta.'],
+        items: [
+          'Pedir el acceso a los datos y su rectificación.',
+          'Eliminar una cuenta docente que tenga asignaturas a su cargo.',
+        ],
         notes: [
-          'Para eliminar la cuenta, y para ejercer los demás derechos descritos arriba, es necesario contactar con el responsable de la base de datos.',
+          'Para esto, y para ejercer los demás derechos descritos arriba, es necesario contactar con el responsable de la base de datos.',
           '[A COMPLETAR POR LA INSTITUCIÓN: medio concreto y responsable de atender los pedidos de acceso, rectificación, supresión y retiro del consentimiento, y nombre y datos de contacto de la autoridad de control competente.]',
         ],
       },
@@ -220,6 +226,28 @@ export const strings = {
         'No se pudo confirmar el resultado. Consulte de nuevo el estado del consentimiento antes de repetir la acción.',
       check: 'Consultar de nuevo',
       acceptAgain: 'Ir a aceptar la política de nuevo',
+    },
+    deletion: {
+      heading: 'Eliminar la cuenta',
+      action: 'Eliminar la cuenta',
+      question: '¿Eliminar la cuenta de forma definitiva?',
+      bodyStudent:
+        'Se borran la cuenta (nombre, correo electrónico y contraseña), el registro del consentimiento, las inscripciones y todas las conversaciones. No se puede deshacer. Las asignaturas y su material no se borran. Las copias de seguridad y los registros técnicos no se modifican con esta acción. Lo que ya se envió a Gemini no se recupera.',
+      bodyTeacher:
+        'Se borran la cuenta (nombre, correo electrónico y contraseña) y el registro del consentimiento. No se puede deshacer. Una cuenta con asignaturas a su cargo no se puede eliminar. Las copias de seguridad y los registros técnicos no se modifican con esta acción.',
+      passwordLabel: 'Contraseña actual',
+      confirm: 'Eliminar la cuenta definitivamente',
+      cancel: 'Cancelar',
+      working: 'Eliminando…',
+      wrongPassword: 'La contraseña no es correcta. La cuenta no se eliminó. Escríbala de nuevo.',
+      tooManyAttempts: (seconds: number | null) =>
+        seconds === null
+          ? 'Se hicieron demasiados intentos. Espere un momento antes de volver a intentarlo. La cuenta no se eliminó.'
+          : `Se hicieron demasiados intentos. Espere ${seconds} segundos antes de volver a intentarlo. La cuenta no se eliminó.`,
+      hasSubjects:
+        'La cuenta todavía tiene asignaturas a su cargo y no se puede eliminar. Al borrar una asignatura también se borran su material y las conversaciones de sus estudiantes. Para eliminar la cuenta, consulte con el responsable de la base de datos indicado en la política de privacidad.',
+      unknownOutcome:
+        'No se pudo confirmar el resultado. Si la cuenta se eliminó, ya no se podrá iniciar sesión con ella. Inicie sesión de nuevo para comprobarlo antes de repetir la acción.',
     },
   },
   subjects: {

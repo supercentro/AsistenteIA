@@ -6,7 +6,8 @@ import type { User } from '../types/api'
  * loses it by construction. Everything that needs the token reads it from this module.
  */
 
-export type EndReason = 'expired' | 'unauthorized' | 'signed-out' | 'login-failed'
+export type EndReason =
+  'expired' | 'unauthorized' | 'signed-out' | 'login-failed' | 'account-deleted'
 
 export interface SessionSnapshot {
   readonly token: string | null

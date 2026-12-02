@@ -175,13 +175,17 @@ def test_lock_table_is_possible_only_where_the_role_may_delete_a_documented_resi
     with cluster.connect(cluster.role_url("app", own_database), autocommit=False) as conn:
         conn.execute("LOCK TABLE public.subjects IN ACCESS EXCLUSIVE MODE")  # DELETE is granted
         conn.rollback()
+        # Account deletion (`personal-data-erasure`): DELETE on users, the same residual.
+        conn.execute("LOCK TABLE public.users IN ACCESS EXCLUSIVE MODE")
+        conn.rollback()
         with pytest.raises(psycopg.errors.InsufficientPrivilege):
             conn.execute("LOCK TABLE public.alembic_version IN ACCESS EXCLUSIVE MODE")
         conn.rollback()
         with pytest.raises(psycopg.errors.InsufficientPrivilege):
             conn.execute("LOCK TABLE public.ingestion_jobs IN ACCESS EXCLUSIVE MODE")
         conn.rollback()
-    with cluster.connect(cluster.role_url("worker", own_database), autocommit=False) as conn:
-        with pytest.raises(psycopg.errors.InsufficientPrivilege):
-            conn.execute("LOCK TABLE public.users IN ACCESS EXCLUSIVE MODE")
-        conn.rollback()
+    for role in ("worker", "cli"):  # neither holds DELETE or UPDATE on users
+        with cluster.connect(cluster.role_url(role, own_database), autocommit=False) as conn:
+            with pytest.raises(psycopg.errors.InsufficientPrivilege):
+                conn.execute("LOCK TABLE public.users IN ACCESS EXCLUSIVE MODE")
+            conn.rollback()

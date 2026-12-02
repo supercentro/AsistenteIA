@@ -131,6 +131,12 @@ MATRIX: Final[dict[str, dict[str, TableGrant]]] = {
                 "consent_withdrawn_at",
                 "consent_withdrawn_version",
             ),
+            # E3 (change `personal-data-erasure`): the only way a user is deleted is
+            # `UserRepository.delete_by_id`, by primary key, with the id of the token (guard test:
+            # tests/unit/test_user_delete_guard.py). The foreign keys remove the dependants
+            # (enrolments, conversations, messages, sources) without further grants and refuse a
+            # teacher who still owns a subject.
+            delete=True,
         ),
         "subjects": TableGrant(
             select=_all("subjects"),
@@ -248,13 +254,9 @@ MATRIX: Final[dict[str, dict[str, TableGrant]]] = {
         "document_topic_sets": TableGrant(),
         "document_topics": TableGrant(),
         "ingestion_jobs": TableGrant(),
-        "conversations": TableGrant(
-            select=_all("conversations"),
-            delete=True,
-        ),
-        "messages": TableGrant(
-            select=_all("messages"),
-        ),
+        # E9 (TD-058): the CLI role holds nothing on the conversation tables.
+        "conversations": TableGrant(),
+        "messages": TableGrant(),
         "message_sources": TableGrant(),
     },
 }

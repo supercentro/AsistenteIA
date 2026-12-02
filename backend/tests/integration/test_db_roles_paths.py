@@ -229,7 +229,8 @@ UNGRANTED = [
     ("app", "SELECT created_at FROM document_chunks"),
     ("app", "DELETE FROM document_chunks"),
     ("app", "DELETE FROM ingestion_jobs"),
-    ("app", "DELETE FROM users"),
+    ("app", "DELETE FROM messages"),
+    ("app", "DELETE FROM message_sources"),
     (
         "app",
         "INSERT INTO users (name, email, password_hash, role) VALUES ('a', 'a@b.co', 'h', 'teacher')",  # noqa: E501
@@ -243,6 +244,7 @@ UNGRANTED = [
     ("worker", "SELECT name FROM subjects"),
     ("worker", "SELECT student_id FROM enrollments"),
     ("worker", "DELETE FROM documents"),
+    ("worker", "DELETE FROM users"),
     ("worker", "DELETE FROM document_chunks"),
     ("worker", "SELECT version_num FROM alembic_version"),
     ("cli", "SELECT name FROM subjects"),
