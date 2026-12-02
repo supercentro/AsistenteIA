@@ -57,6 +57,10 @@ SCENARIOS = {
         "POST",
         f"{API}/users/me/consent",
     ): "test_registration_login_profile_and_consent_are_persisted",
+    (
+        "DELETE",
+        f"{API}/users/me/consent",
+    ): "test_registration_login_profile_and_consent_are_persisted",
     ("GET", f"{API}/subjects"): "test_subjects_and_enrollments_are_persisted_and_cascade",
     ("POST", f"{API}/subjects"): "test_subjects_and_enrollments_are_persisted_and_cascade",
     (
@@ -188,6 +192,15 @@ def test_registration_login_profile_and_consent_are_persisted(
             "SELECT consent_version, consent_accepted_at IS NOT NULL FROM users "
             f"WHERE id = '{user_id}'",
         ) == [(CURRENT, True)]
+
+        withdrawn = client.delete(f"{API}/users/me/consent", headers=headers)
+        assert withdrawn.status_code == 200, withdrawn.text
+        assert rows(
+            cluster,
+            own_database,
+            "SELECT consent_version, consent_withdrawn_version, consent_withdrawn_at IS NOT NULL "
+            f"FROM users WHERE id = '{user_id}'",
+        ) == [(None, CURRENT, True)]
 
 
 def test_subjects_and_enrollments_are_persisted_and_cascade(

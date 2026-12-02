@@ -27,7 +27,15 @@ def test_me_returns_only_the_callers_profile(client: TestClient, make_user: Make
     assert body["id"] == ana.id
     assert body["email"] == "ana@example.com"
     assert body["role"] == "student"
-    assert set(body) == {"id", "name", "email", "role", "consent_version", "consent_accepted_at"}
+    assert set(body) == {
+        "id",
+        "name",
+        "email",
+        "role",
+        "consent_version",
+        "consent_accepted_at",
+        "consent_withdrawn_at",
+    }
     assert "argon2" not in response.text
 
 

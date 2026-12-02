@@ -130,7 +130,12 @@ def test_worker_needs_derived_from_raw_sql(inventory: Inventory) -> None:
 
 def test_api_needs_derived_from_orm_statements(inventory: Inventory) -> None:
     api = inventory.required("api")
-    assert api["users"]["UPDATE"] == {"consent_version", "consent_accepted_at"}
+    assert api["users"]["UPDATE"] == {
+        "consent_version",
+        "consent_accepted_at",
+        "consent_withdrawn_at",
+        "consent_withdrawn_version",
+    }
     assert "LOCK" in api["subjects"]
     assert {"DELETE"} <= set(api["subjects"]) and "DELETE" in api["enrollments"]
     assert "DELETE" in api["documents"] and "DELETE" not in api["ingestion_jobs"]

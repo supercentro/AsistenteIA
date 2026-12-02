@@ -34,6 +34,8 @@ KNOWN_COLUMNS: Final[dict[str, frozenset[str]]] = {
             "role",
             "consent_version",
             "consent_accepted_at",
+            "consent_withdrawn_at",
+            "consent_withdrawn_version",
             "created_at",
         }
     ),
@@ -123,7 +125,12 @@ MATRIX: Final[dict[str, dict[str, TableGrant]]] = {
             # default `student` of migration 0006 supplies it. The consent columns are fetched
             # server values, so the ORM does not insert them either; the consent endpoint UPDATEs.
             insert=_cols("name", "email", "password_hash"),
-            update=_cols("consent_version", "consent_accepted_at"),
+            update=_cols(
+                "consent_version",
+                "consent_accepted_at",
+                "consent_withdrawn_at",
+                "consent_withdrawn_version",
+            ),
         ),
         "subjects": TableGrant(
             select=_all("subjects"),

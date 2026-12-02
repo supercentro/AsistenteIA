@@ -187,8 +187,8 @@ def test_full_column_sets_become_table_level_and_partial_ones_stay_column_level(
         in sql
     )
     assert (
-        f'GRANT UPDATE ("consent_accepted_at", "consent_version") ON TABLE "public"."users" TO {app}'  # noqa: E501
-        in sql
+        'GRANT UPDATE ("consent_accepted_at", "consent_version", "consent_withdrawn_at", '
+        f'"consent_withdrawn_version") ON TABLE "public"."users" TO {app}' in sql
     )
     assert (
         f'GRANT SELECT ("id") ON TABLE "public"."document_chunks" TO "{DEFAULT_NAMES.worker}"'

@@ -5,6 +5,7 @@ happened when the request-scoped session was closed, after the 200 had been buil
 `UPDATE` was answered with success and nothing stored.
 """
 
+import logging
 import uuid
 from datetime import UTC, datetime
 from typing import Any, cast
@@ -17,6 +18,7 @@ from app.api.v1.endpoints.users import record_consent
 from app.core.config import Settings
 from app.core.errors import InvalidConsentVersionError
 from app.models.user import User, UserRole
+from app.repositories.user_repository import UserRepository
 from app.schemas.consent import ConsentRequest
 from app.services.consent_service import ConsentService
 from tests.constants import TEST_JWT_SECRET
@@ -57,11 +59,21 @@ def make_user() -> User:
     )
 
 
+class OneUser:
+    """Stands for the locked re-read of the caller's own row."""
+
+    def __init__(self, user: User) -> None:
+        self.user = user
+
+    def lock_for_consent_write(self, user_id: uuid.UUID) -> User | None:
+        return self.user if user_id == self.user.id else None
+
+
 def call(session: RecordingSession, user: User, version: str = CURRENT) -> Any:
     return record_consent(
         ConsentRequest(consent_version=version),
         user,
-        ConsentService(make_settings()),
+        ConsentService(make_settings(), cast(UserRepository, OneUser(user))),
         cast(Session, session),
     )
 
@@ -129,3 +141,17 @@ def test_a_second_acceptance_commits_again_and_keeps_the_version() -> None:
 
     assert session.calls == ["commit", "commit"]
     assert user.consent_version == CURRENT and second >= first
+
+
+def test_the_acceptance_is_logged_only_after_the_commit(caplog: pytest.LogCaptureFixture) -> None:
+    """A restore is repaired from these lines: a refused re-acceptance must leave none."""
+    refusal = ProgrammingError("UPDATE users ...", {}, Exception("permission denied"))
+    refused, accepted = make_user(), make_user()
+
+    with caplog.at_level(logging.INFO):
+        with pytest.raises(ProgrammingError):
+            call(RecordingSession(refusal), refused)
+        call(RecordingSession(), accepted)
+
+    lines = [r.getMessage() for r in caplog.records if "consent recorded" in r.getMessage()]
+    assert lines == [f"consent recorded id={accepted.id} version={CURRENT}"]

@@ -251,7 +251,10 @@ def test_upgrade_from_0003_leaves_existing_rows_unchanged(test_db_url: str) -> N
     subject = insert_subject(test_db_url, teacher)
     before = fetch_all(
         test_db_url,
-        "SELECT (SELECT md5(string_agg(u::text, '|' ORDER BY u.id)) FROM users u), "
+        # the columns of revision 0003: later revisions add some
+        "SELECT (SELECT md5(string_agg(row(u.id, u.name, u.email, u.password_hash, u.role, "
+        "u.consent_version, u.consent_accepted_at, u.created_at)::text, "
+        "'|' ORDER BY u.id)) FROM users u), "
         # the columns of revision 0003: a later revision adds one
         "(SELECT md5(string_agg(row(s.id, s.name, s.description, "
         "s.teacher_id, s.created_at)::text, "
@@ -262,7 +265,10 @@ def test_upgrade_from_0003_leaves_existing_rows_unchanged(test_db_url: str) -> N
 
     after = fetch_all(
         test_db_url,
-        "SELECT (SELECT md5(string_agg(u::text, '|' ORDER BY u.id)) FROM users u), "
+        # the columns of revision 0003: later revisions add some
+        "SELECT (SELECT md5(string_agg(row(u.id, u.name, u.email, u.password_hash, u.role, "
+        "u.consent_version, u.consent_accepted_at, u.created_at)::text, "
+        "'|' ORDER BY u.id)) FROM users u), "
         # the columns of revision 0003: a later revision adds one
         "(SELECT md5(string_agg(row(s.id, s.name, s.description, "
         "s.teacher_id, s.created_at)::text, "

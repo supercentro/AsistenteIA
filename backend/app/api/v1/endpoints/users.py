@@ -32,6 +32,25 @@ def record_consent(
     """
     updated = service.record(user, body.consent_version)
     commit_or_rollback(db)
+    service.log_acceptance(updated)
+    return UserResponse.model_validate(updated)
+
+
+@router.delete("/me/consent", response_model=UserResponse)
+def withdraw_consent(
+    user: CurrentUser,
+    service: Annotated[ConsentService, Depends(get_consent_service)],
+    db: DbSession,
+) -> UserResponse:
+    """Withdraw the caller's consent. Deletes nothing; the chat is refused until a new acceptance.
+
+    Only the token says whose consent it is. Committed before the response is built, and logged only
+    once the database has accepted it.
+    """
+    updated, changed = service.withdraw(user)
+    commit_or_rollback(db)
+    if changed:
+        service.log_withdrawal(updated)
     return UserResponse.model_validate(updated)
 
 

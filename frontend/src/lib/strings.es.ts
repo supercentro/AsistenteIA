@@ -16,6 +16,7 @@ export const strings = {
   nav: {
     label: 'Navegación principal',
     subjects: 'Asignaturas',
+    account: 'Mi cuenta',
     signOut: 'Cerrar sesión',
     signedInAs: (name: string) => `Sesión de ${name}`,
   },
@@ -87,7 +88,7 @@ export const strings = {
         heading: 'Datos necesarios y consecuencias de no aceptar',
         paragraphs: [
           'Los datos de la cuenta (nombre, correo electrónico y contraseña) son necesarios para crearla y usar el servicio.',
-          'La aceptación de esta política se solicita a los estudiantes, que son quienes hacen preguntas al asistente. Aceptar esta política es necesario para usar el asistente: sin la aceptación, la aplicación solo permite leer esta política y cerrar la sesión.',
+          'La aceptación de esta política se solicita a los estudiantes, que son quienes hacen preguntas al asistente. Aceptar esta política es necesario para usar el asistente: sin la aceptación, la aplicación solo permite leer esta política, entrar a la página «Mi cuenta» y cerrar la sesión.',
         ],
         items: [] as readonly string[],
       },
@@ -99,6 +100,7 @@ export const strings = {
           'Las conversaciones: cada pregunta que se escribe y cada respuesta del asistente.',
           'Por cada respuesta, las fuentes citadas: nombre del archivo, página y la referencia al fragmento del material.',
           'La versión de esta política que se acepta y la fecha y hora de la aceptación.',
+          'Si se retira el consentimiento, la fecha y hora del retiro y la versión retirada; la fecha de la aceptación anterior se conserva.',
         ],
       },
       purpose: {
@@ -159,15 +161,16 @@ export const strings = {
           'Si el responsable no responde o la respuesta es insuficiente, puede acudirse a la acción de hábeas data (arts. 14, 16 y 33 y siguientes).',
         ],
         notes: [
+          'El consentimiento se puede retirar en la página «Mi cuenta». Retirarlo no borra datos: para quien estudia, el asistente, las asignaturas y las conversaciones dejan de estar disponibles hasta aceptar de nuevo, aunque desde esa página se puede borrar todo el historial. Lo que ya se envió a Gemini no se recupera.',
           'También puede dirigirse a la autoridad de control en materia de protección de datos personales.',
         ],
       },
       notSelfService: {
         heading: 'Lo que todavía no se puede hacer sin ayuda',
         paragraphs: [] as readonly string[],
-        items: ['Eliminar la cuenta.', 'Retirar el consentimiento dado.'],
+        items: ['Eliminar la cuenta.'],
         notes: [
-          'Para estos casos, y para ejercer los derechos descritos arriba, es necesario contactar con el responsable de la base de datos.',
+          'Para eliminar la cuenta, y para ejercer los demás derechos descritos arriba, es necesario contactar con el responsable de la base de datos.',
           '[A COMPLETAR POR LA INSTITUCIÓN: medio concreto y responsable de atender los pedidos de acceso, rectificación, supresión y retiro del consentimiento, y nombre y datos de contacto de la autoridad de control competente.]',
         ],
       },
@@ -184,8 +187,40 @@ export const strings = {
     accepting: 'Guardando…',
     signOut: 'Cerrar sesión',
     policyLink: 'Abrir la política en una pestaña nueva',
+    account: 'Ir a Mi cuenta',
+    withdrawn:
+      'El consentimiento fue retirado. Para usar el asistente es necesario aceptar la política de privacidad de nuevo.',
+    neutral: 'Para usar el asistente es necesario aceptar la política de privacidad vigente.',
     versionChanged:
       'La política cambió mientras tanto. Recargue la página para ver la versión vigente.',
+  },
+  account: {
+    title: 'Mi cuenta',
+    consent: {
+      heading: 'Consentimiento',
+      loading: 'Consultando el estado del consentimiento…',
+      loadError: 'No se pudo consultar el estado del consentimiento.',
+      recorded: (version: string) =>
+        `Hay un consentimiento registrado para la versión ${version} de la política de privacidad.`,
+      none: 'No hay un consentimiento vigente registrado.',
+      withdrawn: 'El consentimiento fue retirado.',
+      action: 'Retirar el consentimiento',
+      question: '¿Retirar el consentimiento a la política de privacidad?',
+      bodyStudent:
+        'No se borra ningún dato: la cuenta, las inscripciones y las conversaciones se conservan. Hasta aceptar de nuevo no se podrá usar el asistente y la aplicación no mostrará las asignaturas ni las conversaciones; sí se podrá borrar todo el historial desde esta página. Lo que ya se envió a Gemini no se recupera.',
+      bodyTeacher:
+        'No se borra ningún dato: la cuenta y las asignaturas se conservan. La aplicación no ofrece una pantalla para volver a aceptar la política.',
+      confirm: 'Retirar consentimiento',
+      cancel: 'Cancelar',
+      working: 'Retirando…',
+      doneStudent:
+        'Se retiró el consentimiento. No se borró ningún dato. El asistente no está disponible hasta aceptar de nuevo.',
+      doneTeacher: 'Se retiró el consentimiento. No se borró ningún dato.',
+      unknownOutcome:
+        'No se pudo confirmar el resultado. Consulte de nuevo el estado del consentimiento antes de repetir la acción.',
+      check: 'Consultar de nuevo',
+      acceptAgain: 'Ir a aceptar la política de nuevo',
+    },
   },
   subjects: {
     titleStudent: 'Mis asignaturas',
@@ -386,6 +421,8 @@ export const strings = {
       cancel: 'Cancelar',
       working: 'Borrando…',
       done: 'Se borró todo el historial de conversaciones.',
+      unknownOutcome:
+        'No se pudo confirmar el resultado. Revise las conversaciones antes de repetir la acción.',
     },
     errors: {
       sharedLimit: 'El límite puede compartirse con otras personas que usen la misma conexión.',

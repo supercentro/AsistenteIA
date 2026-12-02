@@ -51,7 +51,14 @@ def test_the_decided_least_privilege_properties() -> None:
     assert MATRIX[WORKER]["document_chunks"].select == frozenset({"id"})
     assert not MATRIX[WORKER]["document_chunks"].delete
     assert "role" not in MATRIX[APP]["users"].insert and "role" in MATRIX[CLI]["users"].insert
-    assert MATRIX[APP]["users"].update == frozenset({"consent_version", "consent_accepted_at"})
+    assert MATRIX[APP]["users"].update == frozenset(
+        {
+            "consent_version",
+            "consent_accepted_at",
+            "consent_withdrawn_at",
+            "consent_withdrawn_version",
+        }
+    )
     assert "role" not in MATRIX[APP]["users"].update
     assert MATRIX[APP]["subjects"].lock_carrier == "description"
     assert not any(g.delete for g in MATRIX[WORKER].values())

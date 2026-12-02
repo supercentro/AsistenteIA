@@ -171,6 +171,25 @@ paths:
               schema: { $ref: '#/components/schemas/Error' }
         '500': { $ref: '#/components/responses/InternalError' }
         '503': { $ref: '#/components/responses/ServiceUnavailable' }
+    delete:
+      tags: [Auth]
+      summary: Withdraw the consent to the privacy policy
+      description: |
+        Acts only on the account of the token. The accepted version is moved aside (kept as stored
+        evidence, not returned), `consent_version` becomes null, `consent_withdrawn_at` is set and
+        `consent_accepted_at` is kept. Nothing is deleted. From then on the chat answers 403
+        `CONSENT_REQUIRED`; a turn in flight is not stored. Without an accepted version nothing
+        changes and the answer is still 200. What was already sent to the model provider is not
+        recalled. Accepting again uses `POST /users/me/consent`.
+      responses:
+        '200':
+          description: The updated profile
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/User' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '500': { $ref: '#/components/responses/InternalError' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
 
   /users/me/conversations:
     delete:
@@ -822,14 +841,15 @@ components:
         expires_in: { type: integer, description: Seconds }
     User:
       type: object
-      required: [id, name, email, role, consent_version, consent_accepted_at]
+      required: [id, name, email, role, consent_version, consent_accepted_at, consent_withdrawn_at]
       properties:
         id: { type: string, format: uuid }
         name: { type: string }
         email: { type: string, format: email }
         role: { type: string, enum: [teacher, student] }
-        consent_version: { type: string, nullable: true }
-        consent_accepted_at: { type: string, format: date-time, nullable: true }
+        consent_version: { type: string, nullable: true, description: Accepted policy version; null before accepting and after a withdrawal }
+        consent_accepted_at: { type: string, format: date-time, nullable: true, description: Time of the latest acceptance; kept after a withdrawal }
+        consent_withdrawn_at: { type: string, format: date-time, nullable: true, description: Time of the latest withdrawal; cleared by a new acceptance. Consent is valid only if consent_version is the current one }
     SubjectCreate:
       type: object
       required: [name]

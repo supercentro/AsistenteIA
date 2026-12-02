@@ -20,6 +20,7 @@ const user: User = {
   role: 'student',
   consent_version: null,
   consent_accepted_at: null,
+  consent_withdrawn_at: null,
 }
 
 beforeEach(() => {

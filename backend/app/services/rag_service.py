@@ -194,7 +194,9 @@ class RAGService:
         # First statement of the transaction: an unenrolment of this student in this subject
         # either finished before we look at the enrollment or waits until we commit.
         self._enrollment_repo.lock_student_subject(context.student_id, context.subject_id)
-        self._check_consent(context.student_id)
+        # Read under a shared lock of the user row: a withdrawal either committed before, and the
+        # turn is refused, or waits until this transaction ends.
+        self._check_consent(context.student_id, locked=True)
         self._check_enrollment(context.student_id, context.subject_id)
         conversation = self._resolve_conversation(
             context.student_id, context.subject_id, context.conversation_id
@@ -271,8 +273,14 @@ class RAGService:
             no_material=not context.chunks,
         )
 
-    def _check_consent(self, student_id: uuid.UUID) -> None:
-        user = self._user_repo.get_by_id(student_id)
+    def check_consent_before_generation(self, student_id: uuid.UUID) -> None:
+        """Consent may have been withdrawn while the request was embedding and retrieving: read it
+        again right before anything is sent to the provider. A short read of its own."""
+        self._check_consent(student_id)
+
+    def _check_consent(self, student_id: uuid.UUID, *, locked: bool = False) -> None:
+        read = self._user_repo.lock_for_consent_read if locked else self._user_repo.get_by_id
+        user = read(student_id)
         if user is None:
             raise UnauthorizedError(TOKEN_ERROR_MESSAGE, headers={"WWW-Authenticate": "Bearer"})
         if not has_current_consent(user, self._settings):
