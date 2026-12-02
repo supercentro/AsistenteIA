@@ -1112,3 +1112,495 @@ mergeá el PR 41
 - No hay validación pedagógica ni evaluación legal; la activación con estudiantes reales sigue bloqueada. El interruptor público no es un control de seguridad.
 - La observación del revisor de que «Que se consulte mucho muestra interés, no dificultad» afirma de más quedó abierta; el usuario mantuvo el texto.
 - Los cambios de las Features 3 (`frequent-questions-and-topics`) y 4 (`learning-difficulty-signals`) siguen sin archivar: sus specs no están en `openspec/specs`, aunque la de Feature 7 se apoya en ellas.
+
+
+---
+
+## 19. Eliminación de datos personales y retiro del consentimiento (`personal-data-erasure`)
+
+**Herramientas:** Claude Code (modelo `claude-sonnet-5-5`, según la transcripción), OpenSpec 1.15.0 y SpecBoot; Docker (bases PostgreSQL con pgvector desechables), Playwright (suite y MCP), GitHub CLI y CI de GitHub Actions; revisión adversarial con subagentes independientes de contexto limpio y de solo lectura. No se usó Gemini ni datos reales.
+
+Los bloques de código de 19.1 son el texto íntegro de cada mensaje del usuario, copiado de la transcripción de la sesión por un programa (se indica la línea y la hora UTC) y comprobado contra ella; la tabla de aprobaciones cita fragmentos literales de esos mismos mensajes, también comprobados. Los mensajes del sistema y los informes de los subagentes no se presentan como palabras del usuario. Todo lo demás de la sección son resúmenes escritos después, no transcripciones. Los mensajes del usuario sobre otros cambios de la misma sesión (Features 3, 4, 5 y 7) no se incluyen.
+
+### 19.1 Prompts y aprobaciones del usuario
+
+**Prompt 1 — planificación del cambio, sin implementar (transcripción, línea 139213, 2026-11-30 23:26 UTC; mensaje textual):**
+
+```
+Continuá con la planificación de `personal-data-erasure` y retiro de consentimiento mediante el workflow oficial OpenSpec + SpecBoot de AsistenteIA.
+
+**Objetivo:** establecer las condiciones necesarias para que los usuarios puedan eliminar sus datos personales y retirar su consentimiento, como requisito previo a Feature 5.
+
+**Decisiones aprobadas:**
+- Priorizar esta capacidad antes de implementar perfiles persistentes de aprendizaje.
+- Respetar el contrato existente de eliminación de cuenta, evaluando los casos especiales de docentes con asignaturas.
+- Diferenciar claramente retiro de consentimiento, eliminación de conversaciones y eliminación de cuenta.
+- Considerar el efecto del borrado sobre métricas agregadas, datos relacionados, backups y registros.
+- Mantener los controles de seguridad, aislamiento y privilegios existentes.
+- Reutilizar la arquitectura y las especificaciones actuales, evitando ampliaciones innecesarias.
+
+**Autorizaciones y límites:**
+- Autorizo exploración y creación de los artefactos de planificación OpenSpec.
+- No autorizo todavía implementación, migraciones ni modificaciones de bases de datos persistentes.
+- No modificar contratos o decisiones arquitectónicas aprobadas sin identificar primero la necesidad y solicitar autorización.
+- No modificar skills ni estándares de OpenSpec/SpecBoot.
+- No utilizar Gemini ni otros LLM externos.
+- No realizar commit, push, PR, merge, despliegue ni archive.
+- No modificar Feature 5 ni los experimentos RAG.
+
+Aplicá los procedimientos y controles del workflow oficial instalado.
+
+**Resultado esperado:** propuesta OpenSpec validada, alternativas evaluadas, riesgos identificados y decisiones puntuales que requieran mi aprobación antes de implementar, con recomendación GO/NO-GO.
+```
+
+**Prompt 2 — decisiones de la planificación y evaluación de E3, E4 y E9, sin implementar lo condicionado (transcripción, línea 139481, 2026-11-30 23:35 UTC; mensaje textual):**
+
+```
+Continuá con `personal-data-erasure` mediante el workflow oficial OpenSpec + SpecBoot de AsistenteIA.
+
+**Objetivo:** preparar la implementación segura del retiro de consentimiento y eliminación de cuenta, respetando el contrato y las restricciones actuales.
+
+**Decisiones aprobadas:**
+- Apruebo E1, E2, E5, E6, E7, E8, E10 y E11 según las recomendaciones documentadas, exclusivamente para desarrollo con datos ficticios.
+- Autorizo la migración 0010 y las modificaciones necesarias del contrato dentro del alcance E1.
+- Mantener un único cambio OpenSpec con dos PR secuenciales: retiro de consentimiento y eliminación de cuenta.
+- No modificar las reglas de métricas ni cerrar sus riesgos de privacidad.
+
+**Decisiones condicionadas:**
+- E3: antes de implementar el permiso de eliminación, realizar una revisión independiente de seguridad y justificar el alcance mínimo de privilegios, la protección contra borrado de cuentas ajenas y la atomicidad.
+- E4: evaluar la protección frente a tokens robados y presentar una recomendación sobre reautenticación, sin cambiar todavía el contrato.
+- E9: verificar que retirar los permisos CLI no provoque regresiones en operaciones existentes.
+
+**Autorizaciones y límites:**
+- Podés completar la planificación y las revisiones necesarias para resolver E3, E4 y E9.
+- No iniciar la implementación de las decisiones condicionadas hasta mi aprobación.
+- No modificar bases persistentes, infraestructura, secretos, skills ni estándares.
+- No utilizar Gemini ni modificar Feature 5 o RAG.
+- No realizar commit, push, PR, merge, despliegue ni archive.
+- No activar funcionalidades con estudiantes reales.
+
+Aplicá los controles del workflow oficial, sin crear procedimientos paralelos.
+
+**Resultado esperado:** informe breve con alternativas y evidencias para E3, E4 y E9, riesgos residuales y recomendación GO/NO-GO para autorizar la implementación completa.
+```
+
+**Prompt 3 — decisiones B2, E3, E4 y E9 e implementación del primer incremento (transcripción, línea 140012, 2026-12-01 01:24 UTC; mensaje textual):**
+
+```
+Continuá con `personal-data-erasure` utilizando el workflow oficial OpenSpec + SpecBoot.
+
+**Decisiones aprobadas:** B2, E3, E4 y E9 conforme a las recomendaciones del último informe.
+
+Autorizo actualizar los artefactos OpenSpec para reflejar estas decisiones y avanzar con la implementación incremental, comenzando por el retiro de consentimiento y respetando la división en dos PR previamente aprobada.
+
+Antes de implementar, completá la revisión independiente de las correcciones de planificación que aún no fueron verificadas. Si aparecen hallazgos, investigalos y corregilos dentro del alcance autorizado.
+
+**Límites:**
+- Exclusivamente datos ficticios y bases desechables.
+- No modificar bases persistentes, infraestructura ni secretos.
+- No modificar Feature 5, RAG, skills ni estándares.
+- No activar funcionalidades con estudiantes reales.
+- No realizar commit, push, PR, merge, despliegue ni archive sin autorización posterior.
+- Mantener abiertos los riesgos residuales y las deudas técnicas correspondientes.
+
+Delegá la implementación, pruebas, seguridad y revisión adversarial al workflow oficial instalado.
+
+**Resultado esperado:** primer incremento implementado y validado, con evidencias, hallazgos y recomendación GO/NO-GO para autorizar commit y apertura del primer PR.
+```
+
+**Prompt 4 — completar la validación del primer incremento (transcripción, línea 141756, 2026-12-02 00:43 UTC; mensaje textual):**
+
+```
+Continuá con el primer incremento de `personal-data-erasure` utilizando el workflow oficial OpenSpec + SpecBoot.
+
+**Objetivo:** completar la validación del retiro de consentimiento y determinar si está listo para commit y PR.
+
+**Decisiones aprobadas:**
+- Autorizo completar las verificaciones pendientes, incluidas las pruebas completas, mutación, pruebas contra servidor real, recorrido de navegador y nueva revisión adversarial.
+- Autorizo liberar recursos de memoria utilizados exclusivamente por procesos y entornos descartables de esta feature, sin afectar servicios ni contenedores existentes del usuario.
+- Apruebo provisionalmente los textos del retiro de consentimiento, sujetos a coherencia con el comportamiento real y a los ajustes menores necesarios.
+- Para el segundo incremento, apruebo como criterio inicial un máximo de cinco intentos de contraseña por minuto, con su correspondiente validación de seguridad.
+
+**Autorizaciones y límites:**
+- Podés investigar, corregir y repetir los controles afectados dentro del alcance del primer incremento.
+- Priorizá ejecutar las verificaciones de forma secuencial y con consumo de memoria controlado.
+- No omitir ni flexibilizar controles obligatorios por limitaciones de recursos.
+- Si no es posible completar una verificación, registrala como BLOQUEADA.
+- No modificar bases persistentes, infraestructura, secretos, skills ni estándares generales.
+- No tocar los contenedores del usuario, la carpeta principal, Feature 5 ni los experimentos RAG.
+- No implementar todavía la eliminación de cuenta.
+- No utilizar Gemini ni datos reales.
+- No realizar commit, push, PR, merge, despliegue ni archive.
+
+Aplicá los procedimientos y controles definidos por OpenSpec + SpecBoot, reutilizando las evidencias existentes.
+
+**Resultado esperado:** informe breve con verificaciones PASS/FAIL/SKIPPED/BLOQUEADO, resultados de la revisión adversarial, riesgos pendientes y recomendación GO/NO-GO para autorizar el primer PR.
+```
+
+**Prompt 5 — textos finales del retiro, commit, push y PR 1 (transcripción, línea 142522, 2026-12-02 13:15 UTC; mensaje textual):**
+
+```
+Continuá con el primer incremento de `personal-data-erasure` mediante el workflow oficial OpenSpec + SpecBoot.
+
+**Decisiones aprobadas:**
+- Apruebo los textos finales del retiro de consentimiento.
+- Autorizo commit, push de la rama correspondiente y apertura del PR 1 hacia `main`.
+- Antes de publicar, completá la revisión independiente pendiente del reporte de evidencias (tarea 7.2) y resolvé cualquier hallazgo bloqueante o mayor.
+- Confirmá que `mypy --strict` se ejecute satisfactoriamente en CI. Si falla, investigá y corregí dentro del alcance autorizado.
+- Reutilizá las verificaciones existentes sin repetir controles suficientemente validados.
+
+**Límites:**
+- Solo retiro de consentimiento; no implementar todavía el borrado de cuenta.
+- No modificar bases persistentes, contenedores del usuario, infraestructura, secretos, skills ni estándares.
+- No modificar Feature 5, RAG ni la carpeta principal.
+- No utilizar Gemini ni datos reales.
+- No realizar merge, despliegue ni archive.
+- Mantener abiertos TD-084 y TD-072 y los demás riesgos no resueltos.
+
+Las decisiones sobre actualizar `backend-standards.md`, `readme.md` y el tratamiento específico de errores 503 quedan pendientes; no ampliar el alcance sin autorización.
+
+**Resultado esperado:** PR 1 abierto con URL, commits, resultados de CI, revisión independiente, hallazgos y recomendación GO/NO-GO para merge.
+```
+
+**Prompt 6 — cierre de evidencias del PR 43 (tarea 7.3 y tratamiento de los 503) (transcripción, línea 142704, 2026-12-02 13:33 UTC; mensaje textual):**
+
+```
+Continuá con el PR #43 de `personal-data-erasure` utilizando OpenSpec + SpecBoot.
+
+**Objetivo:** completar el cierre de evidencias del primer incremento y dejar el PR listo para decidir su merge.
+
+**Decisiones aprobadas:**
+- Registrar los resultados comprobables del CI en los artefactos correspondientes y completar la tarea 7.3.
+- Mantener el tratamiento conservador de los errores 503 como resultado desconocido, sin asumir que el retiro falló.
+- Reutilizar la evidencia existente y aplicar únicamente las verificaciones requeridas por el workflow oficial.
+
+**Autorizaciones:**
+- Modificaciones documentales mínimas dentro del PR #43.
+- Commit y push de esas modificaciones a la misma rama.
+- Corregir hallazgos que surjan dentro del alcance autorizado.
+
+**Límites:**
+- No realizar merge todavía.
+- No ejecutar migraciones en bases persistentes ni actualizar entornos existentes.
+- No implementar el borrado de cuenta (PR 2).
+- No modificar infraestructura, secretos, skills ni estándares generales.
+- No utilizar Gemini.
+- Mantener abiertos TD-084 y TD-072.
+- No modificar la carpeta principal ni los experimentos RAG.
+
+Confirmá el resultado del CI posterior al push y entregá una recomendación GO/NO-GO para merge, distinguiendo claramente merge de despliegue y migración.
+```
+
+**Prompt 7 — merge del PR 43 (transcripción, línea 142762, 2026-12-02 13:58 UTC; mensaje textual):**
+
+```
+Continuá con `personal-data-erasure` mediante el workflow oficial OpenSpec + SpecBoot.
+
+**Objetivo:** completar el merge del PR #43, correspondiente al primer incremento de retiro de consentimiento.
+
+**Autorizaciones:**
+- Autorizo explícitamente el merge del PR #43 hacia `main`.
+- Confirmá previamente que el PR continúa fusionable, con todos los controles obligatorios aprobados y sin nuevos hallazgos bloqueantes.
+- Ejecutá el merge según las convenciones del repositorio.
+- Verificá el resultado y el CI de `main`.
+
+**Límites:**
+- No ejecutar la migración 0010 sobre bases persistentes.
+- No desplegar ni actualizar los entornos existentes.
+- No modificar la carpeta principal ni sus archivos sin seguimiento.
+- No implementar todavía el borrado de cuenta (PR 2).
+- No realizar archive de `personal-data-erasure`.
+- No modificar infraestructura, secretos, skills ni estándares.
+- No utilizar Gemini ni datos reales.
+- Mantener abiertos TD-084 y TD-072.
+
+**Resultado esperado:** SHA del merge, estado del CI en `main`, confirmación de que los entornos persistentes permanecen intactos y recomendación GO/NO-GO para comenzar el segundo incremento.
+```
+
+**Prompt 8 — implementación del segundo incremento (eliminación de cuenta) (transcripción, línea 142830, 2026-12-02 14:18 UTC; mensaje textual):**
+
+```
+Continuá con el segundo incremento de `personal-data-erasure` utilizando el workflow oficial OpenSpec + SpecBoot de AsistenteIA.
+
+**Objetivo:** implementar de forma segura la eliminación de cuenta (`DELETE /users/me`), completando el alcance aprobado del cambio.
+
+**Decisiones aprobadas:**
+- Trabajar en una rama nueva desde `origin/main` en `051e4f8`, utilizando un worktree aislado.
+- Implementar el borrado de cuenta conforme al contrato y los artefactos OpenSpec aprobados.
+- Exigir contraseña y aplicar el límite inicial de cinco intentos por minuto, verificando que proteja efectivamente la operación.
+- Mantener el comportamiento 409 para docentes con asignaturas.
+- Respetar las decisiones E3 y E9 sobre privilegios y permisos.
+- Preservar los controles de consentimiento del PR #43 y verificar que no existan regresiones.
+- Utilizar exclusivamente datos ficticios y bases desechables.
+
+**Autorizaciones y límites:**
+- Autorizo implementar código, pruebas y documentación estrictamente necesarios para el segundo incremento.
+- Autorizo las revisiones adversariales y verificaciones exigidas por el workflow, incluida la corrección autónoma de hallazgos dentro del alcance.
+- No modificar bases persistentes, contenedores del usuario, infraestructura ni secretos.
+- No modificar la carpeta principal, Feature 5, RAG, skills ni estándares generales.
+- No utilizar Gemini ni datos reales.
+- No realizar commit, push, PR, merge, despliegue ni archive.
+- No cerrar TD-084 ni TD-072 sin evidencia suficiente.
+
+Reutilizá las evidencias existentes del PR #43 y evitá repetir controles suficientemente validados.
+
+**Resultado esperado:** eliminación de cuenta implementada y validada, revisión adversarial independiente, riesgos residuales identificados y recomendación GO/NO-GO para autorizar commit y apertura del PR 2.
+```
+
+**Prompt 9 — mensaje breve durante la implementación (transcripción, línea 142962, 2026-12-02 14:22 UTC; mensaje textual):**
+
+```
+podes probar de nuevo
+```
+
+**Prompt 10 — publicación del PR 2 (transcripción, línea 144820, 2026-12-02 16:24 UTC; mensaje textual):**
+
+```
+Continuá con el segundo incremento de `personal-data-erasure` mediante el workflow oficial OpenSpec + SpecBoot.
+
+Las decisiones sobre textos finales, commit, push y apertura del PR 2 **ya están aprobadas**. No las vuelvas a solicitar.
+
+**Objetivo:** completar la publicación de `feature/personal-data-erasure-deletion` hacia `main`.
+
+Antes de publicar, completá la revisión independiente pendiente del reporte actualizado y corregí cualquier hallazgo bloqueante o mayor dentro del alcance aprobado.
+
+Autorizo:
+- Commit y push de la rama del segundo incremento.
+- Apertura del PR 2.
+- Verificaciones obligatorias y correcciones proporcionales.
+- Confirmación de `mypy --strict` en CI.
+
+**Límites:**
+- No realizar merge, despliegue ni archive.
+- No modificar bases persistentes, infraestructura, secretos, skills ni estándares.
+- No modificar la carpeta principal, Feature 5 ni RAG.
+- No utilizar Gemini ni datos reales.
+- Mantener abiertos TD-085, TD-084 y TD-072.
+
+Reutilizá las evidencias existentes y evitá repetir trabajo suficientemente validado.
+
+**Resultado esperado:** PR abierto con URL, commits, resultados de CI, revisión adversarial y recomendación GO/NO-GO para merge.
+```
+
+**Prompt 11 — merge del PR 44 (transcripción, línea 145074, 2026-12-02 16:55 UTC; mensaje textual):**
+
+```
+Continuá con `personal-data-erasure` utilizando el workflow oficial OpenSpec + SpecBoot.
+
+**Objetivo:** completar el merge del PR #44 de eliminación de cuenta.
+
+**Autorizaciones:**
+- Autorizo explícitamente el merge squash del PR #44 hacia `main`.
+- Antes del merge, verificá que siga fusionable, que el CI obligatorio esté aprobado y que no existan nuevos hallazgos bloqueantes.
+- Verificá el resultado del merge y el CI posterior de `main`.
+- Conservá la rama original.
+
+**Límites:**
+- No ejecutar migraciones sobre bases persistentes ni modificar privilegios de los entornos existentes.
+- No realizar despliegues ni actualizar la carpeta principal.
+- No modificar infraestructura, secretos, skills ni estándares.
+- No utilizar Gemini ni datos reales.
+- No realizar todavía el archive de `personal-data-erasure`.
+- No cerrar TD-085, TD-084 ni TD-072 sin evidencia suficiente.
+
+Entregá el SHA del merge, estado del CI de `main`, riesgos abiertos y recomendación GO/NO-GO para el cierre documental del cambio OpenSpec.
+```
+
+**Prompt 12 — cierre documental tras los PR 43 y 44 (transcripción, línea 145201, 2026-12-02 17:55 UTC; mensaje textual):**
+
+```
+Continuá con el cierre documental de `personal-data-erasure` utilizando el workflow oficial OpenSpec + SpecBoot.
+
+**Objetivo:** completar las evidencias y tareas pendientes después de los merges de los PR #43 y #44.
+
+**Decisiones aprobadas:**
+- Marcar la tarea 8.11 como completada, respaldándola con el resultado verificable de `mypy --strict` y el CI de `main`.
+- Reconciliar los ítems de E7 con `privacy-consent-ui`, respetando las decisiones y especificaciones existentes.
+- Mantener abiertas TD-085, TD-084 y TD-072.
+- Reutilizar las evidencias y verificaciones anteriores.
+
+**Autorizaciones:**
+- Realizar los cambios documentales estrictamente necesarios.
+- Crear una rama desde `origin/main` actualizado, utilizando un entorno aislado.
+- Realizar commit, push y abrir un PR documental hacia `main`.
+- Ejecutar los controles aplicables del workflow oficial.
+
+**Límites:**
+- No modificar código productivo, bases persistentes, infraestructura, secretos, skills ni estándares.
+- No actualizar la carpeta principal ni sus contenedores.
+- No utilizar Gemini.
+- No realizar merge, despliegue ni archive.
+- No ejecutar todavía `/opsx:sync` ni ampliar el alcance a otros cambios OpenSpec.
+
+**Resultado esperado:** PR documental abierto, tareas reconciliadas, validación OpenSpec, CI y recomendación GO/NO-GO para merge.
+```
+
+**Prompt 13 — merge del PR 45 (transcripción, línea 145394, 2026-12-02 18:09 UTC; mensaje textual):**
+
+```
+Continuá con el cierre de `personal-data-erasure` mediante OpenSpec + SpecBoot.
+
+**Objetivo:** fusionar el PR #45 y verificar que el cierre documental quede integrado correctamente en `main`.
+
+**Autorizaciones:**
+- Autorizo explícitamente el merge squash del PR #45.
+- Confirmá previamente que continúa fusionable, con CI obligatorio aprobado y sin hallazgos bloqueantes.
+- Verificá el merge y el CI posterior de `main`.
+- Conservá la rama original.
+
+**Límites:**
+- No ejecutar todavía `/opsx:sync` ni archive.
+- No modificar `privacy-consent-ui`.
+- No modificar `docs/backend-standards.md` ni `readme.md` en esta operación.
+- No modificar código productivo, bases persistentes, infraestructura, secretos ni skills.
+- No actualizar la carpeta principal ni sus contenedores.
+- No realizar despliegues ni utilizar Gemini.
+- Mantener abiertas TD-085, TD-084 y TD-072.
+
+**Resultado esperado:** SHA del merge, estado del CI de `main`, confirmación del cierre documental y recomendación GO/NO-GO para sincronización y archive.
+```
+
+**Prompt 14 — preparar la sincronización de specs y alinear documentos (transcripción, línea 145541, 2026-12-02 18:41 UTC; mensaje textual):**
+
+```
+Continuá con el cierre de `personal-data-erasure` utilizando el workflow oficial OpenSpec + SpecBoot.
+
+**Objetivo:** preparar la sincronización de especificaciones y resolver las divergencias documentales pendientes antes del archive.
+
+**Decisiones aprobadas:**
+- Autorizar ajustes mínimos en `docs/backend-standards.md` y `readme.md` para reflejar el comportamiento ya implementado de retiro de consentimiento y eliminación de cuenta.
+- Revisar los deltas de `personal-data-erasure` frente a las specs principales y preparar su sincronización mediante el workflow oficial.
+- Prestar especial atención a la requirement eliminada de `conversation-history`, verificando que su eliminación sea correcta y no suprima obligaciones vigentes.
+- Mantener abiertas TD-085, TD-084 y TD-072.
+- Registrar el hallazgo intermitente de `open_fds_in` para tratamiento independiente, sin corregirlo dentro de este cambio.
+
+**Autorizaciones y límites:**
+- Autorizo modificaciones documentales y de especificaciones estrictamente necesarias para esta etapa.
+- No autorizar cambios funcionales, de seguridad ni de arquitectura.
+- No modificar `privacy-consent-ui` ni otros cambios OpenSpec.
+- No modificar bases persistentes, infraestructura, secretos, skills ni estándares técnicos ajenos a la corrección documental aprobada.
+- No actualizar la carpeta principal ni sus contenedores.
+- No utilizar Gemini.
+- No realizar commit, push, PR, merge, despliegue ni archive todavía.
+- Si la sincronización detecta conflictos funcionales o decisiones nuevas, solicitá aprobación antes de resolverlos.
+
+Ejecutá los controles aplicables del workflow oficial y reutilizá las evidencias existentes.
+
+**Resultado esperado:** documentación alineada, diferencias entre specs revisadas, validaciones ejecutadas y recomendación GO/NO-GO para autorizar la publicación del cierre y su posterior archive.
+```
+
+**Prompt 15 — autorización de commit, push y PR documental (transcripción, línea 145757, 2026-12-02 18:46 UTC; mensaje textual):**
+
+```
+Autorizo commit, push y PR documental del cierre
+```
+
+**Prompt 16 — merge del PR 46, sincronización y archive local (transcripción, línea 145919, 2026-12-02 19:17 UTC; mensaje textual):**
+
+```
+Continuá con el cierre de `personal-data-erasure` utilizando el workflow oficial OpenSpec + SpecBoot.
+
+**Objetivo:** completar el merge del PR #46 y, después de verificar su integración, sincronizar y archivar exclusivamente `personal-data-erasure`.
+
+**Decisiones aprobadas:**
+- Autorizo explícitamente el merge squash del PR #46 hacia `main`, sujeto a CI obligatorio aprobado y ausencia de hallazgos bloqueantes.
+- Una vez confirmado el merge y el CI de `main`, autorizo la sincronización y el archive de `personal-data-erasure` conforme al workflow oficial.
+- Verificá que las especificaciones sincronizadas respeten las obligaciones existentes y que el resultado sea consistente con la simulación documentada.
+- Mantené abiertas TD-085, TD-084 (a–e), TD-072 y TD-086.
+
+**Límites:**
+- No modificar ni archivar `privacy-consent-ui` u otros cambios OpenSpec.
+- No modificar código productivo, bases persistentes, infraestructura, secretos ni skills.
+- No corregir TD-086 dentro de este alcance.
+- No actualizar la carpeta principal ni sus contenedores.
+- No ejecutar migraciones persistentes ni despliegues.
+- No utilizar Gemini ni datos reales.
+- Para los artefactos del archive, autorizo modificaciones y validaciones locales, pero no nuevos commits, push ni PR sin una autorización posterior.
+
+**Resultado esperado:** SHA del merge, estado del CI de `main`, resultado de la sincronización, validación del archive y riesgos pendientes. Si aparece una diferencia funcional respecto de la simulación, detené el archive y solicitá aprobación.
+```
+
+**Prompt 17 — publicar el archive y registrar el uso de IA en este archivo (transcripción, línea 146028, 2026-12-02 19:32 UTC; mensaje textual):**
+
+```
+Continuá con el cierre de `personal-data-erasure` utilizando el workflow oficial OpenSpec + SpecBoot.
+
+**Objetivo:** publicar el archive ya preparado y validado en la rama `chore/archive-personal-data-erasure`.
+
+**Decisiones aprobadas:**
+- Apruebo la sincronización y el archive local realizados, según las evidencias reportadas.
+- Autorizo registrar en `prompts.md` el uso relevante de IA durante el desarrollo, con prompts y aprobaciones textuales verificables, revisiones adversariales, desviaciones y resultados. No inventar citas ni presentar resúmenes como transcripciones.
+- Mantener abiertas TD-085, TD-084 (a–e), TD-072 y TD-086.
+- Conservar intacto `privacy-consent-ui` y sus tres tareas pendientes.
+
+**Autorizaciones:**
+- Completar la documentación estrictamente necesaria para el archive.
+- Realizar commit y push exclusivamente de la rama del archive.
+- Abrir un PR hacia `main`.
+- Ejecutar los controles aplicables del workflow oficial, reutilizando las evidencias existentes.
+- Corregir autónomamente hallazgos dentro del alcance documental autorizado.
+
+**Límites:**
+- No modificar código productivo, bases persistentes, infraestructura, secretos, skills ni estándares.
+- No modificar otros cambios OpenSpec ni corregir TD-086.
+- No actualizar la carpeta principal ni sus contenedores.
+- No utilizar Gemini ni datos reales.
+- No realizar merge, despliegue ni migraciones persistentes.
+- No activar funcionalidades con estudiantes reales.
+
+**Resultado esperado:** PR abierto con URL, commits, validación OpenSpec, CI, revisión de coherencia documental y recomendación GO/NO-GO para merge.
+```
+
+**Aprobaciones textuales (fragmentos de los mensajes anteriores):**
+
+| Transcripción, línea | UTC | Fragmento literal |
+|---|---|---|
+| 140012 | 2026-12-01 01:24 | «**Decisiones aprobadas:** B2, E3, E4 y E9 conforme a las recomendaciones del último informe.» |
+| 140012 | 2026-12-01 01:24 | «Autorizo actualizar los artefactos OpenSpec para reflejar estas decisiones y avanzar con la implementación incremental, comenzando por el retiro de consentimiento y respetando la división en dos PR previamente aprobada.» |
+| 141756 | 2026-12-02 00:43 | «Apruebo provisionalmente los textos del retiro de consentimiento» |
+| 141756 | 2026-12-02 00:43 | «apruebo como criterio inicial un máximo de cinco intentos de contraseña por minuto» |
+| 142522 | 2026-12-02 13:15 | «Apruebo los textos finales del retiro de consentimiento.» |
+| 142522 | 2026-12-02 13:15 | «Autorizo commit, push de la rama correspondiente y apertura del PR 1 hacia `main`.» |
+| 142762 | 2026-12-02 13:58 | «Autorizo explícitamente el merge del PR #43 hacia `main`.» |
+| 144820 | 2026-12-02 16:24 | «Las decisiones sobre textos finales, commit, push y apertura del PR 2 **ya están aprobadas**.» |
+| 145074 | 2026-12-02 16:55 | «Autorizo explícitamente el merge squash del PR #44 hacia `main`.» |
+| 145757 | 2026-12-02 18:46 | «Autorizo commit, push y PR documental del cierre» |
+| 145919 | 2026-12-02 19:17 | «Autorizo explícitamente el merge squash del PR #46 hacia `main`» |
+| 146028 | 2026-12-02 19:32 | «Apruebo la sincronización y el archive local realizados, según las evidencias reportadas.» |
+
+**Decisiones del usuario (resumidas, no textuales):** un cambio con dos Pull Requests (retiro del consentimiento con la página «Mi cuenta», y después eliminación de cuenta); el retiro mueve la versión aceptada a otra columna y deja `consent_version` vacía para que el código anterior también rechace al usuario (B2); el permiso `DELETE` sobre `users` para el rol de la API (E3), la contraseña en el cuerpo de `DELETE /users/me` con límite por cuenta (E4), la baja de los tres permisos sin uso del rol CLI (E9); un 503 sigue tratándose como resultado desconocido; solo datos ficticios y bases desechables; cada commit, push, PR, merge y el archive con autorización propia.
+
+### 19.2 Cómo se usó el flujo y los subagentes
+
+- El flujo lo siguió la propia sesión (instrucciones de `openspec apply`, pruebas primero, tareas de `tasks.md` marcadas al verificarse). Las definiciones de agentes de backend y frontend del repositorio solo planifican y revisan: no se les delegó código.
+- Se usaron siete revisiones independientes (subagentes de solo lectura, sin ejecutar nada): dos de la planificación, tres del primer incremento (código; reevaluación de las correcciones; reporte de evidencias) y dos del segundo (código; reporte actualizado). Sus hallazgos y su resolución constan en los reportes de `openspec/changes/archive/2026-12-02-personal-data-erasure/reports/`.
+- El revisor no ejecutó pruebas: las cifras de pruebas y de mutación son las del reporte y las del CI.
+
+### 19.3 Correcciones, desviaciones y hallazgos
+
+1. **Planificación:** la primera revisión dio FAIL (3 mayores: un retiro oculto tras un 403, textos que contradecían la especificación de navegación y la política, y un límite sin valor). Corregidos, la segunda dio PASS WITH GAPS.
+2. **Primer incremento, código:** FAIL en la primera revisión (el enlace «aceptar de nuevo» rebotaba con una sesión desactualizada; faltaba la evidencia en la carpeta del cambio) y FAIL de nuevo en la segunda solo por la evidencia; con el reporte escrito, la tercera lectura dio PASS WITH GAPS. Menores corregidos: aceptación registrada antes del commit, textos para estudiante retenido y docente, foco, botón de confirmar durante un resultado desconocido y borrado de historial con resultado desconocido.
+3. **Desviación:** durante las verificaciones del primer incremento, Claude Code detuvo por falta de memoria el servidor de pruebas del frontend y la repetición de la suite del backend; no se reiniciaron hasta que el usuario lo pidió y autorizó liberar solo recursos propios.
+4. **Pruebas existentes rotas por el cambio:** tras la implementación del primer incremento fallaron 23 pruebas previas que no conocían las columnas nuevas ni la lectura con bloqueo; se actualizaron. Después, la protección de cobertura de rutas por rol exigió un escenario para la ruta nueva.
+5. **Segundo incremento:** la puerta de privilegios del CI encontró cuatro problemas reales (un método llamado `exists` que el inventario no resolvía, un escenario que prohibía borrar `users` y ahora está permitido, la protección de cobertura de rutas y conteos que compartían base con otros escenarios); se corrigieron antes de publicar.
+6. **CI del PR 2:** la primera corrida falló en `mypy --strict` por un error de tipos en una prueba propia (una tupla reasignada con otro largo). El equipo bloquea `mypy`, por eso no se había ejecutado; se comprobó que sí corre dentro del contenedor de pruebas, se corrigió y el CI pasó.
+7. **Afirmación inexacta de la sesión:** en un informe se dijo que la tarea 8.11 había quedado cerrada con el CI cuando seguía sin marcar; se corrigió en el informe siguiente y se cerró con el CI de `main`.
+8. **Mensaje ambiguo:** el mensaje del usuario de la línea 142962 («podes probar de nuevo») llegó sin una acción fallida visible; se interpretó como pedido de continuar con la implementación y no como informe de un fallo.
+9. **Prueba intermitente (TD-086):** al fusionar el PR 45 una corrida de CI falló dos veces en `test_temporary_files_do_not_accumulate_over_mixed_uploads` por una carrera en el ayudante `open_fds_in`; es código anterior y ajeno al cambio. Se registró y, por indicación del usuario, no se corrigió aquí.
+10. **Sincronización de especificaciones:** se simuló en una copia con el comando oficial (+20 añadidos, 4 modificados, 1 eliminado, 33 de 33 válidas); el archive real dio un resultado idéntico. El requirement eliminado de `conversation-history` se comparó obligación por obligación antes: solo cambia la del rol CLI (decisión E9).
+11. **Divergencias de documentos resueltas con autorización:** `docs/backend-standards.md` definía el consentimiento del chat por la fecha de aceptación (que un retiro deja puesta) y `readme.md` no tenía las columnas ni las operaciones; se corrigieron lo mínimo.
+12. **Alcance acotado:** el cambio `privacy-consent-ui` no se editó (sigue activo con tres tareas del dueño); la reconciliación de E7 quedó como tabla en un reporte.
+
+### 19.4 Resultados de validación
+
+- **Primer incremento (PR #43, SHA de merge `051e4f8`):** suite del backend 3268 aprobadas; puerta de privilegios 149, 457 y 540 pruebas en clústeres nuevos; frontend 837 aprobadas (97 % de líneas) y 43 de Playwright; 9 de 9 mutaciones detectadas; llamadas `curl` a un servidor real y recorrido con Playwright MCP sobre un entorno desechable; CI de `main` verde.
+- **Segundo incremento (PR #44, SHA de merge `e6ea2de`):** suite del backend 3329 aprobadas; puerta de privilegios 149, 460 y 540; frontend 857 aprobadas y 44 de Playwright; 12 de 12 mutaciones detectadas; `curl` con cuerpo en `DELETE` contra un servidor real (204, 401, 403, 409, 422 y 429 con `Retry-After`); recorrido con Playwright MCP; `mypy --strict` sin problemas en 342 archivos en el CI de `main`.
+- **Cierre:** PR #45 (`28895ac`) y PR #46 (`1b0e29d`) de solo documentación, con CI verde; `openspec validate --all --strict` 33 de 33 tras el archive.
+- **Verificaciones limitadas:** las pruebas de mutación se hicieron sobre una copia descartable y solo constan en los reportes; la actualización con Compose y la sentencia SQL de restauración no se ensayaron; la migración `0010` y los permisos no se aplicaron a ninguna base persistente.
+
+### 19.5 Riesgos residuales
+
+- **TD-085 (abierta):** el rol de la API puede borrar cualquier cuenta sin asignaturas y las guardas son de código; la confirmación con contraseña no protege contra quien tenga un token robado y la contraseña; el límite es por proceso y se reinicia; las copias de seguridad no se reescriben y una restauración resucita cuentas; lo enviado a Gemini no se recupera; quedan marcadores legales en la política.
+- **TD-084 (a–e), TD-072 y TD-086 (abiertas):** una restauración reactiva consentimientos retirados; una vuelta atrás de la migración pierde la evidencia del retiro; solo se guarda el último ciclo; las métricas docentes siguen sin filtrar por consentimiento; el ayudante `open_fds_in` es intermitente.
+- Antes de usar el código en una base persistente hay que aplicar `db-migrate` (con autorización y un backup verificado) y comprobar `db-verify`; no se activó ninguna función con estudiantes reales.
+- `privacy-consent-ui` sigue pendiente de su propia actualización con la tabla de reconciliación de E7.
