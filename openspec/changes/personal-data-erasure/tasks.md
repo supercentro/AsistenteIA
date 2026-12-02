@@ -61,10 +61,10 @@ Report files go in `reports/` with the pattern of `docs/openspec-tasks-mandatory
 - [x] 8.8 Repeat sections 3 to 6 for account deletion, with their reports
 - [x] 8.9 Independent adversarial review with a privacy focus; no open Blocker or Major
 - [x] 8.10 Update `docs/development_guide.md` (backups, restore, grants), `docs/technical-debt.md` (TD-029, TD-052, TD-058, TD-064, the separate-role decision before real data and new risks) and the roadmap
-- [ ] 8.11 All MUST gates of `docs/base-standards.md` §9 after the last change; `openspec validate --all` passes (local gates done; only the CI run of `mypy --strict` remains)
+- [x] 8.11 All MUST gates of `docs/base-standards.md` §9 after the last change; `openspec validate --all` passes (local gates; `mypy --strict` and the full CI of `main` green on `e6ea2de`, `reports/2026-12-02-closure-ci-and-e7-reconciliation.md`)
 
 ## Workflow follow-up
 
 - Applying `0010` and the grants to any persistent database needs its own authorisation and a verified backup.
-- Reconcile the items of E7 when `privacy-consent-ui` is archived.
+- Reconcile the items of E7 when `privacy-consent-ui` is archived: the table of what changes and the proposed wording are in `reports/2026-12-02-closure-ci-and-e7-reconciliation.md`; the other change is not edited here and applies it at its own update or archive.
 - Feature 5 starts only after this change and its own approvals.
