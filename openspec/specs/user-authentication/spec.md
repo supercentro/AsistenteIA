@@ -149,7 +149,7 @@ A valid token SHALL authenticate only while its user exists in the database.
 - **THEN** the response is 401
 
 ### Requirement: Authenticated profile
-`GET /api/v1/users/me` SHALL return the caller's profile (`id`, `name`, `email`, `role`, `consent_version`, `consent_accepted_at`).
+`GET /api/v1/users/me` SHALL return the caller's profile (`id`, `name`, `email`, `role`, `consent_version`, `consent_accepted_at`, `consent_withdrawn_at`).
 
 #### Scenario: Own profile
 - **WHEN** an authenticated user calls the endpoint

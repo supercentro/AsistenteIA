@@ -125,7 +125,7 @@ A conversation SHALL be visible to its owner only while the student is enrolled 
 - **WHEN** the student is enrolled again in the subject
 - **THEN** the earlier conversations are visible again
 
-### Requirement: Conversation tables follow the least-privilege model
+### Requirement: Conversation tables are open to the API only, with the declared privileges
 
 The three new tables (`conversations`, `messages`, `message_sources`) SHALL be created by the migrator role, closed by default to all runtime roles, and granted exactly the privileges of the privilege matrix (`app/db_privileges.py`, `docs/data-model.md`, verified by `db-verify`). No role SHALL be granted UPDATE.
 
@@ -145,10 +145,6 @@ The three new tables (`conversations`, `messages`, `message_sources`) SHALL be c
 - **WHEN** the worker process (asistente_worker) attempts any operation on conversation tables
 - **THEN** the database denies it
 
-#### Scenario: CLI role can read and delete conversations
-- **WHEN** the CLI process (asistente_cli) reads `conversations` or `messages`, or deletes from `conversations`
-- **THEN** SELECT and DELETE succeed (the CLI has no DELETE on `messages`)
-
-#### Scenario: CLI role cannot insert or read sources
-- **WHEN** the CLI process attempts an INSERT on a conversation table, or any access to `message_sources`
+#### Scenario: CLI role has no access
+- **WHEN** the CLI process (asistente_cli) attempts any operation on conversation tables
 - **THEN** the database denies it
