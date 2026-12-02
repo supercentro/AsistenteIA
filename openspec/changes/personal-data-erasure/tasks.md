@@ -46,7 +46,7 @@ Report files go in `reports/` with the pattern of `docs/openspec-tasks-mandatory
 
 - [x] 7.1 Update `docs/development_guide.md` (consent rollback, withdrawals to apply again after a restore), `docs/technical-debt.md` (TD-003, TD-039, TD-064, TD-072 and new risks) and the roadmap
 - [x] 7.2 Independent adversarial review of the code with a privacy focus; no open Blocker or Major
-- [ ] 7.3 All MUST gates of `docs/base-standards.md` §9 after the last change; `openspec validate --all` passes
+- [x] 7.3 All MUST gates of `docs/base-standards.md` §9 after the last change; `openspec validate --all` passes
 
 ## 8. Account deletion (Pull Request 2)
 

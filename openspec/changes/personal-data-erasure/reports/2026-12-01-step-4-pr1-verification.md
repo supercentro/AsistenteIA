@@ -2,7 +2,7 @@
 
 - Change: personal-data-erasure. Branch `feature/personal-data-erasure` from `origin/main` `4f56604`, nothing committed.
 - Data: fictitious only; disposable PostgreSQL 15 + pgvector containers and a disposable API; no persistent database, no Gemini call, no experimental switch turned on.
-- **Status: complete except `mypy --strict` (BLOCKED on this host, runs in CI; to be recorded from the Pull Request checks).**
+- **Status: complete.** `mypy --strict` could not run on the author's host and was confirmed by CI (section below).
 - History: a first run of this verification was stopped by Claude Code for lack of memory; it was resumed on request of the owner and run one step at a time. Every own container, network, server and env file was removed afterwards.
 
 ## Failing runs before the implementation (tasks 1.1, 2.1)
@@ -21,7 +21,7 @@
 | Backend full suite (`-m "not role_bound and not realmodel"`), disposable cluster | **PASS**: 3268 passed, 11 skipped (need git metadata), 2 xfailed (baseline before the change: 3243 passed). Database state: the disposable test database had no application tables afterwards |
 | CI privilege gate on two fresh clusters (bootstrap, migrate `0010`, `db-verify`, `alembic check`, drift self-check, unit, role-bound, roles mode) | **PASS**: all steps exit 0; 148, 457 and 540 passed |
 | `ruff check --no-cache`, `ruff format --check` (app, tests) | **PASS** (353 files formatted) |
-| `mypy --strict` | **BLOCKED**: the host's Application Control blocks it; CI runs it |
+| `mypy --strict` | local: **BLOCKED** (Application Control); **CI: PASS**, 335 source files |
 | Frontend: ESLint, `tsc`, Prettier, build, `check:api-types` (earlier), `vitest --coverage` | **PASS**: 837 passed, 1 skipped, 97.7 % lines |
 | Playwright Test (committed, mocked API, isolated port) | **PASS**: 43 passed, 9 skipped (need a real backend) |
 | Mutation checks (4.2) | **PASS**: 9 of 9 killed (below) |
@@ -78,17 +78,30 @@ Code, second review (new reviewer, reading only, before this report was written)
 | Teacher strings are reachable only for a teacher who holds a version (the interface never asks teachers) | kept (the API allows it); TD-084(e) |
 | Withdrawal between the last check and the provider call is not seen by that call | already TD-084(d) |
 | `has_current_consent` docstring was out of date | fixed |
-| `mypy --strict` not run | BLOCKED here; to be recorded from CI before merge |
-| Every 503 of `DELETE` is shown as "outcome unknown" | question for the owner; conservative and safe |
+| `mypy --strict` not run locally | confirmed by CI (see below) |
+| Every 503 of `DELETE` is shown as "outcome unknown" | decided by the owner: stays as is |
 | `docs/backend-standards.md` defines chat consent by `consent_accepted_at`; `readme.md` §3–4 lack the columns and the operation; legal placeholder still lists withdrawal | reported, not edited (not authorised); TD-084(f) |
 
 Code, third review (new reviewer, reading only, task 7.2, 2026-12-02): **PASS WITH GAPS**, no Blocker or Major. It read this report against `tasks.md`, the specs, `docs/technical-debt.md`, the strings and the guards in code (M1 to M8 traced to lines; M9, authentication, not traced), found no overstatement and no file that must not be committed (no ledger, no `.env`, no token pattern). Gaps noted: the mutation runs happened on a throwaway copy, so their results rest on this report and cannot be re-checked from the repository; `mypy --strict` still has to be recorded from CI.
 
 **Owner decision of 2026-12-02:** the final Spanish copy of the withdrawal is approved (task 2.4); commit, push and Pull Request 1 are authorised; updating `backend-standards.md` and `readme.md` and the specific handling of 503 stay pending (not in scope).
 
+## CI of Pull Request 43 (commit `be2f91f`, 2026-12-02)
+
+Both runs (push and pull request) finished green.
+
+| Job | Result |
+|---|---|
+| backend | **PASS** (9m42s and 10m08s): ruff, `mypy --strict` "Success: no issues found in 335 source files", unit 2223 passed (23 deselected, 2 xfailed), integration 1220 passed |
+| privileges | **PASS** (4m19s and 7m39s) |
+| frontend | **PASS** (2m41s and 2m36s) |
+
+`mypy --strict` is therefore confirmed in CI (it was BLOCKED only on the author's host). Task 7.3 is closed with: the local gates of this report after the last code change, the CI results above, and `openspec validate --all`.
+
+**Owner decision of 2026-12-02:** a 503 on the withdrawal stays "outcome unknown" (the interface never assumes it failed); nothing to change.
+
 ## Still open
 
-1. `mypy --strict` and the full CI run (cannot run on this host): to be recorded from the Pull Request checks (7.3).
-2. Decisions pending of the owner: `backend-standards.md`, `readme.md`, 503 handling.
+1. Decisions pending of the owner: `backend-standards.md` and `readme.md`.
 3. Residual risks TD-084 (a to f) and TD-072 (statistics do not filter by consent) stay open.
 4. Production-style rehearsal of the restore statement and of the Compose upgrade is not done.
