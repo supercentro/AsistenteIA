@@ -110,6 +110,7 @@ The contract is `api-spec.yml` and the behaviour is specified in `openspec/chang
 - Answers render as plain text/Markdown in the client; HTML is never trusted.
 - User input is length-limited (2000 chars). Logs must not contain message or document content.
 - Add test cases with malicious documents/questions ("ignore previous instructions…", requests for another subject's content).
+- MUST: a stored explanation preference (change `student-learning-profile`) only selects one of a fixed set of constant sentences; the stored value, free text, the material and model output never reach the prompt as text, an invalid stored value selects nothing, and the sentences ask for form only (never for knowledge beyond the context, never a text that reads as a citation marker). With no preference the prompt is identical to the one without the feature.
 
 ### Error handling (MUST)
 | Failure | Behaviour |
@@ -180,6 +181,7 @@ The contract is `api-spec.yml` and the behaviour is specified in `openspec/chang
 - MUST: migrations test — upgrade to head on a clean DB and downgrade to base.
 - SHOULD: retrieval-quality check on a golden set (≥ 15 Q→expected-document pairs) using the real embedding model, run manually or in a nightly job (not in the PR pipeline). The harness is `backend/tests/evaluation/` (change `rag-golden-set-evaluation`; how to run it: `docs/development_guide.md`, section "RAG evaluation").
 - SHOULD: a change that alters the prompt, the retrieval (top-k, threshold, query construction), the embedding model, the chat model or the source selection compares the evaluation report before and after, and records both in its reports. The harness calls the production functions (`RAGService.prepare` and `generate`, `build_prompt`, `select_cited`), never a copy of them, so such a change needs no edit of the harness; the real model is called only with `--allow-real-llm`, on the free tier with fictitious data, never from CI.
+- MUST: a change of the text of a preference sentence or of its preamble is a visible change of an exact snapshot test and of the offline evaluation comparison before and after (`tests/unit/test_prompt_preferences.py`); the effect on a real model is a separate, owner-approved comparison.
 - SHOULD: coverage ≥ 80% on `services/` and `repositories/`.
 
 ## 11. Performance
