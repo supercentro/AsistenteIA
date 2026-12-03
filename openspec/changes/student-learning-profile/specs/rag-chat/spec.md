@@ -22,7 +22,7 @@ No constant sentence SHALL ask the model to use knowledge outside the provided c
 
 #### Scenario: A step-by-step answer
 - **WHEN** the model is asked for steps
-- **THEN** the sentence tells it to use words such as first, then and finally and never a number between square brackets
+- **THEN** the sentence tells it to use words such as first, then and finally, asks not to number the steps with square brackets and to keep marking the context blocks used
 
 ### Requirement: Without stored preferences the prompt is unchanged
 Without stored preferences for the subject, or with the capability off, the messages sent to the model SHALL be identical to those of the release before this change.

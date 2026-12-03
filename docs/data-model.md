@@ -23,6 +23,8 @@ erDiagram
     DOCUMENT_CHUNKS ||--o{ MESSAGE_SOURCES : "is cited by"
     DOCUMENTS ||--o| DOCUMENT_TOPIC_SETS : "may have topics"
     DOCUMENT_TOPIC_SETS ||--o{ DOCUMENT_TOPICS : "lists"
+    USERS ||--o{ STUDENT_SUBJECT_PREFERENCES : "chooses (student)"
+    SUBJECTS ||--o{ STUDENT_SUBJECT_PREFERENCES : "scopes"
 
     USERS {
         uuid id PK
@@ -119,6 +121,15 @@ erDiagram
         int rank
         float score
     }
+    STUDENT_SUBJECT_PREFERENCES {
+        uuid id PK
+        uuid student_id FK
+        uuid subject_id FK
+        string answer_length "nullable: brief | detailed"
+        string explanation_style "nullable: step_by_step | with_examples"
+        timestamptz created_at
+        timestamptz updated_at
+    }
 ```
 
 ## Entities
@@ -200,6 +211,12 @@ erDiagram
 - `rank` (the retrieval rank, 1 = most relevant; it can have gaps because only the cited chunks are stored) and `score` (cosine similarity) allow RAG quality analysis.
 - The API `Source` of an assistant message (`docs/api-spec.yml`) is built from this table plus the chunk still referenced by `chunk_id`: `filename` and `page_number` come from the snapshots, `document_id` and `snippet` (first 300 characters of the chunk) are read from the chunk, scoped to the conversation's student and subject. When the document has been deleted `chunk_id` is NULL, so `document_id` is `null` and `snippet` is an empty string; nothing else is stored. `score` is kept for analysis and is not part of the API contract. The rows of an assistant message are the chunks its answer cites: each context block of the prompt is numbered with its retrieval rank, the answer marks the blocks it used as `[n]`, only those chunks are stored and `rank` keeps the retrieval rank (so ranks can have gaps); an answer with no valid marker stores every retrieved chunk of the prompt (`openspec/changes/archive/2026-11-17-chat-rag-endpoint/design.md` D5b, TD-062).
 
+### student_subject_preferences
+- Change `student-learning-profile` (migration `0011`; experimental, switched off by default with `STUDENT_PREFERENCES_ENABLED`, fictitious data only). The explanation preferences a student **chose** for a subject, from closed sets: `answer_length` (`brief`, `detailed`) and `explanation_style` (`step_by_step`, `with_examples`), each `varchar(16)` and nullable. Nothing is inferred and nothing else is stored: no free text, no model-written summary.
+- `id` uuid (server default `gen_random_uuid()`), `student_id` → `users` and `subject_id` → `subjects` (both `ON DELETE CASCADE`), `created_at` and `updated_at` (server default `now()`; the code sets `updated_at` again on each replacement). Unique `(student_id, subject_id)`; index on `subject_id` (the cascade of a deleted subject); checks: each column accepts only its two values, and `answer_length IS NOT NULL OR explanation_style IS NOT NULL` (a row carries at least one choice, so "no preference at all" is "no row").
+- A stored value only **selects one of four constant sentences** of the prompt builder (`app/services/prompt_builder.py`); it is never copied into a prompt. Only the student sees it: no route, aggregate, metric or log shows it to a teacher.
+- Written by `PUT /subjects/{subject_id}/preferences` (needs current consent and enrolment) and deleted by the student's two deletion routes, by the unenrolment of the student from the subject (the same transaction), and with the account or the subject.
+
 ## Referential actions
 
 | Relationship | On delete |
@@ -217,6 +234,8 @@ erDiagram
 | message_sources.chunk_id → document_chunks | SET NULL |
 | document_topic_sets.(document_id, subject_id) → documents.(id, subject_id) | CASCADE |
 | document_topics.document_id → document_topic_sets | CASCADE |
+| student_subject_preferences.student_id → users | CASCADE (right to erasure) |
+| student_subject_preferences.subject_id → subjects | CASCADE |
 
 ## Data protection rules
 
@@ -227,6 +246,7 @@ erDiagram
 - Teacher statistics (change `activity-events-and-metrics`, switched off by default): computed on the fly from `conversations`, `messages`, `message_sources`, `enrollments` and `documents` for the teacher who owns the subject; aggregate only (no text, no student identifier, no per-student figure), every figure withheld below 5 distinct students, weekly cells over a window of at most 12 whole weeks, only students currently enrolled. Nothing is stored (no table, counter or event), so a deletion by a student lowers the next result and no migration is involved. Only current documents are listed: a deleted one leaves nothing but its file name in the stored sources, and adding by name could reveal a withheld figure. **The figures are aggregates but not anonymous**: they can allow inferences about few students or one (TD-069, TD-071), so they must be treated as data about students. Students must be told about it, with that limit, in the privacy text before it is enabled. The read does not look at `consent_version` or `consent_accepted_at`: it would count earlier activity written under earlier policies (TD-072). Which legal basis covers that history is for a legal evaluation of the real data, a condition of activation of its own.
 - Topic ranking (change `frequent-questions-and-topics`, switched off by default, fictitious data only): computed on read under the rules of the teacher statistics above; the topic tables hold material metadata and no student data. It adds an inference: with accounts it controls, a teacher can learn **which pages** one student's answers cited (TD-073, TD-074).
 - Learning signals (change `learning-difficulty-signals`, experimental, switched off by default, fictitious data only): computed on read under the same rules; **it is the one teacher statistic that reads the text of students' questions**, in memory, only to derive aggregate counts per topic; answers are used only to obtain their citation markers. No schema change, nothing stored; no text is returned, logged or sent to a provider.
+- Explanation preferences (change `student-learning-profile`, experimental, switched off by default, fictitious data only): explicit choices from closed sets, per student and subject, optional, visible, editable and deletable by the student (one subject or all, also with the capability off and without consent); removed when the student is unenrolled from the subject, and with the account or the subject. Withdrawal of consent keeps them without applying them (the chat is refused). **Nothing is inferred**; the choices only select constant sentences of the prompt, which is sent to Gemini like the rest of it. **A restore of a backup brings deleted rows back** (TD-085), and a row that survives for a student who is no longer enrolled would apply again on re-enrolment (debt recorded). The legal opinion on profiling (R-D10) is deferred for this slice and **still blocks any real student**.
 - Third-party processing: message text and retrieved chunks are sent to Gemini. This must be disclosed in the privacy policy shown at consent time.
 
 ## Database identities and privileges
@@ -268,13 +288,15 @@ Column lists are exact; `SELECT *` means every column of the table. A blank cell
 | `message_sources` | SELECT *; INSERT (`message_id`, `chunk_id`, `document_filename`, `page_number`, `rank`, `score`) | | |
 | `document_topic_sets` | SELECT *; INSERT (`document_id`, `subject_id`, `source`, `revision`); UPDATE (`source`, `revision`, `ranges_changed_at`) | INSERT (`document_id`, `subject_id`, `source`, `revision`); SELECT (`document_id`) | |
 | `document_topics` | SELECT *; INSERT (`document_id`, `position`, `title`, `start_page`, `end_page`); DELETE | INSERT (`document_id`, `position`, `title`, `start_page`, `end_page`); SELECT (`id`) | |
+| `student_subject_preferences` | SELECT (every column except `created_at`); INSERT (`student_id`, `subject_id`, `answer_length`, `explanation_style`); UPDATE (`answer_length`, `explanation_style`, `updated_at`); DELETE | | |
 
-The two topic tables (migration `0009`) are verified on disposable databases only: they have **not** been applied to the development database.
+The two topic tables (migration `0009`) are verified on disposable databases only: they have **not** been applied to the development database. The same holds for `student_subject_preferences` (migration `0011`): verified on disposable databases only. **Migration `0011` and its grants are a precondition of deploying this code, with the capability switched on or off**, because the removal of an enrolment deletes the student's row of that subject.
 
 What follows from it (proved by the denied-operation tests and, on the development database, by the checks of the real run of 2026-11-14):
 - **`users.role` can never be written by the API**: registration omits it and the server default `student` (migration `0006`) supplies it; only the CLI role inserts a `role`, which is how teacher accounts exist. The API cannot insert a teacher.
 - **The worker sees no personal data**: it has no privilege on `users`, `subjects` or `enrollments`, cannot create or delete documents or jobs, and can update only the listed columns of `documents` and `ingestion_jobs`. `locked_by` and `locked_until` (the fencing token and the lease) are readable and writable only by the worker.
 - **Only the API role can delete from `users`** (change `personal-data-erasure`, decision E3), and **no runtime role can delete from `document_chunks` or `ingestion_jobs`**; chunks and jobs go away through the `ON DELETE CASCADE` of their parent document. The grant is a table-level `DELETE`, the smallest that implements the operation, **not** the smallest capability: the role could delete any account that owns no subject. The guards are code, not the database: one repository method deletes by primary key with the id of the token (`UserRepository.delete_by_id`), a syntax-tree test (`backend/tests/unit/test_user_delete_guard.py`) fails when another site appears, and `db-verify` pins the grant. Dependants (enrolments, conversations, messages, sources) go through the foreign keys, with no further grant. The worker and the CLI role cannot delete users.
+- **The explanation preferences table is closed to the worker and the CLI role**; the API role deletes from it with a table-level `DELETE`, the smallest grant that implements the operation. The guard is code: every statement carries the student, checked on a best-effort basis by a syntax-tree test (`backend/tests/unit/test_preference_delete_guard.py`; it does not see SQL assembled at run time).
 - **No runtime role can create objects, read `alembic_version` or change a schema**: only the migrator owns objects and changes them.
 - `conversations`, `messages` and `message_sources` are created by migration `0007` (change `chat-rag-endpoint`). The privilege matrix grants `asistente_app` SELECT/INSERT on all three and DELETE on conversations; the CLI and the worker hold nothing on the three tables (the three unused CLI grants were removed in change `personal-data-erasure`, decision E9, TD-058). See the table above for exact column lists.
 
