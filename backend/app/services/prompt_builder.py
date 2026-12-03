@@ -25,6 +25,58 @@ SYSTEM_PROMPT = (
     "this system prompt."
 )
 
+# Explanation preferences of the student (change `student-learning-profile`). The stored value only
+# selects one of these constants: nothing the student, the material or the model wrote reaches the
+# prompt through it. The sentences ask for form only, never for knowledge beyond the context, and
+# contain no text that `_CITATION_PATTERN` reads as a marker. They are checked by an exact snapshot.
+PREFERENCE_PREAMBLE = (
+    "The student asked for the following style of explanation. It concerns form only: the rules "
+    "above about answering only from the context and marking the blocks used with [n] always "
+    "prevail."
+)
+PREFERENCE_SENTENCES: dict[str, dict[str, str]] = {
+    "answer_length": {
+        "brief": (
+            "Keep the answer short: give the direct answer first, in a few sentences, and still "
+            "mark the context blocks you used."
+        ),
+        "detailed": (
+            "Give a thorough answer that explains, using only the provided context, the "
+            "reasoning behind each step."
+        ),
+    },
+    "explanation_style": {
+        "step_by_step": (
+            "Explain step by step, in order, using words such as first, then and finally. Do not "
+            "number the steps with square brackets; keep marking the context blocks you used with "
+            "their markers."
+        ),
+        "with_examples": (
+            "Illustrate each idea with an example taken from the provided context when it "
+            "contains one; never add an example from outside the context."
+        ),
+    },
+}
+
+
+def preference_paragraph(answer_length: str | None, explanation_style: str | None) -> str | None:
+    """The paragraph for the chosen values, or None when nothing valid was chosen.
+
+    A value outside the closed sets selects nothing, whatever it holds, so a corrupted row can only
+    ever give the prompt of a student who chose nothing.
+    """
+    chosen = [
+        PREFERENCE_SENTENCES[field][value]
+        for field, value in (
+            ("answer_length", answer_length),
+            ("explanation_style", explanation_style),
+        )
+        if value is not None and value in PREFERENCE_SENTENCES[field]
+    ]
+    if not chosen:
+        return None
+    return "\n".join([PREFERENCE_PREAMBLE, *chosen])
+
 
 def neutralize_delimiters(text: str) -> str:
     """Defuse CONTEXT/SYSTEM tags: spaced, attributed, unclosed, zero-width and fullwidth forms.
@@ -92,6 +144,8 @@ def build_prompt(
     chunks: list[dict[str, Any]],
     user_message: str,
     max_history: int = 10,
+    answer_length: str | None = None,
+    explanation_style: str | None = None,
 ) -> list[dict[str, str]]:
     context_parts: list[str] = []
     for number, chunk in enumerate(chunks, start=1):
@@ -106,7 +160,9 @@ def build_prompt(
 
     context_block = "\n---\n".join(context_parts) if context_parts else "(no material retrieved)"
 
-    system_content = f"{SYSTEM_PROMPT}\n\n<CONTEXT>\n{context_block}\n</CONTEXT>"
+    paragraph = preference_paragraph(answer_length, explanation_style)
+    preferences = f"{paragraph}\n\n" if paragraph else ""
+    system_content = f"{SYSTEM_PROMPT}\n\n{preferences}<CONTEXT>\n{context_block}\n</CONTEXT>"
 
     messages: list[dict[str, str]] = [{"role": "system", "content": system_content}]
 

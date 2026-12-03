@@ -74,6 +74,9 @@ class RunSettings:
     model_name: str
     pause_seconds: float = 0.0
     ledger_path: Path | None = None
+    # Change `student-learning-profile`: a choice written for every synthetic student and subject
+    # (column, value), to exercise the preferences-on path with the fake model. Empty: none stored.
+    forced_preference: tuple[tuple[str, str], ...] = ()
 
 
 @dataclass
@@ -280,6 +283,21 @@ def _measure(
         subject_ids[slug] = subject
         students[slug] = _make_student(url, f"eval-student-{slug}-{run_id}", created)
         insert_enrollment(url, subject, students[slug])
+        if options.forced_preference:
+            columns = [column for column, _ in options.forced_preference]
+            _sql(
+                url,
+                "INSERT INTO student_subject_preferences (student_id, subject_id, "  # noqa: S608
+                + ", ".join(columns)
+                + ") VALUES (:student, :subject, "
+                + ", ".join(f":v{index}" for index in range(len(columns)))
+                + ")",
+                student=students[slug],
+                subject=subject,
+                **{
+                    f"v{index}": value for index, (_, value) in enumerate(options.forced_preference)
+                },
+            )
     outsider = _make_student(url, f"eval-outsider-{run_id}", created)
     chunk_texts: dict[str, list[str]] = {}
     for document in golden.documents:

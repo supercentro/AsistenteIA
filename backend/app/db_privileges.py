@@ -90,6 +90,17 @@ KNOWN_COLUMNS: Final[dict[str, frozenset[str]]] = {
     ),
     "conversations": frozenset({"id", "student_id", "subject_id", "created_at"}),
     "messages": frozenset({"id", "conversation_id", "role", "content", "created_at"}),
+    "student_subject_preferences": frozenset(
+        {
+            "id",
+            "student_id",
+            "subject_id",
+            "answer_length",
+            "explanation_style",
+            "created_at",
+            "updated_at",
+        }
+    ),
     "message_sources": frozenset(
         {"id", "message_id", "chunk_id", "document_filename", "page_number", "rank", "score"}
     ),
@@ -201,6 +212,24 @@ MATRIX: Final[dict[str, dict[str, TableGrant]]] = {
                 "message_id", "chunk_id", "document_filename", "page_number", "rank", "score"
             ),
         ),
+        # Change `student-learning-profile`: the choices of a student for a subject. `id` and
+        # `created_at` are server values, `updated_at` is set again on each replacement. DELETE:
+        # the student's two routes and the removal of an enrolment (every statement carries the
+        # student, guard test: tests/unit/test_preference_delete_guard.py).
+        "student_subject_preferences": TableGrant(
+            # `created_at` is only ever written by its server default and never read.
+            select=_cols(
+                "id",
+                "student_id",
+                "subject_id",
+                "answer_length",
+                "explanation_style",
+                "updated_at",
+            ),
+            insert=_cols("student_id", "subject_id", "answer_length", "explanation_style"),
+            update=_cols("answer_length", "explanation_style", "updated_at"),
+            delete=True,
+        ),
     },
     WORKER: {
         "users": TableGrant(),
@@ -241,6 +270,7 @@ MATRIX: Final[dict[str, dict[str, TableGrant]]] = {
         "conversations": TableGrant(),
         "messages": TableGrant(),
         "message_sources": TableGrant(),
+        "student_subject_preferences": TableGrant(),
     },
     CLI: {
         "users": TableGrant(
@@ -258,5 +288,6 @@ MATRIX: Final[dict[str, dict[str, TableGrant]]] = {
         "conversations": TableGrant(),
         "messages": TableGrant(),
         "message_sources": TableGrant(),
+        "student_subject_preferences": TableGrant(),
     },
 }

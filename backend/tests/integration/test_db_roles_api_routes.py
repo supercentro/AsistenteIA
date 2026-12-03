@@ -133,6 +133,22 @@ SCENARIOS = {
         "DELETE",
         f"{API}/users/me/conversations",
     ): "test_chat_and_conversations_are_persisted_and_cascade",
+    (
+        "GET",
+        f"{API}/subjects/{{subject_id}}/preferences",
+    ): "test_explanation_preferences_are_written_read_and_deleted_under_the_app_role",
+    (
+        "PUT",
+        f"{API}/subjects/{{subject_id}}/preferences",
+    ): "test_explanation_preferences_are_written_read_and_deleted_under_the_app_role",
+    (
+        "DELETE",
+        f"{API}/subjects/{{subject_id}}/preferences",
+    ): "test_explanation_preferences_are_written_read_and_deleted_under_the_app_role",
+    (
+        "DELETE",
+        f"{API}/users/me/preferences",
+    ): "test_explanation_preferences_are_written_read_and_deleted_under_the_app_role",
 }
 
 
@@ -686,3 +702,90 @@ def test_the_teacher_activity_route_reads_under_the_app_role_and_writes_nothing(
             one(cluster, own_database, f"SELECT count(*) FROM {table}") for table in ACTIVITY_TABLES
         ]
         assert after == before  # the call reads under the least-privilege role and stores nothing
+
+
+def test_explanation_preferences_are_written_read_and_deleted_under_the_app_role(
+    cluster: Cluster, own_database: str
+) -> None:
+    """Change `student-learning-profile`: every statement of the table under the real grants."""
+    admin = cluster.admin(own_database)
+    teacher = insert_user(admin, "pref.teacher@example.com", UserRole.TEACHER)
+    student = insert_user(admin, "pref.student@example.com", UserRole.STUDENT)
+    other = insert_user(admin, "pref.other@example.com", UserRole.STUDENT)
+    first, second = (
+        insert_subject(admin, teacher.id, "One"),
+        insert_subject(admin, teacher.id, "Two"),
+    )
+    for subject in (first, second):
+        insert_enrollment(admin, subject, student.id)
+    insert_enrollment(admin, first, other.id)
+
+    def count(where: str = "true") -> int:
+        sql = f"SELECT count(*) FROM student_subject_preferences WHERE {where}"
+        return int(one(cluster, own_database, sql))
+
+    with api(cluster, own_database, student_preferences_enabled=True) as client:
+        heads = {}
+        for person in (student, other):
+            heads[person.email] = bearer(login_token(client, person.email, DEFAULT_PASSWORD))
+            accepted = client.post(
+                f"{API}/users/me/consent",
+                json={"consent_version": CURRENT},
+                headers=heads[person.email],
+            )
+            assert accepted.status_code == 200, accepted.text
+        mine, theirs = heads[student.email], heads[other.email]
+
+        created = client.put(
+            f"{API}/subjects/{first}/preferences",
+            json={"answer_length": "brief", "explanation_style": "with_examples"},
+            headers=mine,
+        )
+        replaced = client.put(
+            f"{API}/subjects/{first}/preferences", json={"answer_length": "detailed"}, headers=mine
+        )
+        client.put(
+            f"{API}/subjects/{second}/preferences",
+            json={"explanation_style": "step_by_step"},
+            headers=mine,
+        )
+        client.put(
+            f"{API}/subjects/{first}/preferences", json={"answer_length": "brief"}, headers=theirs
+        )
+        assert created.status_code == 200 and replaced.status_code == 200, replaced.text
+        assert rows(
+            cluster,
+            own_database,
+            "SELECT answer_length, explanation_style FROM student_subject_preferences "
+            f"WHERE student_id = '{student.id}' AND subject_id = '{first}'",
+        ) == [("detailed", None)]
+        read = client.get(f"{API}/subjects/{first}/preferences", headers=mine)
+        assert read.status_code == 200 and read.json()["answer_length"] == "detailed"
+        assert count() == 3
+
+        # the unenrolment deletes the row inside its savepoint, under the grant of DELETE
+        teacher_headers = bearer(login_token(client, teacher.email, DEFAULT_PASSWORD))
+        removed = client.delete(
+            f"{API}/subjects/{first}/enrollments/{student.id}", headers=teacher_headers
+        )
+        assert removed.status_code == 204, removed.text
+        assert count(f"student_id = '{student.id}' AND subject_id = '{first}'") == 0
+        assert count(f"student_id = '{other.id}'") == 1
+
+        assert (
+            client.delete(f"{API}/subjects/{second}/preferences", headers=mine).status_code == 204
+        )
+        assert count(f"student_id = '{student.id}'") == 0
+        client.put(
+            f"{API}/subjects/{second}/preferences", json={"answer_length": "brief"}, headers=mine
+        )
+        assert client.delete(f"{API}/users/me/preferences", headers=mine).status_code == 204
+        assert count(f"student_id = '{student.id}'") == 0
+        assert count(f"student_id = '{other.id}'") == 1
+
+    # switched off: the deletion routes keep working under the same grants
+    with api(cluster, own_database) as client:
+        theirs = bearer(login_token(client, other.email, DEFAULT_PASSWORD))
+        assert client.get(f"{API}/subjects/{first}/preferences", headers=theirs).status_code == 404
+        assert client.delete(f"{API}/users/me/preferences", headers=theirs).status_code == 204
+        assert count() == 0

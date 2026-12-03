@@ -53,6 +53,9 @@ WRITE_OPERATIONS: dict[tuple[str, str], str] = {
     ("POST", "/chat"): PERSIST_PHASE,
     ("DELETE", "/conversations/{conversation_id}"): COMMITS,
     ("DELETE", "/users/me/conversations"): COMMITS,
+    ("PUT", "/subjects/{subject_id}/preferences"): COMMITS,
+    ("DELETE", "/subjects/{subject_id}/preferences"): COMMITS,
+    ("DELETE", "/users/me/preferences"): COMMITS,
 }
 # The handler names behind them (AST scan of the endpoint modules).
 HANDLERS: dict[str, str] = {
@@ -71,6 +74,9 @@ HANDLERS: dict[str, str] = {
     "chat.ask_question": PERSIST_PHASE,
     "conversations.delete_conversation": COMMITS,
     "users.delete_all_conversations": COMMITS,
+    "preferences.replace_preferences": COMMITS,
+    "preferences.delete_preferences": COMMITS,
+    "users.delete_all_preferences": COMMITS,
 }
 SECRET = "very-secret-credential"
 ERROR_TEXT = f"connection to server at 10.1.2.3 failed for user admin password {SECRET}"

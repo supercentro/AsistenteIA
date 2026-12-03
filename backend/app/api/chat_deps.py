@@ -8,6 +8,7 @@ from app.repositories.chunk_repository import ChunkRepository
 from app.repositories.conversation_repository import ConversationRepository
 from app.repositories.enrollment_repository import EnrollmentRepository
 from app.repositories.message_repository import MessageRepository
+from app.repositories.preference_repository import PreferenceRepository
 from app.repositories.subject_repository import SubjectRepository
 from app.repositories.user_repository import UserRepository
 from app.services.llm_service import build_llm_service
@@ -34,5 +35,6 @@ def build_rag_service(
         subject_repo=SubjectRepository(db),
         conversation_repo=ConversationRepository(db),
         message_repo=MessageRepository(db),
+        preference_repo=PreferenceRepository(db),
         settings=settings,
     )

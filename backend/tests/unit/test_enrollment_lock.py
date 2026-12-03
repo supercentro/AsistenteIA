@@ -58,7 +58,10 @@ def test_removing_an_enrollment_takes_the_lock_then_marks_the_subject_then_delet
     }
     assert seen[1][0].upper().startswith("UPDATE SUBJECTS")  # change activity-privacy-hardening
     assert "DELETE" in seen[2][0].upper()
-    assert len(seen) == 3
+    # Change `student-learning-profile`: the student's choices of this subject go with the
+    # enrolment, in the same savepoint and only when an enrolment was deleted.
+    assert seen[3][0].upper().startswith("DELETE FROM STUDENT_SUBJECT_PREFERENCES")
+    assert len(seen) == 4
     session.begin_nested.assert_called_once()  # the marker and the deletion share one savepoint
 
 

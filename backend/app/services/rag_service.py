@@ -23,6 +23,7 @@ from app.repositories.chunk_repository import ChunkRepository, ScoredChunk, Sear
 from app.repositories.conversation_repository import ConversationRepository
 from app.repositories.enrollment_repository import EnrollmentRepository
 from app.repositories.message_repository import MessageRepository
+from app.repositories.preference_repository import PreferenceRepository
 from app.repositories.subject_repository import SubjectRepository
 from app.repositories.user_repository import UserRepository
 from app.services.consent_service import has_current_consent
@@ -69,6 +70,10 @@ class RetrievedContext:
     conversation_id: uuid.UUID | None
     history: list[dict[str, str]]
     chunks: list[ScoredChunk]
+    # The student's explanation preferences, read before the connection is returned; None when the
+    # capability is off or nothing is stored (change `student-learning-profile`).
+    answer_length: str | None = None
+    explanation_style: str | None = None
 
 
 @dataclass(frozen=True)
@@ -102,6 +107,7 @@ class RAGService:
         subject_repo: SubjectRepository,
         conversation_repo: ConversationRepository,
         message_repo: MessageRepository,
+        preference_repo: PreferenceRepository,
         settings: Settings,
     ) -> None:
         self._db = db
@@ -113,6 +119,7 @@ class RAGService:
         self._subject_repo = subject_repo
         self._conversation_repo = conversation_repo
         self._message_repo = message_repo
+        self._preference_repo = preference_repo
         self._settings = settings
 
     @property
@@ -132,6 +139,14 @@ class RAGService:
         self._check_consent(student_id)
         self._check_enrollment(student_id, subject_id)
         self._resolve_conversation(student_id, subject_id, conversation_id)  # 404 if not visible
+        # Read in this same transaction, before the connection goes back: a failed read is a failed
+        # turn, never a turn that quietly continues without the choice. Nothing is read when the
+        # capability is off.
+        choices = (
+            self._preference_repo.get_choices(student_id=student_id, subject_id=subject_id)
+            if self._settings.student_preferences_enabled
+            else None
+        )
         # Give the connection back before embedding: a request queued on the embedding lock must
         # not sit on a pooled connection with a transaction open. Retrieval starts a new one.
         self._db.rollback()
@@ -163,6 +178,8 @@ class RAGService:
             conversation_id=conversation_id,
             history=history,
             chunks=relevant,
+            answer_length=choices.answer_length if choices else None,
+            explanation_style=choices.explanation_style if choices else None,
         )
 
     async def generate(self, context: RetrievedContext) -> str:
@@ -182,6 +199,8 @@ class RAGService:
             chunks=chunk_dicts,
             user_message=context.message,
             max_history=self._settings.chat_history_messages,
+            answer_length=context.answer_length,
+            explanation_style=context.explanation_style,
         )
         return await self._llm.generate(prompt_messages[0]["content"], prompt_messages[1:])
 

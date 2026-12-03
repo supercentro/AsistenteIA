@@ -91,6 +91,8 @@ def _build_service(
     settings.chat_relevance_threshold = 0.3
     settings.chat_history_messages = 10
     settings.privacy_policy_version = required_consent
+    settings.student_preferences_enabled = False
+    mock_preference_repo = MagicMock()
 
     service = RAGService(
         db=mock_db,
@@ -102,6 +104,7 @@ def _build_service(
         subject_repo=mock_subject_repo,
         conversation_repo=mock_conversation_repo,
         message_repo=mock_message_repo,
+        preference_repo=mock_preference_repo,
         settings=settings,
     )
     return service, {
@@ -114,6 +117,7 @@ def _build_service(
         "subject_repo": mock_subject_repo,
         "conversation_repo": mock_conversation_repo,
         "message_repo": mock_message_repo,
+        "preference_repo": mock_preference_repo,
     }
 
 

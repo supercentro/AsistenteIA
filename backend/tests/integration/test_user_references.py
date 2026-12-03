@@ -16,6 +16,10 @@ DECLARED: dict[tuple[str, str], tuple[str, str]] = {
     ("conversations", "student_id"): ("CASCADE", "the student's conversations are personal data"),
     ("enrollments", "student_id"): ("CASCADE", "the enrolment is the student's"),
     ("subjects", "teacher_id"): ("RESTRICT", "a teacher who owns a subject cannot be deleted"),
+    ("student_subject_preferences", "student_id"): (
+        "CASCADE",
+        "the student's explanation preferences are personal data (change student-learning-profile)",
+    ),
 }
 RULES = {"CASCADE": "c", "RESTRICT": "r"}
 
@@ -75,3 +79,33 @@ def test_the_check_notices_an_undeclared_reference() -> None:
         assert set(references_to_users()) != set(DECLARED)
     finally:
         ModelBase.metadata.remove(probe)
+
+
+def test_the_preferences_also_go_with_their_subject() -> None:
+    """Sibling check of the reference to `subjects` (change `student-learning-profile`)."""
+    table = ModelBase.metadata.tables["student_subject_preferences"]
+    rules = {
+        column.name: str(constraint.ondelete or "NO ACTION").upper()
+        for constraint in table.foreign_key_constraints
+        for column in constraint.columns
+    }
+
+    assert rules == {"student_id": "CASCADE", "subject_id": "CASCADE"}
+
+
+def test_the_database_removes_the_preferences_with_their_subject(migrated_db: str) -> None:
+    engine = create_engine(migrated_db)
+    try:
+        with engine.connect() as conn:
+            rows = conn.execute(
+                text(
+                    "SELECT a.attname, c.confdeltype FROM pg_constraint c "
+                    "JOIN pg_attribute a ON a.attrelid = c.conrelid AND a.attnum = ANY (c.conkey) "
+                    "WHERE c.contype = 'f' "
+                    "AND c.conrelid = 'public.student_subject_preferences'::regclass"
+                )
+            ).all()
+    finally:
+        engine.dispose()
+
+    assert {str(r[0]): str(r[1]) for r in rows} == {"student_id": "c", "subject_id": "c"}

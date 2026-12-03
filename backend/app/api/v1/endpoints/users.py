@@ -8,6 +8,7 @@ from app.api.deps import (
     enforce_account_delete_rate_limit,
     get_account_service,
     get_consent_service,
+    get_preference_service,
     require_student,
 )
 from app.api.transaction import commit_or_rollback
@@ -15,9 +16,11 @@ from app.models.user import User
 from app.repositories.conversation_repository import ConversationRepository
 from app.schemas.account import AccountDeleteRequest
 from app.schemas.consent import ConsentRequest
+from app.schemas.error import ErrorResponse
 from app.schemas.user import UserResponse
 from app.services.account_service import AccountService
 from app.services.consent_service import ConsentService
+from app.services.preference_service import PreferenceService
 
 router = APIRouter(prefix="/users", tags=["Auth"])
 
@@ -94,4 +97,31 @@ def delete_all_conversations(
     repo = ConversationRepository(db)
     repo.delete_all_by_student(student.id)
     commit_or_rollback(db)
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+
+@router.delete(
+    "/me/preferences",
+    status_code=status.HTTP_204_NO_CONTENT,
+    responses={
+        401: {"model": ErrorResponse, "description": "Missing or invalid token"},
+        403: {"model": ErrorResponse, "description": "Authenticated but not a student"},
+        500: {"model": ErrorResponse, "description": "Unexpected error"},
+        503: {"model": ErrorResponse, "description": "Database unavailable"},
+    },
+)
+def delete_all_preferences(
+    student: Annotated[User, Depends(require_student)],
+    service: Annotated[PreferenceService, Depends(get_preference_service)],
+    db: DbSession,
+) -> Response:
+    """Delete the caller's explanation preferences of every subject (right to erasure).
+
+    Available whatever the state of the consent and of the capability switch, and also for a
+    subject the student is no longer enrolled in.
+    """
+    student_id = student.id
+    service.delete_all(student)
+    commit_or_rollback(db)
+    service.log_deleted(student_id, None)
     return Response(status_code=status.HTTP_204_NO_CONTENT)

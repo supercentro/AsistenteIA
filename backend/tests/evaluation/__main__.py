@@ -66,6 +66,11 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--embedder", choices=["local", "fake"], default="local")
     parser.add_argument("--llm", choices=["fake", "gemini"], default="fake")
     parser.add_argument("--allow-real-llm", action="store_true")
+    parser.add_argument(
+        "--force-preference",
+        help="answer_length=brief|detailed and/or explanation_style=step_by_step|with_examples, "
+        "comma separated: store that choice for every synthetic student (preferences-on path)",
+    )
     parser.add_argument("--max-calls", type=int, default=50)
     parser.add_argument(
         "--ledger", type=Path, help="ledger of the real requests (required with --llm gemini)"
@@ -145,6 +150,25 @@ def _resolve_url(environ: Mapping[str, str], args: argparse.Namespace) -> str:
     return parsed.render_as_string(hide_password=False)
 
 
+def _forced(raw: str | None) -> tuple[tuple[str, str], ...]:
+    """The closed choices of `--force-preference`; anything else is refused before any run."""
+    if not raw:
+        return ()
+    allowed = {
+        "answer_length": {"brief", "detailed"},
+        "explanation_style": {"step_by_step", "with_examples"},
+    }
+    pairs: list[tuple[str, str]] = []
+    for part in raw.split(","):
+        column, _, value = part.strip().partition("=")
+        if value not in allowed.get(column, set()):
+            raise HarnessRefusedError("--force-preference takes the closed choices of the feature")
+        if any(column == seen for seen, _ in pairs):
+            raise HarnessRefusedError("--force-preference names each column once")
+        pairs.append((column, value))
+    return tuple(pairs)
+
+
 def _settings(environ: Mapping[str, str], url: str, args: argparse.Namespace) -> Settings:
     values: dict[str, object] = {
         "database_url": url,
@@ -153,6 +177,7 @@ def _settings(environ: Mapping[str, str], url: str, args: argparse.Namespace) ->
         "app_env": "test",
         "embedder_backend": args.embedder,
         "llm_backend": "gemini" if args.llm == "gemini" else "fake",
+        "student_preferences_enabled": bool(args.force_preference),
     }
     if environ.get("GOOGLE_API_KEY"):
         values["google_api_key"] = environ["GOOGLE_API_KEY"]
@@ -173,6 +198,8 @@ def main(argv: Sequence[str] | None = None, environ: Mapping[str, str] | None = 
     try:
         require_real_model_permission(llm=args.llm, allow_real_llm=args.allow_real_llm)
         require_cap_within_ceiling(args.max_calls)
+        if args.force_preference and args.llm == "gemini":
+            raise HarnessRefusedError("--force-preference is for the fake model only")
         if args.llm == "gemini" and args.mode == "answers":
             if args.ledger is None:
                 raise HarnessRefusedError("--ledger is required with --llm gemini")
@@ -220,6 +247,7 @@ def main(argv: Sequence[str] | None = None, environ: Mapping[str, str] | None = 
                 if args.llm == "gemini" and args.mode == "answers"
                 else None,
                 model_name=settings.chat_llm_model if args.llm == "gemini" else "fake",
+                forced_preference=_forced(args.force_preference),
             ),
             announce=lambda message: print(message, flush=True),
         )

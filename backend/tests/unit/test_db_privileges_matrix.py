@@ -76,6 +76,7 @@ def test_only_the_api_role_may_delete_and_it_may_delete_users_nothing_else_new()
         (APP, "document_topics"),
         (APP, "documents"),
         (APP, "enrollments"),
+        (APP, "student_subject_preferences"),  # change `student-learning-profile`
         (APP, "subjects"),
         (APP, "users"),
     ]

@@ -16,6 +16,7 @@ from app.models.user import User, UserRole
 from app.rag.embedder import Embedder
 from app.repositories.activity_repository import ActivityRepository
 from app.repositories.enrollment_repository import EnrollmentRepository
+from app.repositories.preference_repository import PreferenceRepository
 from app.repositories.signal_repository import SignalRepository
 from app.repositories.subject_repository import SubjectRepository
 from app.repositories.topic_repository import TopicRepository
@@ -25,6 +26,7 @@ from app.services.activity_service import ActivityService
 from app.services.auth_service import AuthService
 from app.services.consent_service import ConsentService
 from app.services.enrollment_service import EnrollmentService
+from app.services.preference_service import PreferenceService
 from app.services.signal_service import LearningSignalService
 from app.services.subject_service import SubjectService
 from app.services.topic_ranking_service import TopicRankingService
@@ -211,6 +213,28 @@ def require_teacher_signals(
     if not settings.teacher_signals_enabled:
         raise NotFoundError("Resource not found")
     return teacher
+
+
+def require_student_preferences(
+    student: Annotated[User, Depends(require_student)], settings: AppSettings
+) -> User:
+    """The student of an installation that switched the capability on; others see a 404.
+
+    The role check runs first, so a teacher or an anonymous caller gets the same refusal whether
+    or not the capability is on. The two deletion routes do not use this guard: a student can
+    always remove what was stored.
+    """
+    if not settings.student_preferences_enabled:
+        raise NotFoundError("Resource not found")
+    return student
+
+
+def get_preference_service(
+    db: DbSession,
+    settings: AppSettings,
+    users: Annotated[UserRepository, Depends(get_user_repository)],
+) -> PreferenceService:
+    return PreferenceService(PreferenceRepository(db), EnrollmentRepository(db), users, settings)
 
 
 def get_document_topic_service(db: DbSession) -> DocumentTopicService:

@@ -147,6 +147,11 @@ class Settings(WorkerSettings):
     # Topics worth reviewing, from matches with a catalogue of expressions of difficulty (change
     # learning-difficulty-signals). Experimental, needs both settings above, fictitious data only.
     teacher_signals_enabled: bool = False
+    # Explanation preferences of a student, chosen from closed options (change
+    # student-learning-profile). Experimental, fictitious data only until the legal opinion on
+    # profiling (R-D10) exists. Off: reading and replacing answer 404 and the chat ignores stored
+    # rows, but the two deletion routes keep working.
+    student_preferences_enabled: bool = False
 
     @field_validator("cors_origins", mode="before")
     @classmethod

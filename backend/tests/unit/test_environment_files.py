@@ -167,3 +167,11 @@ def test_the_experimental_signals_are_off_in_the_examples_and_in_the_code() -> N
     assert backend["TEACHER_SIGNALS_ENABLED"] == (True, "false")
     assert frontend["VITE_TEACHER_SIGNALS_ENABLED"] == (True, "false")
     assert Settings.model_fields["teacher_signals_enabled"].default is False
+
+
+def test_the_student_preferences_are_off_in_the_example_and_in_the_code() -> None:
+    """Change `student-learning-profile`: experimental, switched off until a deliberate edit."""
+    backend = example_assignments(BACKEND_DIR / ".env.example")
+
+    assert backend["STUDENT_PREFERENCES_ENABLED"] == (True, "false")
+    assert Settings.model_fields["student_preferences_enabled"].default is False
