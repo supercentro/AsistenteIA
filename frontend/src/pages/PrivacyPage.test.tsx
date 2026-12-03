@@ -1,5 +1,5 @@
 import { screen, within } from '@testing-library/react'
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { PRIVACY_POLICY_VERSION } from '../lib/privacyPolicy'
 import { strings } from '../lib/strings.es'
 import { handlers, studentUser, unconsentedStudent, teacherUser } from '../tests/api'
@@ -134,5 +134,41 @@ describe('PrivacyPage - adapted to Ley 25.326 (Argentina)', () => {
 
   it('makes the 18-year declaration part of the consent tick box', () => {
     expect(strings.consent.checkbox(PRIVACY_POLICY_VERSION)).toMatch(/mayor de 18 años/)
+  })
+})
+
+describe('PrivacyPage - explanation preferences (draft lines, only where the capability is on)', () => {
+  afterEach(() => {
+    vi.unstubAllEnvs()
+  })
+
+  it('describes what is stored, what Gemini receives, who sees it, removal and deletion when on', async () => {
+    vi.stubEnv('VITE_STUDENT_PREFERENCES_ENABLED', 'true')
+    renderApp({ route: '/privacy' })
+
+    const section = (
+      await screen.findByRole('heading', { name: strings.privacy.preferences.heading })
+    ).closest('section') as HTMLElement
+    for (const line of strings.privacy.preferences.items) {
+      expect(within(section).getByText(line)).toBeVisible()
+    }
+    const headings = screen.getAllByRole('heading', { level: 2 }).map((node) => node.textContent)
+    expect(headings.indexOf(strings.privacy.preferences.heading)).toBe(
+      headings.indexOf(strings.privacy.sections.retention.heading) - 1,
+    )
+    const all = strings.privacy.preferences.items.join(' ')
+    expect(all).toMatch(/Gemini/)
+    expect(all).toMatch(/inscrit/)
+    expect(all).toMatch(/Mi cuenta/)
+  })
+
+  it('is absent when the capability is off', async () => {
+    renderApp({ route: '/privacy' })
+
+    await screen.findByRole('heading', { level: 1, name: strings.privacy.title })
+
+    expect(
+      screen.queryByRole('heading', { name: strings.privacy.preferences.heading }),
+    ).not.toBeInTheDocument()
   })
 })

@@ -22,6 +22,8 @@ export default defineConfig({
       VITE_TEACHER_TOPICS_ENABLED: 'true',
       VITE_TEACHER_SIGNALS_ENABLED: 'true',
       VITE_TEACHER_RECOMMENDATIONS_ENABLED: 'true',
+      // Only for this test server: the panel of explanation preferences is hidden unless "true".
+      VITE_STUDENT_PREFERENCES_ENABLED: 'true',
     },
   },
 })

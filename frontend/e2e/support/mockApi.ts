@@ -76,7 +76,7 @@ export type Handlers = Record<string, (request: Request) => Reply>
 const CORS = {
   'access-control-allow-origin': APP_ORIGIN,
   'access-control-allow-headers': 'authorization,content-type',
-  'access-control-allow-methods': 'GET,POST,DELETE,OPTIONS',
+  'access-control-allow-methods': 'GET,POST,PUT,DELETE,OPTIONS',
   // Mirrors the backend CORS configuration (TD-021 resolved): browsers may read Retry-After.
   'access-control-expose-headers': 'Retry-After',
 }

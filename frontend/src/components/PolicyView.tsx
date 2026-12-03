@@ -1,3 +1,4 @@
+import { studentPreferencesEnabled } from '../lib/features'
 import { PRIVACY_POLICY_VERSION } from '../lib/privacyPolicy'
 import { strings } from '../lib/strings.es'
 
@@ -11,6 +12,14 @@ interface PolicySection {
 /** The text of the current privacy policy. One source for the public page and the consent screen. */
 export function PolicyView() {
   const sections = Object.entries(strings.privacy.sections) as [string, PolicySection][]
+  if (studentPreferencesEnabled()) {
+    // Draft lines about the explanation preferences: only where the capability is switched on.
+    const at = sections.findIndex(([id]) => id === 'retention')
+    sections.splice(at === -1 ? sections.length : at, 0, [
+      'preferences',
+      { ...strings.privacy.preferences, paragraphs: [] },
+    ])
+  }
   return (
     <article className="flex flex-col gap-6">
       <p className="text-sm text-slate-600">
