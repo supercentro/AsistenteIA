@@ -1,4 +1,4 @@
-import { screen, waitFor, within } from '@testing-library/react'
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { HttpResponse, http } from 'msw'
 import { afterEach, describe, expect, it, vi } from 'vitest'
@@ -192,7 +192,12 @@ describe('Account page - delete all preferences, failures', () => {
     const actor = userEvent.setup()
     await actor.click(await screen.findByRole('button', { name: text.action }))
 
-    await actor.dblClick(screen.getByRole('button', { name: text.confirm }))
+    const confirmButton = screen.getByRole('button', { name: text.confirm })
+    // Two activations before React renders in between: only the synchronous guard stops the second.
+    act(() => {
+      fireEvent.click(confirmButton)
+      fireEvent.click(confirmButton)
+    })
 
     await screen.findByText(text.done)
     expect(requests.all).toBe(1)

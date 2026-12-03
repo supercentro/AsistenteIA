@@ -52,6 +52,8 @@ function PanelBody({ userId, subjectId }: { userId: string; subjectId: string })
   const [draft, setDraft] = useState<Choices | null>(null)
   const [outcome, setOutcome] = useState<Outcome>(null)
   const heading = useRef<HTMLHeadingElement>(null)
+  // Synchronous guard: a second activation before the next render must not send a second request.
+  const inFlight = useRef(false)
 
   const readError = stored.error instanceof ApiError ? stored.error : null
   if (readError?.status === 401) {
@@ -85,9 +87,10 @@ function PanelBody({ userId, subjectId }: { userId: string; subjectId: string })
   }
 
   function onSave() {
-    if (busy) {
+    if (busy || inFlight.current) {
       return
     }
+    inFlight.current = true
     setOutcome(null)
     save.mutate(
       { answer_length: current.length, explanation_style: current.style },
@@ -100,14 +103,18 @@ function PanelBody({ userId, subjectId }: { userId: string; subjectId: string })
           setOutcome({ kind: 'saved', labels })
         },
         onError: (error) => fail(error, text.saveFailed),
+        onSettled: () => {
+          inFlight.current = false
+        },
       },
     )
   }
 
   function onRemove() {
-    if (busy) {
+    if (busy || inFlight.current) {
       return
     }
+    inFlight.current = true
     setOutcome(null)
     remove.mutate(undefined, {
       onSuccess: () => {
@@ -117,6 +124,9 @@ function PanelBody({ userId, subjectId }: { userId: string; subjectId: string })
         heading.current?.focus()
       },
       onError: (error) => fail(error, text.removeFailed),
+      onSettled: () => {
+        inFlight.current = false
+      },
     })
   }
 

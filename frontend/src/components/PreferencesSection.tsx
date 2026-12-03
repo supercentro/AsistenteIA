@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useDeleteAllPreferences } from '../hooks/useDeleteAllPreferences'
 import { ApiError, messageFor } from '../lib/apiError'
 import { outcomeUnknown } from '../lib/outcome'
@@ -15,13 +15,21 @@ const text = strings.account.preferences
 export function PreferencesSection({ userId }: { userId: string }) {
   const deletion = useDeleteAllPreferences(userId)
   const [done, setDone] = useState(false)
+  // Synchronous guard: a second activation before the next render must not send a second request.
+  const inFlight = useRef(false)
 
   function onConfirm() {
-    if (deletion.isPending) {
+    if (inFlight.current) {
       return
     }
+    inFlight.current = true
     setDone(false)
-    deletion.mutate(undefined, { onSuccess: () => setDone(true) })
+    deletion.mutate(undefined, {
+      onSuccess: () => setDone(true),
+      onSettled: () => {
+        inFlight.current = false
+      },
+    })
   }
 
   const error = deletion.error

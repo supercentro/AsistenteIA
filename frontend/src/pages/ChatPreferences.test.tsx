@@ -1,4 +1,4 @@
-import { screen, waitFor, within } from '@testing-library/react'
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { HttpResponse, delay, http } from 'msw'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -195,7 +195,11 @@ describe('Seeing, choosing, changing and removing', () => {
     const user = userEvent.setup()
     await user.click(radio(text.options.brief, group))
 
-    await user.dblClick(within(group).getByRole('button', { name: text.save }))
+    const saveButton = within(group).getByRole('button', { name: text.save })
+    act(() => {
+      fireEvent.click(saveButton)
+      fireEvent.click(saveButton)
+    })
 
     await within(group).findByText(text.saved([text.options.brief]))
     expect(preferences.writes).toHaveLength(1)

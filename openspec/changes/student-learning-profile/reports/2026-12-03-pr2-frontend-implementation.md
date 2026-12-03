@@ -21,7 +21,7 @@ Failing run before any implementation: `vitest run` of the five new or extended 
 |---|---|
 | `prettier --check .`, `eslint .`, `tsc -b --noEmit`, `check:api-types`, `npm run build` | clean |
 | Vitest with coverage, whole suite (after the review fixes) | 57 files, 930 passed, 1 skipped; thresholds met (all files 96.9 % statements). One earlier run showed two unrelated tests (`LoginPage`, `DocumentTopicsPage`) failing under load; both passed alone and in the next runs (the same intermittent timing seen once in the CI of `main` after PR #49) |
-| Mutation checks (14, repeated after the review fixes): switch, role, late answer, notice description, 404 mapping, delete-all gated by the switch, delete-all for teachers, a failed save no longer resets the draft, policy lines always, unknown outcome, one null sent, stale value after removal, focus after removal, stale-read notice | 14 of 14 detected |
+| Mutation checks (16, repeated after the review fixes): switch, role, late answer, notice description, 404 mapping, delete-all gated by the switch, delete-all for teachers, a failed save no longer resets the draft, policy lines always, unknown outcome, one null sent, stale value after removal, focus after removal, stale-read notice, synchronous guard of delete-all and of save | 16 of 16 detected |
 | Playwright Test (own Vite server on 5613, API mocked; repeated after the review fixes) | 46 passed, 9 skipped (the real-backend specs need a stack); the new spec covers keyboard, 320 px without horizontal scrolling and an accessibility scan |
 | Real run (Playwright MCP, disposable PostgreSQL, production Uvicorn arguments, application role, fake model; Vite on 5612, API on 8612) | consent, save (`PUT` 200 with CORS), row seen in the database, question body without the choices, nothing in local or session storage or cookies, no horizontal overflow at 320 px, removal of one subject, deletion of all (2 rows to 0); with both switches off: the account action present and one `DELETE /users/me/preferences`, no panel, no read or replace request; the API log holds no email, password, token or choice |
 
@@ -48,6 +48,9 @@ Reviewer: a separate agent with a clean context, read-only. **First verdict: FAI
 | 10 | Minor | the Playwright server now has the switch on for the whole suite, including the real-backend specs, and `reuseExistingServer` can reuse a server without it | accepted and recorded here: the real-backend specs only see the panel; run the suite with `E2E_BASE_URL` pointing at an own server |
 | 11 | Question | with the interface switch off the account page names "preferences" without explaining them | fixed: a one-line description under the heading that does not depend on the panel; the owner still decides the wording |
 | 12 | Question | wording of mutation 8 | fixed: reworded in the table above |
+
+## Finding of the CI of the Pull Request (fixed)
+The first CI run of PR 2 failed in `frontend` on one of my own tests (two requests after a double activation of the delete-all confirmation). It was a real defect, not a flaky test: the guard read `isPending` from the render, so two activations before the next render could send two requests. Fixed with a synchronous guard (`useRef`) in the account section and in the panel's save and remove; the tests now fire two clicks in one `act` (no render between them) and two new mutation checks (guard removed) are detected. Full results below were repeated after this fix.
 
 ## Open items
 Copy and policy lines approved functionally by the owner on 2026-12-03 (the legal wording of the policy is still not reviewed); Q7, Q8; the policy version stays `2026-10-v1` (TD-087 (a)); real students stay blocked by R-D10, TD-003, TD-063 and TD-064.
