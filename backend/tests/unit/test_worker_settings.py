@@ -56,6 +56,7 @@ API_ONLY = {
     "teacher_activity_enabled",
     "teacher_topics_enabled",
     "teacher_signals_enabled",
+    "student_preferences_enabled",
 }
 
 

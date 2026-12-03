@@ -46,7 +46,7 @@ Two dimensions, two values each; `null` means "no preference" and is the default
 |---|---|---|
 | `answer_length` | `brief` | "Keep the answer short: give the direct answer first, in a few sentences, and still mark the context blocks you used." |
 | | `detailed` | "Give a thorough answer that explains, using only the provided context, the reasoning behind each step." |
-| `explanation_style` | `step_by_step` | "Explain step by step, in order, using words such as first, then and finally. Never put a number between square brackets: square brackets with a number are reserved for the markers of the context blocks." |
+| `explanation_style` | `step_by_step` | "Explain step by step, in order, using words such as first, then and finally. Do not number the steps with square brackets; keep marking the context blocks you used with their markers." |
 | | `with_examples` | "Illustrate each idea with an example taken from the provided context when it contains one; never add an example from outside the context." |
 
 Preamble: "The student asked for the following style of explanation. It concerns form only: the rules above about answering only from the context and marking the blocks used with [n] always prevail." Properties checked by tests: no sentence asks for knowledge beyond the context; neither the preamble nor any value sentence contains text that `_CITATION_PATTERN` reads as a marker (the preamble's `[n]` has no digits, so it is not one); every value maps to exactly one sentence. The option set and wording (Q2, Q9) are approved in the first review and block the merge, not the start. The sentence table is tested by exact snapshot, not by keyword, so a change of wording is a visible change of the test.
@@ -97,14 +97,14 @@ Panel in `ChatPage`: two radio groups with "no preference", save and remove acti
 | ID | Decision | State |
 |---|---|---|
 | Q1, Q3, Q4, Q5, Q6, Q10 | see the table of recorded decisions | **approved 2026-12-02** |
-| Q2 | The option set of P2 | recommended; **blocks the merge**, approve in the first review |
-| Q9 | The constant sentences and the preamble of P2 (rewritten after the review) | recommended; **blocks the merge** |
+| Q2 | The option set of P2 | **approved 2026-12-03** (four closed options) |
+| Q9 | The constant sentences and the preamble of P2 (rewritten after the review) | **approved 2026-12-03**, with the `step_by_step` sentence reworded so that it no longer opens with a prohibition about bracketed numbers (it now says not to number the steps with square brackets and to keep marking the context blocks used) |
 | Q7 | Two Pull Requests (backend, then frontend) | recommended; not blocking |
 | Q8 | Real-model comparison with the criterion of P10.5 | open; blocks any use outside development, not the start |
 | Q11 | With the capability switched off in the interface build, must the account-page action "delete all my preferences" stay visible to students? Alternatives: (a) yes, always, with copy that works without the feature; (b) no, only the API stays (operators and API clients), recorded as debt | open; recommended (a) if the capability was ever switched on for students; **blocks the frontend Pull Request, not the backend one** |
-| Q12 | Code running before the migration and the grants: the two deletion routes **and every teacher's unenrolment** answer 500. Accept as a deployment-order condition (as for `0010`), or make the cleanup tolerate a missing table | open; recommended: accept, state the order in the operations guide and test unenrolment after the migration |
-| Q13 | Rows that survive a restore or a code rollback for a student who is no longer enrolled would be applied again on re-enrolment: accept as recorded debt (TD-085 text), or ignore a row older than the enrolment in the chat read | open; recommended: debt now, guard if the owner wants it |
-| Q14 | A rate limit for `PUT` and the deletions (one row per student and subject bounds the data; none is proposed) | open; recommended: none in this slice |
+| Q12 | Code running before the migration and the grants: the two deletion routes **and every teacher's unenrolment** answer 500. Accept as a deployment-order condition (as for `0010`), or make the cleanup tolerate a missing table | **approved 2026-12-03**: accepted as a deployment-order condition for a future deploy (operations guide; unenrolment tested after the migration) |
+| Q13 | Rows that survive a restore or a code rollback for a student who is no longer enrolled would be applied again on re-enrolment: accept as recorded debt (TD-085 text), or ignore a row older than the enrolment in the chat read | **approved 2026-12-03**: kept as open debt (TD-087 (f)); no guard now; real use stays disabled |
+| Q14 | A rate limit for `PUT` and the deletions (one row per student and subject bounds the data; none is proposed) | **approved 2026-12-03**: no rate limit in this slice |
 
 ## Risks / Trade-offs
 

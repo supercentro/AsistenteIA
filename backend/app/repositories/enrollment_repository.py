@@ -8,6 +8,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.core.errors import ConflictError, NotFoundError
+from app.models.preference import StudentSubjectPreference
 from app.models.subject import Enrollment, Subject
 from app.models.user import User
 
@@ -142,6 +143,15 @@ class EnrollmentRepository:
                 ).first()
                 is not None
             )
+            if deleted:
+                # The student's choices of this subject go with the enrolment, in the same
+                # savepoint: a re-enrolment starts with none (change `student-learning-profile`).
+                self._session.execute(
+                    delete(StudentSubjectPreference).where(
+                        StudentSubjectPreference.student_id == student_id,
+                        StudentSubjectPreference.subject_id == subject_id,
+                    )
+                )
         except BaseException:
             savepoint.rollback()
             raise

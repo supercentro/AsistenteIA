@@ -34,6 +34,7 @@ TOPIC_PATHS = [
     "/subjects/{subject_id}/documents/{document_id}/topics",
 ]
 SIGNAL_PATHS = ["/subjects/{subject_id}/activity/signals"]
+PREFERENCE_PATHS = ["/subjects/{subject_id}/preferences", "/users/me/preferences"]
 Spec = Mapping[str, Any]
 
 
@@ -261,6 +262,32 @@ def test_the_learning_signals_contract_has_no_field_for_text_or_a_student(spec: 
     assert not fields & {"content", "text", "question", "answer", "student", "students"}
     assert spec["paths"][SIGNAL_PATHS[0]].keys() <= {"parameters", "get"}  # read only
     assert "requestBody" not in spec["paths"][SIGNAL_PATHS[0]]["get"]
+
+
+@pytest.mark.parametrize("schema_name", ["PreferencesResponse", "PreferencesUpdate"])
+def test_the_application_publishes_the_preferences_contract(spec: Spec, schema_name: str) -> None:
+    app = create_app(build_settings("postgresql+psycopg://user:pw@localhost:5432/contract_test"))
+
+    found = contract_differences(
+        spec, app.openapi(), PREFERENCE_PATHS, server_prefix(spec), schema_name=schema_name
+    )
+
+    assert found == []
+
+
+def test_the_preferences_contract_takes_no_identifier_and_no_free_text(spec: Spec) -> None:
+    update = spec["components"]["schemas"]["PreferencesUpdate"]
+    response = spec["components"]["schemas"]["PreferencesResponse"]
+
+    assert update["additionalProperties"] is False
+    assert set(update["properties"]) == {"answer_length", "explanation_style"}
+    assert all("enum" in field for field in update["properties"].values())
+    assert set(response["properties"]) == {
+        "subject_id",
+        "answer_length",
+        "explanation_style",
+        "updated_at",
+    }
 
 
 def test_the_activity_schemas_have_no_property_with_an_unexpected_key(spec: Spec) -> None:

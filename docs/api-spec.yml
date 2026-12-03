@@ -23,6 +23,7 @@ tags:
   - name: Topics
   - name: Chat
   - name: Conversations
+  - name: Preferences
   - name: Health
 
 paths:
@@ -235,6 +236,22 @@ paths:
       description: Role student. Permanent and irreversible.
       responses:
         '204': { description: All conversations deleted }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '500': { $ref: '#/components/responses/InternalError' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
+
+  /users/me/preferences:
+    delete:
+      tags: [Preferences]
+      summary: Delete the current student's explanation preferences of every subject (right to erasure)
+      description: |
+        Role student. Removes the choices of every subject, also of a subject the student is no longer enrolled
+        in, and nobody else's. Answers 204 also when there is nothing to delete. It needs no consent and keeps
+        working while `STUDENT_PREFERENCES_ENABLED` is `false`, so a student can always remove what was stored.
+        Permanent and irreversible; backups are not touched (`docs/technical-debt.md`, TD-085).
+      responses:
+        '204': { description: Every explanation preference of the caller deleted }
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
         '500': { $ref: '#/components/responses/InternalError' }
@@ -527,6 +544,74 @@ paths:
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
+        '500': { $ref: '#/components/responses/InternalError' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
+
+  /subjects/{subject_id}/preferences:
+    parameters:
+      - $ref: '#/components/parameters/SubjectId'
+    get:
+      tags: [Preferences]
+      summary: Read the caller's explanation preferences of an enrolled subject (experimental, disabled by default)
+      description: |
+        Role student, enrolled in the subject. Both choices are `null` and `updated_at` is `null` when nothing is
+        stored. Switched off unless `STUDENT_PREFERENCES_ENABLED` is `true` (default `false`): while off a student
+        gets 404; a teacher or an anonymous caller is refused (403, 401) whatever the setting is. A student who is
+        not enrolled and an unknown subject answer the same 404; a malformed identifier is a 422. No
+        consent is needed to read, so a student who withdrew can still see what is stored.
+      responses:
+        '200':
+          description: The stored choices, or both null
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PreferencesResponse' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/ValidationError' }
+        '500': { $ref: '#/components/responses/InternalError' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
+    put:
+      tags: [Preferences]
+      summary: Replace the caller's explanation preferences of an enrolled subject (experimental, disabled by default)
+      description: |
+        Replaces both choices; a missing key counts as `null`, and a body with both `null` leaves no record and
+        answers 200 with the nulls. Only closed values are accepted: any other value, an unknown field or a wrong
+        type is a 422 that does not echo the value. The student is always the owner of the token. Order of the
+        checks: role (401, 403), switch (404), consent (403 `CONSENT_REQUIRED`, before the enrolment check, as in the
+        chat), enrolment (404). The answer is the stored representation, written and committed before it is sent;
+        500 means the write was refused and nothing is stored, 503 that the outcome is unknown.
+        The choices only select constant sentences of the prompt of the chat; they change neither retrieval nor
+        sources. They are removed with the unenrolment, the account or the subject.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/PreferencesUpdate' }
+      responses:
+        '200':
+          description: The stored choices (both null when none remains)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PreferencesResponse' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/ValidationError' }
+        '500': { $ref: '#/components/responses/InternalError' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
+    delete:
+      tags: [Preferences]
+      summary: Delete the caller's explanation preferences of an enrolled subject
+      description: |
+        Role student, enrolled in the subject. Answers 204 also when nothing is stored. It needs no consent and keeps
+        working while `STUDENT_PREFERENCES_ENABLED` is `false`. A student who is not enrolled gets 404.
+      responses:
+        '204': { description: The choices of this subject deleted (or none stored) }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/ValidationError' }
         '500': { $ref: '#/components/responses/InternalError' }
         '503': { $ref: '#/components/responses/ServiceUnavailable' }
 
@@ -845,6 +930,37 @@ components:
         (a creation that was in fact stored answers 409 when it is repeated).
       content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
   schemas:
+    PreferencesUpdate:
+      type: object
+      additionalProperties: false
+      description: Both choices are optional and closed; nothing else is accepted (no free text, no identifier).
+      properties:
+        answer_length:
+          type: string
+          nullable: true
+          enum: [brief, detailed]
+        explanation_style:
+          type: string
+          nullable: true
+          enum: [step_by_step, with_examples]
+    PreferencesResponse:
+      type: object
+      required: [subject_id, answer_length, explanation_style, updated_at]
+      properties:
+        subject_id: { type: string, format: uuid }
+        answer_length:
+          type: string
+          nullable: true
+          enum: [brief, detailed]
+        explanation_style:
+          type: string
+          nullable: true
+          enum: [step_by_step, with_examples]
+        updated_at:
+          type: string
+          format: date-time
+          nullable: true
+          description: When the choices were last replaced; null when nothing is stored.
     Error:
       type: object
       required: [code, message]
