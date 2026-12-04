@@ -1604,3 +1604,425 @@ Continuá con el cierre de `personal-data-erasure` utilizando el workflow oficia
 - **TD-084 (a–e), TD-072 y TD-086 (abiertas):** una restauración reactiva consentimientos retirados; una vuelta atrás de la migración pierde la evidencia del retiro; solo se guarda el último ciclo; las métricas docentes siguen sin filtrar por consentimiento; el ayudante `open_fds_in` es intermitente.
 - Antes de usar el código en una base persistente hay que aplicar `db-migrate` (con autorización y un backup verificado) y comprobar `db-verify`; no se activó ninguna función con estudiantes reales.
 - `privacy-consent-ui` sigue pendiente de su propia actualización con la tabla de reconciliación de E7.
+
+---
+
+## 20. Preferencias explícitas de explicación (`student-learning-profile`, Feature 5)
+
+**Herramientas:** Claude Code (modelo `claude-sonnet-5-5`, según la transcripción), OpenSpec 1.15.0 y SpecBoot; Docker (bases PostgreSQL con pgvector desechables), Playwright (suite y MCP), GitHub CLI y CI de GitHub Actions; revisión adversarial con subagentes independientes de contexto limpio y de solo lectura; revisión automática de Codex en el PR #50 (comentario del conector de GitHub). No se usó Gemini ni datos reales; el modelo fue siempre el simulado.
+
+Los bloques de código de 20.1 son el texto íntegro de cada mensaje del usuario sobre este cambio, copiado de la transcripción de la sesión por un programa (se indica la línea y la hora UTC) y comprobado contra ella; la tabla de aprobaciones cita fragmentos literales de esos mismos mensajes, también comprobados por programa. Los mensajes del sistema, las notificaciones automáticas y los informes de los subagentes no se presentan como palabras del usuario. Todo lo demás de la sección son resúmenes escritos después, no transcripciones. Se omiten los mensajes del usuario sobre otros cambios de la misma sesión.
+
+### 20.1 Prompts y aprobaciones del usuario
+
+**Prompt 1 — planificación del primer incremento, sin implementar (transcripción, línea 146340, 2026-12-02 20:17 UTC; mensaje textual):**
+
+```
+Continuá con AsistenteIA utilizando el workflow oficial OpenSpec + SpecBoot.
+
+**Objetivo:** planificar el primer incremento experimental de Feature 5, `student-learning-profile`, conforme a `docs/roadmap.md`.
+
+**Decisiones aprobadas:**
+- Incorporar al alcance de planificación únicamente preferencias explícitas de explicación, seleccionadas por el estudiante desde opciones cerradas.
+- Las preferencias serán opcionales, por estudiante y asignatura, visibles, editables y eliminables.
+- Sin inferencias de comprensión, rendimiento, dificultades ni memoria generada por IA.
+- Sin preferencias guardadas, el asistente deberá conservar su comportamiento actual.
+- Mantener el RAG existente sin cambios.
+
+**Alcance autorizado:**
+- Exploración y creación de los artefactos OpenSpec de planificación.
+- Evaluar consentimiento específico, retención, aislamiento de datos, eliminación, impacto en prompts y dependencias con `personal-data-erasure`.
+- Identificar los cambios mínimos necesarios de contrato, esquema y permisos, sin ejecutarlos.
+- Proponer controles para evitar regresiones en respuestas y citas.
+- Reutilizar evidencias existentes y respetar los procedimientos del workflow oficial.
+
+**Límites:**
+- No implementar código ni ejecutar migraciones.
+- No modificar bases persistentes, infraestructura, secretos, skills ni estándares.
+- No utilizar Gemini ni datos reales.
+- No modificar otros cambios OpenSpec ni los experimentos RAG.
+- No realizar commit, push, PR, merge, despliegue ni archive.
+- No actualizar la carpeta principal ni eliminar worktrees.
+
+Si la planificación requiere extender decisiones de alcance, tratamiento de datos o contratos aprobados, presentá alternativas y solicitá autorización antes de modificarlos.
+
+**Resultado esperado:** propuesta OpenSpec validada, riesgos, dependencias, decisiones pendientes y recomendación GO/NO-GO para implementar el primer incremento de Feature 5.
+```
+
+**Prompt 2 — revisión adversarial independiente de la planificación (transcripción, línea 146725, 2026-12-02 20:26 UTC; mensaje textual):**
+
+```
+Continuá con `student-learning-profile` utilizando el workflow oficial OpenSpec + SpecBoot.
+
+**Objetivo:** realizar una revisión adversarial independiente de la planificación de Feature 5 antes de autorizar su implementación.
+
+**Autorizaciones:**
+- Ejecutar la revisión mediante un agente independiente, con contexto limpio y acceso de solo lectura.
+- Evaluar los artefactos OpenSpec, las decisiones Q1–Q10 y su coherencia con los contratos, estándares y capacidades existentes.
+- Priorizar seguridad, privacidad, consentimiento, aislamiento entre estudiantes y asignaturas, eliminación de datos, integridad del prompt y riesgos de regresión.
+- Revisar especialmente las dependencias con `personal-data-erasure` y las condiciones para utilizar datos ficticios.
+- Reutilizar las evidencias existentes y seguir los controles establecidos por OpenSpec + SpecBoot.
+
+**Límites:**
+- No implementar ni modificar código.
+- No alterar los artefactos de planificación durante la revisión.
+- No modificar bases de datos, infraestructura, secretos, skills ni estándares.
+- No utilizar Gemini ni datos reales.
+- No realizar commit, push, PR, merge, despliegue ni archive.
+- No ampliar el alcance de Feature 5.
+
+**Resultado esperado:** informe breve con hallazgos clasificados por severidad, evidencias, riesgos residuales, decisiones que requieren mi aprobación y recomendación GO/NO-GO para implementar.
+
+Si encontrás problemas, proponé correcciones proporcionadas sin ejecutarlas ni modificar decisiones previamente aprobadas.
+```
+
+**Prompt 3 — decisiones Q1, Q3 a Q6, Q10, M1, M3 y corrección de la planificación (transcripción, línea 146842, 2026-12-02 20:53 UTC; mensaje textual):**
+
+```
+Continuá con `student-learning-profile` mediante el workflow oficial OpenSpec + SpecBoot.
+
+**Objetivo:** corregir la planificación de Feature 5 conforme a los hallazgos de la revisión adversarial, sin iniciar implementación.
+
+**Decisiones aprobadas:**
+- Q1: alcance exclusivamente experimental, desactivado por defecto y con datos ficticios; registrar expresamente R-D1, R-D7 y R-D10.
+- Q3: consentimiento vigente y aviso explícito al guardar preferencias.
+- Q4: conservar provisionalmente la versión de política actual, sin habilitar estudiantes reales.
+- Q5: eliminar preferencias cuando el estudiante se desinscribe, evitando su reactivación silenciosa.
+- Q6: exigir consentimiento vigente para guardar o modificar preferencias.
+- Q10: aprobar el diseño de la tabla y migración 0011, sin ejecutarla.
+- M1: mantener accesible la eliminación de preferencias aun con el interruptor desactivado.
+- M3: establecer garantías transaccionales y pruebas de concurrencia.
+- PUT: respuesta 200 con la representación actualizada; 404 ante falta de acceso y 403 ante ausencia de consentimiento.
+- Mantener la eliminación global de preferencias.
+- Evitar instrucciones que incorporen conocimiento externo o numeración confundible con citas.
+
+**Autorizaciones:**
+- Actualizar exclusivamente los artefactos de planificación mediante el workflow oficial.
+- Resolver los hallazgos documentales y de especificación relacionados con esta revisión.
+- Ejecutar validaciones OpenSpec y una nueva revisión adversarial independiente.
+
+**Límites:**
+- No implementar código ni ejecutar migraciones.
+- No modificar bases persistentes, infraestructura, secretos, skills ni estándares.
+- No modificar otras features, cambios OpenSpec ni experimentos RAG.
+- No utilizar Gemini ni datos reales.
+- No realizar commit, push, PR, merge, despliegue ni archive.
+- No actualizar la carpeta principal ni eliminar worktrees.
+
+**Resultado esperado:** artefactos corregidos, hallazgos M1–M4 resueltos o documentados, decisiones pendientes identificadas y recomendación GO/NO-GO para implementar Feature 5.
+```
+
+**Prompt 4 — autorización de commit, push y PR de la planificación (transcripción, línea 147275, 2026-12-02 22:39 UTC; mensaje textual):**
+
+```
+Autorizo commit, push y PR de planificación de Feature 5
+```
+
+**Prompt 5 — merge del PR #48 (planificación) (transcripción, línea 147389, 2026-12-02 22:43 UTC; mensaje textual):**
+
+```
+Continuá con `student-learning-profile` mediante OpenSpec + SpecBoot.
+
+Autorizo explícitamente el **merge squash del PR #48 hacia `main`**, exclusivamente para incorporar la planificación de Feature 5.
+
+Antes del merge:
+- Confirmá que el PR continúa fusionable.
+- Verificá que el CI obligatorio haya finalizado satisfactoriamente.
+- Confirmá que no existan hallazgos bloqueantes nuevos.
+
+Ejecutá el merge conforme al workflow oficial y verificá el CI posterior de `main`.
+
+**Límites:** no implementar Feature 5, ejecutar migraciones, modificar bases persistentes, desplegar, archivar ni alterar otros cambios OpenSpec. Conservá las decisiones Q pendientes.
+
+Entregá el SHA del merge, resultado del CI y recomendación GO/NO-GO para comenzar la implementación.
+```
+
+**Prompt 6 — implementación del backend (PR 1) (transcripción, línea 147477, 2026-12-02 22:59 UTC; mensaje textual):**
+
+```
+Continuá con `student-learning-profile` utilizando el workflow oficial OpenSpec + SpecBoot de AsistenteIA.
+
+**Objetivo:** implementar el primer incremento backend de Feature 5 conforme a la planificación integrada en `main` mediante el PR #48.
+
+**Decisiones aprobadas:**
+- Autorizo implementar el backend, sus pruebas y la documentación técnica correspondiente.
+- Trabajar desde `origin/main` actualizado, en una rama y worktree aislados.
+- Implementar únicamente preferencias explícitas, opcionales y por estudiante/asignatura, sin inferencias ni memoria generada por IA.
+- Mantener `STUDENT_PREFERENCES_ENABLED` apagado por defecto.
+- Utilizar exclusivamente datos ficticios y bases desechables para probar la migración 0011.
+- Preservar el comportamiento actual del chat y del RAG cuando no existan preferencias.
+- Aplicar las decisiones y controles ya establecidos en los artefactos OpenSpec.
+
+**Decisiones pendientes:**
+- Utilizar provisionalmente las opciones y frases previstas en Q2 y Q9, sin considerarlas aprobadas para merge.
+- Presentar Q12–Q14 con recomendaciones concretas antes de solicitar el merge del primer incremento.
+- No modificar todavía `docs/base-standards.md` §8 ni `openspec/config.yaml` sin aprobación específica. Informar los ajustes mínimos necesarios.
+
+**Autorizaciones y límites:**
+- Autorizo implementación, pruebas, corrección de hallazgos y revisión adversarial independiente conforme al workflow oficial.
+- No modificar bases persistentes, infraestructura, secretos, skills ni estándares.
+- No utilizar Gemini ni datos reales.
+- No modificar el frontend fuera de lo estrictamente necesario para mantener contratos y compatibilidad.
+- No alterar otros cambios OpenSpec ni los experimentos RAG.
+- No realizar commit, push, PR, merge, despliegue ni archive.
+- No actualizar la carpeta principal ni eliminar worktrees.
+
+**Resultado esperado:** backend implementado, verificaciones y revisión adversarial completadas, riesgos pendientes y recomendación GO/NO-GO para autorizar la publicación del PR 1.
+```
+
+**Prompt 7 — cierre y publicación del PR 1 (transcripción, línea 149774, 2026-12-03 10:53 UTC; mensaje textual):**
+
+```
+Continuá con `student-learning-profile` mediante el workflow oficial OpenSpec + SpecBoot.
+
+**Objetivo:** preparar y publicar el PR 1 de backend de Feature 5.
+
+**Decisiones aprobadas:**
+- Q2: aprobar las cuatro opciones cerradas de preferencias del diseño.
+- Q9: aprobar las frases propuestas, ajustando cualquier conflicto con las citas `[n]` y preservando las reglas de respuesta fundamentada exclusivamente en el contexto recuperado.
+- Q12: aprobar el orden de migración y privilegios como condición para un despliegue futuro.
+- Q13: conservar abierta la deuda de restauración de preferencias; no habilitar uso real.
+- Q14: no incorporar rate limiting adicional en este incremento.
+- Autorizar los ajustes mínimos en `docs/base-standards.md` §8, `openspec/config.yaml`, `docs/backend-standards.md` y `docs/roadmap.md` para documentar R-D1, R-D7 y R-D10, exclusivamente dentro del alcance experimental aprobado.
+
+**Autorizaciones:**
+- Completar los ajustes necesarios del backend, planificación, pruebas y documentación.
+- Evaluar el riesgo de concurrencia F2 y corregir regresiones verificadas dentro del alcance.
+- Ejecutar la revisión incremental y los controles correspondientes mediante OpenSpec + SpecBoot.
+- Realizar commit, push exclusivamente de `feature/student-learning-profile` y abrir el PR 1 hacia `main`.
+
+**Límites:**
+- No realizar merge, despliegue ni archive.
+- No ejecutar migraciones ni modificar privilegios en bases persistentes.
+- No modificar infraestructura, secretos, skills ni funcionalidades ajenas.
+- No utilizar Gemini ni datos reales.
+- No alterar el RAG existente, salvo la incorporación de preferencias expresamente aprobada.
+- Mantener el interruptor desactivado por defecto.
+- No modificar la carpeta principal ni los experimentos RAG pendientes.
+
+**Resultado esperado:** PR 1 abierto con URL, commits, resultados de CI —incluido `mypy --strict`—, hallazgos pendientes y recomendación GO/NO-GO para merge.
+```
+
+**Prompt 8 — merge del PR #49 (backend) (transcripción, línea 150273, 2026-12-03 21:45 UTC; mensaje textual):**
+
+```
+Continuá con `student-learning-profile` utilizando el workflow oficial OpenSpec + SpecBoot.
+
+**Objetivo:** fusionar el PR #49, correspondiente al primer incremento backend de Feature 5.
+
+**Autorización:**
+- Autorizo explícitamente el merge squash del PR #49 hacia `main`.
+- Antes del merge, confirmá que continúa fusionable, con CI obligatorio aprobado y sin nuevos hallazgos bloqueantes.
+- Ejecutá el merge según las convenciones del repositorio.
+- Verificá el resultado y el CI posterior de `main`.
+- Conservá la rama original.
+
+**Límites:**
+- No implementar todavía el frontend.
+- No ejecutar migración 0011 ni modificar privilegios en bases persistentes.
+- No desplegar, activar funcionalidades ni utilizar datos reales.
+- No modificar la carpeta principal, otros cambios OpenSpec, RAG, infraestructura, secretos ni skills.
+- No utilizar Gemini.
+- No realizar archive.
+- Mantener abiertas las decisiones Q8, Q7 y Q11 y los riesgos técnicos documentados.
+
+**Resultado esperado:** SHA del merge, estado del CI de `main`, confirmación de que los entornos existentes permanecen intactos y recomendación GO/NO-GO para implementar el frontend.
+```
+
+**Prompt 9 — implementación del frontend (PR 2) (transcripción, línea 150469, 2026-12-03 22:14 UTC; mensaje textual):**
+
+```
+Continuá con `student-learning-profile` mediante el workflow oficial OpenSpec + SpecBoot.
+
+**Objetivo:** implementar el PR 2 de frontend, utilizando el backend integrado en `main` mediante el PR #49.
+
+**Decisiones aprobadas:**
+- Q11: mantener visible y disponible la acción «Borrar todas mis preferencias» incluso con el interruptor de frontend apagado.
+- Las opciones para consultar y editar preferencias estarán disponibles únicamente cuando la funcionalidad esté habilitada.
+- Conservar el comportamiento actual cuando no existan preferencias.
+- Mantener Q7 y Q8 pendientes, sin asumir autorizaciones adicionales.
+
+**Autorizaciones:**
+- Crear una rama y worktree aislados desde `origin/main` actualizado.
+- Implementar frontend, pruebas y documentación estrictamente correspondientes al incremento.
+- Ejecutar controles y revisión adversarial independiente según OpenSpec + SpecBoot.
+- Investigar y corregir regresiones verificadas dentro del alcance autorizado.
+
+**Límites:**
+- No modificar contratos ni arquitectura aprobados sin autorización.
+- No ejecutar migraciones ni modificar bases persistentes o privilegios.
+- No desplegar ni activar funcionalidades con estudiantes reales.
+- No utilizar Gemini ni datos reales.
+- No modificar infraestructura, secretos, skills ni estándares.
+- No tocar la carpeta principal, sus contenedores ni otros cambios OpenSpec.
+- No realizar commit, push, PR, merge ni archive.
+
+**Resultado esperado:** frontend implementado, pruebas y revisión adversarial, hallazgos, riesgos pendientes y recomendación GO/NO-GO para publicar el PR 2.
+```
+
+**Prompt 10 — cierre de hallazgos y publicación del PR 2 (transcripción, línea 151580, 2026-12-03 22:56 UTC; mensaje textual):**
+
+```
+Continuá con `student-learning-profile` mediante el workflow oficial OpenSpec + SpecBoot.
+
+**Objetivo:** cerrar los hallazgos de revisión y publicar el PR 2 de frontend, sin realizar merge.
+
+**Decisiones aprobadas:**
+- Autorizar exclusivamente la incorporación de `VITE_STUDENT_PREFERENCES_ENABLED` en `docs/frontend-standards.md`, conservando los estándares existentes.
+- Autorizar la actualización de `docs/roadmap.md` para reflejar el estado real de Feature 5.
+- Aprobar funcionalmente los textos en español y los avisos sobre preferencias, siempre que sean coherentes con el comportamiento implementado.
+- Mantener visible «Borrar todas mis preferencias» en «Mi cuenta», incluso con el interruptor apagado, aclarando su propósito.
+- Mantener Q7, Q8, TD-087 y los riesgos existentes abiertos, sin habilitar uso real.
+
+**Autorizaciones:**
+- Completar los ajustes estrictamente necesarios de documentación, interfaz y pruebas.
+- Validar los cambios y resolver el Major pendiente mediante el workflow oficial.
+- Realizar revisión incremental proporcional a las modificaciones.
+- Ejecutar commit, push exclusivamente de `feature/student-learning-profile-ui` y abrir el PR 2 hacia `main`.
+
+**Límites:**
+- No realizar merge, despliegue ni archive.
+- No ejecutar migraciones ni modificar bases persistentes o privilegios.
+- No modificar backend, RAG, infraestructura, secretos, skills ni funcionalidades ajenas.
+- No utilizar Gemini ni datos reales.
+- No modificar la carpeta principal ni sus contenedores.
+- Mantener los interruptores desactivados por defecto.
+
+**Resultado esperado:** PR 2 abierto con URL, commits, controles de CI, estado de los hallazgos adversariales y recomendación GO/NO-GO para merge.
+```
+
+**Prompt 11 — cierre del PR #50: descripción, revisión incremental y merge (transcripción, línea 151899, 2026-12-04 13:55 UTC; mensaje textual):**
+
+```
+Continuá con `student-learning-profile` utilizando el workflow oficial OpenSpec + SpecBoot.
+
+Objetivo: completar el cierre del PR #50 de frontend.
+
+Autorizo:
+- Actualizar la descripción del PR para reflejar las 16/16 mutaciones, si la evidencia confirma ese resultado.
+- Realizar la revisión incremental correspondiente al commit `c708b63`.
+- Ejecutar el merge squash del PR #50 hacia `main` si continúa fusionable, con CI obligatorio aprobado y sin hallazgos bloqueantes.
+- Verificar el CI posterior de `main`.
+
+Límites:
+- No ejecutar migraciones persistentes, despliegues ni activar funcionalidades.
+- No modificar otros cambios OpenSpec ni realizar archive.
+- No utilizar Gemini ni datos reales.
+- Mantener Q7, Q8, TD-087 y los riesgos de privacidad abiertos.
+- No tocar la carpeta principal ni sus contenedores.
+
+Entregá SHA del merge, resultado del CI, riesgos residuales y recomendación GO/NO-GO para el siguiente hito.
+```
+
+**Prompt 12 — evaluación del cierre técnico y documental (transcripción, línea 152098, 2026-12-04 23:19 UTC; mensaje textual):**
+
+```
+Continuá con `student-learning-profile` utilizando el workflow oficial OpenSpec + SpecBoot.
+
+**Objetivo:** evaluar y preparar el cierre técnico y documental de Feature 5, cuyos PR #49 y #50 ya están integrados en `main`.
+
+**Autorizaciones:**
+- Revisar el estado de tareas, especificaciones, evidencias y documentación.
+- Evaluar Q7 y Q8 en la medida técnicamente posible utilizando datos ficticios y modelos simulados.
+- Diferenciar claramente la validación técnica de la evaluación pendiente con un modelo real.
+- Registrar la intermitencia recurrente de Vitest como deuda técnica.
+- Identificar pendientes de documentación, incluyendo `prompts.md`, sin modificarlo todavía.
+- Realizar las validaciones y revisiones de solo lectura correspondientes al workflow oficial.
+
+**Límites:**
+- No ejecutar migraciones persistentes, despliegues ni activar funcionalidades.
+- No utilizar Gemini ni datos reales.
+- No modificar código, arquitectura, contratos, estándares ni skills.
+- No modificar otros cambios OpenSpec.
+- No realizar commit, push, PR, merge, sincronización ni archive.
+- No tocar la carpeta principal ni sus contenedores.
+- Mantener abiertas las deudas y decisiones que carezcan de evidencia suficiente.
+
+**Resultado esperado:** informe de cierre con tareas completadas y pendientes, resultados verificables, evaluación de Q7/Q8, riesgos residuales y recomendación GO/NO-GO para sincronizar y archivar Feature 5.
+
+Si el archive requiere aceptar riesgos o modificar decisiones previamente aprobadas, presentá las alternativas para autorización.
+```
+
+**Prompt 13 — cierre documental, división de la tarea 3.4, sincronización y archive local (transcripción, línea 152379, 2026-12-04 23:25 UTC; mensaje textual):**
+
+```
+Continuá con `student-learning-profile` utilizando el workflow oficial OpenSpec + SpecBoot.
+
+**Objetivo:** completar el cierre documental, separar la evaluación pendiente con modelo real y sincronizar y archivar Feature 5.
+
+**Decisiones aprobadas:**
+- Aplicar la opción 2: dividir la tarea 3.4 y marcar como completada únicamente la evaluación offline verificada.
+- Registrar la evaluación con modelo real como trabajo pendiente en un cambio OpenSpec independiente, sin implementarlo.
+- Mantener Q8 y TD-087(d) abiertas, bloqueando cualquier uso fuera de desarrollo.
+- Corregir D1 y D3 para reflejar las decisiones y entregas efectivamente realizadas.
+- Autorizar D2: actualizar `prompts.md` con los prompts, aprobaciones y resultados verificables de Feature 5, diferenciando citas literales de resúmenes.
+- Autorizar D4: documentar en `docs/lessons-learned.md` las lecciones efectivamente respaldadas por evidencias.
+- Incorporar TD-088 como deuda abierta, sin afirmar una causa no verificada.
+
+**Autorizaciones:**
+- Actualizar exclusivamente los artefactos y documentos necesarios para este cierre.
+- Ejecutar las verificaciones y revisiones correspondientes al workflow oficial.
+- Preparar y ejecutar localmente la sincronización y el archive de `student-learning-profile`, verificando que las specs principales preserven los contratos aprobados.
+- Crear únicamente los artefactos de planificación del cambio independiente para la evaluación con modelo real.
+
+**Límites:**
+- No ejecutar la evaluación con un modelo real ni utilizar Gemini.
+- No modificar código productivo, bases persistentes, infraestructura, secretos, skills ni estándares.
+- No ejecutar migraciones ni despliegues.
+- No modificar ni archivar otros cambios OpenSpec existentes.
+- No utilizar datos reales ni habilitar funcionalidades para estudiantes reales.
+- No realizar commit, push, PR ni merge sin una autorización posterior.
+- No tocar la carpeta principal ni sus contenedores.
+
+**Resultado esperado:** informe con el cierre documental, resultado de la sincronización y archive local, validaciones OpenSpec, estado del nuevo cambio pendiente, riesgos residuales y recomendación GO/NO-GO para publicar el archive.
+
+Si el workflow identifica obligaciones adicionales o diferencias funcionales respecto de las specs aprobadas, detené el archive e informá antes de continuar.
+```
+
+**Aprobaciones y límites (fragmentos literales de los mensajes anteriores):**
+
+| Línea | Hora UTC | Fragmento |
+|---|---|---|
+| 147275 | 2026-12-02 22:39 | «Autorizo commit, push y PR de planificación de Feature 5» |
+| 147389 | 2026-12-02 22:43 | «merge squash del PR #48 hacia `main`» |
+| 149774 | 2026-12-03 10:53 | «Realizar commit, push exclusivamente de `feature/student-learning-profile` y abrir el PR 1 hacia `main`.» |
+| 150273 | 2026-12-03 21:45 | «Autorizo explícitamente el merge squash del PR #49 hacia `main`.» |
+| 150469 | 2026-12-03 22:14 | «No realizar commit, push, PR, merge ni archive.» |
+| 151580 | 2026-12-03 22:56 | «Ejecutar commit, push exclusivamente de `feature/student-learning-profile-ui` y abrir el PR 2 hacia `main`.» |
+| 151899 | 2026-12-04 13:55 | «Ejecutar el merge squash del PR #50 hacia `main`» |
+| 152098 | 2026-12-04 23:19 | «No realizar commit, push, PR, merge, sincronización ni archive.» |
+| 152379 | 2026-12-04 23:25 | «Aplicar la opción 2: dividir la tarea 3.4» |
+| 152379 | 2026-12-04 23:25 | «No realizar commit, push, PR ni merge sin una autorización posterior.» |
+
+**Decisiones del usuario (resumidas, no textuales):** primer incremento experimental con preferencias explícitas y opciones cerradas, sin inferencias, apagado por defecto y con datos ficticios; Q2 (cuatro opciones cerradas), Q9 (frases constantes, ajustando cualquier conflicto con las citas `[n]`), Q12 (orden de migración y privilegios como condición de un despliegue futuro), Q13 (la deuda de restauración queda abierta), Q14 (sin límite de tasa adicional), Q11 (la acción «Borrar todas mis preferencias» sigue visible en «Mi cuenta» con el interruptor apagado); Q7 y Q8 quedaron pendientes hasta el cierre; autorizaciones puntuales para editar `docs/base-standards.md` §8, `openspec/config.yaml`, `docs/backend-standards.md`, `docs/roadmap.md` y `docs/frontend-standards.md` (variable `VITE_STUDENT_PREFERENCES_ENABLED`); en el cierre, la opción 2 (dividir la tarea 3.4), la autorización de actualizar `prompts.md` y `docs/lessons-learned.md`, y registrar TD-088 sin afirmar una causa no verificada.
+
+### 20.2 Cómo se usó el flujo y los subagentes
+
+- El flujo lo siguió la propia sesión: planificación con `opsx:propose`, implementación con pruebas primero y tareas de `tasks.md` marcadas al verificarse, y archive con `opsx:archive`. Las definiciones de agentes del repositorio no recibieron código.
+- Revisiones independientes (subagentes de solo lectura): dos de la planificación, una del código del backend y una del frontend. Sus hallazgos y su resolución constan en `reports/` del cambio. Los subagentes no ejecutaron pruebas; las cifras son las de los informes y las del CI.
+- Tres aprobaciones de merge (#48, #49 y #50) se dieron en mensajes separados del usuario; ningún merge ni archive se hizo por una notificación del sistema o un informe de subagente.
+
+### 20.3 Correcciones, desviaciones y hallazgos
+
+1. **Planificación:** dos revisiones adversariales independientes, ambas PASS WITH GAPS sin Blocker. La segunda encontró cuatro hallazgos mayores documentales (entre ellos el par baja de matrícula frente a eliminación de cuenta) y siete menores; se corrigieron sin cambiar decisiones del dueño.
+2. **Backend (PR #49):** la frase de `step_by_step` entraba en conflicto con las citas `[n]` y se reformuló (Q9). El inventario de privilegios no reconocía el `upsert` con `pg_insert` y la sentencia se escribió en una forma que sí ve. Desviación registrada: parte de las pruebas se escribió después del código del primer tramo y se compensó con 18 mutaciones, todas detectadas. Revisión adversarial: PASS WITH GAPS, sin Blocker ni Major.
+3. **Ejecución mezclada:** la primera corrida completa de integración mezcló pruebas por rol y ordinarias en un solo clúster y se rompió (49 fallos y 1254 errores); se repitió con la separación por marcadores del CI (lección L65).
+4. **CI de `main` tras el PR #49:** el job `frontend` falló una vez por un `EnvironmentTeardownError` con los 53 archivos de prueba aprobados y pasó al repetirlo; se registró como TD-088 sin causa determinada.
+5. **Frontend (PR #50):** la primera revisión adversarial dio FAIL (dos Major: una variable pública no incluida en `docs/frontend-standards.md` y un texto que remitía a un panel inexistente con el interruptor apagado); ambos se cerraron, se corrigieron 9 menores y 1 se aceptó. La primera corrida de CI del PR falló por un defecto real de doble activación en código propio; se corrigió con una guarda síncrona (`c708b63`, lección L63).
+6. **Error de la sesión:** una captura de pantalla con ruta relativa se guardó en la carpeta principal; se borró de inmediato y desde entonces se usaron rutas absolutas.
+7. **Revisión automática:** Codex revisó `3b781b8` sin hallazgos; no revisó `c708b63`. La revisión incremental de `c708b63` la hizo la propia sesión, no un revisor independiente.
+8. **Cierre:** la evaluación offline con el modelo simulado se repitió sobre el código fusionado; la tarea 3.4 se dividió y la comparación con el modelo real quedó planificada en `student-preferences-real-model-evaluation`.
+
+### 20.4 Resultados de validación
+
+- **PR #49 (backend), merge `8ac9a34`:** unitarias 2288 aprobadas, integración 1347 aprobadas, `mypy --strict` sin problemas en 354 archivos, puerta de privilegios y `alembic check` sin diferencias; 18 de 18 mutaciones detectadas; prueba con servidor real en una base desechable.
+- **PR #50 (frontend), merge `ebb11d0`:** 930 pruebas de Vitest aprobadas (57 archivos, 1 omitida), Playwright con API simulada 46 aprobadas y 9 omitidas, 16 de 16 mutaciones detectadas, recorrido real con Playwright MCP en una pila desechable; CI de `main` en `ebb11d0` con `frontend`, `backend` y `privileges` en verde.
+- **Cierre:** evaluación offline repetida sobre `ebb11d0` (tres corridas idénticas a la anterior a la función, sin problemas); `openspec validate --all --strict` en verde.
+- **Verificaciones limitadas:** el efecto de las cuatro opciones sobre un modelo real no se midió; la migración `0011` y los permisos no se aplicaron a ninguna base persistente; ningún interruptor se activó fuera de desarrollo.
+
+### 20.5 Riesgos residuales
+
+- **Q8 y TD-087 (abiertas):** sin medición con modelo real (planificada en `student-preferences-real-model-evaluation`, sin iniciar); texto legal de la política pendiente (versión `2026-10-v1`); restauración de copias de seguridad (TD-085); sin límite de tasa adicional (Q14).
+- **TD-084, TD-072, TD-086 y TD-088 (abiertas).**
+- **Estudiantes reales bloqueados** por R-D10, TD-003, TD-063 y TD-064; esta función no los levanta.
+- Antes de cualquier despliegue hay que aplicar `0011` y sus permisos con autorización y un backup verificado.
