@@ -57,14 +57,14 @@ model is never called. The owner's decisions of 2026-12-02 are in `design.md` an
 
 ## 8. Frontend (Pull Request 2, after Pull Request 1 is merged)
 
-- [ ] 8.1 Create and verify branch `feature/student-learning-profile-ui` from the current `origin/main`
-- [ ] 8.2 Failing component tests first for every scenario of `frontend-explanation-preferences` and of the `frontend-account-privacy` delta (switch, load, save with the notice, remove, cancel, 404 as "not enrolled", 403, 401, 500, 503, no answer, late answer after another sign-in, nothing in browser storage, the question request unchanged, held student, the action of the account page with and without the switch per Q11); record the failing run
-- [ ] 8.3 Service, hooks, panel in the chat page with the notice next to the save action, account action, switch `VITE_STUDENT_PREFERENCES_ENABLED`, regenerated types; tests of 8.2 pass
-- [ ] 8.4 Spanish copy and the policy draft lines (what is stored, what Gemini receives, who sees it, removal at unenrolment, how to delete), approved by the owner
-- [ ] 8.5 Review and update existing frontend tests; run lint, types, format, unit tests with coverage, build and `check:api-types`
-- [ ] 8.6 Playwright Test specification (keyboard, 320 px, accessibility scan) and Playwright MCP run on a disposable stack; real-server `curl` of the body shapes; reports
-- [ ] 8.7 Independent adversarial review; no open Blocker or Major
-- [ ] 8.8 Update docs and the roadmap; all MUST gates of §9; `openspec validate --all` passes
+- [x] 8.1 Create and verify branch `feature/student-learning-profile-ui` from the current `origin/main`
+- [x] 8.2 Failing component tests first for every scenario of `frontend-explanation-preferences` and of the `frontend-account-privacy` delta (switch, load, save with the notice, remove, cancel, 404 as "not enrolled", 403, 401, 500, 503, no answer, late answer after another sign-in, nothing in browser storage, the question request unchanged, held student, the action of the account page with and without the switch per Q11); record the failing run
+- [x] 8.3 Service, hooks, panel in the chat page with the notice next to the save action, account action, switch `VITE_STUDENT_PREFERENCES_ENABLED`, regenerated types; tests of 8.2 pass
+- [x] 8.4 (the owner approved the copy and the notices functionally on 2026-12-03, provided they match the implemented behaviour) Spanish copy and the policy draft lines (what is stored, what Gemini receives, who sees it, removal at unenrolment, how to delete), approved by the owner
+- [x] 8.5 Review and update existing frontend tests; run lint, types, format, unit tests with coverage, build and `check:api-types`
+- [x] 8.6 Playwright Test specification (keyboard, 320 px, accessibility scan) and Playwright MCP run on a disposable stack; real-server `curl` of the body shapes; reports
+- [x] 8.7 (verdict FAIL before the fixes; both Majors closed, see the report) Independent adversarial review; no open Blocker or Major
+- [x] 8.8 (done on 2026-12-03 with the owner's authorisation of `docs/frontend-standards.md` and `docs/roadmap.md`) Update docs and the roadmap; all MUST gates of §9; `openspec validate --all` passes
 
 ## Workflow follow-up
 

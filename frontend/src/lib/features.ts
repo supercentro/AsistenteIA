@@ -32,3 +32,13 @@ export function teacherSignalsEnabled(): boolean {
 export function teacherRecommendationsEnabled(): boolean {
   return teacherSignalsEnabled() && import.meta.env.VITE_TEACHER_RECOMMENDATIONS_ENABLED === 'true'
 }
+
+/**
+ * Switch of the explanation preferences of a student (change `student-learning-profile`). It only
+ * hides the panel that reads and edits them: the backend `STUDENT_PREFERENCES_ENABLED` decides. The
+ * deletion of every preference on the account page does not depend on it (decision Q11). Anything
+ * but the exact value `true` keeps it off.
+ */
+export function studentPreferencesEnabled(): boolean {
+  return import.meta.env.VITE_STUDENT_PREFERENCES_ENABLED === 'true'
+}

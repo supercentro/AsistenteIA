@@ -7,6 +7,8 @@ interface ImportMetaEnv {
   readonly VITE_TEACHER_TOPICS_ENABLED?: string
   readonly VITE_TEACHER_SIGNALS_ENABLED?: string
   readonly VITE_TEACHER_RECOMMENDATIONS_ENABLED?: string
+  /** Public build-time switch of the explanation preferences panel; only "true" turns it on. */
+  readonly VITE_STUDENT_PREFERENCES_ENABLED?: string
 }
 
 interface ImportMeta {

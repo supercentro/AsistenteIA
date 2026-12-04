@@ -70,6 +70,17 @@ export const strings = {
     intro:
       'AsistenteIA responde preguntas con el material que el personal docente sube a cada asignatura. Esta política explica qué datos personales se guardan, a quién se envían, cómo se borran y qué derechos reconoce la Ley 25.326 de Protección de los Datos Personales.',
     back: 'Volver al inicio',
+    /** Draft lines, shown only where the preferences panel is switched on; pending the owner's approval. */
+    preferences: {
+      heading: 'Preferencias de explicación (versión de prueba)',
+      items: [
+        'Si la función está activada, se guardan por estudiante y por asignatura hasta dos elecciones opcionales: el largo de la respuesta (breve o detallada) y el estilo de la explicación (paso a paso o con ejemplos). No hay texto libre ni se deduce nada de las preguntas.',
+        'Esas elecciones se envían a Gemini, como una indicación de estilo, junto con cada pregunta que se hace en esa asignatura.',
+        'Solo las ve la persona que las eligió: el personal docente no las ve.',
+        'Se borran si se deja de estar inscrito en la asignatura. Se pueden quitar en cualquier momento desde el chat de la asignatura o, para todas las asignaturas, desde la página «Mi cuenta».',
+        'Las copias de seguridad pueden conservar elecciones ya borradas hasta que se renueven.',
+      ] as readonly string[],
+    },
     sections: {
       controller: {
         heading: 'Responsable del tratamiento',
@@ -202,6 +213,20 @@ export const strings = {
   },
   account: {
     title: 'Mi cuenta',
+    preferences: {
+      heading: 'Mis preferencias de explicación',
+      intro:
+        'Son elecciones opcionales sobre el largo y el estilo de las respuestas, por asignatura. Esta acción las borra todas.',
+      action: 'Borrar todas mis preferencias',
+      question: '¿Borrar las preferencias de explicación de todas las asignaturas?',
+      body: 'Se quitan las elecciones de explicación de todas las asignaturas. No se puede deshacer y las copias de seguridad no se modifican. No se borra nada más y el asistente vuelve a explicar como antes. Después puede volver a elegir, si la función está disponible.',
+      confirm: 'Borrar mis preferencias',
+      cancel: 'Cancelar',
+      working: 'Borrando…',
+      done: 'Se borraron las preferencias de explicación de todas las asignaturas.',
+      unknownOutcome:
+        'No se pudo confirmar el resultado. Puede repetir la acción: borrar de nuevo no tiene otro efecto.',
+    },
     consent: {
       heading: 'Consentimiento',
       loading: 'Consultando el estado del consentimiento…',
@@ -457,6 +482,45 @@ export const strings = {
       timeout:
         'La consulta tardó demasiado y la respuesta puede haberse guardado. Revise la conversación abierta y la lista de conversaciones antes de volver a preguntar.',
     },
+  },
+  preferences: {
+    heading: 'Cómo prefiere que le expliquen',
+    intro:
+      'Es opcional. Solo cambia la forma de las respuestas de esta asignatura y puede cambiarlo o quitarlo cuando quiera.',
+    lengthLegend: 'Largo de la respuesta',
+    styleLegend: 'Estilo de la explicación',
+    none: 'Sin preferencia',
+    options: {
+      brief: 'Breve',
+      detailed: 'Detallada',
+      step_by_step: 'Paso a paso',
+      with_examples: 'Con ejemplos',
+    },
+    notice:
+      'Se guardan estas dos elecciones para esta asignatura. Se envían a Gemini, como una indicación de estilo, con cada pregunta que haga en esta asignatura. Solo usted las ve. Se borran si deja de estar inscrito en la asignatura, y puede quitarlas aquí o, para todas las asignaturas, desde Mi cuenta.',
+    save: 'Guardar preferencias',
+    saving: 'Guardando…',
+    remove: 'Quitar mis preferencias de esta asignatura',
+    removing: 'Quitando…',
+    saved: (labels: readonly string[]) =>
+      labels.length === 0
+        ? 'No hay preferencias guardadas. El asistente explica como antes.'
+        : `Se guardaron sus preferencias: ${labels.join(', ')}. Se aplican desde la próxima pregunta.`,
+    removed:
+      'Se quitaron sus preferencias de esta asignatura. Se aplica desde la próxima pregunta.',
+    loading: 'Cargando preferencias…',
+    loadFailed: 'No se pudieron leer las preferencias.',
+    retry: 'Reintentar',
+    unavailable: 'Esta función no está disponible por ahora.',
+    saveFailed:
+      'No se pudieron guardar las preferencias. Se muestran las últimas guardadas; puede elegir y guardar de nuevo.',
+    removeFailed: 'No se pudieron quitar las preferencias. Se muestran las últimas guardadas.',
+    unknownOutcome:
+      'No se pudo confirmar el resultado. Lea de nuevo lo guardado antes de repetir la acción.',
+    readAgain: 'Volver a leer lo guardado',
+    notEnrolled:
+      'No se pudo guardar: no está inscrito en esta asignatura o la función ya no está disponible.',
+    staleRead: 'No se pudo actualizar lo guardado: se muestran los últimos valores leídos.',
   },
   topics: {
     link: 'Ver temas más consultados',

@@ -1,5 +1,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { teacherActivityEnabled, teacherRecommendationsEnabled } from './features'
+import {
+  studentPreferencesEnabled,
+  teacherActivityEnabled,
+  teacherRecommendationsEnabled,
+} from './features'
 
 describe('teacherActivityEnabled', () => {
   afterEach(() => {
@@ -55,5 +59,28 @@ describe('teacherRecommendationsEnabled', () => {
       all(...values)
       expect(teacherRecommendationsEnabled()).toBe(false)
     }
+  })
+})
+
+describe('studentPreferencesEnabled', () => {
+  afterEach(() => {
+    vi.unstubAllEnvs()
+  })
+
+  it('is off when the variable is absent', () => {
+    expect(studentPreferencesEnabled()).toBe(false)
+  })
+
+  it.each(['', 'false', 'TRUE', '1', 'yes', ' true'])('is off for %j', (value) => {
+    vi.stubEnv('VITE_STUDENT_PREFERENCES_ENABLED', value)
+
+    expect(studentPreferencesEnabled()).toBe(false)
+  })
+
+  it('is on only for the exact value true, and independent of the teacher switches', () => {
+    vi.stubEnv('VITE_STUDENT_PREFERENCES_ENABLED', 'true')
+
+    expect(studentPreferencesEnabled()).toBe(true)
+    expect(teacherActivityEnabled()).toBe(false)
   })
 })

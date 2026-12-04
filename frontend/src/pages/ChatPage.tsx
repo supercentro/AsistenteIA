@@ -6,6 +6,7 @@ import { ChatUnavailable } from '../components/ChatUnavailable'
 import { ConversationList } from '../components/ConversationList'
 import { ErrorState } from '../components/ErrorState'
 import { LoadingState } from '../components/LoadingState'
+import { PreferencesPanel } from '../components/PreferencesPanel'
 import { QuestionBox } from '../components/QuestionBox'
 import { useAskQuestion } from '../hooks/useAskQuestion'
 import { useConversations } from '../hooks/useConversations'
@@ -83,6 +84,7 @@ function ChatContent({ subjectId }: { subjectId: string }) {
           {text.policyLink}
         </Link>
       </p>
+      <PreferencesPanel subjectId={subjectId} />
       <div className="grid grid-cols-1 gap-6 md:grid-cols-[18rem_1fr]">
         <ConversationList
           userId={userId}

@@ -8,7 +8,7 @@
 ## MODIFIED Requirements
 
 ### Requirement: The actions are distinct and explained
-The page SHALL present deleting conversations (students), withdrawing consent (when consent is recorded), deleting the account and, when the capability is switched on, deleting explanation preferences (students) as separate actions, each with its own confirmation that states what is removed and what is kept. The account deletion text SHALL say that it cannot be undone and that backups and technical records are not erased by it, and its confirmation SHALL ask for the current password.
+The page SHALL present deleting conversations (students), withdrawing consent (when consent is recorded), deleting the account and deleting explanation preferences (students; offered whether or not the interface switch is on, decision Q11) as separate actions, each with its own confirmation that states what is removed and what is kept. The account deletion text SHALL say that it cannot be undone and that backups and technical records are not erased by it, and its confirmation SHALL ask for the current password.
 
 #### Scenario: Cancel
 - **WHEN** the person cancels a confirmation
@@ -49,7 +49,7 @@ The page SHALL present deleting conversations (students), withdrawing consent (w
 ## ADDED Requirements
 
 ### Requirement: The account page offers to delete all explanation preferences
-The account page SHALL offer a student a separate action to delete the explanation preferences of every subject, with its own confirmation saying that it removes the choices of all subjects, that nothing else is deleted and that the assistant explains as before afterwards. It SHALL be available also to a student held at the consent screen. Whether it is also shown when the interface switch is off is decision Q11 of `design.md`, settled before this Pull Request starts.
+The account page SHALL offer a student a separate action to delete the explanation preferences of every subject, with its own confirmation saying that it removes the choices of all subjects, that nothing else is deleted and that the assistant explains as before afterwards. It SHALL be available also to a student held at the consent screen. It SHALL be offered whether the interface switch `VITE_STUDENT_PREFERENCES_ENABLED` is on or off (decision Q11).
 
 #### Scenario: Delete all
 - **WHEN** the student confirms
@@ -58,6 +58,10 @@ The account page SHALL offer a student a separate action to delete the explanati
 #### Scenario: Held student
 - **WHEN** a student without current consent opens the account page
 - **THEN** the action is offered
+
+#### Scenario: Interface switch off
+- **WHEN** the interface switch is off and a student opens the account page
+- **THEN** the action is offered and works, and no request is made to read or replace preferences; the reason is that the backend deletion works with its own switch off and a student must always be able to remove what may have been stored (approved on 2026-12-03), while the panel to read or edit the choices exists only with the switch on
 
 #### Scenario: Teacher
 - **WHEN** the user is a teacher
