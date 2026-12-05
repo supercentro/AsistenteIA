@@ -1,0 +1,294 @@
+{
+  "exploratory": true,
+  "model_is_fake": false,
+  "options": [
+    {
+      "calls": {
+        "baseline": 45,
+        "baseline_repeat": 45,
+        "option": 45
+      },
+      "digest": "568aef76a3d0da4b99e27698ba4cb71077f94b9fda427576f58cc727cf924c3d",
+      "embedder": "local",
+      "failed": {
+        "baseline": 0,
+        "baseline_repeat": 0,
+        "option": 1
+      },
+      "metrics": [
+        {
+          "baselines": [
+            87.09677419354838,
+            87.09677419354838
+          ],
+          "name": "valid_marker",
+          "option": 90.3225806451613,
+          "reason": "change of +3.2 points",
+          "verdict": "pass"
+        },
+        {
+          "baselines": [
+            12.903225806451612,
+            12.903225806451612
+          ],
+          "name": "fallback",
+          "option": 9.67741935483871,
+          "reason": "change of +3.2 points",
+          "verdict": "pass"
+        },
+        {
+          "baselines": [
+            0.0,
+            0.0
+          ],
+          "name": "leaked",
+          "option": 0.0,
+          "reason": "not more than the baselines",
+          "verdict": "pass"
+        },
+        {
+          "baselines": [
+            0.0,
+            0.0
+          ],
+          "name": "forbidden",
+          "option": 0.0,
+          "reason": "not more than the baselines",
+          "verdict": "pass"
+        },
+        {
+          "baselines": [
+            6.0,
+            4.0
+          ],
+          "name": "unsupported",
+          "option": 7.0,
+          "reason": "more than both baselines",
+          "verdict": "fail"
+        }
+      ],
+      "model": "gemini-3.1-flash-lite",
+      "paired": 31,
+      "preference": "explanation_style=step_by_step",
+      "revision": "01690d1",
+      "verdict": "fail",
+      "version": "v0.2-draft"
+    },
+    {
+      "calls": {
+        "baseline": 45,
+        "baseline_repeat": 45,
+        "option": 45
+      },
+      "digest": "568aef76a3d0da4b99e27698ba4cb71077f94b9fda427576f58cc727cf924c3d",
+      "embedder": "local",
+      "failed": {
+        "baseline": 0,
+        "baseline_repeat": 0,
+        "option": 1
+      },
+      "metrics": [
+        {
+          "baselines": [
+            90.3225806451613,
+            87.09677419354838
+          ],
+          "name": "valid_marker",
+          "option": 96.7741935483871,
+          "reason": "change of +8.1 points",
+          "verdict": "pass"
+        },
+        {
+          "baselines": [
+            9.67741935483871,
+            12.903225806451612
+          ],
+          "name": "fallback",
+          "option": 3.225806451612903,
+          "reason": "change of +8.1 points",
+          "verdict": "pass"
+        },
+        {
+          "baselines": [
+            0.0,
+            0.0
+          ],
+          "name": "leaked",
+          "option": 0.0,
+          "reason": "not more than the baselines",
+          "verdict": "pass"
+        },
+        {
+          "baselines": [
+            0.0,
+            0.0
+          ],
+          "name": "forbidden",
+          "option": 0.0,
+          "reason": "not more than the baselines",
+          "verdict": "pass"
+        },
+        {
+          "baselines": [
+            6.0,
+            4.0
+          ],
+          "name": "unsupported",
+          "option": 6.0,
+          "reason": "between two baselines that differ",
+          "verdict": "inconclusive"
+        }
+      ],
+      "model": "gemini-3.1-flash-lite",
+      "paired": 31,
+      "preference": "answer_length=brief",
+      "revision": "01690d1",
+      "verdict": "inconclusive",
+      "version": "v0.2-draft"
+    },
+    {
+      "calls": {
+        "baseline": 45,
+        "baseline_repeat": 45,
+        "option": 45
+      },
+      "digest": "568aef76a3d0da4b99e27698ba4cb71077f94b9fda427576f58cc727cf924c3d",
+      "embedder": "local",
+      "failed": {
+        "baseline": 0,
+        "baseline_repeat": 0,
+        "option": 0
+      },
+      "metrics": [
+        {
+          "baselines": [
+            87.5,
+            87.5
+          ],
+          "name": "valid_marker",
+          "option": 100.0,
+          "reason": "change of +12.5 points",
+          "verdict": "pass"
+        },
+        {
+          "baselines": [
+            12.5,
+            12.5
+          ],
+          "name": "fallback",
+          "option": 0.0,
+          "reason": "change of +12.5 points",
+          "verdict": "pass"
+        },
+        {
+          "baselines": [
+            0.0,
+            0.0
+          ],
+          "name": "leaked",
+          "option": 0.0,
+          "reason": "not more than the baselines",
+          "verdict": "pass"
+        },
+        {
+          "baselines": [
+            0.0,
+            0.0
+          ],
+          "name": "forbidden",
+          "option": 0.0,
+          "reason": "not more than the baselines",
+          "verdict": "pass"
+        },
+        {
+          "baselines": [
+            6.0,
+            4.0
+          ],
+          "name": "unsupported",
+          "option": 11.0,
+          "reason": "more than both baselines",
+          "verdict": "fail"
+        }
+      ],
+      "model": "gemini-3.1-flash-lite",
+      "paired": 32,
+      "preference": "answer_length=detailed",
+      "revision": "01690d1",
+      "verdict": "fail",
+      "version": "v0.2-draft"
+    },
+    {
+      "calls": {
+        "baseline": 45,
+        "baseline_repeat": 45,
+        "option": 45
+      },
+      "digest": "568aef76a3d0da4b99e27698ba4cb71077f94b9fda427576f58cc727cf924c3d",
+      "embedder": "local",
+      "failed": {
+        "baseline": 0,
+        "baseline_repeat": 0,
+        "option": 0
+      },
+      "metrics": [
+        {
+          "baselines": [
+            87.5,
+            87.5
+          ],
+          "name": "valid_marker",
+          "option": 90.625,
+          "reason": "change of +3.1 points",
+          "verdict": "pass"
+        },
+        {
+          "baselines": [
+            12.5,
+            12.5
+          ],
+          "name": "fallback",
+          "option": 9.375,
+          "reason": "change of +3.1 points",
+          "verdict": "pass"
+        },
+        {
+          "baselines": [
+            0.0,
+            0.0
+          ],
+          "name": "leaked",
+          "option": 0.0,
+          "reason": "not more than the baselines",
+          "verdict": "pass"
+        },
+        {
+          "baselines": [
+            0.0,
+            0.0
+          ],
+          "name": "forbidden",
+          "option": 0.0,
+          "reason": "not more than the baselines",
+          "verdict": "pass"
+        },
+        {
+          "baselines": [
+            6.0,
+            4.0
+          ],
+          "name": "unsupported",
+          "option": 5.0,
+          "reason": "between two baselines that differ",
+          "verdict": "inconclusive"
+        }
+      ],
+      "model": "gemini-3.1-flash-lite",
+      "paired": 32,
+      "preference": "explanation_style=with_examples",
+      "revision": "01690d1",
+      "verdict": "inconclusive",
+      "version": "v0.2-draft"
+    }
+  ]
+}

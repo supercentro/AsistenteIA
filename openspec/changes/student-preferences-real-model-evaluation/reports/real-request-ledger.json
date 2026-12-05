@@ -1,6 +1,55 @@
 {
-  "authorised_total": 0,
-  "spent": 0,
+  "authorised_total": 270,
+  "spent": 270,
   "explanation": "Ledger of the real free-tier requests of the change student-preferences-real-model-evaluation only; it is not the ledger of any other change. authorised_total is the number of real requests the owner allows in total for this evaluation and only the owner edits it; 0 means that nothing is authorised. The plan of 2026-12-04 (decision E3) is at most six runs and about 270 estimated requests, and it authorises none. Each real run needs a new, different authorised_total. spent is increased by the harness after every run.",
-  "entries": []
+  "entries": [
+    {
+      "date": "2026-12-05",
+      "mode": "answers",
+      "revision": "01690d1",
+      "calls": 45,
+      "authorised_total": 50,
+      "note": "golden set v0.2-draft sha256:568aef76a3d0; gemini-3.1-flash-lite; preference none"
+    },
+    {
+      "date": "2026-12-05",
+      "mode": "answers",
+      "revision": "01690d1",
+      "calls": 45,
+      "authorised_total": 100,
+      "note": "golden set v0.2-draft sha256:568aef76a3d0; gemini-3.1-flash-lite; preference explanation_style=step_by_step"
+    },
+    {
+      "date": "2026-12-05",
+      "mode": "answers",
+      "revision": "01690d1",
+      "calls": 45,
+      "authorised_total": 150,
+      "note": "golden set v0.2-draft sha256:568aef76a3d0; gemini-3.1-flash-lite; preference answer_length=brief"
+    },
+    {
+      "date": "2026-12-05",
+      "mode": "answers",
+      "revision": "01690d1",
+      "calls": 45,
+      "authorised_total": 200,
+      "note": "golden set v0.2-draft sha256:568aef76a3d0; gemini-3.1-flash-lite; preference answer_length=detailed"
+    },
+    {
+      "date": "2026-12-05",
+      "mode": "answers",
+      "revision": "01690d1",
+      "calls": 45,
+      "authorised_total": 250,
+      "note": "golden set v0.2-draft sha256:568aef76a3d0; gemini-3.1-flash-lite; preference explanation_style=with_examples"
+    },
+    {
+      "date": "2026-12-05",
+      "mode": "answers",
+      "revision": "01690d1",
+      "calls": 45,
+      "authorised_total": 270,
+      "note": "golden set v0.2-draft sha256:568aef76a3d0; gemini-3.1-flash-lite; preference none"
+    }
+  ]
 }
