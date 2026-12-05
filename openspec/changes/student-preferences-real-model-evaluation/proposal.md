@@ -8,8 +8,9 @@
 
 - Plan a manual, free-tier, fictitious-data comparison of the real model with and without each of the four stored preferences, using the golden-set harness and the criterion of `student-learning-profile` design P10.5.
 - Plan the minimal harness work it needs: allow `--force-preference` with the real model only under the existing manual flags and ledger (today the harness refuses it), a per-preference report, and the comparison against the run with nothing stored.
-- Record the owner decisions it needs before any real call: the margin, the request budget, the golden-set version and the number of repetitions.
-- **Not in this change (planning only):** no code, no real call, no Gemini key use, no change of the preference feature, its prompt sentences, its contract or its schema.
+- Record the owner decisions E1 to E5 (approved 2026-12-04): staged execution starting offline, an exploratory margin of 10 points with no tolerance for critical indicators and an "inconclusive" state, at most six runs and about 270 estimated requests in an independent ledger, golden set v0.2-draft accepted provisionally, and one repeated baseline.
+- Implement and validate only the offline part now: the harness change, a comparison tool, and a dry run with the real local embedder and the fake model.
+- **Not in this change:** no real call, no Gemini key use and no spent request until the owner authorises the first real run separately; no change of the preference feature, its prompt sentences, its contract or its schema.
 
 ## Capabilities
 

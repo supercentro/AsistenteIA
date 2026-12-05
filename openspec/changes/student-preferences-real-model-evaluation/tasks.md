@@ -1,34 +1,36 @@
 # Tasks
 
-Planning only: nothing below is started. No real call, no Gemini key use and no code change happens before the owner approves decisions E1 to E5 of `design.md`. Report files follow `docs/openspec-tasks-mandatory-steps.md`.
+Staged (decision E1). Stage A, offline and without Gemini, is what is done now; stage B, the real runs, needs a separate authorisation of the owner for each run and is **not authorised**. Report files follow `docs/openspec-tasks-mandatory-steps.md`.
 
 ## 0. Setup: approvals and feature branch (MANDATORY - FIRST STEP)
 
-- [ ] 0.1 The owner answers E1 to E5 of `design.md` and the artifacts are updated to match
-- [ ] 0.2 Independent adversarial review of the planning artifacts; no open Blocker or Major
-- [ ] 0.3 Create and verify branch `feature/student-preferences-real-model-evaluation` from the current `origin/main`
+- [x] 0.1 The owner approved E1 to E5 on 2026-12-04; the artifacts match them
+- [x] 0.2 Independent adversarial review of the planning artifacts and of the offline implementation; no open Blocker or Major
+- [x] 0.3 Create and verify branch `feature/student-preferences-real-model-evaluation` from the current `origin/main`
 
-## 1. Harness (tests first)
+## 1. Harness (tests first) - stage A
 
-- [ ] 1.1 Failing tests: `--force-preference` with `--llm gemini` is refused without `--allow-real-llm`, a cap or a ledger that covers the requests, and accepted with them (with a fake client); duplicate or unknown columns stay refused
-- [ ] 1.2 Relax the refusal in `backend/tests/evaluation/__main__.py` under those conditions; tests of 1.1 pass; the real-model tests stay deselected in CI
-- [ ] 1.3 A comparison report: baseline against each option with the shares, counts, calls spent, failures excluded and the per-option verdict of the approved criterion; unit tests with fake rows, including the small-sample and excluded-failure scenarios
+- [x] 1.1 Failing tests: `--force-preference` with `--llm gemini` is refused outside the `answers` mode and without `--allow-real-llm`, a ledger that covers the requests or a new authorisation, and is accepted with them (fake client, no network); duplicate or unknown columns stay refused; the header and the ledger note carry the stored option; the header carries the version and the digest of the golden set
+- [x] 1.2 Relax the refusal in `backend/tests/evaluation/__main__.py` under those conditions; add the option and the digest to the report header and the ledger note; tests of 1.1 pass; the real-model tests stay deselected in CI
+- [x] 1.3 Comparison tool (`python -m tests.evaluation.compare`): paired comparison of the baseline, the repeated baseline and each option with the approved criterion (critical indicators, margin of 10 points, inconclusive state), refusal of runs with different golden-set digest, model, embedder or revision, exploratory wording; unit tests with fake reports for every scenario of the spec, with mutation checks
+- [x] 1.4 The independent ledger of this evaluation (`reports/real-request-ledger.json`, `authorised_total` 0, `spent` 0) and a test that no run can start with it
 
 ## 2. Review and Update Existing Unit Tests (MANDATORY)
 
-- [ ] 2.1 Review and update the existing evaluation tests affected by 1.2 and 1.3
+- [x] 2.1 Review and update the existing evaluation tests affected by 1.2 and 1.3
 
 ## 3. Run Unit Tests and Verify Database State (MANDATORY)
 
-- [ ] 3.1 Targeted then full unit and integration suites on a disposable cluster, `ruff` and `mypy --strict`, database state verified afterwards
+- [x] 3.1 Targeted then full unit (2354 passed) and integration without the role-bound marker (1349 passed) suites on a disposable cluster, `ruff` and `mypy --strict`, database state verified afterwards; the role-bound and privilege suites were not run because nothing in `backend/app`, the schema or the privileges changed (CI runs them)
+- [x] 3.2 Dry run with the real local embedder and the fake model for the baseline and one forced option (no provider call): count of model calls, report header, comparison on the fake reports; written in `reports/`
+- [x] 3.3 Independent adversarial review of the offline implementation (same review as 0.2); no open Blocker or Major
 
-## 4. The real run (MANDATORY - AGENT MUST EXECUTE only with the owner's authorisation E1)
+## 4. The real runs - stage B (NOT AUTHORISED: needs the owner's authorisation of each run)
 
-- [ ] 4.1 With the ledger edited by the owner, run the baseline and the four options on a disposable database with fictitious data, one run at a time, and keep the reports
-- [ ] 4.2 Apply the approved criterion per option and write the verdict, stating what the result does not prove
+- [ ] 4.1 With the quota read again in AI Studio and a new `authorised_total` set by the owner for each run, run the baseline, the repeated baseline and the four options on a disposable database with fictitious data, one run at a time, and keep the reports
+- [ ] 4.2 Apply the approved criterion per option with the comparison tool and write the exploratory verdict, stating what the result does not prove
 
 ## 5. Documentation and close (MANDATORY)
 
-- [ ] 5.1 Record the result in `docs/technical-debt.md` (TD-087 (d)) and `docs/roadmap.md`; `prompts.md` only with the owner's approval
-- [ ] 5.2 Independent adversarial review of the evidence; no open Blocker or Major
-- [ ] 5.3 All MUST gates of `docs/base-standards.md` section 9 after the last change; `openspec validate --all --strict` passes
+- [ ] 5.1 Record the result in `docs/technical-debt.md` (TD-087 (d)) and `docs/roadmap.md`; `prompts.md` only with the owner's approval (after stage B)
+- [ ] 5.2 All MUST gates of `docs/base-standards.md` section 9 after the last change; `openspec validate --all --strict` passes
