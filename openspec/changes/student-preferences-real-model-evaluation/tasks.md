@@ -33,4 +33,4 @@ Staged (decision E1). Stage A (offline, without Gemini) and stage B (the six rea
 ## 5. Documentation and close (MANDATORY)
 
 - [x] 5.1 Record the result in `docs/technical-debt.md` (TD-087 (d)) and `docs/roadmap.md`; `prompts.md` only with the owner's approval (not touched; pending)
-- [x] 5.2 All MUST gates of `docs/base-standards.md` section 9 after the last change; `openspec validate --all --strict` passes (documentation-only closing change: no code, schema or privilege changed since the green CI of `main` at `58459b7`, so the backend and frontend suites were not rerun; documentation checks in the closing report of the pull request)
+- [x] 5.2 All MUST gates of `docs/base-standards.md` section 9 after the last change; `openspec validate --all --strict` passes (documentation-only closing change: the MUST gates of section 9 are rerun after the last change by the CI of its pull request on the head commit, backend, frontend and privileges jobs, which must be green before the merge; locally `openspec validate --all --strict` 36 of 36, table columns, line endings and secret scan checked)
