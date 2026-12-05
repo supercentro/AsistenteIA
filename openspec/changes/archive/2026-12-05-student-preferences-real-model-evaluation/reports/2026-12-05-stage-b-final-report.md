@@ -113,3 +113,9 @@ SHA-256 prefixes: repeat JSON `29d9a19aa5e038b2`, repeat Markdown `90bab0a38ea0b
 - the result is "exploratory, no preference passes with confidence": two fail E2 (`step_by_step`, `detailed`) and two are inconclusive (`brief`, `with_examples`); none shows a safety issue;
 - do **not** use these verdicts to switch the capability on, and do not read "inconclusive" as approval;
 - the owner decides next, separately: commit and PR of the stage B evidence; whether to split the unsupported-source metric (it would change how E2 reads these results, so it needs its own decision and its own run or recomputation, not a retroactive edit); the English sentence of `step_by_step`; and whether TD-062 should be worked before any new evaluation, since it drives the deciding metric.
+
+## Note on the run logs (added at archive, 2026-12-05)
+
+The six console logs `stage-b/2026-12-05-*-run.log` are **not part of the repository**: the root `.gitignore` ignores `*.log`, so they were never committed (the description of the stage B PR said otherwise) and they are not forced in with `git add -f` (decision of 2026-12-05). They are kept only on the machine where the evaluation ran, as complementary evidence. Their SHA-256 prefixes are in the run reports and in the list above: baseline `93bfc65c5f93bfa1`, step_by_step `73daee0f9121ec52`, brief `4d421edc813b24f4`, detailed `dd879286a830855a`, with_examples `81f1a7353a57f2d5`, repeated baseline `57ece87040f06fb0`.
+
+Nothing indispensable is lost: each log holds the migration lines, the header (mode, embedder, model, golden set, calls and cap), the report paths, the `problem:` lines for the two failed calls and the exit code, and those facts are in the versioned JSON and Markdown reports and in the ledger. The experimental results and the E2 verdicts are unchanged.

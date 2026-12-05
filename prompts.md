@@ -2026,3 +2026,919 @@ Si el workflow identifica obligaciones adicionales o diferencias funcionales res
 - **TD-084, TD-072, TD-086 y TD-088 (abiertas).**
 - **Estudiantes reales bloqueados** por R-D10, TD-003, TD-063 y TD-064; esta función no los levanta.
 - Antes de cualquier despliegue hay que aplicar `0011` y sus permisos con autorización y un backup verificado.
+
+## 21. Evaluación con modelo real de las preferencias de explicación (`student-preferences-real-model-evaluation`)
+
+**Herramientas:** Claude Code (modelo `claude-sonnet-5-5`, según la transcripción), OpenSpec 1.15.0 y SpecBoot; Docker (bases PostgreSQL con pgvector desechables y la imagen de pruebas con el modelo de embeddings local); GitHub CLI y CI de GitHub Actions; revisión adversarial con subagentes independientes de contexto limpio y de solo lectura; revisión automática de Codex en los PR #54 y #55 (comentarios del conector de GitHub). **Sí se usó Gemini** (`gemini-3.1-flash-lite`, capa gratuita), solo en las seis corridas de la etapa B, con preguntas y documentos ficticios y estudiantes sintéticos, 270 solicitudes en total contadas en el libro de registro propio del cambio; nunca datos reales y nunca en el CI. La extensión de Chrome no estaba conectada, así que el agente no pudo leer Google AI Studio: el cupo lo confirmó el propietario por escrito antes de cada corrida.
+
+Los bloques de código de 21.1 son el texto íntegro de cada mensaje del usuario sobre este cambio, copiado de la transcripción de la sesión por un programa (se indica la línea y la hora UTC) y comprobado contra ella; solo se quitó la etiqueta de pegado que envuelve a algunos mensajes. Un mensaje repetido idéntico no se copia otra vez. La tabla de aprobaciones cita fragmentos literales de esos mismos mensajes, también comprobados por programa. Los mensajes del sistema, las notificaciones automáticas, los resúmenes de contexto y los informes de los subagentes no se presentan como palabras del usuario. Todo lo demás de la sección son resúmenes escritos después, no transcripciones. Se omiten los mensajes del usuario sobre otros cambios de la misma sesión y las respuestas del asistente.
+
+### 21.1 Prompts y aprobaciones del usuario
+
+**Prompt 1 (transcripción, línea 153010, 2026-12-05 00:22 UTC; mensaje textual):**
+
+```
+Continuá con la planificación de `student-preferences-real-model-evaluation`, utilizando el workflow oficial OpenSpec + SpecBoot instalado en el proyecto.
+
+Contexto: Feature 5 está fusionada y archivada, con CI de main en verde. La evaluación con modelo real permanece sin iniciar (0/13 tareas).
+
+Objetivo: analizar las decisiones pendientes E1–E5 y presentar una propuesta técnica fundamentada para mi aprobación.
+
+Para cada decisión, identificá las alternativas, recomendá una opción y justificá su impacto en calidad, costos, reproducibilidad y riesgos.
+
+Respetá las especificaciones y decisiones existentes, reutilizando las evidencias disponibles y evitando ampliar el alcance.
+
+Autorizaciones y límites:
+- Solo lectura y análisis técnico.
+- No ejecutar llamadas a modelos reales ni consumir presupuesto.
+- No modificar código, documentación, contratos ni infraestructura.
+- No aplicar migraciones ni modificar bases persistentes.
+- No habilitar funcionalidades para estudiantes reales.
+- No ejecutar commit, push, PR, merge ni despliegue.
+
+Entregá una tabla breve con E1–E5, alternativas, recomendación y riesgos. Identificá las decisiones que requieren mi aprobación y proponé el siguiente paso conforme al workflow oficial.
+
+Detenete antes de cualquier implementación o ejecución real.
+```
+
+**Prompt 2 (transcripción, línea 153090, 2026-12-05 00:27 UTC; mensaje textual):**
+
+```
+Continuá con `student-preferences-real-model-evaluation` utilizando el workflow oficial OpenSpec + SpecBoot instalado en el proyecto.
+
+**Decisiones aprobadas E1–E5:**
+
+- E1: ejecución por etapas, comenzando exclusivamente con pruebas offline sin Gemini.
+- E2: margen exploratorio de 10 puntos porcentuales para las métricas propuestas, sin tolerancia para indicadores críticos. Incorporar el estado «no concluyente» cuando la variabilidad impida una comparación confiable. No presentar resultados exploratorios como evidencia estadística concluyente.
+- E3: planificación de seis corridas como máximo, con presupuesto estimado de 270 solicitudes y ledger independiente. Esto no autoriza consumir solicitudes reales.
+- E4: aceptar provisionalmente golden set v0.2-draft únicamente para esta evaluación, documentando sus limitaciones y garantizando trazabilidad.
+- E5: incluir una repetición del baseline para observar variabilidad.
+
+**Objetivo:** actualizar los artefactos de planificación e implementar y validar únicamente el alcance offline, incluyendo el ensayo con embedder real local y modelo simulado.
+
+Respetá los procedimientos, revisiones adversariales y controles establecidos por OpenSpec + SpecBoot. Reutilizá evidencias existentes y evitá ampliar el alcance.
+
+**Autorizaciones y límites:**
+- Autorizada la actualización de artefactos, implementación offline, pruebas y documentación estrictamente relacionadas con este cambio.
+- Permitida la creación de la rama de trabajo correspondiente.
+- No modificar archivos ajenos al cambio ni sobrescribir trabajo pendiente del entorno principal.
+- No realizar llamadas a Gemini, consumir presupuesto ni ejecutar corridas reales.
+- No modificar bases persistentes, infraestructura, secretos, skills ni estándares.
+- No ejecutar push, abrir PR, merge, despliegue ni archive sin autorización posterior.
+
+Si una verificación falla, investigá y corregí dentro del alcance autorizado, repitiendo los controles afectados.
+
+Al finalizar, entregá un informe breve con decisiones registradas, implementación, pruebas, revisión adversarial, riesgos residuales y recomendación GO/NO-GO para solicitar autorización de la primera corrida real.
+
+Detenete antes de cualquier consumo de Gemini.
+```
+
+**Prompt 3 (transcripción, línea 154190, 2026-12-05 01:21 UTC; mensaje textual):**
+
+```
+Continuá con el cierre de la etapa A offline de `student-preferences-real-model-evaluation`, utilizando el workflow oficial OpenSpec + SpecBoot instalado en el proyecto.
+
+Objetivo: completar los controles pendientes, validar las correcciones de la revisión adversarial y determinar si la etapa offline está lista para su cierre.
+
+Autorizo reanudar las verificaciones pendientes de forma secuencial y con consumo controlado de memoria, evitando procesos paralelos que comprometan la estabilidad del entorno.
+
+Respetá los procedimientos y criterios de calidad del workflow oficial. Reutilizá las evidencias válidas, completá únicamente los controles faltantes y repetí los afectados por las correcciones.
+
+Si algún control falla, investigá, corregí dentro del alcance autorizado y repetí las verificaciones necesarias. No omitas ni flexibilices controles para obtener un resultado favorable.
+
+Autorizaciones y límites:
+- Permitidas las correcciones incrementales, pruebas offline y actualización de evidencias y tareas correspondientes.
+- No ejecutar Gemini ni consumir solicitudes reales.
+- Mantener el ledger en authorised_total 0 y spent 0.
+- No modificar infraestructura persistente, secretos, skills ni estándares.
+- No afectar los contenedores existentes ni el trabajo ajeno al cambio.
+- No ejecutar commit, push, PR, merge, despliegue ni archive.
+
+Si persisten los problemas de memoria, documentá el bloqueo sin forzar el entorno.
+
+Entregá el informe final de la etapa A cuando terminen las verificaciones, indicando resultados, hallazgos, evidencias, riesgos residuales y recomendación GO/NO-GO para solicitar autorización de la primera corrida con Gemini.
+
+No ejecutes ninguna corrida real sin mi autorización explícita.
+```
+
+**Prompt 4 (transcripción, línea 154469, 2026-12-05 01:46 UTC; mensaje textual):**
+
+```
+Continuá con el informe final de la etapa A
+```
+
+**Prompt 5 (transcripción, línea 154561, 2026-12-05 01:51 UTC; mensaje textual):**
+
+```
+Continuá con `student-preferences-real-model-evaluation`, utilizando el workflow oficial OpenSpec + SpecBoot instalado en el proyecto.
+
+Objetivo: preparar y abrir el PR correspondiente a la etapa A offline, reutilizando las evidencias y controles satisfactorios ya obtenidos.
+
+Apruebo:
+- El cierre técnico de la etapa A, sujeto a los controles del workflow.
+- Crear los commits necesarios, hacer push exclusivamente a la rama de esta feature y abrir el PR hacia main.
+- El orden planificado de la etapa B: baseline, step_by_step, las demás preferencias individuales y baseline repetido.
+
+Respetá el workflow oficial, incluyendo sus controles de calidad, seguridad y revisión adversarial. Priorizá verificaciones incrementales y no repitas controles suficientemente validados salvo que el workflow lo exija.
+
+Límites:
+- No ejecutar Gemini ni consumir solicitudes reales.
+- Mantener el ledger en authorised_total 0 y spent 0.
+- No modificar infraestructura, secretos, bases persistentes ni entornos ajenos.
+- No ampliar el alcance ni cerrar deudas técnicas pendientes.
+- No ejecutar merge, despliegue ni archive.
+- No iniciar las corridas de la etapa B.
+
+Verificá el estado del repositorio y protegé cualquier trabajo preexistente antes de realizar operaciones Git.
+
+Entregá un informe breve con commits, URL del PR, estado del CI, revisión adversarial, riesgos pendientes y recomendación GO/NO-GO para autorizar el merge.
+
+Detenete antes del merge y solicitá mi aprobación explícita.
+```
+
+**Prompt 6 (transcripción, línea 154646, 2026-12-05 02:01 UTC; mensaje textual):**
+
+```
+Continuá con el seguimiento y cierre de revisión del PR #52 de `student-preferences-real-model-evaluation`, utilizando el workflow oficial OpenSpec + SpecBoot instalado en el proyecto.
+
+Objetivo: confirmar el resultado del CI y determinar si la etapa A offline está lista para merge hacia main.
+
+Verificá los controles obligatorios del PR y reutilizá las evidencias existentes, incluyendo pruebas, revisión adversarial y validaciones OpenSpec.
+
+Si algún control falla, investigá y corregí únicamente dentro del alcance autorizado, repitiendo las verificaciones afectadas según el workflow oficial.
+
+Autorizaciones y límites:
+- Autorizado el seguimiento del CI y las correcciones incrementales necesarias dentro del alcance de la etapa A.
+- Permitidos commit y push a la rama de la feature para correcciones justificadas.
+- No ejecutar Gemini ni consumir solicitudes reales.
+- Mantener el ledger en authorised_total 0 y spent 0.
+- No modificar infraestructura, bases persistentes, secretos ni entornos ajenos.
+- No iniciar la etapa B ni ampliar el alcance.
+- No ejecutar merge, despliegue ni archive.
+
+Cuando finalice el CI, entregá un informe breve con resultados, hallazgos, evidencias, riesgos residuales y recomendación GO/NO-GO para el merge.
+
+Si corresponde GO, detenete y solicitá mi autorización explícita antes de fusionar el PR.
+```
+
+**Prompt 7 (transcripción, línea 154758, 2026-12-05 02:11 UTC; mensaje textual):**
+
+```
+Autorizo ejecutar el **merge squash del PR #52 hacia main**, utilizando el workflow oficial OpenSpec + SpecBoot instalado en el proyecto.
+
+Objetivo: integrar la etapa A offline de `student-preferences-real-model-evaluation` y verificar su correcta incorporación a main.
+
+Decisiones aprobadas:
+- Ejecutar el merge squash si se mantienen las condiciones GO verificadas.
+- Verificar el CI posterior en main y los controles exigidos por el workflow oficial.
+- Registrar la nueva intermitencia de Playwright como TD-089 en un cambio documental separado, sin modificar ni bloquear el PR #52.
+
+Autorizaciones y límites:
+- Permitidos merge squash, sincronización y verificación de main.
+- El registro de TD-089 queda autorizado únicamente como documentación, sin corregir ni refactorizar el test.
+- No ejecutar Gemini ni consumir solicitudes reales.
+- Mantener el ledger en authorised_total 0 y spent 0.
+- No iniciar la etapa B ni cerrar las decisiones y deudas pendientes.
+- No modificar infraestructura, bases persistentes, secretos ni entornos ajenos.
+- No ejecutar despliegue ni archive.
+- Cualquier push documental adicional o apertura de otro PR requiere autorización independiente.
+
+Si aparece una regresión o un bloqueo que requiera acciones fuera de estas autorizaciones, detenete y solicitá aprobación.
+
+Entregá un informe breve con el commit de merge, resultado del CI de main, estado del seguimiento TD-089, riesgos residuales y recomendación GO/NO-GO para el siguiente hito.
+```
+
+**Prompt 8 (transcripción, línea 154829, 2026-12-05 02:49 UTC; mensaje textual):**
+
+```
+Continuá con el seguimiento documental TD-089, utilizando el workflow oficial OpenSpec + SpecBoot instalado en el proyecto.
+
+Contexto: el PR #52 fue fusionado en main mediante 6f75129, con CI posterior satisfactorio. TD-089 ya está preparada en el commit local df6bf1f de la rama docs/td-089-playwright-topics-flake.
+
+Objetivo: publicar el registro documental de TD-089 para su revisión e integración posterior.
+
+Autorizaciones:
+- Autorizo push exclusivamente de la rama docs/td-089-playwright-topics-flake.
+- Autorizo abrir el PR documental correspondiente hacia main.
+- Permitidas únicamente las correcciones necesarias para cumplir los controles obligatorios del workflow.
+
+Límites:
+- Mantener TD-089 abierta; no intentar resolver la intermitencia.
+- No modificar código, pruebas, infraestructura, bases persistentes ni secretos.
+- No ejecutar Gemini ni consumir solicitudes reales.
+- Mantener el ledger de evaluación en authorised_total 0 y spent 0.
+- No iniciar la etapa B.
+- No ejecutar merge, despliegue ni archive.
+- Proteger el trabajo existente y los entornos ajenos.
+
+Aplicá los controles oficiales de OpenSpec + SpecBoot, reutilizando las evidencias disponibles.
+
+Entregá un informe breve con la URL del PR, commit publicado, CI, hallazgos y recomendación GO/NO-GO para merge.
+
+Detenete antes del merge y solicitá autorización explícita.
+```
+
+**Prompt 9 (transcripción, línea 154902, 2026-12-05 03:04 UTC; mensaje textual):**
+
+```
+Autorizo ejecutar el **merge squash del PR #53 hacia main**, utilizando el workflow oficial OpenSpec + SpecBoot instalado en el proyecto.
+
+Objetivo: integrar el registro documental de TD-089 y verificar su incorporación correcta a main.
+
+Autorizaciones:
+- Ejecutar el merge squash si se mantienen las condiciones GO verificadas.
+- Verificar el commit resultante y el CI posterior de main.
+- Sincronizar el repositorio según los procedimientos oficiales.
+- Reutilizar las evidencias existentes y ejecutar los controles adicionales que exija el workflow.
+
+Límites:
+- Mantener TD-089 abierta, sin intentar corregir la intermitencia.
+- No modificar código, pruebas, infraestructura, bases persistentes, secretos ni estándares.
+- No ejecutar Gemini ni consumir solicitudes reales.
+- Mantener el ledger en authorised_total 0 y spent 0.
+- No iniciar la etapa B ni ejecutar despliegue o archive.
+- No ampliar el alcance ni realizar otras operaciones Git no autorizadas.
+
+Si aparecen bloqueos o regresiones, informá los hallazgos y solicitá autorización antes de realizar acciones fuera del alcance.
+
+Entregá un informe breve con commit de merge, resultado del CI de main, estado de TD-089, riesgos residuales y recomendación GO/NO-GO para el siguiente hito.
+```
+
+**Prompt 10 (transcripción, línea 154955, 2026-12-05 03:35 UTC; mensaje textual):**
+
+```
+Continuá con la etapa B de `student-preferences-real-model-evaluation`, utilizando el workflow oficial OpenSpec + SpecBoot instalado en el proyecto.
+
+**Autorizo exclusivamente la primera corrida real baseline con Gemini**, utilizando el golden set v0.2-draft aprobado para esta evaluación exploratoria.
+
+Condiciones:
+- Verificá previamente los límites vigentes y el cupo disponible en AI Studio. Si no podés confirmarlos, detenete y solicitá la información necesaria.
+- Autorizo un máximo de 50 solicitudes reales para esta única corrida.
+- Actualizá exclusivamente el ledger propio del cambio, registrando la autorización y el consumo efectivo conforme a los controles existentes.
+- Ejecutá únicamente baseline, sin preferencias forzadas.
+- Conservá las evidencias de ejecución, trazabilidad y resultados requeridos por el workflow oficial.
+- Ante errores de cuota, consumo inesperado o fallas de seguridad, detené la ejecución sin ampliar el presupuesto.
+
+Autorizaciones y límites:
+- Permitida la ejecución del baseline y la actualización de sus evidencias y documentación asociadas.
+- No ejecutar otras preferencias ni repetir baseline sin nueva autorización.
+- No modificar infraestructura, bases persistentes, secretos, skills ni estándares.
+- No habilitar estudiantes reales ni ejecutar despliegue.
+- No ejecutar commit, push, PR, merge ni archive.
+
+Reutilizá las evidencias offline existentes y respetá los controles de OpenSpec + SpecBoot, sin ampliar el alcance.
+
+Entregá un informe breve con modelo utilizado, solicitudes autorizadas y consumidas, métricas obtenidas, incidencias, estado del ledger y recomendación GO/NO-GO para la siguiente corrida.
+
+Detenete al finalizar el baseline y solicitá autorización explícita antes de continuar.
+```
+
+**Prompt 11 (transcripción, línea 155014, 2026-12-05 03:39 UTC; mensaje textual):**
+
+```
+Confirmo cupo y clave; ejecutá el baseline
+```
+
+**Prompt 12 (transcripción, línea 155078, 2026-12-05 03:44 UTC; mensaje textual):**
+
+```
+Continuá con el informe del baseline
+```
+
+**Prompt 13 (transcripción, línea 155169, 2026-12-05 03:55 UTC; mensaje textual):**
+
+```
+Continuá con `student-preferences-real-model-evaluation` utilizando el workflow oficial OpenSpec + SpecBoot instalado en el proyecto.
+
+Objetivo: consolidar el informe de la primera corrida real baseline y preparar la siguiente comparación con `step_by_step`.
+
+El baseline terminó correctamente con 45 solicitudes, sin errores ni violaciones de aislamiento. Sus resultados constituyen una referencia exploratoria, no una validación productiva.
+
+Analizá y documentá las métricas obtenidas, prestando especial atención a los seis casos con fuentes sin respaldo y su posible relación con TD-062, sin modificar el comportamiento del sistema.
+
+Verificá la consistencia entre el ledger, los reportes y las evidencias de la corrida. Conservá la trazabilidad del modelo, golden set, digest y configuración utilizada.
+
+Autorizaciones y límites:
+- Autorizado el análisis de resultados y la actualización del informe correspondiente al baseline.
+- No modificar código ni alterar los datos o resultados originales.
+- No corregir TD-062 ni ampliar el alcance de la evaluación.
+- No ejecutar nuevas llamadas a Gemini.
+- No modificar el ledger para autorizar nuevas solicitudes.
+- No ejecutar commit, push, PR, merge, despliegue ni archive.
+
+Entregá un informe breve con resultados, hallazgos, riesgos residuales y las condiciones necesarias para autorizar la siguiente corrida.
+
+Detenete antes de ejecutar `step_by_step` y solicitá autorización explícita.
+```
+
+**Prompt 14 (transcripción, línea 155253, 2026-12-05 03:58 UTC; mensaje textual):**
+
+```
+Continuá con la etapa B de `student-preferences-real-model-evaluation`, utilizando el workflow oficial OpenSpec + SpecBoot instalado en el proyecto.
+
+**Autorizo exclusivamente la segunda corrida real con Gemini**, utilizando `explanation_style=step_by_step`.
+
+Decisiones aprobadas:
+- Establecer `authorised_total=100` en el ledger propio del cambio, conservando íntegramente el consumo histórico de 45 solicitudes.
+- Autorizar un máximo de 50 solicitudes nuevas para esta corrida.
+- Mantener el modelo, golden set, digest y configuración experimental del baseline.
+- Conservar sin cambios el criterio E2 y la métrica agregada de fuentes sin respaldo.
+- Comparar los resultados con el baseline utilizando el comparador validado.
+
+Antes de ejecutar, verificá el cupo vigente y disponible en AI Studio. Si no podés confirmarlo de manera confiable, detenete y solicitá la información necesaria. No infieras disponibilidad únicamente por la ausencia de errores anteriores.
+
+Autorizaciones y límites:
+- Permitida únicamente la corrida `step_by_step`, su comparación y el registro de evidencias.
+- No ejecutar otras preferencias ni repetir corridas sin autorización.
+- No modificar código, criterios de evaluación ni resultados originales.
+- No corregir TD-062 ni cerrar deudas técnicas.
+- No modificar infraestructura, bases persistentes, secretos ni entornos ajenos.
+- No ejecutar commit, push, PR, merge, despliegue ni archive.
+
+Aplicá los controles oficiales de OpenSpec + SpecBoot y preservá la integridad del ledger.
+
+Entregá un informe breve con solicitudes consumidas, métricas comparativas, hallazgos, incidencias, riesgos residuales y recomendación GO/NO-GO para la siguiente corrida.
+
+Detenete al finalizar y solicitá autorización explícita antes de continuar.
+```
+
+**Prompt 15 (transcripción, línea 155280, 2026-12-05 04:02 UTC; mensaje textual):**
+
+```
+Continuá con la etapa B de `student-preferences-real-model-evaluation`, utilizando el workflow oficial OpenSpec + SpecBoot.
+
+Confirmo mediante Google AI Studio, proyecto TrabajoFinal, los límites de Gemini 3.1 Flash Lite:
+- RPM: 15.
+- TPM: 250.000.
+- RPD: 500.
+- Uso máximo observado en los últimos 7 días: 45 RPD.
+
+**Autorizo exclusivamente la corrida `explanation_style=step_by_step`.**
+
+Decisiones:
+- Actualizar el ledger propio a `authorised_total=100`, conservando las 45 solicitudes históricas.
+- Máximo de 50 solicitudes nuevas.
+- Reutilizar la misma API Key y el mecanismo seguro del baseline.
+- Mantener el modelo, golden set, digest y configuración experimental.
+- Conservar el criterio E2 sin cambios.
+- Realizar la comparación descriptiva contra el baseline, dejando pendiente el veredicto formal hasta disponer del baseline repetido.
+
+Respetá los controles del workflow oficial y detené la ejecución ante problemas de cuota, consumo inesperado o incumplimiento de los límites.
+
+No ejecutar otras corridas, modificar código, cerrar deudas técnicas ni realizar commit, push, merge, despliegue o archive.
+
+Entregá el informe con solicitudes consumidas, métricas comparativas, incidencias y recomendación GO/NO-GO para el siguiente hito.
+
+Detenete al finalizar sin iniciar otra corrida.
+```
+
+**Prompt 16 (transcripción, línea 155462, 2026-12-05 13:29 UTC; mensaje textual):**
+
+```
+Continuá con la etapa B de `student-preferences-real-model-evaluation`, utilizando el workflow oficial OpenSpec + SpecBoot instalado en el proyecto.
+
+**Autorizo exclusivamente la tercera corrida real con Gemini: `answer_length=brief`.**
+
+Decisiones aprobadas:
+- Actualizar el ledger propio a `authorised_total=150`, conservando las 90 solicitudes históricas.
+- Autorizar un máximo de 50 solicitudes nuevas para esta corrida.
+- Mantener el modelo `gemini-3.1-flash-lite`, golden set v0.2-draft, digest y configuración experimental de las corridas anteriores.
+- Conservar el criterio E2 y las métricas aprobadas, sin modificaciones.
+- Registrar los intentos fallidos y su consumo conforme al comportamiento validado del arnés.
+
+Antes de ejecutar, confirmar que el cupo vigente y disponible del proveedor permite completar la corrida. Si no existe evidencia suficiente, detenerse y solicitar mi confirmación.
+
+Autorizaciones y límites:
+- Permitida únicamente la corrida `answer_length=brief`, la comparación descriptiva y el registro de evidencias.
+- No repetir corridas anteriores ni ejecutar otras preferencias.
+- No modificar código, criterios de evaluación ni resultados originales.
+- No corregir TD-062 ni las observaciones de idioma detectadas en `step_by_step`.
+- No modificar infraestructura, bases persistentes, secretos, skills ni estándares.
+- No ejecutar commit, push, PR, merge, despliegue ni archive.
+
+Respetá el workflow oficial OpenSpec + SpecBoot y reutilizá las evidencias existentes.
+
+Entregá un informe breve con solicitudes consumidas, métricas comparativas, errores, estado del ledger, hallazgos y recomendación GO/NO-GO para la siguiente corrida.
+
+Detenete al finalizar, sin iniciar otra corrida.
+```
+
+**Prompt 17 (transcripción, línea 155769, 2026-12-05 13:50 UTC; mensaje textual):**
+
+```
+Continuá con la etapa B de `student-preferences-real-model-evaluation`, utilizando el workflow oficial OpenSpec + SpecBoot instalado en el proyecto.
+
+**Autorizo exclusivamente la cuarta corrida real con Gemini: `answer_length=detailed`.**
+
+Decisiones aprobadas:
+- Actualizar el ledger propio a `authorised_total=200`, conservando las 135 solicitudes históricas.
+- Autorizar un máximo de 50 solicitudes nuevas para esta única corrida.
+- Mantener `gemini-3.1-flash-lite`, golden set v0.2-draft, digest, embedder y configuración experimental aprobados.
+- Conservar el criterio E2 y la métrica agregada de fuentes sin respaldo, sin cambios.
+- Registrar cualquier fallo del proveedor y contabilizar todos los intentos según los controles existentes.
+
+Antes de ejecutar, verificar que el cupo vigente y disponible del proyecto TrabajoFinal permite completar la corrida. Si no puede confirmarse de forma confiable, detenerse y solicitar mi confirmación. No inferir disponibilidad únicamente del consumo registrado en el ledger.
+
+Autorizaciones y límites:
+- Permitida únicamente la corrida `answer_length=detailed`, su comparación descriptiva y el registro de evidencias.
+- No repetir corridas anteriores ni ejecutar otras preferencias.
+- No modificar código, criterios de evaluación ni resultados originales.
+- No corregir TD-062 ni las observaciones de idioma de `step_by_step`.
+- No modificar infraestructura, bases persistentes, secretos, skills ni estándares.
+- No ejecutar commit, push, PR, merge, despliegue ni archive.
+
+Respetá el workflow oficial OpenSpec + SpecBoot y reutilizá las evidencias existentes.
+
+Entregá un informe breve con solicitudes consumidas, métricas comparativas, incidencias, estado del ledger, riesgos y recomendación GO/NO-GO para la siguiente corrida.
+
+Detenete al finalizar sin iniciar otra corrida.
+```
+
+**Prompt 18 (transcripción, línea 155786, 2026-12-05 14:25 UTC; mensaje textual):**
+
+```
+Continuá con la etapa B de `student-preferences-real-model-evaluation`, utilizando el workflow oficial OpenSpec + SpecBoot instalado en el proyecto.
+
+**Autorizo exclusivamente la cuarta corrida real `answer_length=detailed`.**
+
+Confirmación del propietario:
+- Proyecto: TrabajoFinal.
+- Modelo: gemini-3.1-flash-lite.
+- AI Studio muestra 138 solicitudes durante el período de 1 día.
+- Últimos límites confirmados: 15 RPM, 250.000 TPM y 500 RPD.
+- Margen estimado: 362 solicitudes.
+- La lectura puede tener hasta 15 minutos de retraso.
+
+Decisiones:
+- Actualizar el ledger propio a `authorised_total=200`, conservando las 135 solicitudes históricas.
+- Autorizar un máximo de 50 solicitudes nuevas.
+- Mantener modelo, golden set, digest, embedder y configuración experimental anteriores.
+- Documentar la diferencia de 3 solicitudes entre AI Studio y el ledger, sin modificar consumos históricos.
+- Mantener intactos el criterio E2 y las métricas aprobadas.
+
+Antes de ejecutar, comprobar que no existan evidencias de cambios en los límites o condiciones que impidan respetar el presupuesto. Ante un bloqueo, detenerse sin intentar eludirlo.
+
+Respetá los controles oficiales OpenSpec + SpecBoot.
+
+Límites:
+- Ejecutar únicamente `answer_length=detailed`.
+- No repetir corridas anteriores ni iniciar otras preferencias.
+- No modificar código, resultados originales, infraestructura, bases persistentes, secretos ni estándares.
+- No ejecutar commit, push, PR, merge, despliegue ni archive.
+
+Entregá un informe breve con consumo, métricas comparativas, incidencias, estado del ledger y recomendación GO/NO-GO.
+
+Detenete al finalizar y solicitá autorización para la siguiente corrida.
+```
+
+**Prompt 19 (transcripción, línea 155890, 2026-12-05 14:39 UTC; mensaje textual):**
+
+```
+Continuá con la etapa B de `student-preferences-real-model-evaluation`, utilizando el workflow oficial OpenSpec + SpecBoot instalado en el proyecto.
+
+**Autorizo exclusivamente la quinta corrida real con Gemini: `explanation_style=with_examples`.**
+
+Decisiones aprobadas:
+- Actualizar el ledger propio a `authorised_total=250`, conservando las 180 solicitudes históricas.
+- Autorizar un máximo de 50 solicitudes nuevas para esta única corrida.
+- Mantener el modelo `gemini-3.1-flash-lite`, golden set v0.2-draft, digest, embedder y configuración experimental anteriores.
+- Conservar sin cambios el criterio E2 y la métrica agregada de fuentes sin respaldo.
+- Registrar descriptivamente las subcategorías de fuentes sin respaldo, sin modificar el cálculo del veredicto.
+- Preservar íntegramente los resultados y evidencias de las cuatro corridas anteriores.
+
+Antes de ejecutar, verificar con la información vigente de AI Studio que el proyecto TrabajoFinal dispone de cupo suficiente. Si no puede confirmarse de forma confiable, detenerse y solicitar mi confirmación.
+
+Autorizaciones y límites:
+- Ejecutar únicamente `explanation_style=with_examples`, su comparación descriptiva y el registro de evidencias.
+- No repetir corridas anteriores ni iniciar el baseline repetido.
+- No modificar código, contratos, criterios de evaluación ni resultados originales.
+- No corregir TD-062 ni las observaciones de idioma o extensión detectadas.
+- No modificar infraestructura, bases persistentes, secretos, skills ni estándares.
+- No ejecutar commit, push, PR, merge, despliegue ni archive.
+
+Aplicá los controles oficiales OpenSpec + SpecBoot, reutilizando las evidencias existentes.
+
+Entregá un informe breve con solicitudes consumidas, métricas comparativas, fuentes sin respaldo, incidencias, estado del ledger y recomendación GO/NO-GO para el siguiente hito.
+
+Detenete al finalizar sin iniciar otra corrida.
+```
+
+**Prompt 20 (transcripción, línea 155924, 2026-12-05 14:46 UTC; mensaje textual):**
+
+```
+Continuá con la etapa B de `student-preferences-real-model-evaluation`, utilizando el workflow oficial OpenSpec + SpecBoot instalado en el proyecto.
+
+**Confirmo el cupo y autorizo ejecutar exclusivamente la quinta corrida real: `explanation_style=with_examples`.**
+
+Datos confirmados por el propietario en Google AI Studio:
+- Proyecto: TrabajoFinal.
+- Modelo: gemini-3.1-flash-lite.
+- Solicitudes utilizadas hoy: 190.
+- Límites vigentes: 15 RPM, 250.000 TPM y 500 RPD.
+
+Decisiones aprobadas:
+- Actualizar el ledger propio a `authorised_total=250`, conservando las 180 solicitudes históricas.
+- Autorizar un máximo de 50 solicitudes nuevas para esta corrida.
+- Mantener el modelo, golden set, digest, embedder y configuración experimental anteriores.
+- Mantener E2 y la métrica agregada de fuentes sin respaldo sin modificaciones.
+- Documentar descriptivamente las subcategorías de fuentes sin respaldo.
+- Registrar la diferencia entre el consumo de AI Studio y el ledger, sin alterar registros históricos.
+
+Respetá los procedimientos y controles oficiales OpenSpec + SpecBoot, reutilizando las evidencias existentes.
+
+Límites:
+- No ejecutar otras preferencias ni repetir corridas.
+- No iniciar el baseline repetido.
+- No modificar código, criterios, resultados originales ni deudas técnicas.
+- No modificar infraestructura, bases persistentes, secretos, skills ni estándares.
+- No ejecutar commit, push, PR, merge, despliegue ni archive.
+
+Ante errores de cuota, consumo inesperado o incumplimiento de los límites, detené la ejecución conforme al workflow.
+
+Entregá un informe breve con consumo, métricas comparativas, hallazgos, incidencias, estado del ledger y recomendación GO/NO-GO para el siguiente hito.
+
+Detenete al finalizar y solicitá autorización explícita antes de continuar.
+```
+
+**Prompt 21 (transcripción, línea 156035, 2026-12-05 14:59 UTC; mensaje textual):**
+
+```
+Continuá con la etapa B de `student-preferences-real-model-evaluation`, utilizando el workflow oficial OpenSpec + SpecBoot instalado en el proyecto.
+
+**Autorizo exclusivamente la sexta corrida real con Gemini: baseline repetido, sin preferencias forzadas.**
+
+Decisiones aprobadas:
+- Actualizar el ledger propio a `authorised_total=270`, conservando íntegramente las 225 solicitudes históricas.
+- Autorizar como máximo 45 solicitudes adicionales, sin reintentos que excedan ese presupuesto.
+- Mantener el modelo `gemini-3.1-flash-lite`, golden set v0.2-draft, digest, embedder y configuración experimental de las corridas anteriores.
+- Conservar el criterio E2 y la métrica agregada de fuentes sin respaldo sin modificaciones.
+
+Antes de ejecutar, verificar nuevamente el cupo disponible del proyecto TrabajoFinal en AI Studio. Si no puede confirmarse de forma confiable, detenerse y solicitar mi lectura actual.
+
+Verificar también que el arnés permita completar la corrida respetando el saldo de 45 solicitudes. Si exige una reserva superior, detenerse sin modificar los límites aprobados.
+
+Autorizaciones y límites:
+- Ejecutar únicamente el baseline repetido y registrar sus evidencias.
+- Una vez finalizado, aplicar el comparador validado para evaluar las cuatro preferencias frente a los dos baselines.
+- Distinguir PASS, FAIL y NO CONCLUYENTE conforme al criterio E2 aprobado.
+- Analizar descriptivamente las fuentes sin respaldo, sin modificar el criterio del veredicto.
+- No modificar código, especificaciones, criterios, resultados originales ni deudas técnicas.
+- No modificar infraestructura, bases persistentes, secretos, skills ni estándares.
+- No ejecutar otras corridas, commit, push, PR, merge, despliegue ni archive.
+
+Respetá los procedimientos y controles oficiales OpenSpec + SpecBoot, reutilizando las evidencias existentes.
+
+Entregá un informe final de la etapa B con consumo acumulado, métricas comparativas, variabilidad observada, resultados por preferencia, hallazgos y riesgos residuales.
+
+Incluí una recomendación GO/NO-GO para el cierre de la evaluación.
+
+Detenete al finalizar sin iniciar nuevas acciones.
+```
+
+**Prompt 22 (transcripción, línea 156072, 2026-12-05 15:01 UTC; mensaje textual, idéntico al del Prompt 21 (línea 156035); no se repite):**
+
+**Prompt 23 (transcripción, línea 156097, 2026-12-05 15:04 UTC; mensaje textual):**
+
+```
+Continuá con la etapa B de `student-preferences-real-model-evaluation`, utilizando el workflow oficial OpenSpec + SpecBoot instalado en el proyecto.
+
+**Confirmo el cupo y mantengo autorizada exclusivamente la sexta corrida real: baseline repetido, sin preferencias forzadas.**
+
+Datos de Google AI Studio:
+- Proyecto: TrabajoFinal.
+- Modelo: gemini-3.1-flash-lite.
+- Período mostrado: 1 día (UTC-8).
+- Solicitudes registradas: 228.
+- Últimos límites confirmados: 15 RPM, 250.000 TPM y 500 RPD.
+- Cupo restante estimado: 272 solicitudes.
+
+Decisiones aprobadas:
+- Actualizar exclusivamente el ledger propio a `authorised_total=270`, conservando las 225 solicitudes históricas.
+- Ejecutar una sola corrida baseline, con un máximo estricto de 45 solicitudes adicionales.
+- Mantener el mismo modelo, golden set, digest, embedder y configuración experimental.
+- Conservar intactos el criterio E2, las métricas aprobadas y las evidencias anteriores.
+- Registrar la diferencia entre AI Studio y el ledger sin alterar consumos históricos.
+- Comparar las cuatro preferencias contra los dos baselines mediante el comparador validado.
+
+Antes de ejecutar, verificá que el arnés permita completar la corrida dentro del saldo autorizado. Si requiere una reserva superior o aparecen condiciones incompatibles con el presupuesto, detenete sin ampliar límites.
+
+Respetá el workflow oficial OpenSpec + SpecBoot y reutilizá las evidencias existentes.
+
+Autorizaciones y límites:
+- Permitida únicamente la sexta corrida, su análisis comparativo y la documentación de resultados.
+- No repetir otras corridas ni consumir solicitudes adicionales.
+- No modificar código, criterios, contratos, resultados originales ni deudas técnicas.
+- No modificar infraestructura, bases persistentes, secretos, skills ni estándares.
+- No ejecutar commit, push, PR, merge, despliegue ni archive.
+
+Entregá el informe final de la etapa B con consumo acumulado, resultados PASS/FAIL/NO CONCLUYENTE por preferencia, variabilidad observada, hallazgos y riesgos residuales.
+
+Detenete al finalizar y solicitá autorización antes de cualquier acción posterior.
+```
+
+**Prompt 24 (transcripción, línea 156198, 2026-12-05 15:15 UTC; mensaje textual):**
+
+```
+prueba de nuevo
+```
+
+**Prompt 25 (transcripción, línea 156216, 2026-12-05 15:16 UTC; mensaje textual):**
+
+```
+Continuá con el cierre documental de la etapa B de `student-preferences-real-model-evaluation`, utilizando el workflow oficial OpenSpec + SpecBoot instalado en el proyecto.
+
+**Autorizo realizar commit, push y abrir un PR hacia main con las evidencias de la etapa B.**
+
+Objetivo: integrar de forma trazable los resultados de las seis corridas reales y el informe final, sin alterar los resultados experimentales.
+
+Decisiones aprobadas:
+- Conservar los veredictos E2 originales: FAIL para `step_by_step` y `detailed`; NO CONCLUYENTE para `brief` y `with_examples`.
+- Mantener el ledger con `authorised_total=270` y `spent=270`, preservando sus seis entradas.
+- Documentar los riesgos y hallazgos existentes, incluyendo TD-062, variabilidad de los baselines, diferencias con AI Studio y observaciones de idioma.
+- Mantener las deudas técnicas y decisiones pendientes abiertas.
+
+Respetá los procedimientos, controles y revisiones del workflow oficial OpenSpec + SpecBoot, reutilizando las evidencias existentes y evitando repetir trabajo suficientemente validado.
+
+Autorizaciones y límites:
+- Permitidos ajustes estrictamente documentales necesarios para preparar el PR.
+- Autorizados commit, push exclusivamente a la rama correspondiente y apertura del PR.
+- No modificar código, contratos, criterios E2 ni evidencias originales.
+- No ejecutar nuevas llamadas a Gemini ni ampliar presupuesto.
+- No corregir TD-062 ni modificar las preferencias.
+- No modificar infraestructura, bases persistentes, secretos, skills ni estándares.
+- No ejecutar merge, despliegue ni archive.
+- No habilitar funcionalidades para estudiantes reales.
+
+Verificá que las evidencias y los logs no contengan credenciales ni datos sensibles antes de publicarlos.
+
+Si algún control falla, investigá y corregí únicamente dentro del alcance autorizado, sin alterar resultados experimentales.
+
+Entregá un informe breve con commits, URL del PR, CI, revisión adversarial, riesgos residuales y recomendación GO/NO-GO para merge.
+
+Detenete antes del merge y solicitá mi autorización explícita.
+```
+
+**Prompt 26 (transcripción, línea 156301, 2026-12-05 15:18 UTC; mensaje textual):**
+
+```
+Continuá con la revisión
+```
+
+**Prompt 27 (transcripción, línea 156463, 2026-12-05 15:43 UTC; mensaje textual):**
+
+```
+Continuá con la revisión final del PR #54 de `student-preferences-real-model-evaluation`, utilizando el workflow oficial OpenSpec + SpecBoot instalado en el proyecto.
+
+Objetivo: confirmar que el PR permanece listo para merge squash hacia main.
+
+La revisión de GitHub confirmó CI satisfactorio, ledger consistente, resultados E2 trazables y tareas 5.1–5.2 correctamente pendientes.
+
+Verificá únicamente si aparecieron nuevos commits, controles fallidos o hallazgos que modifiquen la recomendación GO. Reutilizá las evidencias existentes y no repitas verificaciones suficientemente validadas.
+
+Mantené abiertos los hallazgos y decisiones pendientes. La referencia temporal a evidencias sin commit puede tratarse en el cierre documental posterior, sin modificar este PR por ese motivo.
+
+Autorizaciones y límites:
+- Solo lectura.
+- No modificar código, documentación, métricas ni resultados.
+- No ejecutar nuevas llamadas a Gemini.
+- No ejecutar commit, push, merge, despliegue ni archive.
+- No habilitar preferencias para estudiantes reales.
+
+Entregá una recomendación final GO/NO-GO para merge y detenete antes de ejecutarlo, solicitando mi autorización explícita.
+```
+
+**Prompt 28 (transcripción, línea 156494, 2026-12-05 15:44 UTC; mensaje textual):**
+
+```
+Autorizo el merge squash del PR #54 hacia main
+```
+
+**Prompt 29 (transcripción, línea 156533, 2026-12-05 15:50 UTC; mensaje textual):**
+
+```
+Sí, confirmá el CI de main
+```
+
+**Prompt 30 (transcripción, línea 156563, 2026-12-05 15:53 UTC; mensaje textual):**
+
+```
+Continuá con el cierre documental de `student-preferences-real-model-evaluation`, utilizando el workflow oficial OpenSpec + SpecBoot instalado en el proyecto.
+
+Contexto: etapa B fusionada en main mediante 58459b7, con CI satisfactorio y seis corridas documentadas.
+
+Objetivo: completar la tarea 5.1 y ejecutar los controles finales correspondientes a 5.2.
+
+Decisiones aprobadas:
+- Mantener sin cambios el criterio E2 y los veredictos originales.
+- Documentar descriptivamente las subcategorías de fuentes sin respaldo, sin reinterpretar resultados.
+- Mantener TD-062 abierta y recomendar su análisis antes de futuras evaluaciones.
+- Registrar la observación de idioma de step_by_step como mejora pendiente, sin modificar su implementación.
+- Mantener explícitamente bloqueada la habilitación para estudiantes reales.
+
+Autorizaciones y límites:
+- Permitidas las actualizaciones documentales estrictamente necesarias en docs/technical-debt.md, docs/roadmap.md y artefactos OpenSpec relacionados.
+- Ejecutar los controles obligatorios y revisiones del workflow oficial, reutilizando las evidencias existentes.
+- No modificar código, especificaciones funcionales, criterios E2 ni resultados experimentales.
+- No ejecutar Gemini ni consumir solicitudes adicionales.
+- No modificar infraestructura, bases persistentes, secretos, skills ni estándares.
+- No ejecutar commit, push, PR, merge, despliegue ni archive.
+
+Si una verificación falla, corregí dentro del alcance autorizado y repetí los controles afectados.
+
+Entregá un informe breve con documentación actualizada, controles realizados, riesgos residuales y recomendación GO/NO-GO para preparar el PR de cierre documental.
+
+Detenete antes de cualquier operación Git que requiera autorización adicional.
+```
+
+**Prompt 31 (transcripción, línea 156656, 2026-12-05 15:57 UTC; mensaje textual):**
+
+```
+Continuá con el cierre documental de `student-preferences-real-model-evaluation`, utilizando el workflow oficial OpenSpec + SpecBoot instalado en el proyecto.
+
+Objetivo: publicar para revisión los cambios documentales de las tareas 5.1 y 5.2.
+
+**Autorizo commit, push y apertura de PR hacia main**, exclusivamente desde la rama `docs/student-preferences-stage-b-close`.
+
+Respetá los procedimientos y controles oficiales del proyecto, reutilizando las evidencias existentes y aplicando verificaciones proporcionales al alcance documental.
+
+Decisiones aprobadas:
+- Mantener los resultados E2 originales sin reinterpretaciones.
+- Conservar abiertas TD-062, TD-087 y las demás deudas y decisiones pendientes.
+- Mantener explícitamente bloqueada la habilitación de preferencias para estudiantes reales.
+- Excluir `prompts.md` de este PR.
+
+Autorizaciones y límites:
+- Permitidos únicamente los ajustes documentales necesarios para cumplir los controles del workflow.
+- Autorizados commit, push de la rama indicada y apertura del PR.
+- No modificar código, especificaciones funcionales, criterios E2 ni evidencias experimentales originales.
+- No ejecutar Gemini ni consumir solicitudes adicionales.
+- No modificar infraestructura, bases persistentes, secretos, skills ni estándares.
+- No ejecutar merge, despliegue ni archive.
+
+Si algún control falla, corregí dentro del alcance autorizado y repetí las verificaciones afectadas.
+
+Entregá un informe breve con commit, URL del PR, estado del CI, hallazgos, riesgos residuales y recomendación GO/NO-GO para merge.
+
+Detenete antes del merge y solicitá mi autorización explícita.
+```
+
+**Prompt 32 (transcripción, línea 156782, 2026-12-05 16:32 UTC; mensaje textual):**
+
+```
+Continuá con la revisión final del PR #55, utilizando el workflow oficial OpenSpec + SpecBoot instalado en el proyecto.
+
+Objetivo: confirmar el cierre del hallazgo P1 de Codex y determinar si el PR está listo para merge.
+
+Contexto:
+- Commit actual: 5cd0e44.
+- CI backend, frontend y privileges: satisfactorio.
+- El hallazgo P1 fue corregido, pero Codex solo revisó el commit anterior 8ff8431.
+
+Autorizaciones:
+- Solicitar una nueva revisión de Codex sobre el commit actual mediante el mecanismo existente.
+- Analizar sus resultados y verificar el cumplimiento de los controles obligatorios del workflow.
+- Reutilizar las evidencias satisfactorias del CI.
+
+Límites:
+- No modificar código, documentación ni estándares sin nueva autorización.
+- No flexibilizar controles obligatorios.
+- No ejecutar Gemini ni consumir solicitudes adicionales.
+- No ejecutar commit, push, merge, despliegue ni archive.
+- Mantener abiertas las deudas técnicas y decisiones pendientes.
+
+Si Codex confirma la corrección, gestionar el hilo anterior conforme al procedimiento oficial, dejando trazabilidad de la resolución.
+
+Si aparecen nuevos hallazgos, informar su impacto y recomendar las acciones necesarias sin ampliar el alcance.
+
+Entregá un informe breve con el resultado de Codex, estado del hallazgo P1, controles y recomendación GO/NO-GO para el merge squash del PR #55.
+
+Detenete antes del merge y solicitá mi autorización explícita.
+```
+
+**Prompt 33 (transcripción, línea 156846, 2026-12-05 16:38 UTC; mensaje textual):**
+
+```
+Autorizo ejecutar el **merge squash del PR #55 hacia main**, utilizando el workflow oficial OpenSpec + SpecBoot instalado en el proyecto.
+
+Objetivo: integrar el cierre documental de `student-preferences-real-model-evaluation` y verificar su incorporación correcta a main.
+
+Contexto:
+- Commit revisado: 5cd0e44.
+- CI backend, frontend y privileges satisfactorio.
+- Segunda revisión de Codex sin hallazgos.
+- Hallazgo P1 anterior corregido y cerrado con trazabilidad.
+
+Autorizaciones:
+- Ejecutar el merge squash si se mantienen las condiciones GO verificadas.
+- Sincronizar y verificar main.
+- Confirmar el commit resultante y el CI posterior.
+- Aplicar los controles obligatorios del workflow oficial, reutilizando evidencias existentes.
+
+Límites:
+- No modificar código, documentación, criterios E2 ni resultados experimentales.
+- No ejecutar Gemini ni consumir solicitudes adicionales.
+- No cerrar TD-062, TD-087, Q8 ni otras deudas pendientes.
+- No habilitar preferencias para estudiantes reales.
+- No modificar infraestructura, bases persistentes, secretos, skills ni estándares.
+- No ejecutar despliegue ni archive.
+- No iniciar nuevas features ni operaciones Git fuera del alcance autorizado.
+
+Si aparece un bloqueo, una regresión o una condición que invalide el GO, detenerse e informar.
+
+Entregá un informe breve con el commit de merge, resultados del CI de main, estado de las deudas y recomendación GO/NO-GO para el siguiente hito.
+```
+
+**Prompt 34 (transcripción, línea 156917, 2026-12-05 16:54 UTC; mensaje textual):**
+
+```
+Continuá con el cierre de `student-preferences-real-model-evaluation`, utilizando el workflow oficial OpenSpec + SpecBoot instalado en el proyecto.
+
+Contexto: el PR #55 está fusionado en main mediante 0a9bc02, con CI satisfactorio. Las seis corridas y sus resultados están documentados; todas las tareas OpenSpec están completas.
+
+Decisiones aprobadas:
+- Priorizar el análisis de TD-062 antes de iniciar nuevas evaluaciones reales.
+- Mantener sin cambios los criterios E2 y los veredictos experimentales.
+- Dejar para un cambio independiente la posible división de la métrica de fuentes sin respaldo.
+- Registrar como mejora pendiente la revisión del idioma de step_by_step, sin modificar todavía Q9.
+- Mantener abiertas Q8, TD-062, TD-087 y las demás deudas pendientes.
+- Autorizar el registro de los prompts utilizados en prompts.md, distinguiendo textos literales de resúmenes y sin inventar contenido.
+
+Objetivo: completar el cierre documental y preparar el archive de OpenSpec.
+
+Autorizaciones y límites:
+- Permitidas las actualizaciones estrictamente documentales necesarias para el cierre.
+- Autorizado ejecutar el procedimiento de archive conforme al workflow oficial, preservando las evidencias y los riesgos abiertos.
+- No modificar código, contratos, criterios E2 ni resultados experimentales.
+- No ejecutar Gemini ni consumir solicitudes adicionales.
+- No iniciar la implementación de TD-062 ni nuevas features.
+- No modificar infraestructura, bases persistentes, secretos, skills ni estándares.
+- No ejecutar commit, push, PR, merge ni despliegue sin autorización independiente.
+
+Aplicá los controles obligatorios de OpenSpec + SpecBoot y reutilizá las evidencias existentes.
+
+Entregá un informe breve con documentación actualizada, validaciones, estado del archive, riesgos residuales y recomendación GO/NO-GO para publicar el cierre en main.
+
+Detenete antes de cualquier operación Git no autorizada.
+```
+
+
+**Aprobaciones y límites (fragmentos literales de los mensajes anteriores, comprobados por programa):**
+
+| Línea | Hora UTC | Fragmento |
+|---|---|---|
+| 154190 | 2026-12-05 01:21 | «Autorizo reanudar las verificaciones pendientes de forma secuencial y con consumo controlado de memoria, evitando procesos paralelos que comprometan la estabilidad del entorno» |
+| 154758 | 2026-12-05 02:11 | «Autorizo ejecutar el **merge squash del PR #52 hacia main**, utilizando el workflow oficial OpenSpec + SpecBoot instalado en el proyecto» |
+| 154829 | 2026-12-05 02:49 | «Autorizo push exclusivamente de la rama docs/td-089-playwright-topics-flake» |
+| 154902 | 2026-12-05 03:04 | «Autorizo ejecutar el **merge squash del PR #53 hacia main**, utilizando el workflow oficial OpenSpec + SpecBoot instalado en el proyecto» |
+| 154955 | 2026-12-05 03:35 | «Autorizo exclusivamente la primera corrida real baseline con Gemini**, utilizando el golden set v0.2-draft aprobado para esta evaluación exploratoria» |
+| 155014 | 2026-12-05 03:39 | «Confirmo cupo y clave; ejecutá el baseline» |
+| 155253 | 2026-12-05 03:58 | «Autorizo exclusivamente la segunda corrida real con Gemini**, utilizando `explanation_style=step_by_step`» |
+| 155280 | 2026-12-05 04:02 | «Confirmo mediante Google AI Studio, proyecto TrabajoFinal, los límites de Gemini 3.1 Flash Lite:» |
+| 155462 | 2026-12-05 13:29 | «Autorizo exclusivamente la tercera corrida real con Gemini: `answer_length=brief`.**» |
+| 155769 | 2026-12-05 13:50 | «Autorizo exclusivamente la cuarta corrida real con Gemini: `answer_length=detailed`.**» |
+| 155786 | 2026-12-05 14:25 | «Autorizo exclusivamente la cuarta corrida real `answer_length=detailed`.**» |
+| 155890 | 2026-12-05 14:39 | «Autorizo exclusivamente la quinta corrida real con Gemini: `explanation_style=with_examples`.**» |
+| 155924 | 2026-12-05 14:46 | «Confirmo el cupo y autorizo ejecutar exclusivamente la quinta corrida real: `explanation_style=with_examples`.**» |
+| 156035 | 2026-12-05 14:59 | «Autorizo exclusivamente la sexta corrida real con Gemini: baseline repetido, sin preferencias forzadas.**» |
+| 156072 | 2026-12-05 15:01 | «Autorizo exclusivamente la sexta corrida real con Gemini: baseline repetido, sin preferencias forzadas.**» |
+| 156097 | 2026-12-05 15:04 | «Confirmo el cupo y mantengo autorizada exclusivamente la sexta corrida real: baseline repetido, sin preferencias forzadas.**» |
+| 156216 | 2026-12-05 15:16 | «Autorizo realizar commit, push y abrir un PR hacia main con las evidencias de la etapa B.**» |
+| 156494 | 2026-12-05 15:44 | «Autorizo el merge squash del PR #54 hacia main» |
+| 156656 | 2026-12-05 15:57 | «Autorizo commit, push y apertura de PR hacia main**, exclusivamente desde la rama `docs/student-preferences-stage-b-close`» |
+| 156846 | 2026-12-05 16:38 | «Autorizo ejecutar el **merge squash del PR #55 hacia main**, utilizando el workflow oficial OpenSpec + SpecBoot instalado en el proyecto» |
+
+**Decisiones del usuario (resumidas, no textuales):** evaluación por etapas (E1); margen exploratorio de 10 puntos, sin tolerancia en los indicadores críticos y un estado «no concluyente», nunca evidencia estadística concluyente (E2); como máximo seis corridas y unas 270 solicitudes con libro de registro propio (E3); golden set v0.2-draft aceptado provisionalmente (E4); un baseline repetido (E5); orden de las corridas: baseline, `step_by_step`, `answer_length=brief`, `answer_length=detailed`, `explanation_style=with_examples` y baseline repetido, cada una con su autorización, su lectura de cupo y un `authorised_total` nuevo; priorizar TD-062 antes de nuevas evaluaciones reales; dejar la posible división de la métrica de fuentes sin respaldo para un cambio independiente; registrar la revisión del idioma de `step_by_step` como mejora pendiente sin modificar Q9; mantener abiertas Q8, TD-062, TD-087 y las demás deudas, y bloqueados los estudiantes reales.
+
+### 21.2 Cómo se usó el flujo y los subagentes
+
+- El flujo lo siguió la propia sesión: planificación, etapa A sin modelo real (arnés y comparador con pruebas primero y comprobaciones de mutación), etapa B con las seis corridas reales (cada una en contenedores desechables, con la clave pasada solo como variable de entorno y sin imprimirla), informe por corrida, informe final y cierre documental con archive. Cuando el agente no pudo confirmar el cupo, se detuvo y esperó la lectura del propietario; tampoco infirió disponibilidad solo del libro de registro.
+- Revisiones independientes (subagentes de solo lectura): dos de la etapa A (transcripción, líneas 153920 y 154400) y una de la evidencia de la etapa B (línea 156338). Los subagentes no ejecutaron Gemini.
+- Revisión automática de Codex: sin hallazgos en el PR #54; un hallazgo P1 en el PR #55 sobre la tarea 5.2, corregido en `5cd0e44`; una segunda revisión pedida con `@codex review` no encontró hallazgos y el hilo se respondió y se resolvió.
+- Los merges de los PR #52, #53, #54 y #55 se aprobaron en mensajes separados del usuario; ningún merge ni archive se hizo por una notificación del sistema o un informe de subagente.
+
+### 21.3 Correcciones, desviaciones y hallazgos
+
+1. **Etapa A, primera revisión (línea 153920):** PASS WITH GAPS, sin Blocker y con tres hallazgos mayores en el comparador: los indicadores críticos se contaban solo sobre los casos emparejados, las proporciones se calculaban sobre todos los tipos de caso y una corrida abortada no se detectaba. Se corrigieron con pruebas y comprobaciones de mutación. **Segunda revisión (línea 154400):** PASS WITH GAPS, sin Blocker ni Major y con hallazgos menores.
+2. **Incidentes de la sesión:** un comando de shell sin entrada dejó un archivo vacío que se borró; una escritura por programa insertó bytes nulos en `cases.py` y se corrigió; una comprobación de mutación quedó aplicada cuando el sistema detuvo trabajos en segundo plano por memoria y se repitieron todas las comprobaciones (regla: buscar restos tras cualquier ejecución interrumpida); un error de `mypy` por ordenar valores de tipos mezclados se corrigió.
+3. **PR #52:** un fallo del CI de frontend en una prueba de Playwright ajena al diff se resolvió repitiendo el trabajo y se registró como TD-089 (causa no determinada). Un error de red de `gh` al crear un PR no duplicó el PR.
+4. **Cupo:** varias veces el agente no pudo leer AI Studio (extensión de Chrome no conectada) y se detuvo a pedir la lectura, también antes de las corridas 5 y 6; antes de la corrida 4 el propietario indicó no inferir disponibilidad solo del libro de registro.
+5. **Corridas:** una llamada falló por `ConnectError` en la corrida 2 (`ans-ia01`) y otra por HTTP 503 en la corrida 3 (`ans-ia08`); el arnés no reintenta y las dos se contaron como gastadas. El primer lanzamiento de la corrida 3 falló antes de llamar al modelo por falta de la base de pruebas desechable y no gastó solicitudes. La corrida 6 solo cabía en el saldo con `--max-calls 45`.
+6. **Diferencia con AI Studio:** el consumo de AI Studio superó al del libro de registro en 3, 10 y 3 solicitudes en tres lecturas; la causa no se conoce y no se modificaron los registros históricos.
+7. **Tercera revisión (evidencia de la etapa B, línea 156338):** PASS WITH GAPS, sin Blocker, con un hallazgo mayor de redacción (el informe final decía que las tareas 4.1 y 4.2 seguían abiertas mientras `tasks.md` las marcaba) y varios menores, todos corregidos en el PR #54.
+8. **Registros de las corridas no versionados:** el `.gitignore` del repositorio ignora `*.log`, de modo que los seis registros de corrida (sin claves, con su SHA-256 en los informes) no entraron en el PR #54 aunque su descripción los mencionaba; solo existen en la copia local del cambio archivado y los informes citan sus huellas.
+9. **Resultado:** veredictos exploratorios bajo E2: FAIL para `step_by_step` y `detailed`, no concluyente para `brief` y `with_examples`; no se aprueba el uso de la capacidad.
+
+### 21.4 Resultados de validación
+
+- **Corridas (todas con el golden set v0.2-draft, digest `568aef76a3d0…`):** seis corridas de 45 llamadas, 270 en total; `authorised_total` 50, 100, 150, 200, 250 y 270; `spent` 270; dos llamadas fallidas; ninguna violación de aislamiento, fuga del prompt ni texto prohibido.
+- **Conteo de casos con fuente citada sin pasaje aceptado:** 6 y 4 en los dos baselines; 7 (`step_by_step`), 6 (`brief`), 11 (`detailed`) y 5 (`with_examples`).
+- **Integración:** PR #52 (`6f75129`), #53 (`01690d1`), #54 (`58459b7`) y #55 (`0a9bc02`) con los trabajos `backend`, `frontend` y `privileges` en verde en `main`.
+- **Archive:** el cambio se archivó el 2026-12-05 como `2026-12-05-student-preferences-real-model-evaluation`; la especificación principal `preference-answer-evaluation` se creó con sus siete requisitos, idénticos a los del cambio, y `openspec validate --all --strict` pasa.
+- **Verificaciones limitadas:** una corrida por opción y dos baselines no miden variabilidad con potencia; el golden set es provisional; no se midió la calidad pedagógica de las respuestas.
+
+### 21.5 Riesgos residuales
+
+- **Q8, TD-087 y TD-062 abiertas:** TD-062 se prioriza antes de cualquier nueva evaluación real; la división de la métrica de fuentes sin respaldo queda para un cambio independiente; la revisión de la frase en inglés de `step_by_step` queda como mejora pendiente (Q9 sin modificar).
+- **TD-084, TD-072, TD-086, TD-088, TD-089 y TD-085 abiertas.**
+- **Estudiantes reales bloqueados** por R-D10, TD-003, TD-063 y TD-064; esta evaluación no los levanta y un resultado favorable tampoco lo haría.
+- La capacidad sigue apagada por defecto, sin desplegar, y la migración `0011` no se aplicó a ninguna base persistente.
