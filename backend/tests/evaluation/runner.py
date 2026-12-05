@@ -40,7 +40,7 @@ from tests.evaluation.attribution import (
     not_exercised,
 )
 from tests.evaluation.budget import load_ledger, require_budget, reserve_run, settle_run
-from tests.evaluation.cases import Case, GoldenDocument, GoldenSet, normalize
+from tests.evaluation.cases import Case, GoldenDocument, GoldenSet, golden_set_digest, normalize
 from tests.evaluation.guards import (
     CallCapExceededError,
     assert_isolated_database,
@@ -112,6 +112,19 @@ class _CountingLLM:
             await self._sleep(self._pause)
         self.calls += 1
         return await self._inner.generate(system_prompt, user_messages)
+
+
+def describe_preference(forced: tuple[tuple[str, str], ...]) -> str:
+    """The stored option of a run as text, in a fixed order, or `none`."""
+    return ",".join(f"{column}={value}" for column, value in sorted(forced)) or "none"
+
+
+def ledger_note(version: str, digest: str, model: str, forced: tuple[tuple[str, str], ...]) -> str:
+    """What a ledger entry says about its run: set, shortened digest, model and stored option."""
+    return (
+        f"golden set {version} sha256:{digest[:12]}; {model}; "
+        f"preference {describe_preference(forced)}"
+    )
 
 
 def _sql(url: str, statement: str, **params: object) -> None:
@@ -415,7 +428,12 @@ def _measure(
                 date=datetime.now(UTC).date().isoformat(),
                 mode=options.mode,
                 revision=options.revision,
-                note=f"golden set {golden.version}; {options.model_name}",
+                note=ledger_note(
+                    golden.version,
+                    golden_set_digest(golden.root),
+                    options.model_name,
+                    options.forced_preference,
+                ),
             )
             created.reserved = len(asked)
         errors_in_a_row = 0
@@ -465,6 +483,8 @@ def _measure(
             threshold=options.default_threshold,
             cases=len(golden.cases),
             model_calls=counting.calls,
+            preference=describe_preference(options.forced_preference),
+            golden_set_digest=golden_set_digest(golden.root),
         ),
         rows=rows,
         isolation_violations=violations,

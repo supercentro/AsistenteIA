@@ -14,7 +14,7 @@ from app.rag.embedder import FakeEmbedder
 from app.services import rag_service as rag_module
 from app.services.llm_service import FakeLLMService
 from tests.evaluation.__main__ import _forced
-from tests.evaluation.cases import load_golden_set
+from tests.evaluation.cases import golden_set_digest, load_golden_set
 from tests.evaluation.guards import HarnessRefusedError
 from tests.evaluation.runner import RunSettings, run_evaluation
 from tests.integration.helpers import build_settings
@@ -75,6 +75,18 @@ def test_a_forced_preference_reaches_every_turn_and_changes_no_retrieval_or_attr
     assert forced.attribution == baseline.attribution
     assert forced.problems == baseline.problems == []
     assert count(clean_db, "student_subject_preferences") == 0  # removed with the synthetic users
+
+
+def test_the_report_names_the_stored_option_and_the_digest_of_the_golden_set(
+    clean_db: str, golden_dir: Path
+) -> None:
+    forced = run(clean_db, golden_dir, (("explanation_style", "step_by_step"),))
+    plain = run(clean_db, golden_dir, ())
+
+    assert forced.header.preference == "explanation_style=step_by_step"
+    assert plain.header.preference == "none"
+    assert forced.header.golden_set_digest == golden_set_digest(golden_dir)
+    assert len(forced.header.golden_set_digest) == 64
 
 
 def test_a_run_with_nothing_stored_sends_no_preference(

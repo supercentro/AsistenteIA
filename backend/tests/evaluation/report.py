@@ -23,6 +23,8 @@ class Header:
     threshold: float
     cases: int
     model_calls: int
+    preference: str = "none"
+    golden_set_digest: str = ""
 
 
 @dataclass(frozen=True)
@@ -114,6 +116,8 @@ def render_markdown(report: Report) -> str:
         ]
     lines += [
         f"- Golden set version: {head.golden_set_version}",
+        f"- Golden set digest: {head.golden_set_digest or 'not recorded'}",
+        f"- Stored preference: {head.preference}",
         f"- Code revision: {head.revision}",
         f"- Date: {head.date}",
         f"- Embedder: {head.embedder}",
