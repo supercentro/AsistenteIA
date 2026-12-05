@@ -1,6 +1,6 @@
 # Tasks
 
-Staged (decision E1). Stage A (offline, without Gemini) and stage B (the six real runs, each with its own authorisation of the owner) are done; the closing documentation (5.1) waits for decisions of the owner and the final gates (5.2) run after it. Report files follow `docs/openspec-tasks-mandatory-steps.md`.
+Staged (decision E1). Stage A (offline, without Gemini) and stage B (the six real runs, each with its own authorisation of the owner) are done; the closing documentation (5.1) and the final checks (5.2) are done; the change is not archived, and the owner's decisions on TD-062, the unsupported-source metric and the English sentence of `step_by_step` stay open. Report files follow `docs/openspec-tasks-mandatory-steps.md`.
 
 ## 0. Setup: approvals and feature branch (MANDATORY - FIRST STEP)
 
@@ -32,5 +32,5 @@ Staged (decision E1). Stage A (offline, without Gemini) and stage B (the six rea
 
 ## 5. Documentation and close (MANDATORY)
 
-- [ ] 5.1 (pending the owner's decisions: TD-062, the unsupported-source metric, the English sentence of step_by_step) Record the result in `docs/technical-debt.md` (TD-087 (d)) and `docs/roadmap.md`; `prompts.md` only with the owner's approval (after stage B)
-- [ ] 5.2 All MUST gates of `docs/base-standards.md` section 9 after the last change; `openspec validate --all --strict` passes
+- [x] 5.1 Record the result in `docs/technical-debt.md` (TD-087 (d)) and `docs/roadmap.md`; `prompts.md` only with the owner's approval (not touched; pending)
+- [x] 5.2 All MUST gates of `docs/base-standards.md` section 9 after the last change; `openspec validate --all --strict` passes (documentation-only closing change: no code, schema or privilege changed since the green CI of `main` at `58459b7`, so the backend and frontend suites were not rerun; documentation checks in the closing report of the pull request)
