@@ -2,9 +2,9 @@
 
 Report files go in `reports/` with the pattern of `docs/openspec-tasks-mandatory-steps.md`
 (`YYYY-MM-DD-step-<n>-<subject>.md`). Only disposable databases and fictitious data are used; the real
-model is never called. The owner's decisions of 2026-12-02 are in `design.md` and in
-`reports/2026-12-02-owner-decisions-and-review-resolution.md`. Two Pull Requests: PR 1 backend
-(sections 1 to 7), PR 2 frontend (section 8). Sections 0.2, 0.4, 0.6 and 1 to 7.3 below were executed for Pull Request 1 (evidence in `reports/2026-12-03-step-1-6-backend-implementation.md`); 0.3 (Q8, Q7, Q11 still open), 3.4 (real-model comparison, Q8), 7.1 (`prompts.md` not touched: it needs the owner's approval) and section 8 are pending; 0.5 and the rest of 7.1 were done on 2026-12-03.
+model is never called. The owner's decisions of 2026-12-02 and 2026-12-03 are in `design.md` and in
+`reports/`. Two Pull Requests, both merged into `main`: PR 1 backend (sections 1 to 7, #49, merge `8ac9a34`), PR 2 frontend
+(section 8, #50, merge `ebb11d0`). Every task is done. Task 3.4 was split on 2026-12-04 (owner decision, option 2): its offline part is checked here, and the comparison with a real model moved to the independent change `student-preferences-real-model-evaluation` (planning only, not started). Decision Q8 and TD-087 (d) stay open and keep blocking any use outside development. `prompts.md` and `docs/lessons-learned.md` were updated at the close (2026-12-04).
 
 ## 0. Setup: approvals and feature branch (MANDATORY - FIRST STEP)
 
@@ -35,7 +35,7 @@ model is never called. The owner's decisions of 2026-12-02 are in `design.md` an
 - [x] 3.1 Identity test: with no preferences or the switch off, the messages sent to the model equal the snapshot of task 0.6; a mutation that leaves the paragraph in must fail it
 - [x] 3.2 Structure tests per value and per pair, and the sentence properties: unchanged grounding text first, constant sentences only, outside `<CONTEXT>`, no sentence asks for outside knowledge, none contains text that the citation pattern reads as a marker, the sentence table equals an exact snapshot, a value outside the set is ignored (with a fake repository or a disposable database without the `CHECK`)
 - [x] 3.3 Equality tests with and without preferences: text embedded, chunks retrieved, `select_cited`, stored sources and messages, response body, one model call per turn, no model call without material
-- [ ] 3.4 (offline part done with the fake model; the real-model comparison needs Q8) Offline evaluation with the fake model: the run with nothing stored equals task 0.6; a run with a forced preference exercises the mechanics; record both and state that the real-model effect was not measured. If the owner authorises Q8, run the free-tier comparison on fictitious data with the criterion of design P10.5 and record it
+- [x] 3.4 (split on 2026-12-04; only the offline part is checked, see `reports/2026-12-04-closure-assessment.md`) Offline evaluation with the fake model: the run with nothing stored equals task 0.6; runs with a forced preference exercise the mechanics (repeated on the merged code `ebb11d0`: three runs identical to the run before the feature, no problems). The fake model ignores its prompt, so the real-model effect was **not measured**. The comparison with a real model on fictitious data with the criterion of design P10.5 is **not part of this change**: it moved to `student-preferences-real-model-evaluation`
 
 ## 4. Review and Update Existing Unit Tests, Pull Request 1 (MANDATORY)
 
@@ -68,6 +68,7 @@ model is never called. The owner's decisions of 2026-12-02 are in `design.md` an
 
 ## Workflow follow-up
 
+- The real-model comparison (decision Q8, TD-087 (d)) is planned in the change `student-preferences-real-model-evaluation` and needs the owner's decisions E1 to E5 before any real call.
 - Applying `0011` and the grants to any persistent database needs its own authorisation and a verified backup.
 - Real students stay blocked by the R-D10 opinion, TD-003, TD-063 and TD-064; this change does not lift them.
 - `personalised-study-support` (use of the profile in suggestions) is a separate change and needs its own exploration.

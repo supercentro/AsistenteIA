@@ -8,11 +8,15 @@
 ## MODIFIED Requirements
 
 ### Requirement: The actions are distinct and explained
-The page SHALL present deleting conversations (students), withdrawing consent (when consent is recorded), deleting the account and deleting explanation preferences (students; offered whether or not the interface switch is on, decision Q11) as separate actions, each with its own confirmation that states what is removed and what is kept. The account deletion text SHALL say that it cannot be undone and that backups and technical records are not erased by it, and its confirmation SHALL ask for the current password.
+The page SHALL present deleting conversations (students), withdrawing consent (when consent is recorded), deleting the account and deleting explanation preferences (students) as separate actions, each with its own confirmation that states what is removed and what is kept. The account deletion text SHALL say that it cannot be undone and that backups and technical records are not erased by it, and its confirmation SHALL ask for the current password.
 
 #### Scenario: Cancel
 - **WHEN** the person cancels a confirmation
 - **THEN** no request is made
+
+#### Scenario: Preferences deletion with the interface switch off (decision Q11)
+- **WHEN** a student opens the page, whether the interface switch is on or off
+- **THEN** the deletion of explanation preferences is offered as a separate action with its own confirmation
 
 #### Scenario: Withdraw
 - **WHEN** a student confirms the withdrawal

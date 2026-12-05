@@ -67,6 +67,10 @@ Sources: `openspec/changes/archive/2026-10-27-project-scaffold/` and `.../2026-1
 | L49 | A contract word ("citation of a chunk used") was implemented as a looser behaviour (every retrieved chunk) and stayed unnoticed until a whole-PR review | chat-rag-endpoint (review of PR #14) | implemented (selection by marker, tests); the share of answers without markers is TD-062 |
 | L58 | A measurement script must prove it measured the intended input | learning-difficulty-signals | applied |
 | L59 | Moving work to fix one cost needs the worst case of every input the new step reads | learning-difficulty-signals | implemented |
+| L63 | A guard against a double activation must not read state that only changes on the next render | student-learning-profile (PR 2) | implemented |
+| L64 | A text that sends the user to a screen must hold in every configuration where it is shown | student-learning-profile (PR 2) | implemented |
+| L65 | Role-bound and ordinary integration suites must not share one database cluster | student-learning-profile (PR 1) | accepted |
+| L66 | An evaluation with a fake model proves the mechanics, not the effect, and the report must say so | student-learning-profile | implemented |
 
 ## Lessons
 
@@ -609,3 +613,31 @@ Sources: `openspec/changes/archive/2026-10-27-project-scaffold/` and `.../2026-1
 - **Preventive measure:** before composing separate reads, list every write that can happen between them and what each changes in both responses; compare those values and write down what stays undetected. Give paired fixtures the invariants the backend guarantees. A "with or without" clause of a specification needs a test of the "without" case.
 - **Status:** implemented in `teacher-pedagogical-recommendations` (design D4; the shared fixtures of the other views are unchanged).
 - **Evidence:** `openspec/changes/archive/2026-11-30-teacher-pedagogical-recommendations/reports/2026-11-30-step-8-adversarial-review.md`.
+
+### L63. A guard against a double activation must not read state that only changes on the next render
+
+- **What happened:** the save, remove and delete-all actions of the preferences screens ignored a second activation by reading `isPending` from the render. Two activations before the next render sent two requests. The first CI run of Pull Request #50 failed in `frontend` on the test that fired two clicks in one `act`. It was a real defect, not a flaky test.
+- **Preventive measure:** make the guard synchronous (a `useRef` flag set before the request and cleared in `onSettled`), and write the test so that no render happens between the two activations. Add a mutation check that removes the guard.
+- **Status:** implemented (commit `c708b63`; mutation checks 15 and 16 of the frontend run detect its removal).
+- **Evidence:** `openspec/changes/student-learning-profile/reports/2026-12-03-pr2-frontend-implementation.md` (section on the first CI run), `frontend/src/components/PreferencesPanel.tsx`, `frontend/src/components/PreferencesSection.tsx`, `frontend/src/pages/AccountPreferences.test.tsx`, `frontend/src/pages/ChatPreferences.test.tsx`.
+
+### L64. A text that sends the user to a screen must hold in every configuration where it is shown
+
+- **What happened:** with the interface switch off, the account page still offers to delete all preferences (decision Q11), and its message after an unknown outcome told the student to read the preferences of each subject, a panel that does not exist in that configuration. The independent review classified it as a Major.
+- **Preventive measure:** when an action stays available in a configuration where its neighbours are hidden, list what each of its messages refers to and check that it exists there; add a test for the configuration with the switch off.
+- **Status:** implemented (the message now says that repeating the action has no other effect; test added).
+- **Evidence:** `openspec/changes/student-learning-profile/reports/2026-12-03-pr2-frontend-implementation.md` (review table, finding 2), `frontend/src/lib/strings.es.ts`, `frontend/src/pages/AccountPreferences.test.tsx`.
+
+### L65. Role-bound and ordinary integration suites must not share one database cluster
+
+- **What happened:** the first complete integration run of Pull Request #49 put the role-bound tests and the ordinary suite on one disposable cluster. The role-bound fixtures drop every `tstdb_*_test` database of the cluster, so the run broke (49 failed and 1254 errors in the first attempt). It was repeated with the marker split that CI uses, on separate clusters. A new cluster also needs its test database and the `vector` extension created first.
+- **Preventive measure:** run the suites sequentially and with the marker split of CI, one cluster each; do not read a mixed run as evidence about the code.
+- **Status:** accepted (documented behaviour of the fixtures; no code change was made).
+- **Evidence:** `openspec/changes/student-learning-profile/reports/2026-12-03-step-1-6-backend-implementation.md` (note after the results table).
+
+### L66. An evaluation with a fake model proves the mechanics, not the effect, and the report must say so
+
+- **What happened:** the offline comparison of the explanation preferences gave identical rows with nothing stored and with each forced preference. That proves that the preference reaches the read phase and that retrieval, attribution and isolation do not change. The fake model ignores its prompt, so it says nothing about how a real model answers, which is the point of decision Q8.
+- **Preventive measure:** state in the report what the run proves and what it does not, keep the real-model comparison as its own open task or change with an owner-approved criterion, and do not build a simulated model that obeys the prompt: it would only test the simulation.
+- **Status:** implemented (task 3.4 split on 2026-12-04; the comparison is planned in `student-preferences-real-model-evaluation`; TD-087 (d) stays open).
+- **Evidence:** `openspec/changes/student-learning-profile/reports/2026-12-04-closure-assessment.md`, `openspec/changes/student-learning-profile/reports/2026-12-03-step-1-6-backend-implementation.md` (offline evaluation section).
