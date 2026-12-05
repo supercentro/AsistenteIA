@@ -6,6 +6,7 @@ evidence, so that judging is a deterministic substring check and does not depend
 boundaries or on a model.
 """
 
+import hashlib
 import json
 import re
 from collections.abc import Sequence
@@ -193,3 +194,18 @@ def select_cases(golden: GoldenSet, ids: Sequence[str]) -> GoldenSet:
     if missing:
         raise GoldenSetError(f"unknown case ids: {', '.join(missing)}")
     return replace(golden, cases=[by_id[case_id] for case_id in ids])
+
+
+def golden_set_digest(root: Path) -> str:
+    """SHA-256 over the version, the cases and every corpus file (names and bytes, sorted).
+
+    It identifies the exact content a run used, so that two runs are compared only when it is the
+    same; it is a fingerprint, not a secret.
+    """
+    digest = hashlib.sha256()
+    files = [root / "VERSION", root / "cases.json"]
+    files += sorted(path for path in (root / "corpus").glob("*/*") if path.is_file())
+    for path in files:
+        digest.update(path.relative_to(root).as_posix().encode("utf-8") + b"\0")
+        digest.update(path.read_bytes() + b"\0")
+    return digest.hexdigest()

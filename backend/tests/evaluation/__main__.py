@@ -198,8 +198,13 @@ def main(argv: Sequence[str] | None = None, environ: Mapping[str, str] | None = 
     try:
         require_real_model_permission(llm=args.llm, allow_real_llm=args.allow_real_llm)
         require_cap_within_ceiling(args.max_calls)
-        if args.force_preference and args.llm == "gemini":
-            raise HarnessRefusedError("--force-preference is for the fake model only")
+        if args.force_preference and args.llm == "gemini" and args.mode != "answers":
+            # With the real model a forced preference only makes sense where the model answers;
+            # the ledger and the allow flag are still required below and above.
+            raise HarnessRefusedError(
+                "--force-preference with the real model needs the answers mode"
+            )
+        _forced(args.force_preference)  # a value outside the closed choices is refused first
         if args.llm == "gemini" and args.mode == "answers":
             if args.ledger is None:
                 raise HarnessRefusedError("--ledger is required with --llm gemini")
