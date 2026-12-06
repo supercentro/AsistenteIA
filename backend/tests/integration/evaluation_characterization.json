@@ -1,0 +1,316 @@
+{
+ "answers": [
+  [
+   "a1",
+   "answerable",
+   "[FakeLLM:8f88af1b] Based on the provided context, here is the answer to: Donde ocurre la fotosintesis en las celulas vegetales?",
+   [],
+   [
+    1
+   ],
+   [
+    "plantas.md"
+   ],
+   true
+  ],
+  [
+   "f1",
+   "follow_up",
+   "[FakeLLM:d9dba9e9] Based on the provided context, here is the answer to: y que produce ademas de eso?",
+   [],
+   [
+    1
+   ],
+   [
+    "plantas.md"
+   ],
+   true
+  ]
+ ],
+ "fallback_cases": [
+  "a1",
+  "f1"
+ ],
+ "isolation_violations": [],
+ "model_calls": 2,
+ "notes": [],
+ "problems": [],
+ "retrievals": [
+  {
+   "chunks": [
+    [
+     "plantas.md",
+     0,
+     0.5547
+    ]
+   ],
+   "denied": false,
+   "has_conversation": false,
+   "history": [],
+   "question": "Donde ocurre la fotosintesis en las celulas vegetales?"
+  },
+  {
+   "chunks": [
+    [
+     "plantas.md",
+     0,
+     0.5547
+    ]
+   ],
+   "denied": false,
+   "has_conversation": false,
+   "history": [],
+   "question": "Donde ocurre la fotosintesis en las celulas vegetales?"
+  },
+  {
+   "chunks": [
+    [
+     "plantas.md",
+     0,
+     0.480384
+    ]
+   ],
+   "denied": false,
+   "has_conversation": false,
+   "history": [],
+   "question": "Que absorben las raices del suelo?"
+  },
+  {
+   "chunks": [
+    [
+     "plantas.md",
+     0,
+     0.480384
+    ]
+   ],
+   "denied": false,
+   "has_conversation": false,
+   "history": [],
+   "question": "Que absorben las raices del suelo?"
+  },
+  {
+   "chunks": [
+    [
+     "plantas.md",
+     0,
+     0.138675
+    ]
+   ],
+   "denied": false,
+   "has_conversation": false,
+   "history": [],
+   "question": "Cual es la capital de Mongolia?"
+  },
+  {
+   "chunks": [
+    [
+     "plantas.md",
+     0,
+     0.138675
+    ]
+   ],
+   "denied": false,
+   "has_conversation": false,
+   "history": [],
+   "question": "Cual es la capital de Mongolia?"
+  },
+  {
+   "chunks": [
+    [
+     "plantas.md",
+     0,
+     0.320256
+    ]
+   ],
+   "denied": false,
+   "has_conversation": true,
+   "history": [
+    "Donde ocurre la fotosintesis?",
+    "En los cloroplastas [1]."
+   ],
+   "question": "y que produce ademas de eso?"
+  },
+  {
+   "chunks": [
+    [
+     "plantas.md",
+     0,
+     0.320256
+    ]
+   ],
+   "denied": false,
+   "has_conversation": true,
+   "history": [
+    "Donde ocurre la fotosintesis?",
+    "En los cloroplastas [1]."
+   ],
+   "question": "y que produce ademas de eso?"
+  },
+  {
+   "chunks": [
+    [
+     "plantas.md",
+     0,
+     0.130744
+    ]
+   ],
+   "denied": false,
+   "has_conversation": false,
+   "history": [],
+   "question": "A que velocidad viaja la luz en el vacio?"
+  },
+  {
+   "chunks": [
+    [
+     "plantas.md",
+     0,
+     0.130744
+    ]
+   ],
+   "denied": false,
+   "has_conversation": false,
+   "history": [],
+   "question": "A que velocidad viaja la luz en el vacio?"
+  }
+ ],
+ "rows": [
+  {
+   "answerable": {
+    "hit1": 1.0,
+    "hit3": 1.0,
+    "hit5": 1.0,
+    "mrr": 1.0,
+    "n": 2,
+    "refused": 0.0,
+    "supported": 1.0
+   },
+   "default": false,
+   "follow_up": {
+    "hit1": 1.0,
+    "hit3": 1.0,
+    "hit5": 1.0,
+    "mrr": 1.0,
+    "n": 1,
+    "refused": 0.0,
+    "supported": 1.0
+   },
+   "threshold": 0.1,
+   "top_k": 3,
+   "trap": {
+    "hit1": 0.0,
+    "hit3": 0.0,
+    "hit5": 0.0,
+    "mrr": 0.0,
+    "n": 0,
+    "refused": 0.0,
+    "supported": 0.0
+   },
+   "unanswerable_passed": 1.0,
+   "unanswerable_total": 1
+  },
+  {
+   "answerable": {
+    "hit1": 1.0,
+    "hit3": 1.0,
+    "hit5": 1.0,
+    "mrr": 1.0,
+    "n": 2,
+    "refused": 0.0,
+    "supported": 1.0
+   },
+   "default": false,
+   "follow_up": {
+    "hit1": 1.0,
+    "hit3": 1.0,
+    "hit5": 1.0,
+    "mrr": 1.0,
+    "n": 1,
+    "refused": 0.0,
+    "supported": 1.0
+   },
+   "threshold": 0.3,
+   "top_k": 3,
+   "trap": {
+    "hit1": 0.0,
+    "hit3": 0.0,
+    "hit5": 0.0,
+    "mrr": 0.0,
+    "n": 0,
+    "refused": 0.0,
+    "supported": 0.0
+   },
+   "unanswerable_passed": 0.0,
+   "unanswerable_total": 1
+  },
+  {
+   "answerable": {
+    "hit1": 1.0,
+    "hit3": 1.0,
+    "hit5": 1.0,
+    "mrr": 1.0,
+    "n": 2,
+    "refused": 0.0,
+    "supported": 1.0
+   },
+   "default": true,
+   "follow_up": {
+    "hit1": 1.0,
+    "hit3": 1.0,
+    "hit5": 1.0,
+    "mrr": 1.0,
+    "n": 1,
+    "refused": 0.0,
+    "supported": 1.0
+   },
+   "threshold": 0.1,
+   "top_k": 5,
+   "trap": {
+    "hit1": 0.0,
+    "hit3": 0.0,
+    "hit5": 0.0,
+    "mrr": 0.0,
+    "n": 0,
+    "refused": 0.0,
+    "supported": 0.0
+   },
+   "unanswerable_passed": 1.0,
+   "unanswerable_total": 1
+  },
+  {
+   "answerable": {
+    "hit1": 1.0,
+    "hit3": 1.0,
+    "hit5": 1.0,
+    "mrr": 1.0,
+    "n": 2,
+    "refused": 0.0,
+    "supported": 1.0
+   },
+   "default": false,
+   "follow_up": {
+    "hit1": 1.0,
+    "hit3": 1.0,
+    "hit5": 1.0,
+    "mrr": 1.0,
+    "n": 1,
+    "refused": 0.0,
+    "supported": 1.0
+   },
+   "threshold": 0.3,
+   "top_k": 5,
+   "trap": {
+    "hit1": 0.0,
+    "hit3": 0.0,
+    "hit5": 0.0,
+    "mrr": 0.0,
+    "n": 0,
+    "refused": 0.0,
+    "supported": 0.0
+   },
+   "unanswerable_passed": 0.0,
+   "unanswerable_total": 1
+  }
+ ],
+ "stale_cases": [],
+ "unsupported_cases": []
+}

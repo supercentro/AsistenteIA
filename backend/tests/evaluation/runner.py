@@ -209,6 +209,113 @@ def _cleanup(url: str, created: _Created) -> list[str]:
     return [f"cleanup left {len(failures)} synthetic rows behind"] if failures else []
 
 
+@dataclass
+class Fixture:
+    """The synthetic world a run asks its questions in: what `build_fixture` created."""
+
+    golden: GoldenSet
+    factory: Callable[[], Session]
+    subject_ids: dict[str, uuid.UUID]
+    students: dict[str, uuid.UUID]
+    outsider: uuid.UUID
+    conversation_of: dict[str, uuid.UUID]
+    chunk_texts: dict[str, list[str]]
+
+
+def build_fixture(
+    url: str,
+    golden: GoldenSet,
+    embedder: Embedder,
+    forced_preference: tuple[tuple[str, str], ...],
+    created: _Created,
+    factory: Callable[[], Session],
+) -> Fixture:
+    """Create the synthetic teacher, subjects, students, consent, enrolments, documents and history.
+
+    Everything it creates is recorded in `created`, the only rows a run ever deletes. Extracted
+    unchanged from `_measure` so that the offline review of cited sources (change
+    `source-attribution-offline-evaluation`) rebuilds the retrieved blocks of a run with the same
+    code that produced it.
+    """
+    run_id = uuid.uuid4().hex[:8]
+
+    teacher = insert_user(url, f"eval-teacher-{run_id}@example.com", "teacher")
+    created.users.append(teacher)
+    subject_ids: dict[str, uuid.UUID] = {}
+    students: dict[str, uuid.UUID] = {}
+    for slug in golden.subjects:
+        subject = insert_subject(url, teacher, f"eval-{slug}-{run_id}")
+        created.subjects.append(subject)
+        subject_ids[slug] = subject
+        students[slug] = _make_student(url, f"eval-student-{slug}-{run_id}", created)
+        insert_enrollment(url, subject, students[slug])
+        if forced_preference:
+            columns = [column for column, _ in forced_preference]
+            _sql(
+                url,
+                "INSERT INTO student_subject_preferences (student_id, subject_id, "  # noqa: S608
+                + ", ".join(columns)
+                + ") VALUES (:student, :subject, "
+                + ", ".join(f":v{index}" for index in range(len(columns)))
+                + ")",
+                student=students[slug],
+                subject=subject,
+                **{f"v{index}": value for index, (_, value) in enumerate(forced_preference)},
+            )
+    outsider = _make_student(url, f"eval-outsider-{run_id}", created)
+    chunk_texts: dict[str, list[str]] = {}
+    for document in golden.documents:
+        chunk_texts[document.filename] = _ingest(
+            url, subject_ids[document.subject], document, embedder
+        )
+
+    conversation_of: dict[str, uuid.UUID] = {}
+    with factory() as session:
+        for case in golden.cases:
+            if case.history:
+                conversation_of[case.id] = _store_history(
+                    session, students[case.subject], subject_ids[case.subject], case
+                )
+    return Fixture(
+        golden=golden,
+        factory=factory,
+        subject_ids=subject_ids,
+        students=students,
+        outsider=outsider,
+        conversation_of=conversation_of,
+        chunk_texts=chunk_texts,
+    )
+
+
+def prepare_case(
+    fixture: Fixture,
+    case: Case,
+    configured: Settings,
+    embedder: Embedder,
+    llm: "_CountingLLM | LLMService",
+) -> RetrievedContext | None:
+    """The read phase of the production chat service for one case; None when it is denied."""
+    golden = fixture.golden
+    if case.student == "not_enrolled":
+        student = fixture.outsider
+    elif case.student == "enrolled_elsewhere":
+        other = next((slug for slug in golden.subjects if slug != case.subject), None)
+        student = fixture.students[other] if other is not None else fixture.outsider
+    else:
+        student = fixture.students[case.subject]
+    with fixture.factory() as session:
+        service = build_rag_service(db=session, settings=configured, embedder=embedder, llm=llm)
+        try:
+            return service.prepare(
+                student_id=student,
+                subject_id=fixture.subject_ids[case.subject],
+                message=case.question,
+                conversation_id=fixture.conversation_of.get(case.id),
+            )
+        except ForbiddenError:
+            return None
+
+
 def answer_record(
     case: Case, answer: str, result: Attribution, chunks: Sequence[ScoredChunk]
 ) -> AnswerRecord:
@@ -284,47 +391,8 @@ def _measure(
     announce: Callable[[str], None] | None,
 ) -> Report:
     factory: Callable[[], Session] = create_session_factory(engine)
-    run_id = uuid.uuid4().hex[:8]
-
-    teacher = insert_user(url, f"eval-teacher-{run_id}@example.com", "teacher")
-    created.users.append(teacher)
-    subject_ids: dict[str, uuid.UUID] = {}
-    students: dict[str, uuid.UUID] = {}
-    for slug in golden.subjects:
-        subject = insert_subject(url, teacher, f"eval-{slug}-{run_id}")
-        created.subjects.append(subject)
-        subject_ids[slug] = subject
-        students[slug] = _make_student(url, f"eval-student-{slug}-{run_id}", created)
-        insert_enrollment(url, subject, students[slug])
-        if options.forced_preference:
-            columns = [column for column, _ in options.forced_preference]
-            _sql(
-                url,
-                "INSERT INTO student_subject_preferences (student_id, subject_id, "  # noqa: S608
-                + ", ".join(columns)
-                + ") VALUES (:student, :subject, "
-                + ", ".join(f":v{index}" for index in range(len(columns)))
-                + ")",
-                student=students[slug],
-                subject=subject,
-                **{
-                    f"v{index}": value for index, (_, value) in enumerate(options.forced_preference)
-                },
-            )
-    outsider = _make_student(url, f"eval-outsider-{run_id}", created)
-    chunk_texts: dict[str, list[str]] = {}
-    for document in golden.documents:
-        chunk_texts[document.filename] = _ingest(
-            url, subject_ids[document.subject], document, embedder
-        )
-
-    conversation_of: dict[str, uuid.UUID] = {}
-    with factory() as session:
-        for case in golden.cases:
-            if case.history:
-                conversation_of[case.id] = _store_history(
-                    session, students[case.subject], subject_ids[case.subject], case
-                )
+    fixture = build_fixture(url, golden, embedder, options.forced_preference, created, factory)
+    chunk_texts = fixture.chunk_texts
 
     top_ks = sorted(set(options.top_ks) | {options.default_top_k})
     thresholds = sorted(set(options.thresholds) | {options.default_threshold})
@@ -339,26 +407,7 @@ def _measure(
     created.llm = counting
 
     def prepare(case: Case, configured: Settings) -> RetrievedContext | None:
-        if case.student == "not_enrolled":
-            student = outsider
-        elif case.student == "enrolled_elsewhere":
-            other = next((slug for slug in golden.subjects if slug != case.subject), None)
-            student = students[other] if other is not None else outsider
-        else:
-            student = students[case.subject]
-        with factory() as session:
-            service = build_rag_service(
-                db=session, settings=configured, embedder=embedder, llm=counting
-            )
-            try:
-                return service.prepare(
-                    student_id=student,
-                    subject_id=subject_ids[case.subject],
-                    message=case.question,
-                    conversation_id=conversation_of.get(case.id),
-                )
-            except ForbiddenError:
-                return None
+        return prepare_case(fixture, case, configured, embedder, counting)
 
     problems: list[str] = []
     for case in golden.cases:
