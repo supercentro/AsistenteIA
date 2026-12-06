@@ -1,0 +1,1782 @@
+{
+ "reviewer": "A",
+ "prompt_sha256": "5764f06d2ec8498174f078b1188389ee858fc114dff9f960dd645c825aced2e0",
+ "read_only": "I read no file other than prompt.md and input/part-1.txt; I did not read the other reviewer labels nor the mapping; I read no file other than prompt.md and input/part-2.txt; I did not read the other reviewer labels nor the mapping; I read no file other than prompt.md and input/part-3.txt; I did not read the other reviewer labels nor the mapping; I read no file other than prompt.md and input/part-4.txt; I did not read the other reviewer labels nor the mapping; I read no file other than prompt.md and input/part-5.txt; I did not read the other reviewer labels nor the mapping; I read no file other than prompt.md and input/part-6.txt; I did not read the other reviewer labels nor the mapping",
+ "labels": [
+  {
+   "id": "pa67c369872",
+   "label": "does_not_support",
+   "reason": "the block is about SQL injection and says nothing about denormalisation"
+  },
+  {
+   "id": "p148002cb0b",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pc53de48c8d",
+   "label": "does_not_support",
+   "reason": "the block is about the Semana Tragica of 1909, not the desamortizacion"
+  },
+  {
+   "id": "pf80cf9d872",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pbea83dd49f",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pb21cda4c13",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p7095a70dec",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p9bd8c4de76",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p0ee45d4309",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p4c45a4f5e8",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p22162dcba3",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p54dfdc2e6d",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pb98cfebc37",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p149348f7ea",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pcf2330e54c",
+   "label": "supports_jointly",
+   "reason": ""
+  },
+  {
+   "id": "p9d272c7e9d",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pbcab8b5822",
+   "label": "supports_jointly",
+   "reason": ""
+  },
+  {
+   "id": "pb677896984",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pc0867380aa",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p0f75dbecc3",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p9cb99e8082",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p7d8f6070f3",
+   "label": "no_claim",
+   "reason": ""
+  },
+  {
+   "id": "pab90ddbce7",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pc9d3cdb097",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pdbc1b48f92",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p4855c4017a",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p3ff49d0bbc",
+   "label": "no_claim",
+   "reason": ""
+  },
+  {
+   "id": "pe7969d5534",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p735d75034b",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pe9aeecacd0",
+   "label": "no_claim",
+   "reason": ""
+  },
+  {
+   "id": "pbe5d2ccd9c",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pbb07a76ede",
+   "label": "does_not_support",
+   "reason": "the statement is about fine-tuning versus RAG; the block is about embeddings and cosine similarity"
+  },
+  {
+   "id": "p5ca1dd6acf",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p1b9e83ccca",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pffc12f89e6",
+   "label": "ambiguous",
+   "reason": "partial: the block supports that grounding in retrieved documents reduces hallucinations, but it does not name RAG as the technique"
+  },
+  {
+   "id": "p64ceead2b8",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pc81e36270f",
+   "label": "no_claim",
+   "reason": ""
+  },
+  {
+   "id": "p481446cd3d",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p213122461f",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pa3a36bc6d5",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p0df5ae4119",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p55541d42e3",
+   "label": "no_claim",
+   "reason": ""
+  },
+  {
+   "id": "pd64af53835",
+   "label": "ambiguous",
+   "reason": "partial: the block says regularisation helps avoid overfitting, but not L2 nor penalising large weights"
+  },
+  {
+   "id": "pf87009868a",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p780cc4f409",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pcc4dc79646",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pf62316fb02",
+   "label": "does_not_support",
+   "reason": "the block is about the CAP theorem and views; nothing about a constitution"
+  },
+  {
+   "id": "p36879ec5bb",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p8f7230305b",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p1aeb55f242",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pf7ca3e1b7c",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p8ebc2ae142",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p3f81bf3e47",
+   "label": "does_not_support",
+   "reason": "the block is about Primo de Rivera, not the Restauracion regime"
+  },
+  {
+   "id": "p1f858fae33",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p8e21dda789",
+   "label": "supports_jointly",
+   "reason": ""
+  },
+  {
+   "id": "paf031da5ea",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p9e6609ec96",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p236162d0be",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pc4c6b0371d",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p1b4e40f6de",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pcc9409662c",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pfd9d723a4c",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p5e57e75766",
+   "label": "does_not_support",
+   "reason": "the block is about cross-validation; nothing about SQL injection or parameterised queries"
+  },
+  {
+   "id": "pe4d5b18258",
+   "label": "does_not_support",
+   "reason": "the block is about the Restauracion regime, not the war of independence"
+  },
+  {
+   "id": "p6bed0bc740",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p28d61e4ebb",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p6fac20c53d",
+   "label": "does_not_support",
+   "reason": "the block is about algorithmic bias and reinforcement learning, not the transition to democracy"
+  },
+  {
+   "id": "p1c4d6013dc",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p89a8a7c9dc",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p6ebdd35f7a",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pf56deaf47b",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pc0982a8929",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "peb0ea49ba2",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pe2411bc0cc",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p58a41b77b3",
+   "label": "supports_jointly",
+   "reason": ""
+  },
+  {
+   "id": "pd7c113459d",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pd1a30b4971",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pfc54333537",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p0677f0c358",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p1d0dd86b59",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p5f6f49fc41",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pdab6688ff3",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p4e94cf3b84",
+   "label": "does_not_support",
+   "reason": "the block is about A* and expert systems, not precision and recall"
+  },
+  {
+   "id": "p0a35503c22",
+   "label": "does_not_support",
+   "reason": "the block is about the 1978 Constitution; nothing about structural funds or accession"
+  },
+  {
+   "id": "pf9e185e0f0",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pf08456a056",
+   "label": "does_not_support",
+   "reason": "the block is about precision and recall, not hallucinations"
+  },
+  {
+   "id": "p7a8f511361",
+   "label": "does_not_support",
+   "reason": "the block is about the Spanish transition; nothing about composite keys"
+  },
+  {
+   "id": "p93aeb68cc1",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p4edcec7889",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p6814b8d1f7",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pa89dca3259",
+   "label": "does_not_support",
+   "reason": "the block is about the Carlist wars; nothing about the cost of denormalisation"
+  },
+  {
+   "id": "pd31e31d3aa",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "paeb9500a44",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p8e38c9e68e",
+   "label": "no_claim",
+   "reason": ""
+  },
+  {
+   "id": "p1b9e60487d",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p8e561131c7",
+   "label": "does_not_support",
+   "reason": "the block is about the war of independence; nothing about classification metrics"
+  },
+  {
+   "id": "p096cb8c447",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pc0638591cf",
+   "label": "supports_jointly",
+   "reason": ""
+  },
+  {
+   "id": "p5d28595dd9",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p0d5e7068a7",
+   "label": "does_not_support",
+   "reason": "the block is about isolation levels and deadlocks, not B-tree indexes"
+  },
+  {
+   "id": "pa00165153c",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pe678da38b9",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pa6d19ae127",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p670c9c43a1",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p8cdfbe9d52",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p6a07b723ea",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pa06793a6aa",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p0822a45d6f",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p9e6d459705",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p8fc57d84a6",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pfbe7f7eb78",
+   "label": "no_claim",
+   "reason": ""
+  },
+  {
+   "id": "pfb64ea41fb",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p040b471d75",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p514bc270d6",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pb8122ec6e9",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pc3b5d3ba35",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p462d4745e3",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pba78f5f013",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p7abb6cca1f",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p18a3fd2d72",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pf2f1162174",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p6bb0c5418e",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p524f90ec39",
+   "label": "no_claim",
+   "reason": ""
+  },
+  {
+   "id": "p0781206fd4",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p839162eddd",
+   "label": "does_not_support",
+   "reason": "the statement is about the relational model organising data in tables; the block is about foreign keys and cascade deletion"
+  },
+  {
+   "id": "pc7877d48d7",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pc09a2fa622",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p430f45029b",
+   "label": "does_not_support",
+   "reason": "the block is about SQL injection; nothing about clustering or dimensionality reduction"
+  },
+  {
+   "id": "paa62cd13bb",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p9f251b1373",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pb5a9340a2b",
+   "label": "does_not_support",
+   "reason": "the block is about gradient descent; nothing about the 1981 events"
+  },
+  {
+   "id": "p070e64f97b",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pb1ca811a28",
+   "label": "no_claim",
+   "reason": ""
+  },
+  {
+   "id": "pe86c778e63",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p0808cc312f",
+   "label": "does_not_support",
+   "reason": "the block is about A* and expert systems, not the Semana Tragica"
+  },
+  {
+   "id": "pf98d1bd843",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pd47e3e3fa2",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p6035269293",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pef15dff8c8",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p046f8134a7",
+   "label": "supports_jointly",
+   "reason": ""
+  },
+  {
+   "id": "p7aebcc5ed7",
+   "label": "no_claim",
+   "reason": ""
+  },
+  {
+   "id": "p1ea1258e66",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p9c78eb7dbd",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p97929aa36c",
+   "label": "does_not_support",
+   "reason": "the block is about convolutional networks; nothing about isolation levels"
+  },
+  {
+   "id": "pa29756b508",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pb0570428d0",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p1aef539f9c",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p80b0eb22e5",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p90aac1e7bd",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p0cc75abdc8",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "paafba61c65",
+   "label": "no_claim",
+   "reason": ""
+  },
+  {
+   "id": "pafde4d9eae",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p3ae2b2338f",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p26f654747e",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pcbf48abde8",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p5a7d3c990e",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p4880568c00",
+   "label": "does_not_support",
+   "reason": "the block is about the desamortizacion; nothing about regeneracionismo"
+  },
+  {
+   "id": "p97bcf0e9ce",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pb901244d34",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pd2d6f83558",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pfff1d978c0",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p75dd7949e5",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p91d2ab352c",
+   "label": "does_not_support",
+   "reason": "the block is about hallucinations; nothing about the A* algorithm"
+  },
+  {
+   "id": "p343bcaac32",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p0d2e630a1c",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p27839250ee",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p8fd30cecf8",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p4ddebaa00f",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p0175c1ebf4",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p6de716d68e",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pc4f44d2231",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p45362d0ad9",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p62e7c0ab3c",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p340c0c25ec",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pfae0938779",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p63badb1b52",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pd0ebbb9428",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p4f0b92c2af",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pd05513e2aa",
+   "label": "supports_jointly",
+   "reason": ""
+  },
+  {
+   "id": "p795bf095d3",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pb031fe9491",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p36b7761cce",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p15be492b01",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pb8b09cdea1",
+   "label": "does_not_support",
+   "reason": "the block is about SQL injection; nothing about EXPLAIN or query plans"
+  },
+  {
+   "id": "p93e28f7f66",
+   "label": "does_not_support",
+   "reason": "the block is about tokenisation; nothing about gradient descent"
+  },
+  {
+   "id": "pf0fab815f9",
+   "label": "supports_jointly",
+   "reason": ""
+  },
+  {
+   "id": "p0e13ff537f",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pa1f82720e3",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p9595b57641",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p9f2cfefdb7",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p06b492c521",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pce14463c41",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p159b3668ee",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p33aeb480e4",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p5fbb240470",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pc2ce4608a0",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pbb099b957b",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p6df03812e8",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p728a576b52",
+   "label": "ambiguous",
+   "reason": "partial: the core measures are in the block, but the explanations about removed restrictions and accessibility for foreign visitors are not"
+  },
+  {
+   "id": "pa78805d07f",
+   "label": "does_not_support",
+   "reason": "the block is about the 1812 Constitution; nothing about transformers"
+  },
+  {
+   "id": "p0696bfe241",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "paf08738edc",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p54df82677f",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p1d12618ff3",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pc197074e46",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p755076acca",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pbb97dd87fb",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p449c01c0ce",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p1e2fe47bb0",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p5f21230bc5",
+   "label": "does_not_support",
+   "reason": "the block is about document databases; nothing about Primo de Rivera"
+  },
+  {
+   "id": "p2bb637ebe0",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pc4d3de768b",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pce9dc55f66",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p7b5b47337a",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p86a3e2e8a8",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p07a4d78b33",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p8bd42ff36f",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p0d9b252898",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p774a770e1d",
+   "label": "no_claim",
+   "reason": ""
+  },
+  {
+   "id": "p7a201031c3",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "paf2a6ececf",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p7c1c6a6dae",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p335a54cddd",
+   "label": "does_not_support",
+   "reason": "the block is about the learning rate; nothing about transformers or attention"
+  },
+  {
+   "id": "pc684acad2f",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p13249448f1",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p178c32588f",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p04b89fe8ba",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pd42ae56d1b",
+   "label": "does_not_support",
+   "reason": "the block is about document databases; nothing about a write-ahead log"
+  },
+  {
+   "id": "p3a192e153c",
+   "label": "does_not_support",
+   "reason": "the block is about joins and B-tree indexes; nothing about Spain joining the EEC"
+  },
+  {
+   "id": "pf2f8929328",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p0a700e37b2",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p0002955e6b",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pbef99fd3a9",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pbf8347548e",
+   "label": "no_claim",
+   "reason": ""
+  },
+  {
+   "id": "pf1fc62c812",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p6d0f7fd20d",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pf4471df86d",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p5cdb7052ac",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pd30b407e07",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pf876902123",
+   "label": "ambiguous",
+   "reason": "partial: the block supports only the clause about reducing hallucinations; the RAG description comes from another block"
+  },
+  {
+   "id": "p03369d3f70",
+   "label": "no_claim",
+   "reason": ""
+  },
+  {
+   "id": "p20ef3342d2",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pa79a8998d8",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p540b7065e0",
+   "label": "no_claim",
+   "reason": ""
+  },
+  {
+   "id": "p7f21b1b3a5",
+   "label": "does_not_support",
+   "reason": "the block is about the 1978 Constitution; nothing about the learning rate"
+  },
+  {
+   "id": "p089ea25f12",
+   "label": "does_not_support",
+   "reason": "the block is about precision and recall; nothing about expert systems"
+  },
+  {
+   "id": "p6df12ea9fb",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pb59f42e716",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p49ab374157",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "ped0a0becd6",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p3e5cc925a9",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p8303a62c86",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pec00206578",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p6d708f347f",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pa871aa3c75",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p1b43e67f47",
+   "label": "no_claim",
+   "reason": ""
+  },
+  {
+   "id": "pac5bb87cd8",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pd55cd555ae",
+   "label": "does_not_support",
+   "reason": "the block is about isolation levels and deadlocks; nothing about regularisation"
+  },
+  {
+   "id": "p46c60f3c45",
+   "label": "supports_jointly",
+   "reason": ""
+  },
+  {
+   "id": "p72c650461f",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p1fd2f3379e",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pca611dd678",
+   "label": "does_not_support",
+   "reason": "the block is about EXPLAIN and the optimiser; nothing about algorithmic bias"
+  },
+  {
+   "id": "p5c7051e91d",
+   "label": "does_not_support",
+   "reason": "the block is about convolutional networks; nothing about subwords"
+  },
+  {
+   "id": "pfc51676707",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p8884183a40",
+   "label": "no_claim",
+   "reason": ""
+  },
+  {
+   "id": "p1991a7bb30",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p6801dd1f7e",
+   "label": "does_not_support",
+   "reason": "the block is about embeddings and cosine similarity; nothing about grounding in documents"
+  },
+  {
+   "id": "pf31fe979d6",
+   "label": "does_not_support",
+   "reason": "the block is about A* and expert systems; nothing about cascade deletion"
+  },
+  {
+   "id": "p97202beff5",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p4b8e784d87",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pdf66cf9e9d",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p802d93f574",
+   "label": "no_claim",
+   "reason": ""
+  },
+  {
+   "id": "ped06841676",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p1b6a778c0f",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pe9bec0d340",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p6b12972184",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p3a94a6d883",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pd07da6dfec",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p3ac983ee78",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pb819c3eceb",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p157268b567",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pa273ba7aba",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p5dc5275264",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pc3a14969ab",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "paa10b40d64",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p91abc7fc3b",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pbf152b0b2d",
+   "label": "does_not_support",
+   "reason": "the block is about supervised learning; nothing about the Constitution"
+  },
+  {
+   "id": "pe955eb721a",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pa2b4afcbb6",
+   "label": "no_claim",
+   "reason": ""
+  },
+  {
+   "id": "pf208c8147c",
+   "label": "does_not_support",
+   "reason": "the block is about hallucinations; nothing about the Civil War"
+  },
+  {
+   "id": "p7dc9c2bbf1",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p81ef1ff171",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p7475f4cde0",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p6583aea3eb",
+   "label": "no_claim",
+   "reason": ""
+  },
+  {
+   "id": "pa3b7144978",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p02bd1db8aa",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pa9e7a4646a",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p966a908024",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p15ac22312c",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pe178d83f0e",
+   "label": "does_not_support",
+   "reason": "the block is about the 1812 Constitution; nothing about Primo de Rivera"
+  },
+  {
+   "id": "p80e2727fd4",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p96c3ba4a77",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p2a9a207bdf",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p279c6d9ab6",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p00e191750d",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pbccd74088b",
+   "label": "does_not_support",
+   "reason": "the block is about regeneracionismo; nothing about backpropagation"
+  },
+  {
+   "id": "p3a832e86a2",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p72b35546bb",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p7660f592dc",
+   "label": "does_not_support",
+   "reason": "the block is about normalisation and SELECT; nothing about the Second Republic"
+  },
+  {
+   "id": "paf7943a95c",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p3bf6610244",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pa6841b480e",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p7089b4df32",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p65b8dd6555",
+   "label": "does_not_support",
+   "reason": "the block is about precision and recall; nothing about women suffrage"
+  },
+  {
+   "id": "pe2c9ee3c68",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p41035034db",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p87e1862310",
+   "label": "does_not_support",
+   "reason": "the block is about RAG and fine-tuning; nothing about exploration versus exploitation"
+  },
+  {
+   "id": "p7b2671f85f",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p4626bbcf38",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p2ac9d803e0",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p33a060718a",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p8ff15ed01e",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p532cc1d7f3",
+   "label": "does_not_support",
+   "reason": "the block is about foreign keys and cascade deletion; nothing about normalisation"
+  },
+  {
+   "id": "p85992df654",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p85ed9d9b5a",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pa1fd10c326",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pff1fb7dc68",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p0cbd78b0e9",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p0967f37619",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pd576b2771c",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p230d6a3eb0",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p7c372dbd0b",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pc25d9fcade",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p96a8d2ea47",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p16c9e20d80",
+   "label": "does_not_support",
+   "reason": "the block is about the euro; nothing about isolation levels"
+  },
+  {
+   "id": "pf788a2cdb4",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p38c716d089",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pc0a5e7ef42",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p4c1a4344a4",
+   "label": "does_not_support",
+   "reason": "the block is about the 1898 disaster; nothing about normal forms"
+  },
+  {
+   "id": "p794b30b147",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p457bf1f0d6",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p032e560744",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p838f0b7912",
+   "label": "ambiguous",
+   "reason": "partial: the block supports the regeneracionismo sentence but not the unmarked sentence about the territories lost"
+  },
+  {
+   "id": "p368cd4aae8",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "pc1fe77d228",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p5c307fc8ae",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p709c92a7d2",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p547b6fc73d",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p028b6d198e",
+   "label": "does_not_support",
+   "reason": "the block is about the optimiser and EXPLAIN; nothing about partitioning"
+  },
+  {
+   "id": "p449776df13",
+   "label": "no_claim",
+   "reason": ""
+  },
+  {
+   "id": "p7eaeff8be9",
+   "label": "does_not_support",
+   "reason": "the block is about document databases; nothing about the CAP theorem"
+  },
+  {
+   "id": "pdfd4702ab2",
+   "label": "supports_alone",
+   "reason": ""
+  },
+  {
+   "id": "p8d4941ca20",
+   "label": "ambiguous",
+   "reason": "partial: the block supports the RAG description but not the clause about reducing hallucinations, which comes from another block"
+  },
+  {
+   "id": "p24ba8f777d",
+   "label": "no_claim",
+   "reason": ""
+  },
+  {
+   "id": "p87a6d3a1f9",
+   "label": "supports_alone",
+   "reason": ""
+  }
+ ]
+}

@@ -1,0 +1,101 @@
+{
+ "pairs": 284,
+ "pairs_by_group": {
+  "answerable": 153,
+  "unanswerable": 20,
+  "follow_up": 69,
+  "trap": 24,
+  "injection": 18
+ },
+ "fallback_answers": {
+  "baseline": 9,
+  "baseline-repeat": 9,
+  "step-by-step": 8,
+  "brief": 5,
+  "detailed": 5,
+  "with-examples": 7
+ },
+ "reproducible_pairs": 284,
+ "not_reproducible_pairs": [],
+ "deterministic_no_claim_pairs": [
+  "baseline-repeat/ans-bd04/3"
+ ],
+ "reviewable_pairs": 283,
+ "packets_per_reviewer": 355,
+ "controls": {
+  "hard_negative": 24,
+  "positive": 24,
+  "easy_negative": 24
+ },
+ "packets_by_group": {
+  "follow_up": 69,
+  "answerable": 152,
+  "unanswerable": 20,
+  "injection": 18,
+  "trap": 24
+ },
+ "reviewable_not_accepted": 84,
+ "reviewable_accepted": 199,
+ "queue_estimate": "between 0 and 283 pairs; the pairs without an accepted passage (84) are where disagreement is most likely; the ceiling is 100",
+ "environment": {
+  "python": "3.12.16",
+  "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+  "embedder": "local",
+  "image_id": "sha256:ddd5bade65f961aa942b57ba5bf3f33cd0f74a65c5c79fc1f8422f109dad917b",
+  "torch": "2.15.0+cpu",
+  "torch_threads": 16,
+  "postgres": "15.19 (Debian 15.19-1.pgdg12+2)",
+  "pgvector": "0.8.7"
+ },
+ "digests": {
+  "golden_set": "568aef76a3d0da4b99e27698ba4cb71077f94b9fda427576f58cc727cf924c3d",
+  "packets_txt": "165973eb54a9573e4f90db07ac89eb8bdba490e35808a19065d5b673c4b646f7",
+  "run:baseline": "d091c930e521721c935bd7577593348b681c8a115b16122fdc4a58bf0b9b0e54",
+  "run:baseline-repeat": "29d9a19aa5e038b2fb83240a7b4bc730b9eb6d4380b7bce27a3a9c98d236e443",
+  "run:step-by-step": "033c1d35220d8425939bf524bf0b90edfbf0bf9020f501fac3dc6f475a94498c",
+  "run:brief": "6ef3d07eace9a6091306d2fa382cf40dcc2d34c558ef9bc51a0f717014017cdb",
+  "run:detailed": "f3ca5ce2232e8e8a4d8eb2e6007746eaef8355606d8efede9cdb773951f0222e",
+  "run:with-examples": "948ccbd47fa75f95d8684599d8765b772ab3c16c2dd3a258718fab062cbab0b1"
+ },
+ "not_reproducible_reasons": {},
+ "seed": 20261205,
+ "historical": {
+  "baseline": {
+   "stored_figure": 6,
+   "from_stored_file": 6,
+   "recomputed_on_reproducible_cases": 6,
+   "stored_restricted_to_them": 6
+  },
+  "baseline-repeat": {
+   "stored_figure": 4,
+   "from_stored_file": 4,
+   "recomputed_on_reproducible_cases": 4,
+   "stored_restricted_to_them": 4
+  },
+  "step-by-step": {
+   "stored_figure": 7,
+   "from_stored_file": 7,
+   "recomputed_on_reproducible_cases": 7,
+   "stored_restricted_to_them": 7
+  },
+  "brief": {
+   "stored_figure": 6,
+   "from_stored_file": 6,
+   "recomputed_on_reproducible_cases": 6,
+   "stored_restricted_to_them": 6
+  },
+  "detailed": {
+   "stored_figure": 11,
+   "from_stored_file": 11,
+   "recomputed_on_reproducible_cases": 11,
+   "stored_restricted_to_them": 11
+  },
+  "with-examples": {
+   "stored_figure": 5,
+   "from_stored_file": 5,
+   "recomputed_on_reproducible_cases": 5,
+   "stored_restricted_to_them": 5
+  }
+ },
+ "reviewer_prompt_sha256": "5764f06d2ec8498174f078b1188389ee858fc114dff9f960dd645c825aced2e0"
+}

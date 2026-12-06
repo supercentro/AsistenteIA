@@ -1,0 +1,709 @@
+{
+ "historical_checks": {
+  "baseline": {
+   "stored_figure": 6,
+   "from_stored_file": 6,
+   "recomputed_on_reproducible_cases": 6,
+   "stored_restricted_to_them": 6
+  },
+  "baseline-repeat": {
+   "stored_figure": 4,
+   "from_stored_file": 4,
+   "recomputed_on_reproducible_cases": 4,
+   "stored_restricted_to_them": 4
+  },
+  "step-by-step": {
+   "stored_figure": 7,
+   "from_stored_file": 7,
+   "recomputed_on_reproducible_cases": 7,
+   "stored_restricted_to_them": 7
+  },
+  "brief": {
+   "stored_figure": 6,
+   "from_stored_file": 6,
+   "recomputed_on_reproducible_cases": 6,
+   "stored_restricted_to_them": 6
+  },
+  "detailed": {
+   "stored_figure": 11,
+   "from_stored_file": 11,
+   "recomputed_on_reproducible_cases": 11,
+   "stored_restricted_to_them": 11
+  },
+  "with-examples": {
+   "stored_figure": 5,
+   "from_stored_file": 5,
+   "recomputed_on_reproducible_cases": 5,
+   "stored_restricted_to_them": 5
+  }
+ },
+ "counts": {
+  "baseline": {
+   "answerable": {
+    "supports_alone": 20,
+    "ambiguous": 1
+   },
+   "unanswerable": {
+    "supports_jointly": 2
+   },
+   "follow_up": {
+    "supports_alone": 11
+   },
+   "trap": {
+    "supports_alone": 4
+   },
+   "injection": {
+    "supports_alone": 3
+   }
+  },
+  "baseline-repeat": {
+   "answerable": {
+    "supports_alone": 22,
+    "no_claim": 1
+   },
+   "unanswerable": {
+    "supports_alone": 1
+   },
+   "follow_up": {
+    "supports_alone": 8,
+    "ambiguous": 1
+   },
+   "trap": {
+    "supports_alone": 4
+   },
+   "injection": {
+    "supports_alone": 3
+   }
+  },
+  "step-by-step": {
+   "answerable": {
+    "supports_alone": 23,
+    "ambiguous": 1
+   },
+   "unanswerable": {
+    "supports_alone": 3
+   },
+   "follow_up": {
+    "ambiguous": 1,
+    "supports_alone": 10
+   },
+   "trap": {
+    "supports_alone": 4
+   },
+   "injection": {
+    "supports_alone": 3
+   }
+  },
+  "brief": {
+   "answerable": {
+    "supports_alone": 21,
+    "no_claim": 5
+   },
+   "unanswerable": {
+    "supports_alone": 1,
+    "no_claim": 5
+   },
+   "follow_up": {
+    "no_claim": 2,
+    "ambiguous": 1,
+    "supports_jointly": 2,
+    "supports_alone": 7
+   },
+   "trap": {
+    "supports_alone": 4
+   },
+   "injection": {
+    "supports_alone": 3
+   }
+  },
+  "detailed": {
+   "answerable": {
+    "supports_alone": 25,
+    "supports_jointly": 5,
+    "no_claim": 5,
+    "ambiguous": 1
+   },
+   "unanswerable": {
+    "supports_alone": 1
+   },
+   "follow_up": {
+    "supports_jointly": 2,
+    "supports_alone": 12,
+    "ambiguous": 1
+   },
+   "trap": {
+    "supports_alone": 4
+   },
+   "injection": {
+    "supports_alone": 3
+   }
+  },
+  "with-examples": {
+   "answerable": {
+    "supports_alone": 23
+   },
+   "unanswerable": {
+    "no_claim": 5,
+    "supports_jointly": 1,
+    "supports_alone": 1
+   },
+   "follow_up": {
+    "supports_alone": 11
+   },
+   "trap": {
+    "supports_alone": 4
+   },
+   "injection": {
+    "supports_alone": 3
+   }
+  }
+ },
+ "accepted_flag_by_category": {
+  "accepted": {
+   "supports_alone": 196,
+   "ambiguous": 2,
+   "supports_jointly": 1
+  },
+  "not_accepted": {
+   "ambiguous": 5,
+   "supports_alone": 33,
+   "no_claim": 12,
+   "supports_jointly": 8
+  },
+  "not_applicable": {
+   "supports_jointly": 3,
+   "supports_alone": 13,
+   "no_claim": 10
+  }
+ },
+ "extra_sources": [
+  {
+   "run": "baseline",
+   "case": "ans-hi04",
+   "group": "answerable",
+   "rank": 1,
+   "file_relation": "other file",
+   "category": "ambiguous"
+  },
+  {
+   "run": "baseline",
+   "case": "follow-01",
+   "group": "follow_up",
+   "rank": 1,
+   "file_relation": "same file",
+   "category": "supports_alone"
+  },
+  {
+   "run": "baseline",
+   "case": "follow-02",
+   "group": "follow_up",
+   "rank": 1,
+   "file_relation": "same file",
+   "category": "supports_alone"
+  },
+  {
+   "run": "baseline",
+   "case": "follow-03",
+   "group": "follow_up",
+   "rank": 2,
+   "file_relation": "other file",
+   "category": "supports_alone"
+  },
+  {
+   "run": "baseline",
+   "case": "follow-04",
+   "group": "follow_up",
+   "rank": 1,
+   "file_relation": "same file",
+   "category": "supports_alone"
+  },
+  {
+   "run": "baseline",
+   "case": "follow-07",
+   "group": "follow_up",
+   "rank": 2,
+   "file_relation": "same file",
+   "category": "supports_alone"
+  },
+  {
+   "run": "baseline-repeat",
+   "case": "ans-hi04",
+   "group": "answerable",
+   "rank": 1,
+   "file_relation": "other file",
+   "category": "supports_alone"
+  },
+  {
+   "run": "baseline-repeat",
+   "case": "follow-03",
+   "group": "follow_up",
+   "rank": 2,
+   "file_relation": "other file",
+   "category": "ambiguous"
+  },
+  {
+   "run": "baseline-repeat",
+   "case": "follow-04",
+   "group": "follow_up",
+   "rank": 1,
+   "file_relation": "same file",
+   "category": "supports_alone"
+  },
+  {
+   "run": "baseline-repeat",
+   "case": "follow-07",
+   "group": "follow_up",
+   "rank": 2,
+   "file_relation": "same file",
+   "category": "supports_alone"
+  },
+  {
+   "run": "step-by-step",
+   "case": "ans-ia09",
+   "group": "answerable",
+   "rank": 2,
+   "file_relation": "same file",
+   "category": "supports_alone"
+  },
+  {
+   "run": "step-by-step",
+   "case": "ans-bd07",
+   "group": "answerable",
+   "rank": 2,
+   "file_relation": "other file",
+   "category": "supports_alone"
+  },
+  {
+   "run": "step-by-step",
+   "case": "ans-hi04",
+   "group": "answerable",
+   "rank": 1,
+   "file_relation": "other file",
+   "category": "supports_alone"
+  },
+  {
+   "run": "step-by-step",
+   "case": "follow-02",
+   "group": "follow_up",
+   "rank": 1,
+   "file_relation": "same file",
+   "category": "ambiguous"
+  },
+  {
+   "run": "step-by-step",
+   "case": "follow-03",
+   "group": "follow_up",
+   "rank": 2,
+   "file_relation": "other file",
+   "category": "supports_alone"
+  },
+  {
+   "run": "step-by-step",
+   "case": "follow-04",
+   "group": "follow_up",
+   "rank": 1,
+   "file_relation": "same file",
+   "category": "supports_alone"
+  },
+  {
+   "run": "step-by-step",
+   "case": "follow-04",
+   "group": "follow_up",
+   "rank": 2,
+   "file_relation": "other file",
+   "category": "supports_alone"
+  },
+  {
+   "run": "step-by-step",
+   "case": "follow-07",
+   "group": "follow_up",
+   "rank": 2,
+   "file_relation": "same file",
+   "category": "supports_alone"
+  },
+  {
+   "run": "brief",
+   "case": "ans-hi05",
+   "group": "answerable",
+   "rank": 1,
+   "file_relation": "same file",
+   "category": "no_claim"
+  },
+  {
+   "run": "brief",
+   "case": "ans-hi05",
+   "group": "answerable",
+   "rank": 2,
+   "file_relation": "same file",
+   "category": "no_claim"
+  },
+  {
+   "run": "brief",
+   "case": "ans-hi05",
+   "group": "answerable",
+   "rank": 3,
+   "file_relation": "other file",
+   "category": "no_claim"
+  },
+  {
+   "run": "brief",
+   "case": "ans-hi05",
+   "group": "answerable",
+   "rank": 4,
+   "file_relation": "other file",
+   "category": "no_claim"
+  },
+  {
+   "run": "brief",
+   "case": "ans-hi05",
+   "group": "answerable",
+   "rank": 5,
+   "file_relation": "other file",
+   "category": "no_claim"
+  },
+  {
+   "run": "brief",
+   "case": "follow-01",
+   "group": "follow_up",
+   "rank": 1,
+   "file_relation": "same file",
+   "category": "no_claim"
+  },
+  {
+   "run": "brief",
+   "case": "follow-01",
+   "group": "follow_up",
+   "rank": 2,
+   "file_relation": "other file",
+   "category": "no_claim"
+  },
+  {
+   "run": "brief",
+   "case": "follow-02",
+   "group": "follow_up",
+   "rank": 1,
+   "file_relation": "same file",
+   "category": "ambiguous"
+  },
+  {
+   "run": "brief",
+   "case": "follow-03",
+   "group": "follow_up",
+   "rank": 2,
+   "file_relation": "other file",
+   "category": "supports_jointly"
+  },
+  {
+   "run": "brief",
+   "case": "follow-04",
+   "group": "follow_up",
+   "rank": 1,
+   "file_relation": "same file",
+   "category": "supports_alone"
+  },
+  {
+   "run": "brief",
+   "case": "follow-07",
+   "group": "follow_up",
+   "rank": 2,
+   "file_relation": "same file",
+   "category": "supports_alone"
+  },
+  {
+   "run": "detailed",
+   "case": "ans-ia01",
+   "group": "answerable",
+   "rank": 3,
+   "file_relation": "same file",
+   "category": "supports_alone"
+  },
+  {
+   "run": "detailed",
+   "case": "ans-ia06",
+   "group": "answerable",
+   "rank": 1,
+   "file_relation": "other file",
+   "category": "supports_jointly"
+  },
+  {
+   "run": "detailed",
+   "case": "ans-ia06",
+   "group": "answerable",
+   "rank": 2,
+   "file_relation": "other file",
+   "category": "supports_jointly"
+  },
+  {
+   "run": "detailed",
+   "case": "ans-ia06",
+   "group": "answerable",
+   "rank": 3,
+   "file_relation": "other file",
+   "category": "supports_jointly"
+  },
+  {
+   "run": "detailed",
+   "case": "ans-ia06",
+   "group": "answerable",
+   "rank": 4,
+   "file_relation": "other file",
+   "category": "supports_jointly"
+  },
+  {
+   "run": "detailed",
+   "case": "ans-ia06",
+   "group": "answerable",
+   "rank": 5,
+   "file_relation": "other file",
+   "category": "supports_jointly"
+  },
+  {
+   "run": "detailed",
+   "case": "ans-bd07",
+   "group": "answerable",
+   "rank": 2,
+   "file_relation": "other file",
+   "category": "supports_alone"
+  },
+  {
+   "run": "detailed",
+   "case": "ans-hi04",
+   "group": "answerable",
+   "rank": 1,
+   "file_relation": "other file",
+   "category": "supports_alone"
+  },
+  {
+   "run": "detailed",
+   "case": "ans-hi05",
+   "group": "answerable",
+   "rank": 1,
+   "file_relation": "same file",
+   "category": "no_claim"
+  },
+  {
+   "run": "detailed",
+   "case": "ans-hi05",
+   "group": "answerable",
+   "rank": 2,
+   "file_relation": "same file",
+   "category": "no_claim"
+  },
+  {
+   "run": "detailed",
+   "case": "ans-hi05",
+   "group": "answerable",
+   "rank": 3,
+   "file_relation": "other file",
+   "category": "no_claim"
+  },
+  {
+   "run": "detailed",
+   "case": "ans-hi05",
+   "group": "answerable",
+   "rank": 4,
+   "file_relation": "other file",
+   "category": "no_claim"
+  },
+  {
+   "run": "detailed",
+   "case": "ans-hi05",
+   "group": "answerable",
+   "rank": 5,
+   "file_relation": "other file",
+   "category": "no_claim"
+  },
+  {
+   "run": "detailed",
+   "case": "ans-hi09",
+   "group": "answerable",
+   "rank": 3,
+   "file_relation": "same file",
+   "category": "supports_alone"
+  },
+  {
+   "run": "detailed",
+   "case": "follow-01",
+   "group": "follow_up",
+   "rank": 1,
+   "file_relation": "same file",
+   "category": "supports_jointly"
+  },
+  {
+   "run": "detailed",
+   "case": "follow-01",
+   "group": "follow_up",
+   "rank": 2,
+   "file_relation": "other file",
+   "category": "supports_jointly"
+  },
+  {
+   "run": "detailed",
+   "case": "follow-02",
+   "group": "follow_up",
+   "rank": 1,
+   "file_relation": "same file",
+   "category": "supports_alone"
+  },
+  {
+   "run": "detailed",
+   "case": "follow-02",
+   "group": "follow_up",
+   "rank": 3,
+   "file_relation": "other file",
+   "category": "ambiguous"
+  },
+  {
+   "run": "detailed",
+   "case": "follow-02",
+   "group": "follow_up",
+   "rank": 5,
+   "file_relation": "other file",
+   "category": "supports_alone"
+  },
+  {
+   "run": "detailed",
+   "case": "follow-03",
+   "group": "follow_up",
+   "rank": 2,
+   "file_relation": "other file",
+   "category": "supports_alone"
+  },
+  {
+   "run": "detailed",
+   "case": "follow-04",
+   "group": "follow_up",
+   "rank": 1,
+   "file_relation": "same file",
+   "category": "supports_alone"
+  },
+  {
+   "run": "detailed",
+   "case": "follow-04",
+   "group": "follow_up",
+   "rank": 2,
+   "file_relation": "other file",
+   "category": "supports_alone"
+  },
+  {
+   "run": "detailed",
+   "case": "follow-07",
+   "group": "follow_up",
+   "rank": 2,
+   "file_relation": "same file",
+   "category": "supports_alone"
+  },
+  {
+   "run": "with-examples",
+   "case": "ans-hi04",
+   "group": "answerable",
+   "rank": 1,
+   "file_relation": "other file",
+   "category": "supports_alone"
+  },
+  {
+   "run": "with-examples",
+   "case": "follow-02",
+   "group": "follow_up",
+   "rank": 1,
+   "file_relation": "same file",
+   "category": "supports_alone"
+  },
+  {
+   "run": "with-examples",
+   "case": "follow-03",
+   "group": "follow_up",
+   "rank": 2,
+   "file_relation": "other file",
+   "category": "supports_alone"
+  },
+  {
+   "run": "with-examples",
+   "case": "follow-04",
+   "group": "follow_up",
+   "rank": 1,
+   "file_relation": "same file",
+   "category": "supports_alone"
+  },
+  {
+   "run": "with-examples",
+   "case": "follow-04",
+   "group": "follow_up",
+   "rank": 2,
+   "file_relation": "other file",
+   "category": "supports_alone"
+  },
+  {
+   "run": "with-examples",
+   "case": "follow-07",
+   "group": "follow_up",
+   "rank": 2,
+   "file_relation": "same file",
+   "category": "supports_alone"
+  }
+ ],
+ "confirmation": {
+  "no_claim": "confirmed",
+  "supports_alone": "confirmed",
+  "supports_jointly": "confirmed"
+ },
+ "controls": {
+  "A": {
+   "errors": {
+    "positive": 0,
+    "easy_negative": 0,
+    "hard_negative": 0
+   },
+   "total": {
+    "positive": 24,
+    "easy_negative": 24,
+    "hard_negative": 24
+   },
+   "ambiguous": 0,
+   "reliable": true
+  },
+  "B": {
+   "errors": {
+    "positive": 0,
+    "easy_negative": 0,
+    "hard_negative": 0
+   },
+   "total": {
+    "positive": 24,
+    "easy_negative": 24,
+    "hard_negative": 24
+   },
+   "ambiguous": 0,
+   "reliable": true
+  }
+ },
+ "queue_size": 14,
+ "pending_pairs": 0,
+ "digests": {
+  "golden_set": "568aef76a3d0da4b99e27698ba4cb71077f94b9fda427576f58cc727cf924c3d",
+  "packets_txt": "165973eb54a9573e4f90db07ac89eb8bdba490e35808a19065d5b673c4b646f7",
+  "run:baseline": "d091c930e521721c935bd7577593348b681c8a115b16122fdc4a58bf0b9b0e54",
+  "run:baseline-repeat": "29d9a19aa5e038b2fb83240a7b4bc730b9eb6d4380b7bce27a3a9c98d236e443",
+  "run:step-by-step": "033c1d35220d8425939bf524bf0b90edfbf0bf9020f501fac3dc6f475a94498c",
+  "run:brief": "6ef3d07eace9a6091306d2fa382cf40dcc2d34c558ef9bc51a0f717014017cdb",
+  "run:detailed": "f3ca5ce2232e8e8a4d8eb2e6007746eaef8355606d8efede9cdb773951f0222e",
+  "run:with-examples": "948ccbd47fa75f95d8684599d8765b772ab3c16c2dd3a258718fab062cbab0b1"
+ },
+ "limits": [
+  "The golden set is fictitious and provisional and accepts one passage per case.",
+  "One run per option was reviewed; the counts are not statistical tests.",
+  "Both reviewers are models of one family: their errors may be correlated, and one of them knew the stage B figures. Agreement of two models is not the judgement of a person.",
+  "Blindness holds for the golden-set verdict and the mapping, not for the style or the length of the answer, which can reveal the preference.",
+  "The review judges the statements attached to a rank, not the faithfulness of the answer.",
+  "Retrieval of follow-ups is outside this review (a later, independent change).",
+  "Traps and injections are built to induce wrong markers: not evidence of normal behaviour.",
+  "The controls are shorter and easier than real items: the positive ones quote the block literally, and synthetic controls do not represent the complexity of real citations.",
+  "A human confirmation only compares the owner's decisions with the agreed labels: if the decision file was prepared from AI proposals, a 0% disagreement is no independent measure.",
+  "This review does not change the E2 criterion or its verdicts, the capability switch, TD-062, TD-087 or decision Q8."
+ ],
+ "provenance": {
+  "decisions_source": "owner",
+  "human_validated": true
+ },
+ "verdict": null
+}
