@@ -1,6 +1,6 @@
 # Tasks
 
-Status (2026-12-05): the planning was approved and tasks 0 to 4 are done (the tool, the offline preparation, the two reviewers, the owner's decisions and the report); 5, 6 and 7 are pending. D-O1 to D-O6 are approved (`design.md`). No task calls Gemini or spends a request. Every Git operation, the documentation of task 7.1 and the archive need the owner's separate authorisation.
+Status (2026-12-05): the planning was approved and tasks 0 to 6 are done (the tool, the offline preparation, the two reviewers, the owner's decisions, the report and the local gates); 7 is pending. D-O1 to D-O6 are approved (`design.md`). No task calls Gemini or spends a request. Every Git operation, the documentation of task 7.1 and the archive need the owner's separate authorisation.
 
 ## 0. Setup: approvals and feature branch (MANDATORY - FIRST STEP)
 

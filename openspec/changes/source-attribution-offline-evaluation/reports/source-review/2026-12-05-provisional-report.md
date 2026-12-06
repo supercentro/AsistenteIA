@@ -89,12 +89,12 @@ Descriptive observations (not causal claims and not a verdict):
 
 ## 7. Files and digests (first 16 hex of SHA-256)
 
-| File | SHA-256 |
+| File | SHA-256 (of the file as versioned: LF line endings) |
 |---|---|
-| `labels-A.json` | `9238c31982db95a8` |
-| `labels-B.json` | `fac27c06978bae19` |
+| `labels-A.json` | `494ff6ff2b2a9d2c` |
+| `labels-B.json` | `5d72dc516557c516` |
 | `chatgpt-decisions-original.json` | `1bcd7082763037b3` |
-| `ai-decisions-chatgpt.json` | `f6d720d1ab1dd628` |
+| `ai-decisions-chatgpt.json` | `7c6213f24da892c5` |
 | `prepare-report.json` | `5dca89f8f20a90a9` |
 | `tool-report.json` | `d50c08c9e2b8add9` |
 | `tool-report.md` | `2a252d9ef93d648f` |

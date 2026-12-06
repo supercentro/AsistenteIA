@@ -1,6 +1,6 @@
 # Step 6.1: unit tests and database state (offline preparation, 2026-12-05)
 
-Scope: tasks 1.0 to 2.2 of `source-attribution-offline-evaluation` (tool, tests, rebuilt context, offline preparation). Nothing here calls Gemini, spends a request or touches a persistent database. Infrastructure: a disposable network and one pgvector 0.8.7 PostgreSQL 15 container (label `purpose=slp`), image `asistente-f3-tests:local`, removed at the end of the work.
+Scope: tasks 1.0 to 6.1 of `source-attribution-offline-evaluation` (tool, tests, rebuilt context, offline preparation, review by the two reviewers and the final gates). Nothing here calls Gemini, spends a request or touches a persistent database. Infrastructure: a disposable network and one pgvector 0.8.7 PostgreSQL 15 container (label `purpose=slp`), image `asistente-f3-tests:local`, removed at the end of the work.
 
 ## Failing runs recorded before each implementation (TDD)
 
@@ -52,7 +52,7 @@ The disposable cluster holds `tstdb_ci_test` (used by the integration suites, wh
 - Reviewable pairs 283 (one pair is a rank named only in a sources line: `baseline-repeat/ans-bd04/3`, classified `no_claim` without a reviewer); 199 contain an accepted passage and 84 do not. Controls 72 (24 positive, 24 easy negative, 24 hard negative), all with a distinct statement. Packets per reviewer 355.
 - Historical checks: the stored lists have the sizes 6, 4, 7, 6, 11 and 5 (baseline, repeated baseline, step_by_step, brief, detailed, with_examples), and the recomputed count over the reproducible cases equals the stored one restricted to them in every run.
 - Environment: Python 3.12.16, torch 2.15.0+cpu with 16 threads, PostgreSQL 15.19, pgvector 0.8.7, image `sha256:ddd5bade...917b`.
-- Packets and mapping are outside the repository (`scratchpad/slp/srout/`), the mapping in a separate `private/` folder. Nothing was sent to any reviewer.
+- Packets and mapping are outside the repository, the mapping in a separate `private/` folder. Nothing was sent to any reviewer.
 
 ## Checkpoint 2.3 (owner, 2026-12-05)
 

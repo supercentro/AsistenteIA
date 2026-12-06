@@ -78,18 +78,18 @@ Descriptive observations (not causal claims, not a verdict):
 
 ## 5. Status of the tasks
 
-Done: 3.1 to 3.4 (3.4 with the owner's decisions of this report), 4.1 (this report), and 4.2 (independent review of this report: PASS WITH GAPS, no Blocker or Major, its four Minor findings fixed). `2026-12-05-step-6-1-unit-test-and-db-verification.md` covers tasks 1.0 to 2.2 and the review of the labels only: it is a partial verification report. Tasks 5 and 6 were done after the last code change (unit 2423 passed, integration 1360 passed, `ruff`, `mypy --strict`; the role-bound and privilege suites are left to the CI of the pull request because no schema, role or privilege changed). **Pending:** 7.1 documentation (TD-062, TD-087, roadmap, lesson) only with the owner's approval; 7.2 gates and pull request; 7.3 archive only after the owner's decision.
+Done: 3.1 to 3.4 (3.4 with the owner's decisions of this report), 4.1 (this report), and 4.2 (independent review of this report: PASS WITH GAPS, no Blocker or Major, its four Minor findings fixed). `2026-12-05-step-6-1-unit-test-and-db-verification.md` records the verification of the whole change (tasks 1.0 to 6.1). Tasks 5 and 6 were done after the last code change (unit 2423 passed, integration 1360 passed, `ruff`, `mypy --strict`; the role-bound and privilege suites are left to the CI of the pull request because no schema, role or privilege changed). **Pending:** 7.1 documentation (TD-062, TD-087, roadmap, lesson) only with the owner's approval; 7.2 gates and pull request; 7.3 archive only after the owner's decision.
 
 ## 6. Files and digests (first 16 hex of SHA-256)
 
-| File | SHA-256 |
+| File | SHA-256 (of the file as versioned: LF line endings) |
 |---|---|
-| `labels-A.json` | `9238c31982db95a8` |
-| `labels-B.json` | `fac27c06978bae19` |
+| `labels-A.json` | `494ff6ff2b2a9d2c` |
+| `labels-B.json` | `5d72dc516557c516` |
 | `chatgpt-decisions-original.json` | `1bcd7082763037b3` |
-| `ai-decisions-chatgpt.json` | `f6d720d1ab1dd628` |
+| `ai-decisions-chatgpt.json` | `7c6213f24da892c5` |
 | `owner-decisions-exported.json` | `2242161a5243023a` |
-| `owner-decisions.json` | `bc237c9425846b7e` |
+| `owner-decisions.json` | `7afbf8d319476474` |
 | `prepare-report.json` | `5dca89f8f20a90a9` |
 | `tool-report.json` | `b32577adc49346a5` |
 | `tool-report.md` | `b2af1666b57f3ee2` |
