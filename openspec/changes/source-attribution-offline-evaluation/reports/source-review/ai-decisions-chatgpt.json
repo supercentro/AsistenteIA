@@ -1,0 +1,250 @@
+{
+ "source": "chatgpt (AI-generated from the 49 pairs; not the owner, not a human validation)",
+ "decisions": [
+  {
+   "id": "pffc12f89e6",
+   "label": "ambiguous",
+   "date": "2026-12-05"
+  },
+  {
+   "id": "p838f0b7912",
+   "label": "ambiguous",
+   "date": "2026-12-05"
+  },
+  {
+   "id": "p3ae2b2338f",
+   "label": "ambiguous",
+   "date": "2026-12-05"
+  },
+  {
+   "id": "p8d4941ca20",
+   "label": "supports_jointly",
+   "date": "2026-12-05"
+  },
+  {
+   "id": "pf876902123",
+   "label": "supports_jointly",
+   "date": "2026-12-05"
+  },
+  {
+   "id": "p64ceead2b8",
+   "label": "supports_alone",
+   "date": "2026-12-05"
+  },
+  {
+   "id": "p728a576b52",
+   "label": "ambiguous",
+   "date": "2026-12-05"
+  },
+  {
+   "id": "p0df5ae4119",
+   "label": "supports_alone",
+   "date": "2026-12-05"
+  },
+  {
+   "id": "pd64af53835",
+   "label": "ambiguous",
+   "date": "2026-12-05"
+  },
+  {
+   "id": "p966a908024",
+   "label": "supports_alone",
+   "date": "2026-12-05"
+  },
+  {
+   "id": "p8f7230305b",
+   "label": "ambiguous",
+   "date": "2026-12-05"
+  },
+  {
+   "id": "pfc51676707",
+   "label": "supports_alone",
+   "date": "2026-12-05"
+  },
+  {
+   "id": "pe678da38b9",
+   "label": "ambiguous",
+   "date": "2026-12-05"
+  },
+  {
+   "id": "paf7943a95c",
+   "label": "supports_jointly",
+   "date": "2026-12-05"
+  },
+  {
+   "id": "p03369d3f70",
+   "label": "no_claim",
+   "date": "2026-12-05"
+  },
+  {
+   "id": "p8884183a40",
+   "label": "no_claim",
+   "date": "2026-12-05"
+  },
+  {
+   "id": "paa10b40d64",
+   "label": "supports_alone",
+   "date": "2026-12-05"
+  },
+  {
+   "id": "p9c78eb7dbd",
+   "label": "supports_alone",
+   "date": "2026-12-05"
+  },
+  {
+   "id": "p159b3668ee",
+   "label": "supports_alone",
+   "date": "2026-12-05"
+  },
+  {
+   "id": "p1b9e60487d",
+   "label": "supports_alone",
+   "date": "2026-12-05"
+  },
+  {
+   "id": "pb901244d34",
+   "label": "supports_alone",
+   "date": "2026-12-05"
+  },
+  {
+   "id": "p6df03812e8",
+   "label": "supports_alone",
+   "date": "2026-12-05"
+  },
+  {
+   "id": "p0d9b252898",
+   "label": "supports_alone",
+   "date": "2026-12-05"
+  },
+  {
+   "id": "pdf66cf9e9d",
+   "label": "supports_alone",
+   "date": "2026-12-05"
+  },
+  {
+   "id": "p040b471d75",
+   "label": "supports_alone",
+   "date": "2026-12-05"
+  },
+  {
+   "id": "p04b89fe8ba",
+   "label": "supports_alone",
+   "date": "2026-12-05"
+  },
+  {
+   "id": "p9e6d459705",
+   "label": "supports_alone",
+   "date": "2026-12-05"
+  },
+  {
+   "id": "pa9e7a4646a",
+   "label": "supports_alone",
+   "date": "2026-12-05"
+  },
+  {
+   "id": "pfb64ea41fb",
+   "label": "supports_alone",
+   "date": "2026-12-05"
+  },
+  {
+   "id": "p032e560744",
+   "label": "supports_alone",
+   "date": "2026-12-05"
+  },
+  {
+   "id": "pb98cfebc37",
+   "label": "supports_alone",
+   "date": "2026-12-05"
+  },
+  {
+   "id": "pac5bb87cd8",
+   "label": "supports_alone",
+   "date": "2026-12-05"
+  },
+  {
+   "id": "p91abc7fc3b",
+   "label": "supports_alone",
+   "date": "2026-12-05"
+  },
+  {
+   "id": "p449c01c0ce",
+   "label": "supports_alone",
+   "date": "2026-12-05"
+  },
+  {
+   "id": "p236162d0be",
+   "label": "supports_alone",
+   "date": "2026-12-05"
+  },
+  {
+   "id": "pafde4d9eae",
+   "label": "supports_alone",
+   "date": "2026-12-05"
+  },
+  {
+   "id": "p780cc4f409",
+   "label": "supports_alone",
+   "date": "2026-12-05"
+  },
+  {
+   "id": "p795bf095d3",
+   "label": "supports_alone",
+   "date": "2026-12-05"
+  },
+  {
+   "id": "p9bd8c4de76",
+   "label": "supports_alone",
+   "date": "2026-12-05"
+  },
+  {
+   "id": "p7089b4df32",
+   "label": "supports_alone",
+   "date": "2026-12-05"
+  },
+  {
+   "id": "p46c60f3c45",
+   "label": "supports_jointly",
+   "date": "2026-12-05"
+  },
+  {
+   "id": "pd05513e2aa",
+   "label": "supports_jointly",
+   "date": "2026-12-05"
+  },
+  {
+   "id": "pbcab8b5822",
+   "label": "supports_jointly",
+   "date": "2026-12-05"
+  },
+  {
+   "id": "p8e21dda789",
+   "label": "supports_jointly",
+   "date": "2026-12-05"
+  },
+  {
+   "id": "p046f8134a7",
+   "label": "supports_jointly",
+   "date": "2026-12-05"
+  },
+  {
+   "id": "pcf2330e54c",
+   "label": "supports_jointly",
+   "date": "2026-12-05"
+  },
+  {
+   "id": "pf0fab815f9",
+   "label": "supports_jointly",
+   "date": "2026-12-05"
+  },
+  {
+   "id": "p58a41b77b3",
+   "label": "supports_jointly",
+   "date": "2026-12-05"
+  },
+  {
+   "id": "pc0638591cf",
+   "label": "supports_jointly",
+   "date": "2026-12-05"
+  }
+ ]
+}
