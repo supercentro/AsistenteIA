@@ -85,3 +85,9 @@ README up to date and based on the template; instructions and test credentials; 
 - AsistenteIA is developed in its own product repository. Implementation work uses `feature/<change-name>` branches merged to `main` through Pull Requests (see `docs/development_guide.md` §5).
 - Course delivery branches (`feature/entrega-N-<INITIALS>`, `final-project-<INITIALS>`) are a submission concern and are cut from `main` when a delivery is made. Their naming comes from section 3 above, not from the implementation workflow.
 - `readme.md` and `prompts.md` are the course deliverables and follow the template; see `docs/base-standards.md` §0 for who owns what.
+
+## 10. Status of the course delivery and later evolution
+
+- **Historical milestone (completed).** The owner stated on 2026-12-07 that the academic delivery of the MVP was made on 2026-11-10. Sections 1 to 8 stay as the original requirements of the course and are not rewritten; this section records no item-by-item compliance, because the evidence of the delivery (the submitted branch, the form and the repository state of that date) lives outside this file.
+- **Continuing product development.** Since that date AsistenteIA evolves as a product, adding features through OpenSpec changes (`openspec/`, workflow in `docs/base-standards.md` §7.1). Those changes do not reopen the delivery and are not course requirements.
+- **Two different kinds of requirement.** The requirements of sections 2, 6 and 7 belong to the original delivery. The quality gates of `docs/base-standards.md` §9 and the pending objectives of `docs/roadmap.md` (for example `e2e-and-quality-closure`, `deployment-and-delivery-docs`) belong to the current evolution; a gate that is still pending there is not a statement about the delivered milestone, and neither of them is marked as met here without evidence.
