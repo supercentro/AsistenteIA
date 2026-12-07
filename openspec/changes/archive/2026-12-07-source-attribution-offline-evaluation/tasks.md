@@ -50,5 +50,5 @@ Each group of failing tests (1.1 to 1.5) records the command and the failure sum
 ## 7. Documentation and close (MANDATORY)
 
 - [x] 7.1 With the owner's approval only: update `docs/technical-debt.md` (TD-062, TD-087) and `docs/roadmap.md` with the result and the decision on option B; add a lesson to `docs/lessons-learned.md` if the review shows a process finding; `prompts.md` only with the owner's approval (done 2026-12-07 for TD-062, TD-087 and the roadmap, both debts stay open; no lesson was added because the review showed no process finding the owner asked to record; `prompts.md` untouched)
-- [ ] 7.2 All MUST gates of `docs/base-standards.md` section 9 after the last change; `openspec validate --all --strict` passes; the CI of the pull request reruns them
-- [ ] 7.3 Archive only after the owner's decision on the result; the E2 verdicts, TD-062, TD-087 and Q8 stay as the owner decides
+- [x] 7.2 All MUST gates of `docs/base-standards.md` section 9 after the last change; `openspec validate --all --strict` passes; the CI of the pull request reruns them (done 2026-12-07: `openspec validate --all --strict` 37/37 on main 33d9b80; CI of #57 and #58 green: backend, privileges, frontend)
+- [x] 7.3 Archive only after the owner's decision on the result; the E2 verdicts, TD-062, TD-087 and Q8 stay as the owner decides (done 2026-12-07: the owner authorised the archive; TD-062, TD-087 and Q8 stay open, E2 untouched)
