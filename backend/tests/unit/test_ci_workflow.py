@@ -136,11 +136,11 @@ def test_checkout_does_not_keep_the_token(job: dict[str, Any]) -> None:
     assert checkout["with"]["persist-credentials"] is False
 
 
-def test_every_action_is_pinned_to_a_version(workflow: dict[str, Any]) -> None:
+def test_every_action_is_pinned_to_a_commit(workflow: dict[str, Any]) -> None:
     for name, job_ in workflow["jobs"].items():
         for step in job_["steps"]:
             if "uses" in step:
-                assert re.search(r"@v?\d", step["uses"]), (name, step["uses"])
+                assert re.search(r"@[0-9a-f]{40}$", step["uses"]), (name, step["uses"])
 
 
 def test_the_backend_job_leaves_the_role_bound_tests_to_the_gate(workflow: dict[str, Any]) -> None:
