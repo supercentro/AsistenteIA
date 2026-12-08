@@ -1,0 +1,19 @@
+# Keeps the commit SHAs of the pinned GitHub Actions current (change `security-hardening-supply-chain`).
+# Security updates of the uv and npm dependencies need no entry here: they are a repository setting.
+# Nothing is merged automatically; every pull request runs the required checks and is read by a person.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 3
+    groups:
+      actions:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
+    commit-message:
+      prefix: "chore(ci)"

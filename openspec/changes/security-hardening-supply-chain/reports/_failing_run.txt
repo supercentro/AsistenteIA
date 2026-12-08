@@ -1,0 +1,16 @@
+        path = REPO / "SECURITY.md"
+>       assert path.exists(), "SECURITY.md is missing"
+E       AssertionError: SECURITY.md is missing
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/repo/SECURITY.md').exists
+
+tests/unit/test_repository_security.py:116: AssertionError
+=========================== short test summary info ============================
+FAILED tests/unit/test_repository_security.py::test_every_third_party_action_is_pinned_to_a_commit_with_a_version_comment[ci.yml]
+FAILED tests/unit/test_repository_security.py::test_no_workflow_uses_pull_request_target_or_a_secret[ci.yml]
+FAILED tests/unit/test_repository_security.py::test_dependabot_is_declared_and_bounded
+FAILED tests/unit/test_repository_security.py::test_codeql_is_declared_with_least_privilege
+FAILED tests/unit/test_repository_security.py::test_codeql_is_not_a_job_of_the_required_checks
+FAILED tests/unit/test_repository_security.py::test_security_policy_has_its_sections_and_no_personal_data
+6 failed, 2 passed in 1.18s
