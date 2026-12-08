@@ -477,7 +477,20 @@ _(planned)_ `npm run test:e2e` will start the backend with `LLM_BACKEND=fake` an
 
 ## 6. Continuous integration
 
-GitHub Actions (`.github/workflows/ci.yml`) on every push and Pull Request: backend lint, format check, `mypy --strict`, unit and integration tests (PostgreSQL service with pgvector, database `asistenteia_test` created in the job); frontend lint, format check, type check, unit tests and build; `pip-audit` and `npm audit` as non-blocking steps. Gemini is never called in CI. The mocked Playwright suite (`npm run test:e2e`) runs in the CI job `frontend`; the real-backend suite (`E2E_REAL_BACKEND=1`) is opt-in and does not run in CI (TD-041).
+GitHub Actions (`.github/workflows/ci.yml`; the actions are pinned to a commit, see the table below) on every push and Pull Request: backend lint, format check, `mypy --strict`, unit and integration tests (PostgreSQL service with pgvector, database `asistenteia_test` created in the job); frontend lint, format check, type check, unit tests and build; `pip-audit` and `npm audit` as non-blocking steps. Gemini is never called in CI. The mocked Playwright suite (`npm run test:e2e`) runs in the CI job `frontend`; the real-backend suite (`E2E_REAL_BACKEND=1`) is opt-in and does not run in CI (TD-041).
+
+### Repository security controls (change `security-hardening-supply-chain`)
+
+| Control | Where | What it does | Public + Free | Private + Free |
+|---|---|---|---|---|
+| Actions pinned to a commit | `.github/workflows/*.yml` | Every `uses:` is a 40-character SHA with the version in a comment, so a moved tag cannot change the code that runs | Free | Free (file) |
+| Dependabot | `.github/dependabot.yml` and the repository setting "Dependabot security updates" | Weekly, grouped pull requests (at most three open) that move the pinned SHAs; security-update pull requests for `backend/uv.lock` and `frontend/package-lock.json`. **Nothing is merged without a person reading it** | Free | Free (verify; its runs count against the included Actions minutes) |
+| CodeQL | `.github/workflows/codeql.yml` | Static analysis of Python and JavaScript/TypeScript on pull requests, `main` and weekly. Alerts are in the Security tab. **Not a required check** | Free | **Paid plan needed** (verify) |
+| `SECURITY.md` | repository root | How to report a vulnerability privately; fictitious data only; no response time promised | Free | Free (file); private vulnerability reporting is a public-repository feature (verify) |
+| Secret scanning, push protection | repository settings | Alerts and blocks secrets in pushes | Free | **Paid plan needed** (verify) |
+| Ruleset `protect-main` | repository settings | Pull request and the checks `backend`, `frontend`, `privileges` for `main` | Free | **Not available on Free private repositories** (verify) |
+
+Rules: a new action is added pinned (look the SHA up from the release tag with the GitHub API and write the version in the comment); a workflow never uses `pull_request_target` or a repository secret; the CodeQL job is not added to the required checks without a separate decision. To remove one control, delete its files **and its own tests** in the same pull request (the tests assert that each control exists), and switch its setting off; for the pins, restore the old pin test of `test_ci_workflow.py`. **If the repository becomes private, delete `codeql.yml` at the same time**: it would fail on every pull request. The version comment next to a SHA is checked for its shape only; the match with the release is recorded in `openspec/changes/security-hardening-supply-chain/reports/action-shas.txt`. The CodeQL upload for fork and Dependabot pull requests (read-only token) is not tested: check it at the first Dependabot pull request. Residual risks: TD-090.
 
 ### The privilege gate (job `privileges`)
 
