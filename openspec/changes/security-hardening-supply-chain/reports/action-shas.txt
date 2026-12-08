@@ -1,0 +1,7 @@
+actions/checkout v4.4.0 11d5960a326750d5838078e36cf38b85af677262
+actions/checkout v4 11d5960a326750d5838078e36cf38b85af677262
+astral-sh/setup-uv v5.4.2 d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86
+astral-sh/setup-uv v5 d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86
+actions/setup-node v4.4.0 49933ea5288caeca8642d1e84afbd3f7d6820020
+actions/setup-node v4 49933ea5288caeca8642d1e84afbd3f7d6820020
+github/codeql-action v4.39.5 915412ff23e8b7659517e607487dbeae018f2934
