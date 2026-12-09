@@ -1,6 +1,6 @@
 # Tasks
 
-> Prepared and implemented locally on 2026-12-09, **uncommitted**: no commit, push, pull request, merge or archive without a new authorisation. Follows `docs/openspec-tasks-mandatory-steps.md`. Worktree `../AsistenteIA-fds-wt` from `origin/main` (`b8d573c`), so the paused `ci-reduce-actions-minutes`, the ledger and the untracked local files stay out of the diff.
+> Prepared and implemented on 2026-12-09, merged in #68 (964365c) and archived in a documentation-only pull request. Follows `docs/openspec-tasks-mandatory-steps.md`. Worktree `../AsistenteIA-fds-wt` from `origin/main` (`b8d573c`), so the paused `ci-reduce-actions-minutes`, the ledger and the untracked local files stay out of the diff.
 
 ## 0. Branch
 
@@ -24,5 +24,5 @@
 - [x] 3.5 Step N+4: no `docs/` change needed (test helper only; no contract, standard or command changes)
 - [x] 3.6 Mutation check: the new test fails with the old helper (task 1.2); no production code to mutate
 - [x] 3.7 Independent adversarial review: not required (not authentication, authorization, personal data or security, standards 9.8); recorded here
-- [ ] 3.8 Pull request: `backend`, `frontend` and `privileges` pass, including `test_real_server.py` (needs authorisation to publish)
-- [ ] 3.9 After the merge, watch the next `main` runs for a repeat of the failure; archive only with authorisation
+- [x] 3.8 Pull request #68: `backend`, `frontend` and `privileges` passed on head b09702c, including `test_real_server.py` (13 passed; integration suite 1360 passed). Merged as 964365c
+- [x] 3.9 After the merge: the CI of `main` on 964365c passed (`backend`, `frontend`, `privileges`, CodeQL). This is one green run per event, not proof that the intermittency is gone; what proves the fix is the deterministic race test. Keep watching the next runs of `main`; a repeat of the failure reopens the question
