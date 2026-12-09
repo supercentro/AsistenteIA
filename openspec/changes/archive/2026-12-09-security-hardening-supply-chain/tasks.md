@@ -1,6 +1,6 @@
 # Tasks
 
-> Proposal prepared 2026-12-08; **not approved and not implemented**. It needs the owner's decisions D-S1 to D-S9 (`design.md`). Changing workflows and repository settings is a change of infrastructure: no commit, push, pull request, merge or settings change without a new authorisation. Follows `docs/openspec-tasks-mandatory-steps.md`. Start from `main`, never from `feature/ci-reduce-actions-minutes`.
+> Proposal prepared 2026-12-08, approved (D-S1 to D-S9) and implemented in #61 (4e234ff); the settings tasks (3.7 to 3.9) were closed on 2026-12-09 with the evidence in `reports/closure-evidence.md` and archived in a documentation-only pull request. Follows `docs/openspec-tasks-mandatory-steps.md`. Start from `main`, never from `feature/ci-reduce-actions-minutes`.
 
 ## 0. Branch
 
@@ -14,7 +14,7 @@
 
 ## 2. Implementation
 
-> Implemented locally on 2026-12-08, **uncommitted** (no commit was authorised): the five commits below are made at publication; until then each control's file set is listed in `reports/rollback-check.md`. Tasks 3.7, 3.8 and 3.9 need the pull request and the owner's separate authorisations. One commit per control (tests, SHA pinning, `dependabot.yml`, `codeql.yml`, `SECURITY.md` and docs), so each can be reverted alone.
+> Implemented on 2026-12-08 and merged in #61: one commit per control (tests, SHA pinning, `dependabot.yml`, `codeql.yml`, `SECURITY.md` and docs) so each can be reverted alone; the file set of each control is in `reports/rollback-check.md`.
 
 - [x] 2.1 Resolve each action's SHA from its release tag through the GitHub API (read-only), record tag and SHA in `reports/`, and pin `actions/checkout`, `astral-sh/setup-uv` and `actions/setup-node` in `ci.yml` with a version comment. Nothing else in `ci.yml` changes
 - [x] 2.2 `.github/dependabot.yml` per D-S2 and D-S3
@@ -32,8 +32,8 @@
 - [x] 3.5 Step N+4: documentation of 2.6
 - [x] 3.6 Independent review (`adversarial-review` skill, separate subagent): supply-chain, permissions, fork behaviour, Dependabot PR trust, CodeQL triggers, interaction with `ci-reduce-actions-minutes`, wording of `SECURITY.md`
 - [x] 3.6b Rollback check before publishing: for each control (SHA pinning, Dependabot, CodeQL, `SECURITY.md`) list its file set, apply the revert on a throwaway branch or copy, and show the tests and the three required jobs still pass without it and without the other controls; record the result in `reports/rollback-check.md`. A control without a verified rollback is not published
-- [ ] 3.7 Remote validation on the pull request: `backend`, `frontend` and `privileges` pass with pinned actions and the steps match a run of before; CodeQL runs and uploads (or is skipped for a fork); `gh api` read-only check that `protect-main` still lists exactly the three checks
-- [ ] 3.8 Repeat the baseline snapshot after the merge and compare it with 0.2: any difference in the phase 1 and 2 protections is a stop condition (design, "Stop rule"); the minimal reversal is proposed to the owner and not executed on `main` or in GitHub settings without approval
-- [ ] 3.9 **`SECURITY.md` names private vulnerability reporting as its channel, so it is not merged before that setting is on (or both are done together).** After the merge, with separate authorisation for each setting: enable Dependabot security updates and private vulnerability reporting; optionally "require actions pinned to a SHA" (D-S9); record the first Dependabot alert or PR and the first CodeQL result
+- [x] 3.7 Remote validation: #61 passed `backend`, `frontend` and `privileges` with the pinned actions, CodeQL ran and passed on the pull request, on `main` and on the Dependabot pull requests (#62 to #67); `protect-main` still lists exactly the three checks. Evidence in `reports/closure-evidence.md`
+- [x] 3.8 Baseline repeated after the merge (`reports/final-settings.txt`) and compared with 0.2: the ruleset is byte-identical and phase 1 and 2 protections are unchanged; the only differences are the three settings authorised separately (3.9). No stop condition
+- [x] 3.9 Settings enabled with separate authorisation and verified by reading: private vulnerability reporting (before `SECURITY.md` merged), Dependabot security updates (first pull requests #65 to #67; 35 alerts fixed, 1 low `minimatch` open) and "require actions pinned to a SHA" (2026-12-09, D-S9). No long-term stability is claimed
 
 > Open decisions: D-S1 to D-S9. Not in this change: paid features, required CodeQL, version updates of uv/npm/docker, the private-repository scanner (D-S6), `ci-reduce-actions-minutes`.
