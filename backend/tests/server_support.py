@@ -247,9 +247,17 @@ def multipart_post(
 
 
 def open_fds_in(server: Server, directory: Path) -> list[str]:
-    """Files of `directory` that the server process still holds open (deleted or not)."""
-    return [
-        target
-        for fd in Path(f"/proc/{server.pid}/fd").iterdir()
-        if (target := os.readlink(fd)).startswith(str(directory))
-    ]
+    """Files of `directory` that the server process still holds open (deleted or not).
+
+    A descriptor can be closed between listing `/proc/<pid>/fd` and reading its link; that entry
+    is no longer held open, so it is skipped. A missing process directory is not hidden.
+    """
+    held: list[str] = []
+    for fd in Path(f"/proc/{server.pid}/fd").iterdir():
+        try:
+            target = os.readlink(fd)
+        except FileNotFoundError:
+            continue
+        if target.startswith(str(directory)):
+            held.append(target)
+    return held
