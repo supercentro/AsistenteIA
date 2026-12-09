@@ -20,3 +20,8 @@ Run 48310404488 (push to `main`, b8d573c), job `backend`, attempt 1: `FAILED tes
 
 ## Not run here
 `tests/integration/test_real_server.py` needs PostgreSQL; it runs in the `backend` job of the pull request. The race itself is not reproduced against a live server; it is reproduced deterministically by the new unit test.
+
+## Remote evidence (added at closure)
+- Pull request #68, head b09702c: `backend`, `frontend`, `privileges`, CodeQL and both `analyze` jobs passed on the `pull_request` and the `push` runs. In both `backend` runs `tests/unit/test_server_support.py` passed (5 tests, 2449 unit tests) and `tests/integration/test_real_server.py` passed (13 tests; integration suite 1360 passed, 543 s and 485 s).
+- Merged as 964365c. The CI of `main` on 964365c: `backend`, `frontend`, `privileges` and both `analyze` jobs passed. Protections after the merge: `protect-main` active, no bypass, required checks `backend`, `frontend`, `privileges`.
+- Limit: one green run per event does not prove the intermittency is gone (the failure had appeared once in six runs of `main`). The deterministic unit test of the race is the evidence of the fix; the next runs of `main` keep being watched.
