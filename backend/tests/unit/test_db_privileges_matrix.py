@@ -62,11 +62,18 @@ def test_the_decided_least_privilege_properties() -> None:
     assert "role" not in MATRIX[APP]["users"].update
     assert MATRIX[APP]["subjects"].lock_carrier == "description"
     assert not any(g.delete for g in MATRIX[WORKER].values())
-    cli_allowed = {"users"}  # E9: the three unused grants on conversations and messages are gone
+    # E9: the three unused grants on conversations and messages are gone. `llm_usage_events` is the
+    # one addition (change `llm-usage-metering`, M6): operational figures, no personal data.
+    cli_allowed = {"users", "llm_usage_events"}
+    usage = MATRIX[CLI]["llm_usage_events"]
+    assert usage.delete and not usage.insert and not usage.update
+    app_usage = MATRIX[APP]["llm_usage_events"]
+    assert not app_usage.select and not app_usage.update and not app_usage.delete
+    assert MATRIX[WORKER]["llm_usage_events"] == TableGrant()
     assert not any(MATRIX[CLI][t] != TableGrant() for t in TABLES if t not in cli_allowed)
 
 
-def test_only_the_api_role_may_delete_and_it_may_delete_users_nothing_else_new() -> None:
+def test_the_deletions_are_exactly_the_decided_ones() -> None:
     """E3 and E9 (change `personal-data-erasure`): `DELETE` on `users` for the API role only."""
     deleting = sorted(
         (role, table) for role, tables in MATRIX.items() for table, g in tables.items() if g.delete
@@ -79,6 +86,7 @@ def test_only_the_api_role_may_delete_and_it_may_delete_users_nothing_else_new()
         (APP, "student_subject_preferences"),  # change `student-learning-profile`
         (APP, "subjects"),
         (APP, "users"),
+        (CLI, "llm_usage_events"),  # change `llm-usage-metering`: the retention purge
     ]
     assert MATRIX[APP]["users"].delete
     for table in ("messages", "message_sources"):

@@ -1,0 +1,8 @@
+E   ModuleNotFoundError: No module named 'app.services.llm_usage'
+E   ModuleNotFoundError: No module named 'app.services.llm_usage'
+E   ModuleNotFoundError: No module named 'app.services.llm_usage'
+ERROR tests/unit/test_llm_usage_capture.py
+ERROR tests/unit/test_llm_usage_metered.py
+ERROR tests/unit/test_llm_usage_report.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 3 errors during collection !!!!!!!!!!!!!!!!!!!!
+3 errors in 1.58s

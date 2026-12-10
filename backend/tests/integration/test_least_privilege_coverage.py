@@ -19,6 +19,14 @@ from tests.integration.helpers import build_app
 
 # CLI subcommand -> (module, test function) that runs it under the CLI or administrator role.
 CLI_SCENARIOS = {
+    "llm-usage-report": (
+        "test_db_roles_llm_usage",
+        "test_the_cli_reports_the_usage_and_exits_non_zero_over_a_limit",
+    ),
+    "llm-usage-purge": (
+        "test_db_roles_llm_usage",
+        "test_the_cli_purges_only_what_is_older_than_the_retention",
+    ),
     "create-teacher": (
         "test_db_roles_teacher",
         "test_the_cli_role_creates_a_teacher_and_prints_no_secret",

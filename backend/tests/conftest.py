@@ -17,6 +17,7 @@ from tests.least_privilege import ENV_FLAG, enabled
 # The existing API and ingestion modules that also run under the roles (marker `least_privilege`).
 LEAST_PRIVILEGE_MODULES = frozenset(
     {
+        "test_chat_llm_usage",  # the chat with metering, under the application role
         "test_auth_register",
         "test_auth_login",
         "test_auth_logging",

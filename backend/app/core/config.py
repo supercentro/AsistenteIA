@@ -134,6 +134,8 @@ class Settings(WorkerSettings):
     chat_relevance_threshold: float = Field(default=0.3, ge=0.0, le=1.0)
     chat_history_messages: int = Field(default=10, ge=0, le=50)
     chat_rate_limit: str = "20/minute"
+    # Change `llm-usage-metering`: one row per model call, without content or identity.
+    llm_usage_metering_enabled: bool = False
     # Password attempts to delete an account, counted per authenticated account (change
     # personal-data-erasure, E4). In memory and per process, like the other limits.
     account_delete_rate_limit: str = "5/minute"
@@ -315,6 +317,11 @@ class CliSettings(BaseSettings):
     # Fail closed: the command reads no API file, so an unset APP_ENV must not open the seed gate.
     app_env: Literal["development", "test", "production"] = "production"
     db_connect_timeout_seconds: int = Field(default=5, ge=1, le=60)
+    # Change `llm-usage-metering`: used by `llm-usage-report` and `llm-usage-purge`.
+    llm_usage_retention_days: int = Field(default=90, ge=1, le=3650)
+    llm_usage_daily_attempts_limit: int | None = Field(default=None, ge=1)
+    llm_usage_monthly_cost_limit_usd: float | None = Field(default=None, gt=0)
+    llm_usage_prices: str | None = None
 
     @field_validator("cli_database_url")
     @classmethod

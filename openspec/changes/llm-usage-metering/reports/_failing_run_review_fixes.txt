@@ -1,0 +1,6 @@
+FAILED tests/unit/test_llm_usage_report.py::test_a_wrong_price_setting_is_refused[{"m": {"input_per_million": NaN, "output_per_million": 1}}]
+FAILED tests/unit/test_llm_usage_report.py::test_a_wrong_price_setting_is_refused[{"m": {"input_per_million": 1, "output_per_million": Infinity}}]
+FAILED tests/unit/test_llm_usage_report.py::test_a_wrong_price_setting_is_refused[{"m": {"input_per_million": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, "output_per_million": 1}}]
+FAILED tests/unit/test_llm_usage_report.py::test_records_of_the_fake_model_are_neither_priced_nor_counted_as_provider_requests
+FAILED tests/unit/test_llm_usage_report.py::test_a_cost_limit_that_cannot_be_checked_is_reported
+5 failed, 10 passed in 1.28s
