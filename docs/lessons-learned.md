@@ -671,4 +671,4 @@ Sources: `openspec/changes/archive/2026-10-27-project-scaffold/` and `.../2026-1
 - **What happened:** after adding migration `0012`, the unit suite and the ordinary integration suite passed, while two role-bound tests still expected the head `0011`. Only the complete privilege job runs them, and it found them.
 - **Preventive measure:** with every new revision, search the tests for the previous head and run the whole privilege job, not only the suites that run by default.
 - **Status:** implemented (assertions updated; the job already runs these suites in CI).
-- **Evidence:** `openspec/changes/llm-usage-metering/reports/2026-12-10-step-N+1-unit-test-and-db-verification.md`, `backend/tests/integration/test_db_admin_grants.py`, `backend/tests/integration/test_db_roles_lifecycle.py`.
+- **Evidence:** `openspec/changes/archive/2026-12-10-llm-usage-metering/reports/2026-12-10-step-N+1-unit-test-and-db-verification.md`, `backend/tests/integration/test_db_admin_grants.py`, `backend/tests/integration/test_db_roles_lifecycle.py`.

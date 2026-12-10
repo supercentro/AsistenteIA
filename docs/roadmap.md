@@ -43,7 +43,7 @@ Priority follows the owner's order where dependencies allow; two changes are adv
 
 ### R0. Foundations (prerequisites, not new features)
 - `personal-data-erasure` + consent withdrawal (TD-064): every later feature stores more personal data, so erasure must exist first. `DELETE /users/me` was in the contract and not implemented. **Status 2026-12-02:** change `personal-data-erasure` in two Pull Requests, for development with fictitious data only; the first (consent withdrawal and account page) is merged (#43); the second (account deletion, `DELETE /users/me` with the current password) is merged (#44). Neither the migration `0010` nor the grants of either Pull Request were applied to any persistent database.
-- `llm-usage-metering`: record model, tokens in/out, latency and failures per call (no content) and a budget alarm. Needed to price features 3–7 and 9. Needs a table (migration) → approval.
+- `llm-usage-metering`: record model, tokens in/out, latency and failures per call (no content) and a budget alarm. Needed to price features 3–7 and 9. Needs a table (migration) → approval. **Status 2026-12-10:** implemented and merged (#75), off by default (`LLM_USAGE_METERING_ENABLED=false`), with the commands `llm-usage-report` and `llm-usage-purge`; migration `0012` was not applied to any persistent database and no real provider figure exists yet (TD-094 to TD-096). A visual dashboard is not part of it.
 - `e2e-and-quality-closure` and `deployment-and-delivery-docs` (plan items 12 and 13): CI-level main-flow E2E and a deployable stack; LMS integration (8) cannot start without a public HTTPS deployment.
 - Paid-tier or alternative provider decision for real students (TD-063, R-D2). Not code, but gates the pilot.
 

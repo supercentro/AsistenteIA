@@ -1,6 +1,6 @@
 # Tasks
 
-> Implemented 2026-12-10: M1 to M5, M7, M8 approved by the owner; M6 resolved from those criteria; table and grants approved for code and disposable environments. No Gemini, no real data, no persistent database migrated, no commit.
+> Implemented 2026-12-10: M1 to M5, M7, M8 approved by the owner; M6 resolved from those criteria; table and grants approved for code and disposable environments. No Gemini, no real data, no persistent database migrated. Published afterwards through Pull Request #75 (`2672b95`), each step authorised by the owner.
 
 ## 0. Branch and decisions
 
