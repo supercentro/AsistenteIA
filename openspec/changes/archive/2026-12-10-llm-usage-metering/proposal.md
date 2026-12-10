@@ -1,6 +1,6 @@
 # Proposal
 
-> Planned and implemented on 2026-12-10 with the owner's authorisation: M1 to M5, M7 and M8 approved, M6 resolved from those criteria, the new table with its grants approved (R-D7) for code and disposable environments only. Not committed or published; the migration has not been applied to any persistent database.
+> Planned and implemented on 2026-12-10 with the owner's authorisation: M1 to M5, M7 and M8 approved, M6 resolved from those criteria, the new table with its grants approved (R-D7) for code and disposable environments only. Published through Pull Request #75, merged into `main` as `2672b95` on 2026-12-10 with the CI of `main` green, and off by default. The migration has not been applied to any persistent database.
 
 ## Delivery stages
 
