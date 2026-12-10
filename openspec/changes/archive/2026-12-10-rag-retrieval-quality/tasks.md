@@ -67,5 +67,5 @@ Owner decision. No box is ticked by the closure: an unchecked task above was **n
 | 2.2 integration tests against the database | not written |
 | 2.3 implementation | exists locally, not to be published; stays unchecked because of 2.2 |
 | 3.2 held-out | not run, by the frozen rule |
-| 4.1 to 4.5, 4.7 | not done (no manual endpoint test, no documentation outside the change, no final gate of a publication) |
+| 4.1 to 4.5, 4.7 | not done (no manual endpoint test, no documentation of the feature or of the command, no final gate of a publication of the feature; the closure itself added only TD-091, TD-092 and lessons L67 to L69) |
 | 4.6 adversarial review | done (final: FAIL on the harness; incremental: PASS WITH GAPS) but left unchecked: it did not review a publishable change |

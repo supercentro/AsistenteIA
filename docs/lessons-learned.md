@@ -71,8 +71,8 @@ Sources: `openspec/changes/archive/2026-10-27-project-scaffold/` and `.../2026-1
 | L64 | A text that sends the user to a screen must hold in every configuration where it is shown | student-learning-profile (PR 2) | implemented |
 | L65 | Role-bound and ordinary integration suites must not share one database cluster | student-learning-profile (PR 1) | accepted |
 | L66 | An evaluation with a fake model proves the mechanics, not the effect, and the report must say so | student-learning-profile | implemented |
-| L67 | A value passed to an experiment must be shown to change its behaviour | rag-retrieval-quality | implemented |
-| L68 | A gate criterion needs a test that makes it fail | rag-retrieval-quality | implemented |
+| L67 | A value passed to an experiment must be shown to change its behaviour | rag-retrieval-quality | pending |
+| L68 | A gate criterion needs a test that makes it fail | rag-retrieval-quality | pending |
 | L69 | Check that a relaunched background run is the only one alive | rag-retrieval-quality | pending |
 
 ## Lessons
@@ -649,14 +649,14 @@ Sources: `openspec/changes/archive/2026-10-27-project-scaffold/` and `.../2026-1
 
 - **What happened:** a four-value sweep of a confidence constant ran one value four times: the function had bound its default at import, so setting the module constant did nothing, and identical results were read as "the constant does not matter".
 - **Preventive measure:** a test changes the value and checks that the behaviour changes; the report header records what was really applied; identical results across a sweep are a defect until explained.
-- **Status:** implemented in the unpublished comparison command (kept as a lesson).
+- **Status:** pending: nothing in `main` enforces it. The control was written in the comparison command of the experiment, which is not versioned.
 - **Evidence:** `openspec/changes/archive/2026-12-10-rag-retrieval-quality/closure.md`, `openspec/changes/archive/2026-12-10-rag-retrieval-quality/reports/`.
 
 ### L68. A gate criterion needs a test that makes it fail
 
 - **What happened:** the isolation and model-call criteria of an acceptance gate reported "met" for every variant because the counters were attached only to the arm that is never gated.
 - **Preventive measure:** for every criterion of a gate, a test injects a violation and expects "not met".
-- **Status:** implemented in the unpublished comparison command (kept as a lesson).
+- **Status:** pending: nothing in `main` enforces it. The control was written in the comparison command of the experiment, which is not versioned.
 - **Evidence:** `openspec/changes/archive/2026-12-10-rag-retrieval-quality/closure.md`, `openspec/changes/archive/2026-12-10-rag-retrieval-quality/reports/`.
 
 ### L69. Check that a relaunched background run is the only one alive
