@@ -466,7 +466,18 @@ E2E_REAL_BACKEND=1 npm run test:e2e -- real-backend
 After adding or upgrading frontend dependencies the compose frontend keeps its old `node_modules` volume: run `docker compose up -d --build -V frontend` (renews the anonymous volume).
 The expiry checks need a backend with `JWT_EXPIRE_MINUTES=1`. Run it as a separate process against the `*_test` database with the settings in the process environment (never in a committed file), stop the compose backend meanwhile and start it again afterwards.
 
-_(planned)_ `npm run test:e2e` will start the backend with `LLM_BACKEND=fake` and `EMBEDDER_BACKEND=fake` when the main flow exists. Automated tests always use fake LLM and embedding providers.
+**Main flow end to end (change `main-flow-e2e`).** `frontend/e2e/main-flow.real-backend.spec.ts` walks the product through the interface (upload, processing by the worker, enrolment, question, answer with its source, and a student who is not enrolled). CI runs it, with `real-backend.spec.ts` without its expiry case, in the step `browser-flow` of the job `privileges`: API as `asistente_app`, worker as `asistente_worker`, teacher created as `asistente_cli`, fake embedder and the test model of `backend/tests/e2e_app.py` (it quotes the first retrieved block and cites it). `npm run test:e2e` alone skips these specs and needs no backend.
+
+To run it outside CI use a **disposable** PostgreSQL with pgvector (never the compose database) on Linux, **two** empty disposable clusters (`flow` and `tests`, as in the gate below), a clean checkout without local env files (the step refuses `backend/.env`, `.env.worker`, `.env.cli`, `frontend/.env` and `.env.local`; also move any other `frontend/.env.*` away, which it does not check, TD-093; the committed `*.example` files are fine), `PG_ADMIN_USER`, `PG_ADMIN_PASSWORD`, `FLOW_HOST`, `FLOW_PORT`, `TESTS_HOST`, `TESTS_PORT`, `CI_ALLOWED_HOSTS` and `APP_ENV=test` in the environment, `uv sync --frozen --extra ingestion` done in `backend/`, `npm ci` and `npx playwright install chromium` done in `frontend/`, and then, from the repository root:
+
+```bash
+bash .github/scripts/privilege_gate.sh prerequisites
+bash .github/scripts/privilege_gate.sh clusters   # refuses a cluster that is not empty and disposable: never skip it
+bash .github/scripts/privilege_gate.sh flow
+bash .github/scripts/privilege_gate.sh browser-flow   # own ports 18000 and 15173 (E2E_API_PORT, E2E_WEB_PORT); refuses taken ports
+```
+
+The run leaves its fictitious rows in that disposable database. Automated tests always use substitute model and embedding providers.
 
 ## 5. Branching and commits
 
@@ -505,7 +516,8 @@ Change `database-least-privilege`, decision D5. The job `privileges` of the work
 | `privilege-unit` | matrix, inventory (a table without a decision fails and is named), generated SQL, `FetchedValue` columns, and the workflow and script tests |
 | `role-suites` | the role-bound integration suites (marker `role_bound`): bootstrap, adoption, grants, verify, lifecycle, denied operations, paths, teacher and CLI, ORM SQL inspection, consent and TD-039 persistence, API routes, effective privileges, coverage guards |
 | `roles-mode` | the existing API and ingestion tests with the code under test as its production role (`--least-privilege -m least_privilege`), in a separate process so the fixtures of the previous step cannot interfere |
-| `summary` | runs even after a failure: every report must exist, have no failure, no error, **no skipped test** and at least the expected number of tests (`MIN_UNIT`, `MIN_ROLE_SUITES`, `MIN_ROLES_MODE`); it prints the number of privilege tests executed and appends it to the job summary |
+| `browser-flow` | the end-to-end test of the main flow and the authentication cases in a real browser, on the verified `flow` cluster, with the restricted roles and no external model |
+| `summary` | runs even after a failure: every report must exist, have no failure, no error, **no skipped test** and at least the expected number of tests (`MIN_UNIT`, `MIN_ROLE_SUITES`, `MIN_ROLES_MODE`, `MIN_BROWSER_MAIN`, `MIN_BROWSER_AUTH`; the browser tests are counted in the same total); it prints the number of privilege tests executed and appends it to the job summary |
 
 Rules the gate keeps (and `tests/unit/test_ci_workflow.py` enforces): `permissions: contents: read` for the whole workflow, no `secrets.*`, only `push` and `pull_request` triggers (never `pull_request_target`), GitHub-hosted runner with a time limit, checkout without keeping the token, no `continue-on-error`, `|| true`, `set +e` or `exit 0` in the job, `TEST_CLUSTER_IS_DISPOSABLE` set only by the gate script, and no administrator or role credential in the job-wide environment. The ordinary `backend` job runs the integration tests with `-m "not role_bound"`; the role-bound ones need the clusters of this job and are never skipped silently.
 
@@ -529,7 +541,7 @@ What the gate does not prove, so nobody over-reads it: it was first validated st
 
 The job names `backend`, `privileges` and `frontend` are the check names; renaming a job removes it from the required checks without any warning, which is why the workflow test pins the job and its steps.
 
-**Running the gate locally** needs Docker and at least 6 GB of free memory: `openspec/changes/archive/2026-11-16-database-least-privilege/reports/group-10/run_gate_local.sh <output> <scenario>` creates two disposable clusters on an internal network (no published port), runs the eight steps with the semantics of Actions (the first failing step stops the job, the summary always runs) and removes everything; the scenarios `missing-prerequisite`, `foreign-database`, `same-server`, `failing-test`, `new-table`, `skipped-test`, `too-few-tests` and `drift-blind` show that the job fails and why.
+**Running the gate locally** (note: the runner named here predates the step `browser-flow`; it does not run it, so its `summary` now reports the two browser reports as missing; run that step as described above) needs Docker and at least 6 GB of free memory: `openspec/changes/archive/2026-11-16-database-least-privilege/reports/group-10/run_gate_local.sh <output> <scenario>` creates two disposable clusters on an internal network (no published port), runs the eight steps with the semantics of Actions (the first failing step stops the job, the summary always runs) and removes everything; the scenarios `missing-prerequisite`, `foreign-database`, `same-server`, `failing-test`, `new-table`, `skipped-test`, `too-few-tests` and `drift-blind` show that the job fails and why.
 
 ## 7. Troubleshooting
 
