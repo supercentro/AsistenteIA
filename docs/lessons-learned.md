@@ -71,6 +71,9 @@ Sources: `openspec/changes/archive/2026-10-27-project-scaffold/` and `.../2026-1
 | L64 | A text that sends the user to a screen must hold in every configuration where it is shown | student-learning-profile (PR 2) | implemented |
 | L65 | Role-bound and ordinary integration suites must not share one database cluster | student-learning-profile (PR 1) | accepted |
 | L66 | An evaluation with a fake model proves the mechanics, not the effect, and the report must say so | student-learning-profile | implemented |
+| L67 | A value passed to an experiment must be shown to change its behaviour | rag-retrieval-quality | pending |
+| L68 | A gate criterion needs a test that makes it fail | rag-retrieval-quality | pending |
+| L69 | Check that a relaunched background run is the only one alive | rag-retrieval-quality | pending |
 
 ## Lessons
 
@@ -641,3 +644,24 @@ Sources: `openspec/changes/archive/2026-10-27-project-scaffold/` and `.../2026-1
 - **Preventive measure:** state in the report what the run proves and what it does not, keep the real-model comparison as its own open task or change with an owner-approved criterion, and do not build a simulated model that obeys the prompt: it would only test the simulation.
 - **Status:** implemented (task 3.4 split on 2026-12-04; the comparison is planned in `student-preferences-real-model-evaluation`; TD-087 (d) stays open).
 - **Evidence:** `openspec/changes/student-learning-profile/reports/2026-12-04-closure-assessment.md`, `openspec/changes/student-learning-profile/reports/2026-12-03-step-1-6-backend-implementation.md` (offline evaluation section).
+
+### L67. A value passed to an experiment must be shown to change its behaviour
+
+- **What happened:** a four-value sweep of a confidence constant ran one value four times: the function had bound its default at import, so setting the module constant did nothing, and identical results were read as "the constant does not matter".
+- **Preventive measure:** a test changes the value and checks that the behaviour changes; the report header records what was really applied; identical results across a sweep are a defect until explained.
+- **Status:** pending: nothing in `main` enforces it. The control was written in the comparison command of the experiment, which is not versioned.
+- **Evidence:** `openspec/changes/archive/2026-12-10-rag-retrieval-quality/closure.md`, `openspec/changes/archive/2026-12-10-rag-retrieval-quality/reports/`.
+
+### L68. A gate criterion needs a test that makes it fail
+
+- **What happened:** the isolation and model-call criteria of an acceptance gate reported "met" for every variant because the counters were attached only to the arm that is never gated.
+- **Preventive measure:** for every criterion of a gate, a test injects a violation and expects "not met".
+- **Status:** pending: nothing in `main` enforces it. The control was written in the comparison command of the experiment, which is not versioned.
+- **Evidence:** `openspec/changes/archive/2026-12-10-rag-retrieval-quality/closure.md`, `openspec/changes/archive/2026-12-10-rag-retrieval-quality/reports/`.
+
+### L69. Check that a relaunched background run is the only one alive
+
+- **What happened:** a measurement was relaunched while the earlier copy was still running; both used one disposable database and the one that had built the schema dropped it under the other.
+- **Preventive measure:** stop the earlier process and confirm it is gone before relaunching; one disposable database per run (TD-092).
+- **Status:** pending.
+- **Evidence:** `openspec/changes/archive/2026-12-10-rag-retrieval-quality/closure.md`, `openspec/changes/archive/2026-12-10-rag-retrieval-quality/reports/`.

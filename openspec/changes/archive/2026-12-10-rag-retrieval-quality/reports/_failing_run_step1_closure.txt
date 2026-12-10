@@ -1,0 +1,8 @@
+_______________ test_a_failed_cleanup_says_how_many_rows_and_why _______________
+    def test_a_failed_cleanup_says_how_many_rows_and_why(monkeypatch: pytest.MonkeyPatch) -> None:
+FAILED tests/unit/test_evaluation_golden_set_v0_3.py::test_the_default_set_of_the_harness_is_still_the_historical_one
+FAILED tests/unit/test_evaluation_golden_set_v0_3.py::test_the_new_set_contains_the_historical_cases_unchanged_and_the_same_corpus
+FAILED tests/unit/test_evaluation_golden_set_v0_3.py::test_the_new_cases_never_reach_a_model_and_keep_their_split
+FAILED tests/unit/test_evaluation_golden_set_v0_3.py::test_the_readme_says_the_new_cases_are_pending_review_and_fictitious
+FAILED tests/unit/test_evaluation_cleanup.py::test_a_failed_cleanup_says_how_many_rows_and_why
+5 failed, 2 passed in 2.03s

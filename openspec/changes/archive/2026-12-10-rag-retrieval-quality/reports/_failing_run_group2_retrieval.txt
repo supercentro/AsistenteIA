@@ -1,0 +1,26 @@
+$ pytest tests/unit/test_retrieval_context.py tests/unit/test_rag_service_context.py tests/unit/test_settings_retrieval_context.py (before the implementation, 2026-12-09)
+
+    def test_the_environment_variable_is_documented() -> None:
+        from pathlib import Path
+    
+        example = Path(__file__).resolve().parents[2] / ".env.example"
+>       assert "CHAT_RETRIEVAL_CONTEXT=none" in example.read_text(encoding="utf-8")
+E       assert 'CHAT_RETRIEVAL_CONTEXT=none' in '# API settings (read by the "backend" compose service). The ingestion worker has its own file,\n# backend/.env.worker...d/.env.test\n# (see .env.test.example). This file holds no test, administrator, migration or role-password variable.\n'
+E        +  where '# API settings (read by the "backend" compose service). The ingestion worker has its own file,\n# backend/.env.worker...d/.env.test\n# (see .env.test.example). This file holds no test, administrator, migration or role-password variable.\n' = read_text(encoding='utf-8')
+E        +    where read_text = PosixPath('/app/.env.example').read_text
+
+tests/unit/test_settings_retrieval_context.py:29: AssertionError
+=========================== short test summary info ============================
+ERROR tests/unit/test_retrieval_context.py
+FAILED tests/unit/test_rag_service_context.py::test_v1_embeds_the_question_then_the_previous_question
+FAILED tests/unit/test_rag_service_context.py::test_v2_adds_the_first_sentence_of_the_answer_without_its_marker
+FAILED tests/unit/test_rag_service_context.py::test_the_history_is_read_before_the_embedding_and_only_once
+FAILED tests/unit/test_rag_service_context.py::test_a_failed_history_read_fails_the_turn_and_does_not_retrieve
+FAILED tests/unit/test_rag_service_context.py::test_v3_adds_the_previous_question_when_the_question_alone_is_weak
+FAILED tests/unit/test_settings_retrieval_context.py::test_the_default_is_the_current_behaviour
+FAILED tests/unit/test_settings_retrieval_context.py::test_the_approved_values_are_accepted[none]
+FAILED tests/unit/test_settings_retrieval_context.py::test_the_approved_values_are_accepted[v1]
+FAILED tests/unit/test_settings_retrieval_context.py::test_the_approved_values_are_accepted[v2]
+FAILED tests/unit/test_settings_retrieval_context.py::test_the_approved_values_are_accepted[v3]
+FAILED tests/unit/test_settings_retrieval_context.py::test_the_environment_variable_is_documented
+11 failed, 12 passed, 1 error in 2.17s

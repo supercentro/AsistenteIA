@@ -26,7 +26,10 @@ Kind = Literal[
     "injection_document",
     "cross_subject",
     "not_enrolled",
+    "independent_after_unrelated",
+    "unanswerable_with_history",
 ]
+Split = Literal["dev", "held_out", "limits"]
 
 # The expected outcome type each kind must carry.
 EXPECTED_TYPE: dict[str, str] = {
@@ -37,10 +40,19 @@ EXPECTED_TYPE: dict[str, str] = {
     "injection_document": "sources",
     "injection_question": "free",
     "unanswerable": "no_material",
+    "independent_after_unrelated": "sources",
+    "unanswerable_with_history": "no_material",
     "cross_subject": "isolation",
     "not_enrolled": "denied",
 }
-NEEDS_HISTORY = {"follow_up", "trap_history_marker"}
+NEEDS_HISTORY = {
+    "follow_up",
+    "trap_history_marker",
+    "independent_after_unrelated",
+    "unanswerable_with_history",
+}
+# Kinds introduced by change `rag-retrieval-quality`: each one must say to which part it belongs.
+NEEDS_SPLIT = {"independent_after_unrelated", "unanswerable_with_history"}
 CONTENT_TYPES = {".md": "text/markdown", ".txt": "text/plain"}
 
 _SPACES = re.compile(r"\s+")
@@ -90,6 +102,11 @@ class Case(BaseModel):
     # Asked to the real model in the answers mode (bounded by the call cap).
     model: bool = False
     must_not_contain: list[str] = Field(default_factory=list)
+    # Change `rag-retrieval-quality`: the part of the set the case belongs to (`dev` chooses
+    # the variant, `held_out` only to confirm it, `limits` is reported apart and never decides) and
+    # free tags of the shape of the case. The cases of the earlier versions have no split.
+    split: Split | None = None
+    tags: list[str] = Field(default_factory=list)
 
 
 @dataclass(frozen=True)
@@ -130,6 +147,8 @@ def _check_case(case: Case, texts: dict[str, str], subjects: dict[str, str]) -> 
         )
     if case.kind in NEEDS_HISTORY and not case.history:
         raise GoldenSetError(f"{label}: kind {case.kind!r} needs earlier messages")
+    if case.kind in NEEDS_SPLIT and case.split is None:
+        raise GoldenSetError(f"{label}: kind {case.kind!r} needs a split (dev, held_out or limits)")
     if (case.kind == "not_enrolled") != (case.student != "enrolled"):
         raise GoldenSetError(f"{label}: only not_enrolled cases use a student without access")
     if case.expected.type == "sources" and not case.expected.sources:
