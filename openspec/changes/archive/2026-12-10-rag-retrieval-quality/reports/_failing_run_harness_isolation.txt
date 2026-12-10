@@ -1,0 +1,12 @@
+        (message,) = runner._cleanup("url", created)
+        assert message.startswith("cleanup left 2 synthetic rows behind")
+>       assert "RuntimeError" in message
+E       AssertionError: assert 'RuntimeError' in 'cleanup left 2 synthetic rows behind'
+
+tests/unit/test_evaluation_isolation.py:86: AssertionError
+=========================== short test summary info ============================
+FAILED tests/unit/test_evaluation_isolation.py::test_a_second_run_on_the_same_database_is_refused
+FAILED tests/unit/test_evaluation_isolation.py::test_the_lock_is_taken_and_released_around_the_run
+FAILED tests/unit/test_evaluation_isolation.py::test_the_lock_is_released_when_the_run_fails
+FAILED tests/unit/test_evaluation_isolation.py::test_a_failed_cleanup_says_how_many_rows_and_why
+4 failed in 1.16s

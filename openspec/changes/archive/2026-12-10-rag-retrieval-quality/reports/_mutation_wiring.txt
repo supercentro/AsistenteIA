@@ -1,0 +1,4 @@
+V3 constant not rebound -> KILLED 1 failed in 1.28s
+model attempts forced to 0 -> KILLED 1 failed, 3 passed in 1.60s
+violations forced to 0 -> KILLED 1 failed, 3 passed in 1.53s
+baseline problems dropped -> KILLED 1 failed, 5 passed in 1.74s

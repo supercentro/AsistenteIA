@@ -1,0 +1,12 @@
+               ^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'tests.evaluation.context_comparison' has no attribute 'command_digest'
+
+tests/unit/test_evaluation_wiring.py:76: AttributeError
+=========================== short test summary info ============================
+FAILED tests/unit/test_evaluation_wiring.py::test_the_v3_constant_reaches_the_service
+FAILED tests/unit/test_evaluation_wiring.py::test_the_effective_constant_is_checked_and_a_broken_wiring_refuses
+FAILED tests/unit/test_evaluation_wiring.py::test_a_model_attempt_is_counted_and_refused
+FAILED tests/unit/test_evaluation_wiring.py::test_a_violation_in_a_variant_reaches_its_metrics_and_fails_the_gate
+FAILED tests/unit/test_evaluation_wiring.py::test_the_baseline_arm_cannot_hide_a_violation
+FAILED tests/unit/test_evaluation_wiring.py::test_the_report_names_the_command_that_produced_it
+6 failed in 1.83s
