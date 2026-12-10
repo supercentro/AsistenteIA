@@ -206,7 +206,10 @@ def _cleanup(url: str, created: _Created) -> list[str]:
                 _sql(url, statement, id=row_id)
             except Exception as error:  # noqa: BLE001 - keep deleting the rest, report afterwards
                 failures.append(error)
-    return [f"cleanup left {len(failures)} synthetic rows behind"] if failures else []
+    if not failures:
+        return []
+    kinds = ", ".join(sorted({type(error).__name__ for error in failures}))
+    return [f"cleanup left {len(failures)} synthetic rows behind ({kinds})"]
 
 
 @dataclass
