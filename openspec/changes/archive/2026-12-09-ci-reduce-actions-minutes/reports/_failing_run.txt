@@ -1,0 +1,14 @@
+workflow = {'name': 'CI', 'permissions': {'contents': 'read'}, 'jobs': {'backend': {'runs-on': 'ubuntu-latest', 'timeout-minutes'...format:check'}, {'name': 'Type check', 'run': 'npm run typecheck'}, ...]}}, 'on': {'push': None, 'pull_request': None}}
+
+    def test_a_push_to_main_has_its_own_group_per_commit_and_is_never_cancelled(
+        workflow: dict[str, Any],
+    ) -> None:
+>       concurrency = workflow["concurrency"]
+                      ^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'concurrency'
+
+tests/unit/test_ci_workflow.py:253: KeyError
+=========================== short test summary info ============================
+FAILED tests/unit/test_ci_workflow.py::test_a_push_only_runs_the_workflow_for_main
+FAILED tests/unit/test_ci_workflow.py::test_a_push_to_main_has_its_own_group_per_commit_and_is_never_cancelled
+2 failed, 24 passed in 1.96s
