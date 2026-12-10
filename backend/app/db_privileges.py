@@ -101,6 +101,22 @@ KNOWN_COLUMNS: Final[dict[str, frozenset[str]]] = {
             "updated_at",
         }
     ),
+    "llm_usage_events": frozenset(
+        {
+            "id",
+            "occurred_at",
+            "model",
+            "backend",
+            "outcome",
+            "http_status",
+            "attempts",
+            "latency_ms",
+            "input_tokens",
+            "output_tokens",
+            "reasoning_tokens",
+            "cached_tokens",
+        }
+    ),
     "message_sources": frozenset(
         {"id", "message_id", "chunk_id", "document_filename", "page_number", "rank", "score"}
     ),
@@ -230,6 +246,9 @@ MATRIX: Final[dict[str, dict[str, TableGrant]]] = {
             update=_cols("answer_length", "explanation_style", "updated_at"),
             delete=True,
         ),
+        # Change `llm-usage-metering` (M6): the application writes one row per model call and can
+        # do nothing else with the table; reading and purging belong to the command-line role.
+        "llm_usage_events": TableGrant(insert=_all("llm_usage_events")),
     },
     WORKER: {
         "users": TableGrant(),
@@ -271,6 +290,7 @@ MATRIX: Final[dict[str, dict[str, TableGrant]]] = {
         "messages": TableGrant(),
         "message_sources": TableGrant(),
         "student_subject_preferences": TableGrant(),
+        "llm_usage_events": TableGrant(),
     },
     CLI: {
         "users": TableGrant(
@@ -289,5 +309,6 @@ MATRIX: Final[dict[str, dict[str, TableGrant]]] = {
         "messages": TableGrant(),
         "message_sources": TableGrant(),
         "student_subject_preferences": TableGrant(),
+        "llm_usage_events": TableGrant(select=_all("llm_usage_events"), delete=True),
     },
 }

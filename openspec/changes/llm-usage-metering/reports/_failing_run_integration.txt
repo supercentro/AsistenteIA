@@ -1,0 +1,6 @@
+E   ModuleNotFoundError: No module named 'app.repositories.llm_usage_repository'
+E   ModuleNotFoundError: No module named 'app.repositories.llm_usage_repository'
+ERROR tests/integration/test_chat_llm_usage.py
+ERROR tests/integration/test_db_roles_llm_usage.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+7 tests collected, 2 errors in 1.84s

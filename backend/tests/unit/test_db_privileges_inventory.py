@@ -145,9 +145,12 @@ def test_api_needs_derived_from_orm_statements(inventory: Inventory) -> None:
     assert "role" not in api["users"]["INSERT"]
 
 
-def test_cli_needs_only_users(inventory: Inventory) -> None:
+def test_cli_needs_only_users_and_the_usage_figures(inventory: Inventory) -> None:
     cli = inventory.required("cli")
-    assert set(cli) == {"users"}
+    assert set(cli) == {"users", "llm_usage_events"}
+    assert set(cli["llm_usage_events"]) == {"SELECT", "DELETE"}
+    assert set(inventory.required("api")["llm_usage_events"]) == {"INSERT"}
+    assert "llm_usage_events" not in inventory.required("worker")
     assert cli["users"]["INSERT"] == {
         "name",
         "email",

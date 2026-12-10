@@ -216,6 +216,8 @@ def test_nothing_is_granted_beyond_the_matrix() -> None:
     assert cli_grants == sorted(
         [
             f'GRANT SELECT ON TABLE "public"."users" TO {cli}',
+            f'GRANT SELECT ON TABLE "public"."llm_usage_events" TO {cli}',
+            f'GRANT DELETE ON TABLE "public"."llm_usage_events" TO {cli}',
             f'GRANT INSERT ("email", "name", "password_hash", "role") ON TABLE "public"."users" TO {cli}',  # noqa: E501
         ]
     )

@@ -20,6 +20,7 @@ from app.models.user import User
 from app.rag.embedder import Embedder
 from app.schemas.chat import ChatRequest, ChatResponse, SourceSchema
 from app.services.llm_service import LLMService
+from app.services.llm_usage import metered, save_usage
 from app.services.prompt_builder import attribution_of
 from app.services.rag_service import ChatResult, RAGService, RetrievedContext
 
@@ -109,7 +110,20 @@ async def ask_question(
             service.llm,
             context.student_id,
         )
-    answer_text = await service.generate(context)  # no database session is open here
+    # No database session is open while the model answers.
+    if context.chunks and settings.llm_usage_metering_enabled:
+        # Change `llm-usage-metering`: recorded here, so that a call counts even if the turn is
+        # then refused. A failure to record changes nothing.
+        sessions = request.app.state.session_factory
+        answer_text = await metered(
+            lambda: service.generate(context),
+            llm=service.llm,
+            sink=lambda item: save_usage(sessions, item),
+            model=settings.chat_llm_model,
+            backend=settings.llm_backend,
+        )
+    else:
+        answer_text = await service.generate(context)
     result = await run_in_threadpool(
         _persist_phase,
         request.app.state.session_factory,

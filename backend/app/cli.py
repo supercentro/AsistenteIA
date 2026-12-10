@@ -9,6 +9,7 @@ import getpass
 import os
 import sys
 from collections.abc import Callable, Mapping
+from datetime import UTC, datetime, time, timedelta
 from typing import NoReturn, TextIO
 
 from dotenv import dotenv_values
@@ -20,6 +21,7 @@ from app.core.database import create_db_engine, create_session_factory
 from app.core.errors import ConflictError
 from app.core.security import PasswordService
 from app.models.user import UserRole
+from app.repositories.llm_usage_repository import LLMUsageRepository
 from app.repositories.user_repository import UserRepository
 from app.schemas.auth import (
     MAX_PASSWORD_LENGTH,
@@ -27,6 +29,7 @@ from app.schemas.auth import (
     Email,
     ensure_no_control_characters,
 )
+from app.services.llm_usage_report import build_report, parse_prices
 from app.services.user_admin_service import UserAdminService
 
 SEED_VARIABLES = (
@@ -95,6 +98,14 @@ def build_parser() -> argparse.ArgumentParser:
         "--password-stdin",
         action="store_true",
         help="read the password from the first line of standard input instead of prompting",
+    )
+
+    usage = commands.add_parser(
+        "llm-usage-report", help="model consumption and estimated cost", allow_abbrev=False
+    )
+    usage.add_argument("--days", type=int, default=30, choices=range(1, 367), metavar="1..366")
+    commands.add_parser(
+        "llm-usage-purge", help="delete usage records older than the retention", allow_abbrev=False
     )
 
     commands.add_parser(
@@ -198,6 +209,62 @@ def _seed(
     session.commit()
 
 
+THRESHOLD_PASSED_EXIT_CODE = 3
+
+
+def _usage_report(
+    args: argparse.Namespace,
+    settings: CliSettings,
+    session: Session,
+    out: Callable[[str], None],
+) -> int:
+    try:
+        prices = parse_prices(settings.llm_usage_prices)
+    except ValueError as exc:
+        raise CliError(str(exc)) from None
+    today = datetime.now(UTC).date()
+    first_shown = today - timedelta(days=args.days - 1)
+    # The monthly threshold needs the whole month even when fewer days are shown.
+    since = min(first_shown, today.replace(day=1))
+    records = LLMUsageRepository(session).list_since(datetime.combine(since, time(), UTC))
+    report = build_report(
+        records,
+        prices,
+        today=today,
+        daily_attempts_limit=settings.llm_usage_daily_attempts_limit,
+        monthly_cost_limit_usd=settings.llm_usage_monthly_cost_limit_usd,
+    )
+    out(
+        "day model backend calls failures requests latency_avg/max_ms tokens_in/out "
+        "unmeasured estimated_usd"
+    )
+    for row in report.rows:
+        if row.day < first_shown:
+            continue
+        requests = f"{row.attempts}"
+        if row.calls_without_attempts:
+            requests += f"+{row.calls_without_attempts}_uncounted"
+        cost = "unknown" if row.estimated_cost_usd is None else f"{row.estimated_cost_usd:.4f}"
+        out(
+            f"{row.day} {row.model} {row.backend} {row.calls} {row.failures} {requests} "
+            f"{row.latency_avg_ms}/{row.latency_max_ms} {row.input_tokens}/{row.output_tokens} "
+            f"{row.unmeasured_calls} {cost}"
+        )
+    for note in report.notes:
+        out(f"note: {note}")
+    out("note: costs are estimates from configured prices, not a bill")
+    for breach in report.breaches:
+        out(f"THRESHOLD: {breach}")
+    return THRESHOLD_PASSED_EXIT_CODE if report.breaches else 0
+
+
+def _usage_purge(settings: CliSettings, session: Session, out: Callable[[str], None]) -> None:
+    days = settings.llm_usage_retention_days
+    deleted = LLMUsageRepository(session).delete_before(datetime.now(UTC) - timedelta(days=days))
+    session.commit()
+    out(f"deleted {deleted} usage records older than {days} days")
+
+
 def run(
     argv: list[str],
     *,
@@ -216,6 +283,10 @@ def run(
     try:
         if args.command == "create-teacher":
             _create_teacher(args, session, passwords, stdin, prompt_password, out)
+        elif args.command == "llm-usage-report":
+            return _usage_report(args, settings, session, out)
+        elif args.command == "llm-usage-purge":
+            _usage_purge(settings, session, out)
         else:
             _seed(settings, session, passwords, env, out)
         return 0

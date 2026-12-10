@@ -87,8 +87,18 @@ def test_the_migrate_example_holds_exactly_the_migrator_url() -> None:
     assert set(declared("migrate")) == {"MIGRATION_DATABASE_URL"}
 
 
+# Change `llm-usage-metering`: optional, not secret, and commented out in the example.
+CLI_USAGE_SETTINGS = {
+    "LLM_USAGE_RETENTION_DAYS",
+    "LLM_USAGE_DAILY_ATTEMPTS_LIMIT",
+    "LLM_USAGE_MONTHLY_COST_LIMIT_USD",
+    "LLM_USAGE_PRICES",
+}
+
+
 def test_the_cli_example_holds_exactly_the_cli_url_for_the_cli_role() -> None:
-    assert set(declared("cli")) == {"CLI_DATABASE_URL"}
+    assert set(declared("cli")) == {"CLI_DATABASE_URL", *CLI_USAGE_SETTINGS}
+    assert not any(declared("cli")[name][0] for name in CLI_USAGE_SETTINGS)
     parts = urlsplit(declared("cli")["CLI_DATABASE_URL"][1])
 
     assert parts.username == "asistente_cli" and parts.hostname == "db"
@@ -106,6 +116,8 @@ def test_the_test_example_holds_exactly_the_two_host_only_urls() -> None:
 @pytest.mark.parametrize("kind", ["migrate", "roles", "cli", "test"])
 def test_the_new_examples_hold_only_placeholders(kind: str) -> None:
     for name, (active, raw) in declared(kind).items():
+        if kind == "cli" and name in CLI_USAGE_SETTINGS:
+            continue  # checked above: documented but inactive
         assert active, name
         assert "CHANGE_ME" in raw, name
 

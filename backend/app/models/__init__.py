@@ -1,6 +1,7 @@
 from app.models.conversation import Conversation, Message, MessageRole, MessageSource
 from app.models.document import Document, DocumentChunk, DocumentStatus
 from app.models.ingestion import DOCUMENT_ERROR_MESSAGES, DocumentErrorCode, IngestionJob
+from app.models.llm_usage import LLMUsageEvent
 from app.models.preference import AnswerLength, ExplanationStyle, StudentSubjectPreference
 from app.models.subject import Enrollment, Subject
 from app.models.topic import DocumentTopic, DocumentTopicSet, TopicSource
@@ -19,6 +20,7 @@ __all__ = [
     "Enrollment",
     "ExplanationStyle",
     "IngestionJob",
+    "LLMUsageEvent",
     "Message",
     "MessageRole",
     "MessageSource",
