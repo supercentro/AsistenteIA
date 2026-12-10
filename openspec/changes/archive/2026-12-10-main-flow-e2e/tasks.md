@@ -1,6 +1,6 @@
 # Tasks
 
-> Planned and implemented 2026-12-10. D-E1 (option A) and D-E3 approved by the owner. No Gemini, no real data, no change under `backend/app` or `frontend/src`. No commit, push or pull request.
+> Planned and implemented 2026-12-10. D-E1 (option A) and D-E3 approved by the owner. No Gemini, no real data, no change under `backend/app` or `frontend/src`. Published through pull request #73 (merged as `a71916d`).
 
 ## 0. Branch and decisions
 
@@ -28,7 +28,7 @@
 - [x] 3.4 Step N+3: Playwright CLI walk of the flow on the disposable stack with a screenshot, plus the committed suite (`reports/2026-12-10-step-N+3-e2e-verification.md`)
 - [x] 3.5 Step N+4: `docs/development_guide.md`, `docs/technical-debt.md` (TD-041 rewritten, TD-020 note)
 - [x] 3.6 Independent adversarial review; its Majors fixed and re-reviewed (`reports/2026-12-10-adversarial-review.md`)
-- [ ] 3.7 Final MUST gates after the last change; **five consecutive green runs of the job `privileges` on GitHub** (not possible without a push; five local runs recorded instead, which do not satisfy this task)
+- [x] 3.7 Final MUST gates after the last change; five consecutive green runs of the job `privileges` on GitHub (`reports/2026-12-10-final-verification-and-ci-stability.md`: five on pull request #73 and one on `main`)
 
 ## Workflow follow-up
 

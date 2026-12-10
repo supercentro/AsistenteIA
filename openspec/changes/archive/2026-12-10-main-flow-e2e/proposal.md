@@ -1,6 +1,6 @@
 # Proposal
 
-> Planned and implemented on 2026-12-10 with the owner's authorisation (D-E1 option A and D-E3 approved). Not committed or published: the runs on GitHub are still to be observed.
+> Planned and implemented on 2026-12-10 with the owner's authorisation (D-E1 option A and D-E3 approved). Merged to `main` through pull request #73 (`a71916d`) after five consecutive green runs of the job on GitHub, and a sixth on `main`.
 
 ## Why
 
