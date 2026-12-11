@@ -692,7 +692,7 @@ Sources: `openspec/changes/archive/2026-10-27-project-scaffold/` and `.../2026-1
 - **What happened:** `llm-usage-dashboard` added a route and five settings but not the role-bound scenario of the route nor the list of API-only settings. Both tests would have failed in CI; the backend could not run on the development host, and the independent review found them.
 - **Preventive measure:** when adding a route or a setting, search the tests for a sibling route path and a sibling setting name and update every enumeration found. Do not treat linting as evidence that the backend was checked.
 - **Status:** implemented for this change; the search is a manual step.
-- **Evidence:** `backend/tests/integration/test_db_roles_api_routes.py`, `backend/tests/unit/test_worker_settings.py`, `openspec/changes/llm-usage-dashboard/reports/2026-12-11-adversarial-review.md`.
+- **Evidence:** `backend/tests/integration/test_db_roles_api_routes.py`, `backend/tests/unit/test_worker_settings.py`, `openspec/changes/archive/2026-12-11-llm-usage-dashboard/reports/2026-12-11-adversarial-review.md`.
 
 ### L74. A "within limit" status needs every figure it depends on
 
