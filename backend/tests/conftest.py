@@ -18,6 +18,7 @@ from tests.least_privilege import ENV_FLAG, enabled
 LEAST_PRIVILEGE_MODULES = frozenset(
     {
         "test_chat_llm_usage",  # the chat with metering, under the application role
+        "test_admin_llm_usage_api",  # the figures read with the column grant of that role
         "test_auth_register",
         "test_auth_login",
         "test_auth_logging",

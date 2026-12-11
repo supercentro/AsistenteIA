@@ -1,0 +1,23 @@
+Statements run as asistente_app on a disposable PostgreSQL 15 cluster built with db-bootstrap, db-migrate and db-verify (2026-12-11, fictitious rows).
+
+SELECT xmin FROM llm_usage_events                                                            -> ERROR:  permission denied for table llm_usage_events
+SELECT xmax FROM llm_usage_events                                                            -> ERROR:  permission denied for table llm_usage_events
+SELECT cmin FROM llm_usage_events                                                            -> ERROR:  permission denied for table llm_usage_events
+SELECT ctid FROM llm_usage_events                                                            -> ERROR:  permission denied for table llm_usage_events
+SELECT tableoid FROM llm_usage_events LIMIT 1                                                -> ERROR:  permission denied for table llm_usage_events
+SELECT id FROM llm_usage_events                                                              -> ERROR:  permission denied for table llm_usage_events
+SELECT * FROM llm_usage_events                                                               -> ERROR:  permission denied for table llm_usage_events
+SELECT row_to_json(e) FROM llm_usage_events e                                                -> ERROR:  permission denied for table llm_usage_events
+SELECT model FROM llm_usage_events ORDER BY xmin                                             -> ERROR:  could not identify an ordering operator for type xid LINE 1: SELECT model FROM llm
+SELECT model FROM llm_usage_events WHERE ctid = '(0,1)'                                      -> ERROR:  permission denied for table llm_usage_events
+SELECT pg_xact_commit_timestamp(xmin) FROM llm_usage_events                                  -> ERROR:  permission denied for table llm_usage_events
+SELECT model FROM llm_usage_events FOR SHARE                                                 -> ERROR:  permission denied for table llm_usage_events
+UPDATE llm_usage_events SET latency_ms=0                                                     -> ERROR:  permission denied for table llm_usage_events
+DELETE FROM llm_usage_events                                                                 -> ERROR:  permission denied for table llm_usage_events
+TRUNCATE llm_usage_events                                                                    -> ERROR:  permission denied for table llm_usage_events
+SELECT row_number() OVER (), occurred_at::date, latency_ms FROM llm_usage_events LIMIT 3     -> 1|2026-12-11|400 2|2026-12-11|2100 3|2026-12-11|30000
+SELECT count(*) FROM information_schema.column_privileges WHERE table_name='llm_usage_events' AND grantee='asistente_app' AND privilege_type='SELECT' -> 11
+SELECT has_table_privilege('llm_usage_events','SELECT')                                      -> f
+SELECT xmin FROM messages LIMIT 1                                                            ->
+SELECT has_table_privilege('messages','SELECT')                                              -> t
+SELECT has_column_privilege('messages','created_at','SELECT')                                -> t

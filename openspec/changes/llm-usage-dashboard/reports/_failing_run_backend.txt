@@ -1,0 +1,45 @@
+New and updated backend tests against the code of d525c4f (disposable containers, 2026-12-11).
+
+== tests/unit/test_llm_usage_dashboard.py
+E   ImportError: cannot import name 'InvalidUsageRangeError' from 'app.core.errors' (/tmp/w/backend/app/core/errors.py)
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.13s
+== tests/unit/test_api_contract.py
+7 failed, 30 passed in 3.17s
+== tests/unit/test_db_privileges_matrix.py
+1 failed, 19 passed in 0.38s
+== tests/unit/test_db_privileges_inventory.py
+1 failed, 11 passed in 0.37s
+== tests/unit/test_worker_settings.py
+1 failed, 19 passed in 1.08s
+== tests/integration/test_admin_llm_usage_api.py
+INFO  [alembic.runtime.migration] Running upgrade 0004 -> 0005, Create ingestion_jobs and add documents.error_code.
+15 failed in 1.49s
+== tests/integration/test_admin_role_api.py
+INFO  [alembic.runtime.migration] Running upgrade 0004 -> 0005, Create ingestion_jobs and add documents.error_code.
+3 failed, 62 passed in 8.71s
+
+Role-bound tests against d525c4f (own cluster). Both fail on the behaviour the change adds: the application role cannot read the table and the route does not exist.
+
+== tests/integration/test_db_roles_llm_usage.py
+FAILED tests/integration/test_db_roles_llm_usage.py::test_the_application_inserts_and_reads_figures_but_never_changes_them
+1 failed, 4 passed in 1.37s
+== tests/integration/test_db_roles_api_routes.py
+FAILED tests/integration/test_db_roles_api_routes.py::test_the_usage_figures_are_read_under_the_app_role
+1 failed, 10 passed in 7.27s
+
+Budget states with unknown consumption, new tests against commit 7e30f60 (before the fix):
+
+FAILED tests/unit/test_llm_usage_dashboard.py::test_a_limit_is_said_respected_only_when_every_figure_is_known[items1-cannot_be_checked-within]
+FAILED tests/unit/test_llm_usage_dashboard.py::test_a_limit_is_said_respected_only_when_every_figure_is_known[items2-within-cannot_be_checked]
+FAILED tests/unit/test_llm_usage_dashboard.py::test_a_limit_is_said_respected_only_when_every_figure_is_known[items3-within-cannot_be_checked]
+FAILED tests/unit/test_llm_usage_dashboard.py::test_a_limit_is_said_respected_only_when_every_figure_is_known[items4-within-cannot_be_checked]
+FAILED tests/unit/test_llm_usage_dashboard.py::test_a_limit_is_said_respected_only_when_every_figure_is_known[items7-within-cannot_be_checked]
+5 failed, 31 passed in 3.19s
+
+Unknown tokens of a free side (second review of the fix), new tests before the change:
+
+FAILED tests/unit/test_llm_usage_dashboard.py::test_unknown_tokens_block_the_monthly_check_only_when_they_have_a_price[prices0-changes0-within-0.0]
+FAILED tests/unit/test_llm_usage_dashboard.py::test_unknown_tokens_block_the_monthly_check_only_when_they_have_a_price[prices1-changes1-within-2.0]
+FAILED tests/unit/test_llm_usage_dashboard.py::test_unknown_tokens_block_the_monthly_check_only_when_they_have_a_price[prices2-changes2-within-2.0]
+3 failed, 38 passed in 2.47s

@@ -149,6 +149,7 @@ SCENARIOS = {
         "DELETE",
         f"{API}/users/me/preferences",
     ): "test_explanation_preferences_are_written_read_and_deleted_under_the_app_role",
+    ("GET", f"{API}/admin/llm-usage"): "test_the_usage_figures_are_read_under_the_app_role",
 }
 
 
@@ -789,3 +790,21 @@ def test_explanation_preferences_are_written_read_and_deleted_under_the_app_role
         assert client.get(f"{API}/subjects/{first}/preferences", headers=theirs).status_code == 404
         assert client.delete(f"{API}/users/me/preferences", headers=theirs).status_code == 204
         assert count() == 0
+
+
+def test_the_usage_figures_are_read_under_the_app_role(cluster: Cluster, own_database: str) -> None:
+    """Change `llm-usage-dashboard`: the column grant is enough, and the read writes nothing."""
+    admin = insert_user(cluster.admin(own_database), "route.admin@example.com", UserRole.ADMIN)
+    run(
+        cluster.admin(own_database),
+        "INSERT INTO llm_usage_events (id, occurred_at, model, backend, outcome, latency_ms) "
+        "VALUES (gen_random_uuid(), date_trunc('hour', now()), 'm1', 'gemini', 'success', 40)",
+    )
+
+    with api(cluster, own_database, llm_usage_dashboard_enabled=True) as client:
+        token = login_token(client, admin.email)
+        response = client.get(f"{API}/admin/llm-usage", headers=bearer(token))
+
+    assert response.status_code == 200, response.text
+    assert response.json()["totals"]["calls"] == 1
+    assert one(cluster, own_database, "SELECT count(*) FROM llm_usage_events") == 1

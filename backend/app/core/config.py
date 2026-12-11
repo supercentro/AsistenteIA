@@ -29,6 +29,7 @@ from sqlalchemy.engine import make_url
 from sqlalchemy.exc import ArgumentError
 
 from app.core.cpu_quota import detect_cpu_quota
+from app.core.llm_prices import parse_prices
 
 DEFAULT_DEV_CORS_ORIGINS = ["http://localhost:5173"]
 MIN_JWT_SECRET_BYTES = 32
@@ -136,6 +137,13 @@ class Settings(WorkerSettings):
     chat_rate_limit: str = "20/minute"
     # Change `llm-usage-metering`: one row per model call, without content or identity.
     llm_usage_metering_enabled: bool = False
+    # Change `llm-usage-dashboard`: the aggregated figures for an `admin`. Off: the route answers
+    # 404 and the price list is not read. Set the other four as for the commands (`.env.cli`).
+    llm_usage_dashboard_enabled: bool = False
+    llm_usage_retention_days: int = Field(default=90, ge=1, le=3650)
+    llm_usage_daily_attempts_limit: int | None = Field(default=None, ge=1)
+    llm_usage_monthly_cost_limit_usd: float | None = Field(default=None, gt=0, allow_inf_nan=False)
+    llm_usage_prices: str | None = None
     # Password attempts to delete an account, counted per authenticated account (change
     # personal-data-erasure, E4). In memory and per process, like the other limits.
     account_delete_rate_limit: str = "5/minute"
@@ -212,6 +220,12 @@ class Settings(WorkerSettings):
                 "INGESTION_PENDING_BYTES_MAX_MB must be at least MAX_UPLOAD_MB, "
                 "otherwise no file could ever be accepted"
             )
+        return self
+
+    @model_validator(mode="after")
+    def _check_usage_prices(self) -> "Settings":
+        if self.llm_usage_dashboard_enabled:
+            parse_prices(self.llm_usage_prices)
         return self
 
     @model_validator(mode="after")

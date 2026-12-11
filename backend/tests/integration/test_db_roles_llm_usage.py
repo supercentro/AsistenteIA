@@ -1,6 +1,7 @@
 """`llm_usage_events` under the real roles (change `llm-usage-metering`, decision M6).
 
-The application only inserts; the command-line role reads and purges; the worker has nothing.
+The application inserts and reads the figures without `id` (change `llm-usage-dashboard`); it never
+updates or deletes. The command-line role reads and purges; the worker has nothing.
 """
 
 import io
@@ -92,17 +93,35 @@ def count(cluster: Cluster, database: str) -> int:
     return int(row[0])
 
 
-def test_the_application_inserts_and_can_do_nothing_else(
+def test_the_application_inserts_and_reads_figures_but_never_changes_them(
     cluster: Cluster, own_database: str
 ) -> None:
     add(cluster, own_database, "app", record())
     assert count(cluster, own_database) == 1
+    engine = create_db_engine(cluster.role_url("app", own_database))
+    try:
+        with create_session_factory(engine)() as session:
+            (figures,) = LLMUsageRepository(session).list_figures(
+                datetime.now(UTC) - timedelta(days=1)
+            )
+    finally:
+        engine.dispose()
+    assert (figures.model, figures.attempts) == ("m1", 2)
     for sql in (
         "SELECT id FROM llm_usage_events",
+        "SELECT * FROM llm_usage_events",
+        "SELECT llm_usage_events FROM llm_usage_events",
+        # TD-095: the internal transaction order must stay closed with column privileges only.
+        "SELECT xmin FROM llm_usage_events",
+        "SELECT ctid FROM llm_usage_events",
+        "SELECT model FROM llm_usage_events ORDER BY xmin::text",
+        "SELECT model FROM llm_usage_events WHERE xmin IS NOT NULL",
+        "TRUNCATE llm_usage_events",
         "UPDATE llm_usage_events SET latency_ms = 0",
         "DELETE FROM llm_usage_events",
     ):
-        with pytest.raises(ProgrammingError):
+        # The reason matters: a syntax or type error would also be a `ProgrammingError`.
+        with pytest.raises(ProgrammingError, match="permission denied"):
             statement(cluster, own_database, "app", sql)
 
 

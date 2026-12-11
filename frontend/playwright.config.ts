@@ -24,6 +24,8 @@ export default defineConfig({
       VITE_TEACHER_RECOMMENDATIONS_ENABLED: 'true',
       // Only for this test server: the panel of explanation preferences is hidden unless "true".
       VITE_STUDENT_PREFERENCES_ENABLED: 'true',
+      // Only for this test server: the usage screen of an administrator and its link.
+      VITE_LLM_USAGE_DASHBOARD_ENABLED: 'true',
     },
   },
 })

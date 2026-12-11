@@ -149,7 +149,9 @@ def test_cli_needs_only_users_and_the_usage_figures(inventory: Inventory) -> Non
     cli = inventory.required("cli")
     assert set(cli) == {"users", "llm_usage_events"}
     assert set(cli["llm_usage_events"]) == {"SELECT", "DELETE"}
-    assert set(inventory.required("api")["llm_usage_events"]) == {"INSERT"}
+    api_usage = inventory.required("api")["llm_usage_events"]
+    assert set(api_usage) == {"INSERT", "SELECT"}
+    assert "id" not in api_usage["SELECT"] and len(api_usage["SELECT"]) == 11
     assert "llm_usage_events" not in inventory.required("worker")
     assert cli["users"]["INSERT"] == {
         "name",

@@ -17,10 +17,9 @@ from app.models.llm_usage import LLMUsageEvent
 
 
 @dataclass(frozen=True)
-class UsageRecord:
-    """Everything that is kept about one model call: no content, no person."""
+class UsageFigures:
+    """The figures of one model call, without its identifier: what the dashboard may read."""
 
-    id: uuid.UUID
     occurred_at: datetime
     model: str
     backend: str
@@ -34,6 +33,13 @@ class UsageRecord:
     cached_tokens: int | None
 
 
+@dataclass(frozen=True, kw_only=True)
+class UsageRecord(UsageFigures):
+    """Everything that is kept about one model call: no content, no person."""
+
+    id: uuid.UUID
+
+
 class LLMUsageRepository:
     def __init__(self, session: Session) -> None:
         self._session = session
@@ -42,7 +48,7 @@ class LLMUsageRepository:
         # The answer is waiting for this write. This bounds the statement only: waiting for a
         # pooled connection or for a new one has its own, longer limits (TD-094).
         self._session.execute(text("SET LOCAL statement_timeout = '2s'"))
-        # Written out so that nothing is returned: the application role may insert, not read.
+        # Written out so that nothing is returned: adding a record needs no read of it.
         self._session.execute(
             text(
                 "INSERT INTO llm_usage_events (id, occurred_at, model, backend, outcome, "
@@ -65,6 +71,27 @@ class LLMUsageRepository:
             UsageRecord(**{name: getattr(row, name) for name in names})
             for row in self._session.execute(statement).scalars()
         ]
+
+    def list_figures(self, since: datetime) -> list[UsageFigures]:
+        """The records from `since`, for the aggregates of the API (change `llm-usage-dashboard`).
+
+        The application role holds `SELECT` on exactly these columns, not on `id`.
+        """
+        self._session.execute(text("SET LOCAL statement_timeout = '5s'"))
+        statement = select(
+            LLMUsageEvent.occurred_at,
+            LLMUsageEvent.model,
+            LLMUsageEvent.backend,
+            LLMUsageEvent.outcome,
+            LLMUsageEvent.http_status,
+            LLMUsageEvent.attempts,
+            LLMUsageEvent.latency_ms,
+            LLMUsageEvent.input_tokens,
+            LLMUsageEvent.output_tokens,
+            LLMUsageEvent.reasoning_tokens,
+            LLMUsageEvent.cached_tokens,
+        ).where(LLMUsageEvent.occurred_at >= since)
+        return [UsageFigures(**row._asdict()) for row in self._session.execute(statement)]
 
     def delete_before(self, cutoff: datetime) -> int:
         result = self._session.execute(

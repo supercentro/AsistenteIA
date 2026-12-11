@@ -8,6 +8,7 @@ from app.api.v1.endpoints import (
     documents,
     enrollments,
     health,
+    llm_usage,
     preferences,
     signals,
     subjects,
@@ -28,3 +29,4 @@ api_router.include_router(signals.router)
 api_router.include_router(preferences.router)
 api_router.include_router(chat.router)
 api_router.include_router(conversations.router)
+api_router.include_router(llm_usage.router)

@@ -234,6 +234,8 @@ Operational figures of the language model calls of the chat (change `llm-usage-m
 
 Retention: `llm-usage-purge` deletes rows older than `LLM_USAGE_RETENTION_DAYS` (default 90); nothing runs it by itself.
 
+Reading: the API reads every column but `id`, only to answer `GET /admin/llm-usage` with aggregates by day and model to an `admin` (change `llm-usage-dashboard`, off by default; no migration, a grant only). No operation returns a record.
+
 ## Referential actions
 
 | Relationship | On delete |
@@ -306,7 +308,7 @@ Column lists are exact; `SELECT *` means every column of the table. A blank cell
 | `document_topic_sets` | SELECT *; INSERT (`document_id`, `subject_id`, `source`, `revision`); UPDATE (`source`, `revision`, `ranges_changed_at`) | INSERT (`document_id`, `subject_id`, `source`, `revision`); SELECT (`document_id`) | |
 | `document_topics` | SELECT *; INSERT (`document_id`, `position`, `title`, `start_page`, `end_page`); DELETE | INSERT (`document_id`, `position`, `title`, `start_page`, `end_page`); SELECT (`id`) | |
 | `student_subject_preferences` | SELECT (every column except `created_at`); INSERT (`student_id`, `subject_id`, `answer_length`, `explanation_style`); UPDATE (`answer_length`, `explanation_style`, `updated_at`); DELETE | | |
-| `llm_usage_events` | INSERT only (no read, update or delete) | nothing | SELECT, DELETE (report and purge) |
+| `llm_usage_events` | INSERT; SELECT on every column but `id` (no update or delete) | nothing | SELECT, DELETE (report and purge) |
 
 The two topic tables (migration `0009`) are verified on disposable databases only: they have **not** been applied to the development database. The same holds for `student_subject_preferences` (migration `0011`): verified on disposable databases only. **Migration `0011` and its grants are a precondition of deploying this code, with the capability switched on or off**, because the removal of an enrolment deletes the student's row of that subject.
 
