@@ -1,7 +1,7 @@
 import logging
 import uuid
 
-from app.core.errors import NotFoundError
+from app.core.errors import ForbiddenError, NotFoundError
 from app.models.subject import Subject
 from app.models.user import User, UserRole
 from app.repositories.subject_repository import SubjectRepository
@@ -11,6 +11,7 @@ logger = logging.getLogger(__name__)
 
 # One message for "missing" and "not accessible": the response never reveals which one it was.
 SUBJECT_NOT_FOUND_MESSAGE = "Subject not found"
+NOT_A_COURSE_ROLE_MESSAGE = "You do not have permission to perform this action"
 
 
 class SubjectService:
@@ -29,13 +30,17 @@ class SubjectService:
     def list_visible(self, user: User) -> list[Subject]:
         if user.role is UserRole.TEACHER:
             return self._subjects.list_for_teacher(user.id)
-        return self._subjects.list_for_student(user.id)
+        if user.role is UserRole.STUDENT:
+            return self._subjects.list_for_student(user.id)
+        raise ForbiddenError(NOT_A_COURSE_ROLE_MESSAGE)
 
     def get_visible(self, user: User, subject_id: uuid.UUID) -> Subject:
         if user.role is UserRole.TEACHER:
             subject = self._subjects.get_for_teacher(subject_id, user.id)
-        else:
+        elif user.role is UserRole.STUDENT:
             subject = self._subjects.get_for_student(subject_id, user.id)
+        else:
+            raise ForbiddenError(NOT_A_COURSE_ROLE_MESSAGE)
         if subject is None:
             raise NotFoundError(SUBJECT_NOT_FOUND_MESSAGE)
         return subject

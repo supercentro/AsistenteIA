@@ -3,7 +3,7 @@ from unittest.mock import create_autospec
 
 import pytest
 
-from app.core.errors import NotFoundError
+from app.core.errors import ForbiddenError, NotFoundError
 from app.models.subject import Subject
 from app.models.user import User, UserRole
 from app.repositories.subject_repository import SubjectRepository
@@ -88,3 +88,15 @@ def test_delete_succeeds_for_the_owner_and_raises_not_found_otherwise(
     with pytest.raises(NotFoundError) as exc:
         service.delete(teacher, subject_id)
     assert exc.value.message == SUBJECT_NOT_FOUND_MESSAGE
+
+
+def test_any_other_role_is_refused_and_no_scope_is_queried(repo: SubjectRepository) -> None:
+    service = SubjectService(repo)
+    admin = User(id=uuid.uuid4(), name="A", email="a@example.com", role=UserRole.ADMIN)
+
+    with pytest.raises(ForbiddenError):
+        service.list_visible(admin)
+    with pytest.raises(ForbiddenError):
+        service.get_visible(admin, uuid.uuid4())
+
+    assert repo.method_calls == []  # type: ignore[attr-defined]

@@ -1,6 +1,7 @@
 """Administrative commands. Run with `python -m app.cli <command>`.
 
-These commands are the only way to create teacher accounts; nothing here is reachable over HTTP.
+These commands are the only way to create teacher and administrator accounts; nothing here is
+reachable over HTTP.
 Passwords are never accepted as arguments and never printed.
 """
 
@@ -85,20 +86,28 @@ DATABASE_HELP = {
 }
 
 
+# Command: the role it gives and the word its output uses. HTTP creates students only.
+ACCOUNT_COMMANDS = {
+    "create-teacher": (UserRole.TEACHER, "teacher"),
+    "create-admin": (UserRole.ADMIN, "administrator"),
+}
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = SafeArgumentParser(prog="python -m app.cli", allow_abbrev=False)
     commands = parser.add_subparsers(dest="command", required=True)
 
-    teacher = commands.add_parser(
-        "create-teacher", help="create a teacher account", allow_abbrev=False
-    )
-    teacher.add_argument("--email", required=True)
-    teacher.add_argument("--name", help="defaults to the part of the email before '@'")
-    teacher.add_argument(
-        "--password-stdin",
-        action="store_true",
-        help="read the password from the first line of standard input instead of prompting",
-    )
+    for command, (_, label) in ACCOUNT_COMMANDS.items():
+        account = commands.add_parser(
+            command, help=f"create an account: {label}", allow_abbrev=False
+        )
+        account.add_argument("--email", required=True)
+        account.add_argument("--name", help="defaults to the part of the email before '@'")
+        account.add_argument(
+            "--password-stdin",
+            action="store_true",
+            help="read the password from the first line of standard input instead of prompting",
+        )
 
     usage = commands.add_parser(
         "llm-usage-report", help="model consumption and estimated cost", allow_abbrev=False
@@ -133,7 +142,7 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
-def _create_teacher(
+def _create_account(
     args: argparse.Namespace,
     session: Session,
     passwords: PasswordService,
@@ -141,6 +150,7 @@ def _create_teacher(
     prompt_password: Callable[[str], str],
     out: Callable[[str], None],
 ) -> None:
+    role, label = ACCOUNT_COMMANDS[args.command]
     email = _valid_email(args.email, "--email")
     name = (args.name or email.split("@", 1)[0]).strip()
     try:
@@ -162,11 +172,11 @@ def _create_teacher(
     if service.exists(email):
         raise CliError("An account with this email already exists; nothing was changed")
     try:
-        user = service.create_account(name, email, password, UserRole.TEACHER)
+        user = service.create_account(name, email, password, role)
     except ConflictError:
         raise CliError("An account with this email already exists; nothing was changed") from None
     session.commit()
-    out(f"Created teacher id={user.id} email={user.email}")
+    out(f"Created {label} id={user.id} email={user.email}")
 
 
 def _seed(
@@ -281,8 +291,8 @@ def run(
     args = build_parser().parse_args(argv)
     session = session_factory()
     try:
-        if args.command == "create-teacher":
-            _create_teacher(args, session, passwords, stdin, prompt_password, out)
+        if args.command in ACCOUNT_COMMANDS:
+            _create_account(args, session, passwords, stdin, prompt_password, out)
         elif args.command == "llm-usage-report":
             return _usage_report(args, settings, session, out)
         elif args.command == "llm-usage-purge":

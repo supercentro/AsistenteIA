@@ -51,7 +51,7 @@ paths:
     post:
       tags: [Auth]
       summary: Register a new student account
-      description: Public registration always creates role `student`. Teacher accounts are created out of band (seed/CLI command, see development guide) to prevent privilege escalation.
+      description: Public registration always creates role `student`. Teacher and administrator accounts are created out of band (CLI commands, see development guide) to prevent privilege escalation.
       security: []
       requestBody:
         required: true
@@ -260,7 +260,7 @@ paths:
   /subjects:
     get:
       tags: [Subjects]
-      summary: List subjects visible to the caller (teacher - taught subjects; student - enrolled subjects)
+      summary: List subjects visible to the caller (teacher - taught subjects; student - enrolled subjects; role admin gets 403)
       responses:
         '200':
           description: Subjects
@@ -270,6 +270,7 @@ paths:
                 type: array
                 items: { $ref: '#/components/schemas/Subject' }
         '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
     post:
       tags: [Subjects]
       summary: Create a subject (role teacher)
@@ -296,7 +297,7 @@ paths:
       - $ref: '#/components/parameters/SubjectId'
     get:
       tags: [Subjects]
-      summary: Get a subject (owner teacher or enrolled student; any other caller gets 404)
+      summary: Get a subject (owner teacher or enrolled student; another teacher or student gets 404; role admin gets 403)
       responses:
         '200':
           description: Subject
@@ -304,6 +305,7 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/Subject' }
         '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
         '422': { $ref: '#/components/responses/ValidationError' }
     delete:
@@ -999,7 +1001,7 @@ components:
         id: { type: string, format: uuid }
         name: { type: string }
         email: { type: string, format: email }
-        role: { type: string, enum: [teacher, student] }
+        role: { type: string, enum: [teacher, student, admin] }
         consent_version: { type: string, nullable: true, description: Accepted policy version; null before accepting and after a withdrawal }
         consent_accepted_at: { type: string, format: date-time, nullable: true, description: Time of the latest acceptance; kept after a withdrawal }
         consent_withdrawn_at: { type: string, format: date-time, nullable: true, description: Time of the latest withdrawal; cleared by a new acceptance. Consent is valid only if consent_version is the current one }

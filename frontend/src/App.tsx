@@ -1,11 +1,12 @@
 import { lazy, Suspense } from 'react'
-import { Navigate, Route, Routes } from 'react-router-dom'
+import { Route, Routes } from 'react-router-dom'
 import { AppShell } from './components/AppShell'
 import { LoadingState } from './components/LoadingState'
-import { DEFAULT_HOME, RedirectIfAuthenticated } from './components/RedirectIfAuthenticated'
+import { RedirectIfAuthenticated } from './components/RedirectIfAuthenticated'
 import { RequireAuth } from './components/RequireAuth'
 import { RequireConsent } from './components/RequireConsent'
 import { RequireRole } from './components/RequireRole'
+import { RoleHome } from './components/RoleHome'
 import {
   teacherActivityEnabled,
   teacherRecommendationsEnabled,
@@ -28,6 +29,7 @@ const TeacherSignalsPage = lazy(() => import('./pages/TeacherSignalsPage'))
 const TeacherRecommendationsPage = lazy(() => import('./pages/TeacherRecommendationsPage'))
 const ChatPage = lazy(() => import('./pages/ChatPage'))
 const AccountPage = lazy(() => import('./pages/AccountPage'))
+const AdminHomePage = lazy(() => import('./pages/AdminHomePage'))
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
 
 export default function App() {
@@ -40,7 +42,7 @@ export default function App() {
         </Route>
         <Route path="/privacy" element={<PrivacyPage />} />
         <Route element={<RequireAuth />}>
-          <Route path="/" element={<Navigate to={DEFAULT_HOME} replace />} />
+          <Route path="/" element={<RoleHome />} />
           <Route path="/consent" element={<ConsentPage />} />
           {/* Outside the consent gate: a held student may withdraw or delete from here. */}
           <Route element={<AppShell />}>
@@ -82,6 +84,9 @@ export default function App() {
                     element={<TeacherRecommendationsPage />}
                   />
                 ) : null}
+              </Route>
+              <Route element={<RequireRole roles={['admin']} />}>
+                <Route path="/admin" element={<AdminHomePage />} />
               </Route>
               <Route element={<RequireRole roles={['student']} />}>
                 <Route path="/subjects/:subjectId/chat" element={<ChatPage />} />

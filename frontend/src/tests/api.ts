@@ -119,3 +119,14 @@ export const handlers = {
   register: (user: User = studentUser) =>
     http.post(`${API}/auth/register`, () => HttpResponse.json(user, { status: 201 })),
 }
+
+/** An administrator: no consent, no course data. */
+export const adminUser: User = {
+  id: '88888888-8888-4888-8888-888888888888',
+  name: 'Alex Admin',
+  email: 'admin@example.com',
+  role: 'admin',
+  consent_version: null,
+  consent_accepted_at: null,
+  consent_withdrawn_at: null,
+}

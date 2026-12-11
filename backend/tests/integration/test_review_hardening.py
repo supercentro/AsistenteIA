@@ -36,7 +36,7 @@ def test_statement_error_text_does_not_contain_the_bound_parameters(clean_db: st
             conn.execute(
                 text(
                     "INSERT INTO users (name, email, password_hash, role) "
-                    "VALUES (:n, :e, :h, 'admin')"
+                    "VALUES (:n, :e, :h, 'superuser')"
                 ),
                 {"n": "Name", "e": "leak.me@example.com", "h": hash_value},
             )

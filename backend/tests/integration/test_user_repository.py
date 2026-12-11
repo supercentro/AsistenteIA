@@ -76,6 +76,6 @@ def test_database_rejects_invalid_role_value(db_session: Session) -> None:
         db_session.execute(
             text(
                 "INSERT INTO users (name, email, password_hash, role) "
-                "VALUES ('x', 'x@example.com', 'h', 'admin')"
+                "VALUES ('x', 'x@example.com', 'h', 'superuser')"
             )
         )

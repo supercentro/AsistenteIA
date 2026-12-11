@@ -61,7 +61,7 @@ export interface paths {
         put?: never;
         /**
          * Register a new student account
-         * @description Public registration always creates role `student`. Teacher accounts are created out of band (seed/CLI command, see development guide) to prevent privilege escalation.
+         * @description Public registration always creates role `student`. Teacher and administrator accounts are created out of band (CLI commands, see development guide) to prevent privilege escalation.
          */
         post: {
             parameters: {
@@ -473,7 +473,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List subjects visible to the caller (teacher - taught subjects; student - enrolled subjects) */
+        /** List subjects visible to the caller (teacher - taught subjects; student - enrolled subjects; role admin gets 403) */
         get: {
             parameters: {
                 query?: never;
@@ -493,6 +493,7 @@ export interface paths {
                     };
                 };
                 401: components["responses"]["Unauthorized"];
+                403: components["responses"]["Forbidden"];
             };
         };
         put?: never;
@@ -542,7 +543,7 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** Get a subject (owner teacher or enrolled student; any other caller gets 404) */
+        /** Get a subject (owner teacher or enrolled student; another teacher or student gets 404; role admin gets 403) */
         get: {
             parameters: {
                 query?: never;
@@ -564,6 +565,7 @@ export interface paths {
                     };
                 };
                 401: components["responses"]["Unauthorized"];
+                403: components["responses"]["Forbidden"];
                 404: components["responses"]["NotFound"];
                 422: components["responses"]["ValidationError"];
             };
@@ -1696,7 +1698,7 @@ export interface components {
             /** Format: email */
             email: string;
             /** @enum {string} */
-            role: "teacher" | "student";
+            role: "teacher" | "student" | "admin";
             /** @description Accepted policy version; null before accepting and after a withdrawal */
             consent_version: string | null;
             /**
