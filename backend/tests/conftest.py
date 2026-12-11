@@ -28,6 +28,7 @@ LEAST_PRIVILEGE_MODULES = frozenset(
         "test_documents_api",
         "test_documents_leaks",
         "test_role_guards",
+        "test_admin_role_api",  # every route per role, under the application role
         "test_transaction",
         "test_error_text_exposure",
         "test_review_hardening",

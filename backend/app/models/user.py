@@ -12,10 +12,12 @@ from app.core.database import Base
 class UserRole(enum.StrEnum):
     TEACHER = "teacher"
     STUDENT = "student"
+    # Observability only: reaches no course data (change `admin-role`).
+    ADMIN = "admin"
 
 
 class User(Base):
-    """Account of a teacher or a student. See docs/data-model.md (`users`)."""
+    """Account of a teacher, a student or an administrator. See docs/data-model.md (`users`)."""
 
     __tablename__ = "users"
     __table_args__ = (
@@ -38,7 +40,7 @@ class User(Base):
         ),
         nullable=False,
         # Registration does not name the role: the application database role cannot insert it, and
-        # only the administrative command (its own role) sets `teacher` (migration 0006).
+        # only the administrative commands (their own role) set `teacher` or `admin` (0006).
         server_default=text("'student'"),
     )
     # Never set on insert: the consent is recorded or withdrawn later with an UPDATE.

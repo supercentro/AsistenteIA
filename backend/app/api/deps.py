@@ -171,9 +171,11 @@ def get_current_user(
 CurrentUser = Annotated[User, Depends(get_current_user)]
 
 
-def _require_role(role: UserRole) -> Callable[[User], User]:
+def _require_role(*roles: UserRole) -> Callable[[User], User]:
+    """Admit the named roles only: a role added later is refused until a guard names it."""
+
     def guard(user: CurrentUser) -> User:
-        if user.role is not role:
+        if user.role not in roles:
             raise ForbiddenError("You do not have permission to perform this action")
         return user
 
@@ -182,6 +184,8 @@ def _require_role(role: UserRole) -> Callable[[User], User]:
 
 require_teacher = _require_role(UserRole.TEACHER)
 require_student = _require_role(UserRole.STUDENT)
+require_course_user = _require_role(UserRole.TEACHER, UserRole.STUDENT)
+require_admin = _require_role(UserRole.ADMIN)
 
 
 def require_teacher_activity(

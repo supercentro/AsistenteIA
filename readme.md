@@ -164,7 +164,7 @@ flowchart LR
     CI -- "deploy automático" --> BE["Render / Railway\nBackend (FastAPI, Docker)"]
     BE --> DB[("Supabase Postgres\ncon extensión pgvector")]
     BE --> LLMEXT["Gemini API"]
-    Usuario["Usuario (docente/estudiante)"] --> FE
+    Usuario["Usuario (docente/estudiante/administrador)"] --> FE
     FE --> BE
 ```
 
@@ -179,7 +179,7 @@ Esta combinación se eligió por ser gestionada (sin necesidad de administrar se
 
 ### **2.5. Seguridad**
 
-- **Autenticación y roles:** acceso diferenciado por rol (docente/estudiante) mediante JWT con expiración corta y contraseñas con hash argon2; un docente solo gestiona el material de sus propias asignaturas, y un estudiante solo consulta asignaturas en las que está inscrito y accede a su propio historial. El registro público crea solo estudiantes; los docentes se crean por seed/CLI.
+- **Autenticación y roles:** acceso diferenciado por rol (docente/estudiante, y un rol administrador sin acceso a materiales ni conversaciones) mediante JWT con expiración corta y contraseñas con hash argon2; un docente solo gestiona el material de sus propias asignaturas, y un estudiante solo consulta asignaturas en las que está inscrito y accede a su propio historial. El registro público crea solo estudiantes; los docentes se crean por seed/CLI.
 - **Mínimo privilegio en la base de datos:** la aplicación no usa el superusuario de PostgreSQL. Hay cinco identidades (administrador, migrador, aplicación, *worker* y CLI), cada una con los privilegios mínimos de una matriz declarativa (`backend/app/db_privileges.py`, documentada en [`docs/data-model.md`](docs/data-model.md)); el API y el *worker* se niegan a arrancar como superusuario, las tablas pertenecen al migrador, `PUBLIC` queda sin acceso a las bases y al esquema, y `db-verify` compara el catálogo con la matriz. Los comandos `db-bootstrap` y `db-adopt` son de un solo uso, **no se ejecutan automáticamente** y `db-bootstrap` cierra `PUBLIC` en todas las bases del clúster, por lo que solo se usa en un clúster dedicado. Las limitaciones conocidas están en `docs/technical-debt.md` y la guía en [`docs/development_guide.md`](docs/development_guide.md).
 - **Aislamiento de datos:** la recuperación vectorial siempre se restringe a la asignatura consultada, y una conversación debe pertenecer al usuario y a la asignatura de la petición. Los recursos de otros usuarios responden 404.
 - **Protección frente a prompt injection:** los documentos subidos y las preguntas se tratan como datos no confiables: el prompt delimita el contexto recuperado, instruye responder solo con él, el modelo no recibe herramientas y no se registran contenidos en logs.
@@ -229,7 +229,7 @@ erDiagram
         string name
         string email UK
         string password_hash
-        string role "teacher | student"
+        string role "teacher | student | admin"
         string consent_version "nullable"
         datetime consent_accepted_at "nullable"
         string consent_withdrawn_version "nullable"
@@ -303,9 +303,9 @@ erDiagram
 
 ### **3.2. Descripción de entidades principales:**
 
-- **User**: docentes y estudiantes.
-  - `id` (PK, uuid), `name` (not null), `email` (unique, not null), `password_hash` (argon2, not null), `role` (enum `teacher` | `student`, not null), `consent_version` y `consent_accepted_at` (evidencia de aceptación de la política de privacidad, nullable hasta aceptar), `consent_withdrawn_version` y `consent_withdrawn_at` (evidencia del último retiro, nullable), `created_at`.
-  - El registro público crea solo estudiantes; las cuentas de docente se crean por seed/CLI para evitar auto-asignación de rol.
+- **User**: docentes, estudiantes y administradores.
+  - `id` (PK, uuid), `name` (not null), `email` (unique, not null), `password_hash` (argon2, not null), `role` (enum `teacher` | `student` | `admin`, not null), `consent_version` y `consent_accepted_at` (evidencia de aceptación de la política de privacidad, nullable hasta aceptar), `consent_withdrawn_version` y `consent_withdrawn_at` (evidencia del último retiro, nullable), `created_at`.
+  - El registro público crea solo estudiantes; las cuentas de docente se crean por seed/CLI y las de administrador solo por CLI, para evitar auto-asignación de rol. El administrador no accede a asignaturas, documentos ni conversaciones; solo gestiona su propia cuenta.
 
 - **Subject** (asignatura): creada por un docente.
   - `id` (PK), `name` (not null), `description`, `teacher_id` (FK → User, not null), `created_at`. Único `(teacher_id, name)`.

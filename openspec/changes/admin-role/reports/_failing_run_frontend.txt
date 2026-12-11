@@ -1,0 +1,19 @@
+# Failing run before the implementation (2026-12-10): frontend
+
+$ vitest run src/pages/AdminHome.test.tsx
+     × sends an administrator from / to the administrator home 25ms
+     × sends an administrator from /login to the administrator home 5ms
+     × sends an administrator from /register to the administrator home 4ms
+     × sends an administrator from /consent to the administrator home 3ms
+     × offers only sign-out: no subject list, no account page 6ms
+     ✓ refuses /subjects to an administrator without requesting anything 62ms
+     ✓ refuses /account to an administrator without requesting anything 8ms
+     ✓ refuses /subjects/33333333-3333-4333-8333-333333333333 to an administrator without requesting anything 8ms
+     ✓ refuses /subjects/33333333-3333-4333-8333-333333333333/chat to an administrator without requesting anything 7ms
+     × refuses the administrator home to a student 3005ms
+     × refuses the administrator home to a teacher 3003ms
+     ✓ keeps the subject list as the home of a student 210ms
+     ✓ keeps the subject list as the home of a teacher 23ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  7 failed | 6 passed (13)

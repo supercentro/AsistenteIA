@@ -4,7 +4,6 @@ import { Alert } from '../components/Alert'
 import { Button } from '../components/Button'
 import { ErrorState } from '../components/ErrorState'
 import { PolicyView } from '../components/PolicyView'
-import { DEFAULT_HOME } from '../components/RedirectIfAuthenticated'
 import { useAcceptConsent } from '../hooks/useAcceptConsent'
 import { useFocusOnMount } from '../hooks/useFocusOnMount'
 import { signOut, useSession } from '../hooks/useSession'
@@ -12,13 +11,14 @@ import { useStoredProfile } from '../hooks/useStoredProfile'
 import { ApiError, messageFor } from '../lib/apiError'
 import { isHeldForConsent } from '../lib/consent'
 import { PRIVACY_POLICY_VERSION } from '../lib/privacyPolicy'
+import { homeFor } from '../lib/home'
 import { safeReturnTarget } from '../lib/returnTarget'
 import { strings } from '../lib/strings.es'
 import type { User } from '../types/api'
 
-function returnTarget(state: unknown): string {
+function returnTarget(state: unknown, home: string): string {
   const from = safeReturnTarget((state as { from?: unknown } | null)?.from)
-  return from === null || from.startsWith('/consent') ? DEFAULT_HOME : from
+  return from === null || from.startsWith('/consent') ? home : from
 }
 
 /**
@@ -46,7 +46,7 @@ export default function ConsentPage() {
 
   if (!isHeldForConsent(user)) {
     // Consent already current, a teacher, or just accepted: go on to the page that was wanted.
-    return <Navigate to={returnTarget(location.state)} replace />
+    return <Navigate to={returnTarget(location.state, homeFor(user?.role))} replace />
   }
 
   const error = accept.error

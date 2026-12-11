@@ -3,7 +3,7 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, Response, status
 
-from app.api.deps import CurrentUser, DbSession, get_subject_service, require_teacher
+from app.api.deps import DbSession, get_subject_service, require_course_user, require_teacher
 from app.api.transaction import commit_or_rollback
 from app.models.user import User
 from app.schemas.subject import SubjectCreate, SubjectResponse
@@ -13,10 +13,11 @@ router = APIRouter(prefix="/subjects", tags=["Subjects"])
 
 Service = Annotated[SubjectService, Depends(get_subject_service)]
 Teacher = Annotated[User, Depends(require_teacher)]
+CourseUser = Annotated[User, Depends(require_course_user)]
 
 
 @router.get("", response_model=list[SubjectResponse])
-def list_subjects(user: CurrentUser, service: Service) -> list[SubjectResponse]:
+def list_subjects(user: CourseUser, service: Service) -> list[SubjectResponse]:
     """Teachers see the subjects they teach, students the ones they are enrolled in."""
     return [SubjectResponse.model_validate(item) for item in service.list_visible(user)]
 
@@ -31,7 +32,7 @@ def create_subject(
 
 
 @router.get("/{subject_id}", response_model=SubjectResponse)
-def get_subject(subject_id: uuid.UUID, user: CurrentUser, service: Service) -> SubjectResponse:
+def get_subject(subject_id: uuid.UUID, user: CourseUser, service: Service) -> SubjectResponse:
     return SubjectResponse.model_validate(service.get_visible(user, subject_id))
 
 

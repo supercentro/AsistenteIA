@@ -1,0 +1,41 @@
+# Failing run before the implementation (2026-12-10): backend
+
+$ pytest test_subject_service, test_migrations_admin_role, test_cli_create_admin, test_admin_role_api, test_migrations_user_role_default
+FAILED tests/integration/test_admin_role_api.py::test_each_route_admits_exactly_its_roles[switches-off-DELETE-/subjects/{subject_id}/enrollments/{student_id}]
+FAILED tests/integration/test_admin_role_api.py::test_each_route_admits_exactly_its_roles[switches-off-DELETE-/subjects/{subject_id}/preferences]
+FAILED tests/integration/test_admin_role_api.py::test_each_route_admits_exactly_its_roles[switches-off-DELETE-/users/me]
+FAILED tests/integration/test_admin_role_api.py::test_each_route_admits_exactly_its_roles[switches-off-DELETE-/users/me/consent]
+FAILED tests/integration/test_admin_role_api.py::test_each_route_admits_exactly_its_roles[switches-off-DELETE-/users/me/conversations]
+FAILED tests/integration/test_admin_role_api.py::test_each_route_admits_exactly_its_roles[switches-off-DELETE-/users/me/preferences]
+FAILED tests/integration/test_admin_role_api.py::test_each_route_admits_exactly_its_roles[switches-off-GET-/conversations]
+FAILED tests/integration/test_admin_role_api.py::test_each_route_admits_exactly_its_roles[switches-off-GET-/conversations/{conversation_id}/messages]
+FAILED tests/integration/test_admin_role_api.py::test_each_route_admits_exactly_its_roles[switches-off-GET-/subjects]
+FAILED tests/integration/test_admin_role_api.py::test_each_route_admits_exactly_its_roles[switches-off-GET-/subjects/{subject_id}]
+FAILED tests/integration/test_admin_role_api.py::test_each_route_admits_exactly_its_roles[switches-off-GET-/subjects/{subject_id}/activity]
+FAILED tests/integration/test_admin_role_api.py::test_each_route_admits_exactly_its_roles[switches-off-GET-/subjects/{subject_id}/activity/signals]
+FAILED tests/integration/test_admin_role_api.py::test_each_route_admits_exactly_its_roles[switches-off-GET-/subjects/{subject_id}/activity/topics]
+FAILED tests/integration/test_admin_role_api.py::test_each_route_admits_exactly_its_roles[switches-off-GET-/subjects/{subject_id}/documents]
+FAILED tests/integration/test_admin_role_api.py::test_each_route_admits_exactly_its_roles[switches-off-GET-/subjects/{subject_id}/documents/{document_id}/topics]
+FAILED tests/integration/test_admin_role_api.py::test_each_route_admits_exactly_its_roles[switches-off-GET-/subjects/{subject_id}/enrollments]
+FAILED tests/integration/test_admin_role_api.py::test_each_route_admits_exactly_its_roles[switches-off-GET-/subjects/{subject_id}/preferences]
+FAILED tests/integration/test_admin_role_api.py::test_each_route_admits_exactly_its_roles[switches-off-GET-/users/me]
+FAILED tests/integration/test_admin_role_api.py::test_each_route_admits_exactly_its_roles[switches-off-POST-/chat]
+FAILED tests/integration/test_admin_role_api.py::test_each_route_admits_exactly_its_roles[switches-off-POST-/subjects]
+FAILED tests/integration/test_admin_role_api.py::test_each_route_admits_exactly_its_roles[switches-off-POST-/subjects/{subject_id}/documents]
+FAILED tests/integration/test_admin_role_api.py::test_each_route_admits_exactly_its_roles[switches-off-POST-/subjects/{subject_id}/enrollments]
+FAILED tests/integration/test_admin_role_api.py::test_each_route_admits_exactly_its_roles[switches-off-POST-/users/me/consent]
+FAILED tests/integration/test_admin_role_api.py::test_each_route_admits_exactly_its_roles[switches-off-PUT-/subjects/{subject_id}/documents/{document_id}/topics]
+FAILED tests/integration/test_admin_role_api.py::test_each_route_admits_exactly_its_roles[switches-off-PUT-/subjects/{subject_id}/preferences]
+FAILED tests/integration/test_admin_role_api.py::test_an_administrator_gets_the_same_refusal_for_a_subject_that_does_not_exist[switches-off]
+FAILED tests/integration/test_admin_role_api.py::test_an_administrator_manages_only_its_own_account
+FAILED tests/integration/test_admin_role_api.py::test_an_administrator_cannot_be_enrolled
+FAILED tests/integration/test_migrations_user_role_default.py::test_0006_follows_0005_and_0013_is_the_head
+69 failed, 12 passed in 16.69s
+
+$ pytest test_db_roles_admin (role-bound cluster)
+FFF                                                                      [100%]
+=========================== short test summary info ============================
+FAILED tests/integration/test_db_roles_admin.py::test_the_cli_role_creates_an_administrator_and_prints_no_secret
+FAILED tests/integration/test_db_roles_admin.py::test_the_application_role_cannot_create_or_promote_an_administrator
+FAILED tests/integration/test_db_roles_admin.py::test_the_migration_goes_down_and_up_keeping_the_privileges
+3 failed in 2.56s

@@ -8,6 +8,10 @@ export const strings = {
     title: 'Página no encontrada',
     backHome: 'Volver al inicio',
   },
+  admin: {
+    title: 'Administración',
+    empty: 'Todavía no hay herramientas de administración disponibles.',
+  },
   forbidden: {
     title: 'Acceso no permitido',
     body: 'La cuenta no tiene acceso a esta sección.',

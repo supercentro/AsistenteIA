@@ -27,6 +27,10 @@ CLI_SCENARIOS = {
         "test_db_roles_llm_usage",
         "test_the_cli_purges_only_what_is_older_than_the_retention",
     ),
+    "create-admin": (
+        "test_db_roles_admin",
+        "test_the_cli_role_creates_an_administrator_and_prints_no_secret",
+    ),
     "create-teacher": (
         "test_db_roles_teacher",
         "test_the_cli_role_creates_a_teacher_and_prints_no_secret",
