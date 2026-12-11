@@ -6,7 +6,7 @@ Defines the authenticated application frame, the shared loading, error and empty
 ## Requirements
 
 ### Requirement: Authenticated layout with role navigation
-A signed-in user SHALL see a layout with the application name, a navigation that depends on the role from the profile, the user's name and a sign-out control. The navigation of a student and of a teacher SHALL include the account page; that of an `admin` SHALL NOT include the subject list or the account page. Navigation items for features that do not exist yet SHALL NOT be shown.
+A signed-in user SHALL see a layout with the application name, a navigation that depends on the role from the profile, the user's name and a sign-out control. The navigation of a student and of a teacher SHALL include the account page; that of an `admin` SHALL NOT include the subject list or the account page, and SHALL link to the usage screen only while its interface setting is on. Items for features that do not exist yet SHALL NOT be shown.
 
 #### Scenario: Student navigation
 - **WHEN** a student is signed in
@@ -27,6 +27,14 @@ A signed-in user SHALL see a layout with the application name, a navigation that
 #### Scenario: Administrator opens a course route
 - **WHEN** an administrator opens a route of students or teachers
 - **THEN** the "not allowed" view is shown and its data is not requested
+
+#### Scenario: Administrator with the usage dashboard on
+- **WHEN** an administrator is signed in and the interface setting is on
+- **THEN** the navigation offers the usage screen and sign-out only
+
+#### Scenario: Usage link for another role or with the setting off
+- **WHEN** a student or a teacher is signed in, or the interface setting is off
+- **THEN** no link to the usage screen is shown
 
 ### Requirement: Read-only subject list
 The interface SHALL show the subjects returned by `GET /subjects` to students and teachers in the order received, with name and description, plus the role-specific entry points described in the scenarios below (capabilities `frontend-student-chat` and `frontend-teacher-materials`). It SHALL NOT offer control to edit or delete a subject from the list.
