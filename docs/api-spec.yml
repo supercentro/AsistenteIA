@@ -901,7 +901,9 @@ paths:
         `days` count calls to the provider; calls of the fake model appear in `rows` and in
         `fake_model_calls`. `models` and `budget` do not depend on the filters. A limit does not block
         the chat. With `recording` false the current calls are not in the figures, and no limit is
-        reported as `within`.
+        reported as `within`. A limit that the known consumption does not exceed is `cannot_be_checked`, not
+        `within`, when a call it covers lacks a figure it needs: the attempt count for the daily limit; the
+        price, or input or output tokens that have a price above zero, for the monthly one.
       parameters:
         - name: from
           in: query

@@ -34,3 +34,12 @@ Read only; it ran `ruff` and `openspec validate`, and took the test results from
 The reviewer accepts neither TD-095 nor TD-098. TD-095 does not depend on the switch (the grant is applied by migration or `db-grants`): owner decision before merge, and in any case before the grant reaches a persistent database. TD-098 blocks activation, not the pull request.
 
 Owner decisions after this pass (2026-12-11): TD-095 provisionally accepted for development and the pull request with fictitious data only, still open; TD-098 reconciled in the specification and proposal (stored records against aggregated figures, no change of behaviour, no minimum group; approved by the owner), still open until its treatment for real data is decided; TD-097 stays open and blocks production administrators.
+
+## Follow-up: budget states after the review of pull request #79
+
+The automated review of the pull request found that both limits could read `within` with unknown consumption; both were reproduced. The owner approved the criterion and the fix.
+
+| Pass | Verdict | Findings | Resolution |
+|---|---|---|---|
+| 1 | **FAIL** | B1 generated API types stale; B2 two ruff line lengths; m1 a partly known call unexplained on screen; m2 a false `cannot_be_checked` with a price of zero; o1 purged rows (earlier behaviour); o2 spec wording | B1, B2, m2 (tests first), o2 fixed; m1, o1 recorded as TD-099 |
+| 2 | **PASS WITH GAPS** | No Blocker or Major. m1/o1 not yet in the debt register; task 2.3 wording; with a free model an unmeasured call reads within and USD 0 while the card says one call is not in the cost and the period shows the cost as unknown (cosmetic, no false state) | TD-099 added and task reworded after the pass; the cosmetic point left as is |

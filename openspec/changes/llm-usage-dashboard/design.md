@@ -37,7 +37,7 @@
 - Indicators and daily series count the provider's calls; rows of the fake model are listed and counted apart.
 - With metering off (`recording` false) no limit is `within`, and the screen says so. The shared function and the command are unchanged.
 - The model filter is applied in memory over the rows of the retention; it never reaches SQL.
-- A monthly limit is `cannot be checked` when it is not passed and some call of the month has no price, or no call of the month has token figures.
+- A limit is `passed` when the known consumption exceeds it (a call without attempt count counts as one request). Otherwise it is `cannot be checked` when some consumption it covers is unknown: for the day, a call without attempt count; for the month, a call without a price, or without input or output tokens whose price is above zero. `within` only when the recorded calls suffice (calls that left no row cannot be seen) (owner, 2026-12-11, after the review of the pull request). The command keeps its lower-bound behaviour.
 - "Calls" are model calls: a question with no material has no record.
 - Budget status is structured by the shared function; the command's output and exit codes do not change.
 

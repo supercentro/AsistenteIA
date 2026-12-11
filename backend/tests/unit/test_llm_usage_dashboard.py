@@ -9,6 +9,7 @@ from pydantic import ValidationError
 
 from app.core.config import Settings
 from app.core.errors import InvalidUsageRangeError
+from app.core.llm_prices import parse_prices
 from app.repositories.llm_usage_repository import UsageFigures
 from app.services.llm_usage_dashboard import UsageDashboardService
 from app.services.llm_usage_report import Price, build_report
@@ -220,6 +221,64 @@ def test_budget_states(
     budget = service(Records(items), **limits).get(None, None, None).budget
 
     assert (budget.daily_status, budget.monthly_status) == (daily, monthly)
+
+
+@pytest.mark.parametrize(
+    ("items", "daily", "monthly"),
+    [
+        # Every figure is known.
+        ([figures()], "within", "within"),
+        # One unknown figure is enough not to say that a limit is respected.
+        ([figures(), figures(attempts=None)], "cannot_be_checked", "within"),
+        (
+            [figures(), figures(input_tokens=None, output_tokens=None)],
+            "within",
+            "cannot_be_checked",
+        ),
+        ([figures(output_tokens=None)], "within", "cannot_be_checked"),
+        ([figures(input_tokens=None)], "within", "cannot_be_checked"),
+        # Known consumption over the limit is passed whatever else is unknown.
+        ([figures(attempts=9), figures(attempts=None)], "passed", "within"),
+        ([figures(input_tokens=9_000_000, output_tokens=None)], "within", "passed"),
+        # Yesterday's unknown count does not affect today; the month still includes yesterday.
+        ([figures(1, attempts=None, output_tokens=None)], "within", "cannot_be_checked"),
+        # Calls of the fake model consume nothing.
+        ([figures(backend="fake", attempts=None, output_tokens=None)], "within", "within"),
+    ],
+)
+def test_a_limit_is_said_respected_only_when_every_figure_is_known(
+    items: list[UsageFigures], daily: str, monthly: str
+) -> None:
+    result = service(Records(items), daily_attempts_limit=5, monthly_cost_limit_usd=10.0).get(
+        None, None, None
+    )
+
+    assert (result.budget.daily_status, result.budget.monthly_status) == (daily, monthly)
+
+
+@pytest.mark.parametrize(
+    ("prices", "changes", "monthly", "cost"),
+    [
+        # Unknown tokens of a side that costs nothing cannot change the cost.
+        ((0, 0), {"input_tokens": None, "output_tokens": None}, "within", 0.0),
+        ((2, 0), {"output_tokens": None}, "within", 2.0),
+        ((0, 4), {"input_tokens": None}, "within", 2.0),
+        # The unknown side has a price.
+        ((2, 0), {"input_tokens": None}, "cannot_be_checked", 0.0),
+        ((2, 4), {"input_tokens": None, "output_tokens": None}, "cannot_be_checked", None),
+    ],
+)
+def test_unknown_tokens_block_the_monthly_check_only_when_they_have_a_price(
+    prices: tuple[float, float], changes: dict[str, Any], monthly: str, cost: float | None
+) -> None:
+    price_list = parse_prices(
+        f'{{"m1": {{"input_per_million": {prices[0]}, "output_per_million": {prices[1]}}}}}'
+    )
+    result = service(
+        Records([figures(**changes)]), prices=price_list, monthly_cost_limit_usd=10.0
+    ).get(None, None, None)
+
+    assert (result.budget.monthly_status, result.budget.month_cost_usd) == (monthly, cost)
 
 
 @pytest.mark.parametrize(

@@ -27,3 +27,18 @@ Disposable stack only: PostgreSQL 15 with data in memory (db-bootstrap, db-migra
 ## Playwright Test
 
 The committed suite with mocked responses (50 passed, 11 skipped that need a real backend) and the real-backend flows of the job `privileges` (main flow 2, authentication 5). The usage page has no committed end-to-end test against a real backend: its real-server evidence is this report and the integration tests.
+
+## Budget states after the fix (same disposable stack, rebuilt)
+
+Uvicorn with the production arguments, connected as `asistente_app`, metering and dashboard on, fictitious rows (today: one call without attempt count and one without tokens).
+
+```text
+high daily limit, priced models:
+{'requests_today': 5, 'requests_today_uncounted': 1, 'daily_requests_limit': 100, 'daily_status': 'cannot_be_checked', 'month_cost_usd': 0.007, 'month_calls_without_cost': 2, 'monthly_status': 'cannot_be_checked'}
+high daily limit, models priced 0:
+{'requests_today': 5, 'requests_today_uncounted': 1, 'daily_requests_limit': 100, 'daily_status': 'cannot_be_checked', 'month_cost_usd': 0.0, 'month_calls_without_cost': 2, 'monthly_status': 'within'}
+daily limit below the known requests:
+{'requests_today': 5, 'requests_today_uncounted': 1, 'daily_requests_limit': 3, 'daily_status': 'passed', 'month_cost_usd': 0.007, 'month_calls_without_cost': 2, 'monthly_status': 'cannot_be_checked'}
+```
+
+The screen did not change; the browser walkthrough above still applies.

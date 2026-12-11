@@ -15,6 +15,7 @@
 
 - [x] 2.1 Failing tests: 401, 403 per role with the setting on and off, 404 when off, filters and extremes, unknown figures, equality with the command, budget states, no identifiers in response or logs, route classification
 - [x] 2.2 `docs/api-spec.yml`; settings (validated when on); structured budget in the shared function with the command unchanged; service and endpoint
+- [x] 2.3 Budget states with unknown consumption (failing tests first): a call without attempt count, price, or a token count that has a price is `cannot be checked`, never `within`; known consumption over the limit stays `passed`; the command unchanged
 
 ## 3. Screen (tests first)
 

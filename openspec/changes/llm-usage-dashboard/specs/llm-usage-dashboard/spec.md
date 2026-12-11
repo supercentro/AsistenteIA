@@ -45,7 +45,7 @@ The operation SHALL accept a range of UTC days within the retention and an optio
 - **THEN** the response is 422 and nothing is read
 
 ### Requirement: The budget status is shown without blocking the chat
-The response SHALL give the provider requests of the current UTC day and the estimated cost of the current month against the configured limits, independently of the filters, as within, passed, not configured or cannot be checked. It SHALL NOT change the behaviour of the chat.
+The response SHALL give the provider requests of the current UTC day and the estimated cost of the current month against the configured limits, independently of the filters, as within, passed, not configured or cannot be checked. A limit SHALL be within only when the recorded calls suffice to check it, and passed when their known consumption exceeds it. It SHALL NOT change the behaviour of the chat.
 
 #### Scenario: A limit is passed
 - **WHEN** the requests of the day exceed the limit
@@ -54,6 +54,18 @@ The response SHALL give the provider requests of the current UTC day and the est
 #### Scenario: A cost that cannot be checked
 - **WHEN** a monthly cost limit is set and a model used this month has no price
 - **THEN** the status says it cannot be checked, not that it is within
+
+#### Scenario: A call of today without an attempt count
+- **WHEN** the known requests of the day do not exceed the limit and a call of today has no attempt count
+- **THEN** the daily status says it cannot be checked
+
+#### Scenario: A call of the month without both token counts
+- **WHEN** the known cost of the month does not exceed the limit and a call of the month lacks input or output tokens that have a price
+- **THEN** the monthly status says it cannot be checked
+
+#### Scenario: Passed although some consumption is unknown
+- **WHEN** the known consumption exceeds a limit and some call has unknown figures
+- **THEN** that status says passed
 
 #### Scenario: Metering is off
 - **WHEN** the chat is not recording its calls and a limit is configured and not passed by the recorded ones

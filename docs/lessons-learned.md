@@ -693,3 +693,10 @@ Sources: `openspec/changes/archive/2026-10-27-project-scaffold/` and `.../2026-1
 - **Preventive measure:** when adding a route or a setting, search the tests for a sibling route path and a sibling setting name and update every enumeration found. Do not treat linting as evidence that the backend was checked.
 - **Status:** implemented for this change; the search is a manual step.
 - **Evidence:** `backend/tests/integration/test_db_roles_api_routes.py`, `backend/tests/unit/test_worker_settings.py`, `openspec/changes/llm-usage-dashboard/reports/2026-12-11-adversarial-review.md`.
+
+### L74. A "within limit" status needs every figure it depends on
+
+- **What happened:** `llm-usage-dashboard` showed a budget as respected while some calls had no attempt count or no token figures. The unknown consumption had been treated as a lower bound; metering off had been caught as the same defect in the first review, but only that cause was fixed. The automated review of the pull request found the other two.
+- **Preventive measure:** for any status that asserts compliance, list every input that can be unknown and test each one, including a partly known record. When a review finds one cause of a false "all well", check the same status for the others.
+- **Status:** implemented for the budget states of the dashboard; the report command keeps its lower-bound comparison.
+- **Evidence:** `backend/app/services/llm_usage_report.py`, `backend/tests/unit/test_llm_usage_dashboard.py`, pull request #79.

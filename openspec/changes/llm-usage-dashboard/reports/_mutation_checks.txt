@@ -22,3 +22,12 @@ CAUGHT | frontend: tokens column removed | Tests  1 failed | 13 passed (14)
 CAUGHT | frontend: not-recording notice removed | Tests  1 failed | 13 passed (14)
 CAUGHT | recording hardcoded in the wiring | 1 failed, 15 passed in 1.88s
 CAUGHT | identifier added to the response | 1 failed, 63 passed in 3.66s
+
+Budget states with unknown consumption (fix after the review of pull request #79), final code.
+CAUGHT | budget: unknown attempts read as within | 1 failed, 56 passed in 0.65s
+CAUGHT | budget: unknown input tokens ignored | 2 failed, 55 passed in 0.64s
+CAUGHT | budget: unknown output tokens ignored | 2 failed, 55 passed in 0.72s
+CAUGHT | budget: unpriced model ignored | 2 failed, 55 passed in 0.66s
+CAUGHT | budget: unknown hides a passed daily limit | 1 failed, 56 passed in 0.75s
+CAUGHT | budget: free side still blocks | 2 failed, 55 passed in 0.66s
+restored: 0 57 passed in 0.61s

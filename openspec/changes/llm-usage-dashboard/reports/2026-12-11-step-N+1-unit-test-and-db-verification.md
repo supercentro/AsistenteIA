@@ -50,3 +50,7 @@ All on one version (fingerprint `7f9067cc21ab222a`: every changed and new file e
 Not run again: `docker compose up` of the whole stack. The change adds no dependency, migration or service and does not touch `docker-compose.yml`, which passes the new variables through the existing `env_file` entries.
 
 Reused from earlier the same day, still valid because no application code changed afterwards: real server and browser report, backend and frontend failing runs, mutation checks, access probe of TD-095.
+
+## Gates after the budget state fix
+
+Version `244e13512f8db086`, one at a time, all after the last change: `ruff` and `mypy --strict` clean; unit 2549 passed, 11 skipped, 2 xfailed; integration 1460 passed (coverage 79%, 0 tables left); job `privileges` 1259 executed, 0 failed, 0 skipped; frontend lint, format, types, API types, build clean, 957 passed, 1 skipped; Playwright Test 50 passed, 11 skipped; `openspec validate --all --strict` 41 passed. These replace the figures above for this version. TDD evidence: `_failing_run_backend.txt` (both new groups failed first); mutation checks: `_mutation_checks.txt`.

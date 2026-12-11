@@ -141,6 +141,16 @@ def build_report(
     )
 
 
+def _cost_is_unknown(record: UsageFigures, prices: Mapping[str, Price]) -> bool:
+    """Whether something missing could change the cost: tokens of a free side cannot."""
+    price = prices.get(record.model)
+    if price is None:
+        return True
+    return (record.input_tokens is None and price.input_per_million > 0) or (
+        record.output_tokens is None and price.output_per_million > 0
+    )
+
+
 def _budget(
     real: Sequence[UsageFigures],
     prices: Mapping[str, Price],
@@ -153,24 +163,30 @@ def _budget(
     requests = sum(r.attempts or 1 for r in day)
     month = [r for r in real if month_start <= utc_day(r) <= today]
     priced = [r for r in month if r.model in prices and is_measured(r)]
-    # No call means no cost; calls none of which can be priced mean an unknown cost, not zero.
-    cost = sum(estimated_cost(r, prices[r.model]) for r in priced) if priced or not month else None
+    blind = any(_cost_is_unknown(r, prices) for r in month)
+    # Nothing unknown and nothing priced means no cost; otherwise an unknown cost, not zero.
+    cost = sum(estimated_cost(r, prices[r.model]) for r in priced) if priced or not blind else None
 
+    uncounted = sum(r.attempts is None for r in day)
+    # `within` only when what the limit needs is known; known consumption can already pass it.
     daily: BudgetState = "not_configured"
     if daily_limit is not None:
-        daily = "passed" if requests > daily_limit else "within"
+        if requests > daily_limit:
+            daily = "passed"
+        else:
+            daily = "cannot_be_checked" if uncounted else "within"
     monthly: BudgetState = "not_configured"
     if monthly_limit is not None:
         if cost is not None and cost > monthly_limit:
             monthly = "passed"
-        elif cost is None or any(r.model not in prices for r in month):
+        elif blind:
             monthly = "cannot_be_checked"
         else:
             monthly = "within"
     return BudgetStatus(
         day=today,
         requests_today=requests,
-        requests_today_uncounted=sum(r.attempts is None for r in day),
+        requests_today_uncounted=uncounted,
         daily_requests_limit=daily_limit,
         daily_status=daily,
         month_start=month_start,
