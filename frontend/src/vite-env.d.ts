@@ -9,6 +9,7 @@ interface ImportMetaEnv {
   readonly VITE_TEACHER_RECOMMENDATIONS_ENABLED?: string
   /** Public build-time switch of the explanation preferences panel; only "true" turns it on. */
   readonly VITE_STUDENT_PREFERENCES_ENABLED?: string
+  readonly VITE_LLM_USAGE_DASHBOARD_ENABLED?: string
 }
 
 interface ImportMeta {

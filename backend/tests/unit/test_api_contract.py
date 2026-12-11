@@ -34,6 +34,7 @@ TOPIC_PATHS = [
     "/subjects/{subject_id}/documents/{document_id}/topics",
 ]
 SIGNAL_PATHS = ["/subjects/{subject_id}/activity/signals"]
+USAGE_PATHS = ["/admin/llm-usage"]
 PREFERENCE_PATHS = ["/subjects/{subject_id}/preferences", "/users/me/preferences"]
 Spec = Mapping[str, Any]
 
@@ -307,3 +308,30 @@ def test_the_activity_schemas_have_no_property_with_an_unexpected_key(spec: Spec
     for name in ("ActivityWindow", "ActivityPeriod", "ActivityDocument", "ActivityResponse"):
         for field, definition in schemas[name]["properties"].items():
             assert set(definition) <= allowed, (name, field, set(definition) - allowed)
+
+
+@pytest.mark.parametrize(
+    "schema_name",
+    ["LlmUsageResponse", "UsageTotals", "UsageDay", "UsageModelDay", "UsageBudget", "UsageErrors"],
+)
+def test_the_application_publishes_the_usage_contract(spec: Spec, schema_name: str) -> None:
+    app = create_app(build_settings("postgresql+psycopg://user:pw@localhost:5432/contract_test"))
+
+    found = contract_differences(
+        spec, app.openapi(), USAGE_PATHS, server_prefix(spec), schema_name=schema_name
+    )
+
+    assert found == []
+
+
+def test_the_usage_contract_has_no_field_for_a_record_or_a_person(spec: Spec) -> None:
+    schemas = spec["components"]["schemas"]
+    fields = {
+        name
+        for schema in ("LlmUsageResponse", "UsageModelDay", "UsageBudget", "UsageErrors")
+        for name in schemas[schema]["properties"]
+    }
+
+    assert not {f for f in fields if f == "id" or f.endswith("_id")}
+    assert not fields & {"occurred_at", "hour", "user", "student", "subject", "question", "answer"}
+    assert spec["paths"][USAGE_PATHS[0]].keys() <= {"get"}  # read only

@@ -1633,10 +1633,167 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/admin/llm-usage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Aggregated language model usage for an administrator (disabled by default)
+         * @description Figures of the model calls recorded by the chat, aggregated by UTC day and model, with the status of
+         *     the configured budget (change `llm-usage-dashboard`). Only an `admin`: a student or a teacher gets
+         *     403 and an anonymous caller 401, whatever the settings are. Switched off unless
+         *     `LLM_USAGE_DASHBOARD_ENABLED` is `true` (default `false`): while off an administrator gets 404.
+         *
+         *     No record, identifier or hour is returned, and nothing about a person, subject or conversation.
+         *     A figure that is not known is `null`, never zero. **Costs are estimates** from the configured
+         *     prices, not a bill, and a sum leaves out the calls counted in `calls_without_cost`. `totals` and
+         *     `days` count calls to the provider; calls of the fake model appear in `rows` and in
+         *     `fake_model_calls`. `models` and `budget` do not depend on the filters. A limit does not block
+         *     the chat. With `recording` false the current calls are not in the figures, and no limit is
+         *     reported as `within`.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    /** @description First UTC day, inclusive; by default 29 days before `to`, inside the retention */
+                    from?: string;
+                    /** @description Last UTC day, inclusive; today by default, never in the future */
+                    to?: string;
+                    /** @description Exact model name, without control characters */
+                    model?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Aggregated figures */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["LlmUsageResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorized"];
+                403: components["responses"]["Forbidden"];
+                404: components["responses"]["NotFound"];
+                422: components["responses"]["ValidationError"];
+                500: components["responses"]["InternalError"];
+                503: components["responses"]["ServiceUnavailable"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        UsageErrors: {
+            blocked: number;
+            empty: number;
+            timeout: number;
+            provider_error: number;
+        };
+        UsageTotals: {
+            calls: number;
+            failures: number;
+            errors: components["schemas"]["UsageErrors"];
+            /** @description Extra provider requests of the counted calls */
+            retries: number | null;
+            calls_without_attempts: number;
+            input_tokens: number | null;
+            output_tokens: number | null;
+            calls_without_tokens: number;
+            /** @description Estimate; null when no call can be priced */
+            estimated_cost_usd: number | null;
+            calls_without_cost: number;
+            latency_avg_ms: number | null;
+            latency_max_ms: number | null;
+        };
+        UsageDay: {
+            calls: number;
+            failures: number;
+            errors: components["schemas"]["UsageErrors"];
+            /** @description Extra provider requests of the counted calls */
+            retries: number | null;
+            calls_without_attempts: number;
+            input_tokens: number | null;
+            output_tokens: number | null;
+            calls_without_tokens: number;
+            /** @description Estimate; null when no call can be priced */
+            estimated_cost_usd: number | null;
+            calls_without_cost: number;
+            latency_avg_ms: number | null;
+            latency_max_ms: number | null;
+            /** Format: date */
+            day: string;
+        };
+        UsageModelDay: {
+            calls: number;
+            failures: number;
+            errors: components["schemas"]["UsageErrors"];
+            /** @description Extra provider requests of the counted calls */
+            retries: number | null;
+            calls_without_attempts: number;
+            input_tokens: number | null;
+            output_tokens: number | null;
+            calls_without_tokens: number;
+            /** @description Estimate; null when no call can be priced */
+            estimated_cost_usd: number | null;
+            calls_without_cost: number;
+            latency_avg_ms: number | null;
+            latency_max_ms: number | null;
+            /** Format: date */
+            day: string;
+            model: string;
+            /** @enum {string} */
+            backend: "gemini" | "fake";
+        };
+        UsageBudget: {
+            /** Format: date */
+            day: string;
+            /** @description At least this many */
+            requests_today: number;
+            requests_today_uncounted: number;
+            daily_requests_limit: number | null;
+            /** @enum {string} */
+            daily_status: "within" | "passed" | "not_configured" | "cannot_be_checked";
+            /** Format: date */
+            month_start: string;
+            month_cost_usd: number | null;
+            month_calls_without_cost: number;
+            monthly_cost_limit_usd: number | null;
+            /** @enum {string} */
+            monthly_status: "within" | "passed" | "not_configured" | "cannot_be_checked";
+        };
+        LlmUsageResponse: {
+            /** Format: date */
+            first_day: string;
+            /** Format: date */
+            last_day: string;
+            model: string | null;
+            retention_days: number;
+            /** @description Whether the chat records calls now (`LLM_USAGE_METERING_ENABLED`) */
+            recording: boolean;
+            models: string[];
+            fake_model_calls: number;
+            totals: components["schemas"]["UsageTotals"];
+            days: components["schemas"]["UsageDay"][];
+            rows: components["schemas"]["UsageModelDay"][];
+            budget: components["schemas"]["UsageBudget"];
+        };
         /** @description Both choices are optional and closed; nothing else is accepted (no free text, no identifier). */
         PreferencesUpdate: {
             /** @enum {string|null} */

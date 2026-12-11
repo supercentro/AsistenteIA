@@ -10,12 +10,14 @@ from sqlalchemy.orm import Session, sessionmaker
 
 from app.core.config import Settings
 from app.core.errors import ForbiddenError, NotFoundError, UnauthorizedError
+from app.core.llm_prices import parse_prices
 from app.core.rate_limit import RateLimiter
 from app.core.security import TOKEN_ERROR_MESSAGE, PasswordService, decode_access_token
 from app.models.user import User, UserRole
 from app.rag.embedder import Embedder
 from app.repositories.activity_repository import ActivityRepository
 from app.repositories.enrollment_repository import EnrollmentRepository
+from app.repositories.llm_usage_repository import LLMUsageRepository
 from app.repositories.preference_repository import PreferenceRepository
 from app.repositories.signal_repository import SignalRepository
 from app.repositories.subject_repository import SubjectRepository
@@ -26,6 +28,7 @@ from app.services.activity_service import ActivityService
 from app.services.auth_service import AuthService
 from app.services.consent_service import ConsentService
 from app.services.enrollment_service import EnrollmentService
+from app.services.llm_usage_dashboard import UsageDashboardService
 from app.services.preference_service import PreferenceService
 from app.services.signal_service import LearningSignalService
 from app.services.subject_service import SubjectService
@@ -186,6 +189,26 @@ require_teacher = _require_role(UserRole.TEACHER)
 require_student = _require_role(UserRole.STUDENT)
 require_course_user = _require_role(UserRole.TEACHER, UserRole.STUDENT)
 require_admin = _require_role(UserRole.ADMIN)
+
+
+def require_usage_dashboard(
+    admin: Annotated[User, Depends(require_admin)], settings: AppSettings
+) -> User:
+    """The administrator of an installation that switched the usage figures on; else a 404."""
+    if not settings.llm_usage_dashboard_enabled:
+        raise NotFoundError("Resource not found")
+    return admin
+
+
+def get_usage_dashboard_service(db: DbSession, settings: AppSettings) -> UsageDashboardService:
+    return UsageDashboardService(
+        LLMUsageRepository(db),
+        prices=parse_prices(settings.llm_usage_prices),
+        retention_days=settings.llm_usage_retention_days,
+        daily_attempts_limit=settings.llm_usage_daily_attempts_limit,
+        monthly_cost_limit_usd=settings.llm_usage_monthly_cost_limit_usd,
+        recording=settings.llm_usage_metering_enabled,
+    )
 
 
 def require_teacher_activity(

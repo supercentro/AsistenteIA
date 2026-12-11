@@ -24,6 +24,7 @@ tags:
   - name: Chat
   - name: Conversations
   - name: Preferences
+  - name: Administration
   - name: Health
 
 paths:
@@ -884,6 +885,52 @@ paths:
         '500': { $ref: '#/components/responses/InternalError' }
         '503': { $ref: '#/components/responses/ServiceUnavailable' }
 
+  /admin/llm-usage:
+    get:
+      tags: [Administration]
+      summary: Aggregated language model usage for an administrator (disabled by default)
+      description: |
+        Figures of the model calls recorded by the chat, aggregated by UTC day and model, with the status of
+        the configured budget (change `llm-usage-dashboard`). Only an `admin`: a student or a teacher gets
+        403 and an anonymous caller 401, whatever the settings are. Switched off unless
+        `LLM_USAGE_DASHBOARD_ENABLED` is `true` (default `false`): while off an administrator gets 404.
+
+        No record, identifier or hour is returned, and nothing about a person, subject or conversation.
+        A figure that is not known is `null`, never zero. **Costs are estimates** from the configured
+        prices, not a bill, and a sum leaves out the calls counted in `calls_without_cost`. `totals` and
+        `days` count calls to the provider; calls of the fake model appear in `rows` and in
+        `fake_model_calls`. `models` and `budget` do not depend on the filters. A limit does not block
+        the chat. With `recording` false the current calls are not in the figures, and no limit is
+        reported as `within`.
+      parameters:
+        - name: from
+          in: query
+          required: false
+          description: First UTC day, inclusive; by default 29 days before `to`, inside the retention
+          schema: { type: string, format: date }
+        - name: to
+          in: query
+          required: false
+          description: Last UTC day, inclusive; today by default, never in the future
+          schema: { type: string, format: date }
+        - name: model
+          in: query
+          required: false
+          description: Exact model name, without control characters
+          schema: { type: string, minLength: 1, maxLength: 100 }
+      responses:
+        '200':
+          description: Aggregated figures
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/LlmUsageResponse' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/ValidationError' }
+        '500': { $ref: '#/components/responses/InternalError' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
+
 components:
   securitySchemes:
     bearerAuth:
@@ -932,6 +979,95 @@ components:
         (a creation that was in fact stored answers 409 when it is repeated).
       content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
   schemas:
+    UsageErrors:
+      type: object
+      required: [blocked, empty, timeout, provider_error]
+      properties:
+        blocked: { type: integer }
+        empty: { type: integer }
+        timeout: { type: integer }
+        provider_error: { type: integer }
+    UsageTotals:
+      type: object
+      required: [calls, failures, errors, retries, calls_without_attempts, input_tokens, output_tokens, calls_without_tokens, estimated_cost_usd, calls_without_cost, latency_avg_ms, latency_max_ms]
+      properties:
+        calls: { type: integer }
+        failures: { type: integer }
+        errors: { $ref: '#/components/schemas/UsageErrors' }
+        retries: { type: integer, nullable: true, description: Extra provider requests of the counted calls }
+        calls_without_attempts: { type: integer }
+        input_tokens: { type: integer, nullable: true }
+        output_tokens: { type: integer, nullable: true }
+        calls_without_tokens: { type: integer }
+        estimated_cost_usd: { type: number, nullable: true, description: Estimate; null when no call can be priced }
+        calls_without_cost: { type: integer }
+        latency_avg_ms: { type: integer, nullable: true }
+        latency_max_ms: { type: integer, nullable: true }
+    UsageDay:
+      type: object
+      required: [calls, failures, errors, retries, calls_without_attempts, input_tokens, output_tokens, calls_without_tokens, estimated_cost_usd, calls_without_cost, latency_avg_ms, latency_max_ms, day]
+      properties:
+        calls: { type: integer }
+        failures: { type: integer }
+        errors: { $ref: '#/components/schemas/UsageErrors' }
+        retries: { type: integer, nullable: true, description: Extra provider requests of the counted calls }
+        calls_without_attempts: { type: integer }
+        input_tokens: { type: integer, nullable: true }
+        output_tokens: { type: integer, nullable: true }
+        calls_without_tokens: { type: integer }
+        estimated_cost_usd: { type: number, nullable: true, description: Estimate; null when no call can be priced }
+        calls_without_cost: { type: integer }
+        latency_avg_ms: { type: integer, nullable: true }
+        latency_max_ms: { type: integer, nullable: true }
+        day: { type: string, format: date }
+    UsageModelDay:
+      type: object
+      required: [calls, failures, errors, retries, calls_without_attempts, input_tokens, output_tokens, calls_without_tokens, estimated_cost_usd, calls_without_cost, latency_avg_ms, latency_max_ms, day, model, backend]
+      properties:
+        calls: { type: integer }
+        failures: { type: integer }
+        errors: { $ref: '#/components/schemas/UsageErrors' }
+        retries: { type: integer, nullable: true, description: Extra provider requests of the counted calls }
+        calls_without_attempts: { type: integer }
+        input_tokens: { type: integer, nullable: true }
+        output_tokens: { type: integer, nullable: true }
+        calls_without_tokens: { type: integer }
+        estimated_cost_usd: { type: number, nullable: true, description: Estimate; null when no call can be priced }
+        calls_without_cost: { type: integer }
+        latency_avg_ms: { type: integer, nullable: true }
+        latency_max_ms: { type: integer, nullable: true }
+        day: { type: string, format: date }
+        model: { type: string }
+        backend: { type: string, enum: [gemini, fake] }
+    UsageBudget:
+      type: object
+      required: [day, requests_today, requests_today_uncounted, daily_requests_limit, daily_status, month_start, month_cost_usd, month_calls_without_cost, monthly_cost_limit_usd, monthly_status]
+      properties:
+        day: { type: string, format: date }
+        requests_today: { type: integer, description: At least this many }
+        requests_today_uncounted: { type: integer }
+        daily_requests_limit: { type: integer, nullable: true }
+        daily_status: { type: string, enum: [within, passed, not_configured, cannot_be_checked] }
+        month_start: { type: string, format: date }
+        month_cost_usd: { type: number, nullable: true }
+        month_calls_without_cost: { type: integer }
+        monthly_cost_limit_usd: { type: number, nullable: true }
+        monthly_status: { type: string, enum: [within, passed, not_configured, cannot_be_checked] }
+    LlmUsageResponse:
+      type: object
+      required: [first_day, last_day, model, retention_days, recording, models, fake_model_calls, totals, days, rows, budget]
+      properties:
+        first_day: { type: string, format: date }
+        last_day: { type: string, format: date }
+        model: { type: string, nullable: true }
+        retention_days: { type: integer }
+        recording: { type: boolean, description: Whether the chat records calls now (`LLM_USAGE_METERING_ENABLED`) }
+        models: { type: array, items: { type: string } }
+        fake_model_calls: { type: integer }
+        totals: { $ref: '#/components/schemas/UsageTotals' }
+        days: { type: array, items: { $ref: '#/components/schemas/UsageDay' } }
+        rows: { type: array, items: { $ref: '#/components/schemas/UsageModelDay' } }
+        budget: { $ref: '#/components/schemas/UsageBudget' }
     PreferencesUpdate:
       type: object
       additionalProperties: false

@@ -686,3 +686,10 @@ Sources: `openspec/changes/archive/2026-10-27-project-scaffold/` and `.../2026-1
 - **Preventive measure:** when behaviour starts to depend on the role, search all main specs for the old behaviour and add a delta for each capability that states it.
 - **Status:** implemented for this change (delta added); the search is a manual step.
 - **Evidence:** `openspec/changes/archive/2026-12-11-admin-role/reports/2026-12-10-adversarial-review.md`, `openspec/changes/archive/2026-12-11-admin-role/specs/frontend-session-auth/spec.md`.
+
+### L73. A new route or setting must be traced to the tests that enumerate them
+
+- **What happened:** `llm-usage-dashboard` added a route and five settings but not the role-bound scenario of the route nor the list of API-only settings. Both tests would have failed in CI; the backend could not run on the development host, and the independent review found them.
+- **Preventive measure:** when adding a route or a setting, search the tests for a sibling route path and a sibling setting name and update every enumeration found. Do not treat linting as evidence that the backend was checked.
+- **Status:** implemented for this change; the search is a manual step.
+- **Evidence:** `backend/tests/integration/test_db_roles_api_routes.py`, `backend/tests/unit/test_worker_settings.py`, `openspec/changes/llm-usage-dashboard/reports/2026-12-11-adversarial-review.md`.

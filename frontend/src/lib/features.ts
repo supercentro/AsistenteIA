@@ -34,6 +34,14 @@ export function teacherRecommendationsEnabled(): boolean {
 }
 
 /**
+ * Switch of the usage dashboard of an administrator (change `llm-usage-dashboard`). It only hides
+ * the screen and its link: the role and the backend `LLM_USAGE_DASHBOARD_ENABLED` decide.
+ */
+export function llmUsageDashboardEnabled(): boolean {
+  return import.meta.env.VITE_LLM_USAGE_DASHBOARD_ENABLED === 'true'
+}
+
+/**
  * Switch of the explanation preferences of a student (change `student-learning-profile`). It only
  * hides the panel that reads and edits them: the backend `STUDENT_PREFERENCES_ENABLED` decides. The
  * deletion of every preference on the account page does not depend on it (decision Q11). Anything

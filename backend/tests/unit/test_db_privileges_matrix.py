@@ -68,7 +68,9 @@ def test_the_decided_least_privilege_properties() -> None:
     usage = MATRIX[CLI]["llm_usage_events"]
     assert usage.delete and not usage.insert and not usage.update
     app_usage = MATRIX[APP]["llm_usage_events"]
-    assert not app_usage.select and not app_usage.update and not app_usage.delete
+    # Change `llm-usage-dashboard` (B4): the figures without `id`; never update or delete.
+    assert app_usage.select == app_usage.insert - {"id"}
+    assert not app_usage.update and not app_usage.delete
     assert MATRIX[WORKER]["llm_usage_events"] == TableGrant()
     assert not any(MATRIX[CLI][t] != TableGrant() for t in TABLES if t not in cli_allowed)
 

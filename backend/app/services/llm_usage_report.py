@@ -4,25 +4,33 @@ Cost is an estimate from configured prices, not a bill: calls without token figu
 priced, cached tokens are priced as ordinary input, and the provider's console is the authority.
 """
 
-import json
-import math
 from collections import defaultdict
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from datetime import UTC, date
+from typing import Literal
 
-from app.repositories.llm_usage_repository import UsageRecord
+from app.core.llm_prices import Price as Price
+from app.core.llm_prices import parse_prices as parse_prices
+from app.repositories.llm_usage_repository import UsageFigures
 
-_PRICE_ERROR = (
-    'LLM_USAGE_PRICES must be JSON: {"model": {"input_per_million": 0.1, '
-    '"output_per_million": 0.4}} with numbers of zero or more'
-)
+BudgetState = Literal["within", "passed", "not_configured", "cannot_be_checked"]
 
 
 @dataclass(frozen=True)
-class Price:
-    input_per_million: float
-    output_per_million: float
+class BudgetStatus:
+    """The two configured limits against today and the current month; amounts are lower bounds."""
+
+    day: date
+    requests_today: int
+    requests_today_uncounted: int
+    daily_requests_limit: int | None
+    daily_status: BudgetState
+    month_start: date
+    month_cost_usd: float | None
+    month_calls_without_cost: int
+    monthly_cost_limit_usd: float | None
+    monthly_status: BudgetState
 
 
 @dataclass(frozen=True)
@@ -47,62 +55,41 @@ class UsageReport:
     rows: list[UsageRow]
     breaches: list[str]
     notes: list[str]
+    budget: BudgetStatus
 
 
-def parse_prices(raw: str | None) -> dict[str, Price]:
-    if not raw:
-        return {}
-    try:
-        data = json.loads(raw)
-        prices = {}
-        for model, entry in data.items():
-            values = (entry["input_per_million"], entry["output_per_million"])
-            if any(
-                isinstance(v, bool)
-                or not isinstance(v, int | float)
-                or v < 0
-                or not math.isfinite(v)
-                for v in values
-            ):
-                raise ValueError(_PRICE_ERROR)
-            prices[str(model)] = Price(float(values[0]), float(values[1]))
-    except (ValueError, TypeError, KeyError, AttributeError, OverflowError):
-        raise ValueError(_PRICE_ERROR) from None
-    return prices
-
-
-def _measured(record: UsageRecord) -> bool:
+def is_measured(record: UsageFigures) -> bool:
     return record.input_tokens is not None or record.output_tokens is not None
 
 
-def _cost(record: UsageRecord, price: Price) -> float:
+def estimated_cost(record: UsageFigures, price: Price) -> float:
     return (
         (record.input_tokens or 0) * price.input_per_million
         + (record.output_tokens or 0) * price.output_per_million
     ) / 1_000_000
 
 
-def _day(record: UsageRecord) -> date:
+def utc_day(record: UsageFigures) -> date:
     return record.occurred_at.astimezone(UTC).date()
 
 
 def build_report(
-    records: Sequence[UsageRecord],
+    records: Sequence[UsageFigures],
     prices: Mapping[str, Price],
     *,
     today: date,
     daily_attempts_limit: int | None = None,
     monthly_cost_limit_usd: float | None = None,
 ) -> UsageReport:
-    groups: dict[tuple[date, str, str], list[UsageRecord]] = defaultdict(list)
+    groups: dict[tuple[date, str, str], list[UsageFigures]] = defaultdict(list)
     for record in records:
-        groups[(_day(record), record.model, record.backend)].append(record)
+        groups[(utc_day(record), record.model, record.backend)].append(record)
     rows = []
     for (day, model, backend), items in sorted(groups.items()):
         # The fake model reaches no provider: its rows are shown, never priced or counted.
         price = prices.get(model) if backend == "gemini" else None
-        measured = [item for item in items if _measured(item)]
-        cost = sum(_cost(item, price) for item in measured) if price and measured else None
+        measured = [item for item in items if is_measured(item)]
+        cost = sum(estimated_cost(item, price) for item in measured) if price and measured else None
         rows.append(
             UsageRow(
                 day=day,
@@ -125,15 +112,15 @@ def build_report(
     notes = [f"no price configured for model {name}: its cost is unknown" for name in unpriced]
     breaches = []
     # A call whose requests were not counted made at least one. The day is the UTC day.
-    requests = sum(r.attempts or 1 for r in real if _day(r) == today)
+    requests = sum(r.attempts or 1 for r in real if utc_day(r) == today)
     if daily_attempts_limit is not None and requests > daily_attempts_limit:
         breaches.append(
             f"provider requests on {today}: at least {requests}, over the limit of "
             f"{daily_attempts_limit}"
         )
     if monthly_cost_limit_usd is not None:
-        month = [r for r in real if today.replace(day=1) <= _day(r) <= today and _measured(r)]
-        spent = sum(_cost(r, prices[r.model]) for r in month if r.model in prices)
+        month = [r for r in real if today.replace(day=1) <= utc_day(r) <= today and is_measured(r)]
+        spent = sum(estimated_cost(r, prices[r.model]) for r in month if r.model in prices)
         if spent > monthly_cost_limit_usd:
             breaches.append(
                 f"estimated cost of the month: at least USD {spent:.2f}, over the limit of "
@@ -146,4 +133,49 @@ def build_report(
                 f"the monthly cost limit cannot be checked: {blind} calls of this month use a "
                 "model without a configured price"
             )
-    return UsageReport(rows, breaches, notes)
+    return UsageReport(
+        rows,
+        breaches,
+        notes,
+        _budget(real, prices, today, daily_attempts_limit, monthly_cost_limit_usd),
+    )
+
+
+def _budget(
+    real: Sequence[UsageFigures],
+    prices: Mapping[str, Price],
+    today: date,
+    daily_limit: int | None,
+    monthly_limit: float | None,
+) -> BudgetStatus:
+    month_start = today.replace(day=1)
+    day = [r for r in real if utc_day(r) == today]
+    requests = sum(r.attempts or 1 for r in day)
+    month = [r for r in real if month_start <= utc_day(r) <= today]
+    priced = [r for r in month if r.model in prices and is_measured(r)]
+    # No call means no cost; calls none of which can be priced mean an unknown cost, not zero.
+    cost = sum(estimated_cost(r, prices[r.model]) for r in priced) if priced or not month else None
+
+    daily: BudgetState = "not_configured"
+    if daily_limit is not None:
+        daily = "passed" if requests > daily_limit else "within"
+    monthly: BudgetState = "not_configured"
+    if monthly_limit is not None:
+        if cost is not None and cost > monthly_limit:
+            monthly = "passed"
+        elif cost is None or any(r.model not in prices for r in month):
+            monthly = "cannot_be_checked"
+        else:
+            monthly = "within"
+    return BudgetStatus(
+        day=today,
+        requests_today=requests,
+        requests_today_uncounted=sum(r.attempts is None for r in day),
+        daily_requests_limit=daily_limit,
+        daily_status=daily,
+        month_start=month_start,
+        month_cost_usd=cost,
+        month_calls_without_cost=len(month) - len(priced),
+        monthly_cost_limit_usd=monthly_limit,
+        monthly_status=monthly,
+    )

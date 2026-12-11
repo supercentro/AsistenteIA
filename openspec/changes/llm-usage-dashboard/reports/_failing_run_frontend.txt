@@ -1,0 +1,14 @@
+     × is linked from the navigation and the home of an administrator 3012ms
+     × is neither offered nor opened to a student 3016ms
+     × is neither offered nor opened to a teacher 3019ms
+     × shows indicators, the series as tables, errors by type and the budget 3014ms
+     × never shows an unknown figure as zero or with a bar 3018ms
+     × says there is no data and draws no figure 3018ms
+     × sends the chosen days and model, and removes them 3013ms
+     × refuses a reversed range without a request 3016ms
+     × explains a 404 and keeps no figure 3018ms
+     × explains a 422 and keeps no figure 3014ms
+     × offers to retry after a failure 3004ms
+⎯⎯⎯⎯⎯⎯ Failed Tests 11 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  11 failed | 2 passed (13)

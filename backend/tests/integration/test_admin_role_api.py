@@ -26,6 +26,7 @@ from tests.integration.helpers import (
 from tests.tokens import forge_token
 
 API = "/api/v1"
+ADMIN = frozenset({UserRole.ADMIN})
 TEACHER = frozenset({UserRole.TEACHER})
 STUDENT = frozenset({UserRole.STUDENT})
 COURSE = TEACHER | STUDENT
@@ -65,6 +66,7 @@ ROUTES: dict[tuple[str, str], frozenset[UserRole]] = {
     ("GET", "/conversations"): STUDENT,
     ("GET", "/conversations/{conversation_id}/messages"): STUDENT,
     ("DELETE", "/conversations/{conversation_id}"): STUDENT,
+    ("GET", "/admin/llm-usage"): ADMIN,
 }
 GUARDED = sorted(key for key, roles in ROUTES.items() if roles)
 SWITCHES = (
@@ -72,6 +74,7 @@ SWITCHES = (
     "teacher_topics_enabled",
     "teacher_signals_enabled",
     "student_preferences_enabled",
+    "llm_usage_dashboard_enabled",
 )
 
 

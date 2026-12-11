@@ -8,6 +8,7 @@ import { RequireConsent } from './components/RequireConsent'
 import { RequireRole } from './components/RequireRole'
 import { RoleHome } from './components/RoleHome'
 import {
+  llmUsageDashboardEnabled,
   teacherActivityEnabled,
   teacherRecommendationsEnabled,
   teacherSignalsEnabled,
@@ -30,6 +31,7 @@ const TeacherRecommendationsPage = lazy(() => import('./pages/TeacherRecommendat
 const ChatPage = lazy(() => import('./pages/ChatPage'))
 const AccountPage = lazy(() => import('./pages/AccountPage'))
 const AdminHomePage = lazy(() => import('./pages/AdminHomePage'))
+const AdminUsagePage = lazy(() => import('./pages/AdminUsagePage'))
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
 
 export default function App() {
@@ -87,6 +89,9 @@ export default function App() {
               </Route>
               <Route element={<RequireRole roles={['admin']} />}>
                 <Route path="/admin" element={<AdminHomePage />} />
+                {llmUsageDashboardEnabled() ? (
+                  <Route path="/admin/usage" element={<AdminUsagePage />} />
+                ) : null}
               </Route>
               <Route element={<RequireRole roles={['student']} />}>
                 <Route path="/subjects/:subjectId/chat" element={<ChatPage />} />

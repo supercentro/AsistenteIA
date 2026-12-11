@@ -246,9 +246,13 @@ MATRIX: Final[dict[str, dict[str, TableGrant]]] = {
             update=_cols("answer_length", "explanation_style", "updated_at"),
             delete=True,
         ),
-        # Change `llm-usage-metering` (M6): the application writes one row per model call and can
-        # do nothing else with the table; reading and purging belong to the command-line role.
-        "llm_usage_events": TableGrant(insert=_all("llm_usage_events")),
+        # Change `llm-usage-metering` (M6): the application writes one row per model call. Change
+        # `llm-usage-dashboard` (B4): it also reads the figures, without `id`, to serve aggregates
+        # to an `admin`. It cannot update or delete; purging belongs to the command-line role.
+        "llm_usage_events": TableGrant(
+            select=_all("llm_usage_events") - _cols("id"),
+            insert=_all("llm_usage_events"),
+        ),
     },
     WORKER: {
         "users": TableGrant(),

@@ -37,3 +37,8 @@ export type RegisterRequest = components['schemas']['RegisterRequest']
 export type ApiErrorBody = components['schemas']['Error']
 export type LoginRequest =
   paths['/auth/login']['post']['requestBody']['content']['application/json']
+export type LlmUsageResponse = components['schemas']['LlmUsageResponse']
+export type UsageTotals = components['schemas']['UsageTotals']
+export type UsageDay = components['schemas']['UsageDay']
+export type UsageModelDay = components['schemas']['UsageModelDay']
+export type UsageBudget = components['schemas']['UsageBudget']

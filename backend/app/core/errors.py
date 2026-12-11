@@ -134,6 +134,16 @@ class UploadValidationError(AppError):
         super().__init__(message, details={"reason": str(reason)})
 
 
+class InvalidUsageRangeError(AppError):
+    """The days of the usage figures are reversed, in the future or older than the retention."""
+
+    status_code = 422
+    code = "VALIDATION_ERROR"
+
+    def __init__(self) -> None:
+        super().__init__("The range of days must be inside the retention and not in the future")
+
+
 class InvalidActivityWindowError(AppError):
     """The window of the teacher activity is reversed or longer than the allowed maximum."""
 

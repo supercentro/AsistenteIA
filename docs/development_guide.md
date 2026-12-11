@@ -391,6 +391,16 @@ docker compose run --rm cli llm-usage-purge             # delete rows older than
 
 `llm-usage-report` exits with code **3** when `LLM_USAGE_DAILY_ATTEMPTS_LIMIT` (provider requests of the current UTC day) or `LLM_USAGE_MONTHLY_COST_LIMIT_USD` is passed, and also when a cost limit is set but cannot be checked because a model of the month has no configured price; it never blocks the chat, and nothing runs it by itself. Costs are **estimates** from `LLM_USAGE_PRICES` (USD per million tokens, per model): a model without a price shows `unknown`, calls without token figures are counted apart and cached tokens are priced as ordinary input. The provider's console is the authority on quota and billing.
 
+### Usage dashboard
+
+Change `llm-usage-dashboard`, **off by default**, for an account with the role `admin` (screen `/admin/usage`, operation `GET /api/v1/admin/llm-usage`). It shows the same figures as the report, aggregated by UTC day and model, with the state of the two limits; it never blocks the chat. To use it in a **disposable environment with fictitious data**:
+
+1. Apply the grant with `db-migrate` (no schema change) and check with `db-verify`.
+2. In `backend/.env`: `LLM_USAGE_DASHBOARD_ENABLED=true`, with `LLM_USAGE_RETENTION_DAYS`, the two limits and `LLM_USAGE_PRICES` **equal to those of `backend/.env.cli`**; nothing checks that they agree. An invalid price list stops the API at start while the dashboard is on.
+3. In `frontend/.env`: `VITE_LLM_USAGE_DASHBOARD_ENABLED=true`. It only shows the screen and its link; the role and the backend setting decide.
+
+Rows appear only while `LLM_USAGE_METERING_ENABLED=true`; with it off the screen says so and no limit is shown as respected. Leave the optional variables commented rather than empty: an empty or invalid number stops the API even with the dashboard off. The state of the monthly limit can differ from the report's exit code: the screen also says it cannot be checked when no call of the month has token figures. A month with only part of its calls measured, or with metering switched on partway, is compared as a lower bound. No administrator is to be enabled in production before TD-097 is evaluated. To roll back, switch both settings off; reverting the code and running `db-grants` also removes the read grant.
+
 ## Document ingestion: worker, model and limits
 
 Uploads (`POST /api/v1/subjects/{id}/documents`) store the file and a job in PostgreSQL and answer `202`; the **worker** (`python -m app.worker`, Compose service `worker`, image target `worker`) extracts text, chunks it, embeds it with the real model and writes the chunks. The API also loads the embedding model at startup for RAG queries (`POST /chat`). Follow the progress by listing the documents of the subject (`status`: `pending`, `processing`, `ready`, `failed`; a failed document has `error_code` and `error_message`).

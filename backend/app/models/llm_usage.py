@@ -2,7 +2,8 @@
 
 Change `llm-usage-metering`. The row holds no content and no reference to a person, subject,
 conversation or message; the time is stored truncated to the hour. No column has a server default:
-the application supplies every value, so its role needs `INSERT` and nothing else.
+the application supplies every value. Its role inserts, and reads every column but `id`
+(change `llm-usage-dashboard`); it never updates or deletes.
 """
 
 import uuid
