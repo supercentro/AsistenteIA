@@ -1,6 +1,6 @@
 # Tasks
 
-> PR 1 of 2. Implementation authorised on 2026-12-10 (B1 to B8 approved); disposable databases and fictitious data only. Publication of the pull request authorised on 2026-12-11; no merge, archive or deployment.
+> PR 1 of 2. Implementation authorised on 2026-12-10 (B1 to B8 approved); disposable databases and fictitious data only. Published afterwards through Pull Request #77 (`590ef9f`), each step authorised by the owner; no deployment.
 
 ## 0. Branch and decisions
 
@@ -36,5 +36,4 @@
 
 ## Workflow follow-up
 
-- At sync, update the Purpose of the `role-based-access` main spec, which names only teachers and students (a delta cannot change it).
-- At sync, also reword the title of the account requirement of `frontend-account-privacy` ("reachable by any signed-in person"): its body already limits it to students and teachers.
+- Done at sync (2026-12-11), outside the deltas: the Purpose of the `role-based-access` main spec now names the administrator; the account requirement of `frontend-account-privacy` was retitled "An account page for students and teachers", with its Purpose, one sentence and one scenario about the administrator.

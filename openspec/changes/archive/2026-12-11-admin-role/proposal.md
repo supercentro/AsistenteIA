@@ -1,6 +1,6 @@
 # Proposal
 
-> **PR 1 of 2** of the observability dashboard. The owner approved B1 to B8 and authorised the implementation on 2026-12-10, on disposable environments only. PR 2 is the change `llm-usage-dashboard`.
+> **PR 1 of 2** of the observability dashboard. The owner approved B1 to B8 and authorised the implementation on 2026-12-10, on disposable environments only. Published through Pull Request #77, merged into `main` as `590ef9f` on 2026-12-11 with the CI of `main` green. No migration was applied to a persistent database and no administrator account was created by this work. PR 2 is the change `llm-usage-dashboard`.
 
 ## Why
 

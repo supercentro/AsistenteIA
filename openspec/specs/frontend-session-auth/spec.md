@@ -6,7 +6,7 @@ Defines how people register and sign in through the web interface, how the signe
 ## Requirements
 
 ### Requirement: Users sign in with email and password
-The interface SHALL provide a login screen that sends the credentials to `POST /auth/login`, then loads the profile with `GET /users/me`, and only then treat the user as signed in and send them to the subject list. Both teachers and students use this screen.
+The interface SHALL provide a login screen that sends the credentials to `POST /auth/login`, then loads the profile with `GET /users/me`, and only then treat the user as signed in and send them to the home of their role: the subject list for teachers and students, the administrator home for an `admin`. Every role uses this screen.
 
 #### Scenario: Student signs in
 - **WHEN** a registered student submits valid credentials
@@ -15,6 +15,10 @@ The interface SHALL provide a login screen that sends the credentials to `POST /
 #### Scenario: Teacher signs in
 - **WHEN** a teacher created by the administrative command submits valid credentials
 - **THEN** the interface shows the subject list and the navigation of a teacher
+
+#### Scenario: Administrator signs in
+- **WHEN** an administrator created by the administrative command submits valid credentials
+- **THEN** the interface shows the administrator home with sign-out and requests no course data
 
 #### Scenario: Wrong credentials
 - **WHEN** the API answers 401 `INVALID_CREDENTIALS`
@@ -128,7 +132,7 @@ When the API answers 401 to a request that carried a token, the interface SHALL 
 The signed-in user and role SHALL be taken from `GET /users/me` and never from the contents of the token, which the interface does not decode. The consent fields of the profile SHALL be kept with the profile and SHALL NOT be interpreted, displayed or enforced by this change.
 
 #### Scenario: Role from the profile
-- **WHEN** the profile answers `role: student` or `role: teacher`
+- **WHEN** the profile answers `role: student`, `role: teacher` or `role: admin`
 - **THEN** the navigation and the guarded routes follow that value
 
 #### Scenario: Token claims are ignored
@@ -136,7 +140,7 @@ The signed-in user and role SHALL be taken from `GET /users/me` and never from t
 - **THEN** the interface behaves according to the profile
 
 ### Requirement: Routes are protected by authentication and role
-Protected routes SHALL render only for a signed-in user, and role-restricted routes SHALL render only for the allowed roles. This is a usability layer: the backend stays the authority and answers 401 and 403 independently.
+Protected routes SHALL render only for a signed-in user, and role-restricted routes SHALL render only for the allowed roles. The default home SHALL depend on the role: the administrator home for an `admin`, the subject list otherwise. This is a usability layer: the backend stays the authority and answers 401 and 403 independently.
 
 #### Scenario: Anonymous visitor
 - **WHEN** an anonymous visitor opens a protected route
@@ -155,7 +159,7 @@ Protected routes SHALL render only for a signed-in user, and role-restricted rou
 - **THEN** it is ignored and the user goes to the default home
 
 #### Scenario: Wrong role
-- **WHEN** a signed-in user opens a route reserved for the other role
+- **WHEN** a signed-in user opens a route reserved for another role
 - **THEN** a Spanish "not allowed" view is shown, the restricted content is not rendered and its data is not requested
 
 #### Scenario: Signed-in user opens the authentication screens
