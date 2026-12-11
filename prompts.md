@@ -2942,3 +2942,778 @@ Detenete antes de cualquier operación Git no autorizada.
 - **TD-084, TD-072, TD-086, TD-088, TD-089 y TD-085 abiertas.**
 - **Estudiantes reales bloqueados** por R-D10, TD-003, TD-063 y TD-064; esta evaluación no los levanta y un resultado favorable tampoco lo haría.
 - La capacidad sigue apagada por defecto, sin desplegar, y la migración `0011` no se aplicó a ninguna base persistente.
+
+
+## 22. Observabilidad del consumo del modelo (`llm-usage-metering`, `admin-role`, `llm-usage-dashboard`)
+
+**Herramientas:** Claude Code (modelo `claude-sonnet-5-5`, según la transcripción), OpenSpec 1.15.0 y SpecBoot; Docker (bases PostgreSQL con pgvector desechables, con los datos en memoria, y la imagen de pruebas local); GitHub CLI y CI de GitHub Actions (`backend`, `frontend`, `privileges` y CodeQL); Playwright MCP para la comprobación manual en navegador; el skill `dataviz` para los gráficos del dashboard; revisión adversarial con subagentes independientes de contexto limpio y de solo lectura (tipo `general-purpose`); revisión automática de Codex en los PR #75 a #80. No se usó Gemini ni datos reales en ninguna parte de este trabajo: el modelo fue un sustituto local y el cliente del proveedor se probó contra un servidor HTTP falso dentro de un contenedor sin red.
+
+Los bloques de código de 22.1 son el texto íntegro de cada mensaje del usuario sobre estos tres cambios, copiado de la transcripción de la sesión por un programa (se indica la línea y la hora UTC) y comprobado contra ella; solo se quitó la etiqueta de pegado que envuelve a algunos mensajes. Un mensaje repetido idéntico no se copia otra vez. La tabla de aprobaciones cita fragmentos literales de esos mensajes. Los resultados de 22.3 y 22.4 salen de los informes archivados de cada cambio (`openspec/changes/archive/2026-12-10-llm-usage-metering/reports/`, `.../2026-12-11-admin-role/reports/` y `.../2026-12-11-llm-usage-dashboard/reports/`), de `docs/lessons-learned.md` y de `docs/technical-debt.md`; no se añadió ningún resultado que esos documentos no contengan.
+
+### 22.1 Prompts y aprobaciones del usuario
+
+**Prompt 1 (transcripción, línea 8869, 2026-12-10 17:51 UTC; mensaje textual):**
+
+```
+Continuá con la planificación de `llm-usage-metering` en AsistenteIA, utilizando el workflow oficial OpenSpec + SpecBoot.
+
+Contexto: main-flow-e2e está integrado y archivado. Main está en 5d84c3f, con CI satisfactorio.
+
+Objetivo: diseñar un mecanismo de medición del consumo LLM que permita registrar uso, latencia, errores y estimaciones de costos, sin almacenar contenido de estudiantes ni alterar el funcionamiento actual del chat.
+
+Autorizo exclusivamente exploración y creación de artefactos de planificación OpenSpec.
+
+La propuesta debe evaluar:
+- Métricas disponibles del proveedor frente a estimaciones.
+- Modelo de persistencia, migración, permisos, aislamiento y retención.
+- Manejo de reintentos y prevención de doble contabilización.
+- Alertas de presupuesto y comportamiento ante fallos de medición.
+- Compatibilidad con las funcionalidades existentes y el principio de mínimo privilegio.
+
+Utilizá el workflow oficial OpenSpec + SpecBoot, reutilizando estándares y evidencias existentes.
+
+Límites:
+- No implementar código, migraciones ni modificaciones de base de datos.
+- No utilizar Gemini, datos reales ni servicios pagos.
+- No modificar contratos, configuraciones, skills, hooks ni estándares.
+- Preservar todos los worktrees, ledger y archivos locales.
+- No ejecutar commit, push, PR, merge, archive ni despliegue.
+- No iniciar nuevas tareas de cierre de cambios OpenSpec fuera de esta feature.
+
+Entregá propuesta, alternativas, decisiones pendientes, riesgos y recomendación GO/NO-GO para autorizar posteriormente la implementación.
+```
+
+**Prompt 2 (transcripción, línea 8997, 2026-12-10 18:00 UTC; mensaje textual):**
+
+```
+Continuá con `llm-usage-metering`, utilizando el workflow oficial OpenSpec + SpecBoot instalado en AsistenteIA.
+
+Objetivo: implementar medición de llamadas LLM, intentos, tokens, latencia, errores y costos estimados, preservando privacidad y comportamiento actual del chat.
+
+Apruebo M1–M5, M7 y M8 según las recomendaciones, con estas condiciones:
+- Una fila por llamada lógica y reintentos contabilizados sin modificar su comportamiento.
+- Sin prompts, respuestas ni identificadores directos de estudiantes.
+- Tokens ausentes como desconocidos; costos únicamente estimados.
+- Fallos de medición no bloqueantes.
+- Retención propuesta de 90 días y alertas mediante CLI, sin bloqueo automático del chat.
+- Funcionalidad desactivada por defecto.
+
+Antes de implementar, identificá y resolvé documentalmente M6 según los criterios aprobados; si requiere una nueva decisión del propietario, solicitá autorización.
+
+Autorizo implementar el alcance planificado, incluida una nueva tabla, su migración y permisos mínimos, exclusivamente en código y entornos descartables de desarrollo y pruebas.
+
+No ejecutar migraciones sobre bases persistentes ni modificar infraestructura real. No incorporar funcionalidades ajenas al objetivo.
+
+Respetá los procedimientos y controles oficiales OpenSpec + SpecBoot, reutilizando evidencias existentes.
+
+Límites:
+- No utilizar Gemini, datos reales ni servicios pagos.
+- No modificar contratos API, skills, hooks ni estándares.
+- No modificar configuraciones de producción ni activar la funcionalidad.
+- Preservar worktrees, ledger y archivos locales.
+- No ejecutar commit, push, PR, merge, archive ni despliegue.
+
+Entregá resultados, evidencias, riesgos residuales y recomendación GO/NO-GO para publicar la implementación.
+```
+
+**Prompt 3 (transcripción, línea 9771, 2026-12-10 19:54 UTC; mensaje textual):**
+
+```
+Continuá con `llm-usage-metering` en AsistenteIA, respetando el workflow oficial OpenSpec + SpecBoot.
+
+La medición está implementada y validada localmente, pero quiero incorporar una segunda etapa: un dashboard visual de observabilidad accesible exclusivamente para el rol `admin`.
+
+Objetivo:
+- Conservar la implementación actual de medición como una entrega independiente.
+- Planificar un dashboard con consultas, tokens, costos estimados, latencia, errores, reintentos, presupuesto y filtros temporales.
+- Reutilizar la autenticación, autorización y los permisos existentes. Ni estudiantes ni docentes deben acceder a las métricas.
+- Verificar si existe actualmente un rol `admin` adecuado y qué contratos, endpoints agregados o permisos adicionales serían necesarios.
+
+Autorizo únicamente actualizar la planificación OpenSpec para distinguir ambas etapas y evaluar sus dependencias, sin implementar todavía el dashboard.
+
+Antes de publicar la etapa de medición, verificá además el alcance de la migración 0012 y el riesgo de su ejecución automática al actualizar el stack del propietario.
+
+No modificar código productivo, migraciones, permisos ni configuraciones en esta etapa. No utilizar Gemini, datos reales ni servicios pagos.
+
+Preservá worktrees, ledger, archivos locales, skills, hooks y estándares.
+
+No ejecutar commit, push, PR, merge, archive ni despliegue todavía.
+
+Entregá una propuesta breve con la separación de etapas, arquitectura mínima del dashboard, decisiones que necesitan autorización y recomendación GO/NO-GO para publicar la etapa A.
+```
+
+**Prompt 4 (transcripción, línea 10066, 2026-12-10 20:01 UTC; mensaje textual):**
+
+```
+Continuá con `llm-usage-metering` — etapa A, utilizando el workflow oficial OpenSpec + SpecBoot.
+
+Objetivo: publicar mediante PR la implementación de medición LLM ya desarrollada, manteniendo la funcionalidad desactivada por defecto y sin incorporar todavía el dashboard administrativo.
+
+Autorizo:
+- Completar los controles finales aplicables sobre la versión vigente, incluyendo integración y privileges, reutilizando las evidencias anteriores cuando corresponda.
+- Corregir exclusivamente defectos dentro del alcance aprobado que impidan superar los controles.
+- Agregar a la guía de desarrollo una advertencia sobre la ejecución automática de migraciones y el riesgo de aplicar 0010–0012 sobre una base existente.
+- Realizar commit, push y abrir un PR exclusivamente para la etapa A.
+
+Mantener la etapa B (`llm-usage-dashboard`) únicamente como planificación local, sin implementar roles, endpoints ni pantallas.
+
+Límites:
+- No iniciar, reparar ni modificar mi stack local, sus contenedores o bases persistentes.
+- No ejecutar migraciones sobre bases persistentes ni modificar datos existentes.
+- No activar la medición por defecto.
+- No utilizar Gemini, datos reales ni servicios pagos.
+- No modificar contratos API, skills, hooks ni estándares.
+- Preservar todos los worktrees, el ledger y los archivos locales.
+- No modificar GitHub Settings.
+- No ejecutar merge, archive ni despliegue.
+
+Si el workflow requiere acciones fuera de estas autorizaciones, detenete e informá.
+
+Entregá un informe breve con resultados, PR, evidencias de CI, riesgos residuales y recomendación GO/NO-GO para el merge.
+```
+
+**Prompt 5 (transcripción, línea 10246, 2026-12-10 20:54 UTC; mensaje textual):**
+
+```
+Continuá con `llm-usage-metering`, utilizando el workflow oficial OpenSpec + SpecBoot.
+
+Autorizo exclusivamente el squash merge del PR #75 hacia main.
+
+Antes del merge:
+- Confirmá que el HEAD siga siendo a89ff07, que el PR esté MERGEABLE y CLEAN y que los checks obligatorios y CodeQL continúen satisfactorios.
+- Verificá que el alcance corresponda únicamente a la etapa A aprobada.
+
+Ejecutá el merge con protección contra cambios inesperados del HEAD.
+
+Después:
+- Confirmá el commit resultante y el CI de main.
+- Verificá que la medición permanezca desactivada por defecto.
+- Confirmá que las protecciones de GitHub siguen activas.
+- Informá cualquier regresión y los riesgos residuales.
+
+Límites:
+- No actualizar, iniciar ni modificar el stack local del propietario.
+- No ejecutar migraciones sobre bases persistentes ni modificar datos existentes.
+- No activar la medición.
+- No implementar ni publicar la etapa B del dashboard admin.
+- No modificar skills, hooks, estándares ni GitHub Settings.
+- Preservar worktrees, ledger y archivos locales.
+- No ejecutar otros merges, archive ni despliegue.
+
+Entregá un informe breve con el commit de merge, estado del CI y recomendación GO/NO-GO para el cierre documental de la etapa A.
+```
+
+**Prompt 6 (transcripción, línea 10341, 2026-12-10 21:38 UTC; mensaje textual):**
+
+```
+Continuá con el cierre documental de `llm-usage-metering` — etapa A, utilizando el workflow oficial OpenSpec + SpecBoot.
+
+Contexto: el PR #75 está integrado en main mediante 2672b95, con CI satisfactorio y la medición desactivada por defecto.
+
+Autorizo:
+- Actualizar las referencias documentales desactualizadas sobre el estado de publicación.
+- Completar las tareas del cambio que cuenten con evidencia verificable.
+- Archivar `llm-usage-metering` y sincronizar su spec mediante el workflow oficial.
+- Crear una rama independiente desde main, realizar commit, push y abrir un PR exclusivamente documental.
+
+Reutilizá las evidencias existentes y respetá los controles obligatorios de OpenSpec + SpecBoot.
+
+Límites:
+- No modificar código, tests, migraciones, dependencias, workflows ni GitHub Settings.
+- No activar la medición ni ejecutar migraciones sobre bases persistentes.
+- No iniciar, reconstruir ni modificar el stack local.
+- No implementar ni publicar todavía `llm-usage-dashboard`.
+- No modificar skills, hooks ni estándares.
+- Preservar worktrees, ledger y archivos locales.
+- No ejecutar merge ni despliegue.
+
+Si el archive exige acciones fuera de este alcance, informá antes de intervenir.
+
+Entregá el PR, las verificaciones, los riesgos residuales y una recomendación GO/NO-GO para su merge.
+```
+
+**Prompt 7 (transcripción, línea 10464, 2026-12-10 22:30 UTC; mensaje textual):**
+
+```
+Continuá con el cierre documental de `llm-usage-metering`, utilizando el workflow oficial OpenSpec + SpecBoot.
+
+Autorizo exclusivamente el squash merge del PR #76 hacia main.
+
+Antes del merge, verificá que el HEAD continúe siendo a95c60e, que el PR siga MERGEABLE y CLEAN y que los controles obligatorios y CodeQL estén satisfactorios. Confirmá que el alcance permanezca exclusivamente documental.
+
+Ejecutá el merge con protección contra cambios inesperados del HEAD.
+
+Después, verificá el commit resultante, el CI de main, el archive y la spec sincronizada. Confirmá que la medición continúe desactivada por defecto y que las protecciones de GitHub permanezcan activas.
+
+Límites:
+- No ejecutar otros merges, archives ni despliegue.
+- No actualizar ni iniciar el stack local.
+- No aplicar migraciones sobre bases persistentes ni activar la medición.
+- No implementar ni publicar todavía `llm-usage-dashboard`.
+- No modificar GitHub Settings, skills, hooks ni estándares.
+- Preservar worktrees, ledger y archivos locales.
+
+Entregá un informe breve con resultados, riesgos residuales y recomendación para continuar con la etapa B.
+```
+
+**Prompt 8 (transcripción, línea 10521, 2026-12-10 22:46 UTC; mensaje textual):**
+
+```
+Continuá con `llm-usage-dashboard` en AsistenteIA, utilizando el workflow oficial OpenSpec + SpecBoot.
+
+Contexto: la etapa A (`llm-usage-metering`) está integrada y archivada en main mediante 2564827.
+
+Apruebo las decisiones B1–B7 documentadas para la etapa B.
+
+Objetivo: planificar la implementación del dashboard de observabilidad de consumo LLM, accesible exclusivamente mediante el nuevo rol admin, en dos entregas independientes:
+
+1. Rol admin, creación por CLI, autenticación, migración y restricciones de acceso.
+2. Endpoint agregado de métricas y dashboard con indicadores, gráficos, filtros y presupuesto.
+
+Autorizo exclusivamente actualizar y completar los artefactos de planificación OpenSpec, incluyendo la separación en dos PR, sus dependencias, criterios de aceptación y controles de seguridad.
+
+Autorizo actualizar `base-standards.md §8` únicamente para registrar el alcance funcional aprobado de esta etapa, sin modificar otros estándares.
+
+Condiciones:
+- No crear administradores mediante registro público.
+- No conceder al rol admin acceso a materias, documentos ni conversaciones.
+- Reutilizar autenticación y permisos existentes, aplicando mínimo privilegio.
+- Mantener la funcionalidad desactivada por defecto.
+- Usar exclusivamente datos ficticios y entornos descartables.
+- No utilizar Gemini ni servicios pagos.
+- No actualizar el stack local ni ejecutar migraciones sobre bases persistentes.
+
+Respetá los procedimientos y controles oficiales OpenSpec + SpecBoot y reutilizá las evidencias existentes.
+
+No implementar código, migraciones, endpoints ni pantallas todavía. No modificar skills ni hooks. Preservá worktrees, ledger y archivos locales.
+
+No ejecutar commit, push, PR, merge, archive ni despliegue.
+
+Entregá la planificación actualizada, los riesgos de seguridad, los criterios de aceptación y una recomendación GO/NO-GO para implementar el primer PR.
+```
+
+**Prompt 9 (transcripción, línea 10680, 2026-12-10 22:50 UTC; mensaje textual):**
+
+```
+Continuá con `admin-role` — PR 1 de la etapa B, utilizando el workflow oficial OpenSpec + SpecBoot.
+
+Apruebo B1–B8 según la planificación presentada.
+
+Para B8, autorizo al administrador únicamente las operaciones sobre su propia cuenta: perfil, consentimiento y eliminación, respetando los controles actuales. No debe acceder a recursos académicos ni información de otros usuarios.
+
+Objetivo: implementar el rol admin, creación exclusiva por CLI, migración 0013, restricciones de autorización y pantalla inicial vacía, sin incorporar todavía el dashboard de consumo.
+
+Autorizo:
+- Implementar código, migración y pruebas exclusivamente dentro de este alcance.
+- Actualizar las referencias al modelo de roles en readme.md, openspec/config.yaml y backend-standards.md, sin modificar otros estándares ni ampliar el alcance.
+- Ejecutar los controles oficiales OpenSpec + SpecBoot, incluyendo revisión adversarial y verificaciones de permisos, reutilizando evidencias existentes.
+
+Condiciones:
+- Denegación por defecto de acceso administrativo a recursos académicos.
+- Sin creación o escalamiento a admin mediante API.
+- Mantener el comportamiento existente de docentes y estudiantes.
+- Usar únicamente datos ficticios y bases descartables.
+- Conservar el dashboard desactivado y fuera de este PR.
+- Registrar el riesgo de autenticación sin MFA como pendiente de evaluación antes de habilitar administradores en producción; no considerarlo aceptado para despliegue.
+
+Límites:
+- No iniciar, modificar ni reconstruir mi stack local.
+- No aplicar migraciones a bases persistentes.
+- No utilizar Gemini ni servicios pagos.
+- No modificar skills, hooks ni configuraciones de GitHub.
+- Preservar worktrees, ledger y archivos locales.
+- No realizar commit, push, PR, merge, archive ni despliegue.
+
+Entregá un informe con resultados, evidencias, hallazgos y recomendación GO/NO-GO para publicar el PR 1.
+```
+
+**Prompt 10 (transcripción, línea 11524, 2026-12-11 05:22 UTC; mensaje textual):**
+
+```
+Continuá con `admin-role` (PR 1 del dashboard), utilizando el workflow oficial OpenSpec + SpecBoot.
+
+Objetivo: completar los controles finales de la implementación actual y determinar si está lista para publicar.
+
+Autorizo:
+- Repetir las verificaciones pendientes sobre la versión definitiva.
+- Investigar y corregir exclusivamente fallas atribuibles a `admin-role`, repitiendo los controles afectados.
+- Administrar los recursos de los entornos de prueba descartables para evitar nuevos problemas de memoria.
+
+Priorizá una ejecución secuencial y controlada, sin omitir ni flexibilizar verificaciones obligatorias. Reutilizá las evidencias anteriores que sigan siendo válidas.
+
+Límites:
+- No modificar, iniciar ni reconstruir mi stack local ni sus bases persistentes.
+- No eliminar procesos o contenedores ajenos a las pruebas autorizadas.
+- No utilizar Gemini ni servicios pagos.
+- No implementar el dashboard ni incorporar su planificación al alcance del PR 1.
+- No modificar skills, hooks ni estándares.
+- Preservar worktrees, ledger y archivos locales.
+- No ejecutar commit, push, PR, merge, archive ni despliegue.
+
+Si persiste una limitación de recursos, identificá el control afectado y dejalo explícitamente como BLOQUEADO, sin presentarlo como PASS.
+
+Entregá un informe breve con los resultados finales, evidencia de las correcciones, riesgos residuales y recomendación GO/NO-GO para publicar el PR 1.
+```
+
+**Prompt 11 (transcripción, línea 11880, 2026-12-11 05:51 UTC; mensaje textual):**
+
+```
+Continuá con `admin-role` mediante el workflow oficial OpenSpec + SpecBoot.
+
+Objetivo: preparar y publicar el PR 1 de la etapa B, utilizando la implementación ya validada.
+
+Autorizo:
+- Registrar las dos lecciones aprendidas identificadas, conforme a base-standards.md §9.8.
+- Corregir exclusivamente la descripción del rol admin en base-standards.md §8: el rol no tiene interruptor y permanece sin uso hasta crear una cuenta admin.
+- Completar la tarea documental pendiente con evidencia verificable.
+- Realizar commit, push y abrir el PR correspondiente a `admin-role`.
+
+Mantené fuera del PR toda la planificación de `llm-usage-dashboard` y cualquier cambio ajeno al rol admin.
+
+Respetá los controles oficiales OpenSpec + SpecBoot, reutilizando las evidencias existentes. Repetí únicamente las verificaciones afectadas por los cambios finales o las que el workflow exija.
+
+Límites:
+- No modificar código funcional, migraciones, contratos API ni permisos.
+- No modificar skills, hooks ni otros estándares.
+- No iniciar ni actualizar mi stack local ni ejecutar migraciones sobre bases persistentes.
+- No crear administradores en producción.
+- No utilizar Gemini ni servicios pagos.
+- Preservar los worktrees, ledger y archivos locales.
+- No ejecutar merge, archive ni despliegue.
+
+Entregá PR, estado de CI y revisión, riesgos residuales y recomendación GO/NO-GO para el merge.
+```
+
+**Prompt 12 (transcripción, línea 12108, 2026-12-11 06:08 UTC; mensaje textual):**
+
+```
+Continuá con `admin-role` utilizando el workflow oficial OpenSpec + SpecBoot.
+
+Autorizo exclusivamente el squash merge del PR #77 hacia main, con protección de HEAD.
+
+Antes del merge:
+- Confirmá que HEAD continúe siendo `fdae8fb`, que el PR permanezca MERGEABLE y CLEAN y que los controles obligatorios sigan satisfactorios.
+- Confirmá que el alcance corresponda únicamente a `admin-role`, sin incorporar la planificación de `llm-usage-dashboard`.
+- Si cambió HEAD o apareció algún bloqueo, detenete e informá.
+
+Después del merge:
+- Verificá el commit resultante, el CI de main y las protecciones existentes.
+- Confirmá que no se haya activado ninguna funcionalidad ni modificado el entorno local.
+- Entregá recomendación GO/NO-GO para el cierre documental.
+
+Límites:
+- No ejecutar otros merges, commit, push ni PR adicionales.
+- No realizar archive ni sincronización de specs todavía.
+- No actualizar, iniciar ni reconstruir el stack local.
+- No ejecutar migraciones sobre bases persistentes ni crear administradores.
+- No habilitar el dashboard ni modificar permisos adicionales.
+- No modificar GitHub Settings, skills, hooks ni estándares.
+- Preservar worktrees, ledger y archivos locales.
+- No ejecutar despliegue.
+
+Mantené abiertos los riesgos TD-097 y los relacionados con recuperación administrativa.
+```
+
+**Prompt 13 (transcripción, línea 12222, 2026-12-11 06:43 UTC; mensaje textual):**
+
+```
+Continuá con el cierre documental de `admin-role` mediante el workflow oficial OpenSpec + SpecBoot.
+
+Contexto: PR #77 mergeado en main mediante 590ef9f, con CI satisfactoria.
+
+Autorizo:
+- Archivar `admin-role` y sincronizar sus specs.
+- Actualizar los textos pendientes de `role-based-access` y `frontend-account-privacy` para reflejar correctamente el rol admin y sus restricciones.
+- Corregir las referencias a evidencias de L71 y L72.
+- Realizar commit, push y abrir un PR exclusivamente documental desde main.
+
+Reutilizá las evidencias existentes y ejecutá los controles que exija el workflow oficial, sin repetir innecesariamente verificaciones ya válidas.
+
+Límites:
+- No modificar código funcional, migraciones, permisos ni contratos API.
+- No incluir la planificación de `llm-usage-dashboard`.
+- No modificar skills, hooks ni estándares ajenos al cierre.
+- No iniciar, reconstruir ni modificar el stack local o bases persistentes.
+- No crear administradores ni activar la medición.
+- No utilizar Gemini ni servicios pagos.
+- Preservar worktrees, ledger y archivos locales.
+- No ejecutar merge ni despliegue.
+
+Entregá el PR, sus verificaciones, riesgos residuales y recomendación GO/NO-GO para el merge.
+```
+
+**Prompt 14 (transcripción, línea 12465, 2026-12-11 13:36 UTC; mensaje textual):**
+
+```
+Continuá con el cierre documental de `admin-role`, utilizando el workflow oficial OpenSpec + SpecBoot.
+
+Autorizo exclusivamente el squash merge del PR #78 hacia main, protegido contra cambios de HEAD.
+
+Antes del merge, confirmá que HEAD siga siendo `55b8e3c`, que el PR permanezca MERGEABLE/CLEAN y que sus controles obligatorios estén satisfactorios.
+
+Confirmá también que el alcance sea exclusivamente documental y no incluya cambios del dashboard.
+
+Después del merge, verificá el commit resultante, el CI de main, las specs sincronizadas y las protecciones existentes.
+
+Límites:
+- No ejecutar otros commits, merges, archives ni PR.
+- No modificar `prompts.md` todavía.
+- No implementar aún `llm-usage-dashboard`.
+- No actualizar ni iniciar mi stack local.
+- No ejecutar migraciones sobre bases persistentes ni crear administradores.
+- No modificar GitHub Settings, skills, hooks ni estándares.
+- Preservar worktrees, ledger y archivos locales.
+- No desplegar.
+
+Entregá un informe breve y una recomendación GO/NO-GO para comenzar la implementación del PR 2 del dashboard.
+```
+
+**Prompt 15 (transcripción, línea 12646, 2026-12-11 14:06 UTC; mensaje textual):**
+
+```
+Continuá con `llm-usage-dashboard` — PR 2, utilizando el workflow oficial OpenSpec + SpecBoot.
+
+Contexto: `admin-role` está mergeado y archivado en main (`d525c4f`), con CI satisfactorio.
+
+Apruebo el ajuste de planificación para incorporar un enlace a `/admin/usage` en la navegación del administrador, visible exclusivamente para `admin` cuando el dashboard esté habilitado. Actualizá los artefactos OpenSpec y `frontend-app-shell` necesarios.
+
+Autorizo implementar el dashboard conforme a B1–B7 y la planificación aprobada, en una rama nueva desde main.
+
+Objetivo: disponer de observabilidad del consumo LLM con indicadores, gráficos, filtros temporales, costos estimados y estado del presupuesto, reutilizando la medición de la etapa A.
+
+Condiciones:
+- Acceso exclusivo mediante rol `admin`, validado en backend y frontend.
+- Aplicar mínimo privilegio en la lectura de métricas, sin ampliar permisos de modificación o borrado.
+- No exponer registros individuales, contenido sensible ni identificadores de usuarios.
+- Mantener el dashboard desactivado por defecto; habilitarlo únicamente en pruebas aisladas con datos ficticios.
+- Preservar las garantías de privacidad y evaluar el riesgo TD-095.
+- Reutilizar los componentes y contratos existentes, evitando ampliar el alcance.
+
+Ejecutá los controles oficiales OpenSpec + SpecBoot, incluyendo las verificaciones de seguridad y privilegios aplicables.
+
+Límites:
+- Podés utilizar Docker para entornos descartables, pero no iniciar, modificar ni reconstruir los contenedores o bases persistentes del propietario. Si no se puede garantizar el aislamiento, informá el bloqueo.
+- No utilizar Gemini ni servicios pagos.
+- No crear administradores en producción.
+- No modificar skills, hooks ni estándares ajenos al cambio.
+- Preservar worktrees, ledger y archivos locales.
+- No ejecutar commit, push, PR, merge, archive ni despliegue.
+
+Entregá un informe breve con implementación, evidencias, hallazgos, riesgos residuales y recomendación GO/NO-GO para publicar el PR 2.
+```
+
+**Prompt 16 (transcripción, línea 13309, 2026-12-11 14:40 UTC; mensaje textual):**
+
+```
+Continuá con `llm-usage-dashboard` utilizando el workflow oficial OpenSpec + SpecBoot.
+
+Docker Desktop ya está abierto.
+
+Objetivo: completar las verificaciones pendientes del backend sobre la implementación actual y determinar si el PR 2 está listo para publicación.
+
+Autorizo:
+- Utilizar Docker exclusivamente con contenedores, redes y bases de datos descartables y aislados.
+- Ejecutar pytest, mypy, pruebas de integración, privileges y verificaciones reales de API y navegador que correspondan.
+- Investigar y corregir los defectos detectados dentro del alcance aprobado, repitiendo los controles afectados.
+- Completar la revisión adversarial independiente y actualizar las evidencias.
+
+Condiciones:
+- Antes de ejecutar pruebas, verificar que Docker esté disponible y que los recursos utilizados pertenezcan exclusivamente al entorno descartable.
+- No iniciar, detener, reiniciar ni modificar los contenedores, volúmenes o bases persistentes del propietario.
+- No modificar políticas de reinicio ni configuraciones de Docker Desktop.
+- Si no puede garantizarse el aislamiento, informar el bloqueo sin intervenir el stack existente.
+- Evaluar TD-095 y TD-098, sin aceptar riesgos nuevos por cuenta propia.
+- Mantener el dashboard desactivado por defecto.
+
+Respetá OpenSpec + SpecBoot y reutilizá las evidencias válidas, sin omitir controles obligatorios.
+
+No utilizar Gemini ni servicios pagos. No modificar skills, hooks ni estándares. Preservar worktrees, ledger y archivos locales.
+
+No ejecutar commit, push, PR, merge, archive ni despliegue.
+
+Entregá resultados, hallazgos, riesgos residuales y recomendación GO/NO-GO para publicar el PR 2.
+```
+
+**Prompt 17 (transcripción, línea 14050, 2026-12-11 15:34 UTC; mensaje textual):**
+
+```
+Continuá con `llm-usage-dashboard` utilizando el workflow oficial OpenSpec + SpecBoot.
+
+Objetivo: completar la validación de la versión definitiva para determinar si el PR 2 puede publicarse.
+
+Autorizo:
+- Ejecutar secuencialmente los controles pendientes de integración, privileges y frontend.
+- Reutilizar las evidencias anteriores que continúen siendo válidas.
+- Investigar y corregir exclusivamente defectos detectados dentro del alcance aprobado, repitiendo los controles afectados.
+- Utilizar únicamente contenedores y bases descartables, controlando el consumo de memoria.
+
+Decisiones:
+- TD-095: aceptación provisional del riesgo residual exclusivamente para desarrollo y publicación del PR con datos ficticios. No autoriza producción ni cierre de la deuda.
+- TD-098: revisar la coherencia entre especificación y comportamiento; proponer el ajuste mínimo necesario sin introducir nuevas restricciones funcionales sin autorización.
+- TD-097: permanece abierto y bloquea administradores en producción.
+
+Límites:
+- No detener ni modificar contenedores, procesos o bases persistentes del propietario.
+- No omitir ni flexibilizar controles obligatorios.
+- No utilizar Gemini ni servicios pagos.
+- No modificar skills, hooks ni estándares.
+- Preservar worktrees, ledger y archivos locales.
+- No ejecutar commit, push, PR, merge, archive ni despliegue.
+
+Si vuelve a faltar memoria, informar qué control quedó bloqueado sin presentarlo como PASS.
+
+Entregá resultados, evidencias, riesgos y recomendación GO/NO-GO para publicar el PR 2.
+```
+
+**Prompt 18 (transcripción, línea 14198, 2026-12-11 16:00 UTC; mensaje textual):**
+
+```
+Continuá con `llm-usage-dashboard` utilizando el workflow oficial OpenSpec + SpecBoot.
+
+Objetivo: publicar mediante PR la implementación del dashboard administrativo ya validada localmente.
+
+Autorizo:
+- Ajustar exclusivamente la redacción de TD-098 en la especificación y propuesta, diferenciando registros almacenados de métricas agregadas, sin modificar el comportamiento funcional.
+- Conservar TD-098 abierto hasta decidir su tratamiento para datos reales.
+- Completar los artefactos y evidencias documentales correspondientes.
+- Realizar commit, push de `feature/llm-usage-dashboard` y abrir un PR hacia main.
+
+Reutilizá las evidencias existentes y ejecutá los controles obligatorios del workflow oficial que correspondan a los cambios finales.
+
+Decisiones:
+- TD-095: aceptación provisional exclusivamente para desarrollo y publicación del PR con datos ficticios.
+- TD-097: permanece abierto y bloquea administradores en producción.
+- TD-098: permanece abierto; no introducir agrupamiento mínimo sin nueva autorización.
+- El dashboard continúa desactivado por defecto.
+
+Límites:
+- No modificar código funcional, migraciones, permisos ni contratos API fuera del alcance ya implementado.
+- No iniciar ni modificar mi stack local o bases persistentes.
+- No utilizar Gemini ni servicios pagos.
+- No modificar skills, hooks ni estándares.
+- Preservar worktrees, ledger y archivos locales.
+- No ejecutar merge, archive ni despliegue.
+
+Entregá el PR, estado de CI, resultados de revisión, riesgos residuales y recomendación GO/NO-GO para el merge.
+```
+
+**Prompt 19 (transcripción, línea 14383, 2026-12-11 16:58 UTC; mensaje textual):**
+
+```
+Continuá con `llm-usage-dashboard` en el PR #79, utilizando el workflow oficial OpenSpec + SpecBoot.
+
+Objetivo: resolver los dos hallazgos P2 confirmados por Codex relacionados con estados incorrectos del presupuesto.
+
+Apruebo el siguiente criterio:
+- Superado cuando el consumo conocido exceda el límite.
+- Dentro del límite únicamente cuando los datos sean suficientes para comprobarlo.
+- No verificable cuando existan consumos desconocidos que impidan determinar el cumplimiento.
+- Sin configurar cuando no exista un límite establecido.
+
+Autorizo:
+- Corregir exclusivamente los dos defectos identificados.
+- Actualizar las pruebas y artefactos afectados.
+- Ejecutar los controles aplicables y completar la revisión adversarial según el workflow oficial.
+- Realizar commit y push a la rama existente del PR #79.
+- Actualizar el PR con los resultados y responder los hallazgos de Codex.
+
+Reutilizá las evidencias válidas y evitá ampliar el alcance.
+
+Límites:
+- No modificar contratos API, arquitectura ni permisos fuera de lo estrictamente necesario para las correcciones.
+- No utilizar Gemini ni servicios pagos.
+- No modificar el stack local ni bases persistentes.
+- No modificar skills, hooks ni estándares.
+- Preservar worktrees, ledger y archivos locales.
+- No ejecutar merge, archive ni despliegue.
+- Mantener el dashboard desactivado por defecto.
+
+Entregá resultados de CI, revisión, riesgos residuales y recomendación GO/NO-GO para merge.
+```
+
+**Prompt 20 (transcripción, línea 14906, 2026-12-11 18:22 UTC; mensaje textual):**
+
+```
+Continuá con `llm-usage-dashboard` utilizando el workflow oficial OpenSpec + SpecBoot.
+
+Autorizo exclusivamente el squash merge del PR #79 hacia main, protegido contra cambios del HEAD `958f772`.
+
+Decisiones de riesgo:
+- TD-095: aceptado únicamente para integrar el código en main con datos ficticios. No autoriza aplicar nuevos permisos en bases persistentes ni habilitar el dashboard en producción.
+- TD-099: aceptado para merge bajo la configuración prevista de retención de 90 días. Mantener abierto; no aceptar como válido un estado presupuestario que dependa de datos purgados.
+- TD-097 y TD-098: permanecen abiertos y bloquean el uso administrativo con datos reales en producción.
+
+Antes del merge, verificá que HEAD permanezca en `958f772`, que el PR sea MERGEABLE/CLEAN y que los controles obligatorios y CodeQL estén satisfactorios.
+
+Confirmá que las correcciones P2 estén incluidas y que no existan nuevos hallazgos bloqueantes.
+
+Después del merge, verificá el commit resultante, el CI de main, las protecciones y que el dashboard permanezca desactivado por defecto.
+
+Límites:
+- No ejecutar otros merges, commits, archives ni despliegues.
+- No iniciar, actualizar ni reconstruir mi stack local.
+- No ejecutar migraciones ni modificar permisos en bases persistentes.
+- No crear administradores ni activar la medición o el dashboard en producción.
+- No modificar GitHub Settings, skills, hooks ni estándares.
+- Preservar worktrees, ledger y archivos locales.
+- No utilizar Gemini ni servicios pagos.
+
+Entregá un informe breve con resultados, riesgos abiertos y recomendación GO/NO-GO para el cierre documental del PR 2.
+```
+
+**Prompt 21 (transcripción, línea 15001, 2026-12-11 18:50 UTC; mensaje textual):**
+
+```
+Continuá con el cierre documental de `llm-usage-dashboard`, utilizando el workflow oficial OpenSpec + SpecBoot.
+
+Contexto: PR #79 integrado en main, con CI satisfactorio según el informe anterior.
+
+Objetivo: completar el archive del cambio, sincronizar las especificaciones y publicar un PR exclusivamente documental.
+
+Autorizo:
+- Archivar `llm-usage-dashboard` y sincronizar sus specs.
+- Actualizar las referencias documentales y evidencias afectadas por el archive.
+- Registrar TD-095 y TD-099 conservando estrictamente las aceptaciones limitadas aprobadas para el merge.
+- Mantener TD-097 y TD-098 abiertos, sin aceptar sus riesgos para producción.
+- Crear una rama o worktree independiente desde main y realizar commit, push y apertura de un PR exclusivamente documental.
+
+Aplicá los procedimientos y controles oficiales OpenSpec + SpecBoot, reutilizando las evidencias existentes.
+
+Límites:
+- No modificar código funcional, migraciones, permisos ni contratos API.
+- No modificar `prompts.md` sin autorización adicional.
+- No implementar nuevas funcionalidades ni cerrar deudas técnicas pendientes.
+- No iniciar, actualizar ni reconstruir mi stack local.
+- No ejecutar migraciones ni modificar bases persistentes.
+- No crear administradores ni activar la medición o el dashboard.
+- No modificar skills, hooks, estándares ni GitHub Settings.
+- Preservar worktrees, ledger y archivos locales.
+- No ejecutar merge ni despliegue.
+
+Entregá el PR, verificaciones, riesgos residuales y recomendación GO/NO-GO para su merge.
+```
+
+**Prompt 22 (transcripción, línea 15254, 2026-12-11 19:16 UTC; mensaje textual):**
+
+```
+Continuá con el cierre documental de `llm-usage-dashboard`, utilizando el workflow oficial OpenSpec + SpecBoot.
+
+Autorizo exclusivamente el squash merge del PR #80 hacia main.
+
+Antes del merge, verificá que HEAD continúe siendo `d0772af`, que el PR permanezca MERGEABLE/CLEAN y que los controles obligatorios y CodeQL sigan satisfactorios.
+
+Confirmá que el alcance sea únicamente documental y que las specs sincronizadas preserven los requisitos aprobados.
+
+Ejecutá el merge protegido contra cambios de HEAD.
+
+Después, verificá el commit resultante, el CI de main, el archive, las specs sincronizadas y las protecciones de GitHub.
+
+Límites:
+- No ejecutar otros merges, commits, archives ni despliegues.
+- No modificar el stack local ni bases persistentes.
+- No ejecutar migraciones ni modificar permisos.
+- No crear administradores ni activar la medición o el dashboard.
+- No modificar `prompts.md`, skills, hooks, estándares ni GitHub Settings.
+- Preservar worktrees, ledger y archivos locales.
+- Mantener TD-095, TD-097, TD-098 y TD-099 abiertos, con sus aceptaciones limitadas.
+
+Entregá un informe breve con el commit resultante, estado de CI y recomendación para el siguiente hito.
+```
+
+**Prompt 23 (transcripción, línea 15306, 2026-12-11 19:32 UTC; mensaje textual):**
+
+```
+Continuá con el cierre de la etapa de observabilidad LLM en AsistenteIA, utilizando el workflow oficial OpenSpec + SpecBoot.
+
+Autorizo actualizar `prompts.md` para documentar el uso de IA en `llm-usage-metering`, `admin-role` y `llm-usage-dashboard`.
+
+Objetivo: registrar de forma trazable cómo se utilizó Claude Code y Codex durante la planificación, implementación, validación y revisión, incluyendo las decisiones relevantes, correcciones y evidencias disponibles.
+
+Respetá la estructura y las convenciones existentes de `prompts.md`. Reutilizá los informes y artefactos ya documentados, sin inventar interacciones ni resultados.
+
+Límites:
+- Modificar únicamente `prompts.md`.
+- No modificar código, especificaciones, estándares ni deudas técnicas.
+- No actualizar el stack ni ejecutar migraciones.
+- No cerrar TD-095, TD-097, TD-098 ni TD-099.
+- No ejecutar commit, push, PR, merge, archive ni despliegue.
+
+Entregá un resumen de lo registrado y el diff para revisión.
+```
+
+**Aprobaciones separadas (fragmentos literales):**
+
+| Línea | Hora (UTC) | Fragmento |
+|---|---|---|
+| 8869 | 2026-12-10 17:51 | «Autorizo exclusivamente exploración y creación de artefactos de planificación OpenSpec.» |
+| 8997 | 2026-12-10 18:00 | «Apruebo M1–M5, M7 y M8 según las recomendaciones, con estas condiciones:» |
+| 9771 | 2026-12-10 19:54 | «Autorizo únicamente actualizar la planificación OpenSpec para distinguir ambas etapas y evaluar sus dependencias, sin implementar todavía el dashboard.» |
+| 10066 | 2026-12-10 20:01 | «Autorizo:» |
+| 10246 | 2026-12-10 20:54 | «Autorizo exclusivamente el squash merge del PR #75 hacia main.» |
+| 10341 | 2026-12-10 21:38 | «Autorizo:» |
+| 10464 | 2026-12-10 22:30 | «Autorizo exclusivamente el squash merge del PR #76 hacia main.» |
+| 10521 | 2026-12-10 22:46 | «Apruebo las decisiones B1–B7 documentadas para la etapa B.» |
+| 10680 | 2026-12-10 22:50 | «Apruebo B1–B8 según la planificación presentada.» |
+| 11524 | 2026-12-11 05:22 | «Autorizo:» |
+| 11880 | 2026-12-11 05:51 | «Autorizo:» |
+| 12108 | 2026-12-11 06:08 | «Autorizo exclusivamente el squash merge del PR #77 hacia main, con protección de HEAD.» |
+| 12222 | 2026-12-11 06:43 | «Autorizo:» |
+| 12465 | 2026-12-11 13:36 | «Autorizo exclusivamente el squash merge del PR #78 hacia main, protegido contra cambios de HEAD.» |
+| 12646 | 2026-12-11 14:06 | «Apruebo el ajuste de planificación para incorporar un enlace a `/admin/usage` en la navegación del administrador, visible exclusivamente para `admin` cuando el dashboa…» |
+| 13309 | 2026-12-11 14:40 | «Autorizo:» |
+| 14050 | 2026-12-11 15:34 | «Autorizo:» |
+| 14198 | 2026-12-11 16:00 | «Autorizo:» |
+| 14383 | 2026-12-11 16:58 | «Apruebo el siguiente criterio:» |
+| 14906 | 2026-12-11 18:22 | «Autorizo exclusivamente el squash merge del PR #79 hacia main, protegido contra cambios del HEAD `958f772`.» |
+| 15001 | 2026-12-11 18:50 | «Autorizo:» |
+| 15254 | 2026-12-11 19:16 | «Autorizo exclusivamente el squash merge del PR #80 hacia main.» |
+| 15306 | 2026-12-11 19:32 | «Autorizo actualizar `prompts.md` para documentar el uso de IA en `llm-usage-metering`, `admin-role` y `llm-usage-dashboard`.» |
+
+**Decisiones del usuario (resumidas, no textuales):**
+
+- **Etapa A, `llm-usage-metering`:** se aprobaron M1–M5, M7 y M8 según las recomendaciones: una fila por llamada lógica con los reintentos contados sin cambiar su comportamiento, sin prompts, respuestas ni identificadores de estudiantes, tokens ausentes como desconocidos, costos solo estimados, fallos de medición no bloqueantes, retención de 90 días, alertas por línea de comandos sin bloquear el chat y funcionalidad apagada por defecto. M6 debía resolverse en documentación antes de implementar. Se autorizó una tabla nueva, su migración y permisos mínimos solo en entornos desechables.
+- **Etapa B, planificación:** se aprobaron B1–B7 y la separación en dos entregas (el rol `admin` y luego el dashboard), con la condición de que el administrador no se cree por registro público ni vea materias, documentos o conversaciones; también se autorizó actualizar solo `docs/base-standards.md` §8 para registrar el alcance.
+- **`admin-role`:** se aprobaron B1–B8; B8 limita al administrador a su propia cuenta (perfil, consentimiento y eliminación). Se autorizó actualizar las referencias al modelo de roles en `readme.md`, `openspec/config.yaml` y `docs/backend-standards.md`. Se pidió registrar la falta de MFA como riesgo pendiente de evaluación antes de habilitar administradores en producción, sin darlo por aceptado.
+- **`llm-usage-dashboard`:** se aprobó añadir a la navegación del administrador un enlace a `/admin/usage`, visible solo para `admin` y con el dashboard habilitado. Decisiones posteriores, con la fecha del informe del cambio (2026-12-11): TD-095 aceptado provisionalmente para desarrollo y publicación del PR con datos ficticios; redacción de TD-098 reconciliada (registros guardados frente a cifras agregadas), sin grupo mínimo y con la deuda abierta; criterio de estados del presupuesto (superado, dentro solo con datos suficientes, no verificable con consumo desconocido, no configurado) para resolver los dos hallazgos P2 del PR #79; merge del PR #79 con TD-095 aceptado solo para integrar con datos ficticios y TD-099 aceptado solo para el merge con retención de 90 días, y TD-097 y TD-098 abiertos.
+- **Integración y cierre:** cada merge, archive y publicación se autorizó en un mensaje aparte (tabla anterior). Esta sección de `prompts.md` se escribió por autorización expresa del usuario (línea 15306), con la condición de no modificar código, especificaciones, estándares ni deudas técnicas.
+
+### 22.2 Cómo se usó el flujo y los subagentes
+
+- **Flujo:** lo siguió la propia sesión de Claude Code, con OpenSpec + SpecBoot: planificación (`openspec-propose`, `openspec-update-change`), implementación por tareas con pruebas primero (`openspec-apply-change`), controles locales en contenedores desechables, publicación por PR (`commit`), revisión adversarial (subagente independiente, ver abajo), una visualización de datos con el skill `dataviz` para los gráficos del dashboard y cierre con sincronización de especificaciones y archive (`openspec-sync-specs`, `openspec-archive-change`). Cada cambio se hizo en su propio worktree y rama, sin tocar el stack local ni las bases persistentes del usuario.
+- **Registros de pruebas primero y de mutación:** cada cambio conserva su ejecución fallida previa a la implementación (`_failing_run_*.txt`) y un archivo de comprobaciones de mutación (`_mutation_checks.txt`) en su carpeta de informes.
+- **Revisiones independientes (subagentes de solo lectura, contexto limpio):** una por cambio, lanzadas en las líneas 9412 (`llm-usage-metering`), 11228 (`admin-role`) y 13192 (`llm-usage-dashboard`), con continuaciones por mensaje en las líneas 9662, 11323, 13872, 14525 y 14628. Los subagentes no ejecutaron Gemini; el del dashboard no ejecutó código del backend en la primera pasada. Sus informes finales son del subagente y no tienen autoridad del usuario: ningún merge ni archive se hizo por un informe de subagente.
+- **Revisión automática de Codex:** sin hallazgos en los PR #75, #76, #77, #78 y #80. En el PR #79 dejó dos hallazgos P2 (el estado de los dos límites del presupuesto podía leerse como «dentro» con consumo desconocido); se reprodujeron, el usuario aprobó el criterio y se corrigieron en `958f772`, con respuesta en cada hilo.
+- **Navegador:** la comprobación en navegador del dashboard se hizo con Playwright MCP contra un servidor real con datos ficticios y modelo sustituto; las pruebas de extremo a extremo versionadas se ejecutaron con Playwright Test.
+
+### 22.3 Correcciones, desviaciones y hallazgos
+
+1. **`llm-usage-metering`, antes de implementar (spike):** el cliente instalado del proveedor (`langchain-google-genai` 4.5.0) hace hasta 6 solicitudes HTTP por llamada lógica cuando el proveedor responde siempre 429 (33,7 s en la prueba), no una; con 503, 503 y 200 hace 3. Por eso se contó con un gancho de solicitudes `httpx` y no con el número de llamadas del código. El informe indica lo que no prueba: la forma de las respuestas reales, la facturación y qué intentos fallidos cobra el proveedor. Esa espera larga ante un límite persistente es comportamiento previo, que la medición hace visible; se registró como TD-096.
+2. **`llm-usage-metering`, revisión adversarial:** primera pasada **FAIL** por un hallazgo mayor (tareas, diseño e informes no reflejaban la implementación) y varios menores (correlación de filas por orden de transacción, límite mensual de costo que podía quedar sin comprobar, precios `NaN`, `Infinity` o enormes, filas del modelo sustituto contadas, comentario falso sobre el tiempo de espera, pruebas del chat bajo el rol de la aplicación); segunda pasada **PASS WITH GAPS**, sin bloqueantes ni mayores abiertos. Quedaron TD-094 (las cifras son una cota inferior, no una factura), TD-095 y TD-096.
+3. **`llm-usage-metering`, desviación:** el paso N+2 pide llamadas `curl`; se hicieron con el flujo de navegador versionado contra un proceso Uvicorn real con los roles restringidos, que ejercita el mismo endpoint con autenticación y consentimiento. El informe lo marca como desviación.
+4. **`admin-role`, revisión adversarial:** primera pasada **FAIL** por un hallazgo mayor (faltaba el delta de `frontend-session-auth`); sin defecto de código ni exposición de datos. Se añadió el delta y los menores (una cuenta sin su contraseña solo puede borrarse con SQL, la prohibición de administradores en producción es solo un procedimiento, una ruta pública, un montaje o un websocket escaparían de la prueba de clasificación, entre otros) se corrigieron o se documentaron, incluido TD-097. Segunda pasada **PASS WITH GAPS**.
+5. **`admin-role`, pruebas:** dos pruebas usaban `'admin'` como ejemplo de valor de rol **inválido** y fallaron al volverse válido; se cambió a `'superuser'` (lección L71). La primera ejecución del frontend del día falló 4 de 944 pruebas en cuatro archivos que el cambio no edita (dos por el tiempo de espera de 5 s y dos por no encontrar un elemento a tiempo), con 16 CPU visibles y un límite de 3 GB; se repitió toda la fase limitada a 4 CPU, como en el ejecutor del CI, y pasó sin cambiar ninguna prueba ni tiempo de espera. La causa es una inferencia (contención entre procesos de prueba).
+6. **`admin-role`, cierre:** la sincronización de especificaciones exigió trazar el destino que depende del rol a través de todas las especificaciones que lo nombran (lección L72).
+7. **`llm-usage-dashboard`, revisión adversarial:** primera pasada **FAIL** (dos bloqueantes y un mayor): faltaba el escenario por rol de la ruta nueva (fallaba `test_least_privilege_coverage`), las cinco opciones nuevas no estaban en `API_ONLY` (fallaba `test_worker_settings`) y, con la medición apagada, el presupuesto se leía como «dentro». Se corrigieron, y quedaron TD-098 (un día con una llamada muestra esa llamada) y TD-095 ampliado. Pasada de cierre **PASS WITH GAPS**.
+8. **`llm-usage-dashboard`, TD-095:** la lectura de la aplicación sobre `llm_usage_events` se limitó a nivel de columna, sin `id` y sin migración nueva. Una sonda con el rol de la aplicación en un clúster desechable confirmó `permission denied` al leer `xmin`, `xmax`, `cmin`, `ctid` y `tableoid`; el riesgo de correlación por tiempo y orden sigue abierto.
+9. **`llm-usage-dashboard`, hallazgos de Codex en el PR #79:** los dos P2 se reprodujeron y se corrigieron con el criterio aprobado. Una nueva revisión independiente dio primero **FAIL** (tipos de la API generados desactualizados, dos líneas largas para `ruff`, un `cannot_be_checked` falso con precio cero y una llamada parcialmente conocida sin explicar en pantalla) y luego **PASS WITH GAPS** tras corregir, con las pruebas primero en el caso del precio cero. Lo que quedó sin resolver se registró como TD-099.
+10. **Incidentes de la sesión:** una primera ejecución de las pruebas con rol restringido compartió clúster con las pruebas ordinarias, falló en la preparación y no probó nada: se descartó y se repitió con clústeres separados (lección L65). Una prueba de `ORDER BY xmin` pasaba por un motivo equivocado y se cambió a `xmin::text` con la comprobación `match="permission denied"`. Una ejecución en segundo plano se detuvo por poca memoria del equipo y no se presentó como superada: se repitió en serie con límites menores. El control de aplicaciones de Windows rechaza `python.exe` y `mypy` locales, y no se esquivó: el backend se ejecutó en contenedores desechables. El CI del job `frontend` falló una vez por la prueba intermitente TD-089 (`teacher-topics.mocked.spec.ts`), demostrada previa al cambio (7 de 60 en la base frente a 9 de 60 en la rama), y se relanzó solo ese job.
+11. **Lecciones de proceso registradas:** L69–L74 de `docs/lessons-learned.md`; las de estos cambios son L70 (una migración nueva no está verificada hasta ejecutar las suites con rol), L71 y L72 (`admin-role`), y L73 y L74 (rutas y opciones nuevas trazadas hasta las pruebas que las enumeran, y un estado «dentro del límite» necesita todas las cifras de las que depende).
+
+### 22.4 Resultados de validación
+
+- **Integración:** PR #75 (`2672b95`, `llm-usage-metering`), #77 (`590ef9f`, `admin-role`) y #79 (`66fca88`, `llm-usage-dashboard`), con los trabajos `backend`, `frontend` y `privileges` y CodeQL en verde en el PR y en `main`. Cierres documentales: #76 (`2564827`), #78 (`d525c4f`) y #80 (`074ba3a`).
+- **`llm-usage-metering` (versión final):** unitarias 2500 superadas; integración sin pruebas con rol ni modelo real, 1373; trabajo `privileges` en nueve pasos sobre dos clústeres nuevos: 155, 466, 546, 2 y 5, sin fallos ni omitidas; comprobaciones de mutación, seis de seis detectadas. Con la medición activada solo en una copia del gate, el flujo de navegador pasa y el informe y la purga se ejecutan con el rol de línea de comandos: una fila para la única respuesta, con tokens e intentos desconocidos del modelo sustituto.
+- **`admin-role` (versión final):** unitarias 2501; integración 1442 (cobertura 78 % de `app` solo con esa suite); `privileges` 1240 ejecutadas (155, 469, 609, 2 y 5), sin fallos ni omitidas; frontend 943 superadas con 97 % de sentencias; `npm run test:e2e` 47 superadas y 11 omitidas; siete comprobaciones de mutación detectadas.
+- **`llm-usage-dashboard` (versión final):** unitarias 2549; integración 1460 (cobertura 79 %; `services/llm_usage_dashboard.py` y el endpoint al 100 %); `privileges` 1259 ejecutadas, sin fallos, errores ni omitidas; frontend 957 superadas con 97 % de líneas; Playwright Test 50 superadas y 11 omitidas (requieren backend real); 23 comprobaciones de mutación detectadas; `openspec validate --all --strict` 41 superadas.
+- **Servidor real del dashboard (datos ficticios, dos procesos Uvicorn con los argumentos de producción):** con el dashboard activado, `admin` 200, docente 403, estudiante 403, anónimo 401 y token inválido 401; apagado (por defecto), 404 para `admin`; los filtros inválidos dan 422 y las entradas extremas no dan 500; la respuesta no contiene identificadores, direcciones ni horas del día; los totales coinciden con `llm-usage-report` sobre las mismas filas; el registro del servidor no muestra trazas, contraseñas, tokens ni direcciones. En el navegador, el administrador llega a `/admin`, abre `/admin/usage` desde el enlace y ve «Desconocido» donde el dato falta.
+- **Archive:** `2026-12-10-llm-usage-metering`, `2026-12-11-admin-role` y `2026-12-11-llm-usage-dashboard`, con sus especificaciones principales sincronizadas (`llm-usage-metering`, `role-based-access` y otras, y la nueva `llm-usage-dashboard` con seis requisitos); `openspec validate --all --strict` pasa.
+- **Verificaciones no hechas o limitadas:** no se llamó a Gemini, de modo que las cifras del proveedor real (intentos, tokens y facturación) no están medidas; la latencia que añade la inserción bajo carga no se midió; ninguna migración se aplicó a una base persistente; el dashboard no se activó fuera de pruebas desechables; la comprobación del dashboard se hizo con ocho filas ficticias.
+
+### 22.5 Riesgos residuales
+
+- **TD-095 (abierta):** quien tenga acceso a la base puede correlacionar en el tiempo las filas de uso con los mensajes. Aceptada solo para integrar el código en `main` con datos ficticios; no autoriza aplicar el permiso de lectura a una base persistente ni activar el dashboard en producción.
+- **TD-099 (abierta):** con una retención menor que los días del mes, las filas purgadas no se detectan, y una llamada con solo parte de los tokens no se explica en pantalla. Aceptada solo para el merge con la retención prevista de 90 días; un estado de presupuesto que dependa de datos purgados no debe darse por válido.
+- **TD-097 (abierta):** las cuentas de administrador no tienen segundo factor de inicio de sesión. Bloquea administradores en producción.
+- **TD-098 (abierta):** un día y un modelo con una sola llamada muestran esa llamada; no hay grupo mínimo. Bloquea el uso administrativo con datos reales en producción.
+- **TD-094 y TD-096 (abiertas):** las cifras son una cota inferior, no una factura, y un límite persistente del proveedor deja esperando al estudiante hasta unos 34 s. TD-089 (prueba intermitente del CI) puede volver a fallar.
+- **Estado:** la medición y el dashboard siguen apagados por defecto y sin desplegar; la migración `0013` no se aplicó a ninguna base persistente; no hay administradores creados.
