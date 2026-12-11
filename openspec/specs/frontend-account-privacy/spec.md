@@ -1,12 +1,12 @@
 # frontend-account-privacy Specification
 
 ## Purpose
-Gives a signed-in person one place to withdraw consent or delete their data, saying before each action what it removes and what it does not. Delivered in two Pull Requests (#43 and #44): the scenarios marked (deletion) were the second step.
+Gives a signed-in student or teacher one place to withdraw consent or delete their data, saying before each action what it removes and what it does not. Delivered in two Pull Requests (#43 and #44): the scenarios marked (deletion) were the second step.
 
 ## Requirements
 
-### Requirement: An account page reachable by any signed-in person
-The interface SHALL offer an account page to students and teachers, also to a student held at the consent screen, who SHALL find a link to it there. It SHALL give a held student no access to subjects, conversation content or chat.
+### Requirement: An account page for students and teachers
+The interface SHALL offer an account page to students and teachers, also to a student held at the consent screen, who SHALL find a link to it there. It SHALL give a held student no access to subjects, conversation content or chat. An `admin` SHALL get the "not allowed" view instead of the page; this limits the interface, not the operations of the API on its own account.
 
 #### Scenario: Held student
 - **WHEN** a student without valid consent opens the account page from the consent screen
@@ -15,6 +15,10 @@ The interface SHALL offer an account page to students and teachers, also to a st
 #### Scenario: Signed out
 - **WHEN** someone without a session opens the page
 - **THEN** they are sent to sign in and no request is made
+
+#### Scenario: Administrator
+- **WHEN** an administrator opens the page
+- **THEN** the "not allowed" view is shown and the account page is not rendered
 
 ### Requirement: What the page offers follows the stored profile
 The account page SHALL read `GET /users/me` when it opens and decide what to offer from that answer, not from the session copy, which a 403 `CONSENT_REQUIRED` empties. That read SHALL NOT release or hold the student by itself: the gate keeps holding a student whose session version is not the current one. A withdrawal time SHALL only choose the wording shown while there is no accepted version; it SHALL NOT hold a student whose version is current.

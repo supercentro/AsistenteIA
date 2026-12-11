@@ -678,11 +678,11 @@ Sources: `openspec/changes/archive/2026-10-27-project-scaffold/` and `.../2026-1
 - **What happened:** two integration tests used `'admin'` as an example of a role the database refuses. Adding the role made them fail in the complete integration suite and in roles mode, which had not run on that point of the change.
 - **Preventive measure:** when adding a value to an enum, search the tests for the new literal as well as for the places that list the existing values, and run both suites.
 - **Status:** implemented for these tests (example now `'superuser'`); the search is a manual step.
-- **Evidence:** `openspec/changes/admin-role/reports/2026-12-10-step-N+1-unit-test-and-db-verification.md`, `backend/tests/integration/test_review_hardening.py`, `backend/tests/integration/test_user_repository.py`.
+- **Evidence:** `openspec/changes/archive/2026-12-11-admin-role/reports/2026-12-10-step-N+1-unit-test-and-db-verification.md`, `backend/tests/integration/test_review_hardening.py`, `backend/tests/integration/test_user_repository.py`.
 
 ### L72. A role-dependent destination must be traced through every spec that names it
 
 - **What happened:** the delta of `admin-role` changed where a signed-in person lands but did not modify `frontend-session-auth`, whose requirements named the old destination. `openspec validate` passed; the independent review found it.
 - **Preventive measure:** when behaviour starts to depend on the role, search all main specs for the old behaviour and add a delta for each capability that states it.
 - **Status:** implemented for this change (delta added); the search is a manual step.
-- **Evidence:** `openspec/changes/admin-role/reports/2026-12-10-adversarial-review.md`, `openspec/changes/admin-role/specs/frontend-session-auth/spec.md`.
+- **Evidence:** `openspec/changes/archive/2026-12-11-admin-role/reports/2026-12-10-adversarial-review.md`, `openspec/changes/archive/2026-12-11-admin-role/specs/frontend-session-auth/spec.md`.

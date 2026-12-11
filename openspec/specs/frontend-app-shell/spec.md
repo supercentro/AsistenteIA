@@ -6,7 +6,7 @@ Defines the authenticated application frame, the shared loading, error and empty
 ## Requirements
 
 ### Requirement: Authenticated layout with role navigation
-A signed-in user SHALL see a layout with the application name, a navigation that depends on the role from the profile, the user's name and a sign-out control. The navigation SHALL include the account page. Navigation items for features that do not exist yet SHALL NOT be shown.
+A signed-in user SHALL see a layout with the application name, a navigation that depends on the role from the profile, the user's name and a sign-out control. The navigation of a student and of a teacher SHALL include the account page; that of an `admin` SHALL NOT include the subject list or the account page. Navigation items for features that do not exist yet SHALL NOT be shown.
 
 #### Scenario: Student navigation
 - **WHEN** a student is signed in
@@ -19,6 +19,14 @@ A signed-in user SHALL see a layout with the application name, a navigation that
 #### Scenario: Unknown routes
 - **WHEN** any visitor opens a route that does not exist
 - **THEN** the Spanish not-found view is shown with a link back to the start
+
+#### Scenario: Administrator
+- **WHEN** an administrator signs in
+- **THEN** an administrator home is shown with sign-out, and no subject, conversation or consent data is requested
+
+#### Scenario: Administrator opens a course route
+- **WHEN** an administrator opens a route of students or teachers
+- **THEN** the "not allowed" view is shown and its data is not requested
 
 ### Requirement: Read-only subject list
 The interface SHALL show the subjects returned by `GET /subjects` to students and teachers in the order received, with name and description, plus the role-specific entry points described in the scenarios below (capabilities `frontend-student-chat` and `frontend-teacher-materials`). It SHALL NOT offer control to edit or delete a subject from the list.
