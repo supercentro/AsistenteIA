@@ -33,6 +33,11 @@ export type DocumentTopicsUpdate = components['schemas']['DocumentTopicsUpdate']
 export type PreferencesResponse = components['schemas']['PreferencesResponse']
 export type PreferencesUpdate = components['schemas']['PreferencesUpdate']
 export type TokenResponse = components['schemas']['TokenResponse']
+export type MfaChallengeResponse = components['schemas']['MfaChallengeResponse']
+export type MfaVerifyRequest =
+  paths['/auth/mfa/verify']['post']['requestBody']['content']['application/json']
+/** What the login answers: the token, or for an administrator a challenge to complete. */
+export type LoginResponse = TokenResponse | MfaChallengeResponse
 export type RegisterRequest = components['schemas']['RegisterRequest']
 export type ApiErrorBody = components['schemas']['Error']
 export type LoginRequest =

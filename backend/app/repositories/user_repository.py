@@ -1,8 +1,9 @@
 import uuid
+from datetime import timedelta
 from typing import Any, cast
 
 from psycopg import errors as pg_errors
-from sqlalchemy import CursorResult, delete, func, select, update
+from sqlalchemy import CursorResult, case, delete, func, or_, select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -139,12 +140,95 @@ class UserRepository:
         return bool(result.rowcount == 1)
 
     def revoke_administrator_tokens(self, user_id: uuid.UUID) -> bool:
+        """Revoke every token of an administrator and clear a lock of its second factor, so the
+        operator can recover an account that an attacker with the password locked out."""
         result = cast(
             "CursorResult[Any]",
             self._session.execute(
                 update(User)
                 .where(User.id == user_id, User.role == UserRole.ADMIN)
-                .values(token_version=User.token_version + 1)
+                .values(
+                    token_version=User.token_version + 1,
+                    mfa_failed_count=0,
+                    mfa_locked_until=None,
+                )
             ),
         )
         return bool(result.rowcount == 1)
+
+    # --- Second factor of administrators (change `admin-security`, PR-2) ---
+
+    def enroll_administrator_factor(self, user_id: uuid.UUID) -> int | None:
+        """Give a not-enrolled administrator its next generation and return it; None when the
+        account is not an administrator or is already enrolled. The generation only grows (a
+        reset keeps its absolute value), so a secret of the past is never derived again."""
+        generation: int | None = self._session.execute(
+            update(User)
+            .where(
+                User.id == user_id,
+                User.role == UserRole.ADMIN,
+                or_(User.mfa_generation.is_(None), User.mfa_generation < 0),
+            )
+            .values(
+                mfa_generation=func.abs(func.coalesce(User.mfa_generation, 0)) + 1,
+                mfa_failed_count=0,
+                mfa_locked_until=None,
+            )
+            .returning(User.mfa_generation)
+        ).scalar_one_or_none()
+        return generation
+
+    def reset_administrator_factor(self, user_id: uuid.UUID) -> bool:
+        """Unenrol an administrator: earlier codes stop matching, tokens are revoked and the lock
+        is cleared, in one statement. A never-enrolled account keeps NULL."""
+        result = cast(
+            "CursorResult[Any]",
+            self._session.execute(
+                update(User)
+                .where(User.id == user_id, User.role == UserRole.ADMIN)
+                .values(
+                    mfa_generation=case(
+                        (User.mfa_generation.is_(None), None), else_=-func.abs(User.mfa_generation)
+                    ),
+                    token_version=User.token_version + 1,
+                    mfa_failed_count=0,
+                    mfa_locked_until=None,
+                )
+            ),
+        )
+        return bool(result.rowcount == 1)
+
+    def accept_mfa_step(self, user_id: uuid.UUID, generation: int, step: int) -> bool:
+        """Accept a time step once. Atomic across processes: the row is updated only if the step is
+        newer than the last accepted one, the account is not locked and still has the generation
+        the code was checked against; a replay, a lock or a reset in between update nothing."""
+        result = cast(
+            "CursorResult[Any]",
+            self._session.execute(
+                update(User)
+                .where(
+                    User.id == user_id,
+                    User.mfa_generation == generation,
+                    or_(User.mfa_last_step.is_(None), User.mfa_last_step < step),
+                    or_(User.mfa_locked_until.is_(None), User.mfa_locked_until <= func.now()),
+                )
+                .values(mfa_last_step=step, mfa_failed_count=0, mfa_locked_until=None)
+            ),
+        )
+        return bool(result.rowcount == 1)
+
+    def record_mfa_failure(self, user_id: uuid.UUID, max_failures: int, lock_minutes: int) -> None:
+        """Count a failed code; the failure that reaches the limit locks the account and restarts
+        the counter. One atomic statement, so concurrent failures never lose a count."""
+        reaches_limit = User.mfa_failed_count + 1 >= max_failures
+        self._session.execute(
+            update(User)
+            .where(User.id == user_id)
+            .values(
+                mfa_failed_count=case((reaches_limit, 0), else_=User.mfa_failed_count + 1),
+                mfa_locked_until=case(
+                    (reaches_limit, func.now() + timedelta(minutes=lock_minutes)),
+                    else_=User.mfa_locked_until,
+                ),
+            )
+        )

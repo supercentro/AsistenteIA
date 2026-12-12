@@ -38,34 +38,34 @@
 
 ## 5. Second factor backend (tests first)
 
-- [ ] 5.0 Migration `0015` with `mfa_generation`, `mfa_last_step`, `mfa_failed_count`, `mfa_locked_until` and their column grants (tests first, as group 1); see the refinement of AS-8 in `design.md`
-- [ ] 5.1 Failing tests: TOTP against the RFC 6238 vectors (SHA-1, window ±1, constant-time compare, malformed input); secret derivation (stable per user and generation, different per user, changes on reset, never logged); the factor settings validated at startup (`MFA_MASTER_KEY`, lifetimes, lock limits) and absent keys fail closed
-- [ ] 5.2 Failing tests (review of PR-1, Q-1: with `tv` missing meaning zero, an administrator token issued by PR-1 has no `amr`; an administrator token with a valid `tv` and no `amr` containing `otp` is 401, so PR-1 tokens do not survive the deployment of PR-2): login of an administrator returns the challenge and no token; verify issues the token with `amr`; challenge is not an access token and the reverse; expiry; every failure is the same 401 with equal work; unenrolled administrator gets the generic 401; teachers and students unchanged
-- [ ] 5.3 Failing tests: replay of an accepted code across two processes (real concurrency); lock after the limit, lock survives a restart, lock belongs to the account, success resets the counter; the factor never in logs, responses or the database
-- [ ] 5.4 Implement settings, TOTP, derivation, challenge, `POST /auth/mfa/verify`, replay and lock, `amr` enforcement for `admin`; contract in `docs/api-spec.yml`
-- [ ] 5.5 Implement `admin-mfa-enroll` and `admin-mfa-reset` (the secret is shown once, by the enroll command only; reset revokes tokens); tests under the CLI role
-- [ ] 5.6 Mutation checks: accept a code twice; skip the lock; accept the challenge as bearer; skip `amr` for `admin`; show the secret in a log; each must fail a test
-- [ ] 5.7 Route classification test still fails for an unclassified new route; administrator restrictions of `admin-role` still pass (403 on every course route after both factors)
+- [x] 5.0 Migration `0015` with `mfa_generation`, `mfa_last_step`, `mfa_failed_count`, `mfa_locked_until` and their column grants (tests first, as group 1); see the refinement of AS-8 in `design.md`
+- [x] 5.1 Failing tests: TOTP against the RFC 6238 vectors (SHA-1, window ±1, constant-time compare, malformed input); secret derivation (stable per user and generation, different per user, changes on reset, never logged); the factor settings validated at startup (`MFA_MASTER_KEY`, lifetimes, lock limits) and absent keys fail closed
+- [x] 5.2 Failing tests (review of PR-1, Q-1: with `tv` missing meaning zero, an administrator token issued by PR-1 has no `amr`; an administrator token with a valid `tv` and no `amr` containing `otp` is 401, so PR-1 tokens do not survive the deployment of PR-2): login of an administrator returns the challenge and no token; verify issues the token with `amr`; challenge is not an access token and the reverse; expiry; every failure is the same 401 with equal work; unenrolled administrator gets the generic 401; teachers and students unchanged
+- [x] 5.3 Failing tests: replay of an accepted code across two processes (real concurrency); lock after the limit, lock survives a restart, lock belongs to the account, success resets the counter; the factor never in logs, responses or the database
+- [x] 5.4 Implement settings, TOTP, derivation, challenge, `POST /auth/mfa/verify`, replay and lock, `amr` enforcement for `admin`; contract in `docs/api-spec.yml`
+- [x] 5.5 Implement `admin-mfa-enroll` and `admin-mfa-reset` (the secret is shown once, by the enroll command only; reset revokes tokens); tests under the CLI role
+- [x] 5.6 Mutation checks: accept a code twice; skip the lock; accept the challenge as bearer; skip `amr` for `admin`; show the secret in a log; each must fail a test
+- [x] 5.7 Route classification test still fails for an unclassified new route; administrator restrictions of `admin-role` still pass (403 on every course route after both factors)
 
 ## 6. Second factor frontend (tests first)
 
-- [ ] 6.1 Failing component and service tests: two-step sign-in, wrong code, expiry and back, no persistence, other roles unchanged, i18n strings, accessibility of the code field, logout calls the backend and clears the session on failure
-- [ ] 6.2 Implement the second step, the service calls and the logout call; strings only in the i18n location; types without `any`
-- [ ] 6.3 Playwright Test (committed, `npm run test:e2e`): administrator two-step sign-in with a code computed from a test key, wrong code, reaching the dashboard route and a 403 course route
+- [x] 6.1 Failing component and service tests: two-step sign-in, wrong code, expiry and back, no persistence, other roles unchanged, i18n strings, accessibility of the code field, logout calls the backend and clears the session on failure
+- [x] 6.2 Implement the second step, the service calls and the logout call; strings only in the i18n location; types without `any`
+- [x] 6.3 Playwright Test (committed, `npm run test:e2e`): administrator two-step sign-in with a code computed from a test key, wrong code, reaching the dashboard route and a 403 course route
 
 ## 7. PR-2 verification
 
-- [ ] 7.1 Step N: update affected tests and list the assertions changed on purpose
-- [ ] 7.2 Step N+1: unit, integration and frontend suites, database state, report in `reports/`
-- [ ] 7.3 Step N+2: curl against a real Uvicorn process: both factors, replay, lock, expiry, revoked token, teacher and student per role
-- [ ] 7.4 Step N+3: Playwright MCP run by the agent in a disposable environment; the E2E suite never uses the owner's ports (`owner-stack-ports-and-frontend-tests`)
-- [ ] 7.5 Step N+4: `api-spec.yml`, `data-model.md`, `development_guide.md` (enrollment runbook, key rotation = re-enrollment, clock note), `backend-standards.md` and `frontend-standards.md` if their rules change, `.env.example`
-- [ ] 7.6 Independent adversarial review of PR-2 (authentication, secrets, personal data); no open Blocker or Major
-- [ ] 7.7 Dependency scan (`pip-audit`, `npm audit`) and lock files committed if a dependency was accepted
-- [ ] 7.8 MUST gates of `base-standards.md` section 9 re-run after the last change; traceability of status codes, limits and field rules across `api-spec.yml`, the specs, the tests and the implementation
+- [x] 7.1 Step N: update affected tests and list the assertions changed on purpose
+- [x] 7.2 Step N+1: unit, integration and frontend suites, database state, report in `reports/`
+- [x] 7.3 Step N+2: curl against a real Uvicorn process: both factors, replay, lock, expiry, revoked token, teacher and student per role
+- [x] 7.4 Step N+3: Playwright MCP run by the agent in a disposable environment; the E2E suite never uses the owner's ports (`owner-stack-ports-and-frontend-tests`)
+- [x] 7.5 Step N+4: `api-spec.yml`, `data-model.md`, `development_guide.md` (enrollment runbook, key rotation = re-enrollment, clock note), `backend-standards.md` and `frontend-standards.md` if their rules change, `.env.example`
+- [x] 7.6 Independent adversarial review of PR-2 (authentication, secrets, personal data); no open Blocker or Major
+- [x] 7.7 Dependency scan (`pip-audit`, `npm audit`) and lock files committed if a dependency was accepted
+- [x] 7.8 MUST gates of `base-standards.md` section 9 re-run after the last change; traceability of status codes, limits and field rules across `api-spec.yml`, the specs, the tests and the implementation
 
 ## 8. Closure
 
-- [ ] 8.1 `docs/technical-debt.md`: close or narrow TD-097 with a link to this change; register the residual risks listed in `design.md`; `docs/lessons-learned.md` for review findings
+- [x] 8.1 `docs/technical-debt.md`: close or narrow TD-097 with a link to this change; register the residual risks listed in `design.md`; `docs/lessons-learned.md` for review findings
 - [ ] 8.2 With the owner's approval: sync the delta specs and archive (`/opsx:sync`, `/opsx:archive`); `prompts.md` only with explicit approval
 - [ ] 8.3 Separate, owner-authorised procedure (not part of this change): controlled upgrade of the local stack to `0014` with backup and rehearsal; no real administrator is enabled in production until TD-097 is closed and the deployment is authorised

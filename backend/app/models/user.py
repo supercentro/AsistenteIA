@@ -8,6 +8,7 @@ from sqlalchemy import (
     DateTime,
     Enum,
     FetchedValue,
+    Integer,
     String,
     Text,
     func,
@@ -35,6 +36,7 @@ class User(Base):
         # char_length = octet_length only when every character is single-byte, i.e. ASCII.
         CheckConstraint("octet_length(email) = char_length(email)", name="email_ascii"),
         CheckConstraint("token_version >= 0", name="token_version_non_negative"),
+        CheckConstraint("mfa_failed_count >= 0", name="mfa_failed_count_non_negative"),
     )
 
     id: Mapped[uuid.UUID] = mapped_column(
@@ -79,6 +81,19 @@ class User(Base):
     # Set by the operator (`admin-disable`); a disabled account is refused at login and by every
     # token. Never set on insert, as the consent columns above.
     disabled_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True, server_default=FetchedValue()
+    )
+    # Second factor of an administrator (change `admin-security`, PR-2). Nothing secret is stored:
+    # the secret is derived from `MFA_MASTER_KEY`, the account and the generation. NULL = never
+    # enrolled, positive = enrolled, negative = reset (the absolute value is the last generation).
+    mfa_generation: Mapped[int | None] = mapped_column(
+        Integer, nullable=True, server_default=FetchedValue()
+    )
+    mfa_last_step: Mapped[int | None] = mapped_column(
+        BigInteger, nullable=True, server_default=FetchedValue()
+    )
+    mfa_failed_count: Mapped[int] = mapped_column(Integer, nullable=False, server_default=text("0"))
+    mfa_locked_until: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True), nullable=True, server_default=FetchedValue()
     )
     created_at: Mapped[datetime] = mapped_column(

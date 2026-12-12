@@ -1,3 +1,4 @@
+from app.core.mfa import base32_secret, derive_secret, provisioning_uri
 from app.core.security import PasswordService
 from app.models.user import User, UserRole
 from app.repositories.user_repository import UserRepository
@@ -38,3 +39,15 @@ class UserAdminService:
 
     def revoke_sessions(self, administrator: User) -> bool:
         return self._users.revoke_administrator_tokens(administrator.id)
+
+    def enroll_factor(self, administrator: User, master_key: bytes) -> tuple[str, str] | None:
+        """Provision the second factor: the `otpauth://` URI and the Base32 secret, to be shown
+        once by the command. None when the account is already enrolled."""
+        generation = self._users.enroll_administrator_factor(administrator.id)
+        if generation is None:
+            return None
+        secret = derive_secret(master_key, administrator.id, generation)
+        return provisioning_uri(secret, str(administrator.id)), base32_secret(secret)
+
+    def reset_factor(self, administrator: User) -> bool:
+        return self._users.reset_administrator_factor(administrator.id)

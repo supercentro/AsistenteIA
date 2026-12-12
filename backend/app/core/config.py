@@ -102,6 +102,18 @@ class WorkerSettings(BaseSettings):
         return detect_cpu_quota()
 
 
+def _check_strong_secret(value: SecretStr, name: str) -> SecretStr:
+    """The same rules as `JWT_SECRET`: length, no placeholder, enough variety."""
+    secret = value.get_secret_value()
+    if len(secret.encode("utf-8")) < MIN_JWT_SECRET_BYTES:
+        raise ValueError(f"{name} must be at least {MIN_JWT_SECRET_BYTES} bytes long")
+    if any(marker in secret.lower() for marker in SECRET_PLACEHOLDERS):
+        raise ValueError(f"{name} looks like a placeholder; generate a random value")
+    if len(set(secret)) < MIN_JWT_SECRET_DISTINCT_CHARS:
+        raise ValueError(f"{name} has too little variety; generate a random value")
+    return value
+
+
 class Settings(WorkerSettings):
     """API settings: the worker settings plus authentication, CORS, HTTP and upload limits."""
 
@@ -110,6 +122,13 @@ class Settings(WorkerSettings):
     jwt_issuer: str = Field(default="asistenteia", min_length=1, max_length=100)
     jwt_audience: str = Field(default="asistenteia-api", min_length=1, max_length=100)
     jwt_expire_minutes: int = Field(default=60, ge=1, le=1440)
+    # Change `admin-security`, PR-2: the second factor of administrators. Without the key no
+    # administrator can complete a sign-in (fail closed); nothing else depends on it.
+    mfa_master_key: SecretStr | None = None
+    admin_jwt_expire_minutes: int = Field(default=15, ge=1, le=60)
+    mfa_challenge_expire_seconds: int = Field(default=300, ge=30, le=600)
+    mfa_max_failures: int = Field(default=5, ge=1, le=20)
+    mfa_lock_minutes: int = Field(default=15, ge=1, le=1440)
     privacy_policy_version: str = Field(default="2026-10-v1", min_length=1, max_length=20)
     login_rate_limit: str = "10/minute"
     register_rate_limit: str = "5/minute"
@@ -169,6 +188,20 @@ class Settings(WorkerSettings):
         if isinstance(value, str):
             return [origin.strip() for origin in value.split(",") if origin.strip()]
         return value
+
+    @field_validator("mfa_master_key")
+    @classmethod
+    def _check_mfa_master_key(cls, value: SecretStr | None) -> SecretStr | None:
+        if value is None:
+            return None
+        return _check_strong_secret(value, "MFA_MASTER_KEY")
+
+    @model_validator(mode="after")
+    def _check_mfa_key_is_not_the_jwt_secret(self) -> "Settings":
+        key = self.mfa_master_key
+        if key is not None and key.get_secret_value() == self.jwt_secret.get_secret_value():
+            raise ValueError("MFA_MASTER_KEY must differ from JWT_SECRET")
+        return self
 
     @field_validator("jwt_secret")
     @classmethod
@@ -328,6 +361,9 @@ class CliSettings(BaseSettings):
     model_config = SettingsConfigDict(extra="ignore")
 
     cli_database_url: SecretStr
+    # Change `admin-security`, PR-2: only `admin-mfa-enroll` derives a secret from it; absent, that
+    # command refuses and nothing else is affected.
+    mfa_master_key: SecretStr | None = None
     # Fail closed: the command reads no API file, so an unset APP_ENV must not open the seed gate.
     app_env: Literal["development", "test", "production"] = "production"
     db_connect_timeout_seconds: int = Field(default=5, ge=1, le=60)
@@ -341,6 +377,11 @@ class CliSettings(BaseSettings):
     @classmethod
     def _check_url(cls, value: SecretStr) -> SecretStr:
         return _check_database_url(value, "CLI_DATABASE_URL")
+
+    @field_validator("mfa_master_key")
+    @classmethod
+    def _check_mfa_master_key(cls, value: SecretStr | None) -> SecretStr | None:
+        return None if value is None else _check_strong_secret(value, "MFA_MASTER_KEY")
 
 
 def _load[SettingsT: BaseSettings](model: type[SettingsT], env_file: str | None) -> SettingsT:

@@ -39,6 +39,17 @@ def table(url: str) -> list[Row]:
         engine.dispose()
 
 
+def enroll(url: str, email: str) -> None:
+    """Give the administrator a factor directly (the enrolment command has its own tests), so
+    that its sign-in reaches the second step and `login_token` can complete it."""
+    engine = create_db_engine(url)
+    try:
+        with engine.begin() as conn:
+            conn.execute(text("UPDATE users SET mfa_generation = 1 WHERE email = :e"), {"e": email})
+    finally:
+        engine.dispose()
+
+
 def row(url: str, email: str) -> Row:
     return next(r for r in table(url) if r[0] == email)
 
@@ -149,6 +160,7 @@ def test_the_only_administrator_can_be_disabled_and_another_can_still_be_created
 def test_every_command_leaves_the_token_of_the_account_refused(
     seeded: Cli, client: TestClient
 ) -> None:
+    enroll(seeded.database_url, ADMIN)
     token = login_token(client, ADMIN, STRONG)
     assert client.get("/api/v1/users/me", headers=bearer(token)).status_code == 200
 

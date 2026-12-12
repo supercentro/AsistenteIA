@@ -136,6 +136,10 @@ def test_api_needs_derived_from_orm_statements(inventory: Inventory) -> None:
         "consent_withdrawn_at",
         "consent_withdrawn_version",
         "token_version",  # change `admin-security`: the logout moves the version
+        # PR-2: replay and lock state of the second factor of administrators.
+        "mfa_last_step",
+        "mfa_failed_count",
+        "mfa_locked_until",
     }
     assert "LOCK" in api["subjects"]
     assert {"DELETE"} <= set(api["subjects"]) and "DELETE" in api["enrollments"]
@@ -162,5 +166,13 @@ def test_cli_needs_only_users_and_the_usage_figures(inventory: Inventory) -> Non
     }
     # Change `admin-security` (PR-1): the operator commands change the hash, the version and the
     # disabled state of an administrator; never the role, the email or the name.
-    assert cli["users"]["UPDATE"] == {"password_hash", "token_version", "disabled_at"}
+    # PR-2 adds the factor: enrol and reset (generation) and clear its lock; never the last step.
+    assert cli["users"]["UPDATE"] == {
+        "password_hash",
+        "token_version",
+        "disabled_at",
+        "mfa_generation",
+        "mfa_failed_count",
+        "mfa_locked_until",
+    }
     assert "DELETE" not in cli["users"]

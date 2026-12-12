@@ -39,6 +39,12 @@ def scalar(url: str, sql: str, **params: object) -> object:
         return conn.execute(text(sql), params).scalar()
 
 
+def row(url: str, sql: str, **params: object) -> tuple[object, ...]:
+    with guarded_engine(url) as engine, engine.connect() as conn:
+        found = conn.execute(text(sql), params).one()
+        return tuple(found)
+
+
 def count(url: str, table: str, where: str = "true", **params: object) -> int:
     # `table` and `where` are fixed strings written by the tests, never user input.
     value = scalar(url, "SELECT count(*) FROM " + table + " WHERE " + where, **params)  # noqa: S608

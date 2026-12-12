@@ -16,7 +16,6 @@ from app.core.config import Settings
 from app.core.errors import UnauthorizedError
 from app.core.security import (
     decode_access_claims,
-    decode_access_token,
     encode_access_token,
 )
 from tests.constants import TEST_JWT_SECRET
@@ -64,7 +63,7 @@ def test_the_claims_give_back_the_user_and_the_version(settings: Settings) -> No
     claims = decode_access_claims(token, settings, now=NOW)
 
     assert (claims.user_id, claims.token_version) == (USER_ID, 3)
-    assert decode_access_token(token, settings, now=NOW) == USER_ID
+    assert decode_access_claims(token, settings, now=NOW).user_id == USER_ID
 
 
 def test_a_token_without_the_version_is_version_zero(settings: Settings) -> None:

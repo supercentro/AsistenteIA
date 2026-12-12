@@ -5,6 +5,9 @@ hash, the version and the disabled state; nobody but the migrator writes `role` 
 worker reads nothing of `users`. Built like production (bootstrap, migrator, grants).
 """
 
+import base64
+
+from app.core import mfa
 from tests.db_admin_support import Cluster
 from tests.db_admin_support import cluster as cluster  # noqa: F401  (fixture)
 from tests.db_admin_support import scratch_database as scratch_database  # noqa: F401  (fixture)
@@ -14,6 +17,7 @@ from tests.integration.test_db_roles_teacher import PASSWORD, REGISTER, api_clie
 
 LOGIN = "/api/v1/auth/login"
 LOGOUT = "/api/v1/auth/logout"
+VERIFY = "/api/v1/auth/mfa/verify"
 ME = "/api/v1/users/me"
 EMAIL = "ana.security@example.com"
 
@@ -45,11 +49,19 @@ def test_the_application_role_cannot_write_what_it_must_not(
         "UPDATE users SET role = 'admin'",
         "UPDATE users SET email = 'x@example.com'",
         "UPDATE users SET password_hash = 'x'",
+        "UPDATE users SET mfa_generation = 1",  # PR-2: only the operator enrols a factor
+        "UPDATE users SET mfa_generation = NULL",
     ]
     with as_role(cluster, "app", own_database) as conn:
         for sql in refused:
             assert sqlstate_of(conn, sql) == "42501", sql
         assert sqlstate_of(conn, "UPDATE users SET token_version = token_version + 1") is None
+        for sql in (  # PR-2: replay, failure count and lock of the factor
+            "UPDATE users SET mfa_last_step = 5",
+            "UPDATE users SET mfa_failed_count = mfa_failed_count + 1",
+            "UPDATE users SET mfa_locked_until = now()",
+        ):
+            assert sqlstate_of(conn, sql) is None, sql
         assert sqlstate_of(conn, "SELECT token_version, disabled_at FROM users") is None
 
 
@@ -69,8 +81,12 @@ def test_the_cli_role_writes_only_the_hash_the_version_and_the_disabled_state(
             "UPDATE users SET password_hash = password_hash",
             "UPDATE users SET token_version = token_version + 1",
             "UPDATE users SET disabled_at = NULL",
+            "UPDATE users SET mfa_generation = NULL",  # PR-2: enrol and reset
+            "UPDATE users SET mfa_failed_count = 0",
+            "UPDATE users SET mfa_locked_until = NULL",
         ):
             assert sqlstate_of(conn, sql) is None, sql
+        assert sqlstate_of(conn, "UPDATE users SET mfa_last_step = 1") == "42501"
 
 
 def test_the_worker_role_has_nothing_on_users(cluster: Cluster, own_database: str) -> None:
@@ -78,7 +94,9 @@ def test_the_worker_role_has_nothing_on_users(cluster: Cluster, own_database: st
         for sql in (
             "SELECT token_version FROM users",
             "SELECT disabled_at FROM users",
+            "SELECT mfa_generation, mfa_last_step FROM users",
             "UPDATE users SET token_version = 1",
+            "UPDATE users SET mfa_failed_count = 1",
         ):
             assert sqlstate_of(conn, sql) == "42501", sql
 
@@ -104,3 +122,48 @@ def test_the_commands_work_end_to_end_under_the_cli_role(
             ("boss@example.com",),
         ).fetchone()
     assert row is not None and tuple(row) == (3, True)
+
+
+def test_an_administrator_signs_in_in_two_steps_under_the_restricted_roles(
+    cluster: Cluster, own_database: str
+) -> None:
+    """PR-2 end to end with the real roles: the CLI role enrols, the application role verifies,
+    counts failures, locks and refuses a replay with only the grants of the matrix."""
+    key = "m4F-k3y-only-for-automated-tests-Wq7Lp2"
+    assert run_cli(cluster, own_database, ["create-admin", "--email", "boss@example.com"])[0] == 0
+    code, out, err = run_cli(
+        cluster,
+        own_database,
+        ["admin-mfa-enroll", "--email", "boss@example.com"],
+        mfa_master_key=key,
+    )
+    assert code == 0, err
+    secret = next(line for line in out.splitlines() if line.startswith("Secret")).split(": ")[1]
+    assert key not in out + err
+    with api_client(cluster, own_database) as client:
+        challenge = client.post(
+            LOGIN, json={"email": "boss@example.com", "password": PASSWORD}
+        ).json()["challenge"]
+        raw = base64.b32decode(secret + "=" * (-len(secret) % 8))
+        good = mfa.totp(raw, mfa.time_step())
+        assert (
+            client.post(VERIFY, json={"challenge": challenge, "code": "000000"}).status_code == 401
+        )
+        token = client.post(VERIFY, json={"challenge": challenge, "code": good})
+        assert token.status_code == 200
+        auth = {"Authorization": f"Bearer {token.json()['access_token']}"}
+        assert client.get(ME, headers=auth).status_code == 200
+        assert client.post(VERIFY, json={"challenge": challenge, "code": good}).status_code == 401
+        for _ in range(5):
+            client.post(VERIFY, json={"challenge": challenge, "code": "000000"})
+    with cluster.admin_connection(own_database) as conn:
+        found = conn.execute(
+            "SELECT mfa_generation, mfa_last_step IS NOT NULL, mfa_locked_until IS NOT NULL "
+            "FROM users WHERE email = %s",
+            ("boss@example.com",),
+        ).fetchone()
+    assert found is not None and tuple(found) == (1, True, True)
+    code, _, err = run_cli(
+        cluster, own_database, ["admin-mfa-reset", "--email", "boss@example.com"]
+    )
+    assert code == 0, err

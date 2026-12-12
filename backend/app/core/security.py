@@ -67,6 +67,9 @@ class AccessClaims:
 
     user_id: uuid.UUID
     token_version: int
+    # Authentication methods (RFC 8176 `amr`). Absent for teachers and students; an administrator
+    # needs "otp" in it to be admitted (change `admin-security`, PR-2).
+    methods: tuple[str, ...] = ()
 
 
 def encode_access_token(
@@ -74,24 +77,25 @@ def encode_access_token(
     settings: Settings,
     now: datetime | None = None,
     token_version: int = 0,
+    lifetime_minutes: int | None = None,
+    methods: tuple[str, ...] = (),
 ) -> str:
     """Sign a token of the account. `tv` is its token version: a later logout, reset or disabling
-    changes the version on the account and so refuses this token (change `admin-security`)."""
+    changes the version on the account and so refuses this token (change `admin-security`).
+    `methods` is written as `amr` only when given (administrators, after the second factor)."""
     issued_at = now or datetime.now(UTC)
-    claims = {
+    minutes = settings.jwt_expire_minutes if lifetime_minutes is None else lifetime_minutes
+    claims: dict[str, Any] = {
         "sub": str(user_id),
         "tv": token_version,
         "iat": int(issued_at.timestamp()),
-        "exp": int((issued_at + timedelta(minutes=settings.jwt_expire_minutes)).timestamp()),
+        "exp": int((issued_at + timedelta(minutes=minutes)).timestamp()),
         "iss": settings.jwt_issuer,
         "aud": settings.jwt_audience,
     }
+    if methods:
+        claims["amr"] = list(methods)
     return jwt.encode(claims, settings.jwt_secret.get_secret_value(), algorithm=JWT_ALGORITHM)
-
-
-def decode_access_token(token: str, settings: Settings, now: datetime | None = None) -> uuid.UUID:
-    """Return the user id of a valid token; raise one generic `UnauthorizedError` otherwise."""
-    return decode_access_claims(token, settings, now).user_id
 
 
 def decode_access_claims(
@@ -132,6 +136,75 @@ def decode_access_claims(
         if not isinstance(subject, str) or str(user_id) != subject:
             raise ValueError("non-canonical subject")
         version = claims.get("tv", 0)
+        if isinstance(version, bool) or not isinstance(version, int) or version < 0:
+            raise ValueError("invalid token version")
+        methods = claims.get("amr", [])
+        if not isinstance(methods, list) or not all(isinstance(m, str) for m in methods):
+            raise ValueError("invalid authentication methods")
+        return AccessClaims(user_id=user_id, token_version=version, methods=tuple(methods))
+    except (jwt.PyJWTError, ValueError, KeyError, TypeError):
+        raise UnauthorizedError(
+            TOKEN_ERROR_MESSAGE, headers={"WWW-Authenticate": "Bearer"}
+        ) from None
+
+
+CHALLENGE_TYPE = "mfa-challenge"
+
+
+def challenge_audience(settings: Settings) -> str:
+    """The audience of challenges: never the audience of access tokens, so neither is the other."""
+    return f"{settings.jwt_audience}-mfa"
+
+
+def encode_challenge(
+    user_id: uuid.UUID, token_version: int, settings: Settings, now: datetime | None = None
+) -> str:
+    """A short-lived proof that the password was verified; it is not a session."""
+    issued_at = now or datetime.now(UTC)
+    claims = {
+        "sub": str(user_id),
+        "tv": token_version,
+        "typ": CHALLENGE_TYPE,
+        "iat": int(issued_at.timestamp()),
+        "exp": int(
+            (issued_at + timedelta(seconds=settings.mfa_challenge_expire_seconds)).timestamp()
+        ),
+        "iss": settings.jwt_issuer,
+        "aud": challenge_audience(settings),
+    }
+    return jwt.encode(claims, settings.jwt_secret.get_secret_value(), algorithm=JWT_ALGORITHM)
+
+
+def decode_challenge(
+    challenge: str, settings: Settings, now: datetime | None = None
+) -> AccessClaims:
+    """The account and token version of a valid challenge; one generic error otherwise."""
+    current = (now or datetime.now(UTC)).timestamp()
+    try:
+        claims = jwt.decode(
+            challenge,
+            settings.jwt_secret.get_secret_value(),
+            algorithms=[JWT_ALGORITHM],
+            audience=challenge_audience(settings),
+            issuer=settings.jwt_issuer,
+            options={
+                "require": [*REQUIRED_CLAIMS, "typ", "tv"],
+                "verify_exp": False,
+                "verify_iat": False,
+                "verify_nbf": False,
+            },
+        )
+        exp, iat, subject, version = claims["exp"], claims["iat"], claims["sub"], claims["tv"]
+        for value in (exp, iat):
+            if isinstance(value, bool) or not isinstance(value, int | float):
+                raise ValueError("non-numeric time claim")
+        if current >= exp or iat > current:
+            raise ValueError("challenge not currently valid")
+        if claims["aud"] != challenge_audience(settings) or claims["typ"] != CHALLENGE_TYPE:
+            raise ValueError("not a challenge")
+        user_id = uuid.UUID(str(subject))
+        if not isinstance(subject, str) or str(user_id) != subject:
+            raise ValueError("non-canonical subject")
         if isinstance(version, bool) or not isinstance(version, int) or version < 0:
             raise ValueError("invalid token version")
         return AccessClaims(user_id=user_id, token_version=version)

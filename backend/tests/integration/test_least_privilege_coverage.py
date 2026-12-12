@@ -18,6 +18,12 @@ from tests.integration import test_db_roles_account_security as account_security
 from tests.integration import test_db_roles_api_routes as api_scenarios
 from tests.integration.helpers import build_app
 
+# API routes whose role-bound scenario is in `test_db_roles_account_security`: the call it makes.
+ACCOUNT_SECURITY_CALLS = {
+    "/api/v1/auth/logout": "client.post(LOGOUT",
+    "/api/v1/auth/mfa/verify": "client.post(VERIFY",
+}
+
 # CLI subcommand -> (module, test function) that runs it under the CLI or administrator role.
 CLI_SCENARIOS = {
     "llm-usage-report": (
@@ -47,6 +53,13 @@ CLI_SCENARIOS = {
             "admin-enable",
             "admin-revoke-sessions",
         )
+    },
+    **{
+        command: (
+            "test_db_roles_account_security",
+            "test_an_administrator_signs_in_in_two_steps_under_the_restricted_roles",
+        )
+        for command in ("admin-mfa-enroll", "admin-mfa-reset")
     },
     "seed": ("test_db_roles_teacher", "test_the_seed_follows_the_same_path_under_the_cli_role"),
     "db-bootstrap": (
@@ -125,8 +138,8 @@ def test_every_route_is_really_called_by_the_scenarios() -> None:
         ("DELETE", "/api/v1/users/me"): '"DELETE", f"{API}/users/me", json=',
     }
     for method, path in api_scenarios.SCENARIOS:
-        if path == "/api/v1/auth/logout":  # its scenario lives with the account-security ones
-            assert "client.post(LOGOUT" in inspect.getsource(account_security), (method, path)
+        if path in ACCOUNT_SECURITY_CALLS:  # their scenarios live with the account-security ones
+            assert ACCOUNT_SECURITY_CALLS[path] in inspect.getsource(account_security), path
             continue
         if (method, path) in helpers:
             assert helpers[(method, path)] in source, (method, path)
