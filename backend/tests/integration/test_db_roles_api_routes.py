@@ -48,10 +48,18 @@ CURRENT = "2026-10-v1"
 MARKDOWN = b"# Limits\n\nA limit describes the value a function approaches near a point."
 TEXT = b"Derivatives measure the rate of change of a function over time."
 
+# Change `admin-security`: the sign-out scenario lives with the other account-security ones.
+from tests.integration.test_db_roles_account_security import (  # noqa: E402
+    test_the_application_role_signs_out_with_its_one_column as logout_revokes_under_the_app_role,
+)
+
+__all__ = ["logout_revokes_under_the_app_role"]  # looked up by name through `SCENARIOS`
+
 SCENARIOS = {
     ("GET", f"{API}/health"): "test_registration_login_profile_and_consent_are_persisted",
     ("POST", f"{API}/auth/register"): "test_registration_login_profile_and_consent_are_persisted",
     ("POST", f"{API}/auth/login"): "test_registration_login_profile_and_consent_are_persisted",
+    ("POST", f"{API}/auth/logout"): "logout_revokes_under_the_app_role",
     ("GET", f"{API}/users/me"): "test_registration_login_profile_and_consent_are_persisted",
     (
         "POST",

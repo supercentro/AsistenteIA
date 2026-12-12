@@ -2,7 +2,17 @@ import enum
 import uuid
 from datetime import datetime
 
-from sqlalchemy import CheckConstraint, DateTime, Enum, FetchedValue, String, Text, func, text
+from sqlalchemy import (
+    BigInteger,
+    CheckConstraint,
+    DateTime,
+    Enum,
+    FetchedValue,
+    String,
+    Text,
+    func,
+    text,
+)
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -24,6 +34,7 @@ class User(Base):
         CheckConstraint("email = lower(email)", name="email_lowercase"),
         # char_length = octet_length only when every character is single-byte, i.e. ASCII.
         CheckConstraint("octet_length(email) = char_length(email)", name="email_ascii"),
+        CheckConstraint("token_version >= 0", name="token_version_non_negative"),
     )
 
     id: Mapped[uuid.UUID] = mapped_column(
@@ -60,6 +71,15 @@ class User(Base):
     )
     consent_withdrawn_version: Mapped[str | None] = mapped_column(
         String(20), nullable=True, server_default=FetchedValue()
+    )
+    # Change `admin-security`. Every access token carries this number (`tv`) and is refused when it
+    # differs from the row, so a logout, a reset or a disabling revokes the tokens issued before.
+    # The server default keeps it out of the INSERT, which needs no grant on it.
+    token_version: Mapped[int] = mapped_column(BigInteger, nullable=False, server_default=text("0"))
+    # Set by the operator (`admin-disable`); a disabled account is refused at login and by every
+    # token. Never set on insert, as the consent columns above.
+    disabled_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True, server_default=FetchedValue()
     )
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, server_default=func.now()

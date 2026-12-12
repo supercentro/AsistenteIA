@@ -188,7 +188,7 @@ def test_full_column_sets_become_table_level_and_partial_ones_stay_column_level(
     )
     assert (
         'GRANT UPDATE ("consent_accepted_at", "consent_version", "consent_withdrawn_at", '
-        f'"consent_withdrawn_version") ON TABLE "public"."users" TO {app}' in sql
+        f'"consent_withdrawn_version", "token_version") ON TABLE "public"."users" TO {app}' in sql
     )
     assert (
         f'GRANT SELECT ("id") ON TABLE "public"."document_chunks" TO "{DEFAULT_NAMES.worker}"'
@@ -219,6 +219,7 @@ def test_nothing_is_granted_beyond_the_matrix() -> None:
             f'GRANT SELECT ON TABLE "public"."llm_usage_events" TO {cli}',
             f'GRANT DELETE ON TABLE "public"."llm_usage_events" TO {cli}',
             f'GRANT INSERT ("email", "name", "password_hash", "role") ON TABLE "public"."users" TO {cli}',  # noqa: E501
+            f'GRANT UPDATE ("disabled_at", "password_hash", "token_version") ON TABLE "public"."users" TO {cli}',  # noqa: E501
         ]
     )
 

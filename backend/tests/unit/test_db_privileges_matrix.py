@@ -57,9 +57,15 @@ def test_the_decided_least_privilege_properties() -> None:
             "consent_accepted_at",
             "consent_withdrawn_at",
             "consent_withdrawn_version",
+            "token_version",  # change `admin-security`, PR-1: logout
         }
     )
     assert "role" not in MATRIX[APP]["users"].update
+    assert not {"disabled_at", "password_hash", "email"} & MATRIX[APP]["users"].update
+    assert MATRIX[CLI]["users"].update == frozenset(
+        {"password_hash", "token_version", "disabled_at"}
+    )
+    assert not MATRIX[WORKER]["users"].select
     assert MATRIX[APP]["subjects"].lock_carrier == "description"
     assert not any(g.delete for g in MATRIX[WORKER].values())
     # E9: the three unused grants on conversations and messages are gone. `llm_usage_events` is the

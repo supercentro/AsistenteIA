@@ -23,6 +23,7 @@ from tests.integration.helpers import (
     insert_subject,
     login_token,
 )
+from tests.sql_support import run
 from tests.tokens import forge_token
 
 API = "/api/v1"
@@ -38,6 +39,7 @@ ROUTES: dict[tuple[str, str], frozenset[UserRole]] = {
     ("GET", "/health"): PUBLIC,
     ("POST", "/auth/register"): PUBLIC,
     ("POST", "/auth/login"): PUBLIC,
+    ("POST", "/auth/logout"): OWN_ACCOUNT,
     ("GET", "/users/me"): OWN_ACCOUNT,
     ("POST", "/users/me/consent"): OWN_ACCOUNT,
     ("DELETE", "/users/me/consent"): OWN_ACCOUNT,
@@ -241,3 +243,22 @@ def test_an_administrator_cannot_be_enrolled(
     assert as_admin.status_code == as_unknown.status_code >= 400
     assert as_admin.json() == as_unknown.json()
     assert client.get(url, headers=headers).json() == []
+
+
+@pytest.mark.parametrize(("method", "path"), GUARDED)
+def test_a_revoked_or_disabled_account_is_refused_on_every_guarded_route(
+    clean_db: str, make_user: MakeUser, method: str, path: str
+) -> None:
+    """Change `admin-security` (task 2.1): revocation and disabling hold on every route that needs
+    a session, the upload route included, not only on two of them. The 401 comes before any role,
+    consent or body check, so one account of any role is enough."""
+    stale = make_user("stale@example.com", UserRole.TEACHER)
+    gone = make_user("gone@example.com", UserRole.STUDENT)
+    run(clean_db, "UPDATE users SET token_version = 2 WHERE id = :id", id=stale.id)
+    run(clean_db, "UPDATE users SET disabled_at = now() WHERE id = :id", id=gone.id)
+    settings = build_settings(clean_db)
+    with TestClient(build_app(clean_db), raise_server_exceptions=False) as client:
+        for user, version in ((stale, 1), (stale, 3), (gone, 0)):
+            token = forge_token(settings, user.id, tv=version)
+            response = call(client, method, path, token, str(uuid.uuid4()))
+            assert response.status_code == 401, (user.email, version, response.text)

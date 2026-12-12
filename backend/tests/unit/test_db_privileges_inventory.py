@@ -135,6 +135,7 @@ def test_api_needs_derived_from_orm_statements(inventory: Inventory) -> None:
         "consent_accepted_at",
         "consent_withdrawn_at",
         "consent_withdrawn_version",
+        "token_version",  # change `admin-security`: the logout moves the version
     }
     assert "LOCK" in api["subjects"]
     assert {"DELETE"} <= set(api["subjects"]) and "DELETE" in api["enrollments"]
@@ -159,4 +160,7 @@ def test_cli_needs_only_users_and_the_usage_figures(inventory: Inventory) -> Non
         "password_hash",
         "role",
     }
-    assert "UPDATE" not in cli["users"] and "DELETE" not in cli["users"]
+    # Change `admin-security` (PR-1): the operator commands change the hash, the version and the
+    # disabled state of an administrator; never the role, the email or the name.
+    assert cli["users"]["UPDATE"] == {"password_hash", "token_version", "disabled_at"}
+    assert "DELETE" not in cli["users"]

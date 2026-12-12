@@ -40,6 +40,7 @@ PERSIST_PHASE = (
 WRITE_OPERATIONS: dict[tuple[str, str], str] = {
     ("POST", "/auth/register"): COMMITS,
     ("POST", "/auth/login"): READ_ONLY,
+    ("POST", "/auth/logout"): COMMITS,
     ("POST", "/users/me/consent"): COMMITS,
     ("DELETE", "/users/me/consent"): COMMITS,
     ("DELETE", "/users/me"): COMMITS,
@@ -61,6 +62,7 @@ WRITE_OPERATIONS: dict[tuple[str, str], str] = {
 HANDLERS: dict[str, str] = {
     "auth.register": COMMITS,
     "auth.login": READ_ONLY,
+    "auth.logout": COMMITS,
     "users.record_consent": COMMITS,
     "users.withdraw_consent": COMMITS,
     "users.delete_account": COMMITS,

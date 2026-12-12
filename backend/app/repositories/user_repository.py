@@ -2,12 +2,12 @@ import uuid
 from typing import Any, cast
 
 from psycopg import errors as pg_errors
-from sqlalchemy import CursorResult, delete, select
+from sqlalchemy import CursorResult, delete, func, select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.core.errors import ConflictError
-from app.models.user import User
+from app.models.user import User, UserRole
 
 
 class UserRepository:
@@ -77,3 +77,74 @@ class UserRepository:
 
     def get_by_email(self, email: str) -> User | None:
         return self._session.execute(select(User).where(User.email == email)).scalar_one_or_none()
+
+    def revoke_tokens(self, user_id: uuid.UUID) -> bool:
+        """Refuse every token issued so far to the account: its version moves up by one.
+
+        One atomic statement, so concurrent revocations never lose an increment. Returns False
+        when the account does not exist.
+        """
+        result = cast(
+            "CursorResult[Any]",
+            self._session.execute(
+                update(User).where(User.id == user_id).values(token_version=User.token_version + 1)
+            ),
+        )
+        return bool(result.rowcount == 1)
+
+    def get_administrator_by_email(self, email: str) -> User | None:
+        """The account with this email only if its role is `admin`; used by the operator commands,
+        which must not reveal whether the email belongs to another role."""
+        return self._session.execute(
+            select(User).where(User.email == email, User.role == UserRole.ADMIN)
+        ).scalar_one_or_none()
+
+    def reset_administrator_password(self, user_id: uuid.UUID, password_hash: str) -> bool:
+        """Replace the hash of an administrator and revoke its tokens, in one statement."""
+        result = cast(
+            "CursorResult[Any]",
+            self._session.execute(
+                update(User)
+                .where(User.id == user_id, User.role == UserRole.ADMIN)
+                .values(password_hash=password_hash, token_version=User.token_version + 1)
+            ),
+        )
+        return bool(result.rowcount == 1)
+
+    def disable_administrator(self, user_id: uuid.UUID) -> bool:
+        """Disable an administrator (the first time stamp is kept) and revoke its tokens."""
+        result = cast(
+            "CursorResult[Any]",
+            self._session.execute(
+                update(User)
+                .where(User.id == user_id, User.role == UserRole.ADMIN)
+                .values(
+                    disabled_at=func.coalesce(User.disabled_at, func.now()),
+                    token_version=User.token_version + 1,
+                )
+            ),
+        )
+        return bool(result.rowcount == 1)
+
+    def enable_administrator(self, user_id: uuid.UUID) -> bool:
+        """Clear the disabled state. The version is not touched: tokens of before stay refused."""
+        result = cast(
+            "CursorResult[Any]",
+            self._session.execute(
+                update(User)
+                .where(User.id == user_id, User.role == UserRole.ADMIN)
+                .values(disabled_at=None)
+            ),
+        )
+        return bool(result.rowcount == 1)
+
+    def revoke_administrator_tokens(self, user_id: uuid.UUID) -> bool:
+        result = cast(
+            "CursorResult[Any]",
+            self._session.execute(
+                update(User)
+                .where(User.id == user_id, User.role == UserRole.ADMIN)
+                .values(token_version=User.token_version + 1)
+            ),
+        )
+        return bool(result.rowcount == 1)

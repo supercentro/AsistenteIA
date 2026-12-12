@@ -5,6 +5,7 @@ Nothing here logs: callers must never log passwords, hashes, tokens or the secre
 
 import secrets
 import uuid
+from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from typing import Any
 
@@ -60,10 +61,26 @@ class PasswordService:
         return False
 
 
-def encode_access_token(user_id: uuid.UUID, settings: Settings, now: datetime | None = None) -> str:
+@dataclass(frozen=True)
+class AccessClaims:
+    """What a valid access token says: the account and the version of its tokens."""
+
+    user_id: uuid.UUID
+    token_version: int
+
+
+def encode_access_token(
+    user_id: uuid.UUID,
+    settings: Settings,
+    now: datetime | None = None,
+    token_version: int = 0,
+) -> str:
+    """Sign a token of the account. `tv` is its token version: a later logout, reset or disabling
+    changes the version on the account and so refuses this token (change `admin-security`)."""
     issued_at = now or datetime.now(UTC)
     claims = {
         "sub": str(user_id),
+        "tv": token_version,
         "iat": int(issued_at.timestamp()),
         "exp": int((issued_at + timedelta(minutes=settings.jwt_expire_minutes)).timestamp()),
         "iss": settings.jwt_issuer,
@@ -73,11 +90,19 @@ def encode_access_token(user_id: uuid.UUID, settings: Settings, now: datetime | 
 
 
 def decode_access_token(token: str, settings: Settings, now: datetime | None = None) -> uuid.UUID:
-    """Return the user id of a valid token; raise one generic `UnauthorizedError` otherwise.
+    """Return the user id of a valid token; raise one generic `UnauthorizedError` otherwise."""
+    return decode_access_claims(token, settings, now).user_id
+
+
+def decode_access_claims(
+    token: str, settings: Settings, now: datetime | None = None
+) -> AccessClaims:
+    """Return the account and token version of a valid token; one generic error otherwise.
 
     Signature, algorithm (HS256 only), issuer, audience and the presence of every required
     claim are checked by PyJWT. Expiry and issue time are checked here against `now` (no leeway)
-    so tests can control the clock.
+    so tests can control the clock. A token without `tv` (issued before change `admin-security`)
+    counts as version zero; a `tv` that is not a plain non-negative integer invalidates the token.
     """
     current = (now or datetime.now(UTC)).timestamp()
     try:
@@ -106,7 +131,10 @@ def decode_access_token(token: str, settings: Settings, now: datetime | None = N
         user_id = uuid.UUID(str(subject))
         if not isinstance(subject, str) or str(user_id) != subject:
             raise ValueError("non-canonical subject")
-        return user_id
+        version = claims.get("tv", 0)
+        if isinstance(version, bool) or not isinstance(version, int) or version < 0:
+            raise ValueError("invalid token version")
+        return AccessClaims(user_id=user_id, token_version=version)
     except (jwt.PyJWTError, ValueError, KeyError, TypeError):
         raise UnauthorizedError(
             TOKEN_ERROR_MESSAGE, headers={"WWW-Authenticate": "Bearer"}

@@ -71,9 +71,14 @@ def test_the_migration_goes_down_and_up_keeping_the_privileges(
 ) -> None:
     url = cluster.migrator_url(own_database)
     downgrade(url, "0012", names=cluster.names)
-    with api_client(cluster, own_database) as client:
-        body = {"name": "S", "email": "new.student@example.com", "password": PASSWORD}
-        assert client.post(REGISTER, json=body).status_code == 201
+    # Not through the API: the code of this release reads the columns of `0014`, which the
+    # downgrade just dropped. The application role still inserts an account by its own grants.
+    as_application(
+        cluster,
+        own_database,
+        "INSERT INTO users (name, email, password_hash) "
+        "VALUES ('S', 'new.student@example.com', 'x')",
+    )
     # Before the grants are applied again: the rebuilt column kept its own.
     with pytest.raises(ProgrammingError):
         as_application(cluster, own_database, "UPDATE users SET role = 'teacher'")

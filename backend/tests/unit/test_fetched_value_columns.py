@@ -74,4 +74,14 @@ def test_users_keep_the_default_returning_because_both_roles_read_them() -> None
 def test_the_matrix_grants_the_runtime_roles_only_what_the_user_insert_sets() -> None:
     assert MATRIX[APP]["users"].insert == frozenset({"name", "email", "password_hash"})
     assert MATRIX[CLI]["users"].insert == frozenset({"name", "email", "password_hash", "role"})
-    assert MATRIX[APP]["users"].update == frozenset(FETCHED["users"])
+    # The application role also moves the token version (logout, change `admin-security`): a
+    # counter with a server default, not a fetched value, and never the disabled state.
+    assert MATRIX[APP]["users"].update == frozenset(FETCHED["users"]) | {"token_version"}
+
+
+def test_the_security_columns_stay_out_of_the_insert() -> None:
+    columns = Base.metadata.tables["users"].c
+    assert isinstance(columns["disabled_at"].server_default, FetchedValue)
+    assert columns["token_version"].server_default is not None
+    assert not {"token_version", "disabled_at"} & MATRIX[APP]["users"].insert
+    assert not {"token_version", "disabled_at"} & MATRIX[CLI]["users"].insert

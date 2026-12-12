@@ -101,7 +101,7 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/TokenResponse' }
         '401':
-          description: Unknown email or wrong password (identical response for both; code `INVALID_CREDENTIALS`)
+          description: Unknown email, wrong password or a disabled account (identical response for all three; code `INVALID_CREDENTIALS`)
           content:
             application/json:
               schema: { $ref: '#/components/schemas/Error' }
@@ -120,6 +120,23 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/Error' }
+
+  /auth/logout:
+    post:
+      tags: [Auth]
+      summary: Revoke every token of the caller (sign out)
+      description: |
+        Acts only on the account of the token, whatever its role (change `admin-security`). The
+        account's token version moves up by one and is committed before the answer, so this token
+        and every other one issued to the account before is answered 401 on its next use, in every
+        process. A token that is missing, expired, malformed or already revoked is 401 and changes
+        nothing. A disabled account is answered 401 as well. Signing in again issues tokens of the
+        new version. There is no body and no per-token revocation.
+      responses:
+        '204': { description: Every token of the account is revoked }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '500': { $ref: '#/components/responses/InternalError' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
 
   /users/me:
     get:

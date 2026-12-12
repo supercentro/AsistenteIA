@@ -340,9 +340,18 @@ printf '%s\n' "$TEACHER_PASSWORD" | docker compose run --rm -T cli create-teache
 docker compose run --rm -e APP_ENV=development cli seed
 ```
 
-**Administrator accounts** (change `admin-role`) are created only with `create-admin`, with the same options and input rules as `create-teacher`; there is no default account and `seed` creates none. An administrator reaches only its own account and an empty start page: no subject, document or conversation. It can delete its account with `DELETE /api/v1/users/me` and its password; the downgrade of migration `0013` refuses while any exists. No command removes or resets an account: without its password (lost or compromised) the database administrator or the migrator has to run `DELETE FROM users WHERE email = '<email>' AND role = 'admin';`, which also ends its tokens.
+**Administrator accounts** (change `admin-role`) are created only with `create-admin`, with the same options and input rules as `create-teacher`; there is no default account and `seed` creates none. An administrator reaches only its own account and an empty start page: no subject, document or conversation. It can delete its account with `DELETE /api/v1/users/me` and its password; the downgrade of migration `0013` refuses while any exists. Recovery and removal need no SQL (change `admin-security`, migration `0014`). Each command takes `--email`, accepts only an account with role `admin` and gives one and the same refusal (exit 1, nothing changed) for a missing account and for an account of another role; none prints a password, a hash or a token:
 
-> **Do not create administrators in production yet.** There is no multi-factor sign-in; that risk is open and has to be evaluated first (TD-097). The rule is a procedure: no setting or code stops `create-admin` when `APP_ENV=production`.
+| Command | Effect |
+|---|---|
+| `admin-reset-password --email <email> [--password-stdin]` | new Argon2id hash (same length rule as `create-admin`) and every token refused |
+| `admin-disable --email <email>` | `disabled_at` set (reversible), every token refused, sign-in refused with the generic 401; idempotent |
+| `admin-enable --email <email>` | `disabled_at` cleared; tokens issued before the disabling stay refused |
+| `admin-revoke-sessions --email <email>` | every token refused, nothing else changes |
+
+Order for a lost or compromised administrator: `admin-disable`, investigate, `admin-reset-password`, `admin-enable`. If no administrator can be recovered, `create-admin` creates another one. Signing out (`POST /api/v1/auth/logout`, any role) revokes every token of the caller. Migration `0014` is applied by `db-migrate` like any other: a database that is not migrated refuses the new code at the first request that reads the columns, so upgrade the database first (backup and rehearsal, as for `0013`). Downgrading migration `0014` drops the version counters, so after a downgrade and a new upgrade the versions restart at zero and a token revoked before could be accepted again until it expires: rotate `JWT_SECRET` (which ends every session) if that matters in the moment. Until PR-2 of the change an administrator still signs in with the password only and receives the general token lifetime.
+
+> **Do not create administrators in production yet.** There is still no multi-factor sign-in (change `admin-security`, PR-2); that risk is open (TD-097). The rule is a procedure: no setting or code stops `create-admin` when `APP_ENV=production`.
 
 ```bash
 docker compose run --rm cli create-admin --email admin@example.com --name "Admin"

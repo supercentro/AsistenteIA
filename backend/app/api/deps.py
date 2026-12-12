@@ -12,7 +12,7 @@ from app.core.config import Settings
 from app.core.errors import ForbiddenError, NotFoundError, UnauthorizedError
 from app.core.llm_prices import parse_prices
 from app.core.rate_limit import RateLimiter
-from app.core.security import TOKEN_ERROR_MESSAGE, PasswordService, decode_access_token
+from app.core.security import TOKEN_ERROR_MESSAGE, PasswordService, decode_access_claims
 from app.models.user import User, UserRole
 from app.rag.embedder import Embedder
 from app.repositories.activity_repository import ActivityRepository
@@ -152,13 +152,18 @@ def authenticate(
     if credentials is None or credentials.scheme.lower() != "bearer":
         raise UnauthorizedError(TOKEN_ERROR_MESSAGE, headers=challenge)
     try:
-        user_id = decode_access_token(credentials.credentials, settings)
+        claims = decode_access_claims(credentials.credentials, settings)
     except UnauthorizedError:
         logger.info("token rejected")
         raise
-    user = users.get_by_id(user_id)
+    user = users.get_by_id(claims.user_id)
     if user is None:
-        logger.info("token rejected: unknown user id=%s", user_id)
+        logger.info("token rejected: unknown user id=%s", claims.user_id)
+        raise UnauthorizedError(TOKEN_ERROR_MESSAGE, headers=challenge)
+    # Revocation and disabling (change `admin-security`): the row is already loaded, so this costs
+    # no query. Same generic error as any invalid token; the log names only the account.
+    if user.disabled_at is not None or claims.token_version != user.token_version:
+        logger.info("token rejected: revoked or disabled id=%s", user.id)
         raise UnauthorizedError(TOKEN_ERROR_MESSAGE, headers=challenge)
     return user
 
