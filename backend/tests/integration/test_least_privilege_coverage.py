@@ -14,6 +14,7 @@ from types import ModuleType
 
 from app.cli import DATABASE_COMMANDS, build_parser
 from app.repositories.ingestion_job_repository import IngestionJobRepository
+from tests.integration import test_db_roles_account_security as account_security
 from tests.integration import test_db_roles_api_routes as api_scenarios
 from tests.integration.helpers import build_app
 
@@ -35,6 +36,18 @@ CLI_SCENARIOS = {
         "test_db_roles_teacher",
         "test_the_cli_role_creates_a_teacher_and_prints_no_secret",
     ),
+    **{
+        command: (
+            "test_db_roles_account_security",
+            "test_the_commands_work_end_to_end_under_the_cli_role",
+        )
+        for command in (
+            "admin-reset-password",
+            "admin-disable",
+            "admin-enable",
+            "admin-revoke-sessions",
+        )
+    },
     "seed": ("test_db_roles_teacher", "test_the_seed_follows_the_same_path_under_the_cli_role"),
     "db-bootstrap": (
         "test_db_admin_bootstrap",
@@ -112,6 +125,9 @@ def test_every_route_is_really_called_by_the_scenarios() -> None:
         ("DELETE", "/api/v1/users/me"): '"DELETE", f"{API}/users/me", json=',
     }
     for method, path in api_scenarios.SCENARIOS:
+        if path == "/api/v1/auth/logout":  # its scenario lives with the account-security ones
+            assert "client.post(LOGOUT" in inspect.getsource(account_security), (method, path)
+            continue
         if (method, path) in helpers:
             assert helpers[(method, path)] in source, (method, path)
             continue

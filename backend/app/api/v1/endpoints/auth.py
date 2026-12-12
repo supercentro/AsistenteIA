@@ -1,8 +1,9 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, status
+from fastapi import APIRouter, Depends, Response, status
 
 from app.api.deps import (
+    CurrentUser,
     DbSession,
     enforce_login_rate_limit,
     enforce_register_rate_limit,
@@ -38,3 +39,11 @@ def register(body: RegisterRequest, service: AuthServiceDep, db: DbSession) -> U
 )
 def login(body: LoginRequest, service: AuthServiceDep) -> TokenResponse:
     return service.login(body.email, body.password)
+
+
+@router.post("/logout", status_code=status.HTTP_204_NO_CONTENT)
+def logout(user: CurrentUser, service: AuthServiceDep, db: DbSession) -> Response:
+    """Revoke every token of the caller, any role. Committed before the 204 is sent."""
+    service.logout(user)
+    commit_or_rollback(db)
+    return Response(status_code=status.HTTP_204_NO_CONTENT)

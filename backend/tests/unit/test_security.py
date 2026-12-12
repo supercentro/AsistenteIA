@@ -95,7 +95,7 @@ def test_encoded_token_has_exactly_the_required_claims_and_hs256(settings: Setti
     header = jwt.get_unverified_header(token)
     claims = jwt.decode(token, options={"verify_signature": False})
     assert header["alg"] == "HS256"
-    assert set(claims) == {"sub", "iat", "exp", "iss", "aud"}
+    assert set(claims) == {"sub", "iat", "exp", "iss", "aud", "tv"}  # `tv`: change admin-security
     assert claims["sub"] == str(USER_ID)
     assert claims["exp"] - claims["iat"] == settings.jwt_expire_minutes * 60
     assert claims["iss"] == settings.jwt_issuer

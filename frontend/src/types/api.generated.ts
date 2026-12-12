@@ -148,7 +148,7 @@ export interface paths {
                         "application/json": components["schemas"]["TokenResponse"];
                     };
                 };
-                /** @description Unknown email or wrong password (identical response for both; code `INVALID_CREDENTIALS`) */
+                /** @description Unknown email, wrong password or a disabled account (identical response for all three; code `INVALID_CREDENTIALS`) */
                 401: {
                     headers: {
                         [name: string]: unknown;
@@ -178,6 +178,51 @@ export interface paths {
                         "application/json": components["schemas"]["Error"];
                     };
                 };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/auth/logout": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Revoke every token of the caller (sign out)
+         * @description Acts only on the account of the token, whatever its role (change `admin-security`). The
+         *     account's token version moves up by one and is committed before the answer, so this token
+         *     and every other one issued to the account before is answered 401 on its next use, in every
+         *     process. A token that is missing, expired, malformed or already revoked is 401 and changes
+         *     nothing. A disabled account is answered 401 as well. Signing in again issues tokens of the
+         *     new version. There is no body and no per-token revocation.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Every token of the account is revoked */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                401: components["responses"]["Unauthorized"];
+                500: components["responses"]["InternalError"];
+                503: components["responses"]["ServiceUnavailable"];
             };
         };
         delete?: never;

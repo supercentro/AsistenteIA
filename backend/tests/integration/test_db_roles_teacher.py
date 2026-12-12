@@ -192,7 +192,7 @@ def test_the_cli_role_is_limited_to_creating_and_reading_accounts(
 ) -> None:
     refused = [
         "UPDATE users SET role = 'teacher'",
-        "UPDATE users SET password_hash = 'x'",
+        "UPDATE users SET name = 'x'",  # `admin-security` (PR-1): only hash, version, disabled
         "DELETE FROM users",
         "SELECT * FROM subjects",
         "INSERT INTO subjects (name, teacher_id) VALUES ('x', gen_random_uuid())",

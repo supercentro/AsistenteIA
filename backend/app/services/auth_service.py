@@ -32,6 +32,16 @@ class AuthService:
         logger.info("user registered id=%s role=%s", created.id, created.role.value)
         return created
 
+    def logout(self, user: User) -> bool:
+        """Refuse every token of the account, this one included (the next request is a 401).
+
+        The caller commits before it answers. False when the account is already gone.
+        """
+        revoked = self._users.revoke_tokens(user.id)
+        if revoked:
+            logger.info("logout id=%s", user.id)
+        return revoked
+
     def login(self, email: str, password: str) -> TokenResponse:
         user = self._users.get_by_email(email)
         if user is None:
@@ -39,11 +49,15 @@ class AuthService:
             self._passwords.verify_dummy(password)
             logger.info("login failed")
             raise InvalidCredentialsError(INVALID_CREDENTIALS_MESSAGE)
-        if not self._passwords.verify(password, user.password_hash):
+        # A disabled account fails exactly like a wrong password, after the same verification, so
+        # neither the answer nor the time says that the account exists or is disabled.
+        if not self._passwords.verify(password, user.password_hash) or user.disabled_at is not None:
             logger.info("login failed")
             raise InvalidCredentialsError(INVALID_CREDENTIALS_MESSAGE)
         logger.info("login ok id=%s", user.id)
         return TokenResponse(
-            access_token=encode_access_token(user.id, self._settings),
+            access_token=encode_access_token(
+                user.id, self._settings, token_version=user.token_version
+            ),
             expires_in=self._settings.jwt_expire_minutes * 60,
         )

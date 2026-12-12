@@ -36,6 +36,8 @@ KNOWN_COLUMNS: Final[dict[str, frozenset[str]]] = {
             "consent_accepted_at",
             "consent_withdrawn_at",
             "consent_withdrawn_version",
+            "token_version",
+            "disabled_at",
             "created_at",
         }
     ),
@@ -157,6 +159,8 @@ MATRIX: Final[dict[str, dict[str, TableGrant]]] = {
                 "consent_accepted_at",
                 "consent_withdrawn_at",
                 "consent_withdrawn_version",
+                # Change `admin-security`: the logout moves the version, nothing else of the row.
+                "token_version",
             ),
             # E3 (change `personal-data-erasure`): the only way a user is deleted is
             # `UserRepository.delete_by_id`, by primary key, with the id of the token (guard test:
@@ -300,6 +304,9 @@ MATRIX: Final[dict[str, dict[str, TableGrant]]] = {
         "users": TableGrant(
             select=_all("users"),
             insert=_cols("name", "email", "password_hash", "role"),
+            # Change `admin-security`: the operator commands on administrators. Never the role,
+            # the email or the name.
+            update=_cols("password_hash", "token_version", "disabled_at"),
         ),
         "subjects": TableGrant(),
         "enrollments": TableGrant(),

@@ -1,12 +1,14 @@
 """Administrative commands. Run with `python -m app.cli <command>`.
 
-These commands are the only way to create teacher and administrator accounts; nothing here is
-reachable over HTTP.
+These commands are the only way to create teacher and administrator accounts and to recover,
+disable and sign out an administrator (change `admin-security`); nothing here is reachable over
+HTTP.
 Passwords are never accepted as arguments and never printed.
 """
 
 import argparse
 import getpass
+import logging
 import os
 import sys
 from collections.abc import Callable, Mapping
@@ -41,6 +43,8 @@ SEED_VARIABLES = (
 )
 SEED_ALLOWED_ENVIRONMENTS = ("development", "test")
 PASSWORD_RULE = f"must be {MIN_PASSWORD_LENGTH}-{MAX_PASSWORD_LENGTH} characters long"
+
+logger = logging.getLogger(__name__)
 
 _email_adapter: TypeAdapter[str] = TypeAdapter(Email)
 
@@ -86,6 +90,16 @@ DATABASE_HELP = {
 }
 
 
+# Operator commands on an existing administrator (change `admin-security`, PR-1): the action word
+# of the output. Only role `admin`; a teacher, a student and a missing account get one refusal.
+ADMIN_ACTIONS = {
+    "admin-reset-password": "Reset the password of",
+    "admin-disable": "Disabled",
+    "admin-enable": "Enabled",
+    "admin-revoke-sessions": "Revoked the sessions of",
+}
+NO_ADMINISTRATOR = "No administrator account matches this email; nothing was changed"
+
 # Command: the role it gives and the word its output uses. HTTP creates students only.
 ACCOUNT_COMMANDS = {
     "create-teacher": (UserRole.TEACHER, "teacher"),
@@ -108,6 +122,20 @@ def build_parser() -> argparse.ArgumentParser:
             action="store_true",
             help="read the password from the first line of standard input instead of prompting",
         )
+
+    for command in ADMIN_ACTIONS:
+        manage = commands.add_parser(
+            command,
+            help="administrator account: " + command[6:].replace("-", " "),
+            allow_abbrev=False,
+        )
+        manage.add_argument("--email", required=True)
+        if command == "admin-reset-password":
+            manage.add_argument(
+                "--password-stdin",
+                action="store_true",
+                help="read the new password from the first line of standard input",
+            )
 
     usage = commands.add_parser(
         "llm-usage-report", help="model consumption and estimated cost", allow_abbrev=False
@@ -177,6 +205,43 @@ def _create_account(
         raise CliError("An account with this email already exists; nothing was changed") from None
     session.commit()
     out(f"Created {label} id={user.id} email={user.email}")
+
+
+def _manage_administrator(
+    args: argparse.Namespace,
+    session: Session,
+    passwords: PasswordService,
+    stdin: TextIO,
+    prompt_password: Callable[[str], str],
+    out: Callable[[str], None],
+) -> None:
+    """Reset, disable, enable or sign out one administrator. Nothing is printed but its id."""
+    email = _valid_email(args.email, "--email")
+    service = UserAdminService(UserRepository(session), passwords)
+    administrator = service.find_administrator(email)
+    if administrator is None:
+        raise CliError(NO_ADMINISTRATOR)
+    if args.command == "admin-reset-password":
+        if args.password_stdin:
+            password = stdin.readline().rstrip("\r\n")
+        else:
+            password = prompt_password("New password: ")
+            if prompt_password("Repeat password: ") != password:
+                raise CliError("The passwords do not match")
+        _valid_password(password, "The password")
+        changed = service.reset_password(administrator, password)
+    elif args.command == "admin-disable":
+        changed = service.disable(administrator)
+    elif args.command == "admin-enable":
+        changed = service.enable(administrator)
+    else:
+        changed = service.revoke_sessions(administrator)
+    if not changed:
+        raise CliError(NO_ADMINISTRATOR)  # deleted meanwhile
+    session.commit()
+    # Only the command and the identifier; never the email, the password or a hash.
+    logger.info("operator command=%s id=%s", args.command, administrator.id)
+    out(f"{ADMIN_ACTIONS[args.command]} administrator id={administrator.id}")
 
 
 def _seed(
@@ -293,6 +358,8 @@ def run(
     try:
         if args.command in ACCOUNT_COMMANDS:
             _create_account(args, session, passwords, stdin, prompt_password, out)
+        elif args.command in ADMIN_ACTIONS:
+            _manage_administrator(args, session, passwords, stdin, prompt_password, out)
         elif args.command == "llm-usage-report":
             return _usage_report(args, settings, session, out)
         elif args.command == "llm-usage-purge":
