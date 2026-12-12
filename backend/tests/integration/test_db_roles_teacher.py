@@ -49,6 +49,7 @@ def run_cli(
     argv: list[str],
     stdin: str = "",
     env: dict[str, str] | None = None,
+    mfa_master_key: str | None = None,
 ) -> tuple[int, str, str]:
     url = cluster.role_url("cli", database)
     engine = create_db_engine(url)
@@ -57,7 +58,9 @@ def run_cli(
     try:
         code = run(
             argv,
-            settings=CliSettings(cli_database_url=url, app_env="test"),
+            settings=CliSettings(
+                cli_database_url=url, app_env="test", mfa_master_key=mfa_master_key
+            ),
             session_factory=create_session_factory(engine),
             passwords=FAST_PASSWORDS,
             env=env or {},

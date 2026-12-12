@@ -39,6 +39,7 @@ ROUTES: dict[tuple[str, str], frozenset[UserRole]] = {
     ("GET", "/health"): PUBLIC,
     ("POST", "/auth/register"): PUBLIC,
     ("POST", "/auth/login"): PUBLIC,
+    ("POST", "/auth/mfa/verify"): PUBLIC,
     ("POST", "/auth/logout"): OWN_ACCOUNT,
     ("GET", "/users/me"): OWN_ACCOUNT,
     ("POST", "/users/me/consent"): OWN_ACCOUNT,
@@ -131,6 +132,7 @@ def test_every_route_declares_the_roles_it_admits(clean_db: str) -> None:
         ("GET", "/health"),
         ("POST", "/auth/register"),
         ("POST", "/auth/login"),
+        ("POST", "/auth/mfa/verify"),
     }
     # The document above lists the declared routes; none may be hidden from it.
     assert all(route.include_in_schema for route in mounted)

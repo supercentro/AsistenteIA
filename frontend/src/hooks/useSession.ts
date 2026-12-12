@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react'
 import { endSession, getSnapshot, subscribe } from '../lib/session'
+import { authService } from '../services/authService'
 import type { User } from '../types/api'
 
 export type SessionStatus = 'anonymous' | 'loading-profile' | 'authenticated'
@@ -24,6 +25,13 @@ export function useSession(): SessionView {
   return view
 }
 
-export function signOut(): void {
-  endSession('signed-out')
+/** Revokes the token in the backend first, then clears the session whatever that call answered. */
+export async function signOut(): Promise<void> {
+  try {
+    await authService.logout()
+  } catch {
+    // Unreachable backend or no valid token: the session still ends here.
+  } finally {
+    endSession('signed-out')
+  }
 }

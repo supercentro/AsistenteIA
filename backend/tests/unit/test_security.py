@@ -11,13 +11,18 @@ from app.core.config import Settings
 from app.core.errors import UnauthorizedError
 from app.core.security import (
     PasswordService,
-    decode_access_token,
+    decode_access_claims,
     encode_access_token,
 )
 from tests.constants import TEST_JWT_SECRET
 
 NOW = datetime(2026, 10, 27, 12, 0, tzinfo=UTC)
 USER_ID = uuid.UUID("11111111-2222-3333-4444-555555555555")
+
+
+def decode_access_token(token: str, settings: Settings, now: datetime | None = None) -> uuid.UUID:
+    """The account of a valid token (application code reads the claims, never only the id)."""
+    return decode_access_claims(token, settings, now).user_id
 
 
 @pytest.fixture

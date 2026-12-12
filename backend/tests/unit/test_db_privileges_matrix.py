@@ -58,13 +58,27 @@ def test_the_decided_least_privilege_properties() -> None:
             "consent_withdrawn_at",
             "consent_withdrawn_version",
             "token_version",  # change `admin-security`, PR-1: logout
+            "mfa_last_step",  # PR-2: replay, failure count and lock of the second factor
+            "mfa_failed_count",
+            "mfa_locked_until",
         }
     )
     assert "role" not in MATRIX[APP]["users"].update
-    assert not {"disabled_at", "password_hash", "email"} & MATRIX[APP]["users"].update
-    assert MATRIX[CLI]["users"].update == frozenset(
-        {"password_hash", "token_version", "disabled_at"}
+    assert (
+        not {"disabled_at", "password_hash", "email", "mfa_generation"}
+        & MATRIX[APP]["users"].update
     )
+    assert MATRIX[CLI]["users"].update == frozenset(
+        {
+            "password_hash",
+            "token_version",
+            "disabled_at",
+            "mfa_generation",
+            "mfa_failed_count",
+            "mfa_locked_until",
+        }
+    )
+    assert "mfa_last_step" not in MATRIX[CLI]["users"].update
     assert not MATRIX[WORKER]["users"].select
     assert MATRIX[APP]["subjects"].lock_carrier == "description"
     assert not any(g.delete for g in MATRIX[WORKER].values())

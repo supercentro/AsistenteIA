@@ -165,6 +165,11 @@ def authenticate(
     if user.disabled_at is not None or claims.token_version != user.token_version:
         logger.info("token rejected: revoked or disabled id=%s", user.id)
         raise UnauthorizedError(TOKEN_ERROR_MESSAGE, headers=challenge)
+    # PR-2: an administrator is admitted only with a token that went through the second factor, so
+    # a token issued before it existed (no `amr`) does not survive the deployment.
+    if user.role is UserRole.ADMIN and "otp" not in claims.methods:
+        logger.info("token rejected: no second factor id=%s", user.id)
+        raise UnauthorizedError(TOKEN_ERROR_MESSAGE, headers=challenge)
     return user
 
 

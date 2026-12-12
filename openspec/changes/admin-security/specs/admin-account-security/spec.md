@@ -76,7 +76,7 @@ The second factor SHALL be provisioned and reset only by the administrative comm
 - **THEN** none exists in the API contract and the application database role cannot write the columns that define it
 
 ### Requirement: An administrator can be recovered, disabled and signed out by the operator
-The operator SHALL be able, with administrative commands and without SQL, to reset the password of an administrator, disable it, enable it again and revoke all its tokens. Each command SHALL accept only role `admin` and leave every other account unchanged. Password reset, factor reset and disabling SHALL revoke the account's tokens.
+The operator SHALL be able, with administrative commands and without SQL, to reset the password of an administrator, disable it, enable it again and revoke all its tokens. Each command SHALL accept only role `admin` and leave every other account unchanged. Password reset, factor reset and disabling SHALL revoke the account's tokens. Revoking the tokens of an administrator SHALL also clear any lock of its second factor.
 
 #### Scenario: Password reset
 - **WHEN** the operator resets the password of an administrator with a valid new password
@@ -89,6 +89,10 @@ The operator SHALL be able, with administrative commands and without SQL, to res
 #### Scenario: Enable
 - **WHEN** the operator enables a disabled administrator
 - **THEN** the administrator can sign in again with both factors, and tokens issued before the disabling stay refused
+
+#### Scenario: Revoking sessions clears the factor lock
+- **WHEN** the operator revokes the tokens of an administrator whose second factor is locked after repeated failures
+- **THEN** the failure counter and the lock are cleared, every earlier token is refused, and the administrator can verify a code again
 
 #### Scenario: No secret is printed
 - **WHEN** any of the commands succeeds or fails

@@ -40,7 +40,7 @@ export function AppShell() {
                 {strings.nav.signedInAs(user.name)}
               </span>
             ) : null}
-            <Button variant="secondary" onClick={signOut}>
+            <Button variant="secondary" onClick={() => void signOut()}>
               {strings.nav.signOut}
             </Button>
           </div>

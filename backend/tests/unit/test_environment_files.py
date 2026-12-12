@@ -68,7 +68,7 @@ def test_the_api_example_receives_no_database_administration_or_test_variable() 
         "POSTGRES_",
         "TEST_",
         "MIGRATION_",
-        "ADMIN_",
+        "ADMIN_DATABASE",  # `ADMIN_JWT_EXPIRE_MINUTES` is an API setting (change `admin-security`)
         "DB_MIGRATOR",
         "DB_CLI",
         "CLI_",
@@ -93,6 +93,8 @@ CLI_USAGE_SETTINGS = {
     "LLM_USAGE_DAILY_ATTEMPTS_LIMIT",
     "LLM_USAGE_MONTHLY_COST_LIMIT_USD",
     "LLM_USAGE_PRICES",
+    # Change `admin-security`, PR-2: only `admin-mfa-enroll` reads it; documented but inactive.
+    "MFA_MASTER_KEY",
 }
 
 

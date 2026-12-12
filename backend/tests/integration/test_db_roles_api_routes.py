@@ -48,18 +48,23 @@ CURRENT = "2026-10-v1"
 MARKDOWN = b"# Limits\n\nA limit describes the value a function approaches near a point."
 TEXT = b"Derivatives measure the rate of change of a function over time."
 
-# Change `admin-security`: the sign-out scenario lives with the other account-security ones.
-from tests.integration.test_db_roles_account_security import (  # noqa: E402
-    test_the_application_role_signs_out_with_its_one_column as logout_revokes_under_the_app_role,
-)
+# Change `admin-security`: the sign-out and second-factor scenarios live with the other
+# account-security ones; `SCENARIOS` looks them up here by name.
+from tests.integration import test_db_roles_account_security as account_security  # noqa: E402
 
-__all__ = ["logout_revokes_under_the_app_role"]  # looked up by name through `SCENARIOS`
+logout_revokes_under_the_app_role = (
+    account_security.test_the_application_role_signs_out_with_its_one_column
+)
+verify_runs_under_the_app_role = (
+    account_security.test_an_administrator_signs_in_in_two_steps_under_the_restricted_roles
+)
 
 SCENARIOS = {
     ("GET", f"{API}/health"): "test_registration_login_profile_and_consent_are_persisted",
     ("POST", f"{API}/auth/register"): "test_registration_login_profile_and_consent_are_persisted",
     ("POST", f"{API}/auth/login"): "test_registration_login_profile_and_consent_are_persisted",
     ("POST", f"{API}/auth/logout"): "logout_revokes_under_the_app_role",
+    ("POST", f"{API}/auth/mfa/verify"): "verify_runs_under_the_app_role",
     ("GET", f"{API}/users/me"): "test_registration_login_profile_and_consent_are_persisted",
     (
         "POST",

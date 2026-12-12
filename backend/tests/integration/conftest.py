@@ -1,5 +1,6 @@
 from collections.abc import Iterator
 from pathlib import Path
+from typing import Any
 
 import pytest
 from alembic import command
@@ -78,7 +79,7 @@ def client(clean_db: str) -> Iterator[TestClient]:
 
 @pytest.fixture
 def make_user(clean_db: str) -> MakeUser:
-    def _make(email: str, role: UserRole = UserRole.STUDENT, **kwargs: str) -> TestUser:
+    def _make(email: str, role: UserRole = UserRole.STUDENT, **kwargs: Any) -> TestUser:
         return insert_user(clean_db, email, role, **kwargs)
 
     return _make

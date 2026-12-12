@@ -38,6 +38,10 @@ KNOWN_COLUMNS: Final[dict[str, frozenset[str]]] = {
             "consent_withdrawn_version",
             "token_version",
             "disabled_at",
+            "mfa_generation",
+            "mfa_last_step",
+            "mfa_failed_count",
+            "mfa_locked_until",
             "created_at",
         }
     ),
@@ -161,6 +165,10 @@ MATRIX: Final[dict[str, dict[str, TableGrant]]] = {
                 "consent_withdrawn_version",
                 # Change `admin-security`: the logout moves the version, nothing else of the row.
                 "token_version",
+                # PR-2: replay and brute-force state of the second factor, never the generation.
+                "mfa_last_step",
+                "mfa_failed_count",
+                "mfa_locked_until",
             ),
             # E3 (change `personal-data-erasure`): the only way a user is deleted is
             # `UserRepository.delete_by_id`, by primary key, with the id of the token (guard test:
@@ -306,7 +314,15 @@ MATRIX: Final[dict[str, dict[str, TableGrant]]] = {
             insert=_cols("name", "email", "password_hash", "role"),
             # Change `admin-security`: the operator commands on administrators. Never the role,
             # the email or the name.
-            update=_cols("password_hash", "token_version", "disabled_at"),
+            update=_cols(
+                "password_hash",
+                "token_version",
+                "disabled_at",
+                # PR-2: enrol and reset the factor, clear its lock; never the last accepted step.
+                "mfa_generation",
+                "mfa_failed_count",
+                "mfa_locked_until",
+            ),
         ),
         "subjects": TableGrant(),
         "enrollments": TableGrant(),

@@ -112,7 +112,16 @@ export const strings = {
       haveAccount: 'Iniciar sesión',
       privacyLink: 'Política de privacidad',
     },
+    mfa: {
+      title: 'Verificación en dos pasos',
+      intro: 'Ingrese el código de seis dígitos que muestra su aplicación de autenticación.',
+      code: 'Código de verificación',
+      submit: 'Verificar',
+      submitting: 'Verificando…',
+      back: 'Volver',
+    },
     notices: {
+      mfaExpired: 'La verificación venció. Ingrese de nuevo su correo y contraseña.',
       registered: 'La cuenta se creó correctamente. Ya se puede iniciar sesión.',
       expired: 'La sesión expiró. Es necesario iniciar sesión de nuevo.',
       unauthorized: 'La sesión ya no es válida. Es necesario iniciar sesión de nuevo.',
@@ -124,6 +133,7 @@ export const strings = {
       invalidCredentials: 'Correo o contraseña incorrectos.',
       emailTaken: 'Ya existe una cuenta con ese correo electrónico.',
       loginIncomplete: 'No se pudo completar el inicio de sesión. Inténtelo de nuevo.',
+      invalidCode: 'El código es incorrecto o venció.',
     },
     validation: {
       required: 'Este campo es obligatorio.',
@@ -134,6 +144,7 @@ export const strings = {
       passwordTooShort: 'La contraseña debe tener al menos 10 caracteres.',
       passwordTooLong: 'La contraseña no puede superar los 128 caracteres.',
       formInvalid: 'Revise los campos marcados.',
+      codeFormat: 'Ingrese los seis dígitos del código.',
     },
   },
   privacy: {

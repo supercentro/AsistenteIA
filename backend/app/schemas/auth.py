@@ -1,3 +1,5 @@
+from typing import Literal
+
 from pydantic import BaseModel, Field
 
 from app.schemas.validators import (
@@ -44,3 +46,17 @@ class TokenResponse(BaseModel):
     access_token: str
     token_type: str = "bearer"  # noqa: S105 - OAuth2 token type, not a secret
     expires_in: int
+
+
+class MfaChallengeResponse(BaseModel):
+    """An administrator's login answer: the password was verified; this is not a session."""
+
+    mfa_required: Literal[True] = True
+    challenge: str
+    expires_in: int
+
+
+class MfaVerifyRequest(BaseModel):
+    challenge: str = Field(min_length=1, max_length=2048)
+    # Well-formedness (six digits) is checked in the service, so a malformed code is the same 401.
+    code: str = Field(min_length=1, max_length=32)

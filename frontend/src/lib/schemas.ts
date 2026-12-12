@@ -31,6 +31,14 @@ export const loginSchema = z.object({
     .max(MAX_PASSWORD_LENGTH, validation.passwordTooLong),
 })
 
+export const mfaCodeSchema = z.object({
+  // Whitespace is dropped first so a code pasted as "123 456" is accepted.
+  code: z
+    .string()
+    .transform((value) => value.replace(/\s/g, ''))
+    .pipe(z.string().regex(/^\d{6}$/, validation.codeFormat)),
+})
+
 export const registerSchema = z.object({
   name: z.string().trim().min(1, validation.required).max(MAX_NAME_LENGTH, validation.nameTooLong),
   email,
@@ -74,6 +82,7 @@ export const questionSchema = z.object({
 })
 
 export type LoginValues = z.infer<typeof loginSchema>
+export type MfaCodeValues = z.infer<typeof mfaCodeSchema>
 export type RegisterValues = z.infer<typeof registerSchema>
 export type SubjectValues = z.infer<typeof subjectSchema>
 export type EnrollmentValues = z.infer<typeof enrollmentSchema>

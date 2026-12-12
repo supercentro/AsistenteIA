@@ -117,7 +117,14 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Obtain an access token */
+        /**
+         * Obtain an access token (teacher, student) or a challenge (administrator)
+         * @description A teacher or a student receives the access token. An administrator never receives one from
+         *     this operation (change `admin-security`): once the password is verified it receives a
+         *     challenge, valid for `MFA_CHALLENGE_EXPIRE_SECONDS`, to send with a one-time code to
+         *     `POST /auth/mfa/verify`. An administrator without an enrolled factor, or when the server has
+         *     no `MFA_MASTER_KEY`, gets the same 401 as a wrong password.
+         */
         post: {
             parameters: {
                 query?: never;
@@ -139,16 +146,16 @@ export interface paths {
                 };
             };
             responses: {
-                /** @description Authenticated */
+                /** @description Authenticated (token), or password verified for an administrator (challenge) */
                 200: {
                     headers: {
                         [name: string]: unknown;
                     };
                     content: {
-                        "application/json": components["schemas"]["TokenResponse"];
+                        "application/json": components["schemas"]["TokenResponse"] | components["schemas"]["MfaChallengeResponse"];
                     };
                 };
-                /** @description Unknown email, wrong password or a disabled account (identical response for all three; code `INVALID_CREDENTIALS`) */
+                /** @description Unknown email, wrong password, a disabled account or an administrator that cannot complete the second factor (identical response for all; code `INVALID_CREDENTIALS`) */
                 401: {
                     headers: {
                         [name: string]: unknown;
@@ -178,6 +185,84 @@ export interface paths {
                         "application/json": components["schemas"]["Error"];
                     };
                 };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/auth/mfa/verify": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Second step of an administrator's sign-in
+         * @description Exchanges the challenge of `POST /auth/login` and the current six-digit code of the
+         *     authenticator for the access token (change `admin-security`). The token has the lifetime
+         *     `ADMIN_JWT_EXPIRE_MINUTES` (default 15) and carries `amr` with `otp`; an administrator token
+         *     without it is refused everywhere. Every failure is the same 401 as a failed login: wrong,
+         *     reused or malformed code, expired or invalid challenge (an access token is not one), account
+         *     disabled, revoked, not enrolled or locked. Failed codes are counted per account in the
+         *     database; after `MFA_MAX_FAILURES` consecutive failures the account is refused for
+         *     `MFA_LOCK_MINUTES`, even with a correct code. A code is accepted once. No operation of this
+         *     API creates, shows, changes or removes a factor: that is done by the operator commands.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        challenge: string;
+                        /** @description Six digits; anything else is the generic 401 */
+                        code: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Both factors verified */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["TokenResponse"];
+                    };
+                };
+                /** @description Refused (identical response for every reason; code `INVALID_CREDENTIALS`) */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                422: components["responses"]["ValidationError"];
+                /** @description Too many attempts from this client address (code `RATE_LIMITED`); shares the limit of login */
+                429: {
+                    headers: {
+                        /** @description Seconds until another attempt is allowed */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                500: components["responses"]["InternalError"];
+                503: components["responses"]["ServiceUnavailable"];
             };
         };
         delete?: never;
@@ -1893,6 +1978,14 @@ export interface components {
             /** @example bearer */
             token_type: string;
             /** @description Seconds */
+            expires_in: number;
+        };
+        /** @description Password verified for an administrator; not a session. Only POST /auth/mfa/verify accepts it. */
+        MfaChallengeResponse: {
+            /** @enum {boolean} */
+            mfa_required: true;
+            challenge: string;
+            /** @description Seconds the challenge is valid */
             expires_in: number;
         };
         User: {

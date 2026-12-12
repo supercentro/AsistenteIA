@@ -23,7 +23,7 @@ from app.core.config import CliSettings, ConfigurationError, load_cli_settings
 from app.core.database import create_db_engine, create_session_factory
 from app.core.errors import ConflictError
 from app.core.security import PasswordService
-from app.models.user import UserRole
+from app.models.user import User, UserRole
 from app.repositories.llm_usage_repository import LLMUsageRepository
 from app.repositories.user_repository import UserRepository
 from app.schemas.auth import (
@@ -97,6 +97,9 @@ ADMIN_ACTIONS = {
     "admin-disable": "Disabled",
     "admin-enable": "Enabled",
     "admin-revoke-sessions": "Revoked the sessions of",
+    # PR-2: the second factor. Enrolment is the only place a secret is ever shown.
+    "admin-mfa-enroll": "Enrolled the second factor of",
+    "admin-mfa-reset": "Reset the second factor of",
 }
 NO_ADMINISTRATOR = "No administrator account matches this email; nothing was changed"
 
@@ -207,6 +210,27 @@ def _create_account(
     out(f"Created {label} id={user.id} email={user.email}")
 
 
+def _enroll_factor(
+    service: UserAdminService,
+    administrator: User,
+    settings: CliSettings,
+    session: Session,
+    out: Callable[[str], None],
+) -> None:
+    key = settings.mfa_master_key
+    if key is None:
+        raise CliError("MFA_MASTER_KEY is not set for this command; nothing was changed")
+    provisioned = service.enroll_factor(administrator, key.get_secret_value().encode("utf-8"))
+    if provisioned is None:
+        raise CliError("This administrator already has a second factor; reset it first")
+    session.commit()  # what is shown below is what is stored
+    uri, secret = provisioned
+    logger.info("operator command=admin-mfa-enroll id=%s", administrator.id)
+    out(f"Enrolled the second factor of administrator id={administrator.id}")
+    out(f"Provisioning URI (shown once): {uri}")
+    out(f"Secret, Base32 (shown once): {secret}")
+
+
 def _manage_administrator(
     args: argparse.Namespace,
     session: Session,
@@ -214,8 +238,10 @@ def _manage_administrator(
     stdin: TextIO,
     prompt_password: Callable[[str], str],
     out: Callable[[str], None],
+    settings: CliSettings,
 ) -> None:
-    """Reset, disable, enable or sign out one administrator. Nothing is printed but its id."""
+    """Reset, disable, enable or sign out one administrator. Nothing is printed but its id, except
+    that `admin-mfa-enroll` shows the provisioning data of the factor, once."""
     email = _valid_email(args.email, "--email")
     service = UserAdminService(UserRepository(session), passwords)
     administrator = service.find_administrator(email)
@@ -234,6 +260,11 @@ def _manage_administrator(
         changed = service.disable(administrator)
     elif args.command == "admin-enable":
         changed = service.enable(administrator)
+    elif args.command == "admin-mfa-enroll":
+        _enroll_factor(service, administrator, settings, session, out)
+        return
+    elif args.command == "admin-mfa-reset":
+        changed = service.reset_factor(administrator)
     else:
         changed = service.revoke_sessions(administrator)
     if not changed:
@@ -359,7 +390,7 @@ def run(
         if args.command in ACCOUNT_COMMANDS:
             _create_account(args, session, passwords, stdin, prompt_password, out)
         elif args.command in ADMIN_ACTIONS:
-            _manage_administrator(args, session, passwords, stdin, prompt_password, out)
+            _manage_administrator(args, session, passwords, stdin, prompt_password, out, settings)
         elif args.command == "llm-usage-report":
             return _usage_report(args, settings, session, out)
         elif args.command == "llm-usage-purge":

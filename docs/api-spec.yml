@@ -82,7 +82,13 @@ paths:
   /auth/login:
     post:
       tags: [Auth]
-      summary: Obtain an access token
+      summary: Obtain an access token (teacher, student) or a challenge (administrator)
+      description: |
+        A teacher or a student receives the access token. An administrator never receives one from
+        this operation (change `admin-security`): once the password is verified it receives a
+        challenge, valid for `MFA_CHALLENGE_EXPIRE_SECONDS`, to send with a one-time code to
+        `POST /auth/mfa/verify`. An administrator without an enrolled factor, or when the server has
+        no `MFA_MASTER_KEY`, gets the same 401 as a wrong password.
       security: []
       requestBody:
         required: true
@@ -96,12 +102,15 @@ paths:
                 password: { type: string, format: password, minLength: 1, maxLength: 128 }
       responses:
         '200':
-          description: Authenticated
+          description: Authenticated (token), or password verified for an administrator (challenge)
           content:
             application/json:
-              schema: { $ref: '#/components/schemas/TokenResponse' }
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/TokenResponse'
+                  - $ref: '#/components/schemas/MfaChallengeResponse'
         '401':
-          description: Unknown email, wrong password or a disabled account (identical response for all three; code `INVALID_CREDENTIALS`)
+          description: Unknown email, wrong password, a disabled account or an administrator that cannot complete the second factor (identical response for all; code `INVALID_CREDENTIALS`)
           content:
             application/json:
               schema: { $ref: '#/components/schemas/Error' }
@@ -120,6 +129,55 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/Error' }
+
+  /auth/mfa/verify:
+    post:
+      tags: [Auth]
+      summary: Second step of an administrator's sign-in
+      description: |
+        Exchanges the challenge of `POST /auth/login` and the current six-digit code of the
+        authenticator for the access token (change `admin-security`). The token has the lifetime
+        `ADMIN_JWT_EXPIRE_MINUTES` (default 15) and carries `amr` with `otp`; an administrator token
+        without it is refused everywhere. Every failure is the same 401 as a failed login: wrong,
+        reused or malformed code, expired or invalid challenge (an access token is not one), account
+        disabled, revoked, not enrolled or locked. Failed codes are counted per account in the
+        database; after `MFA_MAX_FAILURES` consecutive failures the account is refused for
+        `MFA_LOCK_MINUTES`, even with a correct code. A code is accepted once. No operation of this
+        API creates, shows, changes or removes a factor: that is done by the operator commands.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [challenge, code]
+              properties:
+                challenge: { type: string, minLength: 1, maxLength: 2048 }
+                code: { type: string, minLength: 1, maxLength: 32, description: Six digits; anything else is the generic 401 }
+      responses:
+        '200':
+          description: Both factors verified
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TokenResponse' }
+        '401':
+          description: Refused (identical response for every reason; code `INVALID_CREDENTIALS`)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '422': { $ref: '#/components/responses/ValidationError' }
+        '429':
+          description: Too many attempts from this client address (code `RATE_LIMITED`); shares the limit of login
+          headers:
+            Retry-After:
+              description: Seconds until another attempt is allowed
+              schema: { type: integer }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '500': { $ref: '#/components/responses/InternalError' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
 
   /auth/logout:
     post:
@@ -1149,6 +1207,14 @@ components:
         access_token: { type: string }
         token_type: { type: string, example: bearer }
         expires_in: { type: integer, description: Seconds }
+    MfaChallengeResponse:
+      type: object
+      description: Password verified for an administrator; not a session. Only POST /auth/mfa/verify accepts it.
+      required: [mfa_required, challenge, expires_in]
+      properties:
+        mfa_required: { type: boolean, enum: [true] }
+        challenge: { type: string }
+        expires_in: { type: integer, description: Seconds the challenge is valid }
     User:
       type: object
       required: [id, name, email, role, consent_version, consent_accepted_at, consent_withdrawn_at]
