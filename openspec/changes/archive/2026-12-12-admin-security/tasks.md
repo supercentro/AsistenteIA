@@ -67,5 +67,5 @@
 ## 8. Closure
 
 - [x] 8.1 `docs/technical-debt.md`: close or narrow TD-097 with a link to this change; register the residual risks listed in `design.md`; `docs/lessons-learned.md` for review findings
-- [ ] 8.2 With the owner's approval: sync the delta specs and archive (`/opsx:sync`, `/opsx:archive`); `prompts.md` only with explicit approval
+- [x] 8.2 With the owner's approval: sync the delta specs and archive (`/opsx:sync`, `/opsx:archive`); `prompts.md` only with explicit approval
 - [ ] 8.3 Separate, owner-authorised procedure (not part of this change): controlled upgrade of the local stack to `0014` with backup and rehearsal; no real administrator is enabled in production until TD-097 is closed and the deployment is authorised
