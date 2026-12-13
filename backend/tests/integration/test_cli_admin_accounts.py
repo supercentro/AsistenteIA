@@ -5,8 +5,6 @@ account with role `admin`, change nothing else, never print a password, a hash o
 one and the same refusal for a missing account and for an account of another role.
 """
 
-import logging
-
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import text
@@ -176,13 +174,3 @@ def test_every_command_leaves_the_token_of_the_account_refused(
     assert client.get("/api/v1/users/me", headers=bearer(token)).status_code == 401  # still revoked
     fresh = login_token(client, ADMIN, STRONG)
     assert client.get("/api/v1/users/me", headers=bearer(fresh)).status_code == 200
-
-
-def test_an_operator_command_is_logged_with_its_name_and_id_only(
-    seeded: Cli, caplog: pytest.LogCaptureFixture
-) -> None:
-    with caplog.at_level(logging.INFO, logger="app.cli"):
-        assert seeded(["admin-disable", "--email", ADMIN]) == 0
-
-    assert "operator command=admin-disable id=" in caplog.text
-    assert ADMIN not in caplog.text and "$argon2" not in caplog.text

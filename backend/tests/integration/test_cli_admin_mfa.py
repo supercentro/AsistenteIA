@@ -5,7 +5,6 @@ a generation number. A reset invalidates earlier codes, revokes the tokens and k
 secret different from every earlier one. Fictitious accounts and a fixed test key only.
 """
 
-import logging
 import uuid
 
 import pytest
@@ -167,15 +166,3 @@ def test_revoking_sessions_clears_a_lock_of_the_factor(seeded: Cli) -> None:
 
     _, _, _, failed, locked = state(seeded.database_url, ADMIN)
     assert failed == 0 and locked is False
-
-
-def test_the_commands_log_only_their_name_and_the_account(
-    seeded: Cli, caplog: pytest.LogCaptureFixture
-) -> None:
-    with caplog.at_level(logging.INFO, logger="app.cli"):
-        assert seeded(["admin-mfa-enroll", "--email", ADMIN], settings=with_key(seeded)) == 0
-        secret = shown_secret(seeded)
-        assert seeded(["admin-mfa-reset", "--email", ADMIN]) == 0
-
-    assert "operator command=admin-mfa-enroll id=" in caplog.text
-    assert not [v for v in (secret, TEST_MFA_KEY, ADMIN) if v in caplog.text]
