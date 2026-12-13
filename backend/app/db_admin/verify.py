@@ -16,6 +16,7 @@ from sqlalchemy.exc import ArgumentError
 
 from app.db_admin.connection import check_identity, connect, tls_parameters
 from app.db_admin.errors import DbAdminError
+from app.db_admin.guards import FUNCTIONS, SEARCH_PATH, TRIGGERS
 from app.db_admin.names import (
     CONNECTION_LIMITS,
     DEFAULT_NAMES,
@@ -396,7 +397,8 @@ def _foreign_object_checks(conn: "psycopg.Connection[Any]") -> list[Finding]:
         + not_extension.format(oid="p.oid")
         + " ORDER BY 1",
     ):
-        findings.append(Finding("foreign-objects", f"function {signature} in schema public"))
+        if signature not in {f"{function.name}()" for function in FUNCTIONS}:
+            findings.append(Finding("foreign-objects", f"function {signature} in schema public"))
     for (name,) in _rows(
         conn,
         "SELECT o.oprname || '(' || o.oprleft::pg_catalog.regtype::text || ', ' || "
@@ -414,12 +416,71 @@ def _foreign_object_checks(conn: "psycopg.Connection[Any]") -> list[Finding]:
         findings.append(
             Finding("foreign-objects", f"relation {name} of kind {kind} in schema public")
         )
-    for (name,) in _rows(
+    for name, table in _rows(
         conn,
-        "SELECT tgname FROM pg_catalog.pg_trigger t JOIN pg_catalog.pg_class c ON c.oid = t.tgrelid "  # noqa: E501
+        "SELECT r.rulename, c.relname FROM pg_catalog.pg_rewrite r "
+        "JOIN pg_catalog.pg_class c ON c.oid = r.ev_class "
+        "WHERE c.relnamespace = 'public'::pg_catalog.regnamespace AND c.relkind = 'r'",
+    ):
+        findings.append(Finding("foreign-objects", f"rule {name} on table {table}"))
+    for name, table in _rows(
+        conn,
+        "SELECT t.tgname, c.relname FROM pg_catalog.pg_trigger t "
+        "JOIN pg_catalog.pg_class c ON c.oid = t.tgrelid "
         "WHERE NOT t.tgisinternal AND c.relnamespace = 'public'::pg_catalog.regnamespace",
     ):
-        findings.append(Finding("foreign-objects", f"trigger {name} on a table of schema public"))
+        if (name, table) not in {(trigger.name, trigger.table) for trigger in TRIGGERS}:
+            findings.append(
+                Finding("foreign-objects", f"trigger {name} on a table of schema public")
+            )
+    return findings
+
+
+def _guard_checks(conn: "psycopg.Connection[Any]", names: RoleNames) -> list[Finding]:
+    """The guard and audit objects of the CLI role are exactly as `guards.py` declares them."""
+    findings: list[Finding] = []
+    functions = {
+        str(row[0]): row[1:]
+        for row in _rows(
+            conn,
+            "SELECT p.proname, p.prosrc, p.prosecdef, p.proconfig, r.rolname, l.lanname, "
+            "EXISTS (SELECT 1 FROM pg_catalog.aclexplode(coalesce(p.proacl, "
+            "pg_catalog.acldefault('f', p.proowner))) a WHERE a.grantee <> p.proowner) "
+            "FROM pg_catalog.pg_proc p JOIN pg_catalog.pg_roles r ON r.oid = p.proowner "
+            "JOIN pg_catalog.pg_language l ON l.oid = p.prolang "
+            "WHERE p.pronamespace = 'public'::pg_catalog.regnamespace AND p.pronargs = 0",
+        )
+    }
+    for function in FUNCTIONS:
+        live = functions.get(function.name)
+        if live is None:
+            findings.append(Finding("guards", f"function {function.name} is missing"))
+            continue
+        body, definer, config, owner, language, granted = live
+        for wrong, what in (
+            (body != function.body or language != "plpgsql", "body"),
+            (definer != function.security_definer, "security mode"),
+            (list(config or []) != [f"search_path={SEARCH_PATH}"], "search path"),
+            (owner != names.migrator, "owner"),
+            (granted, "execute privilege"),
+        ):
+            if wrong:
+                findings.append(Finding("guards", f"function {function.name}: {what} differs"))
+    triggers = {
+        (str(name), str(table)): (str(enabled), str(definition))
+        for name, table, enabled, definition in _rows(
+            conn,
+            "SELECT t.tgname, c.relname, t.tgenabled::text, pg_catalog.pg_get_triggerdef(t.oid) "
+            "FROM pg_catalog.pg_trigger t JOIN pg_catalog.pg_class c ON c.oid = t.tgrelid "
+            "WHERE NOT t.tgisinternal AND c.relnamespace = 'public'::pg_catalog.regnamespace",
+        )
+    }
+    for trigger in TRIGGERS:
+        live = triggers.get((trigger.name, trigger.table))
+        if live is None:
+            findings.append(Finding("guards", f"trigger {trigger.name} is missing"))
+        elif live != ("A", trigger.definition(names)):  # A: enabled always
+            findings.append(Finding("guards", f"trigger {trigger.name} is disabled or differs"))
     return findings
 
 
@@ -509,6 +570,7 @@ def verify(
             _sequence_checks,
             _default_privilege_and_extension_checks,
             _extra_checks,
+            _guard_checks,
         ):
             findings.extend(check(conn, names))
         findings.extend(_foreign_object_checks(conn))

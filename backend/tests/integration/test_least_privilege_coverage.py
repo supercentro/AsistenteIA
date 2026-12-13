@@ -76,6 +76,7 @@ CLI_SCENARIOS = {
         "test_migrate_runs_alembic_as_the_migrator_and_applies_the_matrix_exactly",
     ),
     "db-verify": ("test_db_admin_verify", "test_a_healthy_database_has_no_findings"),
+    "db-audit-purge": ("test_db_roles_operator_audit", "test_only_expired_records_are_purged"),
 }
 # Worker path -> test function of `test_db_roles_paths` that runs it under the worker role.
 WORKER_SCENARIOS = {

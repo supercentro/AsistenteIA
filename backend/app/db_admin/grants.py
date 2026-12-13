@@ -15,6 +15,7 @@ import psycopg
 
 from app.db_admin.connection import connect, run_steps
 from app.db_admin.errors import DbAdminError
+from app.db_admin.guards import guard_statements
 from app.db_admin.names import DEFAULT_NAMES, RoleNames
 from app.db_admin.sql import Step, quote_ident, quote_qualified, raw
 from app.db_privileges import MATRIX, TableGrant
@@ -101,7 +102,8 @@ def apply_grants(
             columns.setdefault(str(table), []).append(str(column))
         decided = {t for per_role in matrix.values() for t in per_role}
         relevant = {t: c for t, c in columns.items() if t in decided}
-        statements = grant_statements(matrix, names, relevant)
+        # The guards and the audit of the CLI role go in the same transaction.
+        statements = grant_statements(matrix, names, relevant) + guard_statements(names)
         steps = [Step(_describe(sql), sql) for sql in statements]
         try:
             count = run_steps(conn, steps)

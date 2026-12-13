@@ -77,16 +77,31 @@ def test_the_cli_role_writes_only_the_hash_the_version_and_the_disabled_state(
             "DELETE FROM users",
         ):
             assert sqlstate_of(conn, sql) == "42501", sql
+        # The columns are granted on every row, but the row guard of 0016 keeps the CLI role to
+        # administrators: the seeded teacher and student refuse the same statements.
         for sql in (
             "UPDATE users SET password_hash = password_hash",
-            "UPDATE users SET token_version = token_version + 1",
             "UPDATE users SET disabled_at = NULL",
-            "UPDATE users SET mfa_generation = NULL",  # PR-2: enrol and reset
-            "UPDATE users SET mfa_failed_count = 0",
-            "UPDATE users SET mfa_locked_until = NULL",
+        ):
+            assert sqlstate_of(conn, sql) == "42501", sql
+    with cluster.admin_connection(own_database) as admin:
+        admin.execute(
+            "INSERT INTO users (name, email, password_hash, role) "
+            "VALUES ('Adm', 'adm@example.com', 'x', 'admin')"
+        )
+    with as_role(cluster, "cli", own_database) as conn:
+        for sql in (
+            "UPDATE users SET password_hash = password_hash WHERE role = 'admin'",
+            "UPDATE users SET token_version = token_version + 1 WHERE role = 'admin'",
+            "UPDATE users SET disabled_at = NULL WHERE role = 'admin'",
+            "UPDATE users SET mfa_generation = NULL WHERE role = 'admin'",  # PR-2: enrol and reset
+            "UPDATE users SET mfa_failed_count = 0 WHERE role = 'admin'",
+            "UPDATE users SET mfa_locked_until = NULL WHERE role = 'admin'",
         ):
             assert sqlstate_of(conn, sql) is None, sql
-        assert sqlstate_of(conn, "UPDATE users SET mfa_last_step = 1") == "42501"
+        assert (
+            sqlstate_of(conn, "UPDATE users SET mfa_last_step = 1 WHERE role = 'admin'") == "42501"
+        )
 
 
 def test_the_worker_role_has_nothing_on_users(cluster: Cluster, own_database: str) -> None:

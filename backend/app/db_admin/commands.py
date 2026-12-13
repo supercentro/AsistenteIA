@@ -20,6 +20,7 @@ from app.core.config import (
     load_verify_settings,
 )
 from app.db_admin.adopt import AdoptChangedError, adopt, rollback_adoption
+from app.db_admin.audit import AUDIT_RETENTION_DAYS, purge_audit
 from app.db_admin.bootstrap import bootstrap
 from app.db_admin.errors import DbAdminError, DbRefusedError
 from app.db_admin.grants import apply_grants
@@ -118,6 +119,11 @@ def _dispatch(args: argparse.Namespace, out: Callable[[str], None]) -> int:
         out(
             f"applied {apply_grants(url, names=DEFAULT_NAMES)} grant statement(s) in one transaction"  # noqa: E501
         )
+        return 0
+    if command == "db-audit-purge":
+        url = load_migration_settings().migration_database_url.get_secret_value()
+        deleted = purge_audit(url, names=DEFAULT_NAMES)
+        out(f"deleted {deleted} audit record(s) older than {AUDIT_RETENTION_DAYS} days")
         return 0
     if command == "db-verify":
         settings = load_verify_settings()

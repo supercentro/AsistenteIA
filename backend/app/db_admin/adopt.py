@@ -21,6 +21,7 @@ import psycopg
 
 from app.db_admin.connection import connect, refuse_system_database
 from app.db_admin.errors import DbRefusedError
+from app.db_admin.guards import FUNCTIONS
 from app.db_admin.names import DEFAULT_NAMES, RoleNames
 from app.db_admin.sql import quote_catalog_name, quote_ident, quote_qualified, raw
 from app.db_privileges import MATRIX
@@ -150,11 +151,18 @@ def _unexpected_objects(conn: "psycopg.Connection[Any]", admin: str, migrator: s
             found.append(f"type {name} owned by an unexpected role")
     functions = conn.execute(
         raw(
-            "SELECT p.proname FROM pg_catalog.pg_proc p WHERE p.pronamespace = "
+            "SELECT p.proname, p.pronargs, r.rolname FROM pg_catalog.pg_proc p "
+            "JOIN pg_catalog.pg_roles r ON r.oid = p.proowner WHERE p.pronamespace = "
             "'public'::pg_catalog.regnamespace AND " + _NOT_AN_EXTENSION_MEMBER.format(oid="p.oid")
         )
     ).fetchall()
-    found.extend(f"function {name}" for (name,) in functions)
+    # The guard functions of `db-grants` are ours: their owner is moved like that of a table.
+    declared = {function.name for function in FUNCTIONS}
+    found.extend(
+        f"function {name}"
+        for name, arguments, owner in functions
+        if name not in declared or arguments != 0 or owner not in {admin, migrator}
+    )
     schemas = conn.execute(
         raw(
             "SELECT nspname FROM pg_catalog.pg_namespace WHERE nspname NOT LIKE 'pg\\_%%' "
@@ -199,6 +207,24 @@ def _plan(conn: "psycopg.Connection[Any]", admin: str, migrator: str) -> list[tu
                 (
                     f"type {name}: {owner} -> {migrator}",
                     f"ALTER TYPE {quote_qualified('public', str(name))} OWNER TO {quoted_migrator}",
+                )
+            )
+    guards = conn.execute(
+        raw(
+            "SELECT p.proname, r.rolname FROM pg_catalog.pg_proc p "
+            "JOIN pg_catalog.pg_roles r ON r.oid = p.proowner "
+            "WHERE p.pronamespace = 'public'::pg_catalog.regnamespace AND p.pronargs = 0 "
+            "AND p.proname = ANY(%s) ORDER BY p.proname"
+        ),
+        ([function.name for function in FUNCTIONS],),
+    ).fetchall()
+    for name, owner in guards:
+        if owner != migrator:
+            plan.append(
+                (
+                    f"function {name}: {owner} -> {migrator}",
+                    f"ALTER FUNCTION {quote_qualified('public', str(name))}() "
+                    f"OWNER TO {quoted_migrator}",
                 )
             )
     return plan

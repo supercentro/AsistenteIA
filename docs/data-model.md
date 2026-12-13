@@ -244,6 +244,22 @@ Retention: `llm-usage-purge` deletes rows older than `LLM_USAGE_RETENTION_DAYS` 
 
 Reading: the API reads every column but `id`, only to answer `GET /admin/llm-usage` with aggregates by day and model to an `admin` (change `llm-usage-dashboard`, off by default; no migration, a grant only). No operation returns a record.
 
+### operator_audit_events
+One row per **committed** write of the CLI database role, by command or by direct statement (change `operator-audit-and-cli-guard`, migration `0016`). Written by database triggers and by `db-audit-purge`; no runtime role has any privilege on it and the application never reads it. It holds identifiers, column names and counts, **never a value**, a name or an email. `account_id` has no foreign key, so a record survives the account: it is pseudonymous personal data and expires.
+
+| Column | Type | Notes |
+|---|---|---|
+| `id` | uuid, PK | `gen_random_uuid()` |
+| `occurred_at` | timestamptz | `clock_timestamp()`, the time of the write; indexed |
+| `db_role` | varchar(63) | `session_user` of the write |
+| `operation` | varchar(16) | `insert`, `update` (accounts), `purge_usage`, `purge_audit` |
+| `account_id` | uuid, null | the account of an insert or update |
+| `account_role` | varchar(16), null | role of a created account |
+| `changed_columns` | varchar(63)[], null | names of the changed columns of an update (empty when nothing changed) |
+| `row_count` | bigint, null | rows deleted by a purge |
+
+Retention: **365 days**, a constant (owner decision of 2026-12-12). `db-audit-purge`, run as the migrator, deletes older rows and records its count; nothing runs it by itself. A refused or rolled-back write leaves no row.
+
 ## Referential actions
 
 | Relationship | On delete |
@@ -317,6 +333,16 @@ Column lists are exact; `SELECT *` means every column of the table. A blank cell
 | `document_topics` | SELECT *; INSERT (`document_id`, `position`, `title`, `start_page`, `end_page`); DELETE | INSERT (`document_id`, `position`, `title`, `start_page`, `end_page`); SELECT (`id`) | |
 | `student_subject_preferences` | SELECT (every column except `created_at`); INSERT (`student_id`, `subject_id`, `answer_length`, `explanation_style`); UPDATE (`answer_length`, `explanation_style`, `updated_at`); DELETE | | |
 | `llm_usage_events` | INSERT; SELECT on every column but `id` (no update or delete) | nothing | SELECT, DELETE (report and purge) |
+| `operator_audit_events` | | | |
+
+**Guards of the CLI role** (migration `0016`; installed by `db-grants`, in the same transaction as the privileges, and checked by `db-verify`). Declared in `backend/app/db_admin/guards.py`; they act only when the current role is `asistente_cli`:
+
+- `operator_guard_users` (before update of `users`) refuses any change of an account that is not an `admin`, a lower `token_version` and a `mfa_generation` other than the current one, its reset (negative) or the next one.
+- `operator_audit_users` (after insert or update of `users`) and `operator_audit_usage_purge` (after delete on `llm_usage_events`) write `operator_audit_events`. Both are `SECURITY DEFINER` with `search_path = pg_catalog, pg_temp`.
+
+The three triggers are `ENABLE ALWAYS`, and `db-adopt` recognises the three functions and moves their ownership with the tables. `db-grants` takes a `SHARE ROW EXCLUSIVE` lock on `users` and `llm_usage_events`: it waits up to 10 s for open writes, and writes wait while it runs.
+
+They do not protect against the migrator, the database administrator or the host, and the CLI role can still create teacher and administrator accounts, enable a disabled administrator and clear a factor lock: those writes are recorded, not prevented (TD-100).
 
 The two topic tables (migration `0009`) are verified on disposable databases only: they have **not** been applied to the development database. The same holds for `student_subject_preferences` (migration `0011`): verified on disposable databases only. **Migration `0011` and its grants are a precondition of deploying this code, with the capability switched on or off**, because the removal of an enrolment deletes the student's row of that subject.
 
