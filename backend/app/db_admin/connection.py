@@ -7,7 +7,7 @@ import psycopg
 from sqlalchemy.engine import URL, make_url
 from sqlalchemy.exc import ArgumentError
 
-from app.db_admin.errors import DbAdminError
+from app.db_admin.errors import DbAdminError, DbRefusedError
 from app.db_admin.sql import Step, raw
 
 APPLICATION_NAME = "asistenteia-db-admin"
@@ -90,7 +90,7 @@ def check_identity(conn: "psycopg.Connection[Any]", expected: str, command: str)
     """
     row = conn.execute(raw("SELECT current_user, session_user")).fetchone()
     if row is None or row[0] != expected or row[1] != expected:
-        raise DbAdminError(
+        raise DbRefusedError(
             f"{command} must connect as the migrator role {expected}; "
             "check the URL (nothing was changed)"
         )
@@ -109,7 +109,7 @@ def refuse_system_database(database: str, command: str) -> None:
     too instead of being taken for an application database.
     """
     if database.strip().lower() in SYSTEM_DATABASES:
-        raise DbAdminError(
+        raise DbRefusedError(
             f"{command} cannot target a system database ({', '.join(sorted(SYSTEM_DATABASES))}); "
             "name the application database"
         )

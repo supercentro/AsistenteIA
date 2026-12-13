@@ -1,15 +1,15 @@
 # Tasks
 
-Implementation is not authorised: nothing below starts without the owner's explicit order.
+The owner authorised PR-1 (section 1) on 2026-12-12; section 2 stays unauthorised.
 
 ## 0. Setup (MANDATORY - FIRST STEP)
 
-- [ ] 0.1 Create `feature/operator-audit-and-cli-guard` from `main`; verify with `git branch --show-current`
+- [x] 0.1 Create `feature/operator-audit-and-cli-guard` from `main`; verify with `git branch --show-current`
 
 ## 1. PR-1: command logging (TDD)
 
-- [ ] 1.1 Write failing tests that run `python -m app.cli` as a process and assert one stderr line per writing command and per refusal, no email, hash, secret or URL, and unchanged stdout; record the failing run
-- [ ] 1.2 Configure the CLI logger and log every writing command and refusal; tests of 1.1 pass; fix the tests that force the level with `caplog.at_level`
+- [x] 1.1 Write failing tests that run `python -m app.cli` as a process and assert one stderr line per writing command and per refusal, no email, hash, secret or URL, and unchanged stdout; record the failing run
+- [x] 1.2 Configure the CLI logger and log every writing command and refusal; tests of 1.1 pass; fix the tests that force the level with `caplog.at_level`
 
 ## 2. PR-2: schema and guards (TDD)
 

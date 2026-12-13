@@ -19,9 +19,9 @@ from app.core.config import (
     load_roles_settings,
     load_verify_settings,
 )
-from app.db_admin.adopt import adopt, rollback_adoption
+from app.db_admin.adopt import AdoptChangedError, adopt, rollback_adoption
 from app.db_admin.bootstrap import bootstrap
-from app.db_admin.errors import DbAdminError
+from app.db_admin.errors import DbAdminError, DbRefusedError
 from app.db_admin.grants import apply_grants
 from app.db_admin.migrate import downgrade, migrate
 from app.db_admin.names import DEFAULT_NAMES, RolePasswords
@@ -29,11 +29,20 @@ from app.db_admin.verify import render_findings, verify
 
 
 def run_database_command(
-    args: argparse.Namespace, out: Callable[[str], None], err: Callable[[str], None]
+    args: argparse.Namespace,
+    out: Callable[[str], None],
+    err: Callable[[str], None],
+    record: Callable[[str], None] = lambda _result: None,
 ) -> int:
+    """Run one database command; `record` receives its result for the operator log."""
     try:
-        return _dispatch(args, out)
+        status = _dispatch(args, out)
+        record("ok" if status == 0 else "failed")
+        return status
     except (ConfigurationError, DbAdminError) as exc:
+        # `refused` only when nothing changed; every other database error may follow writes.
+        unchanged = isinstance(exc, ConfigurationError | DbRefusedError)
+        record("refused" if unchanged and not isinstance(exc, AdoptChangedError) else "failed")
         err(f"Error: {exc}")
         return 1
     except (psycopg.Error, SQLAlchemyError, CommandError) as exc:
@@ -41,8 +50,12 @@ def run_database_command(
         code = getattr(exc, "sqlstate", None) or getattr(
             getattr(exc, "orig", None), "sqlstate", None
         )
+        record("failed")
         err(f"Error: {type(exc).__name__} (SQLSTATE {code or 'none'})")
         return 1
+    except BaseException:  # an interrupt included
+        record("failed")
+        raise
 
 
 def _dispatch(args: argparse.Namespace, out: Callable[[str], None]) -> int:
@@ -64,7 +77,7 @@ def _dispatch(args: argparse.Namespace, out: Callable[[str], None]) -> int:
         return 1 if report.ownership_drift else 0  # drift is reported, not repaired: not a success
     if command == "db-adopt":
         if args.remove_roles and not args.rollback:
-            raise DbAdminError("--remove-roles only makes sense with --rollback")
+            raise DbRefusedError("--remove-roles only makes sense with --rollback")
         roles = load_roles_settings()
         admin_url = roles.admin_database_url.get_secret_value()
         if args.rollback and not args.apply:

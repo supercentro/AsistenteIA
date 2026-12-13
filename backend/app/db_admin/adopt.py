@@ -20,7 +20,7 @@ from typing import Any
 import psycopg
 
 from app.db_admin.connection import connect, refuse_system_database
-from app.db_admin.errors import DbAdminError
+from app.db_admin.errors import DbRefusedError
 from app.db_admin.names import DEFAULT_NAMES, RoleNames
 from app.db_admin.sql import quote_catalog_name, quote_ident, quote_qualified, raw
 from app.db_privileges import MATRIX
@@ -32,8 +32,12 @@ _NOT_AN_EXTENSION_MEMBER = (
 Connection = "psycopg.Connection[Any]"
 
 
-class AdoptRefusedError(DbAdminError):
+class AdoptRefusedError(DbRefusedError):
     """The adoption or the rollback was refused; nothing was changed."""
+
+
+class AdoptChangedError(AdoptRefusedError):
+    """The rollback stopped after a change: ownership or roles may already differ."""
 
 
 @dataclass(frozen=True)
@@ -433,12 +437,17 @@ def rollback_adoption(
             statements.append(f"{statement} (database {database})")
         with connect(admin_url, database="postgres") as conn:
             if _owned_by_database(conn, names.migrator).get(database):
-                raise AdoptRefusedError(
+                raise AdoptChangedError(
                     f"the migrator still owns objects in {database} after the reassignment"
                 )
     first_removal = len(statements)
     if remove_roles:
-        statements.extend(_drop_roles(admin_url, names))
+        try:
+            statements.extend(_drop_roles(admin_url, names))
+        except AdoptRefusedError as exc:
+            if not statements:
+                raise
+            raise AdoptChangedError(str(exc)) from None
     return RollbackReport(
         tuple(statements),
         first_removal,

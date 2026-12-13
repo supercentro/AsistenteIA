@@ -4,6 +4,8 @@ These commands are the only way to create teacher and administrator accounts and
 disable and sign out an administrator (change `admin-security`); nothing here is reachable over
 HTTP.
 Passwords are never accepted as arguments and never printed.
+Every command that writes, and every refusal, leaves one line on standard error with the command,
+the result and at most an account id or a count (change `operator-audit-and-cli-guard`).
 """
 
 import argparse
@@ -11,7 +13,10 @@ import getpass
 import logging
 import os
 import sys
-from collections.abc import Callable, Mapping
+import uuid
+from collections.abc import Callable, Iterator, Mapping
+from contextlib import contextmanager
+from contextvars import ContextVar
 from datetime import UTC, datetime, time, timedelta
 from typing import NoReturn, TextIO
 
@@ -44,13 +49,47 @@ SEED_VARIABLES = (
 SEED_ALLOWED_ENVIRONMENTS = ("development", "test")
 PASSWORD_RULE = f"must be {MIN_PASSWORD_LENGTH}-{MAX_PASSWORD_LENGTH} characters long"
 
-logger = logging.getLogger(__name__)
+# Named, not `__name__`: run with `python -m app.cli` the module is `__main__`.
+logger = logging.getLogger("app.cli")
+# One line per command: the first result stands (after a commit, a later failure does not undo it).
+_recorded: ContextVar[bool] = ContextVar("recorded", default=False)
 
 _email_adapter: TypeAdapter[str] = TypeAdapter(Email)
 
 
 class CliError(Exception):
     """A user-facing failure; the message never contains passwords or hashes."""
+
+
+def _record(
+    command: str, result: str, *, account_id: uuid.UUID | None = None, count: int | None = None
+) -> None:
+    """The one log line of a command. Only these values: never an argument, an email or a URL."""
+    if _recorded.get():
+        return
+    _recorded.set(True)
+    detail = "" if account_id is None else f" id={account_id}"
+    detail += "" if count is None else f" count={count}"
+    logger.info("operator command=%s%s result=%s", command, detail, result)
+
+
+@contextmanager
+def _operator_log() -> Iterator[None]:
+    """Send the lines of `_record` to standard error while a command runs. Only this logger is
+    configured, so no library starts printing statements or values; its state is restored."""
+    handler = logging.StreamHandler(sys.stderr)
+    handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(name)s %(message)s"))
+    level, propagate = logger.level, logger.propagate
+    logger.setLevel(logging.INFO)
+    logger.propagate = False
+    logger.addHandler(handler)
+    _recorded.set(False)
+    try:
+        yield
+    finally:
+        logger.removeHandler(handler)
+        logger.setLevel(level)
+        logger.propagate = propagate
 
 
 def _valid_email(raw: str, label: str) -> str:
@@ -102,6 +141,9 @@ ADMIN_ACTIONS = {
     "admin-mfa-reset": "Reset the second factor of",
 }
 NO_ADMINISTRATOR = "No administrator account matches this email; nothing was changed"
+
+# Commands of the CLI role that are neither account creations nor administrator operations.
+OTHER_COMMANDS = ("llm-usage-report", "llm-usage-purge", "seed")
 
 # Command: the role it gives and the word its output uses. HTTP creates students only.
 ACCOUNT_COMMANDS = {
@@ -207,6 +249,7 @@ def _create_account(
     except ConflictError:
         raise CliError("An account with this email already exists; nothing was changed") from None
     session.commit()
+    _record(args.command, "ok", account_id=user.id)
     out(f"Created {label} id={user.id} email={user.email}")
 
 
@@ -225,7 +268,7 @@ def _enroll_factor(
         raise CliError("This administrator already has a second factor; reset it first")
     session.commit()  # what is shown below is what is stored
     uri, secret = provisioned
-    logger.info("operator command=admin-mfa-enroll id=%s", administrator.id)
+    _record("admin-mfa-enroll", "ok", account_id=administrator.id)
     out(f"Enrolled the second factor of administrator id={administrator.id}")
     out(f"Provisioning URI (shown once): {uri}")
     out(f"Secret, Base32 (shown once): {secret}")
@@ -270,8 +313,7 @@ def _manage_administrator(
     if not changed:
         raise CliError(NO_ADMINISTRATOR)  # deleted meanwhile
     session.commit()
-    # Only the command and the identifier; never the email, the password or a hash.
-    logger.info("operator command=%s id=%s", args.command, administrator.id)
+    _record(args.command, "ok", account_id=administrator.id)
     out(f"{ADMIN_ACTIONS[args.command]} administrator id={administrator.id}")
 
 
@@ -306,13 +348,16 @@ def _seed(
         ("teacher", "Demo Teacher", teacher_email, teacher_password, UserRole.TEACHER),
         ("student", "Demo Student", student_email, student_password, UserRole.STUDENT),
     )
+    created = 0
     for label, name, email, password, role in plan:
         if service.exists(email):
             out(f"Skipped {label}: an account with this email already exists")
             continue
         user = service.create_account(name, email, password, role)
+        created += 1
         out(f"Created {label} id={user.id}")
     session.commit()
+    _record("seed", "ok", count=created)
 
 
 THRESHOLD_PASSED_EXIT_CODE = 3
@@ -368,6 +413,7 @@ def _usage_purge(settings: CliSettings, session: Session, out: Callable[[str], N
     days = settings.llm_usage_retention_days
     deleted = LLMUsageRepository(session).delete_before(datetime.now(UTC) - timedelta(days=days))
     session.commit()
+    _record("llm-usage-purge", "ok", count=deleted)
     out(f"deleted {deleted} usage records older than {days} days")
 
 
@@ -385,6 +431,7 @@ def run(
 ) -> int:
     """Execute one command and return the process exit code (argparse errors exit with 2)."""
     args = build_parser().parse_args(argv)
+    _recorded.set(False)
     session = session_factory()
     try:
         if args.command in ACCOUNT_COMMANDS:
@@ -399,24 +446,57 @@ def run(
             _seed(settings, session, passwords, env, out)
         return 0
     except CliError as exc:
+        _record(args.command, "refused")  # before the rollback, which can itself fail
         session.rollback()
         err(f"Error: {exc}")
         return 1
+    except BaseException:  # an interrupt included
+        _record(args.command, "failed")
+        raise
     finally:
         session.close()
 
 
 def main(argv: list[str] | None = None) -> int:
-    arguments = sys.argv[1:] if argv is None else argv
-    command = build_parser().parse_args(arguments).command
+    with _operator_log():
+        return _main(sys.argv[1:] if argv is None else argv)
+
+
+def _known_command(arguments: list[str]) -> str:
+    """The command name for a refused command line; anything else typed there is not repeated."""
+    known = {*ACCOUNT_COMMANDS, *ADMIN_ACTIONS, *DATABASE_COMMANDS, *OTHER_COMMANDS}
+    return arguments[0] if arguments and arguments[0] in known else "unknown"
+
+
+def _main(arguments: list[str]) -> int:
+    try:
+        args = build_parser().parse_args(arguments)
+    except SystemExit as exc:
+        if exc.code:  # not `--help`
+            _record(_known_command(arguments), "refused")
+        raise
+    command = str(args.command)
+    try:
+        return _execute(args, command, arguments)
+    except BaseException:  # settings files, engine or an interrupt: never without its line
+        _record(command, "failed")
+        raise
+
+
+def _execute(args: argparse.Namespace, command: str, arguments: list[str]) -> int:
     if command in DATABASE_COMMANDS:
         from app.db_admin.commands import run_database_command
 
-        args = build_parser().parse_args(arguments)
-        return run_database_command(args, print, lambda message: print(message, file=sys.stderr))
+        return run_database_command(
+            args,
+            print,
+            lambda message: print(message, file=sys.stderr),
+            lambda result: _record(command, result),
+        )
     try:
         settings = load_cli_settings()
     except ConfigurationError as exc:
+        _record(command, "refused")
         print(f"Error: {exc}", file=sys.stderr)
         return 1
     # Seed variables: backend/.env (host use) below backend/.env.cli, both below the environment.
