@@ -1490,7 +1490,13 @@ components:
         id: { type: string, format: uuid }
         subject_id: { type: string, format: uuid }
         created_at: { type: string, format: date-time }
-        last_message_preview: { type: string, nullable: true }
+        last_message_preview:
+          type: string
+          nullable: true
+          maxLength: 80
+          description: >-
+            Start of the conversation's first question, as one line of plain text (the name is historical:
+            it is not the last message). Ends in an ellipsis when cut; null when there is nothing to show.
     Message:
       type: object
       properties:

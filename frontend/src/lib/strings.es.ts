@@ -534,7 +534,7 @@ export const strings = {
       empty: 'Todavía no hay conversaciones en esta asignatura.',
       listLabel: 'Conversaciones de la asignatura',
       new: 'Nueva conversación',
-      // The API gives no preview today (last_message_preview is null): the date tells them apart.
+      // Used when the API gives no preview of the conversation: the date tells them apart.
       untitled: (createdAt: string) =>
         `Conversación del ${new Date(createdAt).toLocaleString('es-AR', { dateStyle: 'short', timeStyle: 'short' })}`,
       messagesUnavailable: 'Esta conversación ya no está disponible.',

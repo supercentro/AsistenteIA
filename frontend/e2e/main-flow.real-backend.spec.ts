@@ -106,6 +106,12 @@ test.describe('main flow on the real backend', () => {
       timeout: 30_000,
     })
     await expect(log.getByText('Material citado en la respuesta')).toBeVisible()
+    // The list labels the conversation by the start of its first question.
+    await expect(
+      page
+        .getByRole('list', { name: 'Conversaciones de la asignatura' })
+        .getByRole('button', { name: question, exact: true }),
+    ).toBeVisible()
     await expect(log.getByText(filename).first()).toBeVisible()
     await log.getByText('Ver fragmento').first().click()
     await expect(log.locator('details[open]').first()).toContainText(token)

@@ -1,10 +1,12 @@
 """Integration tests for ConversationRepository (task 4.1)."""
 
 import uuid
+from datetime import UTC, datetime
 
 import pytest
 from sqlalchemy.orm import Session
 
+from app.models.conversation import Message, MessageRole
 from app.models.user import UserRole
 from app.repositories.conversation_repository import ConversationRepository
 from tests.integration.helpers import MakeUser, TestUser, insert_enrollment, insert_subject
@@ -180,3 +182,45 @@ def test_delete_all_does_not_touch_other_student(
     db_session.flush()
     repo.delete_all_by_student(uuid.UUID(student_a.id))
     assert len(repo.list_by_student(uuid.UUID(student_b.id))) == 1
+
+
+# ----------------------------------------------------------------- first_questions
+
+
+def _add_message(
+    session: Session, conversation_id: uuid.UUID, role: MessageRole, content: str, minute: int
+) -> None:
+    session.add(
+        Message(
+            conversation_id=conversation_id,
+            role=role,
+            content=content,
+            created_at=datetime(2026, 1, 1, 10, minute, tzinfo=UTC),
+        )
+    )
+    session.flush()
+
+
+@pytest.mark.usefixtures("enrolled")
+def test_first_questions_ignores_another_students_conversation(
+    db_session: Session, student_a: TestUser, student_b: TestUser, subject_id: str
+) -> None:
+    repo = ConversationRepository(db_session)
+    conv = repo.create(student_id=uuid.UUID(student_a.id), subject_id=uuid.UUID(subject_id))
+    _add_message(db_session, conv.id, MessageRole.USER, "private question", 0)
+
+    assert repo.first_questions([conv.id], uuid.UUID(student_b.id)) == {}
+    assert repo.first_questions([conv.id], uuid.UUID(student_a.id)) == {conv.id: "private question"}
+
+
+@pytest.mark.usefixtures("enrolled")
+def test_first_questions_takes_the_earliest_question_and_never_an_answer(
+    db_session: Session, student_a: TestUser, subject_id: str
+) -> None:
+    repo = ConversationRepository(db_session)
+    conv = repo.create(student_id=uuid.UUID(student_a.id), subject_id=uuid.UUID(subject_id))
+    _add_message(db_session, conv.id, MessageRole.ASSISTANT, "an earlier answer", 0)
+    _add_message(db_session, conv.id, MessageRole.USER, "later question", 2)
+    _add_message(db_session, conv.id, MessageRole.USER, "first question", 1)
+
+    assert repo.first_questions([conv.id], uuid.UUID(student_a.id)) == {conv.id: "first question"}

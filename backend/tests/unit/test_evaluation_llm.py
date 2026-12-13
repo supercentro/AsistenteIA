@@ -34,6 +34,8 @@ def test_the_gemini_service_of_the_harness_makes_one_attempt_per_call() -> None:
 
     # 1 means one attempt (the library passes it as HttpRetryOptions(attempts=1))
     assert service._model._inner.max_retries == 1  # noqa: SLF001 - the point of the test
+    # The client times out first, so the run report keeps the kind of the error.
+    assert service._timeout > settings.chat_llm_timeout_seconds  # noqa: SLF001
 
 
 def test_the_recording_model_counts_error_kinds_and_keeps_no_message() -> None:

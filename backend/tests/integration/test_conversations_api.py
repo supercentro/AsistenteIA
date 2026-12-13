@@ -1,9 +1,11 @@
 """Integration tests for conversation endpoints (task 7.3)."""
 
 import uuid
+from typing import Any
 
 import pytest
 from fastapi.testclient import TestClient
+from sqlalchemy import Engine, event
 
 from app.models.user import UserRole
 from app.rag.embedder import FakeEmbedder
@@ -128,6 +130,75 @@ def test_list_conversations_teacher_forbidden(client: TestClient, teacher: TestU
     token = login_token(client, teacher.email)
     resp = client.get(CONVERSATIONS, headers=bearer(token))
     assert resp.status_code == 403
+
+
+def _ask(client: TestClient, token: str, subject_id: str, message: str, conv: str = "") -> str:
+    body = {"subject_id": subject_id, "message": message}
+    if conv:
+        body["conversation_id"] = conv
+    resp = client.post(CHAT, json=body, headers=bearer(token))
+    assert resp.status_code == 200, resp.text
+    return str(resp.json()["conversation_id"])
+
+
+def test_the_preview_is_the_first_question(
+    client: TestClient, ready_student: tuple[str, str]
+) -> None:
+    token, subject_id = ready_student
+    first = _ask(client, token, subject_id, "algebra\n\nequations")
+    _ask(client, token, subject_id, "and why?", conv=first)
+    second = _ask(client, token, subject_id, "formulas " * 20)
+
+    resp = client.get(CONVERSATIONS, headers=bearer(token))
+
+    previews = {c["id"]: c["last_message_preview"] for c in resp.json()}
+    assert previews[first] == "algebra equations"
+    assert previews[second] == ("formulas " * 20)[:79].rstrip() + "…"
+    assert [c["id"] for c in resp.json()] == [second, first]
+
+
+def test_a_preview_never_crosses_students(
+    client: TestClient,
+    clean_db: str,
+    ready_student: tuple[str, str],
+    make_user: MakeUser,
+) -> None:
+    token, subject_id = ready_student
+    _ask(client, token, subject_id, "mine only")
+    other = make_user("other-conv-api@example.com", UserRole.STUDENT)
+    insert_enrollment(clean_db, subject_id, other.id)
+    other_token = login_token(client, other.email)
+    _grant_consent(client, other_token)
+    _ask(client, other_token, subject_id, "theirs only")
+
+    listed = [client.get(CONVERSATIONS, headers=bearer(t)).json() for t in (token, other_token)]
+
+    assert [[c["last_message_preview"] for c in items] for items in listed] == [
+        ["mine only"],
+        ["theirs only"],
+    ]
+
+
+def test_the_list_reads_the_previews_in_one_query(
+    client: TestClient, ready_student: tuple[str, str]
+) -> None:
+    token, subject_id = ready_student
+    for number in range(3):
+        _ask(client, token, subject_id, f"algebra {number}")
+    statements: list[str] = []
+
+    def record(*args: Any) -> None:
+        if "messages" in str(args[2]):
+            statements.append(str(args[2]))
+
+    event.listen(Engine, "before_cursor_execute", record)
+    try:
+        resp = client.get(CONVERSATIONS, headers=bearer(token))
+    finally:
+        event.remove(Engine, "before_cursor_execute", record)
+
+    assert len(resp.json()) == 3
+    assert len(statements) == 1
 
 
 # --------------------------------------- GET /conversations/{id}/messages

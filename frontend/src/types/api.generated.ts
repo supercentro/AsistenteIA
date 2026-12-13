@@ -2264,6 +2264,7 @@ export interface components {
             subject_id?: string;
             /** Format: date-time */
             created_at?: string;
+            /** @description Start of the conversation's first question, as one line of plain text (the name is historical: it is not the last message). Ends in an ellipsis when cut; null when there is nothing to show. */
             last_message_preview?: string | null;
         };
         Message: {

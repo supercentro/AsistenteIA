@@ -123,6 +123,7 @@ def settings(**changes: Any) -> SimpleNamespace:
         "llm_backend": "gemini",
         "chat_llm_model": "gemini-3.1-flash-lite",
         "chat_llm_timeout_seconds": 30,
+        "chat_llm_max_attempts": 6,
         "google_api_key": SimpleNamespace(get_secret_value=lambda: "not-a-key"),
         "llm_usage_metering_enabled": False,
     }
@@ -142,7 +143,7 @@ def test_with_metering_off_the_client_is_built_as_before(monkeypatch: pytest.Mon
 
     service = llm_service.build_llm_service(settings())  # type: ignore[arg-type]
 
-    assert set(built[0]) == {"model", "google_api_key", "timeout"}
+    assert set(built[0]) == {"model", "google_api_key", "timeout", "max_retries"}
     assert getattr(service, "report", None) is None
 
 

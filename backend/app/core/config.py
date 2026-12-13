@@ -150,6 +150,7 @@ class Settings(WorkerSettings):
     allow_fake_llm: bool = False
     chat_llm_model: str = "gemini-3.1-flash-lite"
     chat_llm_timeout_seconds: int = Field(default=30, ge=5, le=120)
+    chat_llm_max_attempts: int = Field(default=2, ge=1, le=6)
     chat_top_k: int = Field(default=5, ge=1, le=50)
     chat_relevance_threshold: float = Field(default=0.3, ge=0.0, le=1.0)
     chat_history_messages: int = Field(default=10, ge=0, le=50)
