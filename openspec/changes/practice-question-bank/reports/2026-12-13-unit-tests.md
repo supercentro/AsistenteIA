@@ -65,7 +65,7 @@ Real stack as above: sign in, open the subject, follow the link of the document,
 
 ## Independent adversarial review
 
-Separate subagent, static and read-only. First verdict **FAIL**: 1 blocker (no role-bound scenario for the new routes and stale head assertions, so the privilege job would have failed) and 1 major (guards without a test). Both fixed, with the minor findings, except line breaks and the neutralisation of formulas, recorded in TD-104. Second verdict: **PASS WITH GAPS**, no blocker or major open. Its three minor points (placeholders in this report, `updated_at` earlier than `created_at` on a new row, two frontend fixes without a test) were closed afterwards: a failing test and the same clock for both columns, and two component tests checked by mutation. These last changes were not reviewed again
+Separate subagent, static and read-only. First verdict **FAIL**: 1 blocker (no role-bound scenario for the new routes and stale head assertions, so the privilege job would have failed) and 1 major (guards without a test). Both fixed, with the minor findings, except line breaks and the neutralisation of formulas, recorded in TD-104. Second verdict: **PASS WITH GAPS**, no blocker or major open. Its three minor points (placeholders in this report, `updated_at` earlier than `created_at` on a new row, two frontend fixes without a test) were closed afterwards: a failing test and the same clock for both columns, and two component tests checked by mutation. A third review of those last changes gave **PASS**, with no open code finding
 
 ## Not verified
 
