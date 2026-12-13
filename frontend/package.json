@@ -58,7 +58,7 @@
   },
   "overrides": {
     "@typescript-eslint/typescript-estree": {
-      "minimatch": "11.0.8"
+      "minimatch": "11.0.10"
     }
   },
   "description": "AsistenteIA frontend (React 18 + TypeScript)",
