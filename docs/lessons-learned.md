@@ -713,4 +713,4 @@ Sources: `openspec/changes/archive/2026-10-27-project-scaffold/` and `.../2026-1
 - **What happened:** to check `register-audit-purge-task.ps1` without creating a task, `Register-ScheduledTask` was replaced by a function. Calling another cmdlet of the module loaded it, the module's command replaced the stub and a real task was created on the owner's machine, against the instruction of not activating any. It never ran and was removed at once.
 - **Preventive measure:** when a script could change the system, check a copy in which the dangerous command is textually replaced by a name that does not exist elsewhere, and refuse to run if the original name remains.
 - **Status:** applied to the validation of change `scheduled-audit-purge`; manual practice.
-- **Evidence:** `openspec/changes/scheduled-audit-purge/reports/`.
+- **Evidence:** `openspec/changes/archive/2026-12-13-scheduled-audit-purge/reports/`.

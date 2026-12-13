@@ -256,7 +256,7 @@ This describes the Compose stack of one development machine. It is not a product
 | Services | `backend` and `worker` restarted on the code of `main` at `5ea14d5`; `db` and `frontend` not restarted; optional features off; no administrator account |
 | Rollback | image tags `:pre-0016`; two verified copies of the dump taken in the window, outside the repository |
 | Checked by the owner (2026-12-13) | sign-in with an existing account and access to a subject: PASS |
-| Pending | the weekly `db-audit-purge`, by hand: first run on 2026-12-13 (`result=ok`, 0 records older than 365 days, its own `purge_audit` record written); next by 2026-12-20 |
+| Audit purge | first run by hand on 2026-12-13; the same day the scheduled task `AsistenteIA audit purge` was registered and run once (`result=ok`, nothing older than 365 days). It uses the Compose files it was registered with: register it again after an upgrade |
 
 Evidence: report `2026-12-13-local-upgrade.md` of the change `operator-audit-and-cli-guard`.
 
