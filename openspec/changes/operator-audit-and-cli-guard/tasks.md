@@ -1,6 +1,6 @@
 # Tasks
 
-Implementation is not authorised: nothing below starts without the owner's explicit order (and decision 7 of `design.md` confirmed).
+Implementation is not authorised: nothing below starts without the owner's explicit order.
 
 ## 0. Setup (MANDATORY - FIRST STEP)
 
