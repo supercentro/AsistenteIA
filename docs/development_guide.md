@@ -359,9 +359,18 @@ docker compose run --rm -e APP_ENV=development cli seed
 
 ```bash
 docker compose exec db psql -U asistente -d asistenteia -c "SET ROLE asistente_migrator" -c "SELECT occurred_at, db_role, operation, account_id, account_role, changed_columns, row_count FROM operator_audit_events ORDER BY occurred_at DESC LIMIT 50"
-# Required operator step, at least every 7 days (nothing schedules it; records may then last up to about 372 days):
+# Required at least every 7 days (by hand unless the scheduled task below is registered):
 docker compose run --rm --no-deps migrate python -m app.cli db-audit-purge
 ```
+
+**Scheduled audit purge** (change `scheduled-audit-purge`; Windows, the machine that runs the database). Nothing is scheduled until an operator registers it. The task checks daily and at sign-in, and purges when 7 days have passed since its last success, as a one-off `migrate` container with `--no-deps`; it starts no other service and builds nothing. Register from `backend/ops/`, giving Compose files of a checkout that does not move (add the local overrides in the order used for `compose` commands) and the folder that holds `backend/.env.migrate`:
+
+```powershell
+# Shows what it would install and changes nothing; add -Register to install it, -Unregister to remove the task.
+.\register-audit-purge-task.ps1 -ProjectDirectory <folder> -ComposeFile <docker-compose.yml>,<override.yml> -PythonPath (uv python find --system 3.12)
+```
+
+The runner and its `config.json` are copied to `%LOCALAPPDATA%\AsistenteIA\audit-purge`; register again after changing the runner, the Compose files or the Python installation. Evidence of each run is the `purge_audit` record in the database and `purge.log` in that folder; **no repository change is needed per run**. `python audit_purge_runner.py --config config.json --status` reports the last success and exits `2` when overdue (`--force` purges now). A failed attempt shows a desktop notification, exits `1`, and is retried at the next check; the log holds a fixed reason (`docker-unavailable`, `compose-invalid`, `database-not-running`, `image-missing`, `command-failed`, `timeout`, `timeout-cleanup-failed` when its container may still exist, `state-not-written`, `config-invalid`), never command output. Nothing runs while no user is signed in or Docker Desktop is stopped.
 
 **Upgrading to `0016`** (needs the owner's authorisation on any persistent database, with the preconditions of the dangerous operations above): verified backup and a rehearsal on a disposable restore; stop `backend`, `worker` and the CLI; `db-migrate` (it creates the table and installs the guards with the grants; if it reports that the grants failed, the database is at `0016` without guards: close the open write and run `db-grants` before starting anything); `db-verify` without findings; restart without `bootstrap`. `db-adopt --rollback` keeps the guards: the three functions go to the administrator with the tables, the two audit ones then run with that role's rights, and a later `db-adopt` gives them back to the migrator. A database migrated with plain Alembic has the table and **no guards**: run `db-grants`. `db-grants` (and so `db-migrate`, which Compose runs on every `up`) waits up to 10 s for open writes to `users` and fails if one stays open. **Downgrading `0016` deletes every audit record** and removes the guards; it needs the owner's authorisation and a backup. To go back to earlier code, run the downgrade first with the new image (the earlier `db-verify` reports the new table and triggers, and the earlier `db-migrate` does not know the revision).
 

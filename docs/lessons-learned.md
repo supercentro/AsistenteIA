@@ -707,3 +707,10 @@ Sources: `openspec/changes/archive/2026-10-27-project-scaffold/` and `.../2026-1
 - **Preventive measure:** before proposing to run such a script: stop at the first failure; delete only literal names inside a verified directory of the run and resources labelled by the run; hand each container only the variables its command needs; exercise its failure paths with fake commands and its new statements on a disposable restore.
 - **Status:** applied to the scripts used for this upgrade; they are outside the repository, so it is a manual practice.
 - **Evidence:** `openspec/changes/archive/2026-12-13-operator-audit-and-cli-guard/reports/2026-12-13-local-upgrade.md`.
+
+### L76. A stub of a system command does not make a check safe
+
+- **What happened:** to check `register-audit-purge-task.ps1` without creating a task, `Register-ScheduledTask` was replaced by a function. Calling another cmdlet of the module loaded it, the module's command replaced the stub and a real task was created on the owner's machine, against the instruction of not activating any. It never ran and was removed at once.
+- **Preventive measure:** when a script could change the system, check a copy in which the dangerous command is textually replaced by a name that does not exist elsewhere, and refuse to run if the original name remains.
+- **Status:** applied to the validation of change `scheduled-audit-purge`; manual practice.
+- **Evidence:** `openspec/changes/scheduled-audit-purge/reports/`.
