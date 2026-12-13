@@ -20,7 +20,14 @@ def no_api_environment(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 def test_the_database_commands_are_declared() -> None:
-    assert DATABASE_COMMANDS == ("db-bootstrap", "db-adopt", "db-migrate", "db-grants", "db-verify")
+    assert DATABASE_COMMANDS == (
+        "db-bootstrap",
+        "db-adopt",
+        "db-migrate",
+        "db-grants",
+        "db-verify",
+        "db-audit-purge",
+    )
 
 
 @pytest.mark.parametrize("command", DATABASE_COMMANDS)
@@ -34,6 +41,7 @@ NEEDS = {
     "db-migrate": "MIGRATION_DATABASE_URL",
     "db-grants": "MIGRATION_DATABASE_URL",
     "db-verify": "MIGRATION_DATABASE_URL",
+    "db-audit-purge": "MIGRATION_DATABASE_URL",
 }
 
 

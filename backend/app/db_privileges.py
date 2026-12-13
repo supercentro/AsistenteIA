@@ -123,6 +123,18 @@ KNOWN_COLUMNS: Final[dict[str, frozenset[str]]] = {
             "cached_tokens",
         }
     ),
+    "operator_audit_events": frozenset(
+        {
+            "id",
+            "occurred_at",
+            "db_role",
+            "operation",
+            "account_id",
+            "account_role",
+            "changed_columns",
+            "row_count",
+        }
+    ),
     "message_sources": frozenset(
         {"id", "message_id", "chunk_id", "document_filename", "page_number", "rank", "score"}
     ),
@@ -265,6 +277,8 @@ MATRIX: Final[dict[str, dict[str, TableGrant]]] = {
             select=_all("llm_usage_events") - _cols("id"),
             insert=_all("llm_usage_events"),
         ),
+        # Written by triggers and `db-audit-purge` only: closed to every runtime role.
+        "operator_audit_events": TableGrant(),
     },
     WORKER: {
         "users": TableGrant(),
@@ -307,6 +321,7 @@ MATRIX: Final[dict[str, dict[str, TableGrant]]] = {
         "message_sources": TableGrant(),
         "student_subject_preferences": TableGrant(),
         "llm_usage_events": TableGrant(),
+        "operator_audit_events": TableGrant(),
     },
     CLI: {
         "users": TableGrant(
@@ -337,5 +352,6 @@ MATRIX: Final[dict[str, dict[str, TableGrant]]] = {
         "message_sources": TableGrant(),
         "student_subject_preferences": TableGrant(),
         "llm_usage_events": TableGrant(select=_all("llm_usage_events"), delete=True),
+        "operator_audit_events": TableGrant(),
     },
 }

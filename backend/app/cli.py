@@ -119,13 +119,21 @@ class SafeArgumentParser(argparse.ArgumentParser):
 
 # Database administration commands (change `database-least-privilege`, implemented in
 # `app/db_admin`). They never load the API settings.
-DATABASE_COMMANDS = ("db-bootstrap", "db-adopt", "db-migrate", "db-grants", "db-verify")
+DATABASE_COMMANDS = (
+    "db-bootstrap",
+    "db-adopt",
+    "db-migrate",
+    "db-grants",
+    "db-verify",
+    "db-audit-purge",
+)
 DATABASE_HELP = {
     "db-bootstrap": "create the database roles and close access (administrator)",
     "db-adopt": "change ownership of an existing database; a dry run unless --apply",
     "db-migrate": "run Alembic as the migrator, then the privilege grants",
     "db-grants": "apply the privilege matrix in one transaction (migrator)",
     "db-verify": "compare the live database with the design; exit 1 on any difference",
+    "db-audit-purge": "delete operator audit records older than 365 days (migrator)",
 }
 
 

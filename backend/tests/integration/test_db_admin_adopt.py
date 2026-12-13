@@ -13,6 +13,8 @@ from sqlalchemy.engine import make_url
 from app.core.database import create_db_engine
 from app.db_admin.adopt import AdoptRefusedError, adopt, remove_roles, rollback_adoption
 from app.db_admin.bootstrap import bootstrap
+from app.db_admin.grants import apply_grants
+from app.db_admin.migrate import migrate
 from tests.db_admin_support import (
     Cluster,
     build_legacy_database,
@@ -480,3 +482,25 @@ def test_every_blocking_session_is_described_when_there_are_several(
 
     message = str(caught.value)
     assert "tst-api-standin" in message and "no application name" in message
+
+
+def test_a_database_with_the_guards_can_be_adopted_again_and_after_a_rollback(
+    cluster: Cluster, scratch_database: Callable[[], str]
+) -> None:
+    database, _ = prepare(cluster, scratch_database)
+    run_adopt(cluster, database, apply=True)
+    migrate(cluster.migrator_url(database), names=cluster.names)  # installs the guards
+
+    assert run_adopt(cluster, database, apply=True).planned == ()  # type: ignore[attr-defined]
+
+    rollback_adoption(cluster.admin("postgres"), database=database, names=cluster.names)
+    again = run_adopt(cluster, database, apply=True)
+    apply_grants(cluster.migrator_url(database), names=cluster.names)
+
+    assert sum("function " in line for line in again.planned) == 3  # type: ignore[attr-defined]
+    with cluster.admin_connection(database) as conn:
+        owned = conn.execute(
+            "SELECT DISTINCT r.rolname FROM pg_catalog.pg_proc p "
+            "JOIN pg_catalog.pg_roles r ON r.oid = p.proowner WHERE p.proname LIKE 'operator%'"
+        ).fetchall()
+    assert owned == [(cluster.names.migrator,)]

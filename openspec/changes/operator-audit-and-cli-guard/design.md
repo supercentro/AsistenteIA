@@ -25,6 +25,8 @@ Owner decisions of 2026-12-12: 1, 2, 6 and 9 approved; 7 had to be a bounded, ju
 9. **Two Pull Requests (approved).** PR-1: logging and its test (no schema). PR-2: migration, guards, audit, purge, verifier, documentation. TD-100 stays **open** with severity provisionally **High**; PR-2 rewrites what is closed and what remains, and the severity is reviewed by the owner then.
 10. **What is traced.** Only **committed** writes of the CLI role are audited persistently: the record is written by the same transaction, so it commits or rolls back with it. A refused or rolled-back write leaves **no** audit record. A refusal by a command is visible only in its log line (decision 5), which is best effort and not persistent; a refusal of a direct statement has no guaranteed trace (PostgreSQL's default error logging may write it to the server log, possibly with literal values typed in the statement; this change neither relies on it nor changes server settings). Persisting attempts would need a writer outside the transaction and is out of scope.
 
+11. **Implementation notes of PR-2 (2026-12-12, from its adversarial review).** The triggers are `ENABLE ALWAYS`, so a replica session setting does not switch them off, and are written with `CREATE OR REPLACE`, which needs no exclusive lock. `db-verify` also reports any rule on a table of `public`. `db-adopt` accepts the three declared functions and moves their ownership. A record's time is `clock_timestamp()`. Not changed: decision 1 still allows any higher token version (see TD-100).
+
 ## Risks / Trade-offs
 
 - A future command that must change a non-administrator is refused by the database -> the guard and its spec are changed deliberately, with tests.

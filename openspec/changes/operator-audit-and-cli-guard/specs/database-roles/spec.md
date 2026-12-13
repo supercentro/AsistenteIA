@@ -13,6 +13,14 @@ The database SHALL refuse any `UPDATE` by the CLI role of a `users` row whose ro
 - **WHEN** the CLI role lowers the token version of an administrator or sets an earlier factor generation
 - **THEN** the statement is refused and the row is unchanged
 
+#### Scenario: A database with the guards can be adopted again
+- **WHEN** an adopted database with the guards is rolled back with `db-adopt --rollback` and adopted again
+- **THEN** the adoption succeeds and the migrator owns the guard functions; the guards stay in place during the rollback
+
+#### Scenario: A replica session setting does not switch the guard off
+- **WHEN** a session with `session_replication_role = replica` acts as the CLI role
+- **THEN** the refused statements are still refused
+
 #### Scenario: Every operator command still works
 - **WHEN** each administrative command runs under the CLI role after the guards are installed
 - **THEN** it succeeds as before and its persisted state is asserted
@@ -40,5 +48,5 @@ The verifier command (`db-verify`) SHALL change nothing, SHALL compare the catal
 - **THEN** it reads every catalog it needs and the login probe uses only the passwords of the four roles
 
 #### Scenario: A guard object is altered
-- **WHEN** a declared guard function or trigger is missing, disabled, changed in its definition, owner, security mode or search path, or attached to another table
+- **WHEN** a declared guard function or trigger is missing, disabled, changed in its definition, owner, security mode or search path, or attached to another table, or a table of `public` has a rewrite rule
 - **THEN** `db-verify` exits non-zero and names the difference
