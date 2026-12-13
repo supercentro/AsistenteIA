@@ -248,6 +248,17 @@ This describes the Compose stack of one development machine. It is not a product
 | Backups and recovery | two verified copies of the dump taken before the real run, kept outside the repository; the `backend/.env*.pre-17b` copies and the `:pre-17b` image tags of `backend` and `worker`; the git recovery refs. Nothing was deleted and the clean-up of the `*.pre-17b` copies is not authorised |
 | Not exercised on this machine | a plain `docker compose up` (the one-shots `bootstrap` and `migrate`), see the warning in section 2 |
 
+#### State after the upgrade to `0016` (2026-12-13)
+
+| Item | State |
+|---|---|
+| Database `asistenteia` | revision `0016`; `db-verify` without findings, no drift; data unchanged by the upgrade |
+| Services | `backend` and `worker` restarted on the code of `main` at `5ea14d5`; `db` and `frontend` not restarted; optional features off; no administrator account |
+| Rollback | image tags `:pre-0016`; two verified copies of the dump taken in the window, outside the repository |
+| Pending | the owner's check of sign-in and subject access; the weekly `db-audit-purge` (first by 2026-12-20) |
+
+Evidence: report `2026-12-13-local-upgrade.md` of the change `operator-audit-and-cli-guard`.
+
 #### Plan: applying `0005` to the development database (prepared and executed on the local development database on 2026-11-12)
 
 This plan was written before the operation and followed on 2026-11-12; it stays as the reproducible procedure for another database, and the headings that say *planned* are the original wording. The corrections found while executing it are listed after section 4. Applying it to any other database needs the owner's explicit authorisation. Section 1 describes the state **before** the operation.
@@ -347,11 +358,11 @@ docker compose run --rm -e APP_ENV=development cli seed
 
 ```bash
 docker compose exec db psql -U asistente -d asistenteia -c "SET ROLE asistente_migrator" -c "SELECT occurred_at, db_role, operation, account_id, account_role, changed_columns, row_count FROM operator_audit_events ORDER BY occurred_at DESC LIMIT 50"
-# Required operator step, at least every 90 days (nothing schedules it):
+# Required operator step, at least every 7 days (nothing schedules it; records may then last up to about 372 days):
 docker compose run --rm --no-deps migrate python -m app.cli db-audit-purge
 ```
 
-**Upgrading to `0016`** (needs the owner's authorisation on any persistent database, with the preconditions of the dangerous operations above): verified backup and a rehearsal on a disposable restore; stop `backend`, `worker` and the CLI; `db-migrate` (it creates the table and installs the guards with the grants); `db-verify` without findings; restart without `bootstrap`. `db-adopt --rollback` keeps the guards: the three functions go to the administrator with the tables, the two audit ones then run with that role's rights, and a later `db-adopt` gives them back to the migrator. A database migrated with plain Alembic has the table and **no guards**: run `db-grants`. `db-grants` (and so `db-migrate`, which Compose runs on every `up`) waits up to 10 s for open writes to `users` and fails if one stays open. **Downgrading `0016` deletes every audit record** and removes the guards; it needs the owner's authorisation and a backup. To go back to earlier code, run the downgrade first with the new image (the earlier `db-verify` reports the new table and triggers, and the earlier `db-migrate` does not know the revision).
+**Upgrading to `0016`** (needs the owner's authorisation on any persistent database, with the preconditions of the dangerous operations above): verified backup and a rehearsal on a disposable restore; stop `backend`, `worker` and the CLI; `db-migrate` (it creates the table and installs the guards with the grants; if it reports that the grants failed, the database is at `0016` without guards: close the open write and run `db-grants` before starting anything); `db-verify` without findings; restart without `bootstrap`. `db-adopt --rollback` keeps the guards: the three functions go to the administrator with the tables, the two audit ones then run with that role's rights, and a later `db-adopt` gives them back to the migrator. A database migrated with plain Alembic has the table and **no guards**: run `db-grants`. `db-grants` (and so `db-migrate`, which Compose runs on every `up`) waits up to 10 s for open writes to `users` and fails if one stays open. **Downgrading `0016` deletes every audit record** and removes the guards; it needs the owner's authorisation and a backup. To go back to earlier code, run the downgrade first with the new image (the earlier `db-verify` reports the new table and triggers, and the earlier `db-migrate` does not know the revision).
 
 **Administrator accounts** (change `admin-role`) are created only with `create-admin`, with the same options and input rules as `create-teacher`; there is no default account and `seed` creates none. An administrator reaches only its own account and an empty start page: no subject, document or conversation. It can delete its account with `DELETE /api/v1/users/me` and its password; the downgrade of migration `0013` refuses while any exists. Recovery and removal need no SQL (change `admin-security`, migration `0014`). Each command takes `--email`, accepts only an account with role `admin` and gives one and the same refusal (exit 1, nothing changed) for a missing account and for an account of another role; none prints a password, a hash or a token:
 
