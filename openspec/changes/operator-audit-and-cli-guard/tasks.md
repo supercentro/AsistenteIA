@@ -45,3 +45,10 @@ The owner authorised PR-1 (section 1) on 2026-12-12; section 2 (PR-2) on the sam
 ## Workflow follow-up
 
 - Commit, push, Pull Request, merge, upgrade of the local stack, sync and archive each need the owner's explicit authorisation.
+
+State on 2026-12-13 (not tasks of this change):
+
+- Done with authorisation: both Pull Requests, the upgrade of the local stack and its documentation (#91).
+- Checked by the owner: sign-in with an existing account and access to a subject, PASS.
+- Open: the weekly `db-audit-purge` by hand (first by 2026-12-20; `reports/2026-12-13-weekly-purge-proposal.md`);
+  sync and archive; TD-100, open and High.

@@ -33,18 +33,27 @@ the backup (SHA-256 starts `1480b33169038342`). Its failure paths were exercised
 | Services | code worktree at `5ea14d5`; `backend` and `worker` restarted; health and OpenAPI `200`, frontend `200`, request without token `401`, sign-in of an unknown account `401`; no traceback or permission error in the logs |
 | Images | `migrate` and `cli` retagged to the rehearsed image; the others unchanged |
 
+## Checked by the owner after the window
+
+On 2026-12-13 the owner reported, from their own test on the upgraded stack: sign-in with an existing account PASS,
+access to a subject PASS. This is the owner's report; no log or capture of it was taken.
+
+## Publication
+
+PR #91 (documentation) was merged as `1589b87`; CI (`backend`, `frontend`, `privileges`) and CodeQL passed on that
+commit at the first attempt. On the pull request, one of the two `frontend` runs failed once and passed when the
+failed job was run again (see TD-068).
+
 ## Not verified on the real stack
 
-- Sign-in with a real account and access to a subject: **pending the owner's check**.
 - Chat (it uses the real provider) and document upload: not exercised. They were exercised in the rehearsal with fake
   providers.
 - A committed operator write and a purge: none was made.
 
 ## Pending
 
-- The owner's sign-in and subject check.
 - `db-audit-purge` every 7 days, by hand; first run by 2026-12-20. Nothing is old enough to be deleted before December
-  2027. No automation exists or is authorised.
+  2027. No automation exists or is authorised. Operating proposal: `2026-12-13-weekly-purge-proposal.md`.
 - The `migrate` and `bootstrap` containers created by an earlier upgrade still exist in state `Created`:
   `docker compose start` would run them. Removing them needs authorisation.
 - TD-100 stays **open** and **High**.

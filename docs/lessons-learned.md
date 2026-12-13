@@ -700,3 +700,10 @@ Sources: `openspec/changes/archive/2026-10-27-project-scaffold/` and `.../2026-1
 - **Preventive measure:** for any status that asserts compliance, list every input that can be unknown and test each one, including a partly known record. When a review finds one cause of a false "all well", check the same status for the others.
 - **Status:** implemented for the budget states of the dashboard; the report command keeps its lower-bound comparison.
 - **Evidence:** `backend/app/services/llm_usage_report.py`, `backend/tests/unit/test_llm_usage_dashboard.py`, pull request #79.
+
+### L75. A script that drives a database operation is reviewed as code before it runs
+
+- **What happened:** during the upgrade to `0016`, the first rehearsal script would have removed files through a variable path with a glob and would have continued after a failed check; its execution was blocked before anything ran. Later, the window script, as first prepared, passed the whole `.env.roles` (with the administrator URL, not needed) to `db-verify` and had no drift check and no check that a write is recorded; the owner's conditions made this visible and it was corrected before the run.
+- **Preventive measure:** before proposing to run such a script: stop at the first failure; delete only literal names inside a verified directory of the run and resources labelled by the run; hand each container only the variables its command needs; exercise its failure paths with fake commands and its new statements on a disposable restore.
+- **Status:** applied to the scripts used for this upgrade; they are outside the repository, so it is a manual practice.
+- **Evidence:** `openspec/changes/operator-audit-and-cli-guard/reports/2026-12-13-local-upgrade.md`.
