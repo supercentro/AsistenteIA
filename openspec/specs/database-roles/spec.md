@@ -323,8 +323,8 @@ The privilege matrix SHALL grant the account-security columns of `users` (token 
 - **THEN** the statement succeeds, and it cannot read or write any other table it had no access to before
 
 #### Scenario: The CLI role
-- **WHEN** the CLI role updates `password_hash`, the token version, the disabled state, the factor generation, the failure counter or the lock time
-- **THEN** the statements succeed, and an update of `role` or `email` is refused
+- **WHEN** the CLI role updates `password_hash`, the token version, the disabled state, the factor generation, the failure counter or the lock time of an administrator account, without lowering the token version and keeping, resetting or enrolling the next factor generation
+- **THEN** the statements succeed, and an update of `role` or `email` is refused, as is any update of a teacher or student account
 
 #### Scenario: The worker role
 - **WHEN** the worker role reads or writes `users`
