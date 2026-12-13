@@ -255,7 +255,8 @@ This describes the Compose stack of one development machine. It is not a product
 | Database `asistenteia` | revision `0016`; `db-verify` without findings, no drift; data unchanged by the upgrade |
 | Services | `backend` and `worker` restarted on the code of `main` at `5ea14d5`; `db` and `frontend` not restarted; optional features off; no administrator account |
 | Rollback | image tags `:pre-0016`; two verified copies of the dump taken in the window, outside the repository |
-| Pending | the owner's check of sign-in and subject access; the weekly `db-audit-purge` (first by 2026-12-20) |
+| Checked by the owner (2026-12-13) | sign-in with an existing account and access to a subject: PASS |
+| Pending | the weekly `db-audit-purge`, by hand (first by 2026-12-20) |
 
 Evidence: report `2026-12-13-local-upgrade.md` of the change `operator-audit-and-cli-guard`.
 
