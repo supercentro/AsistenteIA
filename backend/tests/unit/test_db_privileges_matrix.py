@@ -105,6 +105,7 @@ def test_the_deletions_are_exactly_the_decided_ones() -> None:
         (APP, "document_topics"),
         (APP, "documents"),
         (APP, "enrollments"),
+        (APP, "practice_questions"),  # change `practice-question-bank`
         (APP, "student_subject_preferences"),  # change `student-learning-profile`
         (APP, "subjects"),
         (APP, "users"),

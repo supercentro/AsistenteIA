@@ -70,6 +70,7 @@ def test_the_record_has_no_field_for_content_or_identity() -> None:
         "output_tokens",
         "reasoning_tokens",
         "cached_tokens",
+        "purpose",
     }
 
 

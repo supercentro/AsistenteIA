@@ -392,10 +392,11 @@ def _usage_report(
         today=today,
         daily_attempts_limit=settings.llm_usage_daily_attempts_limit,
         monthly_cost_limit_usd=settings.llm_usage_monthly_cost_limit_usd,
+        by_purpose=True,
     )
     out(
         "day model backend calls failures requests latency_avg/max_ms tokens_in/out "
-        "unmeasured estimated_usd"
+        "unmeasured estimated_usd purpose"
     )
     for row in report.rows:
         if row.day < first_shown:
@@ -407,7 +408,7 @@ def _usage_report(
         out(
             f"{row.day} {row.model} {row.backend} {row.calls} {row.failures} {requests} "
             f"{row.latency_avg_ms}/{row.latency_max_ms} {row.input_tokens}/{row.output_tokens} "
-            f"{row.unmeasured_calls} {cost}"
+            f"{row.unmeasured_calls} {cost} {row.purpose}"
         )
     for note in report.notes:
         out(f"note: {note}")

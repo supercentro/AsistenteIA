@@ -50,3 +50,11 @@ export function llmUsageDashboardEnabled(): boolean {
 export function studentPreferencesEnabled(): boolean {
   return import.meta.env.VITE_STUDENT_PREFERENCES_ENABLED === 'true'
 }
+
+/**
+ * Switch of the practice questions of a teacher (change `practice-question-bank`). Public and not a
+ * security control: the backend `PRACTICE_QUESTIONS_ENABLED` decides. Only `true` turns it on.
+ */
+export function practiceQuestionsEnabled(): boolean {
+  return import.meta.env.VITE_PRACTICE_QUESTIONS_ENABLED === 'true'
+}

@@ -21,6 +21,7 @@ tags:
   - name: Enrollments
   - name: Documents
   - name: Topics
+  - name: Practice
   - name: Chat
   - name: Conversations
   - name: Preferences
@@ -755,6 +756,187 @@ paths:
         '500': { $ref: '#/components/responses/InternalError' }
         '503': { $ref: '#/components/responses/ServiceUnavailable' }
 
+  /subjects/{subject_id}/documents/{document_id}/practice-questions:
+    parameters:
+      - $ref: '#/components/parameters/SubjectId'
+      - name: document_id
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    get:
+      tags: [Practice]
+      summary: Questions of one document (owner teacher, disabled by default)
+      description: |
+        Drafts and published questions in creation order, with their sources. Switched off unless
+        `PRACTICE_QUESTIONS_ENABLED` is on. There is no student route.
+      responses:
+        '200':
+          description: The questions
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PracticeQuestionList' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '500': { $ref: '#/components/responses/InternalError' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
+    post:
+      tags: [Practice]
+      summary: Generate draft questions from one document (owner teacher, disabled by default)
+      description: |
+        Generates up to `count` multiple-choice drafts from the fragments of a ready document, or of one of
+        its topics. At most 20 fragments and 12000 characters are sent to the model, with the number of
+        questions and nothing else. Items that break a rule are discarded and counted. A document holds at
+        most 100 questions. Rate limited per teacher account. Nothing is published.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/PracticeGenerationRequest' }
+      responses:
+        '201':
+          description: The stored drafts
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PracticeGenerationResponse' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409':
+          description: Error code `CONFLICT`; `details.reason` is `not_ready`, `no_material` or `limit_reached`
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+        '422':
+          description: Error code `VALIDATION_ERROR`
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+        '429':
+          description: Error code `RATE_LIMITED`
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+        '502':
+          description: Error code `LLM_UNAVAILABLE`, `LLM_BLOCKED` or `LLM_INVALID_OUTPUT`; nothing is stored
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+        '500': { $ref: '#/components/responses/InternalError' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
+  /subjects/{subject_id}/practice-questions/{question_id}:
+    parameters:
+      - $ref: '#/components/parameters/SubjectId'
+      - name: question_id
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    put:
+      tags: [Practice]
+      summary: Edit a question; it returns to draft (owner teacher)
+      description: Replaces the texts and the correct option. `revision` is the one that was read.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/PracticeQuestionEdit' }
+      responses:
+        '200':
+          description: The question, as a draft
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PracticeQuestionView' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409':
+          description: Error code `CONFLICT`; `details.reason` is `stale`
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+        '422':
+          description: Error code `VALIDATION_ERROR`
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+        '500': { $ref: '#/components/responses/InternalError' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
+    delete:
+      tags: [Practice]
+      summary: Delete a question (owner teacher)
+      description: Removes the question and its source references. `revision` is the one that was read.
+      parameters:
+        - name: revision
+          in: query
+          required: true
+          schema: { type: integer, minimum: 1, maximum: 2000000000 }
+      responses:
+        '204': { description: Deleted }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409':
+          description: Error code `CONFLICT`; `details.reason` is `stale`
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+        '422':
+          description: Error code `VALIDATION_ERROR`
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+        '500': { $ref: '#/components/responses/InternalError' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
+  /subjects/{subject_id}/practice-questions/{question_id}/publish:
+    parameters:
+      - $ref: '#/components/parameters/SubjectId'
+      - name: question_id
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    post:
+      tags: [Practice]
+      summary: Publish a reviewed question (owner teacher)
+      description: Publishing a published question changes nothing.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/PracticeRevisionBody' }
+      responses:
+        '200':
+          description: The question
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PracticeQuestionView' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409':
+          description: Error code `CONFLICT`; `details.reason` is `stale`
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+        '422':
+          description: Error code `VALIDATION_ERROR`
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+        '500': { $ref: '#/components/responses/InternalError' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
+  /subjects/{subject_id}/practice-questions/{question_id}/unpublish:
+    parameters:
+      - $ref: '#/components/parameters/SubjectId'
+      - name: question_id
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    post:
+      tags: [Practice]
+      summary: Return a question to draft (owner teacher)
+      description: Returning a draft to draft changes nothing.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/PracticeRevisionBody' }
+      responses:
+        '200':
+          description: The question
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PracticeQuestionView' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409':
+          description: Error code `CONFLICT`; `details.reason` is `stale`
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+        '422':
+          description: Error code `VALIDATION_ERROR`
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+        '500': { $ref: '#/components/responses/InternalError' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
   /subjects/{subject_id}/documents:
     parameters:
       - $ref: '#/components/parameters/SubjectId'
@@ -1176,6 +1358,96 @@ components:
           format: date-time
           nullable: true
           description: When the choices were last replaced; null when nothing is stored.
+    PracticeGenerationRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        count: { type: integer, minimum: 1, maximum: 10, default: 5 }
+        topic_id:
+          type: string
+          nullable: true
+          maxLength: 100
+          description: A topic of the document; an unknown or malformed value is 404.
+    PracticeQuestionEdit:
+      type: object
+      required: [revision, text, options, correct_option, explanation]
+      additionalProperties: false
+      properties:
+        revision: { type: integer, minimum: 1, maximum: 2000000000 }
+        text: { type: string, maxLength: 4000, description: 1 to 500 characters on one line after collapsing spaces }
+        options:
+          type: array
+          minItems: 4
+          maxItems: 4
+          items: { type: string, maxLength: 4000, description: 1 to 200 characters; the four are different }
+        correct_option: { type: integer, minimum: 0, maximum: 3 }
+        explanation: { type: string, maxLength: 4000, description: 1 to 1000 characters on one line }
+    PracticeRevisionBody:
+      type: object
+      required: [revision]
+      additionalProperties: false
+      properties:
+        revision: { type: integer, minimum: 1, maximum: 2000000000 }
+    PracticeSourceView:
+      type: object
+      required: [page_number, snippet]
+      properties:
+        page_number: { type: integer, nullable: true }
+        snippet: { type: string }
+    PracticeQuestionTopic:
+      type: object
+      nullable: true
+      required: [title, start_page, end_page]
+      description: The topic the question was generated from, as it was then.
+      properties:
+        title: { type: string }
+        start_page: { type: integer }
+        end_page: { type: integer }
+    PracticeQuestionView:
+      type: object
+      required: [id, document_id, state, text, options, correct_option, explanation, revision, topic, sources, created_at, updated_at]
+      properties:
+        id: { type: string, format: uuid }
+        document_id: { type: string, format: uuid }
+        state: { type: string, enum: [draft, published] }
+        text: { type: string }
+        options: { type: array, items: { type: string } }
+        correct_option: { type: integer }
+        explanation: { type: string }
+        revision: { type: integer }
+        topic: { $ref: '#/components/schemas/PracticeQuestionTopic' }
+        sources:
+          type: array
+          items: { $ref: '#/components/schemas/PracticeSourceView' }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+    PracticeTopicOption:
+      type: object
+      required: [id, title, start_page, end_page]
+      properties:
+        id: { type: string, format: uuid }
+        title: { type: string }
+        start_page: { type: integer }
+        end_page: { type: integer }
+    PracticeQuestionList:
+      type: object
+      required: [items, topics]
+      properties:
+        topics:
+          type: array
+          description: The current topics of the document, to generate from.
+          items: { $ref: '#/components/schemas/PracticeTopicOption' }
+        items:
+          type: array
+          items: { $ref: '#/components/schemas/PracticeQuestionView' }
+    PracticeGenerationResponse:
+      type: object
+      required: [items, discarded]
+      properties:
+        items:
+          type: array
+          items: { $ref: '#/components/schemas/PracticeQuestionView' }
+        discarded: { type: integer, description: Items of the model that broke a rule or exceeded the count }
     Error:
       type: object
       required: [code, message]
@@ -1189,7 +1461,7 @@ components:
             Document upload adds PAYLOAD_TOO_LARGE (413), UNSUPPORTED_MEDIA_TYPE (415), REQUEST_TIMEOUT (408),
             DOCUMENT_QUOTA_EXCEEDED (409) and INGESTION_QUEUE_FULL (503); its 422 keeps VALIDATION_ERROR and puts a
             fixed reason in `details.reason`. The failure codes of a document (`Document.error_code`) are a separate,
-            closed list.
+            closed list. Practice question generation adds LLM_INVALID_OUTPUT (502).
           example: CONSENT_REQUIRED
         message: { type: string }
         details: { type: object, additionalProperties: true, nullable: true }

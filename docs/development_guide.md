@@ -446,6 +446,16 @@ Change `llm-usage-dashboard`, **off by default**, for an account with the role `
 
 Rows appear only while `LLM_USAGE_METERING_ENABLED=true`; with it off the screen says so and no limit is shown as respected. Leave the optional variables commented rather than empty: an empty or invalid number stops the API even with the dashboard off. The screen shows a limit as respected only when the recorded calls suffice to check it: one call of today without attempt count, or one call of the month without price or without tokens that have a price above zero (usual after a timeout or a provider error), makes the state "cannot be checked" unless the known consumption already passes the limit. The report command keeps comparing the known figures as a lower bound, so its exit code can differ. A month with metering switched on partway, or with rows already purged, is also a lower bound that the screen does not detect. No administrator is to be enabled in production before TD-097 is evaluated. To roll back, switch both settings off; reverting the code and running `db-grants` also removes the read grant.
 
+## Practice questions
+
+Change `practice-question-bank`, **off by default**, for a teacher: questions generated from one ready document (or one of its topics), reviewed and published by the teacher. There is no student screen. **Fictitious data only**: with `LLM_BACKEND=gemini`, fragments of the material are sent to the provider. To try it in a disposable environment:
+
+1. Apply migration `0017` and its grants with `db-migrate` (check with `db-verify`). **The migration and grants are a precondition of deploying this code, with the capability on or off**: the usage record of every chat call writes the new `purpose` column.
+2. In `backend/.env`: `PRACTICE_QUESTIONS_ENABLED=true` (and `PRACTICE_GENERATION_RATE_LIMIT`, per teacher account, default `5/minute`).
+3. In `frontend/.env`: `VITE_PRACTICE_QUESTIONS_ENABLED=true`. Each ready document of a subject then has a link to its questions.
+
+The model, its timeout and attempts are those of the chat (`CHAT_LLM_*`). `LLM_BACKEND=fake` returns fixed questions. The downgrade of `0017` deletes every question: on a database with data it needs the owner's authorisation.
+
 ## Document ingestion: worker, model and limits
 
 Uploads (`POST /api/v1/subjects/{id}/documents`) store the file and a job in PostgreSQL and answer `202`; the **worker** (`python -m app.worker`, Compose service `worker`, image target `worker`) extracts text, chunks it, embeds it with the real model and writes the chunks. The API also loads the embedding model at startup for RAG queries (`POST /chat`). Follow the progress by listing the documents of the subject (`status`: `pending`, `processing`, `ready`, `failed`; a failed document has `error_code` and `error_message`).

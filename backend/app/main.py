@@ -50,6 +50,11 @@ def create_app(
     app.state.chat_rate_limiter = RateLimiter(
         settings.chat_rate_limit, "chat", "Too many chat requests. Try again later."
     )
+    app.state.practice_rate_limiter = RateLimiter(
+        settings.practice_generation_rate_limit,
+        "practice",
+        "Too many generation requests. Try again later.",
+    )
     app.state.account_delete_rate_limiter = RateLimiter(
         settings.account_delete_rate_limit,
         "account-delete",

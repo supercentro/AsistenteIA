@@ -266,6 +266,15 @@ def require_student_preferences(
     return student
 
 
+def require_practice_questions(
+    teacher: Annotated[User, Depends(require_teacher)], settings: AppSettings
+) -> User:
+    """The teacher of an installation that switched the capability on; others see a 404."""
+    if not settings.practice_questions_enabled:
+        raise NotFoundError("Resource not found")
+    return teacher
+
+
 def get_preference_service(
     db: DbSession,
     settings: AppSettings,

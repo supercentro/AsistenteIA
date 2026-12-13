@@ -1,15 +1,15 @@
 """One row per model call, for operational consumption figures. See docs/data-model.md.
 
 Change `llm-usage-metering`. The row holds no content and no reference to a person, subject,
-conversation or message; the time is stored truncated to the hour. No column has a server default:
-the application supplies every value. Its role inserts, and reads every column but `id`
+conversation or message; the time is stored truncated to the hour. The application supplies every
+value; only `purpose` has a server default. Its role inserts, and reads every column but `id`
 (change `llm-usage-dashboard`); it never updates or deletes.
 """
 
 import uuid
 from datetime import datetime
 
-from sqlalchemy import CheckConstraint, DateTime, Index, Integer, SmallInteger, String
+from sqlalchemy import CheckConstraint, DateTime, Index, Integer, SmallInteger, String, text
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -34,6 +34,7 @@ class LLMUsageEvent(Base):
             name="outcome_known",
         ),
         *(CheckConstraint(f"{name} >= 0", name=f"{name}_not_negative") for name in _NON_NEGATIVE),
+        CheckConstraint("purpose IN ('chat', 'practice')", name="purpose_known"),
         Index(None, "occurred_at"),  # the report and the purge read by time
     )
     __mapper_args__ = {"eager_defaults": False}
@@ -50,3 +51,6 @@ class LLMUsageEvent(Base):
     output_tokens: Mapped[int | None] = mapped_column(Integer)
     reasoning_tokens: Mapped[int | None] = mapped_column(Integer)
     cached_tokens: Mapped[int | None] = mapped_column(Integer)
+    # What the call was made for (change `practice-question-bank`). The default is for the rows
+    # written before the column existed.
+    purpose: Mapped[str] = mapped_column(String(16), nullable=False, server_default=text("'chat'"))

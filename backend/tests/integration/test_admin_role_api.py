@@ -62,6 +62,12 @@ ROUTES: dict[tuple[str, str], frozenset[UserRole]] = {
     ("GET", SUBJECT + "/activity/signals"): TEACHER,
     ("GET", SUBJECT + "/documents/{document_id}/topics"): TEACHER,
     ("PUT", SUBJECT + "/documents/{document_id}/topics"): TEACHER,
+    ("POST", SUBJECT + "/documents/{document_id}/practice-questions"): TEACHER,
+    ("GET", SUBJECT + "/documents/{document_id}/practice-questions"): TEACHER,
+    ("PUT", SUBJECT + "/practice-questions/{question_id}"): TEACHER,
+    ("DELETE", SUBJECT + "/practice-questions/{question_id}"): TEACHER,
+    ("POST", SUBJECT + "/practice-questions/{question_id}/publish"): TEACHER,
+    ("POST", SUBJECT + "/practice-questions/{question_id}/unpublish"): TEACHER,
     ("GET", SUBJECT + "/preferences"): STUDENT,
     ("PUT", SUBJECT + "/preferences"): STUDENT,
     ("DELETE", SUBJECT + "/preferences"): STUDENT,
@@ -78,6 +84,7 @@ SWITCHES = (
     "teacher_signals_enabled",
     "student_preferences_enabled",
     "llm_usage_dashboard_enabled",
+    "practice_questions_enabled",
 )
 
 
@@ -94,6 +101,7 @@ def call(client: TestClient, method: str, path: str, token: str | None, subject:
         document_id=uuid.uuid4(),
         student_id=uuid.uuid4(),
         conversation_id=uuid.uuid4(),
+        question_id=uuid.uuid4(),
     )
     headers = bearer(token) if token else {}
     body: dict[str, Any] | None = {} if method in {"POST", "PUT"} else None

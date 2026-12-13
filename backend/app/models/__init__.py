@@ -3,6 +3,7 @@ from app.models.document import Document, DocumentChunk, DocumentStatus
 from app.models.ingestion import DOCUMENT_ERROR_MESSAGES, DocumentErrorCode, IngestionJob
 from app.models.llm_usage import LLMUsageEvent
 from app.models.operator_audit import OperatorAuditEvent
+from app.models.practice import PracticeQuestion, PracticeQuestionSource, QuestionState
 from app.models.preference import AnswerLength, ExplanationStyle, StudentSubjectPreference
 from app.models.subject import Enrollment, Subject
 from app.models.topic import DocumentTopic, DocumentTopicSet, TopicSource
@@ -26,6 +27,9 @@ __all__ = [
     "MessageRole",
     "MessageSource",
     "OperatorAuditEvent",
+    "PracticeQuestion",
+    "PracticeQuestionSource",
+    "QuestionState",
     "StudentSubjectPreference",
     "Subject",
     "TopicSource",

@@ -174,6 +174,26 @@ class TopicConflictError(AppError):
         super().__init__("The topics cannot be saved", details={"reason": str(reason)})
 
 
+class PracticeConflictError(AppError):
+    """A practice question operation that the current state refuses; `details.reason` is fixed."""
+
+    status_code = 409
+    code = "CONFLICT"
+
+    def __init__(self, reason: str) -> None:
+        super().__init__("The operation cannot be done now", details={"reason": str(reason)})
+
+
+class PracticeOutputError(AppError):
+    """The model answered, but with no usable question."""
+
+    status_code = 502
+    code = "LLM_INVALID_OUTPUT"
+
+    def __init__(self) -> None:
+        super().__init__("The language model gave no usable question")
+
+
 class ConsentRequiredError(ForbiddenError):
     """The student has not accepted the current privacy policy version."""
 

@@ -36,6 +36,12 @@ TOPIC_PATHS = [
 SIGNAL_PATHS = ["/subjects/{subject_id}/activity/signals"]
 USAGE_PATHS = ["/admin/llm-usage"]
 PREFERENCE_PATHS = ["/subjects/{subject_id}/preferences", "/users/me/preferences"]
+PRACTICE_PATHS = [
+    "/subjects/{subject_id}/documents/{document_id}/practice-questions",
+    "/subjects/{subject_id}/practice-questions/{question_id}",
+    "/subjects/{subject_id}/practice-questions/{question_id}/publish",
+    "/subjects/{subject_id}/practice-questions/{question_id}/unpublish",
+]
 Spec = Mapping[str, Any]
 
 
@@ -335,3 +341,27 @@ def test_the_usage_contract_has_no_field_for_a_record_or_a_person(spec: Spec) ->
     assert not {f for f in fields if f == "id" or f.endswith("_id")}
     assert not fields & {"occurred_at", "hour", "user", "student", "subject", "question", "answer"}
     assert spec["paths"][USAGE_PATHS[0]].keys() <= {"get"}  # read only
+
+
+@pytest.mark.parametrize(
+    "schema_name",
+    [
+        "PracticeGenerationRequest",
+        "PracticeGenerationResponse",
+        "PracticeQuestionView",
+        "PracticeQuestionEdit",
+        "PracticeQuestionList",
+        "PracticeSourceView",
+        "PracticeQuestionTopic",
+        "PracticeRevisionBody",
+        "PracticeTopicOption",
+    ],
+)
+def test_the_application_publishes_the_practice_contract(spec: Spec, schema_name: str) -> None:
+    app = create_app(build_settings("postgresql+psycopg://user:pw@localhost:5432/contract_test"))
+
+    found = contract_differences(
+        spec, app.openapi(), PRACTICE_PATHS, server_prefix(spec), schema_name=schema_name
+    )
+
+    assert found == []

@@ -162,6 +162,30 @@ SCENARIOS = {
         "DELETE",
         f"{API}/users/me/preferences",
     ): "test_explanation_preferences_are_written_read_and_deleted_under_the_app_role",
+    (
+        "GET",
+        f"{API}/subjects/{{subject_id}}/documents/{{document_id}}/practice-questions",
+    ): "test_practice_questions_are_written_and_deleted_under_the_app_role",
+    (
+        "POST",
+        f"{API}/subjects/{{subject_id}}/documents/{{document_id}}/practice-questions",
+    ): "test_practice_questions_are_written_and_deleted_under_the_app_role",
+    (
+        "PUT",
+        f"{API}/subjects/{{subject_id}}/practice-questions/{{question_id}}",
+    ): "test_practice_questions_are_written_and_deleted_under_the_app_role",
+    (
+        "DELETE",
+        f"{API}/subjects/{{subject_id}}/practice-questions/{{question_id}}",
+    ): "test_practice_questions_are_written_and_deleted_under_the_app_role",
+    (
+        "POST",
+        f"{API}/subjects/{{subject_id}}/practice-questions/{{question_id}}/publish",
+    ): "test_practice_questions_are_written_and_deleted_under_the_app_role",
+    (
+        "POST",
+        f"{API}/subjects/{{subject_id}}/practice-questions/{{question_id}}/unpublish",
+    ): "test_practice_questions_are_written_and_deleted_under_the_app_role",
     ("GET", f"{API}/admin/llm-usage"): "test_the_usage_figures_are_read_under_the_app_role",
 }
 
@@ -821,3 +845,67 @@ def test_the_usage_figures_are_read_under_the_app_role(cluster: Cluster, own_dat
     assert response.status_code == 200, response.text
     assert response.json()["totals"]["calls"] == 1
     assert one(cluster, own_database, "SELECT count(*) FROM llm_usage_events") == 1
+
+
+def test_practice_questions_are_written_and_deleted_under_the_app_role(
+    cluster: Cluster, own_database: str
+) -> None:
+    switches = {"practice_questions_enabled": True, "llm_usage_metering_enabled": True}
+    with api(cluster, own_database, **switches) as client:
+        _, headers, subject = teacher_and_subject(cluster, own_database, client)
+        admin = cluster.admin(own_database)
+        document = insert_document_row(admin, uuid.UUID(subject), "notes.md", "ready")
+        insert_chunk_row(admin, document, uuid.UUID(subject))
+
+        generated = client.post(
+            f"{API}/subjects/{subject}/documents/{document}/practice-questions",
+            json={"count": 2},
+            headers=headers,
+        )
+        assert generated.status_code == 201, generated.text
+        question, other = (item["id"] for item in generated.json()["items"])
+        assert one(cluster, own_database, "SELECT count(*) FROM practice_question_sources") == 2
+        assert one(cluster, own_database, "SELECT purpose FROM llm_usage_events") == "practice"
+        listed = client.get(
+            f"{API}/subjects/{subject}/documents/{document}/practice-questions", headers=headers
+        )
+        assert listed.status_code == 200 and len(listed.json()["items"]) == 2
+
+        published = client.post(
+            f"{API}/subjects/{subject}/practice-questions/{question}/publish",
+            json={"revision": 1},
+            headers=headers,
+        )
+        assert published.status_code == 200, published.text
+        withdrawn = client.post(
+            f"{API}/subjects/{subject}/practice-questions/{question}/unpublish",
+            json={"revision": 2},
+            headers=headers,
+        )
+        assert withdrawn.status_code == 200, withdrawn.text
+        edited = client.put(
+            f"{API}/subjects/{subject}/practice-questions/{question}",
+            json={
+                "revision": 3,
+                "text": "Edited?",
+                "options": ["a", "b", "c", "d"],
+                "correct_option": 1,
+                "explanation": "Edited.",
+            },
+            headers=headers,
+        )
+        assert edited.status_code == 200, edited.text
+        assert one(
+            cluster, own_database, "SELECT text FROM practice_questions WHERE revision = 4"
+        ) == ("Edited?")
+        removed = client.delete(
+            f"{API}/subjects/{subject}/practice-questions/{question}",
+            params={"revision": 4},
+            headers=headers,
+        )
+        assert removed.status_code == 204, removed.text
+        assert rows(cluster, own_database, "SELECT id::text FROM practice_questions") == [(other,)]
+
+        deleted = client.delete(f"{API}/subjects/{subject}/documents/{document}", headers=headers)
+        assert deleted.status_code == 204, deleted.text
+        assert one(cluster, own_database, "SELECT count(*) FROM practice_questions") == 0

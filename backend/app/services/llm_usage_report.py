@@ -48,6 +48,7 @@ class UsageRow:
     output_tokens: int
     unmeasured_calls: int
     estimated_cost_usd: float | None
+    purpose: str | None = None
 
 
 @dataclass(frozen=True)
@@ -80,12 +81,16 @@ def build_report(
     today: date,
     daily_attempts_limit: int | None = None,
     monthly_cost_limit_usd: float | None = None,
+    by_purpose: bool = False,
 ) -> UsageReport:
-    groups: dict[tuple[date, str, str], list[UsageFigures]] = defaultdict(list)
+    # `by_purpose` splits each row by what the calls were made for (change
+    # `practice-question-bank`); the dashboard keeps one row per day, model and backend.
+    groups: dict[tuple[date, str, str, str], list[UsageFigures]] = defaultdict(list)
     for record in records:
-        groups[(utc_day(record), record.model, record.backend)].append(record)
+        purpose = record.purpose if by_purpose else ""
+        groups[(utc_day(record), record.model, record.backend, purpose)].append(record)
     rows = []
-    for (day, model, backend), items in sorted(groups.items()):
+    for (day, model, backend, purpose), items in sorted(groups.items()):
         # The fake model reaches no provider: its rows are shown, never priced or counted.
         price = prices.get(model) if backend == "gemini" else None
         measured = [item for item in items if is_measured(item)]
@@ -105,6 +110,7 @@ def build_report(
                 output_tokens=sum(item.output_tokens or 0 for item in measured),
                 unmeasured_calls=len(items) - len(measured),
                 estimated_cost_usd=cost,
+                purpose=purpose or None,
             )
         )
     real = [r for r in records if r.backend == "gemini"]

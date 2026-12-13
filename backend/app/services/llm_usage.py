@@ -82,6 +82,7 @@ async def metered(
     sink: Callable[[UsageRecord], None],
     model: str,
     backend: str,
+    purpose: str = "chat",
 ) -> str:
     """Run one model call and hand one record of it to `sink`. A cancelled request leaves none."""
     call_id = uuid.uuid4()
@@ -104,6 +105,7 @@ async def metered(
                 output_tokens=report.output_tokens,
                 reasoning_tokens=report.reasoning_tokens,
                 cached_tokens=report.cached_tokens,
+                purpose=purpose,
             )
             await run_in_threadpool(sink, item)
         except Exception:  # noqa: BLE001 - measuring never fails the chat; no detail is logged
