@@ -43,3 +43,6 @@ without operations on the persistent database.
 ## Workflow follow-up
 
 - Commit, push, Pull Request, merge, registration of the task, sync and archive each need the owner's authorisation.
+
+State on 2026-12-13 (not tasks of this change): merged (#96); the task registered and run once with the owner's
+authorisation (`reports/2026-12-13-activation.md`); specs synced and change archived.
