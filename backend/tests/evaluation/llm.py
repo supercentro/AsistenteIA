@@ -50,4 +50,7 @@ def build_gemini_service(settings: Settings) -> HarnessGeminiService:
         timeout=settings.chat_llm_timeout_seconds,
         max_retries=1,  # HttpRetryOptions(attempts=1): a single attempt, no hidden retries
     )
-    return HarnessGeminiService(RecordingModel(model), settings.chat_llm_timeout_seconds)
+    # Above the client timeout on purpose: the application deadline must not cancel the call before
+    # the client reports its own error, which the harness records by kind.
+    deadline = settings.chat_llm_timeout_seconds + 5
+    return HarnessGeminiService(RecordingModel(model), deadline)

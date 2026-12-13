@@ -53,6 +53,7 @@ API_ONLY = {
     "allow_fake_llm",
     "chat_llm_model",
     "chat_llm_timeout_seconds",
+    "chat_llm_max_attempts",
     "chat_top_k",
     "chat_relevance_threshold",
     "chat_history_messages",

@@ -13,6 +13,7 @@ from app.repositories.conversation_repository import ConversationRepository
 from app.repositories.message_repository import MessageRepository
 from app.schemas.chat import SourceSchema
 from app.schemas.conversation import ConversationResponse, MessageResponse
+from app.services.conversation_preview import preview_of
 from app.services.prompt_builder import attribution_of
 
 SNIPPET_MAX_LENGTH = 300
@@ -30,7 +31,13 @@ def list_conversations(
 ) -> list[ConversationResponse]:
     repo = ConversationRepository(db)
     conversations = repo.list_by_student(student.id, subject_id=subject_id)
-    return [ConversationResponse.model_validate(c) for c in conversations]
+    questions = repo.first_questions([c.id for c in conversations], student.id)
+    return [
+        ConversationResponse.model_validate(c).model_copy(
+            update={"last_message_preview": preview_of(questions.get(c.id))}
+        )
+        for c in conversations
+    ]
 
 
 @router.get("/{conversation_id}/messages", response_model=list[MessageResponse])

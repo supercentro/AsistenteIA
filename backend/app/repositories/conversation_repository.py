@@ -5,7 +5,7 @@ import uuid
 from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
-from app.models.conversation import Conversation
+from app.models.conversation import Conversation, Message, MessageRole
 from app.models.subject import Enrollment
 
 
@@ -68,6 +68,25 @@ class ConversationRepository:
             statement = statement.where(Conversation.subject_id == subject_id)
         statement = statement.order_by(Conversation.created_at.desc())
         return list(self._session.execute(statement).scalars())
+
+    def first_questions(
+        self, conversation_ids: list[uuid.UUID], student_id: uuid.UUID
+    ) -> dict[uuid.UUID, str]:
+        """The first question of each of the student's conversations among the given ones."""
+        if not conversation_ids:
+            return {}
+        statement = (
+            select(Message.conversation_id, Message.content)
+            .join(Conversation, Conversation.id == Message.conversation_id)
+            .where(
+                Conversation.student_id == student_id,
+                Message.conversation_id.in_(conversation_ids),
+                Message.role == MessageRole.USER,
+            )
+            .distinct(Message.conversation_id)
+            .order_by(Message.conversation_id, Message.created_at, Message.id)
+        )
+        return {row.conversation_id: row.content for row in self._session.execute(statement)}
 
     def delete_by_id_and_student(self, conversation_id: uuid.UUID, student_id: uuid.UUID) -> bool:
         statement = (

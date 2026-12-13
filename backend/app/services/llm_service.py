@@ -6,6 +6,7 @@ Only this module imports ``langchain-google-genai``.
 
 from __future__ import annotations
 
+import asyncio
 import hashlib
 import logging
 from typing import TYPE_CHECKING, Any, Protocol, runtime_checkable
@@ -97,7 +98,8 @@ class GeminiLLMService:
                 messages.append(AIMessage(content=msg["content"]))
 
         try:
-            response = await self._model.ainvoke(messages)
+            # The client's timeout is per attempt: this one bounds the whole wait, retries included.
+            response = await asyncio.wait_for(self._model.ainvoke(messages), self._timeout)
         except TimeoutError:
             self._note("timeout")
             logger.warning("llm timeout")
@@ -225,7 +227,7 @@ def build_llm_service(settings: Settings) -> LLMService:
     report: CallReport | None = None
     options: dict[str, Any] = {}
     if getattr(settings, "llm_usage_metering_enabled", False) is True:
-        # A request hook that only counts: the library's retries stay as they are. The library
+        # A request hook that only counts: it does not change the retries. The library
         # also hands it to its synchronous client, where it would not count: only `ainvoke` is
         # used here.
         report = CallReport()
@@ -234,6 +236,8 @@ def build_llm_service(settings: Settings) -> LLMService:
         model=settings.chat_llm_model,
         google_api_key=settings.google_api_key.get_secret_value(),
         timeout=settings.chat_llm_timeout_seconds,
+        # Total requests per question, not retries: 1 means no retry (TD-096).
+        max_retries=settings.chat_llm_max_attempts,
         **options,
     )
     return GeminiLLMService(
