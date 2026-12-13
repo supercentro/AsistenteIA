@@ -184,7 +184,7 @@ The verifier command (`db-verify`) SHALL change nothing, SHALL compare the catal
 - **THEN** it exits 0 and reports each check as passed
 
 #### Scenario: Each kind of drift is detected
-- **WHEN** a test introduces a missing or an extra table or column privilege, a grant to `PUBLIC` or to an unknown role, a grant with grant option, a table or type owned by the administrator, a changed role attribute or membership or role-level setting, a changed password, a function, operator, trigger or type in `public` outside an extension, a row-level security object, a database that `PUBLIC` can connect to, or `log_statement` other than `none`
+- **WHEN** a test introduces a missing or an extra table or column privilege, a grant to `PUBLIC` or to an unknown role, a grant with grant option, a table or type owned by the administrator, a changed role attribute or membership or role-level setting, a changed password, a function, operator, trigger or type in `public` that is neither part of an extension nor a declared guard object, a row-level security object, a database that `PUBLIC` can connect to, or `log_statement` other than `none`
 - **THEN** `db-verify` exits non-zero and names the difference
 
 #### Scenario: Column privileges of unexpected grantees are detected
@@ -195,6 +195,10 @@ The verifier command (`db-verify`) SHALL change nothing, SHALL compare the catal
 #### Scenario: Run with the least privileges it needs
 - **WHEN** `db-verify` runs as the migrator
 - **THEN** it reads every catalog it needs and the login probe uses only the passwords of the four roles
+
+#### Scenario: A guard object is altered
+- **WHEN** a declared guard function or trigger is missing, disabled, changed in its definition, owner, security mode or search path, or attached to another table, or a table of `public` has a rewrite rule
+- **THEN** `db-verify` exits non-zero and names the difference
 
 ### Requirement: Rollback never destroys application objects
 The documented rollback SHALL return ownership before removing anything: in every database of the cluster `REASSIGN OWNED BY` the migrator to the administrator, verify the owners, then `DROP OWNED` for the three roles (which then only revokes), and `DROP ROLE` only when every database is clean. `DROP OWNED` of a table owner before reassigning MUST NOT appear in any procedure. Restoring the access removed from `PUBLIC` is a documented manual step, not part of the automated rollback (TD-044).
@@ -333,3 +337,26 @@ The privilege matrix SHALL grant the account-security columns of `users` (token 
 #### Scenario: Rollback
 - **WHEN** the migration is downgraded
 - **THEN** the columns and their grants are removed, and rows of the earlier model are unchanged
+
+### Requirement: The CLI role changes only administrator accounts and never goes back
+The database SHALL refuse any `UPDATE` by the CLI role of a `users` row whose role is not `admin`, any decrease of the token version, and any change of the factor generation other than keeping it, resetting the factor or enrolling the next generation. The refusal SHALL NOT depend on application code, and SHALL NOT affect the application or worker roles. Inserting accounts stays allowed.
+
+#### Scenario: Taking over a student or teacher account is denied
+- **WHEN** the CLI role updates the password hash, the disabled state or the token version of a student or a teacher
+- **THEN** the statement is refused and the row is unchanged
+
+#### Scenario: Revoked tokens and old secrets cannot be revived
+- **WHEN** the CLI role lowers the token version of an administrator or sets an earlier factor generation
+- **THEN** the statement is refused and the row is unchanged
+
+#### Scenario: A database with the guards can be adopted again
+- **WHEN** an adopted database with the guards is rolled back with `db-adopt --rollback` and adopted again
+- **THEN** the adoption succeeds and the migrator owns the guard functions; the guards stay in place during the rollback
+
+#### Scenario: A replica session setting does not switch the guard off
+- **WHEN** a session with `session_replication_role = replica` acts as the CLI role
+- **THEN** the refused statements are still refused
+
+#### Scenario: Every operator command still works
+- **WHEN** each administrative command runs under the CLI role after the guards are installed
+- **THEN** it succeeds as before and its persisted state is asserted
