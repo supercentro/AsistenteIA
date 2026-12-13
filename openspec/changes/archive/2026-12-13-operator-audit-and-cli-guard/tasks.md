@@ -51,4 +51,4 @@ State on 2026-12-13 (not tasks of this change):
 - Done with authorisation: both Pull Requests, the upgrade of the local stack and its documentation (#91).
 - Checked by the owner: sign-in with an existing account and access to a subject, PASS.
 - Open: the weekly `db-audit-purge` by hand (first by 2026-12-20; `reports/2026-12-13-weekly-purge-proposal.md`);
-  sync and archive; TD-100, open and High.
+  TD-100, open and High. Specs synced and change archived on 2026-12-13.
