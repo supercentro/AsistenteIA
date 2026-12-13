@@ -69,8 +69,8 @@ The privileges of the application, worker and CLI roles on application tables SH
 - **THEN** PostgreSQL refuses with insufficient privilege, while the admission query that sums the queued payload sizes still works
 
 #### Scenario: CLI role is limited to accounts
-- **WHEN** the CLI role reads or writes any table other than `users`, or updates or deletes a `users` row
-- **THEN** PostgreSQL refuses with insufficient privilege, while it can read `users` and insert an account with every column the administrative command sets
+- **WHEN** the CLI role reads or writes any table other than `users` and `llm_usage_events`, inserts or updates a usage record, deletes a `users` row, or updates a `users` column outside those of the scenario "The CLI role"
+- **THEN** PostgreSQL refuses with insufficient privilege, while it can read `users`, insert an account with every column the administrative command sets, and read and delete usage records
 
 #### Scenario: Worker cannot read chunk text or embeddings
 - **WHEN** the worker reads `document_chunks.content`, `document_chunks.embedding` or any column other than `id`
@@ -323,8 +323,8 @@ The privilege matrix SHALL grant the account-security columns of `users` (token 
 - **THEN** the statement succeeds, and it cannot read or write any other table it had no access to before
 
 #### Scenario: The CLI role
-- **WHEN** the CLI role updates `password_hash`, the token version, the disabled state, the factor generation, the failure counter or the lock time
-- **THEN** the statements succeed, and an update of `role` or `email` is refused
+- **WHEN** the CLI role updates `password_hash`, the token version, the disabled state, the factor generation, the failure counter or the lock time of an administrator account, without lowering the token version and keeping, resetting or enrolling the next factor generation
+- **THEN** the statements succeed, and an update of `role` or `email` is refused, as is any update of a teacher or student account
 
 #### Scenario: The worker role
 - **WHEN** the worker role reads or writes `users`
