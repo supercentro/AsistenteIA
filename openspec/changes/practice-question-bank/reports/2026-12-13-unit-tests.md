@@ -72,3 +72,7 @@ Separate subagent, static and read-only. First verdict **FAIL**: 1 blocker (no r
 - Quality and correctness of questions from the real model.
 - Migration `0017` on any persistent database.
 - GitHub CI (nothing pushed).
+
+## Finding on the Pull Request
+
+The automated review of PR #101 (Codex, on `9d91316`) found that drafts already read from the server were appended again when the generation answered, showing them twice. Valid. A page test failed first (1 failed, 20 passed); the merge now skips known ids and the scenario is in the spec. Then: Vitest 994 passed, 1 skipped; typecheck, lint, format, API types and build clean; Playwright 54 passed, 11 skipped. Frontend only: the backend results above still apply. This fix was not seen by the separate subagent reviewer.

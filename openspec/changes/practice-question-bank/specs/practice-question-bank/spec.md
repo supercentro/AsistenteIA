@@ -35,6 +35,10 @@ The owning teacher SHALL be able to request 1 to 10 questions (default 5) from o
 - **WHEN** the teacher requests 5 questions from a ready document and the model returns 5 valid ones
 - **THEN** 5 drafts are stored and returned, each with its source fragments and pages
 
+#### Scenario: The list is read while a generation is in progress
+- **WHEN** the page reads the bank after the drafts were stored but before the generation answered
+- **THEN** each question is shown once
+
 #### Scenario: Choosing a topic
 - **WHEN** the owning teacher lists the questions of a document that has topics
 - **THEN** the list offers each topic with its identifier, title and page range

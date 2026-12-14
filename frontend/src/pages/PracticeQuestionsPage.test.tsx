@@ -175,6 +175,24 @@ describe('PracticeQuestionsPage', () => {
     release()
   })
 
+  it('shows a draft once when the bank was read before the generation answered', async () => {
+    const state = serveBank()
+    let release = () => {}
+    state.hold = new Promise<void>((resolve) => {
+      release = resolve
+    })
+    const user = userEvent.setup()
+    const { client } = open()
+
+    await user.click(await screen.findByRole('button', { name: text.generate }))
+    // What coming back to the page does while the answer is still on its way.
+    await client.refetchQueries({ queryKey: ['practice-questions'] })
+    release()
+
+    expect(await screen.findByText(text.generated(1, 0))).toBeVisible()
+    expect(screen.getAllByText('¿Qué es una clave primaria?')).toHaveLength(1)
+  })
+
   it('reads the bank again after a failed generation', async () => {
     const state = serveBank()
     state.fail = { status: 502, code: 'LLM_UNAVAILABLE' }

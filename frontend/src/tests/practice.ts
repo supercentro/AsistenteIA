@@ -66,10 +66,10 @@ export function serveBank(initial: Partial<PracticeQuestionList> = {}) {
     http.get(BANK, () => HttpResponse.json(state.bank)),
     http.post(BANK, async ({ request }) => {
       state.generations.push((await request.json()) as PracticeGenerationRequest)
-      if (state.hold) await state.hold
       if (state.fail) return failure(state.fail)
       const created = question()
       state.bank = { ...state.bank, items: [...state.bank.items, created] }
+      if (state.hold) await state.hold
       return HttpResponse.json({ items: [created], discarded: state.discarded }, { status: 201 })
     }),
     http.put(`${BASE}/practice-questions/:id`, async ({ request, params }) => {

@@ -44,7 +44,12 @@ export function usePracticeActions(ids: Ids) {
     generate: useMutation({
       mutationFn: (body: PracticeGenerationRequest) =>
         practiceService.generate(ids.subjectId, ids.documentId, body),
-      onSuccess: (data) => update((items) => [...items, ...data.items]),
+      // The bank may have been read again meanwhile and already hold some of them.
+      onSuccess: (data) =>
+        update((items) => {
+          const known = new Set(items.map((item) => item.id))
+          return [...items, ...data.items.filter((item) => !known.has(item.id))]
+        }),
       // The server may have stored the drafts although no answer arrived.
       onError: () => client.invalidateQueries({ queryKey: bankKey(ids) }),
     }),
