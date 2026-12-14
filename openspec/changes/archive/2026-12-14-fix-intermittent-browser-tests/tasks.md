@@ -17,7 +17,7 @@ The backend, database and `curl` steps of `docs/openspec-tasks-mandatory-steps.m
 - [x] 3.1 Vitest, typecheck, lint, format, build, Playwright mocked suite, forced step change and repetitions
 - [x] 3.2 Manual check of the page in a real browser
 - [x] 3.4 Independent adversarial review and corrections
-- [ ] 3.3 CI green on the Pull Request; then update TD-089 and TD-105
+- [x] 3.3 CI green on the Pull Request; then update TD-089 and TD-105 (PR #109; CI of `main` at `480445c` green)
 
 ## Workflow follow-up
 
