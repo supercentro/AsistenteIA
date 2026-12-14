@@ -17,6 +17,8 @@ No code of the application changes, so the unit, `curl` and browser steps of `do
 - [x] 3.1 Execute the plan in a disposable environment, keeping the ledger, and remove the environment
 - [ ] 3.2 Give the owner the grading sheet; record the grades received
 
+**Archived on 2026-12-14 with 3.2 open**, by the owner's authorisation. The result stays NO-GO and the human grading is pending. The owner accepted the AI grading (`reports/2026-12-14-independent-evaluation.md`) as enough evidence to go on developing, not as a human approval nor as authorisation to enable the capability.
+
 ## 4. Report
 
 - [x] 4.1 Write `reports/YYYY-MM-DD-real-run.md`: results per criterion, comparison with the first run, requests spent, verdict

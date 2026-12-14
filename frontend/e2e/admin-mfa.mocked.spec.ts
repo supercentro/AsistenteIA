@@ -5,7 +5,7 @@ import { mockApi, teacher, token, type Handlers } from './support/mockApi.ts'
 /**
  * Change `admin-security`, PR-2: an administrator signs in with the password and then a one-time
  * code. The API is stubbed (as in the other mocked specs) but the code is computed here from a test
- * key with RFC 6238 (SHA-1, 30 s, six digits), and the stub accepts only that code, once.
+ * key with RFC 6238 (SHA-1, 30 s, six digits), and the stub accepts only the code of the current or previous step, and only one sign-in.
  */
 const admin = { ...teacher, name: 'Alex Admin', email: 'admin@example.com', role: 'admin' as const }
 const TEST_SECRET = Buffer.from('12345678901234567890') // RFC 6238 appendix B test key
@@ -20,7 +20,11 @@ function totp(secret: Buffer, step: number): string {
   return String(value % 1_000_000).padStart(6, '0')
 }
 
-const currentCode = () => totp(TEST_SECRET, Math.floor(Date.now() / 1000 / 30))
+const currentStep = () => Math.floor(Date.now() / 1000 / 30)
+const currentCode = () => totp(TEST_SECRET, currentStep())
+// The 30 s step can change between typing the code and sending it: the previous one is valid too.
+const isValidCode = (code: string) =>
+  [currentStep(), currentStep() - 1].some((step) => code === totp(TEST_SECRET, step))
 
 function handlers(log: string[]): Handlers {
   let accepted = false
@@ -32,7 +36,7 @@ function handlers(log: string[]): Handlers {
     'POST /auth/mfa/verify': (request) => {
       const sent = request.postDataJSON() as { challenge: string; code: string }
       log.push(`verify ${sent.challenge === CHALLENGE ? 'challenge-ok' : 'challenge-wrong'}`)
-      if (sent.challenge === CHALLENGE && sent.code === currentCode() && !accepted) {
+      if (sent.challenge === CHALLENGE && isValidCode(sent.code) && !accepted) {
         accepted = true // a code is accepted once
         return { status: 200, body: token(900) }
       }
