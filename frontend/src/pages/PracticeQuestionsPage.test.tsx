@@ -48,6 +48,7 @@ describe('PracticeQuestionsPage', () => {
     await user.click(screen.getByRole('button', { name: text.generate }))
 
     expect(await screen.findByText(text.generated(1, 2, 0))).toBeVisible()
+    expect(screen.getByText(/por no cumplir las reglas o por exceder la cantidad: 2/)).toBeVisible()
     expect(state.generations).toEqual([{ count: 3, topic_id: 'topic-1' }])
     expect(screen.getByText(text.states.draft)).toBeVisible()
     await expectNoSeriousA11yViolations(container)

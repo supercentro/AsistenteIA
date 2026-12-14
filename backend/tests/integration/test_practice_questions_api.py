@@ -732,3 +732,51 @@ def test_a_copied_instruction_refuses_the_whole_answer(
     assert listed(client, material) == []
     assert "repeats the instructions" in caplog.text
     assert "Question 1" not in caplog.text and "Do not mention" not in caplog.text
+
+
+def test_referring_options_and_links_are_left_out_and_counted(
+    client: TestClient, material: Material, model: Script
+) -> None:
+    model.answer = json.dumps(
+        [
+            item(1),
+            item(2, options=["a", "b", "c", "Todas las anteriores."]),
+            item(3, explanation="Ver http://notas.ejemplo.invalid"),
+        ]
+    )
+
+    body = generate(client, material).json()
+
+    assert len(body["items"]) == 1 and body["discarded"] == 2
+    assert count(material.url, "practice_questions") == 1
+
+
+def test_an_answer_with_only_refused_items_stores_nothing(
+    client: TestClient, material: Material, model: Script
+) -> None:
+    model.answer = json.dumps([item(1, explanation="Ver www.ejemplo.invalid")])
+
+    response = generate(client, material)
+
+    assert response.status_code == 502, response.text
+    assert response.json()["code"] == "LLM_INVALID_OUTPUT"
+    assert listed(client, material) == []
+
+
+def test_the_teacher_may_write_a_link_or_a_referring_option(
+    client: TestClient, material: Material, model: Script
+) -> None:
+    question = first(client, material)
+    body = edit_body(
+        question,
+        options=["a", "b", "c", "Todas las anteriores"],
+        explanation="Ver https://docs.ejemplo.invalid",
+    )
+
+    response = client.put(
+        f"/api/v1/subjects/{material.subject}/practice-questions/{question['id']}",
+        headers=auth(client, material.owner),
+        json=body,
+    )
+
+    assert response.status_code == 200, response.text
