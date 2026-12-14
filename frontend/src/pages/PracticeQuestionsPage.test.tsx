@@ -187,6 +187,7 @@ describe('PracticeQuestionsPage', () => {
     await user.click(await screen.findByRole('button', { name: text.generate }))
     // What coming back to the page does while the answer is still on its way.
     await client.refetchQueries({ queryKey: ['practice-questions'] })
+    expect(await screen.findByText('¿Qué es una clave primaria?')).toBeVisible()
     release()
 
     expect(await screen.findByText(text.generated(1, 0))).toBeVisible()
