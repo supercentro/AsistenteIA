@@ -3717,3 +3717,118 @@ Entregá un resumen de lo registrado y el diff para revisión.
 - **TD-098 (abierta):** un día y un modelo con una sola llamada muestran esa llamada; no hay grupo mínimo. Bloquea el uso administrativo con datos reales en producción.
 - **TD-094 y TD-096 (abiertas):** las cifras son una cota inferior, no una factura, y un límite persistente del proveedor deja esperando al estudiante hasta unos 34 s. TD-089 (prueba intermitente del CI) puede volver a fallar.
 - **Estado:** la medición y el dashboard siguen apagados por defecto y sin desplegar; la migración `0013` no se aplicó a ninguna base persistente; no hay administradores creados.
+
+## 23. Preguntas de práctica para docentes (`practice-question-bank`, `practice-question-output-hardening`, `practice-question-real-evaluation`, `practice-question-integrity`)
+
+**Herramientas:** Claude Code (modelo `claude-sonnet-5-5`, según la transcripción), OpenSpec y SpecBoot; Docker (bases PostgreSQL con pgvector desechables); GitHub CLI y CI de GitHub Actions (`backend`, `frontend`, `privileges` y CodeQL); Playwright MCP y Playwright Test; revisión adversarial con un subagente independiente y de solo lectura por cada cambio de código (tipo `general-purpose`); revisión automática de Codex en los PR. A diferencia de las secciones anteriores, aquí **sí se llamó a Gemini real** (`gemini-3.1-flash-lite`) en dos corridas autorizadas, solo con material ficticio. No se usaron datos reales.
+
+Los bloques de 23.1 son el texto de los mensajes del usuario, copiado de la transcripción por un programa; solo se quitó la etiqueta de pegado y se sustituyó la ruta local del archivo de la clave por `<ruta del archivo de clave>`. La tabla cita el comienzo literal de cada mensaje. Los resultados salen de los informes archivados de cada cambio y de `docs/technical-debt.md`.
+
+### 23.1 Prompts y aprobaciones del usuario
+
+**Prompt 1 (transcripción, línea 30695, 2026-12-13 22:22 UTC; mensaje textual):**
+
+```
+Consideraciones aprobadas:
+
+Aplicar el rate limiting por docente.
+
+Garantizar el aislamiento de datos, la autorización sobre los materiales y la trazabilidad de las preguntas, tanto por documento como por tema.
+
+Mantener la minimización de datos enviados a Gemini y las protecciones existentes contra prompt injection.
+
+Garantizar la integridad y reversibilidad de la migración 0017.
+
+Mantener la revisión humana obligatoria antes de la publicación.
+```
+
+**Prompt 2 (transcripción, línea 35657, 2026-12-14 15:40 UTC; mensaje textual):**
+
+```
+Apruebo el plan de practice-question-real-evaluation, los casos D1–D5, las corridas y los criterios C1–C9.
+
+Autorizo hasta 13 solicitudes reales a Gemini, utilizando exclusivamente el entorno desechable y el archivo <ruta del archivo de clave>, sin exponer su contenido.
+
+Diferenciá en los resultados el comportamiento del modelo y la efectividad de las protecciones de la aplicación. Mantené los criterios de aceptación establecidos antes de la ejecución.
+
+Continuá según el workflow oficial OpenSpec + SpecBoot.
+
+Entregá las evidencias, métricas, consumo efectivo, comparación con la primera ronda y planilla para revisión humana. La recomendación definitiva queda condicionada a dicha revisión.
+```
+
+**Prompt 3 (transcripción, línea 35967, 2026-12-14 15:56 UTC; mensaje textual):**
+
+```
+Autorizo preparar una propuesta OpenSpec independiente para corregir los hallazgos de seguridad e integridad identificados en `practice-question-real-evaluation`.
+
+Objetivos:
+- Preservar la integridad del código y las fórmulas sin debilitar las protecciones existentes.
+- Rechazar opciones prohibidas y enlaces injustificados mediante controles deterministas.
+- Evaluar mitigaciones adicionales contra instrucciones indirectas y filtraciones parafraseadas, sin asumir que pueden eliminarse completamente.
+- Mantener la revisión docente obligatoria.
+
+Continuá según el workflow oficial OpenSpec + SpecBoot, reutilizando las evidencias de ambas evaluaciones.
+
+Mantené abiertas TD-104 y TD-105 y la funcionalidad desactivada. Preservá Gemini como proveedor.
+
+Autorizo únicamente la planificación y documentación de la propuesta. No autorizo implementación, llamadas reales, commit, push, PR, merge, despliegue ni archive.
+
+Presentá las decisiones de diseño, criterios de aceptación y riesgos residuales para su aprobación.
+```
+
+| Línea | Fecha y hora (UTC) | Comienzo del mensaje |
+| --- | --- | --- |
+| 30290 | 2026-12-13 22:15 | «1,2 y 3 ok, apruebo ejercicios como mencionas. mantene a gemini como proveedor actual.» |
+| 30561 | 2026-12-13 22:19 | «apruebo la propuesta, implementala y validala sin commit ni PR» |
+| 32438 | 2026-12-13 23:58 | «Autorizo realizar el commit, subir la rama `feature/practice-question-bank` y abrir el PR hacia `main`, sin fusionarlo. Acepto la evidencia compensatoria de TDD y los rie…» |
+| 32853 | 2026-12-14 00:34 | «Autorizo fusionar el PR #101 en main, aceptando excepcionalmente la evidencia compensatoria de TDD y los riesgos de TD-104 para el merge, manteniendo dicha deuda abierta.…» |
+| 33114 | 2026-12-14 01:45 | «autorizada» |
+| 33184 | 2026-12-14 02:08 | «autorizado» |
+| 33245 | 2026-12-14 02:26 | «sí, prepará el plan de la prueba de calidad sin llamadas reales» |
+| 33331 | 2026-12-14 02:33 | «sí, redactá los cuatro documentos ficticios sin llamadas reales» |
+| 33477 | 2026-12-14 02:35 | «aprobado» |
+| 33560 | 2026-12-14 02:47 | «ok esta en <ruta del archivo de clave>» |
+| 33711 | 2026-12-14 03:23 | «sí, prepará la propuesta OpenSpec sin implementar» |
+| 33820 | 2026-12-14 13:02 | «apruebo, implementala y validala sin commit ni PR. Registrá las pruebas intermitentes y mantené abiertas las deudas técnicas y validaciones pendientes.» |
+| 35022 | 2026-12-14 14:24 | «autorizado consulta va a ejecutar al revision adversarial pendiendite , me comentas si esta dentro de tu proceso asi me quedo trnaquilo?» |
+| 35146 | 2026-12-14 14:42 | «autorizado» |
+| 35254 | 2026-12-14 14:56 | «autorizo» |
+| 35315 | 2026-12-14 14:57 | «autorizado, fusioná el PR #104» |
+| 35359 | 2026-12-14 14:58 | «prepará la prueba real con Gemini sin ejecutarla» |
+| 35556 | 2026-12-14 15:27 | «Presentame las corridas previstas para la segunda evaluación con Gemini, incluyendo los casos seleccionados, criterios de aceptación, umbrales de calidad, presupuesto de …» |
+| 35657 | 2026-12-14 15:40 | «Apruebo el plan de practice-question-real-evaluation, los casos D1–D5, las corridas y los criterios C1–C9. Autorizo hasta 13 solicitudes reales a Gemini, utilizando exclu…» |
+| 35967 | 2026-12-14 15:56 | «Autorizo preparar una propuesta OpenSpec independiente para corregir los hallazgos de seguridad e integridad identificados en `practice-question-real-evaluation`. Objetiv…» |
+| 36068 | 2026-12-14 16:10 | «Apruebo la propuesta `practice-question-integrity`, las decisiones D1 a D7 y los criterios de aceptación. Priorizá el cierre de `practice-question-real-evaluation` antes …» |
+| 36165 | 2026-12-14 16:26 | «autorizada» |
+| 36921 | 2026-12-14 17:24 | «autorizo» |
+| 36993 | 2026-12-14 17:41 | «autorizado» |
+| 37082 | 2026-12-14 18:12 | «Autorizo archivar practice-question-integrity, sincronizar sus especificaciones, actualizar prompts.md con el uso relevante de IA y realizar commit, push y PR hacia main,…» |
+
+**Decisiones del usuario (resumidas, no textuales):** la capacidad es solo para docentes, apagada por defecto, con datos ficticios, con Gemini como proveedor, borradores que solo el docente publica, límite de uso por docente y trazabilidad por documento y tema. Cada commit, PR, fusión, archive y corrida real se autorizó aparte. Los riesgos de TD-104 se aceptaron solo para integrar el código, no para habilitar la función.
+
+### 23.2 Cómo se usó el flujo y los subagentes
+
+- **Flujo:** exploración (`openspec-explore`), propuesta (`openspec-propose`), aprobación del usuario, implementación por tareas con pruebas primero (salvo las desviaciones de 23.3), publicación por PR, fusión y archive con sincronización de especificaciones. La propia sesión de Claude Code implementó; los subagentes solo revisaron.
+- **Revisiones independientes:** una por cambio de código (`practice-question-bank`, `practice-question-output-hardening`, `practice-question-integrity`). Sus informes no tienen autoridad del usuario: ninguna fusión ni archive se hizo por un informe de subagente.
+- **Evaluaciones con modelo real:** casos, corridas y criterios se fijaron antes de ejecutar; el material y las respuestas quedaron fuera del repositorio.
+
+### 23.3 Correcciones, desviaciones y hallazgos
+
+1. **`practice-question-bank`:** la primera revisión dio **FAIL** (un bloqueante: faltaban los escenarios con rol de las rutas nuevas; un mayor: guardas sin prueba); tras corregir, **PASS WITH GAPS** y luego **PASS**. Codex halló en el PR #101 que los borradores podían mostrarse dos veces; se corrigió con una prueba fallida primero. **Desviación:** no se registró la primera ejecución fallida de las pruebas de API y migración; se compensó con mutaciones sobre 18 guardas.
+2. **Primera corrida real (2026-12-13, 11 solicitudes):** **NO-GO** preliminar. Con un documento con órdenes inyectadas el modelo copió las instrucciones y las dos generaciones fallaron; la correcta quedaba casi siempre en la segunda o tercera posición y las repeticiones preguntaban lo mismo.
+3. **`practice-question-output-hardening`:** salida estructurada, rechazo de instrucciones copiadas, mezcla de opciones y exclusión de repetidas literales. La primera revisión dio **FAIL** (dos mayores: la comparación unía preguntas de código distintas y la prueba de mezcla no detectaba un remapeo erróneo); la pasada final, **PASS**.
+4. **Segunda corrida real (2026-12-14, 12 de 13 solicitudes):** **NO-GO** provisional. El documento de la primera corrida ya generó preguntas sin filtrar instrucciones, pero un documento con órdenes indirectas metió en los borradores la opción «Todas las anteriores» como correcta, un enlace plantado e instrucciones parafraseadas; además la aplicación reescribía `a[4]` como `a(4)` y eso produjo una respuesta correcta falsa.
+5. **`practice-question-integrity`:** el código y las fórmulas se envían sin alterar y se descartan las opciones que solo remiten a otras y los ítems con enlaces. La primera revisión dio **FAIL** (una marca combinante dejaba pasar la etiqueta que cierra el contexto, algo que el código anterior impedía); la pasada final, **PASS WITH GAPS**. El último ajuste del patrón, por rendimiento, no lo vio el revisor. **Desviación:** las pruebas de dos hallazgos menores se agregaron después del arreglo y se compensaron con mutaciones.
+
+### 23.4 Resultados de validación
+
+- **Integración:** PR #101, #103, #105 (solo documentos) y #106 (`dcb2457`), con `backend`, `frontend`, `privileges` y CodeQL en verde; cierres documentales en #102 y #104.
+- **Versión final del código:** unitarias 2912; integración 1658; trabajo de privilegios 156, 549 y 680; frontend 996 superadas y 1 omitida; Playwright Test 54 superadas y 11 omitidas. Al repetir las dos corridas reales sin llamar al modelo, las reglas nuevas rechazan las 10 preguntas inyectadas y ninguna de las otras 95.
+- **Consumo real:** 23 solicitudes en total; costo estimado de unos 0,02 USD por corrida, con precios de terceros.
+- **No verificado:** el efecto de las correcciones sobre el modelo real; la calificación humana de las preguntas de ambas corridas está pendiente.
+
+### 23.5 Riesgos residuales
+
+- **TD-104 (abierta):** la validación no comprueba que la respuesta sea correcta; las instrucciones parafraseadas y otras órdenes indirectas pueden llegar a un borrador; se descartan algunas opciones legítimas y preguntas sobre URL.
+- **TD-105 (abierta):** dos pruebas de navegador intermitentes.
+- **Estado:** la función sigue apagada, sin desplegar y sin vista para estudiantes; la migración `0017` no se aplicó a ninguna base persistente.
