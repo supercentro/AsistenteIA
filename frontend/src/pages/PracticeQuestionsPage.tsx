@@ -149,7 +149,13 @@ function Bank({ userId, subjectId, documentId, bank, reload }: BankProps) {
         </Button>
       </form>
       <p role="status" className="text-sm font-medium text-slate-900">
-        {generate.data ? text.generated(generate.data.items.length, generate.data.discarded) : ''}
+        {generate.data
+          ? text.generated(
+              generate.data.items.length,
+              generate.data.discarded,
+              generate.data.duplicates,
+            )
+          : ''}
       </p>
       {failed ? <Alert variant="error">{failureText(failed)}</Alert> : null}
       {stale ? (

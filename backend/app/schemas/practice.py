@@ -128,3 +128,4 @@ class PracticeQuestionList(BaseModel):
 class PracticeGenerationResponse(BaseModel):
     items: list[PracticeQuestionView]
     discarded: int
+    duplicates: int

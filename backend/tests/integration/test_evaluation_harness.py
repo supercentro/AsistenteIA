@@ -322,7 +322,13 @@ def test_all_answers_of_a_run_share_one_event_loop(clean_db: str, golden_dir: Pa
     loops: list[int] = []
 
     class LoopRecordingLLM:
-        async def generate(self, system_prompt: str, user_messages: list[dict[str, str]]) -> str:
+        async def generate(
+            self,
+            system_prompt: str,
+            user_messages: list[dict[str, str]],
+            *,
+            response_schema: dict[str, Any] | None = None,
+        ) -> str:
             loops.append(id(asyncio.get_running_loop()))
             return "Respuesta [1]."
 
@@ -353,7 +359,13 @@ def test_the_run_stops_after_two_failed_model_calls_in_a_row(
     clean_db: str, golden_dir: Path
 ) -> None:
     class FailingLLM:
-        async def generate(self, system_prompt: str, user_messages: list[dict[str, str]]) -> str:
+        async def generate(
+            self,
+            system_prompt: str,
+            user_messages: list[dict[str, str]],
+            *,
+            response_schema: dict[str, Any] | None = None,
+        ) -> str:
             raise RuntimeError("provider down AIzaSySECRET")
 
     report = run_evaluation(
@@ -471,7 +483,13 @@ def test_calls_made_before_a_failure_are_still_recorded(
     class OneThenExplode:
         calls = 0
 
-        async def generate(self, system_prompt: str, user_messages: list[dict[str, str]]) -> str:
+        async def generate(
+            self,
+            system_prompt: str,
+            user_messages: list[dict[str, str]],
+            *,
+            response_schema: dict[str, Any] | None = None,
+        ) -> str:
             type(self).calls += 1
             raise RuntimeError("boom")
 
@@ -513,7 +531,13 @@ def test_the_calls_are_reserved_in_the_ledger_before_the_first_one(
     seen: list[int] = []
 
     class LedgerPeekingLLM:
-        async def generate(self, system_prompt: str, user_messages: list[dict[str, str]]) -> str:
+        async def generate(
+            self,
+            system_prompt: str,
+            user_messages: list[dict[str, str]],
+            *,
+            response_schema: dict[str, Any] | None = None,
+        ) -> str:
             seen.append(json.loads(ledger_path.read_text(encoding="utf-8"))["spent"])
             return "Respuesta [1]."
 
@@ -553,7 +577,13 @@ def test_an_unwritable_ledger_stops_the_run_before_any_call(
     called: list[int] = []
 
     class CountingLLM:
-        async def generate(self, system_prompt: str, user_messages: list[dict[str, str]]) -> str:
+        async def generate(
+            self,
+            system_prompt: str,
+            user_messages: list[dict[str, str]],
+            *,
+            response_schema: dict[str, Any] | None = None,
+        ) -> str:
             called.append(1)
             return "x"
 

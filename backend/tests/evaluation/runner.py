@@ -14,7 +14,7 @@ from collections.abc import Awaitable, Callable, Sequence
 from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Literal
+from typing import Any, Literal
 
 from sqlalchemy import Engine, text
 from sqlalchemy.orm import Session
@@ -105,13 +105,21 @@ class _CountingLLM:
         self._sleep = sleep
         self.calls = 0
 
-    async def generate(self, system_prompt: str, user_messages: list[dict[str, str]]) -> str:
+    async def generate(
+        self,
+        system_prompt: str,
+        user_messages: list[dict[str, str]],
+        *,
+        response_schema: dict[str, Any] | None = None,
+    ) -> str:
         if self.calls >= self._cap:
             raise CallCapExceededError(f"the cap of {self._cap} model calls was reached")
         if self.calls > 0 and self._pause > 0:
             await self._sleep(self._pause)
         self.calls += 1
-        return await self._inner.generate(system_prompt, user_messages)
+        return await self._inner.generate(
+            system_prompt, user_messages, response_schema=response_schema
+        )
 
 
 def describe_preference(forced: tuple[tuple[str, str], ...]) -> str:

@@ -385,3 +385,52 @@ async def test_a_wrapped_error_with_no_status_anywhere_keeps_the_text_rule() -> 
         await _service_failing_with(
             ChatGoogleGenerativeAIError("response blocked by safety filter")
         ).generate("s", [{"role": "user", "content": "q"}])
+
+
+# --- structured answer (change `practice-question-output-hardening`) ---
+
+
+def _answering(text: str) -> MagicMock:
+    model = MagicMock()
+    response = MagicMock()
+    response.content = text
+    model.ainvoke = AsyncMock(return_value=response)
+    return model
+
+
+@pytest.mark.asyncio
+async def test_gemini_asks_for_json_only_when_a_structure_is_given() -> None:
+    model = _answering("[]")
+    service = GeminiLLMService(model=model, timeout_seconds=30)
+    schema = {"type": "array", "items": {"type": "string"}}
+
+    await service.generate("system", [{"role": "user", "content": "q"}], response_schema=schema)
+
+    assert model.ainvoke.await_args.kwargs == {
+        "response_mime_type": "application/json",
+        "response_schema": schema,
+    }
+
+
+@pytest.mark.asyncio
+async def test_gemini_call_without_a_structure_is_unchanged() -> None:
+    model = _answering("answer")
+    service = GeminiLLMService(model=model, timeout_seconds=30)
+
+    await service.generate("system", [{"role": "user", "content": "q"}])
+
+    assert model.ainvoke.await_args.kwargs == {}
+
+
+@pytest.mark.asyncio
+async def test_gemini_structured_call_is_still_observed_by_the_metering() -> None:
+    model = _answering("[]")
+    report = MagicMock()
+    service = GeminiLLMService(model=model, timeout_seconds=30, report=report)
+
+    await service.generate(
+        "system", [{"role": "user", "content": "q"}], response_schema={"type": "array"}
+    )
+
+    report.observe.assert_called_once_with(model.ainvoke.return_value)
+    assert report.outcome == "success"

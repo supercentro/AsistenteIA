@@ -798,8 +798,9 @@ export const strings = {
     wholeDocument: 'Todo el documento',
     generate: 'Generar borradores',
     generating: 'Generando…',
-    generated: (stored: number, discarded: number) =>
-      `Borradores generados: ${stored}. Descartados por el formato o por exceder la cantidad: ${discarded}.`,
+    generated: (stored: number, discarded: number, duplicates: number) =>
+      `Borradores generados: ${stored}. Descartados por el formato o por exceder la cantidad: ${discarded}.` +
+      (duplicates > 0 ? ` No se agregaron porque ya estaban en el banco: ${duplicates}.` : ''),
     empty: 'Este documento todavía no tiene preguntas.',
     listLabel: 'Preguntas del documento',
     heading: (number: number) => `Pregunta ${number}`,

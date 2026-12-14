@@ -49,6 +49,7 @@ export function serveBank(initial: Partial<PracticeQuestionList> = {}) {
     deletions: [] as string[],
     fail: null as Failure | null,
     discarded: 0,
+    duplicates: 0,
     /** A promise the next generation waits for. */
     hold: null as Promise<void> | null,
   }
@@ -70,7 +71,8 @@ export function serveBank(initial: Partial<PracticeQuestionList> = {}) {
       const created = question()
       state.bank = { ...state.bank, items: [...state.bank.items, created] }
       if (state.hold) await state.hold
-      return HttpResponse.json({ items: [created], discarded: state.discarded }, { status: 201 })
+      const { discarded, duplicates } = state
+      return HttpResponse.json({ items: [created], discarded, duplicates }, { status: 201 })
     }),
     http.put(`${BASE}/practice-questions/:id`, async ({ request, params }) => {
       const body = (await request.json()) as PracticeQuestionEdit

@@ -31,7 +31,12 @@ class LLMService(Protocol):
         self,
         system_prompt: str,
         user_messages: list[dict[str, str]],
-    ) -> str: ...
+        *,
+        response_schema: dict[str, Any] | None = None,
+    ) -> str:
+        """The answer as text. With `response_schema` the provider is asked for JSON of that
+        shape; the text is still untrusted."""
+        ...
 
 
 # --- fake ---------------------------------------------------------------------------------------
@@ -61,6 +66,8 @@ class FakeLLMService:
         self,
         system_prompt: str,
         user_messages: list[dict[str, str]],
+        *,
+        response_schema: dict[str, Any] | None = None,
     ) -> str:
         last = user_messages[-1]["content"] if user_messages else ""
         if system_prompt.startswith(PRACTICE_PROMPT_MARK):
@@ -106,6 +113,8 @@ class GeminiLLMService:
         self,
         system_prompt: str,
         user_messages: list[dict[str, str]],
+        *,
+        response_schema: dict[str, Any] | None = None,
     ) -> str:
         from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 
@@ -118,9 +127,17 @@ class GeminiLLMService:
             else:
                 messages.append(AIMessage(content=msg["content"]))
 
+        options: dict[str, Any] = {}
+        if response_schema is not None:
+            options = {
+                "response_mime_type": "application/json",
+                "response_schema": response_schema,
+            }
         try:
             # The client's timeout is per attempt: this one bounds the whole wait, retries included.
-            response = await asyncio.wait_for(self._model.ainvoke(messages), self._timeout)
+            response = await asyncio.wait_for(
+                self._model.ainvoke(messages, **options), self._timeout
+            )
         except TimeoutError:
             self._note("timeout")
             logger.warning("llm timeout")
