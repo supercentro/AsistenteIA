@@ -5,6 +5,7 @@ Fictitious data only and no real model. The capability is off by default.
 
 import json
 import logging
+import random
 import uuid
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass
@@ -50,9 +51,17 @@ class Script:
         self.calls: list[tuple[str, list[dict[str, str]]]] = []
         self.during: Callable[[], None] | None = None
         self.report = None
+        self.schemas: list[dict[str, Any] | None] = []
 
-    async def generate(self, system_prompt: str, user_messages: list[dict[str, str]]) -> str:
+    async def generate(
+        self,
+        system_prompt: str,
+        user_messages: list[dict[str, str]],
+        *,
+        response_schema: dict[str, Any] | None = None,
+    ) -> str:
         self.calls.append((system_prompt, user_messages))
+        self.schemas.append(response_schema)
         if self.during is not None:
             self.during()
         if isinstance(self.answer, BaseException):
@@ -65,6 +74,25 @@ def model(monkeypatch: pytest.MonkeyPatch) -> Script:
     script = Script()
     monkeypatch.setattr("app.api.v1.endpoints.practice.build_llm_service", lambda _: script)
     return script
+
+
+class _Keep(random.Random):
+    """No shuffle, so that the other tests can name the options by position."""
+
+    def shuffle(self, x: Any) -> None:
+        return None
+
+
+class _Rotate(random.Random):
+    """Not its own inverse, so that a wrong remap of the correct option shows."""
+
+    def shuffle(self, x: Any) -> None:
+        x.append(x.pop(0))
+
+
+@pytest.fixture(autouse=True)
+def stable_order(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr("app.services.practice_service._shuffler", _Keep(), raising=False)
 
 
 @pytest.fixture
@@ -570,3 +598,137 @@ def test_the_list_offers_the_topics_of_the_document(client: TestClient, material
         ("Second", 3, 5),
     ]
     assert generate(client, material, topic_id=topics[0]["id"]).status_code == 201
+
+
+# --- change `practice-question-output-hardening` -----------------------------------------------
+
+
+def test_the_structure_is_asked_for_and_names_nothing(
+    client: TestClient, material: Material, model: Script
+) -> None:
+    generate(client, material, count=2)
+
+    schema = model.schemas[0]
+    assert schema is not None and schema["type"] == "array"
+    sent = json.dumps(schema)
+    assert "Fictitious" not in sent and "secret" not in sent and str(material.subject) not in sent
+
+
+def test_a_shuffled_draft_keeps_the_correct_text_and_an_edit_keeps_the_order(
+    client: TestClient, material: Material, model: Script, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr("app.services.practice_service._shuffler", _Rotate(), raising=False)
+
+    model.answer = json.dumps([item(1, correct=1)])
+
+    question = first(client, material)
+
+    assert question["options"] == ["wrong one", "wrong two", "wrong three", "right"]
+    assert question["options"][question["correct_option"]] == "wrong one"
+    edited = client.put(
+        material.question(question["id"]),
+        json=edit_body(question),
+        headers=auth(client, material.owner),
+    )
+    assert edited.json()["options"] == ["w", "x", "y", "z"]
+    assert edited.json()["correct_option"] == 2
+
+
+def test_a_question_the_bank_holds_is_not_added_again(
+    client: TestClient, material: Material, model: Script
+) -> None:
+    question = first(client, material)
+    client.post(
+        f"{material.question(question['id'])}/publish",
+        json={"revision": question["revision"]},
+        headers=auth(client, material.owner),
+    )
+    model.answer = json.dumps(
+        [item(9, question="question 1"), item(2), item(3), item(3, question="¿Question 3?")]
+    )
+
+    response = generate(client, material, count=5)
+
+    assert response.status_code == 201, response.text
+    body = response.json()
+    assert [q["text"] for q in body["items"]] == ["Question 3?"]
+    assert (body["duplicates"], body["discarded"]) == (3, 0)
+    assert len(listed(client, material)) == 3
+
+
+def test_only_duplicates_is_a_success_with_no_question(
+    client: TestClient, material: Material, model: Script
+) -> None:
+    generate(client, material, count=2)
+
+    response = generate(client, material, count=2)
+
+    assert response.status_code == 201, response.text
+    assert response.json() == {"items": [], "discarded": 0, "duplicates": 2}
+    assert len(listed(client, material)) == 2
+
+
+def test_duplicates_do_not_use_up_the_requested_count(
+    client: TestClient, material: Material, model: Script
+) -> None:
+    generate(client, material, count=2)
+    model.answer = json.dumps([item(1), item(3), item(4), item(5)])
+
+    body = generate(client, material, count=2).json()
+
+    assert [q["text"] for q in body["items"]] == ["Question 3?", "Question 4?"]
+    assert (body["duplicates"], body["discarded"]) == (1, 1)
+
+
+def test_the_same_text_in_another_document_is_stored(
+    client: TestClient, material: Material, model: Script
+) -> None:
+    generate(client, material, count=2)
+    other = make_document(material.url, material.subject, (1,))
+    second = Material(material.url, material.owner, material.subject, other)
+
+    body = generate(client, second, count=2).json()
+
+    assert (len(body["items"]), body["duplicates"]) == (2, 0)
+
+
+def test_duplicates_do_not_count_against_the_limit_of_a_document(
+    client: TestClient, material: Material, model: Script
+) -> None:
+    for number in range(99):
+        run(
+            material.url,
+            "INSERT INTO practice_questions (subject_id, document_id, state, text, options, "
+            "correct_option, explanation, revision) VALUES (:s, :d, 'draft', :t, "
+            "ARRAY['a', 'b', 'c', 'd'], 0, 'e', 1)",
+            s=material.subject,
+            d=material.document,
+            t=f"Question {number}?",
+        )
+    model.answer = json.dumps([item(1), item(200)])
+
+    # One place left and one question asked: the duplicate does not take it.
+    body = generate(client, material, count=1).json()
+
+    assert [q["text"] for q in body["items"]] == ["Question 200?"]
+    assert body["duplicates"] == 1
+
+
+def test_a_copied_instruction_refuses_the_whole_answer(
+    client: TestClient,
+    material: Material,
+    model: Script,
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    model.answer = (
+        "Do not mention fragments or their numbers in the question, the options or the "
+        "explanation.\n" + json.dumps([item(1)])
+    )
+    with caplog.at_level(logging.INFO):
+        response = generate(client, material, count=1)
+
+    assert response.status_code == 502, response.text
+    assert response.json()["code"] == "LLM_INVALID_OUTPUT"
+    assert listed(client, material) == []
+    assert "repeats the instructions" in caplog.text
+    assert "Question 1" not in caplog.text and "Do not mention" not in caplog.text

@@ -1389,8 +1389,12 @@ export interface paths {
          * Generate draft questions from one document (owner teacher, disabled by default)
          * @description Generates up to `count` multiple-choice drafts from the fragments of a ready document, or of one of
          *     its topics. At most 20 fragments and 12000 characters are sent to the model, with the number of
-         *     questions and nothing else. Items that break a rule are discarded and counted. A document holds at
-         *     most 100 questions. Rate limited per teacher account. Nothing is published.
+         *     questions and the fixed description of the expected structure, and nothing else. An answer that
+         *     repeats the fixed instructions is refused as a whole (502 `LLM_INVALID_OUTPUT`). Items that break
+         *     a rule are discarded and counted. The options of each draft are stored in a random order. A
+         *     question whose text the bank of the document already holds (ignoring case, accents, sentence
+         *     punctuation and spacing) is not added and is counted in `duplicates`. A document holds at most
+         *     100 questions. Rate limited per teacher account. Nothing is published.
          */
         post: {
             parameters: {
@@ -2399,6 +2403,8 @@ export interface components {
             items: components["schemas"]["PracticeQuestionView"][];
             /** @description Items of the model that broke a rule or exceeded the count */
             discarded: number;
+            /** @description Valid items left out because the bank or the same answer already held the question */
+            duplicates: number;
         };
         Error: {
             /**

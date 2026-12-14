@@ -47,10 +47,34 @@ describe('PracticeQuestionsPage', () => {
     await user.selectOptions(screen.getByLabelText(text.topic), 'topic-1')
     await user.click(screen.getByRole('button', { name: text.generate }))
 
-    expect(await screen.findByText(text.generated(1, 2))).toBeVisible()
+    expect(await screen.findByText(text.generated(1, 2, 0))).toBeVisible()
     expect(state.generations).toEqual([{ count: 3, topic_id: 'topic-1' }])
     expect(screen.getByText(text.states.draft)).toBeVisible()
     await expectNoSeriousA11yViolations(container)
+  })
+
+  it('says how many questions were left out because the bank already held them', async () => {
+    const state = serveBank()
+    state.duplicates = 3
+    const user = userEvent.setup()
+    open()
+
+    await user.click(await screen.findByRole('button', { name: text.generate }))
+
+    expect(
+      await screen.findByText(/No se agregaron porque ya estaban en el banco: 3\./),
+    ).toBeVisible()
+  })
+
+  it('says nothing about duplicates when there are none', async () => {
+    serveBank()
+    const user = userEvent.setup()
+    open()
+
+    await user.click(await screen.findByRole('button', { name: text.generate }))
+
+    expect(await screen.findByText(/Borradores generados: 1\./)).toBeVisible()
+    expect(screen.queryByText(/ya estaban en el banco/)).not.toBeInTheDocument()
   })
 
   it('shows what a teacher needs to review a question', async () => {
@@ -190,7 +214,7 @@ describe('PracticeQuestionsPage', () => {
     expect(await screen.findByText('¿Qué es una clave primaria?')).toBeVisible()
     release()
 
-    expect(await screen.findByText(text.generated(1, 0))).toBeVisible()
+    expect(await screen.findByText(text.generated(1, 0, 0))).toBeVisible()
     expect(screen.getAllByText('¿Qué es una clave primaria?')).toHaveLength(1)
   })
 

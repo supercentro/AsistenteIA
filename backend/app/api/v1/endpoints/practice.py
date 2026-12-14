@@ -5,6 +5,7 @@ and an anonymous caller are refused before the setting is looked at. There is no
 malformed identifier is the same `404` as an unknown one.
 """
 
+import logging
 import uuid
 from typing import Annotated, Any
 
@@ -31,17 +32,22 @@ from app.schemas.practice import (
 from app.services.llm_service import build_llm_service
 from app.services.llm_usage import metered, save_usage
 from app.services.practice_rules import (
+    ANSWER_SCHEMA,
     GeneratedQuestion,
     UnreadableOutput,
     build_practice_prompt,
     parse_questions,
+    repeats_instructions,
 )
 from app.services.practice_service import (
     QUESTION_NOT_FOUND_MESSAGE,
     PracticeService,
     Prepared,
     Scope,
+    Stored,
 )
+
+logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/subjects/{subject_id}", tags=["Practice"])
 
@@ -120,12 +126,15 @@ def _store_phase(
     scope: Scope,
     prepared: Prepared,
     generated: list[GeneratedQuestion],
-) -> list[PracticeQuestionView]:
+    requested: int,
+) -> Stored:
     session = factory()
     try:
-        views = PracticeService(PracticeRepository(session)).store(scope, prepared, generated)
+        stored = PracticeService(PracticeRepository(session)).store(
+            scope, prepared, generated, requested=requested
+        )
         commit_or_rollback(session)
-        return views
+        return stored
     except Exception:
         session.rollback()
         raise
@@ -167,7 +176,7 @@ async def generate_questions(
     sessions = request.app.state.session_factory
     if settings.llm_usage_metering_enabled:
         output = await metered(
-            lambda: llm.generate(system, messages),
+            lambda: llm.generate(system, messages, response_schema=ANSWER_SCHEMA),
             llm=llm,
             sink=lambda item: save_usage(sessions, item),
             model=settings.chat_llm_model,
@@ -175,17 +184,21 @@ async def generate_questions(
             purpose="practice",
         )
     else:
-        output = await llm.generate(system, messages)
+        output = await llm.generate(system, messages, response_schema=ANSWER_SCHEMA)
+    if repeats_instructions(output):
+        # Not trusted in part: an answer that obeyed the material is refused as a whole.
+        logger.warning("practice answer repeats the instructions document=%s", scope.document_id)
+        raise PracticeOutputError()
     try:
-        generated, discarded = parse_questions(
-            output, fragments=len(prepared.fragments), requested=body.count
-        )
+        generated, discarded = parse_questions(output, fragments=len(prepared.fragments))
     except UnreadableOutput:
         raise PracticeOutputError() from None
     if not generated:
         raise PracticeOutputError()
-    items = await run_in_threadpool(_store_phase, sessions, scope, prepared, generated)
-    return PracticeGenerationResponse(items=items, discarded=discarded)
+    stored = await run_in_threadpool(_store_phase, sessions, scope, prepared, generated, body.count)
+    return PracticeGenerationResponse(
+        items=stored.views, discarded=discarded + stored.over, duplicates=stored.duplicates
+    )
 
 
 @router.get(

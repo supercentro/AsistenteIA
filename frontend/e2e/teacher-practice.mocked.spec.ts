@@ -41,7 +41,7 @@ function handlers(bank: { items: Question[] }): Handlers {
     [`GET ${BANK}`]: () => ({ status: 200, body: { items: bank.items, topics: [] } }),
     [`POST ${BANK}`]: () => {
       bank.items = [QUESTION]
-      return { status: 201, body: { items: [QUESTION], discarded: 0 } }
+      return { status: 201, body: { items: [QUESTION], discarded: 0, duplicates: 2 } }
     },
     [`PUT ${BASE}/practice-questions/${QUESTION_ID}`]: (request) =>
       change({ ...(request.postDataJSON() as Edit), state: 'draft' }),
@@ -79,6 +79,7 @@ test('a teacher generates, publishes and edits a question on a narrow screen', a
   }, `${BASE}/documents/${DOCUMENT}/practice`)
 
   await page.getByRole('button', { name: 'Generar borradores' }).click()
+  await expect(page.getByText(/ya estaban en el banco: 2\./)).toBeVisible()
   await expect(page.getByText('Borrador', { exact: true })).toBeVisible()
 
   await page.getByRole('button', { name: 'Publicar la pregunta 1' }).click()

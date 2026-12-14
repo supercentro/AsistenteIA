@@ -1,6 +1,7 @@
 """Guards of the practice questions that only show under concurrency or with a second document
 (change `practice-question-bank`)."""
 
+import json
 import uuid
 from concurrent.futures import ThreadPoolExecutor
 from concurrent.futures import TimeoutError as StillWaiting
@@ -17,6 +18,7 @@ from tests.integration.test_practice_questions_api import (
     client,
     first,
     generate,
+    item,
     make_document,
     material,
     model,
@@ -138,13 +140,14 @@ def test_a_document_deleted_while_storing_is_not_found(
 def test_the_drafts_of_one_generation_keep_the_order_of_the_model(
     client: TestClient, material: Material, model: Script
 ) -> None:
-    for _ in range(3):
+    for first_number in (1, 3, 5):
+        model.answer = json.dumps([item(first_number), item(first_number + 1)])
         generate(client, material)
 
     response = client.get(material.path, headers=auth(client, material.owner))
 
     texts = [q["text"] for q in response.json()["items"]]
-    assert texts == ["Question 1?", "Question 2?"] * 3
+    assert texts == [f"Question {number}?" for number in range(1, 7)]
 
 
 def test_a_new_draft_is_not_updated_before_it_exists(
@@ -153,3 +156,37 @@ def test_a_new_draft_is_not_updated_before_it_exists(
     question = first(client, material)
 
     assert question["updated_at"] >= question["created_at"]
+
+
+def test_a_writer_that_waited_does_not_repeat_what_the_other_stored(
+    client: TestClient, material: Material, model: Script
+) -> None:
+    """Change `practice-question-output-hardening`: the bank is compared after the lock."""
+    headers = auth(client, material.owner)
+    engine = create_engine(material.url)
+    try:
+        with engine.connect() as holder, ThreadPoolExecutor(1) as pool:
+            holder.execute(
+                text("SELECT pg_advisory_xact_lock(hashtextextended(:k, 0))"),
+                {"k": f"practice:{material.document}"},
+            )
+            waiting = pool.submit(client.post, material.path, json={"count": 2}, headers=headers)
+            with pytest.raises(StillWaiting):
+                waiting.result(timeout=1)
+            holder.execute(
+                text(
+                    "INSERT INTO practice_questions (subject_id, document_id, state, text, "
+                    "options, correct_option, explanation, revision) VALUES (:s, :d, 'draft', "
+                    "'Question 1?', ARRAY['a', 'b', 'c', 'd'], 0, 'e', 1)"
+                ),
+                {"s": material.subject, "d": material.document},
+            )
+            holder.commit()
+            response = waiting.result(timeout=30)
+    finally:
+        engine.dispose()
+
+    assert response.status_code == 201, response.text
+    body = response.json()
+    assert [q["text"] for q in body["items"]] == ["Question 2?"]
+    assert body["duplicates"] == 1

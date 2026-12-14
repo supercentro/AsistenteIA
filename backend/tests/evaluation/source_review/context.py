@@ -29,7 +29,13 @@ from tests.evaluation.runner import (  # noqa: PLC2701 - the cleanup of exactly 
 class _NoModel:
     """The language model of the rebuilding path: any call is a bug and stops the tool."""
 
-    async def generate(self, system_prompt: str, user_messages: list[dict[str, str]]) -> str:
+    async def generate(
+        self,
+        system_prompt: str,
+        user_messages: list[dict[str, str]],
+        *,
+        response_schema: dict[str, Any] | None = None,
+    ) -> str:
         raise AssertionError("the review never calls a language model")
 
 

@@ -5,6 +5,8 @@ owns the transactions, so that none is open while the model answers. Question te
 """
 
 import logging
+import random
+import secrets
 import uuid
 from collections.abc import Sequence
 from dataclasses import dataclass
@@ -26,7 +28,7 @@ from app.schemas.practice import (
     PracticeTopicOption,
 )
 from app.services.document_service import DOCUMENT_NOT_FOUND_MESSAGE
-from app.services.practice_rules import GeneratedQuestion, select_fragments
+from app.services.practice_rules import GeneratedQuestion, question_key, select_fragments
 
 MAX_PER_DOCUMENT = 100
 QUESTION_NOT_FOUND_MESSAGE = "Question not found"
@@ -34,6 +36,9 @@ TOPIC_NOT_FOUND_MESSAGE = "Topic not found"
 _FOREIGN_KEY_VIOLATION = "23503"
 
 logger = logging.getLogger(__name__)
+
+# The order of the options is not left to the model. Tests replace it.
+_shuffler: random.Random = secrets.SystemRandom()
 
 
 @dataclass(frozen=True)
@@ -47,6 +52,20 @@ class Scope:
 class Prepared:
     fragments: list[Fragment]
     topic: TopicSnapshot | None
+
+
+@dataclass(frozen=True)
+class Stored:
+    views: list[PracticeQuestionView]
+    duplicates: int  # left out because the bank or the same answer already held the question
+    over: int  # valid, but beyond the requested number
+
+
+def _shuffled(item: GeneratedQuestion) -> tuple[list[str], int]:
+    """The options in a random order and the new position of the correct one."""
+    order = list(range(len(item.options)))
+    _shuffler.shuffle(order)
+    return [item.options[i] for i in order], order.index(item.correct_option)
 
 
 class PracticeService:
@@ -106,24 +125,41 @@ class PracticeService:
         return topic
 
     def store(
-        self, scope: Scope, prepared: Prepared, generated: Sequence[GeneratedQuestion]
-    ) -> list[PracticeQuestionView]:
+        self,
+        scope: Scope,
+        prepared: Prepared,
+        generated: Sequence[GeneratedQuestion],
+        *,
+        requested: int,
+    ) -> Stored:
         """Store the drafts, after checking again what may have changed during the call."""
         self._questions.lock_document(scope.document_id)
         if self._require_document(scope) != DocumentStatus.READY:
             raise PracticeConflictError("not_ready")
-        self._require_room(scope, len(generated))
+        # Read after the lock, so that a concurrent generation cannot add the same question.
+        seen: set[str] = {question_key(q.text) for q in self._all(scope)}
+        fresh: list[GeneratedQuestion] = []
+        for item in generated:
+            key = question_key(item.text)
+            if key not in seen:
+                seen.add(key)
+                fresh.append(item)
+        duplicates = len(generated) - len(fresh)
+        over = max(len(fresh) - requested, 0)
+        fresh = fresh[:requested]
+        self._require_room(scope, len(fresh))
         topic = prepared.topic
         ids: set[uuid.UUID] = set()
         try:
-            for item in generated:
+            for item in fresh:
+                options, correct = _shuffled(item)
                 question = PracticeQuestion(
                     subject_id=scope.subject_id,
                     document_id=scope.document_id,
                     state=QuestionState.DRAFT.value,  # only a teacher publishes
                     text=item.text,
-                    options=item.options,
-                    correct_option=item.correct_option,
+                    options=options,
+                    correct_option=correct,
                     explanation=item.explanation,
                     revision=1,
                     topic_title=topic.title if topic else None,
@@ -137,9 +173,13 @@ class PracticeService:
                 raise
             raise NotFoundError(DOCUMENT_NOT_FOUND_MESSAGE) from None
         logger.info(
-            "practice questions generated document=%s count=%d", scope.document_id, len(ids)
+            "practice questions generated document=%s count=%d duplicates=%d",
+            scope.document_id,
+            len(ids),
+            duplicates,
         )
-        return [view for view in self._views(scope, self._all(scope)) if view.id in ids]
+        views = [view for view in self._views(scope, self._all(scope)) if view.id in ids]
+        return Stored(views, duplicates, over)
 
     def for_document(self, scope: Scope) -> PracticeQuestionList:
         """The bank of one document and the topics it can be generated from."""
