@@ -35,7 +35,19 @@ The stack was removed afterwards. CI had not run when this was written.
 
 Separate subagent with a clean context, read-only and static. First verdict **FAIL**: 1 Major, in the evaluation report and TD-104 (the criterion of usable questions had been applied without the "small edit" of its approved wording), and minor points: contradictory sentences in TD-089 and TD-105, a stale comment in the sign-in spec, missing detail of the failing run and an overstatement in the proposal. All corrected. The code and test change alone was **PASS WITH GAPS**.
 
-Accepted by nobody, recorded as open minors:
+The minor of the first pass about old rows drawn for an instant is closed by the correction below.
 
-- If the teacher saves on a slow network, leaves the page, returns and types before the answer arrives, the late answer rebuilds the form and the typed rows are lost without a message. Before the fix they stayed and could overwrite what had just been saved. Read from the code, not reproduced.
-- After a save or reload the previous rows can still be drawn for an instant before the new ones.
+## Finding of the automated review of the Pull Request (P2), corrected
+
+The first fix rebuilt the editor whenever the stored revision changed, so the late answer of a save started in an earlier visit erased what was being typed (the minor the adversarial review had also noted). The editor now keeps the set it was built from until a save or a reload of the current visit.
+
+| Check | Result |
+| --- | --- |
+| New test: the cache receives a newer set while a row is edited | failed before the correction (1 failed, 23 passed); passes, and the save is sent with the old revision |
+| New test: reload whose cache notification is late | passes; it guards the reload against the order that broke the save |
+| Vitest with coverage | 999 passed, 1 skipped; statements 96.83 % |
+| Typecheck, lint, format, build | clean (`check:api-types` needs files outside the copied folder and is left to CI) |
+| Playwright mocked suite; 150 repetitions of the topics test | 54 passed; 150 passed |
+| Manual check repeated, with a save held until after leaving and returning | the typed text stayed; the next save got `409` and said so; reload showed the stored set; save, clear and page change kept the rows |
+
+Third pass on the redesign, static and read-only: **PASS WITH GAPS**, no Blocker or Major. Its two minors on the report and the new test were corrected. One stays open: after the late answer of an earlier visit, the notes above the form can describe the newer set while the rows show the older one, until the next save is refused as stale.

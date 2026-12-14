@@ -7,7 +7,7 @@ Two mocked browser tests failed now and then (TD-089, TD-105), so a red CI run c
 
 ## What Changes
 
-- The editor is rebuilt when the stored revision changes, besides after a save and a reload.
+- The editor is built from a set that only a save or a reload of the current visit replaces, with the answer of that call. A cache update from elsewhere does not rebuild it, and a save from an old set is refused as stale.
 - The stub accepts the code of the current or the previous step, still only once.
 - A component test that delays the cache notification, so that the order that failed happens every time.
 

@@ -50,7 +50,8 @@ function Content({ subjectId, documentId }: Ids) {
       data={query.data}
       reload={async () => {
         const result = await query.refetch()
-        return failureText(result.error)
+        const failure = failureText(result.error)
+        return failure === null && result.data ? { data: result.data } : { failure }
       }}
     />
   )
@@ -66,16 +67,18 @@ function failureText(error: Error | null): string | null {
 
 interface LoadedProps extends Ids {
   data: DocumentTopicsResponse
-  /** Reads the topics again; the text of the failure, or null when it worked. */
-  reload: () => Promise<string | null>
+  /** Reads the topics again: the stored set, or the text of the failure. */
+  reload: () => Promise<{ data: DocumentTopicsResponse } | { failure: string | null }>
 }
 
 function Loaded({ subjectId, documentId, data, reload }: LoadedProps) {
   const { user } = useSession()
   const heading = useFocusOnMount<HTMLHeadingElement>()
   const save = useSaveDocumentTopics(user?.id ?? '', subjectId, documentId)
-  // The rows are rebuilt from the stored set after a save and after a reload. The revision is part
-  // of the key because the saved set can reach this page after the save has already succeeded.
+  // The set the rows are built from. Only a save or a reload of this visit replaces it, with the
+  // answer itself: the cache is told later, and a save left behind by an earlier visit also writes
+  // to it, which must not erase what is being typed. A save from an old set is refused as stale.
+  const [shown, setShown] = useState(data)
   const [generation, setGeneration] = useState(0)
   const [reloadFailure, setReloadFailure] = useState<string | null>(null)
   const stale = save.error instanceof ApiError && save.error.topicReason === 'stale'
@@ -108,21 +111,22 @@ function Loaded({ subjectId, documentId, data, reload }: LoadedProps) {
       <p role="status" className="text-sm font-medium text-slate-900">
         {save.isSuccess ? text.saved : ''}
       </p>
-      {data.editable && data.last_page !== null ? (
+      {shown.editable && shown.last_page !== null ? (
         <TopicEditor
-          key={`${data.revision}-${generation}`}
-          saved={data.topics}
-          lastPage={data.last_page}
-          savedBefore={data.revision > 0}
+          key={generation}
+          saved={shown.topics}
+          lastPage={shown.last_page}
+          savedBefore={shown.revision > 0}
           saving={save.isPending}
           failure={failureText(save.error)}
           onSave={(topics) => {
             setReloadFailure(null)
             save.mutate(
-              { revision: data.revision, topics },
+              { revision: shown.revision, topics },
               {
                 // The rows are rebuilt, so the focus goes to the heading above the message.
-                onSuccess: () => {
+                onSuccess: (stored) => {
+                  setShown(stored)
                   setGeneration((value) => value + 1)
                   heading.current?.focus()
                 },
@@ -132,7 +136,7 @@ function Loaded({ subjectId, documentId, data, reload }: LoadedProps) {
         />
       ) : (
         <p className="rounded-md border border-slate-300 bg-white p-4">
-          {text.unavailable[data.reason ?? 'not_ready']}
+          {text.unavailable[shown.reason ?? 'not_ready']}
         </p>
       )}
       {reloadFailure ? <Alert variant="error">{reloadFailure}</Alert> : null}
@@ -142,12 +146,13 @@ function Loaded({ subjectId, documentId, data, reload }: LoadedProps) {
             variant="secondary"
             onClick={() => {
               setReloadFailure(null)
-              void reload().then((message) => {
+              void reload().then((result) => {
                 // A failed reload changes nothing: the typed rows are all there is of them.
-                if (message) {
-                  setReloadFailure(message)
+                if (!('data' in result)) {
+                  setReloadFailure(result.failure)
                   return
                 }
+                setShown(result.data)
                 save.reset()
                 setGeneration((value) => value + 1)
                 // The reload button goes away with the refusal, so the focus needs a place.

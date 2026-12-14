@@ -1,11 +1,18 @@
 import { notifyManager } from '@tanstack/react-query'
-import { screen, waitFor } from '@testing-library/react'
+import { act, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { strings } from '../lib/strings.es'
 import { expectNoSeriousA11yViolations } from '../tests/a11y'
 import { studentUser, teacherUser } from '../tests/api'
-import { EDITOR_PAGE, documentTopics, savedTopics, serveDocumentTopics } from '../tests/topics'
+import { SUBJECT } from '../tests/materials'
+import {
+  DOCUMENT_ID,
+  EDITOR_PAGE,
+  documentTopics,
+  savedTopics,
+  serveDocumentTopics,
+} from '../tests/topics'
 import { renderApp } from '../tests/utils'
 
 const text = strings.topics.editor
@@ -135,6 +142,48 @@ describe('DocumentTopicsPage - changing saved topics', () => {
     await new Promise((resolve) => setTimeout(resolve, 200))
     expect(screen.getByLabelText(`${text.fieldTitle} 1`)).toHaveValue('Claves')
     expect(screen.queryByText(text.empty)).toBeNull()
+  })
+
+  it('keeps the typed rows when the save of an earlier visit answers late', async () => {
+    const state = serveDocumentTopics(savedTopics())
+    const user = userEvent.setup()
+    const { client } = open()
+
+    await user.type(await screen.findByLabelText(`${text.fieldTitle} 1`), ' nuevo')
+    // What the hook of a save started before leaving the page does when its answer arrives.
+    const key = ['document-topics', teacherUser.id, SUBJECT.id, DOCUMENT_ID]
+    // Guards the test itself: with another key the write below would reach nobody.
+    expect(client.getQueryData(key)).toBeDefined()
+    await act(async () => {
+      client.setQueryData(key, savedTopics({ revision: 3 }))
+      await new Promise((resolve) => setTimeout(resolve, 50))
+    })
+
+    expect(field(text.fieldTitle, 1)).toHaveValue('Modelo nuevo')
+    // Saved with the revision the rows were built from, so the server can refuse it as stale.
+    await user.click(save())
+    await waitFor(() => expect(state.writes).toHaveLength(1))
+    expect(state.writes[0]!.revision).toBe(2)
+  })
+
+  it('shows the reloaded rows also when they reach the page late', async () => {
+    const state = serveDocumentTopics(savedTopics())
+    state.fail = { status: 409, reason: 'stale' }
+    const user = userEvent.setup()
+    open()
+
+    await user.type(await screen.findByLabelText(`${text.fieldTitle} 1`), ' nuevo')
+    await user.click(save())
+    await screen.findByRole('button', { name: text.reload })
+    state.current = savedTopics({
+      revision: 3,
+      topics: [{ title: 'Archivos', start_page: 1, end_page: 4 }],
+    })
+    notifyManager.setScheduler((notify) => setTimeout(notify, 50))
+    await user.click(screen.getByRole('button', { name: text.reload }))
+
+    await new Promise((resolve) => setTimeout(resolve, 200))
+    expect(field(text.fieldTitle, 1)).toHaveValue('Archivos')
   })
 
   it('warns before saving changed pages and sends nothing until confirmed', async () => {
