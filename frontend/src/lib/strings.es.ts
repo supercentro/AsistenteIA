@@ -799,7 +799,7 @@ export const strings = {
     generate: 'Generar borradores',
     generating: 'Generando…',
     generated: (stored: number, discarded: number, duplicates: number) =>
-      `Borradores generados: ${stored}. Descartados por el formato o por exceder la cantidad: ${discarded}.` +
+      `Borradores generados: ${stored}. Descartados por no cumplir las reglas o por exceder la cantidad: ${discarded}.` +
       (duplicates > 0 ? ` No se agregaron porque ya estaban en el banco: ${duplicates}.` : ''),
     empty: 'Este documento todavía no tiene preguntas.',
     listLabel: 'Preguntas del documento',
