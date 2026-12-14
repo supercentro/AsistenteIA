@@ -107,6 +107,25 @@ KNOWN_COLUMNS: Final[dict[str, frozenset[str]]] = {
             "updated_at",
         }
     ),
+    "practice_questions": frozenset(
+        {
+            "id",
+            "subject_id",
+            "document_id",
+            "state",
+            "text",
+            "options",
+            "correct_option",
+            "explanation",
+            "revision",
+            "topic_title",
+            "topic_start_page",
+            "topic_end_page",
+            "created_at",
+            "updated_at",
+        }
+    ),
+    "practice_question_sources": frozenset({"question_id", "chunk_id", "page_number"}),
     "llm_usage_events": frozenset(
         {
             "id",
@@ -121,6 +140,7 @@ KNOWN_COLUMNS: Final[dict[str, frozenset[str]]] = {
             "output_tokens",
             "reasoning_tokens",
             "cached_tokens",
+            "purpose",
         }
     ),
     "operator_audit_events": frozenset(
@@ -270,6 +290,36 @@ MATRIX: Final[dict[str, dict[str, TableGrant]]] = {
             update=_cols("answer_length", "explanation_style", "updated_at"),
             delete=True,
         ),
+        "practice_questions": TableGrant(
+            select=_all("practice_questions"),
+            insert=_cols(
+                "subject_id",
+                "document_id",
+                "state",
+                "text",
+                "options",
+                "correct_option",
+                "explanation",
+                "revision",
+                "topic_title",
+                "topic_start_page",
+                "topic_end_page",
+            ),
+            update=_cols(
+                "state",
+                "text",
+                "options",
+                "correct_option",
+                "explanation",
+                "revision",
+                "updated_at",
+            ),
+            delete=True,
+        ),
+        "practice_question_sources": TableGrant(
+            select=_all("practice_question_sources"),
+            insert=_all("practice_question_sources"),
+        ),
         # Change `llm-usage-metering` (M6): the application writes one row per model call. Change
         # `llm-usage-dashboard` (B4): it also reads the figures, without `id`, to serve aggregates
         # to an `admin`. It cannot update or delete; purging belongs to the command-line role.
@@ -320,6 +370,8 @@ MATRIX: Final[dict[str, dict[str, TableGrant]]] = {
         "messages": TableGrant(),
         "message_sources": TableGrant(),
         "student_subject_preferences": TableGrant(),
+        "practice_questions": TableGrant(),
+        "practice_question_sources": TableGrant(),
         "llm_usage_events": TableGrant(),
         "operator_audit_events": TableGrant(),
     },
@@ -351,6 +403,8 @@ MATRIX: Final[dict[str, dict[str, TableGrant]]] = {
         "messages": TableGrant(),
         "message_sources": TableGrant(),
         "student_subject_preferences": TableGrant(),
+        "practice_questions": TableGrant(),
+        "practice_question_sources": TableGrant(),
         "llm_usage_events": TableGrant(select=_all("llm_usage_events"), delete=True),
         "operator_audit_events": TableGrant(),
     },

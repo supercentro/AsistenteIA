@@ -9,6 +9,7 @@ import { RequireRole } from './components/RequireRole'
 import { RoleHome } from './components/RoleHome'
 import {
   llmUsageDashboardEnabled,
+  practiceQuestionsEnabled,
   teacherActivityEnabled,
   teacherRecommendationsEnabled,
   teacherSignalsEnabled,
@@ -28,6 +29,7 @@ const TeacherTopicsPage = lazy(() => import('./pages/TeacherTopicsPage'))
 const DocumentTopicsPage = lazy(() => import('./pages/DocumentTopicsPage'))
 const TeacherSignalsPage = lazy(() => import('./pages/TeacherSignalsPage'))
 const TeacherRecommendationsPage = lazy(() => import('./pages/TeacherRecommendationsPage'))
+const PracticeQuestionsPage = lazy(() => import('./pages/PracticeQuestionsPage'))
 const ChatPage = lazy(() => import('./pages/ChatPage'))
 const AccountPage = lazy(() => import('./pages/AccountPage'))
 const AdminHomePage = lazy(() => import('./pages/AdminHomePage'))
@@ -59,6 +61,12 @@ export default function App() {
               </Route>
               <Route element={<RequireRole roles={['teacher']} />}>
                 <Route path="/subjects/:subjectId" element={<TeacherSubjectPage />} />
+                {practiceQuestionsEnabled() ? (
+                  <Route
+                    path="/subjects/:subjectId/documents/:documentId/practice"
+                    element={<PracticeQuestionsPage />}
+                  />
+                ) : null}
                 {teacherActivityEnabled() ? (
                   <Route path="/subjects/:subjectId/activity" element={<TeacherActivityPage />} />
                 ) : null}

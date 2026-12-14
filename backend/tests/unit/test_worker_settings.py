@@ -69,6 +69,8 @@ API_ONLY = {
     "teacher_topics_enabled",
     "teacher_signals_enabled",
     "student_preferences_enabled",
+    "practice_questions_enabled",
+    "practice_generation_rate_limit",
 }
 
 

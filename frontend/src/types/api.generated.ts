@@ -1341,6 +1341,396 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/subjects/{subject_id}/documents/{document_id}/practice-questions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                subject_id: components["parameters"]["SubjectId"];
+                document_id: string;
+            };
+            cookie?: never;
+        };
+        /**
+         * Questions of one document (owner teacher, disabled by default)
+         * @description Drafts and published questions in creation order, with their sources. Switched off unless
+         *     `PRACTICE_QUESTIONS_ENABLED` is on. There is no student route.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    subject_id: components["parameters"]["SubjectId"];
+                    document_id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The questions */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PracticeQuestionList"];
+                    };
+                };
+                401: components["responses"]["Unauthorized"];
+                403: components["responses"]["Forbidden"];
+                404: components["responses"]["NotFound"];
+                500: components["responses"]["InternalError"];
+                503: components["responses"]["ServiceUnavailable"];
+            };
+        };
+        put?: never;
+        /**
+         * Generate draft questions from one document (owner teacher, disabled by default)
+         * @description Generates up to `count` multiple-choice drafts from the fragments of a ready document, or of one of
+         *     its topics. At most 20 fragments and 12000 characters are sent to the model, with the number of
+         *     questions and nothing else. Items that break a rule are discarded and counted. A document holds at
+         *     most 100 questions. Rate limited per teacher account. Nothing is published.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    subject_id: components["parameters"]["SubjectId"];
+                    document_id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["PracticeGenerationRequest"];
+                };
+            };
+            responses: {
+                /** @description The stored drafts */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PracticeGenerationResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorized"];
+                403: components["responses"]["Forbidden"];
+                404: components["responses"]["NotFound"];
+                /** @description Error code `CONFLICT`; `details.reason` is `not_ready`, `no_material` or `limit_reached` */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Error code `VALIDATION_ERROR` */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Error code `RATE_LIMITED` */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                500: components["responses"]["InternalError"];
+                /** @description Error code `LLM_UNAVAILABLE`, `LLM_BLOCKED` or `LLM_INVALID_OUTPUT`; nothing is stored */
+                502: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                503: components["responses"]["ServiceUnavailable"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/subjects/{subject_id}/practice-questions/{question_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                subject_id: components["parameters"]["SubjectId"];
+                question_id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Edit a question; it returns to draft (owner teacher)
+         * @description Replaces the texts and the correct option. `revision` is the one that was read.
+         */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    subject_id: components["parameters"]["SubjectId"];
+                    question_id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["PracticeQuestionEdit"];
+                };
+            };
+            responses: {
+                /** @description The question, as a draft */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PracticeQuestionView"];
+                    };
+                };
+                401: components["responses"]["Unauthorized"];
+                403: components["responses"]["Forbidden"];
+                404: components["responses"]["NotFound"];
+                /** @description Error code `CONFLICT`; `details.reason` is `stale` */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Error code `VALIDATION_ERROR` */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                500: components["responses"]["InternalError"];
+                503: components["responses"]["ServiceUnavailable"];
+            };
+        };
+        post?: never;
+        /**
+         * Delete a question (owner teacher)
+         * @description Removes the question and its source references. `revision` is the one that was read.
+         */
+        delete: {
+            parameters: {
+                query: {
+                    revision: number;
+                };
+                header?: never;
+                path: {
+                    subject_id: components["parameters"]["SubjectId"];
+                    question_id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Deleted */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                401: components["responses"]["Unauthorized"];
+                403: components["responses"]["Forbidden"];
+                404: components["responses"]["NotFound"];
+                /** @description Error code `CONFLICT`; `details.reason` is `stale` */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Error code `VALIDATION_ERROR` */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                500: components["responses"]["InternalError"];
+                503: components["responses"]["ServiceUnavailable"];
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/subjects/{subject_id}/practice-questions/{question_id}/publish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                subject_id: components["parameters"]["SubjectId"];
+                question_id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Publish a reviewed question (owner teacher)
+         * @description Publishing a published question changes nothing.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    subject_id: components["parameters"]["SubjectId"];
+                    question_id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["PracticeRevisionBody"];
+                };
+            };
+            responses: {
+                /** @description The question */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PracticeQuestionView"];
+                    };
+                };
+                401: components["responses"]["Unauthorized"];
+                403: components["responses"]["Forbidden"];
+                404: components["responses"]["NotFound"];
+                /** @description Error code `CONFLICT`; `details.reason` is `stale` */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Error code `VALIDATION_ERROR` */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                500: components["responses"]["InternalError"];
+                503: components["responses"]["ServiceUnavailable"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/subjects/{subject_id}/practice-questions/{question_id}/unpublish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                subject_id: components["parameters"]["SubjectId"];
+                question_id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Return a question to draft (owner teacher)
+         * @description Returning a draft to draft changes nothing.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    subject_id: components["parameters"]["SubjectId"];
+                    question_id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["PracticeRevisionBody"];
+                };
+            };
+            responses: {
+                /** @description The question */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PracticeQuestionView"];
+                    };
+                };
+                401: components["responses"]["Unauthorized"];
+                403: components["responses"]["Forbidden"];
+                404: components["responses"]["NotFound"];
+                /** @description Error code `CONFLICT`; `details.reason` is `stale` */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Error code `VALIDATION_ERROR` */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                500: components["responses"]["InternalError"];
+                503: components["responses"]["ServiceUnavailable"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/subjects/{subject_id}/documents": {
         parameters: {
             query?: never;
@@ -1946,6 +2336,70 @@ export interface components {
              */
             updated_at: string | null;
         };
+        PracticeGenerationRequest: {
+            /** @default 5 */
+            count: number;
+            /** @description A topic of the document; an unknown or malformed value is 404. */
+            topic_id?: string | null;
+        };
+        PracticeQuestionEdit: {
+            revision: number;
+            /** @description 1 to 500 characters on one line after collapsing spaces */
+            text: string;
+            options: string[];
+            correct_option: number;
+            /** @description 1 to 1000 characters on one line */
+            explanation: string;
+        };
+        PracticeRevisionBody: {
+            revision: number;
+        };
+        PracticeSourceView: {
+            page_number: number | null;
+            snippet: string;
+        };
+        /** @description The topic the question was generated from, as it was then. */
+        PracticeQuestionTopic: {
+            title: string;
+            start_page: number;
+            end_page: number;
+        } | null;
+        PracticeQuestionView: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            document_id: string;
+            /** @enum {string} */
+            state: "draft" | "published";
+            text: string;
+            options: string[];
+            correct_option: number;
+            explanation: string;
+            revision: number;
+            topic: components["schemas"]["PracticeQuestionTopic"];
+            sources: components["schemas"]["PracticeSourceView"][];
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            updated_at: string;
+        };
+        PracticeTopicOption: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+            start_page: number;
+            end_page: number;
+        };
+        PracticeQuestionList: {
+            /** @description The current topics of the document, to generate from. */
+            topics: components["schemas"]["PracticeTopicOption"][];
+            items: components["schemas"]["PracticeQuestionView"][];
+        };
+        PracticeGenerationResponse: {
+            items: components["schemas"]["PracticeQuestionView"][];
+            /** @description Items of the model that broke a rule or exceeded the count */
+            discarded: number;
+        };
         Error: {
             /**
              * @description Stable machine-readable code. Generic codes: UNAUTHORIZED, FORBIDDEN, NOT_FOUND, METHOD_NOT_ALLOWED,
@@ -1954,7 +2408,7 @@ export interface components {
              *     Document upload adds PAYLOAD_TOO_LARGE (413), UNSUPPORTED_MEDIA_TYPE (415), REQUEST_TIMEOUT (408),
              *     DOCUMENT_QUOTA_EXCEEDED (409) and INGESTION_QUEUE_FULL (503); its 422 keeps VALIDATION_ERROR and puts a
              *     fixed reason in `details.reason`. The failure codes of a document (`Document.error_code`) are a separate,
-             *     closed list.
+             *     closed list. Practice question generation adds LLM_INVALID_OUTPUT (502).
              * @example CONSENT_REQUIRED
              */
             code: string;

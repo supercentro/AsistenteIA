@@ -90,6 +90,7 @@ def test_the_table_has_no_reference_to_a_person_or_to_content(clean_db: str) -> 
         "occurred_at",
         "outcome",
         "output_tokens",
+        "purpose",  # change `practice-question-bank`: `chat` or `practice`
         "reasoning_tokens",
     ]
     assert not scalar(

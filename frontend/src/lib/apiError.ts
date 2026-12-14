@@ -17,6 +17,10 @@ export type UploadReason = (typeof UPLOAD_REASONS)[number]
 export const TOPIC_REASONS = ['stale', 'not_ready', 'no_pages', 'overlap', 'page_range'] as const
 export type TopicReason = (typeof TOPIC_REASONS)[number]
 
+/** The reasons the API documents for a refused write of practice questions (409). */
+export const PRACTICE_REASONS = ['stale', 'not_ready', 'no_material', 'limit_reached'] as const
+export type PracticeReason = (typeof PRACTICE_REASONS)[number]
+
 interface ApiErrorInit {
   kind: ApiErrorKind
   status?: number | null
@@ -24,6 +28,7 @@ interface ApiErrorInit {
   retryAfterSeconds?: number | null
   reason?: UploadReason | null
   topicReason?: TopicReason | null
+  practiceReason?: PracticeReason | null
 }
 
 const CODE_PATTERN = /^[A-Z][A-Z0-9_]{0,39}$/
@@ -41,6 +46,7 @@ export class ApiError extends Error {
   /** Documented reason of a 422 upload answer, chosen from a closed list; never server text. */
   readonly reason: UploadReason | null
   readonly topicReason: TopicReason | null
+  readonly practiceReason: PracticeReason | null
 
   constructor({
     kind,
@@ -49,6 +55,7 @@ export class ApiError extends Error {
     retryAfterSeconds = null,
     reason = null,
     topicReason = null,
+    practiceReason = null,
   }: ApiErrorInit) {
     super('API request failed')
     this.name = 'ApiError'
@@ -58,6 +65,7 @@ export class ApiError extends Error {
     this.retryAfterSeconds = retryAfterSeconds
     this.reason = reason
     this.topicReason = topicReason
+    this.practiceReason = practiceReason
   }
 
   get isClientError(): boolean {
@@ -106,6 +114,18 @@ function readTopicReason(status: number, body: unknown): TopicReason | null {
   return TOPIC_REASONS.find((known) => known === reason) ?? null
 }
 
+function readPracticeReason(status: number, body: unknown): PracticeReason | null {
+  if (status !== 409 || typeof body !== 'object' || body === null) {
+    return null
+  }
+  const details = (body as Record<string, unknown>).details
+  if (typeof details !== 'object' || details === null) {
+    return null
+  }
+  const reason = (details as Record<string, unknown>).reason
+  return PRACTICE_REASONS.find((known) => known === reason) ?? null
+}
+
 export function toApiError(error: unknown): ApiError {
   if (error instanceof ApiError) {
     return error
@@ -121,6 +141,7 @@ export function toApiError(error: unknown): ApiError {
           status === 429 || status === 503 ? parseRetryAfter(headers?.['retry-after']) : null,
         reason: readReason(status, data),
         topicReason: readTopicReason(status, data),
+        practiceReason: readPracticeReason(status, data),
       })
     }
     if (error.code === 'ECONNABORTED' || error.code === 'ETIMEDOUT') {

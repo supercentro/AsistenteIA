@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ApiError, messageFor } from '../lib/apiError'
-import { teacherTopicsEnabled } from '../lib/features'
+import { practiceQuestionsEnabled, teacherTopicsEnabled } from '../lib/features'
 import { strings } from '../lib/strings.es'
 import type { Document } from '../types/api'
 import { Alert } from './Alert'
@@ -55,6 +55,14 @@ export function DocumentRow({
           to={`/subjects/${item.subject_id}/documents/${item.id}/topics`}
         >
           {strings.topics.documentLink(item.filename)}
+        </Link>
+      ) : null}
+      {practiceQuestionsEnabled() && item.status === 'ready' ? (
+        <Link
+          className="text-sm text-slate-900 underline [overflow-wrap:anywhere]"
+          to={`/subjects/${item.subject_id}/documents/${item.id}/practice`}
+        >
+          {strings.practice.documentLink(item.filename)}
         </Link>
       ) : null}
       {deleteError ? (

@@ -31,6 +31,7 @@ class UsageFigures:
     output_tokens: int | None
     reasoning_tokens: int | None
     cached_tokens: int | None
+    purpose: str = "chat"
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -53,9 +54,10 @@ class LLMUsageRepository:
             text(
                 "INSERT INTO llm_usage_events (id, occurred_at, model, backend, outcome, "
                 "http_status, attempts, latency_ms, input_tokens, output_tokens, "
-                "reasoning_tokens, cached_tokens) VALUES (:id, :occurred_at, :model, :backend, "
+                "reasoning_tokens, cached_tokens, purpose) VALUES (:id, :occurred_at, :model, "
+                ":backend, "
                 ":outcome, :http_status, :attempts, :latency_ms, :input_tokens, "
-                ":output_tokens, :reasoning_tokens, :cached_tokens)"
+                ":output_tokens, :reasoning_tokens, :cached_tokens, :purpose)"
             ),
             asdict(record),
         )
@@ -90,6 +92,7 @@ class LLMUsageRepository:
             LLMUsageEvent.output_tokens,
             LLMUsageEvent.reasoning_tokens,
             LLMUsageEvent.cached_tokens,
+            LLMUsageEvent.purpose,
         ).where(LLMUsageEvent.occurred_at >= since)
         return [UsageFigures(**row._asdict()) for row in self._session.execute(statement)]
 

@@ -8,11 +8,13 @@ from __future__ import annotations
 
 import asyncio
 import hashlib
+import json
 import logging
 from typing import TYPE_CHECKING, Any, Protocol, runtime_checkable
 
 from app.core.errors import LLMBlockedError, LLMUnavailableError
 from app.services.llm_usage import CallReport
+from app.services.practice_rules import PRACTICE_PROMPT_MARK
 
 if TYPE_CHECKING:
     from app.core.config import Settings
@@ -35,6 +37,23 @@ class LLMService(Protocol):
 # --- fake ---------------------------------------------------------------------------------------
 
 
+def _fake_questions(request: str) -> str:
+    """Deterministic practice questions, as many as the request asks for."""
+    count = int("".join(ch for ch in request if ch.isdigit()) or "1")
+    return json.dumps(
+        [
+            {
+                "question": f"Fictitious question {number}?",
+                "options": ["Right answer", "Wrong A", "Wrong B", "Wrong C"],
+                "correct": 0,
+                "explanation": "Fictitious explanation from the fake model.",
+                "sources": [1],
+            }
+            for number in range(1, count + 1)
+        ]
+    )
+
+
 class FakeLLMService:
     """Deterministic LLM for tests: the answer includes a hash of the last user message."""
 
@@ -44,6 +63,8 @@ class FakeLLMService:
         user_messages: list[dict[str, str]],
     ) -> str:
         last = user_messages[-1]["content"] if user_messages else ""
+        if system_prompt.startswith(PRACTICE_PROMPT_MARK):
+            return _fake_questions(last)
         digest = hashlib.md5(last.encode()).hexdigest()[:8]  # noqa: S324
         return f"[FakeLLM:{digest}] Based on the provided context, here is the answer to: {last}"
 

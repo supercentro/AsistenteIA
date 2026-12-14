@@ -183,6 +183,11 @@ class Settings(WorkerSettings):
     # rows, but the two deletion routes keep working.
     student_preferences_enabled: bool = False
 
+    # Change `practice-question-bank`: questions generated from a teacher's material and reviewed
+    # by the teacher. Off by default; fictitious data only.
+    practice_questions_enabled: bool = False
+    practice_generation_rate_limit: str = "5/minute"
+
     @field_validator("cors_origins", mode="before")
     @classmethod
     def _split_origins(cls, value: Any) -> Any:
@@ -222,6 +227,7 @@ class Settings(WorkerSettings):
         "upload_rate_limit",
         "chat_rate_limit",
         "account_delete_rate_limit",
+        "practice_generation_rate_limit",
     )
     @classmethod
     def _check_rate_limit(cls, value: str) -> str:

@@ -225,6 +225,27 @@ erDiagram
 - A stored value only **selects one of four constant sentences** of the prompt builder (`app/services/prompt_builder.py`); it is never copied into a prompt. Only the student sees it: no route, aggregate, metric or log shows it to a teacher.
 - Written by `PUT /subjects/{subject_id}/preferences` (needs current consent and enrolment) and deleted by the student's two deletion routes, by the unenrolment of the student from the subject (the same transaction), and with the account or the subject.
 
+### practice_questions
+Questions generated from a document and reviewed by the owning teacher (change `practice-question-bank`, migration `0017`; used only with `PRACTICE_QUESTIONS_ENABLED=true`, off by default; fictitious data only). No column refers to a person.
+
+| Column | Type | Notes |
+|---|---|---|
+| `id` | uuid, PK | |
+| `document_id`, `subject_id` | uuid | composite FK to `documents (id, subject_id)`, `ON DELETE CASCADE`; `document_id` indexed |
+| `state` | varchar(16) | `draft` or `published`; editing returns to `draft` |
+| `text` | text | 1 to 500 characters |
+| `options` | text[] | exactly 4, up to 200 characters each (distinctness is checked by the API) |
+| `correct_option` | smallint | 0 to 3 |
+| `explanation` | text | 1 to 1000 characters |
+| `revision` | integer | optimistic concurrency, from 1 |
+| `topic_title`, `topic_start_page`, `topic_end_page` | null together or set together | snapshot of the topic it was generated from, not a reference |
+| `created_at`, `updated_at` | timestamptz | |
+
+A document holds at most 100 questions; writers of one document are serialised with a transaction-level advisory lock.
+
+### practice_question_sources
+The fragments a question rests on: `question_id` (FK, cascade), `chunk_id` (FK to `document_chunks`, cascade, indexed), `page_number` (snapshot); primary key on the pair.
+
 ### llm_usage_events
 Operational figures of the language model calls of the chat (change `llm-usage-metering`, migration `0012`; written only with `LLM_USAGE_METERING_ENABLED=true`, off by default). One row per **logical** call. It holds no content and **no reference** to a user, subject, conversation or message, so it has no foreign key and nothing to erase with an account.
 
@@ -236,6 +257,7 @@ Operational figures of the language model calls of the chat (change `llm-usage-m
 | `backend` | varchar(16) | `gemini` or `fake` |
 | `outcome` | varchar(16) | `success`, `blocked`, `empty`, `timeout`, `provider_error` |
 | `http_status` | smallint, null | status of a failed call, when there is one |
+| `purpose` | varchar(16) | `chat` (default, also for earlier rows) or `practice`; shown by the usage report of the command line |
 | `attempts` | smallint, null | HTTP requests made, the client library's retries included; null when not counted |
 | `latency_ms` | integer | the whole call, retries and waits included |
 | `input_tokens`, `output_tokens`, `reasoning_tokens`, `cached_tokens` | integer, null | as reported by the provider (output includes reasoning); null means unknown, never estimated |
@@ -332,6 +354,8 @@ Column lists are exact; `SELECT *` means every column of the table. A blank cell
 | `document_topic_sets` | SELECT *; INSERT (`document_id`, `subject_id`, `source`, `revision`); UPDATE (`source`, `revision`, `ranges_changed_at`) | INSERT (`document_id`, `subject_id`, `source`, `revision`); SELECT (`document_id`) | |
 | `document_topics` | SELECT *; INSERT (`document_id`, `position`, `title`, `start_page`, `end_page`); DELETE | INSERT (`document_id`, `position`, `title`, `start_page`, `end_page`); SELECT (`id`) | |
 | `student_subject_preferences` | SELECT (every column except `created_at`); INSERT (`student_id`, `subject_id`, `answer_length`, `explanation_style`); UPDATE (`answer_length`, `explanation_style`, `updated_at`); DELETE | | |
+| `practice_questions` | SELECT *; INSERT (all but `id` and the timestamps); UPDATE (`state`, `text`, `options`, `correct_option`, `explanation`, `revision`, `updated_at`); DELETE | | |
+| `practice_question_sources` | SELECT *; INSERT | | |
 | `llm_usage_events` | INSERT; SELECT on every column but `id` (no update or delete) | nothing | SELECT, DELETE (report and purge) |
 | `operator_audit_events` | | | |
 
