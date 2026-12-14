@@ -1,3 +1,4 @@
+import { notifyManager } from '@tanstack/react-query'
 import { screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
@@ -18,6 +19,7 @@ function open(session = owner) {
 
 afterEach(() => {
   vi.unstubAllEnvs()
+  notifyManager.setScheduler((notify) => setTimeout(notify, 0))
 })
 
 const field = (label: string, row: number) => screen.getByLabelText(`${label} ${row}`)
@@ -114,6 +116,25 @@ describe('DocumentTopicsPage - changing saved topics', () => {
     expect(await screen.findByText(text.saved)).toBeVisible()
     expect(screen.queryByRole('button', { name: text.warning.confirm })).toBeNull()
     expect(state.writes[0]!.revision).toBe(2)
+  })
+
+  it('shows the saved rows also when the stored set reaches the page late', async () => {
+    serveDocumentTopics()
+    const user = userEvent.setup()
+    open()
+
+    await user.click(await screen.findByRole('button', { name: text.add }))
+    await user.type(field(text.fieldTitle, 1), 'Claves')
+    await user.type(field(text.from, 1), '2')
+    await user.type(field(text.to, 1), '3')
+    // The cache tells the page about the answer after the save handler has already run.
+    notifyManager.setScheduler((notify) => setTimeout(notify, 50))
+    await user.click(save())
+
+    expect(await screen.findByText(text.saved)).toBeVisible()
+    await new Promise((resolve) => setTimeout(resolve, 200))
+    expect(screen.getByLabelText(`${text.fieldTitle} 1`)).toHaveValue('Claves')
+    expect(screen.queryByText(text.empty)).toBeNull()
   })
 
   it('warns before saving changed pages and sends nothing until confirmed', async () => {

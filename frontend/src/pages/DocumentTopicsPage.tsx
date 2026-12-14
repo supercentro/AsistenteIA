@@ -74,7 +74,8 @@ function Loaded({ subjectId, documentId, data, reload }: LoadedProps) {
   const { user } = useSession()
   const heading = useFocusOnMount<HTMLHeadingElement>()
   const save = useSaveDocumentTopics(user?.id ?? '', subjectId, documentId)
-  // A new generation rebuilds the rows from the stored set: after a save and after a reload only.
+  // The rows are rebuilt from the stored set after a save and after a reload. The revision is part
+  // of the key because the saved set can reach this page after the save has already succeeded.
   const [generation, setGeneration] = useState(0)
   const [reloadFailure, setReloadFailure] = useState<string | null>(null)
   const stale = save.error instanceof ApiError && save.error.topicReason === 'stale'
@@ -109,7 +110,7 @@ function Loaded({ subjectId, documentId, data, reload }: LoadedProps) {
       </p>
       {data.editable && data.last_page !== null ? (
         <TopicEditor
-          key={generation}
+          key={`${data.revision}-${generation}`}
           saved={data.topics}
           lastPage={data.last_page}
           savedBefore={data.revision > 0}
