@@ -17,7 +17,7 @@ The system SHALL answer `404` on every practice-question route when the capabili
 - **THEN** the response is `403` or `401` respectively, with the switch on or off
 
 ### Requirement: Only the owning teacher reaches the bank of a subject
-Every read and write SHALL be limited to subjects the caller teaches. A foreign, unknown or malformed subject, document, topic or question identifier SHALL give the same `404`. No student route SHALL return a question.
+Every read and write SHALL be limited to subjects the caller teaches. A foreign, unknown or malformed subject, document, topic or question identifier SHALL give the same `404`. No route of the bank SHALL be open to a student; students read published questions only through the routes of `student-practice`.
 
 #### Scenario: Another teacher's subject
 - **WHEN** a teacher generates, lists, edits, publishes or deletes under a subject they do not own
@@ -26,6 +26,10 @@ Every read and write SHALL be limited to subjects the caller teaches. A foreign,
 #### Scenario: Identifiers that do not belong together
 - **WHEN** a teacher names a document, topic or question of another subject under their own subject
 - **THEN** the response is `404`
+
+#### Scenario: A student on the teacher's routes
+- **WHEN** an enrolled student calls a route of the bank
+- **THEN** the response is `403`
 
 ### Requirement: Questions are generated from one ready document
 The owning teacher SHALL be able to request 1 to 10 questions (default 5) from one `ready` document, or from one topic of it. Only fragments of that selection SHALL be sent to the model, within a fixed limit of fragments and characters. Document names and topic titles SHALL NOT be sent.
