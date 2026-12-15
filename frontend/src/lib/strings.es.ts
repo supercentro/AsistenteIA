@@ -841,7 +841,8 @@ export const strings = {
   },
   learningProgress: {
     link: 'Mi progreso',
-    evolutionLink: (name: string) => `Ver la evolución de ${name}`,
+    evolutionLink: (name: string) => `Ver la evolución de ${name}`,
+
     missing: 'La asignatura o el documento no existe o la cuenta ya no tiene acceso a él.',
     notice:
       'Solo lo ve usted. Son resultados de su propia práctica guardada, sin calificación. Las preguntas pueden contener errores. Si borra intentos, estas cifras cambian.',
@@ -866,7 +867,8 @@ export const strings = {
         `Gráfico de ${attempts} intentos guardados: el acumulado va de ${first} % a ${last} %. Los mismos datos están en la tabla.`,
       legendSession: 'Resultado de cada intento',
       legendCumulative: 'Acumulado después de cada intento',
-      axisAttempt: 'Intento',
+      axisAttempt: 'Intento',
+
       pointLabel: (number: number, session: number, cumulative: number) =>
         `Intento ${number}: ${session} % en el intento, ${cumulative} % acumulado`,
       table: {
