@@ -34,6 +34,11 @@ context: |
   Also planned, switched off by default and with fictitious data only (authorised by the owner on 2026-12-14, change
   `practice-assessment`): practice that a student chooses to save, its history, cumulative figures, comparison and deletion,
   seen only by that student; no teacher view, no model, no profiling. R-D10 stays open and blocks any real student.
+  Also planned, switched off by default and with fictitious data only (authorised by the owner on 2026-12-15, change
+  `student-learning-progress`, a fourth switch): the student reads the evolution of their own saved practice per document,
+  its coverage of the published questions and an overview of their subjects; derived on reading, nothing stored, no model,
+  no ranking, level, goal or recommendation, seen only by that student, under a new privacy-policy version that names these
+  uses (not a legal opinion). Recommendations of what to practise (`adaptive-learning-recommendations`) are profiling and need R-D10 and their own decision.
   Other recommendations and any other use of stored results need their own owner decision.
   Do not propose features outside this scope without user approval.
 
