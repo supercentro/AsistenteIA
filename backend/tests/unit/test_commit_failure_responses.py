@@ -63,6 +63,10 @@ WRITE_OPERATIONS: dict[tuple[str, str], str] = {
     ("PUT", "/subjects/{subject_id}/preferences"): COMMITS,
     ("DELETE", "/subjects/{subject_id}/preferences"): COMMITS,
     ("DELETE", "/users/me/preferences"): COMMITS,
+    ("POST", "/subjects/{subject_id}/practice/{document_id}/attempts"): COMMITS,
+    ("DELETE", "/subjects/{subject_id}/practice-history/{attempt_id}"): COMMITS,
+    ("DELETE", "/subjects/{subject_id}/practice-history"): COMMITS,
+    ("DELETE", "/users/me/practice-history"): COMMITS,
 }
 # The handler names behind them (AST scan of the endpoint modules).
 HANDLERS: dict[str, str] = {
@@ -91,6 +95,10 @@ HANDLERS: dict[str, str] = {
     "preferences.replace_preferences": COMMITS,
     "preferences.delete_preferences": COMMITS,
     "users.delete_all_preferences": COMMITS,
+    "practice_history.save_attempt": COMMITS,
+    "practice_history.delete_attempt": COMMITS,
+    "practice_history.delete_subject_attempts": COMMITS,
+    "practice_history.delete_all_attempts": COMMITS,
 }
 SECRET = "very-secret-credential"
 ERROR_TEXT = f"connection to server at 10.1.2.3 failed for user admin password {SECRET}"

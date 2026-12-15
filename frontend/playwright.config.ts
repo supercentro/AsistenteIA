@@ -29,6 +29,7 @@ export default defineConfig({
       // Only for this test server: the practice questions of a teacher.
       VITE_PRACTICE_QUESTIONS_ENABLED: 'true',
       VITE_STUDENT_PRACTICE_ENABLED: 'true',
+      VITE_PRACTICE_HISTORY_ENABLED: 'true',
     },
   },
 })

@@ -4,6 +4,7 @@ from app.models.ingestion import DOCUMENT_ERROR_MESSAGES, DocumentErrorCode, Ing
 from app.models.llm_usage import LLMUsageEvent
 from app.models.operator_audit import OperatorAuditEvent
 from app.models.practice import PracticeQuestion, PracticeQuestionSource, QuestionState
+from app.models.practice_attempt import PracticeAttempt, PracticeAttemptAnswer
 from app.models.preference import AnswerLength, ExplanationStyle, StudentSubjectPreference
 from app.models.subject import Enrollment, Subject
 from app.models.topic import DocumentTopic, DocumentTopicSet, TopicSource
@@ -27,6 +28,8 @@ __all__ = [
     "MessageRole",
     "MessageSource",
     "OperatorAuditEvent",
+    "PracticeAttempt",
+    "PracticeAttemptAnswer",
     "PracticeQuestion",
     "PracticeQuestionSource",
     "QuestionState",

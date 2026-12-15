@@ -66,3 +66,11 @@ export function practiceQuestionsEnabled(): boolean {
 export function studentPracticeEnabled(): boolean {
   return practiceQuestionsEnabled() && import.meta.env.VITE_STUDENT_PRACTICE_ENABLED === 'true'
 }
+
+/**
+ * Switch of the saved practice (change `practice-assessment`). It needs the practice of students.
+ * The deletion of everything from the account page does not depend on it. Only `true` turns it on.
+ */
+export function practiceHistoryEnabled(): boolean {
+  return studentPracticeEnabled() && import.meta.env.VITE_PRACTICE_HISTORY_ENABLED === 'true'
+}

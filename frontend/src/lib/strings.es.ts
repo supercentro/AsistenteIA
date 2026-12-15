@@ -1,4 +1,7 @@
 /** Single location for all user-facing (Spanish) copy. Do not hardcode UI strings in JSX. */
+const dateTime = (iso: string) =>
+  new Date(iso).toLocaleString('es-AR', { dateStyle: 'short', timeStyle: 'medium' })
+
 export const strings = {
   app: {
     name: 'AsistenteIA',
@@ -196,12 +199,14 @@ export const strings = {
           'Por cada respuesta, las fuentes citadas: nombre del archivo, página y la referencia al fragmento del material.',
           'La versión de esta política que se acepta y la fecha y hora de la aceptación.',
           'Si se retira el consentimiento, la fecha y hora del retiro y la versión retirada; la fecha de la aceptación anterior se conserva.',
+          'Las prácticas que se decide guardar, si la función está disponible: de cada pregunta respondida, la opción elegida, si fue correcta, su tema, y la fecha. No se guardan sin esa decisión, solo las ve quien las guardó y no se envían a Gemini.',
         ],
       },
       purpose: {
         heading: 'Para qué se usan y con qué base',
         paragraphs: [
           'Los datos se usan para dar el servicio: autenticar la cuenta, generar respuestas con el material de la asignatura y mostrar el historial de conversaciones. Por cada fuente citada también se guardan su posición y su puntuación de similitud, para poder analizar la calidad de las respuestas. Los registros técnicos de la aplicación no incluyen el contenido de los mensajes.',
+          'La práctica que se decide guardar se usa solo para mostrar a quien la guardó su historial, sus cifras acumuladas, la comparación entre intentos y sugerencias de repaso hechas con reglas fijas.',
           '[A COMPLETAR POR LA INSTITUCIÓN (revisión legal): fundamento jurídico del tratamiento conforme a la Ley 25.326, incluido el alcance del consentimiento.]',
         ],
         items: [] as readonly string[],
@@ -229,6 +234,7 @@ export const strings = {
           'Las conversaciones se conservan hasta que se borran. Si el personal docente elimina un documento, sus fragmentos se borran, pero las respuestas ya dadas conservan el nombre del archivo y la página como referencia.',
           'Si el personal docente elimina una asignatura, o si se elimina la cuenta, las conversaciones correspondientes se eliminan con ellas.',
           'Si se deja de estar inscrito en una asignatura, sus conversaciones dejan de mostrarse, pero no se borran: vuelven a verse si se inscribe de nuevo, y se pueden borrar en cualquier momento.',
+          'La práctica guardada se conserva hasta que se borra, con un máximo de 50 intentos por documento: al guardar otro se borra el más antiguo. También se borra con el documento, la asignatura o la cuenta. Si se deja de estar inscripto, deja de mostrarse pero no se borra: vuelve a verse al inscribirse de nuevo.',
           '[A COMPLETAR POR LA INSTITUCIÓN: plazo máximo de conservación de las cuentas, si lo hay.]',
         ],
         items: [] as readonly string[],
@@ -239,7 +245,8 @@ export const strings = {
         items: [
           'Se puede borrar una conversación concreta: se eliminan sus mensajes y las fuentes asociadas de la base de datos de la aplicación.',
           'Se pueden borrar todas las conversaciones de una vez.',
-          'Se puede eliminar la cuenta desde la página «Mi cuenta», con la contraseña actual: se borran la cuenta (nombre, correo electrónico y contraseña), el registro del consentimiento, las inscripciones y todas las conversaciones. No se puede deshacer. Una cuenta docente con asignaturas a su cargo no se puede eliminar.',
+          'La práctica guardada se puede borrar intento por intento o por asignatura desde la pantalla «Práctica guardada», mientras la función esté disponible, se siga inscripto y el consentimiento esté vigente, y toda junta, en cualquier momento, desde la página «Mi cuenta».',
+          'Se puede eliminar la cuenta desde la página «Mi cuenta», con la contraseña actual: se borran la cuenta (nombre, correo electrónico y contraseña), el registro del consentimiento, las inscripciones, todas las conversaciones y la práctica guardada. No se puede deshacer. Una cuenta docente con asignaturas a su cargo no se puede eliminar.',
         ],
         notes: [
           'Eliminar la cuenta no modifica las copias de seguridad ni los registros técnicos de la aplicación, que pueden conservar el identificador de la cuenta.',
@@ -340,7 +347,7 @@ export const strings = {
       action: 'Eliminar la cuenta',
       question: '¿Eliminar la cuenta de forma definitiva?',
       bodyStudent:
-        'Se borran la cuenta (nombre, correo electrónico y contraseña), el registro del consentimiento, las inscripciones y todas las conversaciones. No se puede deshacer. Las asignaturas y su material no se borran. Las copias de seguridad y los registros técnicos no se modifican con esta acción. Lo que ya se envió a Gemini no se recupera.',
+        'Se borran la cuenta (nombre, correo electrónico y contraseña), el registro del consentimiento, las inscripciones, todas las conversaciones y la práctica guardada. No se puede deshacer. Las asignaturas y su material no se borran. Las copias de seguridad y los registros técnicos no se modifican con esta acción. Lo que ya se envió a Gemini no se recupera.',
       bodyTeacher:
         'Se borran la cuenta (nombre, correo electrónico y contraseña) y el registro del consentimiento. No se puede deshacer. Una cuenta con asignaturas a su cargo no se puede eliminar. Las copias de seguridad y los registros técnicos no se modifican con esta acción.',
       passwordLabel: 'Contraseña actual',
@@ -462,6 +469,8 @@ export const strings = {
       confirmQuestion: (name: string) => `¿Eliminar «${name}»?`,
       confirmBody:
         'Esta acción no se puede deshacer. También se borran los fragmentos del documento.',
+      confirmBodyWithPractice:
+        'Esta acción no se puede deshacer. También se borran los fragmentos del documento y las prácticas que sus estudiantes hayan guardado sobre él.',
       confirm: 'Eliminar definitivamente',
       cancel: 'Cancelar',
       working: 'Eliminando…',
@@ -791,6 +800,8 @@ export const strings = {
     link: (name: string) => `Practicar con preguntas de ${name}`,
     notice:
       'Preguntas generadas con inteligencia artificial y revisadas por su docente. Pueden contener errores: contraste con el material. Es una práctica sin calificación y sus respuestas no se guardan.',
+    noticeSaving:
+      'Preguntas generadas con inteligencia artificial y revisadas por su docente. Pueden contener errores: contraste con el material. Es una práctica sin calificación; sus respuestas solo se conservan si usted decide guardar la práctica.',
     loading: 'Cargando la práctica…',
     empty: 'Todavía no hay preguntas publicadas en esta asignatura.',
     listLabel: 'Documentos con preguntas',
@@ -826,6 +837,94 @@ export const strings = {
       look: 'Para echarle una mirada.',
       fewAnswers: 'Con pocas respuestas no se puede concluir que un tema presente dificultades.',
       reviewTitle: 'Material para revisar',
+    },
+  },
+  practiceHistory: {
+    title: 'Práctica guardada',
+    link: (name: string) => `Práctica guardada de ${name}`,
+    notice: 'Solo la ve usted. Son resultados de práctica, sin calificación.',
+    loading: 'Cargando la práctica guardada…',
+    empty: 'Todavía no guardó ninguna práctica de esta asignatura.',
+    listTitle: 'Intentos',
+    listLabel: 'Intentos guardados',
+    attempt: (name: string, at: string) => `${name}, ${dateTime(at)}`,
+    result: (correct: number, answered: number, percent: number) =>
+      `Resultado de este intento: ${correct} de ${answered} correctas (${percent} %)`,
+    open: (at: string) => `Ver el intento del ${dateTime(at)}`,
+    newer: 'Más recientes',
+    older: 'Más antiguos',
+    range: (from: number, to: number, total: number) => `${from} a ${to} de ${total}`,
+    save: {
+      action: 'Guardar esta práctica',
+      actionAtLimit: 'Guardar y borrar el intento más antiguo',
+      atLimit: (limit: number) =>
+        `Ya tiene ${limit} intentos guardados de este documento, el máximo. Si guarda esta práctica se borrará el más antiguo. Si prefiere conservarlo, no guarde o bórrelo antes desde la práctica guardada.`,
+      working: 'Guardando…',
+      notice: (limit: number) =>
+        `Al guardar se conservan, de cada pregunta respondida, la opción elegida, si fue correcta, su tema, y la fecha. No se copia el texto de las preguntas. Solo usted puede verlo y borrarlo. Se conservan hasta ${limit} intentos por documento: al guardar otro se borra el más antiguo. Una práctica guardada ya no cambia.`,
+      done: (correct: number, answered: number, percent: number) =>
+        `Práctica guardada: ${correct} de ${answered} correctas (${percent} %).`,
+      skipped: (count: number) =>
+        count === 1
+          ? 'No se guardó 1 respuesta porque su pregunta cambió o dejó de estar publicada.'
+          : `No se guardaron ${count} respuestas porque sus preguntas cambiaron o dejaron de estar publicadas.`,
+      removedOldest: (limit: number) =>
+        `Ya había ${limit} intentos de este documento: se borró el más antiguo.`,
+      changed:
+        'No se guardó: las preguntas cambiaron desde que empezó. Vuelva a entrar en la práctica.',
+      history: 'Ver la práctica guardada',
+      unknownOutcome:
+        'No se pudo confirmar si se guardó. Revise la práctica guardada antes de volver a intentarlo.',
+    },
+    cumulative: {
+      title: 'Acumulado de las prácticas guardadas',
+      explanation:
+        'Cada pregunta cuenta una sola vez, con su última respuesta. Si borra intentos, estas cifras pueden cambiar.',
+      subject: (correct: number, answered: number, percent: number) =>
+        `${correct} de ${answered} preguntas distintas correctas (${percent} %)`,
+      topic: (title: string, name: string, correct: number, answered: number, percent: number) =>
+        `${title} (${name}): ${correct} de ${answered} correctas (${percent} %)`,
+      noTopic: 'Sin tema',
+      reinforce: 'Conviene reforzarlo según estas prácticas.',
+      look: 'Para echarle una mirada.',
+      fewAnswers:
+        'Con menos de 3 preguntas distintas no se puede concluir que un tema presente dificultades.',
+    },
+    compare: {
+      title: 'Comparación de dos intentos',
+      hint: 'Marque dos intentos del mismo documento para compararlos.',
+      select: (at: string) => `Comparar el intento del ${dateTime(at)}`,
+      score: (at: string, correct: number, answered: number, percent: number) =>
+        `${dateTime(at)}: ${correct} de ${answered} correctas (${percent} %)`,
+      changes: (common: number, improved: number, worsened: number) =>
+        `Preguntas respondidas en los dos: ${common}. Pasaron de incorrectas a correctas: ${improved}. De correctas a incorrectas: ${worsened}.`,
+      nothingShared: 'Los dos intentos no comparten preguntas sin cambios.',
+    },
+    detail: {
+      question: (number: number) => `Pregunta ${number}`,
+      right: 'Respuesta correcta.',
+      wrong: 'Respuesta incorrecta.',
+      chosen: (option: string) => `Su respuesta: ${option}`,
+      correct: (option: string) => `La correcta es: ${option}`,
+      changed:
+        'Esta pregunta cambió o ya no está publicada: se conserva el resultado, no el texto.',
+      missing: 'El intento no existe o ya no tiene acceso a la asignatura.',
+      back: 'Volver a la práctica guardada',
+    },
+    remove: {
+      one: (at: string) => `Borrar el intento del ${dateTime(at)}`,
+      subject: 'Borrar la práctica guardada de esta asignatura',
+      all: 'Borrar toda mi práctica guardada',
+      oneQuestion: '¿Borrar este intento?',
+      subjectQuestion: '¿Borrar todos los intentos de esta asignatura?',
+      allQuestion: '¿Borrar toda la práctica guardada, de todas las asignaturas?',
+      body: 'No se puede deshacer. Las copias de seguridad pueden conservarla hasta que se renueven.',
+      confirm: 'Sí, borrar',
+      working: 'Borrando…',
+      cancel: 'Cancelar',
+      done: 'Se borró la práctica guardada.',
+      unknownOutcome:
+        'No se pudo confirmar el borrado. Revise la lista antes de intentarlo de nuevo.',
     },
   },
   practice: {

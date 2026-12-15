@@ -44,7 +44,7 @@ from tests.sql_support import insert_document as insert_document_row
 from tests.sql_support import run
 
 API = "/api/v1"
-CURRENT = "2026-10-v1"
+CURRENT = "2026-12-v1"
 MARKDOWN = b"# Limits\n\nA limit describes the value a function approaches near a point."
 TEXT = b"Derivatives measure the rate of change of a function over time."
 
@@ -60,6 +60,34 @@ verify_runs_under_the_app_role = (
 )
 
 SCENARIOS = {
+    (
+        "POST",
+        f"{API}/subjects/{{subject_id}}/practice/{{document_id}}/attempts",
+    ): "test_saved_practice_is_written_and_deleted_under_the_app_role",
+    (
+        "GET",
+        f"{API}/subjects/{{subject_id}}/practice-history",
+    ): "test_saved_practice_is_written_and_deleted_under_the_app_role",
+    (
+        "GET",
+        f"{API}/subjects/{{subject_id}}/practice-history/{{attempt_id}}",
+    ): "test_saved_practice_is_written_and_deleted_under_the_app_role",
+    (
+        "GET",
+        f"{API}/subjects/{{subject_id}}/practice-progress",
+    ): "test_saved_practice_is_written_and_deleted_under_the_app_role",
+    (
+        "DELETE",
+        f"{API}/subjects/{{subject_id}}/practice-history/{{attempt_id}}",
+    ): "test_saved_practice_is_written_and_deleted_under_the_app_role",
+    (
+        "DELETE",
+        f"{API}/subjects/{{subject_id}}/practice-history",
+    ): "test_saved_practice_is_written_and_deleted_under_the_app_role",
+    (
+        "DELETE",
+        f"{API}/users/me/practice-history",
+    ): "test_saved_practice_is_written_and_deleted_under_the_app_role",
     ("GET", f"{API}/health"): "test_registration_login_profile_and_consent_are_persisted",
     ("POST", f"{API}/auth/register"): "test_registration_login_profile_and_consent_are_persisted",
     ("POST", f"{API}/auth/login"): "test_registration_login_profile_and_consent_are_persisted",
@@ -955,3 +983,75 @@ def test_practice_questions_are_written_and_deleted_under_the_app_role(
         deleted = client.delete(f"{API}/subjects/{subject}/documents/{document}", headers=headers)
         assert deleted.status_code == 204, deleted.text
         assert one(cluster, own_database, "SELECT count(*) FROM practice_questions") == 0
+
+
+def test_saved_practice_is_written_and_deleted_under_the_app_role(
+    cluster: Cluster, own_database: str
+) -> None:
+    """Change `practice-assessment`: save, the limit, read and delete under the real grants."""
+    admin = cluster.admin(own_database)
+    switches = {
+        "practice_questions_enabled": True,
+        "student_practice_enabled": True,
+        "practice_history_enabled": True,
+    }
+    student = insert_user(admin, "history.student@example.com", UserRole.STUDENT)
+    with api(cluster, own_database, **switches) as client:
+        _, _, subject = teacher_and_subject(cluster, own_database, client)
+        insert_enrollment(admin, subject, student.id)
+        document = insert_document_row(admin, uuid.UUID(subject), "notes.md", "ready")
+        question = uuid.uuid4()
+        run(
+            admin,
+            "INSERT INTO practice_questions (id, subject_id, document_id, state, text, options, "
+            "correct_option, explanation, revision) "
+            "VALUES (:q, :s, :d, 'published', 'Q?', '{a,b,c,d}', 0, 'Because.', 1)",
+            q=question,
+            s=uuid.UUID(subject),
+            d=document,
+        )
+        headers = bearer(login_token(client, student.email, DEFAULT_PASSWORD))
+        client.post(f"{API}/users/me/consent", json={"consent_version": CURRENT}, headers=headers)
+
+        def save() -> str:
+            saved = client.post(
+                f"{API}/subjects/{subject}/practice/{document}/attempts",
+                json={
+                    "attempt_key": str(uuid.uuid4()),
+                    "answers": [
+                        {"question_id": str(question), "revision": 1, "selected_option": 0}
+                    ],
+                },
+                headers=headers,
+            )
+            assert saved.status_code == 201, saved.text
+            return str(saved.json()["attempt"]["id"])
+
+        def kept() -> object:
+            return one(cluster, own_database, "SELECT count(*) FROM practice_attempt_answers")
+
+        attempt = save()
+        assert kept() == 1
+        listed = client.get(f"{API}/subjects/{subject}/practice-history", headers=headers)
+        assert listed.status_code == 200, listed.text
+        read = client.get(f"{API}/subjects/{subject}/practice-history/{attempt}", headers=headers)
+        assert read.status_code == 200, read.text
+        figures = client.get(f"{API}/subjects/{subject}/practice-progress", headers=headers)
+        assert figures.status_code == 200, figures.text
+        one_gone = client.delete(
+            f"{API}/subjects/{subject}/practice-history/{attempt}", headers=headers
+        )
+        assert one_gone.status_code == 204, one_gone.text
+        assert kept() == 0
+        save()
+        all_of_subject = client.delete(
+            f"{API}/subjects/{subject}/practice-history", headers=headers
+        )
+        assert all_of_subject.status_code == 204, all_of_subject.text
+        assert kept() == 0
+        save()
+        removed = client.delete(f"{API}/users/me/practice-history", headers=headers)
+        assert removed.status_code == 204, removed.text
+        assert kept() == 0
+
+    assert one(cluster, own_database, "SELECT count(*) FROM practice_attempt_answers") == 0

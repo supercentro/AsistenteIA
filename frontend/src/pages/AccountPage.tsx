@@ -2,6 +2,7 @@ import { ConsentSection } from '../components/ConsentSection'
 import { DeleteAccountSection } from '../components/DeleteAccountSection'
 import { HistorySection } from '../components/HistorySection'
 import { PreferencesSection } from '../components/PreferencesSection'
+import { SavedPracticeSection } from '../components/SavedPracticeSection'
 import { useFocusOnMount } from '../hooks/useFocusOnMount'
 import { useSession } from '../hooks/useSession'
 import { strings } from '../lib/strings.es'
@@ -26,6 +27,7 @@ export default function AccountPage() {
       <ConsentSection user={user} />
       {user.role === 'student' ? <HistorySection userId={user.id} /> : null}
       {user.role === 'student' ? <PreferencesSection userId={user.id} /> : null}
+      {user.role === 'student' ? <SavedPracticeSection userId={user.id} /> : null}
       <DeleteAccountSection user={user} />
     </div>
   )

@@ -55,6 +55,11 @@ def create_app(
         "practice",
         "Too many generation requests. Try again later.",
     )
+    app.state.practice_save_rate_limiter = RateLimiter(
+        settings.practice_save_rate_limit,
+        "practice-save",
+        "Too many saved practices. Try again later.",
+    )
     app.state.account_delete_rate_limiter = RateLimiter(
         settings.account_delete_rate_limit,
         "account-delete",

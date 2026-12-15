@@ -28,7 +28,7 @@ from tests.integration.helpers import (
 )
 
 CONSENT = "/api/v1/users/me/consent"
-CURRENT = "2026-10-v1"
+CURRENT = "2026-12-v1"
 CONSENT_COLUMNS = (
     "(consent_version, consent_accepted_at, consent_withdrawn_at, consent_withdrawn_version)"
 )

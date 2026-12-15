@@ -269,7 +269,7 @@ paths:
               type: object
               required: [consent_version]
               properties:
-                consent_version: { type: string, minLength: 1, maxLength: 20, example: "2026-10-v1" }
+                consent_version: { type: string, minLength: 1, maxLength: 20, example: "2026-12-v1" }
       responses:
         '200':
           description: Consent recorded (version and date updated, also on re-acceptance)
@@ -857,8 +857,9 @@ paths:
       tags: [Practice]
       summary: Read the published questions of one document (enrolled student)
       description: |
-        Published questions in creation order, each with its correct option: the answer is checked
-        in the browser and there is no route that receives it. Drafts are never included. Not
+        Published questions in creation order, each with its revision and correct option: the
+        answer is checked in the browser and is sent only if the student saves the practice (the
+        attempts route). Drafts are never included. Not
         enrolled, another subject, unknown, or nothing published are the same 404. Same switches and
         consent as the list.
       responses:
@@ -872,6 +873,188 @@ paths:
           description: Error code `FORBIDDEN` (not a student) or `CONSENT_REQUIRED`
           content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
         '404': { $ref: '#/components/responses/NotFound' }
+        '500': { $ref: '#/components/responses/InternalError' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
+  /subjects/{subject_id}/practice/{document_id}/attempts:
+    parameters:
+      - $ref: '#/components/parameters/SubjectId'
+      - name: document_id
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    post:
+      tags: [Practice]
+      summary: Save and grade a practice (enrolled student)
+      description: |
+        Off unless `PRACTICE_QUESTIONS_ENABLED`, `STUDENT_PRACTICE_ENABLED` and
+        `PRACTICE_HISTORY_ENABLED` are on. The server grades from the stored questions; only
+        published questions of the document at the answered revision count, the rest are
+        reported as skipped. The same `attempt_key` stores once. At 50 attempts per student and
+        document the oldest is removed. Requires current consent. No model call.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/AttemptSubmission' }
+      responses:
+        '200':
+          description: Already saved with this attempt key
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AttemptSaved' }
+        '201':
+          description: Saved and graded
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AttemptSaved' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403':
+          description: Error code `FORBIDDEN` (not a student) or `CONSENT_REQUIRED`
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409':
+          description: Error code `CONFLICT`; `details.reason` is `questions_changed` or `attempt_key_reused`
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+        '422':
+          description: Error code `VALIDATION_ERROR`
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+        '429':
+          description: Error code `RATE_LIMITED`
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+        '500': { $ref: '#/components/responses/InternalError' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
+  /subjects/{subject_id}/practice-history:
+    parameters:
+      - $ref: '#/components/parameters/SubjectId'
+    get:
+      tags: [Practice]
+      summary: List the caller's saved attempts of a subject, newest first
+      description: |
+        Needs the three practice switches (404) and enrolment in the subject. Consent is not
+        required to read what was saved.
+      parameters:
+        - name: limit
+          in: query
+          required: false
+          schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+        - name: offset
+          in: query
+          required: false
+          schema: { type: integer, minimum: 0, maximum: 1000000, default: 0 }
+        - name: document_id
+          in: query
+          required: false
+          description: Only the attempts of this document; `total` counts only them. The practice screen uses it to warn before the oldest of 50 is removed.
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: A page of attempts
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AttemptList' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403':
+          description: Error code `FORBIDDEN` (not a student)
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422':
+          description: Error code `VALIDATION_ERROR`
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+        '500': { $ref: '#/components/responses/InternalError' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
+    delete:
+      tags: [Practice]
+      summary: Delete the caller's saved attempts of a subject
+      description: |
+        Works with the switches off, without enrolment and without consent.
+      responses:
+        '204':
+          description: Deleted
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403':
+          description: Error code `FORBIDDEN` (not a student)
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '500': { $ref: '#/components/responses/InternalError' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
+  /subjects/{subject_id}/practice-history/{attempt_id}:
+    parameters:
+      - $ref: '#/components/parameters/SubjectId'
+      - name: attempt_id
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    get:
+      tags: [Practice]
+      summary: Read one of the caller's saved attempts
+      description: |
+        Needs the three practice switches (404) and enrolment in the subject. Consent is not
+        required to read what was saved.
+        The text of a question is included only while it is published at the answered revision.
+      responses:
+        '200':
+          description: The attempt with its answers
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AttemptDetail' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403':
+          description: Error code `FORBIDDEN` (not a student)
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '500': { $ref: '#/components/responses/InternalError' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
+    delete:
+      tags: [Practice]
+      summary: Delete one of the caller's saved attempts
+      description: |
+        Works with the switches off, without enrolment and without consent.
+      responses:
+        '204':
+          description: Deleted
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403':
+          description: Error code `FORBIDDEN` (not a student)
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '500': { $ref: '#/components/responses/InternalError' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
+  /subjects/{subject_id}/practice-progress:
+    parameters:
+      - $ref: '#/components/parameters/SubjectId'
+    get:
+      tags: [Practice]
+      summary: Cumulative figures of the caller's saved practice in a subject
+      description: |
+        Needs the three practice switches (404) and enrolment in the subject. Consent is not
+        required to read what was saved.
+        Each question counts once, with its latest stored answer.
+      responses:
+        '200':
+          description: Cumulative figures
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ProgressResponse' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403':
+          description: Error code `FORBIDDEN` (not a student)
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '500': { $ref: '#/components/responses/InternalError' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
+  /users/me/practice-history:
+    delete:
+      tags: [Practice]
+      summary: Delete all of the caller's saved attempts
+      description: |
+        Works with the switches off, without enrolment and without consent.
+      responses:
+        '204':
+          description: Deleted
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403':
+          description: Error code `FORBIDDEN` (not a student)
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
         '500': { $ref: '#/components/responses/InternalError' }
         '503': { $ref: '#/components/responses/ServiceUnavailable' }
   /subjects/{subject_id}/practice-questions/{question_id}:
@@ -1502,9 +1685,10 @@ components:
           items: { $ref: '#/components/schemas/StudentPracticeQuestion' }
     StudentPracticeQuestion:
       type: object
-      required: [id, text, options, correct_option, explanation, topic, sources]
+      required: [id, revision, text, options, correct_option, explanation, topic, sources]
       properties:
         id: { type: string, format: uuid }
+        revision: { type: integer }
         text: { type: string }
         options: { type: array, items: { type: string } }
         correct_option: { type: integer }
@@ -1513,6 +1697,101 @@ components:
         sources:
           type: array
           items: { $ref: '#/components/schemas/PracticeSourceView' }
+    SubmittedAnswer:
+      type: object
+      additionalProperties: false
+      required: [question_id, revision, selected_option]
+      properties:
+        question_id: { type: string, format: uuid }
+        revision: { type: integer, minimum: 1, maximum: 2000000000 }
+        selected_option: { type: integer, minimum: 0, maximum: 3 }
+    AttemptSubmission:
+      type: object
+      additionalProperties: false
+      required: [attempt_key, answers]
+      properties:
+        attempt_key: { type: string, format: uuid }
+        answers: { type: array, minItems: 1, maxItems: 100, items: { $ref: '#/components/schemas/SubmittedAnswer' } }
+    AttemptSummary:
+      type: object
+      required: [id, document_id, filename, created_at, answered, correct, percent]
+      properties:
+        id: { type: string, format: uuid }
+        document_id: { type: string, format: uuid }
+        filename: { type: string }
+        created_at: { type: string, format: date-time }
+        answered: { type: integer }
+        correct: { type: integer }
+        percent: { type: integer }
+    AttemptSaved:
+      type: object
+      required: [attempt, skipped, removed_oldest]
+      properties:
+        attempt: { $ref: '#/components/schemas/AttemptSummary' }
+        skipped: { type: integer }
+        removed_oldest: { type: boolean }
+    AttemptList:
+      type: object
+      required: [items, total]
+      properties:
+        items: { type: array, items: { $ref: '#/components/schemas/AttemptSummary' } }
+        total: { type: integer }
+    AttemptQuestion:
+      type: object
+      required: [text, options, correct_option, explanation]
+      properties:
+        text: { type: string }
+        options: { type: array, items: { type: string } }
+        correct_option: { type: integer }
+        explanation: { type: string }
+    AttemptAnswer:
+      type: object
+      required: [question_id, revision, selected_option, is_correct, topic, question]
+      properties:
+        question_id: { type: string, format: uuid }
+        revision: { type: integer }
+        selected_option: { type: integer }
+        is_correct: { type: boolean }
+        topic: { nullable: true, allOf: [ { $ref: '#/components/schemas/PracticeQuestionTopic' } ] }
+        question: { nullable: true, allOf: [ { $ref: '#/components/schemas/AttemptQuestion' } ] }
+    AttemptDetail:
+      type: object
+      required: [id, document_id, filename, created_at, answered, correct, percent, answers]
+      properties:
+        id: { type: string, format: uuid }
+        document_id: { type: string, format: uuid }
+        filename: { type: string }
+        created_at: { type: string, format: date-time }
+        answered: { type: integer }
+        correct: { type: integer }
+        percent: { type: integer }
+        answers: { type: array, items: { $ref: '#/components/schemas/AttemptAnswer' } }
+    CumulativeFigures:
+      type: object
+      required: [answered, correct, percent]
+      properties:
+        answered: { type: integer }
+        correct: { type: integer }
+        percent: { type: integer, nullable: true }
+    CumulativeTopic:
+      type: object
+      required: [document_id, filename, title, answered, correct, percent, suggestion, few]
+      properties:
+        document_id: { type: string, format: uuid }
+        filename: { type: string }
+        title: { type: string, nullable: true }
+        answered: { type: integer }
+        correct: { type: integer }
+        percent: { type: integer }
+        suggestion: { type: string, enum: [reinforce, look, none] }
+        few: { type: boolean }
+    ProgressResponse:
+      type: object
+      required: [attempts, subject, topics]
+      properties:
+        attempts: { type: integer }
+        subject: { $ref: '#/components/schemas/CumulativeFigures' }
+        topics: { type: array, items: { $ref: '#/components/schemas/CumulativeTopic' } }
     PracticeTopicOption:
       type: object
       required: [id, title, start_page, end_page]

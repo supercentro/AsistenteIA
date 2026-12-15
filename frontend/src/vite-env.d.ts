@@ -13,6 +13,7 @@ interface ImportMetaEnv {
   /** Public build-time switch of the practice questions; only "true" turns it on. */
   readonly VITE_PRACTICE_QUESTIONS_ENABLED?: string
   readonly VITE_STUDENT_PRACTICE_ENABLED?: string
+  readonly VITE_PRACTICE_HISTORY_ENABLED?: string
 }
 
 interface ImportMeta {

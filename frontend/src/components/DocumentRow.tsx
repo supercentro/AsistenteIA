@@ -1,6 +1,10 @@
 import { Link } from 'react-router-dom'
 import { ApiError, messageFor } from '../lib/apiError'
-import { practiceQuestionsEnabled, teacherTopicsEnabled } from '../lib/features'
+import {
+  practiceHistoryEnabled,
+  practiceQuestionsEnabled,
+  teacherTopicsEnabled,
+} from '../lib/features'
 import { strings } from '../lib/strings.es'
 import type { Document } from '../types/api'
 import { Alert } from './Alert'
@@ -74,7 +78,9 @@ export function DocumentRow({
         id={item.id}
         triggerLabel={text.remove.action(item.filename)}
         question={text.remove.confirmQuestion(item.filename)}
-        body={text.remove.confirmBody}
+        body={
+          practiceHistoryEnabled() ? text.remove.confirmBodyWithPractice : text.remove.confirmBody
+        }
         confirmLabel={text.remove.confirm}
         workingLabel={text.remove.working}
         cancelLabel={text.remove.cancel}

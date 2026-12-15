@@ -162,6 +162,7 @@ def test_only_published_questions_are_listed_and_read(client: TestClient, world:
         "items": [
             {
                 "id": str(first),
+                "revision": 1,
                 "text": "First?",
                 "options": ["a", "b", "c", "d"],
                 "correct_option": 2,
@@ -174,6 +175,7 @@ def test_only_published_questions_are_listed_and_read(client: TestClient, world:
             },
             {
                 "id": str(second),
+                "revision": 1,
                 "text": "Second?",
                 "options": ["a", "b", "c", "d"],
                 "correct_option": 2,

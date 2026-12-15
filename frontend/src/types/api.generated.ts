@@ -442,7 +442,7 @@ export interface paths {
             requestBody: {
                 content: {
                     "application/json": {
-                        /** @example 2026-10-v1 */
+                        /** @example 2026-12-v1 */
                         consent_version: string;
                     };
                 };
@@ -1543,8 +1543,9 @@ export interface paths {
         };
         /**
          * Read the published questions of one document (enrolled student)
-         * @description Published questions in creation order, each with its correct option: the answer is checked
-         *     in the browser and there is no route that receives it. Drafts are never included. Not
+         * @description Published questions in creation order, each with its revision and correct option: the
+         *     answer is checked in the browser and is sent only if the student saves the practice (the
+         *     attempts route). Drafts are never included. Not
          *     enrolled, another subject, unknown, or nothing published are the same 404. Same switches and
          *     consent as the list.
          */
@@ -1587,6 +1588,419 @@ export interface paths {
         put?: never;
         post?: never;
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/subjects/{subject_id}/practice/{document_id}/attempts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                subject_id: components["parameters"]["SubjectId"];
+                document_id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Save and grade a practice (enrolled student)
+         * @description Off unless `PRACTICE_QUESTIONS_ENABLED`, `STUDENT_PRACTICE_ENABLED` and
+         *     `PRACTICE_HISTORY_ENABLED` are on. The server grades from the stored questions; only
+         *     published questions of the document at the answered revision count, the rest are
+         *     reported as skipped. The same `attempt_key` stores once. At 50 attempts per student and
+         *     document the oldest is removed. Requires current consent. No model call.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    subject_id: components["parameters"]["SubjectId"];
+                    document_id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["AttemptSubmission"];
+                };
+            };
+            responses: {
+                /** @description Already saved with this attempt key */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AttemptSaved"];
+                    };
+                };
+                /** @description Saved and graded */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AttemptSaved"];
+                    };
+                };
+                401: components["responses"]["Unauthorized"];
+                /** @description Error code `FORBIDDEN` (not a student) or `CONSENT_REQUIRED` */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                404: components["responses"]["NotFound"];
+                /** @description Error code `CONFLICT`; `details.reason` is `questions_changed` or `attempt_key_reused` */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Error code `VALIDATION_ERROR` */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Error code `RATE_LIMITED` */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                500: components["responses"]["InternalError"];
+                503: components["responses"]["ServiceUnavailable"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/subjects/{subject_id}/practice-history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                subject_id: components["parameters"]["SubjectId"];
+            };
+            cookie?: never;
+        };
+        /**
+         * List the caller's saved attempts of a subject, newest first
+         * @description Needs the three practice switches (404) and enrolment in the subject. Consent is not
+         *     required to read what was saved.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    limit?: number;
+                    offset?: number;
+                    /** @description Only the attempts of this document; `total` counts only them. The practice screen uses it to warn before the oldest of 50 is removed. */
+                    document_id?: string;
+                };
+                header?: never;
+                path: {
+                    subject_id: components["parameters"]["SubjectId"];
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description A page of attempts */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AttemptList"];
+                    };
+                };
+                401: components["responses"]["Unauthorized"];
+                /** @description Error code `FORBIDDEN` (not a student) */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                404: components["responses"]["NotFound"];
+                /** @description Error code `VALIDATION_ERROR` */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                500: components["responses"]["InternalError"];
+                503: components["responses"]["ServiceUnavailable"];
+            };
+        };
+        put?: never;
+        post?: never;
+        /**
+         * Delete the caller's saved attempts of a subject
+         * @description Works with the switches off, without enrolment and without consent.
+         */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    subject_id: components["parameters"]["SubjectId"];
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Deleted */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                401: components["responses"]["Unauthorized"];
+                /** @description Error code `FORBIDDEN` (not a student) */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                404: components["responses"]["NotFound"];
+                500: components["responses"]["InternalError"];
+                503: components["responses"]["ServiceUnavailable"];
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/subjects/{subject_id}/practice-history/{attempt_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                subject_id: components["parameters"]["SubjectId"];
+                attempt_id: string;
+            };
+            cookie?: never;
+        };
+        /**
+         * Read one of the caller's saved attempts
+         * @description Needs the three practice switches (404) and enrolment in the subject. Consent is not
+         *     required to read what was saved.
+         *     The text of a question is included only while it is published at the answered revision.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    subject_id: components["parameters"]["SubjectId"];
+                    attempt_id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The attempt with its answers */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AttemptDetail"];
+                    };
+                };
+                401: components["responses"]["Unauthorized"];
+                /** @description Error code `FORBIDDEN` (not a student) */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                404: components["responses"]["NotFound"];
+                500: components["responses"]["InternalError"];
+                503: components["responses"]["ServiceUnavailable"];
+            };
+        };
+        put?: never;
+        post?: never;
+        /**
+         * Delete one of the caller's saved attempts
+         * @description Works with the switches off, without enrolment and without consent.
+         */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    subject_id: components["parameters"]["SubjectId"];
+                    attempt_id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Deleted */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                401: components["responses"]["Unauthorized"];
+                /** @description Error code `FORBIDDEN` (not a student) */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                404: components["responses"]["NotFound"];
+                500: components["responses"]["InternalError"];
+                503: components["responses"]["ServiceUnavailable"];
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/subjects/{subject_id}/practice-progress": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                subject_id: components["parameters"]["SubjectId"];
+            };
+            cookie?: never;
+        };
+        /**
+         * Cumulative figures of the caller's saved practice in a subject
+         * @description Needs the three practice switches (404) and enrolment in the subject. Consent is not
+         *     required to read what was saved.
+         *     Each question counts once, with its latest stored answer.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    subject_id: components["parameters"]["SubjectId"];
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Cumulative figures */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ProgressResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorized"];
+                /** @description Error code `FORBIDDEN` (not a student) */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                404: components["responses"]["NotFound"];
+                500: components["responses"]["InternalError"];
+                503: components["responses"]["ServiceUnavailable"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/users/me/practice-history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Delete all of the caller's saved attempts
+         * @description Works with the switches off, without enrolment and without consent.
+         */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Deleted */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                401: components["responses"]["Unauthorized"];
+                /** @description Error code `FORBIDDEN` (not a student) */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                500: components["responses"]["InternalError"];
+                503: components["responses"]["ServiceUnavailable"];
+            };
+        };
         options?: never;
         head?: never;
         patch?: never;
@@ -2524,12 +2938,95 @@ export interface components {
         StudentPracticeQuestion: {
             /** Format: uuid */
             id: string;
+            revision: number;
             text: string;
             options: string[];
             correct_option: number;
             explanation: string;
             topic: components["schemas"]["PracticeQuestionTopic"];
             sources: components["schemas"]["PracticeSourceView"][];
+        };
+        SubmittedAnswer: {
+            /** Format: uuid */
+            question_id: string;
+            revision: number;
+            selected_option: number;
+        };
+        AttemptSubmission: {
+            /** Format: uuid */
+            attempt_key: string;
+            answers: components["schemas"]["SubmittedAnswer"][];
+        };
+        AttemptSummary: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            document_id: string;
+            filename: string;
+            /** Format: date-time */
+            created_at: string;
+            answered: number;
+            correct: number;
+            percent: number;
+        };
+        AttemptSaved: {
+            attempt: components["schemas"]["AttemptSummary"];
+            skipped: number;
+            removed_oldest: boolean;
+        };
+        AttemptList: {
+            items: components["schemas"]["AttemptSummary"][];
+            total: number;
+        };
+        AttemptQuestion: {
+            text: string;
+            options: string[];
+            correct_option: number;
+            explanation: string;
+        };
+        AttemptAnswer: {
+            /** Format: uuid */
+            question_id: string;
+            revision: number;
+            selected_option: number;
+            is_correct: boolean;
+            topic: components["schemas"]["PracticeQuestionTopic"] | null;
+            question: components["schemas"]["AttemptQuestion"] | null;
+        };
+        AttemptDetail: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            document_id: string;
+            filename: string;
+            /** Format: date-time */
+            created_at: string;
+            answered: number;
+            correct: number;
+            percent: number;
+            answers: components["schemas"]["AttemptAnswer"][];
+        };
+        CumulativeFigures: {
+            answered: number;
+            correct: number;
+            percent: number | null;
+        };
+        CumulativeTopic: {
+            /** Format: uuid */
+            document_id: string;
+            filename: string;
+            title: string | null;
+            answered: number;
+            correct: number;
+            percent: number;
+            /** @enum {string} */
+            suggestion: "reinforce" | "look" | "none";
+            few: boolean;
+        };
+        ProgressResponse: {
+            attempts: number;
+            subject: components["schemas"]["CumulativeFigures"];
+            topics: components["schemas"]["CumulativeTopic"][];
         };
         PracticeTopicOption: {
             /** Format: uuid */

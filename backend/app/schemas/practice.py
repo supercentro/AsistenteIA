@@ -142,9 +142,11 @@ class StudentPracticeDocumentList(BaseModel):
 
 
 class StudentPracticeQuestion(BaseModel):
-    """What practising needs, and nothing of the teacher's review (state, revision, dates)."""
+    """What practising needs, and nothing of the teacher's review (state, dates). The revision
+    names what was answered when the practice is saved."""
 
     id: uuid.UUID
+    revision: int
     text: str
     options: list[str]
     correct_option: int
