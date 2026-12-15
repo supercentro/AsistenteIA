@@ -129,7 +129,7 @@ class Settings(WorkerSettings):
     mfa_challenge_expire_seconds: int = Field(default=300, ge=30, le=600)
     mfa_max_failures: int = Field(default=5, ge=1, le=20)
     mfa_lock_minutes: int = Field(default=15, ge=1, le=1440)
-    privacy_policy_version: str = Field(default="2026-12-v1", min_length=1, max_length=20)
+    privacy_policy_version: str = Field(default="2026-12-v2", min_length=1, max_length=20)
     login_rate_limit: str = "10/minute"
     register_rate_limit: str = "5/minute"
     cors_origins: Annotated[list[str] | None, NoDecode] = None
@@ -194,6 +194,10 @@ class Settings(WorkerSettings):
     # with the two switches above. Off by default; fictitious data only.
     practice_history_enabled: bool = False
     practice_save_rate_limit: str = "20/minute"
+    # Change `student-learning-progress`: evolution, coverage and overview of the student's own
+    # saved practice. Takes effect only together with the three switches above. Off by default;
+    # fictitious data only.
+    learning_progress_enabled: bool = False
 
     @field_validator("cors_origins", mode="before")
     @classmethod

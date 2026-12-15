@@ -20,7 +20,7 @@ from tests.sql_support import insert_chunk, insert_document
 
 CHAT = "/api/v1/chat"
 CONSENT = "/api/v1/users/me/consent"
-CONSENT_VERSION = "2026-12-v1"
+CONSENT_VERSION = "2026-12-v2"
 
 
 def _seed_chunks(db_url: str, subject_id: str) -> None:

@@ -9,7 +9,7 @@ from app.models.user import UserRole
 from tests.integration.helpers import MakeUser, bearer, build_app, login_token
 
 CONSENT = "/api/v1/users/me/consent"
-CURRENT = "2026-12-v1"
+CURRENT = "2026-12-v2"
 
 
 def stored_consent(database_url: str, user_id: str) -> tuple[str | None, datetime | None]:

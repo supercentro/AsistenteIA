@@ -10,13 +10,13 @@ from collections.abc import Sequence
 from datetime import datetime
 from typing import NamedTuple
 
-from sqlalchemy import Row, delete, func, insert, select
+from sqlalchemy import Row, delete, exists, func, insert, select
 from sqlalchemy.orm import Session
 
 from app.models.document import Document
 from app.models.practice import PracticeQuestion, QuestionState
 from app.models.practice_attempt import PracticeAttempt, PracticeAttemptAnswer
-from app.models.subject import Enrollment
+from app.models.subject import Enrollment, Subject
 
 
 class NewAnswer(NamedTuple):
@@ -39,6 +39,16 @@ class StoredAttempt(NamedTuple):
 
 
 AnswerHistoryRow = Row[uuid.UUID, uuid.UUID, str, str | None, bool, datetime, uuid.UUID]
+EvolutionRow = Row[uuid.UUID, datetime, uuid.UUID, bool]
+
+
+class OverviewSubject(NamedTuple):
+    """A subject where the student has saved practice (change `student-learning-progress`)."""
+
+    subject_id: uuid.UUID
+    name: str
+    attempts: int
+    last_practised_at: datetime
 
 
 class PracticeAttemptRepository:
@@ -56,6 +66,12 @@ class PracticeAttemptRepository:
             Document.id == document_id, Document.subject_id == subject_id
         )
         return self._session.execute(statement).first() is not None
+
+    def document_filename(self, *, subject_id: uuid.UUID, document_id: uuid.UUID) -> str | None:
+        statement = select(Document.filename).where(
+            Document.id == document_id, Document.subject_id == subject_id
+        )
+        return self._session.execute(statement).scalar_one_or_none()
 
     def published_questions(
         self, *, subject_id: uuid.UUID, question_ids: Sequence[uuid.UUID]
@@ -222,6 +238,112 @@ class PracticeAttemptRepository:
             )
         )
         return self._session.execute(statement).all()
+
+    def evolution_answers(
+        self, *, student_id: uuid.UUID, subject_id: uuid.UUID, document_id: uuid.UUID
+    ) -> Sequence[EvolutionRow]:
+        """Result of every stored answer of one document: at most 50 attempts of 100 answers."""
+        statement = (
+            select(
+                PracticeAttempt.id,
+                PracticeAttempt.created_at,
+                PracticeAttemptAnswer.question_id,
+                PracticeAttemptAnswer.is_correct,
+            )
+            .join(PracticeAttempt, PracticeAttempt.id == PracticeAttemptAnswer.attempt_id)
+            .where(
+                PracticeAttempt.student_id == student_id,
+                PracticeAttempt.subject_id == subject_id,
+                PracticeAttempt.document_id == document_id,
+            )
+        )
+        return self._session.execute(statement).all()
+
+    def coverage(
+        self, *, student_id: uuid.UUID, subject_id: uuid.UUID, document_id: uuid.UUID
+    ) -> tuple[int, int]:
+        """Published questions of the document, and how many the student answered at the
+        question's current revision."""
+        # Only the attempts of this document are looked at (at most 50): answers have no index on
+        # the question, so a search over all the student's answers would read every one of them.
+        attempts_of_document = select(PracticeAttempt.id).where(
+            PracticeAttempt.student_id == student_id,
+            PracticeAttempt.subject_id == subject_id,
+            PracticeAttempt.document_id == document_id,
+        )
+        covered = exists().where(
+            PracticeAttemptAnswer.question_id == PracticeQuestion.id,
+            PracticeAttemptAnswer.question_revision == PracticeQuestion.revision,
+            PracticeAttemptAnswer.attempt_id.in_(attempts_of_document),
+        )
+        statement = select(func.count(), func.count().filter(covered)).where(
+            PracticeQuestion.subject_id == subject_id,
+            PracticeQuestion.document_id == document_id,
+            PracticeQuestion.state == QuestionState.PUBLISHED,
+        )
+        published, answered = self._session.execute(statement).one()
+        return answered, published
+
+    def overview_subjects(
+        self, *, student_id: uuid.UUID, limit: int, offset: int
+    ) -> list[OverviewSubject]:
+        """Enrolled subjects with saved practice, the most recently practised first."""
+        last = func.max(PracticeAttempt.created_at)
+        statement = (
+            select(Subject.id, Subject.name, func.count(PracticeAttempt.id), last)
+            .join(PracticeAttempt, PracticeAttempt.subject_id == Subject.id)
+            .join(
+                Enrollment,
+                (Enrollment.subject_id == Subject.id) & (Enrollment.student_id == student_id),
+            )
+            .where(PracticeAttempt.student_id == student_id)
+            .group_by(Subject.id, Subject.name)
+            .order_by(last.desc(), Subject.id)
+            .offset(offset)
+            .limit(limit)
+        )
+        return [OverviewSubject(*row) for row in self._session.execute(statement)]
+
+    def overview_total(self, *, student_id: uuid.UUID) -> int:
+        statement = (
+            select(func.count(func.distinct(PracticeAttempt.subject_id)))
+            .join(
+                Enrollment,
+                (Enrollment.subject_id == PracticeAttempt.subject_id)
+                & (Enrollment.student_id == student_id),
+            )
+            .where(PracticeAttempt.student_id == student_id)
+        )
+        return self._session.execute(statement).scalar_one()
+
+    def latest_results_by_subject(
+        self, *, student_id: uuid.UUID, subject_ids: Sequence[uuid.UUID]
+    ) -> dict[uuid.UUID, tuple[int, int]]:
+        """Per subject: distinct questions answered and how many are right in their latest answer
+        (the cumulative rule of `practice_progress`, tie by attempt identifier)."""
+        latest = (
+            select(
+                PracticeAttempt.subject_id.label("subject_id"),
+                PracticeAttemptAnswer.is_correct.label("is_correct"),
+            )
+            .join(PracticeAttempt, PracticeAttempt.id == PracticeAttemptAnswer.attempt_id)
+            .where(
+                PracticeAttempt.student_id == student_id,
+                PracticeAttempt.subject_id.in_(subject_ids),
+            )
+            .distinct(PracticeAttempt.subject_id, PracticeAttemptAnswer.question_id)
+            .order_by(
+                PracticeAttempt.subject_id,
+                PracticeAttemptAnswer.question_id,
+                PracticeAttempt.created_at.desc(),
+                PracticeAttempt.id.desc(),
+            )
+            .subquery()
+        )
+        statement = select(
+            latest.c.subject_id, func.count(), func.count().filter(latest.c.is_correct)
+        ).group_by(latest.c.subject_id)
+        return {row[0]: (row[1], row[2]) for row in self._session.execute(statement)}
 
     def delete_one(
         self, *, student_id: uuid.UUID, subject_id: uuid.UUID, attempt_id: uuid.UUID

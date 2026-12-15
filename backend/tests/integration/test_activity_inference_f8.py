@@ -33,7 +33,7 @@ from tests.integration.helpers import (
 from tests.sql_support import insert_chunk, insert_document, run, scalar
 
 API = "/api/v1"
-CONSENT_VERSION = "2026-12-v1"
+CONSENT_VERSION = "2026-12-v2"
 QUESTION = "algebra equations"
 
 
