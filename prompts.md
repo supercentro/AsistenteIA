@@ -3944,3 +3944,121 @@ Entregá los resultados, evidencias, riesgos y recomendación GO/NO-GO para prep
 - **Sugerencias:** los umbrales (3 respuestas y la mitad mal) no tienen validación pedagógica.
 - **Estado:** la práctica para estudiantes queda apagada, sin desplegar y solo con datos ficticios.
 - **Actualización 2026-12-14:** después del merge se actualizó el entorno local del propietario con el código de `main` (`545fe7a`), con backup previo y la base en `0017`. La práctica sigue apagada y no hay despliegue fuera de ese equipo.
+
+## 25. Evaluación de práctica de estudiantes (`practice-assessment`)
+
+**Herramientas:** Claude Code (modelo `claude-sonnet-5-5`, según la transcripción), OpenSpec y SpecBoot; Docker (bases PostgreSQL con pgvector, API e interfaz desechables, solo con datos ficticios); Playwright (biblioteca, en un contenedor); GitHub CLI y CI de GitHub Actions (`backend`, `frontend`, `privileges` y CodeQL). No hubo llamadas a Gemini.
+
+Los bloques de 25.1 son el texto de los mensajes del usuario, copiado de la transcripción por un programa; solo se quitó la etiqueta de pegado. La tabla cita cada mensaje completo o su comienzo literal. Los resultados salen de los informes del cambio archivado y de `docs/technical-debt.md`.
+
+### 25.1 Prompts y aprobaciones del usuario
+
+**Prompt 1 (transcripción, línea 40536, 2026-12-15 02:45 UTC; mensaje textual):**
+
+```
+Confirmá que `student-practice-questions` esté integrada y archivada, y prepará la propuesta OpenSpec de `practice-assessment`.
+
+Objetivos funcionales:
+- Persistir intentos y respuestas de los estudiantes.
+- Realizar la corrección determinista en el servidor.
+- Consultar el historial de prácticas.
+- Mostrar porcentajes de aciertos por materia y tema.
+- Comparar resultados entre sesiones.
+- Identificar temas que requieren refuerzo.
+- Garantizar privacidad, consentimiento, aislamiento y eliminación de datos personales.
+
+Considerá su integración futura con `student-learning-progress` y `adaptive-learning-recommendations`, sin implementar todavía esas funcionalidades.
+
+Utilizá el workflow oficial OpenSpec + SpecBoot, respetando los estándares y contratos existentes.
+
+Mantené Gemini como proveedor, sin nuevas llamadas reales, las funcionalidades experimentales desactivadas y TD-104 abierta.
+
+Autorizo únicamente la planificación, sin implementación, commit, PR ni modificaciones de bases persistentes.
+
+Presentá las decisiones funcionales y arquitectónicas, modelo de datos, criterios de aceptación y riesgos para su aprobación.
+```
+
+**Prompt 2 (transcripción, línea 40787, 2026-12-15 02:50 UTC; mensaje textual):**
+
+```
+Antes de avanzar con `practice-assessment`, verificá el estado de `student-practice-questions` en main y en mi entorno local.
+
+Confirmá si está integrada, archivada y con sus especificaciones sincronizadas. Indicá las rutas exactas de los artefactos y cualquier discrepancia encontrada.
+
+Realizá únicamente una revisión de solo lectura, sin modificaciones.
+```
+
+**Prompt 3 (transcripción, línea 40850, 2026-12-15 02:55 UTC; mensaje textual):**
+
+```
+Confirmado el cierre de `student-practice-questions`, apruebo la propuesta `practice-assessment`, las decisiones D1, D2, D3, D4, D7, D8 y D13, incluida la migración 0018, exclusivamente para datos ficticios.
+
+Autorizo ampliar el alcance para incorporar la persistencia voluntaria de intentos, historial y resultados. Actualizá los estándares correspondientes.
+
+Garantizá la integridad histórica de los resultados, definí el comportamiento al alcanzar el límite de 50 intentos y diferenciá los indicadores por sesión de los acumulados.
+
+Corregí las discrepancias documentales identificadas en `prompts.md` y en el informe de verificación anterior.
+
+Continuá con la implementación y validación según el workflow oficial OpenSpec + SpecBoot.
+
+Mantené las funcionalidades experimentales desactivadas, TD-104 y R-D10 abiertas.
+
+No autorizo modificaciones en la carpeta principal, llamadas a Gemini, cambios en bases persistentes, modificación de skills, commit, push, PR, merge, despliegue ni archive.
+
+Entregá los resultados, evidencias, riesgos y recomendación GO/NO-GO para preparar el PR.
+```
+
+**Prompt 4 (transcripción, línea 42717, 2026-12-15 12:57 UTC; mensaje textual):**
+
+```
+Apruebo el texto de privacidad exclusivamente para datos ficticios, la evidencia E2E alternativa mediante Playwright y la conservación del identificador histórico de las preguntas eliminadas.
+
+Acepto el límite de 50 intentos, garantizando que el estudiante sea informado antes de eliminar el más antiguo.
+
+Autorizo realizar commit, push y abrir el PR de `practice-assessment` hacia main, sin fusionarlo.
+
+Continuá según el workflow oficial OpenSpec + SpecBoot, reutilizando las evidencias existentes y completando los controles pendientes. Registrá las actualizaciones documentales en un commit separado.
+
+Mantené abiertas TD-104, TD-106 y R-D10, y las funcionalidades experimentales desactivadas.
+
+No autorizo llamadas a Gemini, modificaciones de bases persistentes, cambios de skills, merge, archive ni despliegue.
+
+Entregá los resultados del CI, revisión adversarial y recomendación GO/NO-GO para el merge.
+```
+
+| Línea | Fecha y hora (UTC) | Mensaje |
+| --- | --- | --- |
+| 43252 | 2026-12-15 13:15 | «sigue con el commit y el PR» |
+| 43417 | 2026-12-15 13:44 | «procede» (respuesta a la pregunta de si se fusionaba el PR #113) |
+| 43453 | 2026-12-15 13:45 | «autorizado, archivá practice-assessment y abrí el PR sin fusionar» |
+| 43523 | 2026-12-15 13:54 | «autorizado, agregá la entrada en prompts.md en este mismo PR» |
+
+**Decisiones del usuario (resumidas, no textuales):** el guardado de intentos es voluntario, con un botón (D1); el servidor corrige una sola vez y el resultado guardado no cambia (D2, D15); nueva versión de la política de privacidad `2026-12-v1` (D3); el identificador de una pregunta eliminada se conserva como dato histórico; límite de 50 intentos por estudiante y documento, con aviso al estudiante antes de borrar el más antiguo (D13); texto de privacidad aprobado solo para datos ficticios; la evidencia de extremo a extremo con un script de Playwright en lugar del MCP quedó aceptada.
+
+### 25.2 Cómo se usó el flujo y los subagentes
+
+- **Propuesta:** verificación de solo lectura de `student-practice-questions`, propuesta con decisiones, modelo de datos y riesgos, y aprobación con alcance ampliado.
+- **Implementación:** pruebas primero, migración `0018`, servicio, repositorio y endpoints, pantallas de guardado, historial, comparación y progreso, y actualización de estándares y contratos. La sesión principal implementó; un subagente de solo lectura hizo la revisión adversarial.
+- **Entorno:** contenedores desechables creados y eliminados por la sesión; no se tocó ninguna base persistente ni la carpeta principal.
+- **Integración:** commit de código y commit de documentación por separado, PR #113 (CI en verde) fusionado en `main` (`9be2636`), y archive en el PR #114.
+
+### 25.3 Correcciones, desviaciones y hallazgos
+
+1. **Revisión adversarial:** primero FAIL con 3 hallazgos mayores (sin pruebas de aislamiento ni de concurrencia, y texto de privacidad incompleto) y 8 menores; se corrigieron y el mismo revisor, por lectura, dio PASS WITH GAPS y luego PASS sobre el aviso previo al límite.
+2. **Compuerta de privilegios:** falló una vez porque las 7 operaciones nuevas no estaban registradas como escenarios con rol de base; se agregaron.
+3. **Condición del propietario:** el aviso al estudiante antes de borrar el intento más antiguo se implementó después de la revisión, con un filtro `document_id` en el listado.
+4. **Desviaciones:** el escenario con rol de base, las pruebas de aislamiento y de concurrencia, y el filtro del listado se escribieron después del código; se compensaron con comprobaciones de mutación. La verificación en navegador usó un script de Playwright y no el MCP, que escribe en la carpeta principal. Las pruebas de la migración no tuvieron una corrida fallida registrada.
+5. **Documentación:** se corrigieron las discrepancias de `prompts.md` (§23 y §24) y del informe de verificación anterior.
+
+### 25.4 Resultados de validación
+
+- **Versión final:** unitarias 2935; integración 1743; compuerta de privilegios en 7 etapas (156, 551 y 707 pruebas); `alembic check` sin cambios; Vitest 1050 superadas y 1 omitida (96 % de sentencias); Playwright Test 56 superadas y 11 omitidas; ruff, formato, `mypy --strict`, ESLint, Prettier, tipos y build sin errores.
+- **Manual:** 27 casos con curl contra un servidor real y un recorrido en navegador a 320 px contra un backend real, sin errores.
+- **Integración:** PR #113 con CI y CodeQL en verde.
+
+### 25.5 Riesgos residuales
+
+- **TD-104, TD-106 y R-D10 (abiertas):** calidad de las preguntas, riesgos de la práctica guardada (retención, copias de seguridad, resultados autodeclarados, bloqueo poco probable al guardar el intento 51 mientras se borra el documento) y dictamen legal.
+- **Retención:** no hay plazo definido (propuesta: 12 meses); hace falta antes de usar datos reales.
+- **Estado:** la función queda apagada, sin desplegar y solo con datos ficticios. El entorno local sigue en la migración `0017`; antes de usar este código necesita la `0018` y sus permisos, con backup.
+

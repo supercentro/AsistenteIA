@@ -41,7 +41,7 @@ Order of `docs/openspec-tasks-mandatory-steps.md`. Each group: failing tests fir
 
 ## 8. E2E verification (MANDATORY - AGENT MUST EXECUTE)
 
-- [ ] 8.1 Playwright MCP on the real backend and the committed suite, environment cleaned, report in `reports/` (open: done with a Playwright library script instead of MCP; needs the owner's acceptance)
+- [x] 8.1 Playwright MCP on the real backend and the committed suite, environment cleaned, report in `reports/` (done with a Playwright library script instead of MCP; alternative accepted by the owner on 2026-12-15)
 - [x] 8.2 Owner's condition of 2026-12-15: the student is informed before the oldest attempt is removed (filter `document_id`, warning and button at 50, tests with mutation check)
 
 ## 9. Documentation (MANDATORY)

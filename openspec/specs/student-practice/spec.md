@@ -59,14 +59,14 @@ The system SHALL return to a student only questions that are `published` at the 
 - **THEN** it is not listed and reading it gives `404`
 
 ### Requirement: A student receives only what practising needs
-A question SHALL carry its identifier, text, four options, the correct option, the explanation, the topic it was generated from when it has one and, for each source, the page and a fragment of at most 300 characters. It SHALL NOT carry state, revision, dates or anything about the teacher or other students.
+A question SHALL carry its identifier, its revision, text, four options, the correct option, the explanation, the topic it was generated from when it has one and, for each source, the page and a fragment of at most 300 characters. It SHALL NOT carry state, dates or anything about the teacher or other students.
 
 #### Scenario: Fields of a question
 - **WHEN** an enrolled student reads the questions of a document
 - **THEN** each one holds exactly those fields
 
 ### Requirement: The answer stays in the browser
-The interface SHALL check an answer without any request, and the system SHALL have no route that receives one. Nothing about answers or results SHALL be stored in the browser beyond the page, sent or logged.
+The interface SHALL check an answer without any request. Nothing about answers or results SHALL be stored in the browser beyond the page or logged, and nothing SHALL be sent unless the student saves the practice (capability `practice-assessment`).
 
 #### Scenario: Answering
 - **WHEN** the student chooses an option and checks it
@@ -75,6 +75,10 @@ The interface SHALL check an answer without any request, and the system SHALL ha
 #### Scenario: Leaving the page
 - **WHEN** the student leaves the page and returns
 - **THEN** no earlier answer or result is shown
+
+#### Scenario: Saving not offered
+- **WHEN** the practice history switch is off
+- **THEN** no action to save is shown and no route receives an answer
 
 ### Requirement: The visit has a summary
 After at least one answer the interface SHALL show the number of questions answered, right and wrong, and the percentage of right answers rounded to a whole number. Each question SHALL count once. The summary SHALL be of the current visit only.
@@ -114,7 +118,7 @@ A listed topic SHALL be marked as worth reinforcing only with at least 3 answere
 - **THEN** the topic is marked for a look and nothing is said about too few answers
 
 ### Requirement: The practice screen says what it is and can be used by everyone
-The screen SHALL say that the questions are generated with AI and reviewed by the teacher, that they are practice without a grade and that the answers are not saved. It SHALL be usable with a keyboard, announce the result to assistive technology, fit 320 px and show text as plain text.
+The screen SHALL say that the questions are generated with AI and reviewed by the teacher, that they are practice without a grade and that the answers are not saved unless the student saves the practice. It SHALL be usable with a keyboard, announce the result to assistive technology, fit 320 px and show text as plain text.
 
 #### Scenario: Keyboard
 - **WHEN** the student answers and moves to the next question using only the keyboard

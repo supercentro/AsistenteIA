@@ -47,7 +47,7 @@ Deletion attempts SHALL be limited per authenticated account by `ACCOUNT_DELETE_
 - **THEN** the response is 429 and nothing is deleted, while other accounts are not limited by it
 
 ### Requirement: Dependent personal data is deleted with the account
-The deletion SHALL remove, in one transaction, the account with its name, email, password hash and consent evidence, its enrolments, its explanation preferences in every subject, and its conversations with their messages and message sources. Subjects, documents and topics SHALL remain.
+The deletion SHALL remove, in one transaction, the account with its name, email, password hash and consent evidence, its enrolments, its explanation preferences in every subject, its conversations with their messages and message sources, and its saved practice attempts with their answers. Subjects, documents and topics SHALL remain.
 
 #### Scenario: Nothing of the person remains in the tables
 - **WHEN** the deletion succeeds
@@ -64,6 +64,10 @@ The deletion SHALL remove, in one transaction, the account with its name, email,
 #### Scenario: The database refuses or is lost
 - **WHEN** the deletion cannot be committed
 - **THEN** the response is not a success and a refused deletion leaves every row as before
+
+#### Scenario: Saved practice
+- **WHEN** the student had saved practice attempts
+- **THEN** they and their answers are deleted and those of other students are unchanged
 
 ### Requirement: Withdrawn consent does not block deletion
 A person SHALL be able to delete the account whatever the state of their consent.
