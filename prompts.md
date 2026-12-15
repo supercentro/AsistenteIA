@@ -3832,3 +3832,113 @@ Presentá las decisiones de diseño, criterios de aceptación y riesgos residual
 - **TD-104 (abierta):** la validación no comprueba que la respuesta sea correcta; las instrucciones parafraseadas y otras órdenes indirectas pueden llegar a un borrador; se descartan algunas opciones legítimas y preguntas sobre URL.
 - **TD-105 (abierta):** dos pruebas de navegador intermitentes.
 - **Estado:** la función sigue apagada, sin desplegar y sin vista para estudiantes; la migración `0017` no se aplicó a ninguna base persistente.
+
+## 24. Cierre de pendientes y práctica de preguntas para estudiantes (`student-practice-questions`)
+
+**Herramientas:** Claude Code (modelo `claude-sonnet-5-5`, según la transcripción), OpenSpec y SpecBoot; Docker (bases PostgreSQL con pgvector, API e interfaz desechables); GitHub CLI y CI de GitHub Actions (`backend`, `frontend`, `privileges` y CodeQL); Playwright MCP y Playwright Test; subagentes independientes para calificar preguntas y para la revisión adversarial; revisión automática de Codex en los PR. No hubo llamadas a Gemini.
+
+Los bloques de 24.1 son el texto de los mensajes del usuario, copiado de la transcripción por un programa; solo se quitó la etiqueta de pegado. La tabla cita cada mensaje completo o su comienzo literal. Los resultados salen de los informes archivados y de `docs/technical-debt.md`.
+
+### 24.1 Prompts y aprobaciones del usuario
+
+**Prompt 1 (transcripción, línea 37361, 2026-12-14 19:31 UTC; mensaje textual):**
+
+```
+Antes de avanzar con `student-practice-questions`, quiero resolver la mayor cantidad posible de pendientes.
+
+Continuá utilizando el workflow oficial OpenSpec + SpecBoot.
+
+Objetivos:
+- Evaluar las 55 preguntas mediante un revisor independiente, contrastándolas con el material original y los criterios aprobados. Diferenciá esta evaluación de la aprobación humana.
+- Determinar si es posible archivar `practice-question-real-evaluation` conservando el resultado NO-GO y los pendientes de evaluación.
+- Aplicar la migración 0017 y sus permisos exclusivamente en el entorno local, con backup previo y validación de integridad.
+- Revisar TD-104, identificando los puntos resueltos y los que permanecen abiertos.
+- Investigar TD-105 y corregir las causas de las pruebas intermitentes dentro del alcance autorizado.
+- Verificar los pendientes de configuración del MCP de Atlassian e indicarme las acciones que requieran mi intervención.
+
+Autorizo las verificaciones, modificaciones y correcciones acotadas a estos objetivos, incluida la migración local con respaldo previo.
+
+No cierres deudas técnicas sin cumplir sus criterios de cierre.
+
+No autorizo nuevas llamadas a Gemini, exposición de credenciales, habilitación de funcionalidades experimentales, modificaciones de skills, commit, push, PR, merge, archive ni despliegue.
+
+Presentá un informe consolidado con los pendientes resueltos, evidencias, bloqueos y decisiones necesarias para completar el cierre.
+```
+
+**Prompt 2 (transcripción, línea 38076, 2026-12-14 20:57 UTC; mensaje textual):**
+
+```
+Autorizo realizar commit, push y PR hacia main, sin fusionarlo, incluyendo las correcciones de TD-089 y TD-105, la evaluación independiente de las preguntas y la actualización de las deudas técnicas.
+
+Acepto la evaluación de IA como evidencia suficiente para continuar el desarrollo, pero no como aprobación humana ni autorización para habilitar la funcionalidad.
+
+Autorizo archivar `practice-question-real-evaluation` en el mismo PR, conservando el resultado NO-GO y dejando explícita la evaluación humana pendiente, siempre que el workflow lo permita.
+
+Completá los controles pendientes, incluyendo la validación manual y revisión adversarial de las correcciones, según el workflow oficial OpenSpec + SpecBoot.
+
+No cierres deudas técnicas sin cumplir sus criterios de cierre.
+
+Mantené la funcionalidad desactivada. No autorizo nuevas llamadas a Gemini, merge, despliegue ni actualización del entorno local.
+
+Entregá los resultados y la recomendación GO/NO-GO para el merge.
+```
+
+**Prompt 3 (transcripción, línea 39034, 2026-12-14 23:38 UTC; mensaje textual):**
+
+```
+Apruebo la propuesta `student-practice-questions` y las decisiones D1 y D6. Respecto de D5, respetá la política de consentimiento vigente y verificá su cumplimiento también en el servidor.
+
+Antes de implementar, incorporá al alcance:
+- Cantidad de preguntas respondidas, correctas e incorrectas.
+- Porcentaje de aciertos de la sesión.
+- Identificación de temas que conviene reforzar según las respuestas incorrectas.
+- Sugerencias de revisión del material relacionado, utilizando las fuentes existentes.
+
+Las recomendaciones deben ser deterministas, sin IA y sin inferir dificultades permanentes a partir de muestras pequeñas.
+
+Actualizá la propuesta e implementá y validá la funcionalidad utilizando el workflow oficial OpenSpec + SpecBoot.
+
+Mantené el procesamiento en el navegador, sin persistencia, historial, migraciones ni consumo de tokens.
+
+Mantené las funcionalidades experimentales desactivadas y TD-104 abierta.
+
+Autorizo la implementación y validación del alcance indicado. No autorizo llamadas a Gemini, modificaciones de bases persistentes, cambios de skills, commit, push, PR, merge, despliegue ni archive.
+
+Entregá los resultados, evidencias, riesgos y recomendación GO/NO-GO para preparar el PR.
+```
+
+| Línea | Fecha y hora (UTC) | Mensaje |
+| --- | --- | --- |
+| 38689 | 2026-12-14 21:59 | «autorizado, fusioná el PR #109 y marcá el hilo como resuelto» |
+| 38803 | 2026-12-14 22:13 | «autorizado, cerrá TD-089 y TD-105 y archivá el cambio» |
+| 38883 | 2026-12-14 22:28 | «autorizado» |
+| 38943 | 2026-12-14 22:50 | «prepará la propuesta OpenSpec de student-practice-questions, sin implementar» |
+| 40037 | 2026-12-15 00:39 | «autorizado, actualizá las normas y hacé commit, push y PR sin fusionar» |
+| 40105 | 2026-12-15 00:41 | «autorizado, fusioná el PR #111» |
+| 40212 | 2026-12-15 01:08 | «autorizado, archivá, actualizá prompts.md y abrí el PR sin fusionar» |
+
+**Decisiones del usuario (resumidas, no textuales):** la evaluación de IA de las preguntas sirve para seguir desarrollando, no como aprobación humana ni para habilitar la función; las respuestas del estudiante se corrigen en el navegador sin guardarse (D1); el servidor exige el consentimiento vigente; las sugerencias son deterministas, sin IA y sin concluir nada de muestras pequeñas. Commit, PR, fusión y archive se autorizaron aparte.
+
+### 24.2 Cómo se usó el flujo y los subagentes
+
+- **Pendientes previos:** calificación independiente de 55 preguntas por un subagente, corrección de dos pruebas intermitentes (una era un defecto real del editor de temas), migración `0017` en el entorno local con backup, y archive de los cambios terminados (PR #107, #109 y #110).
+- **`student-practice-questions`:** propuesta, aprobación con alcance ampliado, actualización de los artefactos, implementación con pruebas primero, revisión adversarial de solo lectura, correcciones, PR #111 y fusión. La sesión principal implementó; los subagentes revisaron o calificaron, sin autoridad para aprobar.
+- **Normas:** con autorización expresa se registró en `docs/base-standards.md` §8 y `openspec/config.yaml` la decisión sobre las sugerencias de cada visita.
+
+### 24.3 Correcciones, desviaciones y hallazgos
+
+1. **Error propio corregido:** se informó que el criterio C6 de la evaluación no se cumplía (67 %); el criterio aprobado cuenta también las preguntas utilizables con un ajuste menor (44 de 55, 80,0 %), y se corrigió.
+2. **Editor de temas:** la primera corrección permitía que un guardado tardío borrara filas escritas; lo señalaron el revisor adversarial y Codex, y se rediseñó con una prueba fallida primero.
+3. **Práctica para estudiantes:** la revisión dio **PASS WITH GAPS** sin bloqueantes ni mayores. Se corrigieron cinco menores; el principal: un segundo Enter en la última pregunta borraba el resumen. La revisión de Codex en el PR #111 falló sin completarse.
+4. **Desviaciones:** la prueba del aviso al docente, el escenario con rol de base, la prueba E2E y las pruebas de cobertura pedidas por la revisión se escribieron después del código. La verificación manual en el navegador fue anterior a las correcciones de la revisión, cubiertas por pruebas automáticas.
+
+### 24.4 Resultados de validación
+
+- **Versión final:** unitarias 2912; integración 1673; suites por rol 550 y modo de roles 686; Vitest 1030 superadas y 1 omitida; Playwright Test 55 superadas y 11 omitidas; ruff, formato, `mypy --strict`, ESLint, Prettier, tipos y build sin errores.
+- **Integración:** PR #111 (`8a2a51f`), con CI y CodeQL en verde en el PR y en `main`.
+
+### 24.5 Riesgos residuales
+
+- **TD-104 (abierta):** la calidad de las preguntas sigue en NO-GO y falta la calificación humana; con la función encendida, una pregunta errónea publicada llegaría al estudiante.
+- **Sugerencias:** los umbrales (3 respuestas y la mitad mal) no tienen validación pedagógica.
+- **Estado:** la práctica para estudiantes queda apagada, sin desplegar y solo con datos ficticios.
