@@ -442,7 +442,7 @@ export interface paths {
             requestBody: {
                 content: {
                     "application/json": {
-                        /** @example 2026-12-v1 */
+                        /** @example 2026-12-v2 */
                         consent_version: string;
                     };
                 };
@@ -2068,6 +2068,7 @@ export interface paths {
                     };
                 };
                 404: components["responses"]["NotFound"];
+                422: components["responses"]["ValidationError"];
                 500: components["responses"]["InternalError"];
                 503: components["responses"]["ServiceUnavailable"];
             };
