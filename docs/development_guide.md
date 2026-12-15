@@ -260,6 +260,29 @@ This describes the Compose stack of one development machine. It is not a product
 
 Evidence: report `2026-12-13-local-upgrade.md` of the change `operator-audit-and-cli-guard`.
 
+#### State after the upgrade to `0018` and the upgrade scripts (2026-12-15)
+
+| Item | State |
+|---|---|
+| Database `asistenteia` | revision `0018` (change `practice-assessment`); `db-verify` without findings, no drift; data unchanged by the upgrade; the two new tables empty |
+| Code | the deployment worktree `AsistenteIA-upg-wt` (detached) at `main`; the three application containers were stopped and started again, nothing recreated |
+| Optional features | all off, including `PRACTICE_HISTORY_ENABLED` and `VITE_PRACTICE_HISTORY_ENABLED` |
+| Privacy policy | version `2026-12-v1`: every student accepts it again, with the features on or off |
+| Rollback | image tags `:pre-0018`; the dump of the window in two verified copies, outside the repository |
+| Audit purge | unchanged: the scheduled task keeps its Compose files and the `0016` cli image; rehearsed at `0018` on a copy |
+
+**Upgrade scripts (kept outside the repository, in the owner's `AsistenteIA-local` folder).** One script per window; each one is read-only unless it is started with an explicit mode, and none of them runs `bootstrap`, `compose start` or `compose up`.
+
+| Script | Status |
+|---|---|
+| `window-0018.sh` | **current template.** Modes: no argument = read-only preflight; `--rehearse` = preflight, a read-only dump and the whole upgrade, downgrade and upgrade on a disposable, network-isolated cluster (live database and services untouched); `--execute` = the window (the owner's authorisation is needed) |
+| `window-0016.sh`, `window-0017.sh`, `update-code.sh` | **historical.** Already run in December 2026; they name commits, images and removed worktrees of that time and refuse to start unless `HISTORICAL_SCRIPT_OK=1` is set. Do not reuse them: copy `window-0018.sh` |
+| `cleanup-0016.sh` | helper sourced by the window scripts; still used |
+
+The sequence of `window-0018.sh --execute`, each step stopping the script on failure: preflight (every referenced path exists, the main folder is clean at the target commit, the deployment worktree is clean at the running commit, the database is at the expected revision, the features are off, the dependencies and Compose files are unchanged between both commits, the rollback tags `:pre-<revision>` exist) → stop the three application containers → dump with roles and per-table fingerprints, two copies, checksums → rehearsal on the restored dump (upgrade, `db-verify`, grants, downgrade with the same data, upgrade, `alembic check`, scheduled purge) → `db-migrate` → `db-verify`, drift check, data unchanged, grants as designed → deployment worktree to the target commit → start the same containers → health, `401` without a token, the new routes served, `db-verify`, features still off, data unchanged, no errors in the logs. Before a failed migration the script starts the containers again; after it, it restarts nothing and prints how to go back.
+
+**To prepare the next window** (change `<n>`): build the migrate image from `main` (`docker build --target api -t asistenteia-migrate:<n>-candidate backend`), tag the current images `:pre-<n>`, copy `window-0018.sh` to `window-<n>.sh` with its Compose override, update the revisions, commits and image id, and run the preflight and `--rehearse` before asking for authorisation. The gate scripts (`alembic_check.py`) are read from the main folder, the code from `AsistenteIA-upg-wt`: a script must never mention the worktree of a change (see "Worktree lifecycle" in `base-standards.md`, and TD-108). The downgrade of `0018` deletes every saved practice.
+
 #### Plan: applying `0005` to the development database (prepared and executed on the local development database on 2026-11-12)
 
 This plan was written before the operation and followed on 2026-11-12; it stays as the reproducible procedure for another database, and the headings that say *planned* are the original wording. The corrections found while executing it are listed after section 4. Applying it to any other database needs the owner's explicit authorisation. Section 1 describes the state **before** the operation.
