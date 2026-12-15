@@ -41,7 +41,7 @@ Backend variables. The column **File** says where each one lives: `API` = `backe
 | `JWT_SECRET` | API | HS256 signing key. **Required in every environment**, at least 32 bytes; values containing `CHANGE_ME`/`changeme` or with fewer than 8 distinct characters are rejected. Generate: `python -c "import secrets; print(secrets.token_urlsafe(48))"` | required |
 | `JWT_ISSUER`, `JWT_AUDIENCE` | API | `iss` and `aud` claims, both validated on every request | `asistenteia`, `asistenteia-api` |
 | `JWT_EXPIRE_MINUTES` | API | Access-token lifetime (1-1440) | `60` |
-| `PRIVACY_POLICY_VERSION` | API | Current privacy-policy version (1-20 chars) that users must accept. Mirror any override in `frontend/src/lib/privacyPolicy.ts` | `2026-10-v1` |
+| `PRIVACY_POLICY_VERSION` | API | Current privacy-policy version (1-20 chars) that users must accept. Mirror any override in `frontend/src/lib/privacyPolicy.ts` | `2026-12-v1` |
 | `LOGIN_RATE_LIMIT` | API | Login attempts per client address, `<n>/<second\|minute\|hour>` | `10/minute` |
 | `REGISTER_RATE_LIMIT` | API | Registrations per client address (independent counters, same format) | `5/minute` |
 | `MAX_UPLOAD_MB` | API | Size limit of one upload | `10` |
@@ -464,6 +464,18 @@ Change `student-practice-questions`, **off by default**: an enrolled student pra
 2. In `frontend/.env`: `VITE_STUDENT_PRACTICE_ENABLED=true` (and `VITE_PRACTICE_QUESTIONS_ENABLED=true`).
 
 The student needs the current privacy-policy consent (`403 CONSENT_REQUIRED` otherwise). Answers are checked in the browser: there is no route that receives them and nothing is stored. The correct option travels with each question, so it can be seen with the browser tools; this is practice without a grade. **Do not switch it on for real students:** the quality of the questions is still NO-GO (TD-104). To roll back, switch both student settings off.
+
+### Saved practice (history and results)
+
+Change `practice-assessment`, **off by default**: a student may save a practice and see, compare and delete their history (screens `/subjects/{id}/practice-history`). No model call. To try it in a **disposable environment with fictitious data**, with the two previous steps done:
+
+1. Apply migration `0018` and its grants with `db-migrate` (check with `db-verify`). **The migration and grants are a precondition of deploying this code, with the capability on or off**: the deletion of a saved practice works with the switches off, and it needs the tables.
+2. In `backend/.env`: `PRACTICE_HISTORY_ENABLED=true` (it has no effect without the two practice switches). `PRACTICE_SAVE_RATE_LIMIT` (default `20/minute`) limits saving per student, per process.
+3. In `frontend/.env`: `VITE_PRACTICE_HISTORY_ENABLED=true`.
+
+**The privacy-policy version is now `2026-12-v1`**: after updating, every student has to accept it again before chatting or practising, whether the capability is on or not. A `PRIVACY_POLICY_VERSION` set in `backend/.env` overrides the default and must be changed there too.
+
+To roll back, switch `PRACTICE_HISTORY_ENABLED` off: nothing new is stored and students can still delete. The downgrade of `0018` **deletes every saved practice**: on a database with data it needs the owner's authorisation. After restoring a backup, repeat the deletions made since it was taken, from the log lines of the deletions (identifiers only). **Do not switch it on for real students** (TD-064, TD-104, TD-106).
 
 ## Document ingestion: worker, model and limits
 

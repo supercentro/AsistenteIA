@@ -44,3 +44,8 @@ Separate subagent, read-only: PASS WITH GAPS, no blocker or major. Findings 1 to
 
 - `docs/base-standards.md` section 8 and `openspec/config.yaml` record the owner's decision of 2026-12-14 (updated after the gates above, with the owner's approval; text only).
 - TD-104 open: the quality of the questions is NO-GO.
+
+## Addendum, 2026-12-14 (added after the archive)
+
+- The automated Codex review requested on Pull Request #111 **failed without completing**. It is not a review and no conclusion is drawn from it; the only independent review of this change is the subagent review above.
+- The manual browser pass ran before the fixes of that review, as already stated above; it was not repeated.

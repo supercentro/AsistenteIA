@@ -11,6 +11,9 @@ Status: `users`, `subjects`, `enrollments`, `documents`, `document_chunks` and `
 erDiagram
     USERS ||--o{ SUBJECTS : "teaches"
     USERS ||--o{ ENROLLMENTS : "is enrolled (student)"
+    USERS ||--o{ PRACTICE_ATTEMPTS : "saves (student)"
+    DOCUMENTS ||--o{ PRACTICE_ATTEMPTS : "is practised in"
+    PRACTICE_ATTEMPTS ||--o{ PRACTICE_ATTEMPT_ANSWERS : "holds"
     SUBJECTS ||--o{ ENROLLMENTS : "has"
     SUBJECTS ||--o{ DOCUMENTS : "contains"
     DOCUMENTS ||--o{ DOCUMENT_CHUNKS : "is split into"
@@ -246,6 +249,29 @@ A document holds at most 100 questions; writers of one document are serialised w
 ### practice_question_sources
 The fragments a question rests on: `question_id` (FK, cascade), `chunk_id` (FK to `document_chunks`, cascade, indexed), `page_number` (snapshot); primary key on the pair.
 
+### practice_attempts and practice_attempt_answers
+A practice a student **chose to save** (change `practice-assessment`, migration `0018`; written and read only with `PRACTICE_HISTORY_ENABLED=true`, off by default; fictitious data only). Personal data: it records what a student answered. Only that student reads it; no teacher route, aggregate or log gives it.
+
+| Column of `practice_attempts` | Type | Notes |
+|---|---|---|
+| `id` | uuid, PK | |
+| `student_id` | uuid | FK to `users`, `ON DELETE CASCADE` |
+| `subject_id`, `document_id` | uuid | composite FK to `documents (id, subject_id)`, `ON DELETE CASCADE` |
+| `attempt_key` | uuid | unique with `student_id`: a repeated submission stores once |
+| `policy_version` | varchar(20) | the consent version it was saved under |
+| `created_at` | timestamptz | default `clock_timestamp()` |
+
+| Column of `practice_attempt_answers` | Type | Notes |
+|---|---|---|
+| `attempt_id`, `position` | uuid, smallint; PK | FK to `practice_attempts`, `ON DELETE CASCADE` |
+| `question_id` | uuid, unique within the attempt | **historical value, no foreign key**: deleting or editing the question changes nothing here |
+| `question_revision` | integer | the revision that was answered |
+| `selected_option` | smallint | 0 to 3 |
+| `is_correct` | boolean | graded by the server once, never graded again |
+| `topic_title`, `topic_start_page`, `topic_end_page` | null together or set together | snapshot |
+
+No text of a question, option, explanation or fragment is copied. At most 100 answers per submission and **50 attempts per student and document**: saving another deletes the oldest (time, then identifier) in the same transaction, under the lock of the student and the subject. The screen warns before saving once the document already has 50 attempts (count read with the `document_id` filter of the list). Cumulative figures count each distinct question once, by its latest stored answer, so a deletion or that eviction can change them.
+
 ### llm_usage_events
 Operational figures of the language model calls of the chat (change `llm-usage-metering`, migration `0012`; written only with `LLM_USAGE_METERING_ENABLED=true`, off by default). One row per **logical** call. It holds no content and **no reference** to a user, subject, conversation or message, so it has no foreign key and nothing to erase with an account.
 
@@ -301,10 +327,13 @@ Retention: **365 days**, a constant (owner decision of 2026-12-12). `db-audit-pu
 | document_topics.document_id → document_topic_sets | CASCADE |
 | student_subject_preferences.student_id → users | CASCADE (right to erasure) |
 | student_subject_preferences.subject_id → subjects | CASCADE |
+| practice_attempts.student_id → users | CASCADE (right to erasure) |
+| practice_attempts.(document_id, subject_id) → documents.(id, subject_id) | CASCADE (and so with the subject) |
+| practice_attempt_answers.attempt_id → practice_attempts | CASCADE |
 
 ## Data protection rules
 
-- Personal data: `users` (name, email), conversation content, consent evidence. No other personal data is stored.
+- Personal data: `users` (name, email), conversation content, consent evidence, explanation preferences and, only if the student chose to save them, practice results. No other personal data is stored.
 - Right to erasure: deleting one conversation, deleting all of a student's conversations, or deleting the account removes rows physically (no soft delete) via the cascades above.
 - Visibility: a student sees a conversation (list, messages, citation text) only while enrolled in its subject; unenrolment deletes nothing, re-enrolment makes the conversations visible again, and the right to erasure (delete one or all) works regardless of enrolment.
 - Retention: conversation data lives until the user deletes it or the account is deleted. Application logs must not contain message content or document text.
@@ -312,6 +341,7 @@ Retention: **365 days**, a constant (owner decision of 2026-12-12). `db-audit-pu
 - Topic ranking (change `frequent-questions-and-topics`, switched off by default, fictitious data only): computed on read under the rules of the teacher statistics above; the topic tables hold material metadata and no student data. It adds an inference: with accounts it controls, a teacher can learn **which pages** one student's answers cited (TD-073, TD-074).
 - Learning signals (change `learning-difficulty-signals`, experimental, switched off by default, fictitious data only): computed on read under the same rules; **it is the one teacher statistic that reads the text of students' questions**, in memory, only to derive aggregate counts per topic; answers are used only to obtain their citation markers. No schema change, nothing stored; no text is returned, logged or sent to a provider.
 - Explanation preferences (change `student-learning-profile`, experimental, switched off by default, fictitious data only): explicit choices from closed sets, per student and subject, optional, visible, editable and deletable by the student (one subject or all, also with the capability off and without consent); removed when the student is unenrolled from the subject, and with the account or the subject. Withdrawal of consent keeps them without applying them (the chat is refused). **Nothing is inferred**; the choices only select constant sentences of the prompt, which is sent to Gemini like the rest of it. **A restore of a backup brings deleted rows back** (TD-085), and a row that survives for a student who is no longer enrolled would apply again on re-enrolment (debt recorded). The legal opinion on profiling (R-D10) is deferred for this slice and **still blocks any real student**.
+- Saved practice (change `practice-assessment`, experimental, switched off by default, fictitious data only): stored only on the student's explicit action and with current consent; read by that student only and only while enrolled; deletable one by one, per subject or all together, also with the capability off, without consent and after an unenrolment (which hides and does not delete); removed with the account, the document or the subject. No retention period: a limit of 50 attempts per student and document bounds it; **a period must be decided before real students**. A restore of a backup brings deleted attempts back: repeat the deletions from the log lines, which carry identifiers only. Never sent to a provider. R-D10 and the legal opinion stay open.
 - Third-party processing: message text and retrieved chunks are sent to Gemini. This must be disclosed in the privacy policy shown at consent time.
 
 ## Database identities and privileges
@@ -356,6 +386,8 @@ Column lists are exact; `SELECT *` means every column of the table. A blank cell
 | `student_subject_preferences` | SELECT (every column except `created_at`); INSERT (`student_id`, `subject_id`, `answer_length`, `explanation_style`); UPDATE (`answer_length`, `explanation_style`, `updated_at`); DELETE | | |
 | `practice_questions` | SELECT *; INSERT (all but `id` and the timestamps); UPDATE (`state`, `text`, `options`, `correct_option`, `explanation`, `revision`, `updated_at`); DELETE | | |
 | `practice_question_sources` | SELECT *; INSERT | | |
+| `practice_attempts` | SELECT (every column but `policy_version`); INSERT (all but `id` and `created_at`); DELETE (no update) | nothing | |
+| `practice_attempt_answers` | SELECT *; INSERT (no update or delete: rows leave with their attempt) | nothing | |
 | `llm_usage_events` | INSERT; SELECT on every column but `id` (no update or delete) | nothing | SELECT, DELETE (report and purge) |
 | `operator_audit_events` | | | |
 

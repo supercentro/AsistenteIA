@@ -3832,6 +3832,7 @@ Presentá las decisiones de diseño, criterios de aceptación y riesgos residual
 - **TD-104 (abierta):** la validación no comprueba que la respuesta sea correcta; las instrucciones parafraseadas y otras órdenes indirectas pueden llegar a un borrador; se descartan algunas opciones legítimas y preguntas sobre URL.
 - **TD-105 (abierta):** dos pruebas de navegador intermitentes.
 - **Estado:** la función sigue apagada, sin desplegar y sin vista para estudiantes; la migración `0017` no se aplicó a ninguna base persistente.
+- **Actualización 2026-12-14:** lo anterior describe el estado al cerrar la sección 23. Después, con autorización y backup previo, la migración `0017` y sus permisos se aplicaron a la base local del propietario; las funciones siguen apagadas.
 
 ## 24. Cierre de pendientes y práctica de preguntas para estudiantes (`student-practice-questions`)
 
@@ -3942,3 +3943,4 @@ Entregá los resultados, evidencias, riesgos y recomendación GO/NO-GO para prep
 - **TD-104 (abierta):** la calidad de las preguntas sigue en NO-GO y falta la calificación humana; con la función encendida, una pregunta errónea publicada llegaría al estudiante.
 - **Sugerencias:** los umbrales (3 respuestas y la mitad mal) no tienen validación pedagógica.
 - **Estado:** la práctica para estudiantes queda apagada, sin desplegar y solo con datos ficticios.
+- **Actualización 2026-12-14:** después del merge se actualizó el entorno local del propietario con el código de `main` (`545fe7a`), con backup previo y la base en `0017`. La práctica sigue apagada y no hay despliegue fuera de ese equipo.
