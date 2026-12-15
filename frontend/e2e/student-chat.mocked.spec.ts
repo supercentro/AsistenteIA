@@ -122,6 +122,8 @@ test('a student asks, reads the sources, continues and deletes a conversation wi
   await box.fill('Y donde estan?')
   await page.getByRole('button', { name: 'Enviar' }).click()
   await expect.poll(() => asked.length).toBe(2)
+  // TD-107: the confirm control of the delete panel stays disabled while an answer is pending.
+  await expect(page.getByText('Respuesta de prueba.')).toHaveCount(2)
   expect(asked[1]).toEqual({
     subject_id: SUBJECT.id,
     conversation_id: 'c1',
