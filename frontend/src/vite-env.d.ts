@@ -12,6 +12,7 @@ interface ImportMetaEnv {
   readonly VITE_LLM_USAGE_DASHBOARD_ENABLED?: string
   /** Public build-time switch of the practice questions; only "true" turns it on. */
   readonly VITE_PRACTICE_QUESTIONS_ENABLED?: string
+  readonly VITE_STUDENT_PRACTICE_ENABLED?: string
 }
 
 interface ImportMeta {

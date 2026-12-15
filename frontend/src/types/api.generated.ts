@@ -1354,7 +1354,7 @@ export interface paths {
         /**
          * Questions of one document (owner teacher, disabled by default)
          * @description Drafts and published questions in creation order, with their sources. Switched off unless
-         *     `PRACTICE_QUESTIONS_ENABLED` is on. There is no student route.
+         *     `PRACTICE_QUESTIONS_ENABLED` is on. Students have their own routes, `/subjects/{subject_id}/practice`.
          */
         get: {
             parameters: {
@@ -1467,6 +1467,125 @@ export interface paths {
                 503: components["responses"]["ServiceUnavailable"];
             };
         };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/subjects/{subject_id}/practice": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                subject_id: components["parameters"]["SubjectId"];
+            };
+            cookie?: never;
+        };
+        /**
+         * List the documents with published questions (enrolled student)
+         * @description Switched off unless `PRACTICE_QUESTIONS_ENABLED` and `STUDENT_PRACTICE_ENABLED` are both on
+         *     (404). Only documents with at least one published question, by file name. Requires the
+         *     current privacy-policy consent. No model call.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    subject_id: components["parameters"]["SubjectId"];
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The documents */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["StudentPracticeDocumentList"];
+                    };
+                };
+                401: components["responses"]["Unauthorized"];
+                /** @description Error code `FORBIDDEN` (not a student) or `CONSENT_REQUIRED` */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                404: components["responses"]["NotFound"];
+                500: components["responses"]["InternalError"];
+                503: components["responses"]["ServiceUnavailable"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/subjects/{subject_id}/practice/{document_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                subject_id: components["parameters"]["SubjectId"];
+                document_id: string;
+            };
+            cookie?: never;
+        };
+        /**
+         * Read the published questions of one document (enrolled student)
+         * @description Published questions in creation order, each with its correct option: the answer is checked
+         *     in the browser and there is no route that receives it. Drafts are never included. Not
+         *     enrolled, another subject, unknown, or nothing published are the same 404. Same switches and
+         *     consent as the list.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    subject_id: components["parameters"]["SubjectId"];
+                    document_id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The questions */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["StudentPracticeQuestionList"];
+                    };
+                };
+                401: components["responses"]["Unauthorized"];
+                /** @description Error code `FORBIDDEN` (not a student) or `CONSENT_REQUIRED` */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                404: components["responses"]["NotFound"];
+                500: components["responses"]["InternalError"];
+                503: components["responses"]["ServiceUnavailable"];
+            };
+        };
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -2389,6 +2508,28 @@ export interface components {
             created_at: string;
             /** Format: date-time */
             updated_at: string;
+        };
+        StudentPracticeDocumentList: {
+            items: {
+                /** Format: uuid */
+                document_id: string;
+                filename: string;
+                question_count: number;
+            }[];
+        };
+        StudentPracticeQuestionList: {
+            filename: string;
+            items: components["schemas"]["StudentPracticeQuestion"][];
+        };
+        StudentPracticeQuestion: {
+            /** Format: uuid */
+            id: string;
+            text: string;
+            options: string[];
+            correct_option: number;
+            explanation: string;
+            topic: components["schemas"]["PracticeQuestionTopic"];
+            sources: components["schemas"]["PracticeSourceView"][];
         };
         PracticeTopicOption: {
             /** Format: uuid */

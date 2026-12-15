@@ -448,13 +448,22 @@ Rows appear only while `LLM_USAGE_METERING_ENABLED=true`; with it off the screen
 
 ## Practice questions
 
-Change `practice-question-bank`, **off by default**, for a teacher: questions generated from one ready document (or one of its topics), reviewed and published by the teacher. There is no student screen. **Fictitious data only**: with `LLM_BACKEND=gemini`, fragments of the material are sent to the provider. To try it in a disposable environment:
+Change `practice-question-bank`, **off by default**, for a teacher: questions generated from one ready document (or one of its topics), reviewed and published by the teacher. Students see them only with the second switch of the next section. **Fictitious data only**: with `LLM_BACKEND=gemini`, fragments of the material are sent to the provider. To try it in a disposable environment:
 
 1. Apply migration `0017` and its grants with `db-migrate` (check with `db-verify`). **The migration and grants are a precondition of deploying this code, with the capability on or off**: the usage record of every chat call writes the new `purpose` column.
 2. In `backend/.env`: `PRACTICE_QUESTIONS_ENABLED=true` (and `PRACTICE_GENERATION_RATE_LIMIT`, per teacher account, default `5/minute`).
 3. In `frontend/.env`: `VITE_PRACTICE_QUESTIONS_ENABLED=true`. Each ready document of a subject then has a link to its questions.
 
 The model, its timeout and attempts are those of the chat (`CHAT_LLM_*`). `LLM_BACKEND=fake` returns fixed questions, so a second generation on the same document reports them as duplicates and adds none. With Gemini the answer is asked for as JSON of a fixed shape (change `practice-question-output-hardening`, **not yet verified with the real model**); an answer that repeats the instructions is refused (`502`, and the log line `practice answer repeats the instructions`). The downgrade of `0017` deletes every question: on a database with data it needs the owner's authorisation.
+
+### Practice by students
+
+Change `student-practice-questions`, **off by default**: an enrolled student practises with the published questions of a subject (screens `/subjects/{id}/practice`). No model call, no migration and no new grant beyond `0017`. To try it in a **disposable environment with fictitious data**, with the previous steps done:
+
+1. In `backend/.env`: `STUDENT_PRACTICE_ENABLED=true` (it has no effect without `PRACTICE_QUESTIONS_ENABLED=true`).
+2. In `frontend/.env`: `VITE_STUDENT_PRACTICE_ENABLED=true` (and `VITE_PRACTICE_QUESTIONS_ENABLED=true`).
+
+The student needs the current privacy-policy consent (`403 CONSENT_REQUIRED` otherwise). Answers are checked in the browser: there is no route that receives them and nothing is stored. The correct option travels with each question, so it can be seen with the browser tools; this is practice without a grade. **Do not switch it on for real students:** the quality of the questions is still NO-GO (TD-104). To roll back, switch both student settings off.
 
 ## Document ingestion: worker, model and limits
 

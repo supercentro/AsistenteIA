@@ -7,6 +7,7 @@ import { LoadingState } from '../components/LoadingState'
 import { useSession } from '../hooks/useSession'
 import { useSubjects } from '../hooks/useSubjects'
 import { ApiError, messageFor } from '../lib/apiError'
+import { studentPracticeEnabled } from '../lib/features'
 import { strings } from '../lib/strings.es'
 
 /**
@@ -69,6 +70,16 @@ export default function SubjectsPage() {
                 </Link>
               </p>
             )}
+            {!isTeacher && studentPracticeEnabled() ? (
+              <p className="mt-2">
+                <Link
+                  className="break-words text-sm underline [overflow-wrap:anywhere]"
+                  to={`/subjects/${subject.id}/practice`}
+                >
+                  {strings.studentPractice.link(subject.name)}
+                </Link>
+              </p>
+            ) : null}
           </li>
         ))}
       </ul>

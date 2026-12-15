@@ -68,6 +68,8 @@ ROUTES: dict[tuple[str, str], frozenset[UserRole]] = {
     ("DELETE", SUBJECT + "/practice-questions/{question_id}"): TEACHER,
     ("POST", SUBJECT + "/practice-questions/{question_id}/publish"): TEACHER,
     ("POST", SUBJECT + "/practice-questions/{question_id}/unpublish"): TEACHER,
+    ("GET", SUBJECT + "/practice"): STUDENT,
+    ("GET", SUBJECT + "/practice/{document_id}"): STUDENT,
     ("GET", SUBJECT + "/preferences"): STUDENT,
     ("PUT", SUBJECT + "/preferences"): STUDENT,
     ("DELETE", SUBJECT + "/preferences"): STUDENT,
@@ -85,6 +87,7 @@ SWITCHES = (
     "student_preferences_enabled",
     "llm_usage_dashboard_enabled",
     "practice_questions_enabled",
+    "student_practice_enabled",
 )
 
 

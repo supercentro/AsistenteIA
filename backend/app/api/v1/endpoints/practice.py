@@ -1,8 +1,9 @@
 """Practice questions of a subject, for its owning teacher.
 
 Change `practice-question-bank`. Switched off unless `PRACTICE_QUESTIONS_ENABLED` is on. A student
-and an anonymous caller are refused before the setting is looked at. There is no student route. A
-malformed identifier is the same `404` as an unknown one.
+and an anonymous caller are refused before the setting is looked at. No route here is open to a
+student (theirs are in `student_practice.py`). A malformed identifier is the same `404` as an
+unknown one.
 """
 
 import logging

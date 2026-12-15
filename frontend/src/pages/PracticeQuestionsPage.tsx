@@ -10,6 +10,7 @@ import { useFocusOnMount } from '../hooks/useFocusOnMount'
 import { usePracticeActions, usePracticeBank } from '../hooks/usePractice'
 import { useSession } from '../hooks/useSession'
 import { ApiError, messageFor } from '../lib/apiError'
+import { studentPracticeEnabled } from '../lib/features'
 import { strings } from '../lib/strings.es'
 import type { PracticeQuestionList } from '../types/api'
 import ForbiddenPage from './ForbiddenPage'
@@ -110,7 +111,7 @@ function Bank({ userId, subjectId, documentId, bank, reload }: BankProps) {
         ) : null}
       </header>
       <p className="rounded-md border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
-        {text.notice}
+        {studentPracticeEnabled() ? text.noticeStudents : text.notice}
       </p>
       <form onSubmit={submit} className="flex flex-wrap items-end gap-3">
         <label className="flex flex-col gap-1 text-sm font-medium">

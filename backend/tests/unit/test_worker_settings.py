@@ -71,6 +71,7 @@ API_ONLY = {
     "student_preferences_enabled",
     "practice_questions_enabled",
     "practice_generation_rate_limit",
+    "student_practice_enabled",
 }
 
 

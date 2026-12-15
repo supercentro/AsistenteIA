@@ -33,6 +33,15 @@ describe('PracticeQuestionsPage', () => {
     expect(screen.queryByRole('button', { name: text.generate })).not.toBeInTheDocument()
   })
 
+  it('says that students see the published questions while their practice is on', async () => {
+    serveBank()
+    vi.stubEnv('VITE_STUDENT_PRACTICE_ENABLED', 'true')
+    open()
+
+    expect(await screen.findByText(text.noticeStudents)).toBeVisible()
+    expect(screen.queryByText(text.notice)).not.toBeInTheDocument()
+  })
+
   it('warns about the data and generates drafts with the chosen count and topic', async () => {
     const state = serveBank({
       topics: [{ id: 'topic-1', title: 'Claves', start_page: 1, end_page: 4 }],

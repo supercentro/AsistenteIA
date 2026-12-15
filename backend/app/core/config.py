@@ -187,6 +187,9 @@ class Settings(WorkerSettings):
     # by the teacher. Off by default; fictitious data only.
     practice_questions_enabled: bool = False
     practice_generation_rate_limit: str = "5/minute"
+    # Change `student-practice-questions`: enrolled students practise with published questions.
+    # Takes effect only together with `practice_questions_enabled`. Off by default.
+    student_practice_enabled: bool = False
 
     @field_validator("cors_origins", mode="before")
     @classmethod

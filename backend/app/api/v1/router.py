@@ -12,6 +12,7 @@ from app.api.v1.endpoints import (
     practice,
     preferences,
     signals,
+    student_practice,
     subjects,
     topics,
     users,
@@ -29,6 +30,7 @@ api_router.include_router(topics.router)
 api_router.include_router(signals.router)
 api_router.include_router(preferences.router)
 api_router.include_router(practice.router)
+api_router.include_router(student_practice.router)
 api_router.include_router(chat.router)
 api_router.include_router(conversations.router)
 api_router.include_router(llm_usage.router)

@@ -129,3 +129,30 @@ class PracticeGenerationResponse(BaseModel):
     items: list[PracticeQuestionView]
     discarded: int
     duplicates: int
+
+
+class StudentPracticeDocument(BaseModel):
+    document_id: uuid.UUID
+    filename: str
+    question_count: int
+
+
+class StudentPracticeDocumentList(BaseModel):
+    items: list[StudentPracticeDocument]
+
+
+class StudentPracticeQuestion(BaseModel):
+    """What practising needs, and nothing of the teacher's review (state, revision, dates)."""
+
+    id: uuid.UUID
+    text: str
+    options: list[str]
+    correct_option: int
+    explanation: str
+    topic: PracticeQuestionTopic | None
+    sources: list[PracticeSourceView]
+
+
+class StudentPracticeQuestionList(BaseModel):
+    filename: str
+    items: list[StudentPracticeQuestion]
