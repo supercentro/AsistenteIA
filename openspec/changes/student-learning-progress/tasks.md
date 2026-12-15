@@ -10,32 +10,32 @@
 
 ## 2. Backend (no migration: D1; `alembic check` must still report no drift)
 
-- [ ] 2.1 Failing tests of the pure module: cumulative-after-each-attempt (repeated and corrected question, one question once), last point equals the cumulative figure of `practice-assessment`, neutral difference only with at least 3 attempts, coverage rules (edited, unpublished, deleted question, no published question), whole percentage rounding, empty series
-- [ ] 2.2 Failing tests of the routes: the four switches and `404`, roles (`403`, `403`, `401`), enrolment, another student's attempts excluded, foreign and malformed identifiers with the same `404`, withdrawn consent still reads, pagination limits and `422` on out-of-range values, nothing created or changed by a read, question edited or deleted afterwards leaves the series unchanged, no figure or text in captured logs, a constant number of statements for 1 and 50 attempts
-- [ ] 2.3 Setting `LEARNING_PROGRESS_ENABLED` traced to every list of settings, `.env.example` files, compose, CI and the gate scripts; dependency that requires all four switches
-- [ ] 2.4 Pure module, reading methods of the attempt repository (scoped by student in the query), service, schemas with fixed fields (no free text, no level or recommendation field), routes; routes registered as role-bound and least-privilege scenarios of the privilege gate; no new grant
-- [ ] 2.5 D7 approved: policy version `2026-12-v2` in backend settings and the frontend constant, with the tests that fail on drift
-- [ ] 2.6 Worst-case measurement of D9 (50 attempts of 100 answers, many documents and subjects) with a proof that the seed is what was measured; record the result, and stop and report if it is not acceptable
-- [ ] 2.7 Mutation checks: remove the student filter, the enrolment check, the revision rule of the coverage and the minimum of 3 attempts in turn and show a test fails each time
+- [x] 2.1 Failing tests of the pure module: cumulative-after-each-attempt (repeated and corrected question, one question once), last point equals the cumulative figure of `practice-assessment`, neutral difference only with at least 3 attempts, coverage rules (edited, unpublished, deleted question, no published question), whole percentage rounding, empty series
+- [x] 2.2 Failing tests of the routes: the four switches and `404`, roles (`403`, `403`, `401`), enrolment, another student's attempts excluded, foreign and malformed identifiers with the same `404`, withdrawn consent still reads, pagination limits and `422` on out-of-range values, nothing created or changed by a read, question edited or deleted afterwards leaves the series unchanged, no figure or text in captured logs, a constant number of statements for 1 and 50 attempts
+- [x] 2.3 Setting `LEARNING_PROGRESS_ENABLED` traced to every list of settings, `.env.example` files, compose, CI and the gate scripts; dependency that requires all four switches
+- [x] 2.4 Pure module, reading methods of the attempt repository (scoped by student in the query), service, schemas with fixed fields (no free text, no level or recommendation field), routes; routes registered as role-bound and least-privilege scenarios of the privilege gate; no new grant
+- [x] 2.5 D7 approved: policy version `2026-12-v2` in backend settings and the frontend constant, with the tests that fail on drift
+- [x] 2.6 Worst-case measurement of D9 (50 attempts of 100 answers, many documents and subjects) with a proof that the seed is what was measured; record the result, and stop and report if it is not acceptable
+- [x] 2.7 Mutation checks: remove the student filter, the enrolment check, the revision rule of the coverage and the minimum of 3 attempts in turn and show a test fails each time
 
 ## 3. Frontend
 
-- [ ] 3.1 Failing component tests: evolution chart and equivalent table, session and cumulative labelled apart, notice of too few attempts, neutral difference with positive, zero and negative values, coverage "n of m" and the empty cases, overview list and empty state, error without stale figures, frontend switch off leaves no entry, route or request
-- [ ] 3.2 Service, hooks, chart and table components, strings in `strings.es.ts`, entry points from the saved-practice page and the account area; inline SVG with no new dependency (a library needs its own approval); the `dataviz` skill applied, colour never the only carrier
+- [x] 3.1 Failing component tests: evolution chart and equivalent table, session and cumulative labelled apart, notice of too few attempts, neutral difference with positive, zero and negative values, coverage "n of m" and the empty cases, overview list and empty state, error without stale figures, frontend switch off leaves no entry, route or request
+- [x] 3.2 Service, hooks, chart and table components, strings in `strings.es.ts`, entry points from the saved-practice page and the account area; inline SVG with no new dependency (a library needs its own approval); the `dataviz` skill applied, colour never the only carrier
 - [ ] 3.3 D7 approved: the new privacy wording and the re-acceptance flow
-- [ ] 3.4 Committed Playwright test of the evolution, coverage and overview at 320 px with no accessibility violation, using the existing mocked-suite conventions (and a request guard that fails on any unexpected call)
+- [x] 3.4 Committed Playwright test of the evolution, coverage and overview at 320 px with no accessibility violation, using the existing mocked-suite conventions (and a request guard that fails on any unexpected call)
 
 ## 4. Review and update existing tests (MANDATORY)
 
-- [ ] 4.1 Update the tests that assume the list of routes, settings, switches, the policy version, the privilege scenarios and the requests allowed in the practice pages
+- [x] 4.1 Update the tests that assume the list of routes, settings, switches, the policy version, the privilege scenarios and the requests allowed in the practice pages
 
 ## 5. Run unit and integration tests and verify database state (MANDATORY - AGENT MUST EXECUTE)
 
-- [ ] 5.1 Disposable database: baseline, targeted and full suites, state after (no row created by the new routes), report `reports/YYYY-MM-DD-step-5-unit-test-and-db-verification.md`
+- [x] 5.1 Disposable database: baseline, targeted and full suites, state after (no row created by the new routes), report `reports/YYYY-MM-DD-step-5-unit-test-and-db-verification.md`
 
 ## 6. Manual endpoint testing with curl (MANDATORY - AGENT MUST EXECUTE)
 
-- [ ] 6.1 Disposable stack with the fake model: both routes with their negative cases (switches, roles, enrolment, foreign and malformed identifiers, pagination), data removed afterwards, report in `reports/`
+- [x] 6.1 Disposable stack with the fake model: both routes with their negative cases (switches, roles, enrolment, foreign and malformed identifiers, pagination), data removed afterwards, report in `reports/`
 
 ## 7. E2E verification (MANDATORY - AGENT MUST EXECUTE)
 
@@ -43,14 +43,14 @@
 
 ## 8. Documentation (MANDATORY)
 
-- [ ] 8.1 `docs/api-spec.yml` and generated types, `docs/development_guide.md` (switch and measurements), `docs/technical-debt.md` (limits of the figures: unvalidated thresholds, doubtful question quality, dependence on stored attempts; TD-104 and TD-106 stay open), standards text of D10; `docs/data-model.md` unchanged and said so
-- [ ] 8.2 `docs/lessons-learned.md` if the review or the measurements show a lesson; `prompts.md` only with the owner's approval
+- [x] 8.1 `docs/api-spec.yml` and generated types, `docs/development_guide.md` (switch and measurements), `docs/technical-debt.md` (limits of the figures: unvalidated thresholds, doubtful question quality, dependence on stored attempts; TD-104 and TD-106 stay open), standards text of D10; `docs/data-model.md` unchanged and said so
+- [x] 8.2 `docs/lessons-learned.md` if the review or the measurements show a lesson; `prompts.md` only with the owner's approval
 
 ## 9. Final verification
 
-- [ ] 9.1 All MUST gates of `docs/base-standards.md` section 9 after the last change (ruff check without cache, ruff format, mypy strict, unit, integration, privilege gate, `alembic check`, frontend tests, lint, build, Playwright)
-- [ ] 9.2 Independent adversarial review by a separate subagent (personal data and authorization): findings, fixes and verdict recorded in `reports/`; no open blocker or major
-- [ ] 9.3 Traceability before archive: status codes, limits and fields agree across `docs/api-spec.yml`, this spec, the tests and the code
+- [x] 9.1 All MUST gates of `docs/base-standards.md` section 9 after the last change (ruff check without cache, ruff format, mypy strict, unit, integration, privilege gate, `alembic check`, frontend tests, lint, build, Playwright)
+- [x] 9.2 Independent adversarial review by a separate subagent (personal data and authorization): findings, fixes and verdict recorded in `reports/`; no open blocker or major
+- [x] 9.3 Traceability before archive: status codes, limits and fields agree across `docs/api-spec.yml`, this spec, the tests and the code
 
 ## Workflow follow-up
 

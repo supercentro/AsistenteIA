@@ -1,0 +1,27 @@
+
+Wrote src/types/api.generated.ts
+      [33mdata-testid[39m=[32m"location"[39m
+      [33mhidden[39m=[32m""[39m
+    [36m>[39m
+      [0m/subjects[0m
+    [36m</span>[39m
+  [36m</div>[39m
+[36m</body>[39m
+[90m [2m❯[22m waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:[2m163:27[22m[39m
+[90m [2m❯[22m node_modules/@testing-library/dom/dist/query-helpers.js:[2m86:33[22m[39m
+[36m [2m❯[22m src/pages/LearningProgress.test.tsx:[2m242:25[22m[39m
+    [90m240|[39m     open('/subjects')
+    [90m241|[39m
+    [90m242|[39m     expect(await screen.findByRole('link', { name: text.link })).toHav…
+    [90m   |[39m                         [31m^[39m
+    [90m243|[39m       'href',
+    [90m244|[39m       OVERVIEW_PAGE,
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/16]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m16 failed[39m[22m[2m | [22m[1m[32m8 passed[39m[22m[90m (24)[39m
+[2m   Start at [22m 21:48:07
+[2m   Duration [22m 50.23s[2m (tests 97%, import 1%, environment 1%, transform 1%)[22m
+
