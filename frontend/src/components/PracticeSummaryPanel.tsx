@@ -5,7 +5,7 @@ import { PracticeSourceList } from './PracticeSourceList'
 
 const text = strings.studentPractice.summary
 
-/** Figures and review suggestions of this visit; nothing here is stored or sent. */
+/** Figures and review suggestions of this visit, computed in the browser. */
 export const PracticeSummaryPanel = forwardRef<
   HTMLHeadingElement,
   { summary: PracticeSummary & { percent: number } }

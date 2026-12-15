@@ -53,7 +53,7 @@ def scene(client: TestClient, clean_db: str, make_user: MakeUser) -> Scene:
         clean_db, document, uuid.UUID(subject), embedding=vector, content=CONTENT, page_number=1
     )
     token = login_token(client, student.email)
-    client.post(CONSENT, json={"consent_version": "2026-10-v1"}, headers=bearer(token))
+    client.post(CONSENT, json={"consent_version": "2026-12-v1"}, headers=bearer(token))
     return Scene(clean_db, student, subject, token)
 
 

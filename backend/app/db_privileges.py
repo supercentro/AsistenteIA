@@ -126,6 +126,30 @@ KNOWN_COLUMNS: Final[dict[str, frozenset[str]]] = {
         }
     ),
     "practice_question_sources": frozenset({"question_id", "chunk_id", "page_number"}),
+    "practice_attempts": frozenset(
+        {
+            "id",
+            "student_id",
+            "subject_id",
+            "document_id",
+            "attempt_key",
+            "policy_version",
+            "created_at",
+        }
+    ),
+    "practice_attempt_answers": frozenset(
+        {
+            "attempt_id",
+            "position",
+            "question_id",
+            "question_revision",
+            "selected_option",
+            "is_correct",
+            "topic_title",
+            "topic_start_page",
+            "topic_end_page",
+        }
+    ),
     "llm_usage_events": frozenset(
         {
             "id",
@@ -320,6 +344,19 @@ MATRIX: Final[dict[str, dict[str, TableGrant]]] = {
             select=_all("practice_question_sources"),
             insert=_all("practice_question_sources"),
         ),
+        # Change `practice-assessment`: no role updates a saved attempt.
+        "practice_attempts": TableGrant(
+            # `policy_version` is written as evidence and never read by the application.
+            select=_all("practice_attempts") - _cols("policy_version"),
+            insert=_cols(
+                "student_id", "subject_id", "document_id", "attempt_key", "policy_version"
+            ),
+            delete=True,
+        ),
+        "practice_attempt_answers": TableGrant(
+            select=_all("practice_attempt_answers"),
+            insert=_all("practice_attempt_answers"),
+        ),
         # Change `llm-usage-metering` (M6): the application writes one row per model call. Change
         # `llm-usage-dashboard` (B4): it also reads the figures, without `id`, to serve aggregates
         # to an `admin`. It cannot update or delete; purging belongs to the command-line role.
@@ -372,6 +409,8 @@ MATRIX: Final[dict[str, dict[str, TableGrant]]] = {
         "student_subject_preferences": TableGrant(),
         "practice_questions": TableGrant(),
         "practice_question_sources": TableGrant(),
+        "practice_attempts": TableGrant(),
+        "practice_attempt_answers": TableGrant(),
         "llm_usage_events": TableGrant(),
         "operator_audit_events": TableGrant(),
     },
@@ -405,6 +444,8 @@ MATRIX: Final[dict[str, dict[str, TableGrant]]] = {
         "student_subject_preferences": TableGrant(),
         "practice_questions": TableGrant(),
         "practice_question_sources": TableGrant(),
+        "practice_attempts": TableGrant(),
+        "practice_attempt_answers": TableGrant(),
         "llm_usage_events": TableGrant(select=_all("llm_usage_events"), delete=True),
         "operator_audit_events": TableGrant(),
     },

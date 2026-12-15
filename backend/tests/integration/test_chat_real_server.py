@@ -17,7 +17,7 @@ from tests.server_support import Reply, Server, login, request, running_server
 from tests.sql_support import insert_chunk, insert_document, run
 
 CONTENT = "algebra equations formulas"
-CONSENT = {"consent_version": "2026-10-v1"}
+CONSENT = {"consent_version": "2026-12-v1"}
 
 
 @pytest.fixture(scope="module")

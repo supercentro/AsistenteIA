@@ -12,6 +12,7 @@ const question = (id: string, text: string) => ({
   id,
   text,
   options: ['Sin dependencias transitivas', 'Sin filas', 'Sin claves', 'Sin columnas'],
+  revision: 1,
   correct_option: 0,
   explanation: 'Los atributos no clave dependen solo de la clave.',
   topic: { title: 'Normalización', start_page: 2, end_page: 4 },
@@ -26,6 +27,10 @@ test('a student practises on a narrow screen and nothing is sent', async ({ page
     [`GET ${BASE}`]: () => ({
       status: 200,
       body: { items: [{ document_id: DOCUMENT, filename: 'apunte.pdf', question_count: 3 }] },
+    }),
+    [`GET /subjects/${SUBJECT.id}/practice-history`]: () => ({
+      status: 200,
+      body: { items: [], total: 0 },
     }),
     [`GET ${BASE}/${DOCUMENT}`]: () => ({
       status: 200,
@@ -74,7 +79,10 @@ test('a student practises on a narrow screen and nothing is sent', async ({ page
   await expect(summary.getByText('Aciertos: 33 %')).toBeVisible()
   await expect(summary.getByText('Conviene reforzarlo según esta práctica.')).toBeVisible()
   await expect(summary.getByText(/dependencias \(2\)/)).toBeVisible()
-  expect(sent).toHaveLength(before)
+  // Only the count of kept attempts is read, to warn before the limit; nothing is written.
+  expect(sent.slice(before)).toEqual([
+    expect.stringMatching(/^GET .*\/practice-history\?.*document_id=/),
+  ])
 
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
   expect(await stored()).toBe(storedBefore)

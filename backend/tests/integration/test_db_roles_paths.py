@@ -118,7 +118,7 @@ def test_the_upload_the_subject_and_the_consent_paths_work_under_the_application
 
         user = UserRepository(session).get_by_email("s@example.com")
         assert user is not None
-        user.consent_version = "2026-10-v1"
+        user.consent_version = "2026-12-v1"
         user.consent_accepted_at = datetime.now(UTC)
         session.commit()  # UPDATE users SET consent_* WHERE id; persisted, read back below
 
@@ -126,7 +126,7 @@ def test_the_upload_the_subject_and_the_consent_paths_work_under_the_application
         consent = conn.execute(
             f"SELECT consent_version FROM users WHERE id = '{STUDENT}'"
         ).fetchone()
-    assert consent == ("2026-10-v1",)
+    assert consent == ("2026-12-v1",)
 
 
 def test_deleting_a_document_and_a_subject_cascades_without_delete_on_the_children(
@@ -182,7 +182,7 @@ UNGRANTED = [
     (
         "app",
         "INSERT INTO users (name, email, password_hash, consent_version) "
-        "VALUES ('c', 'c@example.com', 'h', '2026-10-v1')",
+        "VALUES ('c', 'c@example.com', 'h', '2026-12-v1')",
     ),
     (
         "app",
@@ -197,12 +197,12 @@ UNGRANTED = [
     (
         "app",
         "INSERT INTO users (name, email, password_hash, consent_withdrawn_version) "
-        "VALUES ('c', 'c5@example.com', 'h', '2026-10-v1')",
+        "VALUES ('c', 'c5@example.com', 'h', '2026-12-v1')",
     ),
     (
         "cli",
         "INSERT INTO users (name, email, password_hash, role, consent_version) "
-        "VALUES ('c', 'c3@example.com', 'h', 'teacher', '2026-10-v1')",
+        "VALUES ('c', 'c3@example.com', 'h', 'teacher', '2026-12-v1')",
     ),
     (
         "app",

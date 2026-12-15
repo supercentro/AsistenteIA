@@ -9,6 +9,7 @@ import { RequireRole } from './components/RequireRole'
 import { RoleHome } from './components/RoleHome'
 import {
   llmUsageDashboardEnabled,
+  practiceHistoryEnabled,
   practiceQuestionsEnabled,
   studentPracticeEnabled,
   teacherActivityEnabled,
@@ -32,6 +33,7 @@ const TeacherSignalsPage = lazy(() => import('./pages/TeacherSignalsPage'))
 const TeacherRecommendationsPage = lazy(() => import('./pages/TeacherRecommendationsPage'))
 const PracticeQuestionsPage = lazy(() => import('./pages/PracticeQuestionsPage'))
 const StudentPracticePage = lazy(() => import('./pages/StudentPracticePage'))
+const PracticeHistoryPage = lazy(() => import('./pages/PracticeHistoryPage'))
 const ChatPage = lazy(() => import('./pages/ChatPage'))
 const AccountPage = lazy(() => import('./pages/AccountPage'))
 const AdminHomePage = lazy(() => import('./pages/AdminHomePage'))
@@ -105,6 +107,18 @@ export default function App() {
               </Route>
               <Route element={<RequireRole roles={['student']} />}>
                 <Route path="/subjects/:subjectId/chat" element={<ChatPage />} />
+                {practiceHistoryEnabled() ? (
+                  <>
+                    <Route
+                      path="/subjects/:subjectId/practice-history"
+                      element={<PracticeHistoryPage />}
+                    />
+                    <Route
+                      path="/subjects/:subjectId/practice-history/:attemptId"
+                      element={<PracticeHistoryPage />}
+                    />
+                  </>
+                ) : null}
                 {studentPracticeEnabled() ? (
                   <>
                     <Route path="/subjects/:subjectId/practice" element={<StudentPracticePage />} />

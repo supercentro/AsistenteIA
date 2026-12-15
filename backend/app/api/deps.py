@@ -23,6 +23,7 @@ from app.rag.embedder import Embedder
 from app.repositories.activity_repository import ActivityRepository
 from app.repositories.enrollment_repository import EnrollmentRepository
 from app.repositories.llm_usage_repository import LLMUsageRepository
+from app.repositories.practice_attempt_repository import PracticeAttemptRepository
 from app.repositories.preference_repository import PreferenceRepository
 from app.repositories.signal_repository import SignalRepository
 from app.repositories.subject_repository import SubjectRepository
@@ -34,6 +35,7 @@ from app.services.auth_service import AuthService
 from app.services.consent_service import ConsentService, has_current_consent
 from app.services.enrollment_service import EnrollmentService
 from app.services.llm_usage_dashboard import UsageDashboardService
+from app.services.practice_assessment_service import PracticeAssessmentService
 from app.services.preference_service import PreferenceService
 from app.services.signal_service import LearningSignalService
 from app.services.subject_service import SubjectService
@@ -293,6 +295,47 @@ def require_student_practice(
     if not has_current_consent(student, settings):
         raise ConsentRequiredError()
     return student
+
+
+def require_practice_history(
+    student: Annotated[User, Depends(require_student)], settings: AppSettings
+) -> User:
+    """A student of an installation with the three practice switches on. Reading what was saved
+    needs no consent, as with conversations; deleting uses `require_student` only."""
+    if not (
+        settings.practice_questions_enabled
+        and settings.student_practice_enabled
+        and settings.practice_history_enabled
+    ):
+        raise NotFoundError("Resource not found")
+    return student
+
+
+def require_practice_history_save(
+    student: Annotated[User, Depends(require_practice_history)], settings: AppSettings
+) -> User:
+    """Saving also needs the consent of the current policy (checked again under lock)."""
+    if not has_current_consent(student, settings):
+        raise ConsentRequiredError()
+    return student
+
+
+def enforce_practice_save_rate_limit(
+    request: Request, student: Annotated[User, Depends(require_practice_history_save)]
+) -> None:
+    """Per authenticated student, never per address."""
+    limiter: RateLimiter = request.app.state.practice_save_rate_limiter
+    limiter.check(str(student.id))
+
+
+def get_practice_assessment_service(
+    db: DbSession,
+    settings: AppSettings,
+    users: Annotated[UserRepository, Depends(get_user_repository)],
+) -> PracticeAssessmentService:
+    return PracticeAssessmentService(
+        PracticeAttemptRepository(db), EnrollmentRepository(db), users, settings
+    )
 
 
 def get_preference_service(

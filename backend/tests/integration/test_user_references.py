@@ -20,6 +20,10 @@ DECLARED: dict[tuple[str, str], tuple[str, str]] = {
         "CASCADE",
         "the student's explanation preferences are personal data (change student-learning-profile)",
     ),
+    ("practice_attempts", "student_id"): (
+        "CASCADE",
+        "the student's saved practice is personal data (change practice-assessment)",
+    ),
 }
 RULES = {"CASCADE": "c", "RESTRICT": "r"}
 

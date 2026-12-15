@@ -178,7 +178,7 @@ test('a student cannot open the subject page of a teacher', async ({ page }) => 
       {
         ...teacher,
         role: 'student',
-        consent_version: '2026-10-v1',
+        consent_version: '2026-12-v1',
         consent_accepted_at: '2026-11-17T10:00:00Z',
       },
       [],

@@ -25,7 +25,7 @@ from tests.sql_support import insert_chunk, insert_document
 CHAT = "/api/v1/chat"
 CONVERSATIONS = "/api/v1/conversations"
 CONSENT = "/api/v1/users/me/consent"
-CONSENT_VERSION = "2026-10-v1"
+CONSENT_VERSION = "2026-12-v1"
 API_KEY = "AIza-test-key-for-unit-tests-only"
 CHUNK_SECRET = "zebra-quartz-secret-chunk-text"
 SQL_SECRET = "sql-param-sentinel-7781"

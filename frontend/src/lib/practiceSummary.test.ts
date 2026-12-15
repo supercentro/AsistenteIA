@@ -11,6 +11,7 @@ function question(
 ): StudentPracticeQuestion {
   return {
     id,
+    revision: 1,
     text: `Pregunta ${id}`,
     options: ['a', 'b', 'c', 'd'],
     correct_option: 0,

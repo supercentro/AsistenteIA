@@ -24,7 +24,7 @@ from tests.integration.helpers import (
 )
 from tests.sql_support import count, run, scalar
 
-CURRENT = "2026-10-v1"
+CURRENT = "2026-12-v1"
 CONSENT = "/api/v1/users/me/consent"
 ALL = "/api/v1/users/me/preferences"
 

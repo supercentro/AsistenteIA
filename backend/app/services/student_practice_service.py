@@ -74,6 +74,7 @@ def _view(
         )
     return StudentPracticeQuestion(
         id=question.id,
+        revision=question.revision,
         text=question.text,
         options=list(question.options),
         correct_option=question.correct_option,

@@ -70,6 +70,13 @@ ROUTES: dict[tuple[str, str], frozenset[UserRole]] = {
     ("POST", SUBJECT + "/practice-questions/{question_id}/unpublish"): TEACHER,
     ("GET", SUBJECT + "/practice"): STUDENT,
     ("GET", SUBJECT + "/practice/{document_id}"): STUDENT,
+    ("POST", SUBJECT + "/practice/{document_id}/attempts"): STUDENT,
+    ("GET", SUBJECT + "/practice-history"): STUDENT,
+    ("GET", SUBJECT + "/practice-history/{attempt_id}"): STUDENT,
+    ("GET", SUBJECT + "/practice-progress"): STUDENT,
+    ("DELETE", SUBJECT + "/practice-history/{attempt_id}"): STUDENT,
+    ("DELETE", SUBJECT + "/practice-history"): STUDENT,
+    ("DELETE", "/users/me/practice-history"): STUDENT,
     ("GET", SUBJECT + "/preferences"): STUDENT,
     ("PUT", SUBJECT + "/preferences"): STUDENT,
     ("DELETE", SUBJECT + "/preferences"): STUDENT,
@@ -88,6 +95,7 @@ SWITCHES = (
     "llm_usage_dashboard_enabled",
     "practice_questions_enabled",
     "student_practice_enabled",
+    "practice_history_enabled",
 )
 
 
@@ -105,6 +113,7 @@ def call(client: TestClient, method: str, path: str, token: str | None, subject:
         student_id=uuid.uuid4(),
         conversation_id=uuid.uuid4(),
         question_id=uuid.uuid4(),
+        attempt_id=uuid.uuid4(),
     )
     headers = bearer(token) if token else {}
     body: dict[str, Any] | None = {} if method in {"POST", "PUT"} else None
@@ -198,7 +207,7 @@ def test_an_administrator_manages_only_its_own_account(
     assert me.status_code == 200
     assert me.json()["role"] == "admin" and me.json()["email"] == admin.email
     accepted = client.post(
-        f"{API}/users/me/consent", headers=bearer(token), json={"consent_version": "2026-10-v1"}
+        f"{API}/users/me/consent", headers=bearer(token), json={"consent_version": "2026-12-v1"}
     )
     assert accepted.status_code == 200
     assert client.delete(f"{API}/users/me/consent", headers=bearer(token)).status_code == 200

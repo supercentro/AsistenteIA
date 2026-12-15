@@ -2,18 +2,17 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { Button } from '../components/Button'
 import { EmptyState } from '../components/EmptyState'
-import { ErrorState } from '../components/ErrorState'
-import { LoadingState } from '../components/LoadingState'
 import { PracticeSourceList } from '../components/PracticeSourceList'
 import { PracticeSummaryPanel } from '../components/PracticeSummaryPanel'
+import { PracticeUnread } from '../components/PracticeUnread'
+import { SavePracticePanel } from '../components/SavePracticePanel'
 import { useFocusOnMount } from '../hooks/useFocusOnMount'
 import { useSession } from '../hooks/useSession'
 import { usePracticeDocuments, usePracticeQuestions } from '../hooks/useStudentPractice'
-import { ApiError, messageFor } from '../lib/apiError'
+import { practiceHistoryEnabled } from '../lib/features'
 import { summarizePractice } from '../lib/practiceSummary'
 import { strings } from '../lib/strings.es'
 import type { StudentPracticeQuestion } from '../types/api'
-import ForbiddenPage from './ForbiddenPage'
 
 const text = strings.studentPractice
 
@@ -34,42 +33,6 @@ export default function StudentPracticePage() {
   )
 }
 
-function Unavailable({ body }: { body: string }) {
-  const heading = useFocusOnMount<HTMLHeadingElement>()
-  return (
-    <section className="flex flex-col items-start gap-3">
-      <h1 ref={heading} tabIndex={-1} className="text-2xl font-bold">
-        {text.unavailable.title}
-      </h1>
-      <p className="text-slate-600">{body}</p>
-      <Link className="text-sm text-slate-900 underline" to="/subjects">
-        {text.backToSubjects}
-      </Link>
-    </section>
-  )
-}
-
-interface UnreadProps {
-  error: Error | null
-  /** What a 404 means on this screen. */
-  missing: string
-  retry: () => void
-}
-
-/** What a read that did not bring data shows. */
-function Unread({ error, missing, retry }: UnreadProps) {
-  const failure = error instanceof ApiError ? error : null
-  // A 401 ends the session and a missing consent re-opens its screen: the router leaves the page.
-  if (!error || failure?.status === 401 || failure?.code === 'CONSENT_REQUIRED') {
-    return <LoadingState label={text.loading} />
-  }
-  if (failure?.status === 403) return <ForbiddenPage />
-  if (failure?.status === 404) return <Unavailable body={missing} />
-  return (
-    <ErrorState message={failure ? messageFor(failure) : strings.errors.unknown} onRetry={retry} />
-  )
-}
-
 function Heading({ title }: { title: string }) {
   const heading = useFocusOnMount<HTMLHeadingElement>()
   return (
@@ -77,7 +40,9 @@ function Heading({ title }: { title: string }) {
       <h1 ref={heading} tabIndex={-1} className="break-words text-2xl font-bold">
         {title}
       </h1>
-      <p className="text-sm text-slate-600">{text.notice}</p>
+      <p className="text-sm text-slate-600">
+        {practiceHistoryEnabled() ? text.noticeSaving : text.notice}
+      </p>
     </>
   )
 }
@@ -91,7 +56,7 @@ function Documents({ userId, subjectId }: Ids) {
   const query = usePracticeDocuments(userId, subjectId)
   if (!query.data) {
     return (
-      <Unread
+      <PracticeUnread
         error={query.error}
         missing={text.unavailable.subject}
         retry={() => void query.refetch()}
@@ -129,7 +94,7 @@ function Run({ userId, subjectId, documentId }: Ids & { documentId: string }) {
   const query = usePracticeQuestions(userId, subjectId, documentId)
   if (!query.data) {
     return (
-      <Unread
+      <PracticeUnread
         error={query.error}
         missing={text.unavailable.body}
         retry={() => void query.refetch()}
@@ -139,7 +104,12 @@ function Run({ userId, subjectId, documentId }: Ids & { documentId: string }) {
   return (
     <div className="flex flex-col gap-4">
       <Heading title={text.runTitle(query.data.filename)} />
-      <Practice questions={query.data.items} />
+      <Practice
+        questions={query.data.items}
+        userId={userId}
+        subjectId={subjectId}
+        documentId={documentId}
+      />
       <Link className="text-sm underline" to={`/subjects/${subjectId}/practice`}>
         {text.back}
       </Link>
@@ -147,8 +117,13 @@ function Run({ userId, subjectId, documentId }: Ids & { documentId: string }) {
   )
 }
 
-/** The answers live here and nowhere else: leaving the page forgets them. */
-function Practice({ questions }: { questions: StudentPracticeQuestion[] }) {
+/** The answers live here: leaving the page forgets them unless the student saved the practice. */
+function Practice({
+  questions,
+  userId,
+  subjectId,
+  documentId,
+}: Ids & { documentId: string; questions: StudentPracticeQuestion[] }) {
   const [position, setPosition] = useState(0)
   const [answers, setAnswers] = useState<ReadonlyMap<string, number>>(new Map())
   const [chosen, setChosen] = useState<number | null>(null)
@@ -157,6 +132,10 @@ function Practice({ questions }: { questions: StudentPracticeQuestion[] }) {
   const result = useRef<HTMLHeadingElement>(null)
   // Grows with every move to another question, so that the focus follows it.
   const [step, setStep] = useState(0)
+  // A saved practice does not change any more; starting again is a new one.
+  const [saved, setSaved] = useState(false)
+  const [saving, setSaving] = useState(false)
+  const [run, setRun] = useState(0)
 
   const question = questions[position]
   const checked = question !== undefined && answers.has(question.id)
@@ -187,6 +166,8 @@ function Practice({ questions }: { questions: StudentPracticeQuestion[] }) {
   const restart = () => {
     go(0)
     setAnswers(new Map())
+    setSaved(false)
+    setRun((value) => value + 1)
   }
   const right = checked && answers.get(question.id) === question.correct_option
 
@@ -197,7 +178,7 @@ function Practice({ questions }: { questions: StudentPracticeQuestion[] }) {
           {text.heading(position + 1, questions.length)}
         </h2>
         <form onSubmit={submit} className="flex flex-col gap-3">
-          <fieldset disabled={checked} className="flex min-w-0 flex-col gap-2">
+          <fieldset disabled={checked || saved || saving} className="flex min-w-0 flex-col gap-2">
             <legend className="mb-2 break-words [overflow-wrap:anywhere]">{question.text}</legend>
             {question.options.map((option, index) => (
               <label key={`${question.id}-${index}`} className="flex items-start gap-2">
@@ -212,8 +193,8 @@ function Practice({ questions }: { questions: StudentPracticeQuestion[] }) {
               </label>
             ))}
           </fieldset>
-          {checked ? null : (
-            <Button type="submit" className="self-start" disabled={chosen === null}>
+          {checked || saved ? null : (
+            <Button type="submit" className="self-start" disabled={chosen === null || saving}>
               {text.check}
             </Button>
           )}
@@ -232,20 +213,36 @@ function Practice({ questions }: { questions: StudentPracticeQuestion[] }) {
             </p>
             <h3 className="font-semibold">{text.sources}</h3>
             <PracticeSourceList sources={question.sources} />
-            <Button
-              ref={forward}
-              variant="secondary"
-              className="self-start"
-              onClick={last ? restart : () => go(position + 1)}
-            >
-              {last ? text.restart : text.next}
-            </Button>
+            {saved ? null : (
+              <Button
+                ref={forward}
+                variant="secondary"
+                className="self-start"
+                disabled={saving}
+                onClick={last ? restart : () => go(position + 1)}
+              >
+                {last ? text.restart : text.next}
+              </Button>
+            )}
           </>
         ) : null}
       </section>
       {summary.percent === null ? null : (
         <PracticeSummaryPanel ref={result} summary={{ ...summary, percent: summary.percent }} />
       )}
+      {practiceHistoryEnabled() && summary.percent !== null ? (
+        <SavePracticePanel
+          key={run}
+          userId={userId}
+          subjectId={subjectId}
+          documentId={documentId}
+          questions={questions}
+          answers={answers}
+          onSaving={setSaving}
+          onSaved={() => setSaved(true)}
+          onRestart={restart}
+        />
+      ) : null}
     </>
   )
 }
