@@ -96,6 +96,18 @@ OpenSpec (`openspec/`) owns changes: proposal, specs, design, tasks and their li
 7. **Archive**: `/opsx:archive` (`/opsx:sync` first if specs must be merged without archiving).
 8. **Record**: with user approval, add significant AI usage (tools, models, key prompts, human adjustments) to `prompts.md`.
 
+### Worktree lifecycle
+
+Git worktrees isolate parallel work, but each one is a full copy that nobody reviews, so they are managed explicitly.
+
+- **What may exist**: the main folder (always on `main`, no unpublished work), one deployment worktree if a local stack mounts code from it, and one worktree per active change. Reuse the same worktree for the implementation, the archive and the documentation closure of a change instead of opening one per pull request.
+- **Name**: `AsistenteIA-<short-change-name>-wt`, a sibling of the main folder; the branch follows §7.1 step 4.
+- **Never remove** a worktree that a container, scheduled task, script or running process references (check bind mounts, compose files and task configurations first), that has uncommitted or untracked work, or that holds commits that exist on no remote.
+- **Remove it when its last pull request is merged**, as part of the Definition of Done (§9.9), only if all of these hold: its `HEAD` is the head of a merged pull request and the branch is still on the remote at that commit; `git status --porcelain -uall` is empty; every file it holds, ignored ones included, is in a verified backup or is regenerable. Use `git worktree remove <path>` without `--force`; if it refuses, find out why instead of forcing it.
+- **Evidence** (measurements, test material, raw results) is committed under the change in `openspec/` or moved to a named folder outside the worktree before removal. It is never left only inside a worktree that will be deleted.
+- **Paused research** that cannot be merged yet is protected with `git worktree lock --reason "<why>"` and listed with its reason in `docs/technical-debt.md` or the change's `tasks.md`.
+- **Review**: run `git worktree list` and compare it with the open pull requests at the start of each change and at least weekly; report stale worktrees to the user instead of deleting them silently. Branches are not deleted by this policy.
+
 ## 8. Product Scope (approved MVP)
 
 In scope: subject and material management by teachers; RAG queries by students with verifiable sources; conversation history; deletion of conversations and personal data; authentication and role-based authorization.
