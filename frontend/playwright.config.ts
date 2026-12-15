@@ -28,6 +28,7 @@ export default defineConfig({
       VITE_LLM_USAGE_DASHBOARD_ENABLED: 'true',
       // Only for this test server: the practice questions of a teacher.
       VITE_PRACTICE_QUESTIONS_ENABLED: 'true',
+      VITE_STUDENT_PRACTICE_ENABLED: 'true',
     },
   },
 })

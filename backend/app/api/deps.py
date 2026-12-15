@@ -9,7 +9,12 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.core.config import Settings
-from app.core.errors import ForbiddenError, NotFoundError, UnauthorizedError
+from app.core.errors import (
+    ConsentRequiredError,
+    ForbiddenError,
+    NotFoundError,
+    UnauthorizedError,
+)
 from app.core.llm_prices import parse_prices
 from app.core.rate_limit import RateLimiter
 from app.core.security import TOKEN_ERROR_MESSAGE, PasswordService, decode_access_claims
@@ -26,7 +31,7 @@ from app.repositories.user_repository import UserRepository
 from app.services.account_service import AccountService
 from app.services.activity_service import ActivityService
 from app.services.auth_service import AuthService
-from app.services.consent_service import ConsentService
+from app.services.consent_service import ConsentService, has_current_consent
 from app.services.enrollment_service import EnrollmentService
 from app.services.llm_usage_dashboard import UsageDashboardService
 from app.services.preference_service import PreferenceService
@@ -273,6 +278,21 @@ def require_practice_questions(
     if not settings.practice_questions_enabled:
         raise NotFoundError("Resource not found")
     return teacher
+
+
+def require_student_practice(
+    student: Annotated[User, Depends(require_student)], settings: AppSettings
+) -> User:
+    """A consented student of an installation with both practice switches on.
+
+    Order: authentication and role, then the switches (`404`), then the current consent
+    (`403 CONSENT_REQUIRED`), so an installation that has this off says nothing about the account.
+    """
+    if not (settings.practice_questions_enabled and settings.student_practice_enabled):
+        raise NotFoundError("Resource not found")
+    if not has_current_consent(student, settings):
+        raise ConsentRequiredError()
+    return student
 
 
 def get_preference_service(

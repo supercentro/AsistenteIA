@@ -58,3 +58,11 @@ export function studentPreferencesEnabled(): boolean {
 export function practiceQuestionsEnabled(): boolean {
   return import.meta.env.VITE_PRACTICE_QUESTIONS_ENABLED === 'true'
 }
+
+/**
+ * Switch of the practice of students (change `student-practice-questions`). It needs the practice
+ * questions too, like the backend, which decides. Only `true` turns it on.
+ */
+export function studentPracticeEnabled(): boolean {
+  return practiceQuestionsEnabled() && import.meta.env.VITE_STUDENT_PRACTICE_ENABLED === 'true'
+}

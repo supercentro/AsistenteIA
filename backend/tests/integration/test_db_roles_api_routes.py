@@ -186,6 +186,14 @@ SCENARIOS = {
         "POST",
         f"{API}/subjects/{{subject_id}}/practice-questions/{{question_id}}/unpublish",
     ): "test_practice_questions_are_written_and_deleted_under_the_app_role",
+    (
+        "GET",
+        f"{API}/subjects/{{subject_id}}/practice",
+    ): "test_published_practice_is_read_under_the_app_role",
+    (
+        "GET",
+        f"{API}/subjects/{{subject_id}}/practice/{{document_id}}",
+    ): "test_published_practice_is_read_under_the_app_role",
     ("GET", f"{API}/admin/llm-usage"): "test_the_usage_figures_are_read_under_the_app_role",
 }
 
@@ -845,6 +853,44 @@ def test_the_usage_figures_are_read_under_the_app_role(cluster: Cluster, own_dat
     assert response.status_code == 200, response.text
     assert response.json()["totals"]["calls"] == 1
     assert one(cluster, own_database, "SELECT count(*) FROM llm_usage_events") == 1
+
+
+def test_published_practice_is_read_under_the_app_role(cluster: Cluster, own_database: str) -> None:
+    """Change `student-practice-questions`: the two reads of a student under the real grants."""
+    admin = cluster.admin(own_database)
+    switches = {"practice_questions_enabled": True, "student_practice_enabled": True}
+    student = insert_user(admin, "practice.student@example.com", UserRole.STUDENT)
+    with api(cluster, own_database, **switches) as client:
+        _, _, subject = teacher_and_subject(cluster, own_database, client)
+        insert_enrollment(admin, subject, student.id)
+        document = insert_document_row(admin, uuid.UUID(subject), "notes.md", "ready")
+        insert_chunk_row(admin, document, uuid.UUID(subject))
+        run(
+            admin,
+            "INSERT INTO practice_questions (subject_id, document_id, state, text, options, "
+            "correct_option, explanation, revision) "
+            "VALUES (:s, :d, 'published', 'Q?', '{a,b,c,d}', 0, 'Because.', 1)",
+            s=uuid.UUID(subject),
+            d=document,
+        )
+        run(
+            admin,
+            "INSERT INTO practice_question_sources (question_id, chunk_id, page_number) "
+            "SELECT q.id, c.id, c.page_number FROM practice_questions q "
+            "JOIN document_chunks c ON c.document_id = q.document_id",
+        )
+        headers = bearer(login_token(client, student.email, DEFAULT_PASSWORD))
+        accepted = client.post(
+            f"{API}/users/me/consent", json={"consent_version": CURRENT}, headers=headers
+        )
+        assert accepted.status_code == 200, accepted.text
+
+        listed = client.get(f"{API}/subjects/{subject}/practice", headers=headers)
+        assert listed.status_code == 200, listed.text
+        assert listed.json()["items"][0]["question_count"] == 1
+        read = client.get(f"{API}/subjects/{subject}/practice/{document}", headers=headers)
+        assert read.status_code == 200, read.text
+        assert read.json()["items"][0]["sources"][0]["snippet"]
 
 
 def test_practice_questions_are_written_and_deleted_under_the_app_role(

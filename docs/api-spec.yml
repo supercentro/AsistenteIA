@@ -768,7 +768,7 @@ paths:
       summary: Questions of one document (owner teacher, disabled by default)
       description: |
         Drafts and published questions in creation order, with their sources. Switched off unless
-        `PRACTICE_QUESTIONS_ENABLED` is on. There is no student route.
+        `PRACTICE_QUESTIONS_ENABLED` is on. Students have their own routes, `/subjects/{subject_id}/practice`.
       responses:
         '200':
           description: The questions
@@ -821,6 +821,57 @@ paths:
         '502':
           description: Error code `LLM_UNAVAILABLE`, `LLM_BLOCKED` or `LLM_INVALID_OUTPUT`; nothing is stored
           content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+        '500': { $ref: '#/components/responses/InternalError' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
+  /subjects/{subject_id}/practice:
+    parameters:
+      - $ref: '#/components/parameters/SubjectId'
+    get:
+      tags: [Practice]
+      summary: List the documents with published questions (enrolled student)
+      description: |
+        Switched off unless `PRACTICE_QUESTIONS_ENABLED` and `STUDENT_PRACTICE_ENABLED` are both on
+        (404). Only documents with at least one published question, by file name. Requires the
+        current privacy-policy consent. No model call.
+      responses:
+        '200':
+          description: The documents
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StudentPracticeDocumentList' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403':
+          description: Error code `FORBIDDEN` (not a student) or `CONSENT_REQUIRED`
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '500': { $ref: '#/components/responses/InternalError' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
+  /subjects/{subject_id}/practice/{document_id}:
+    parameters:
+      - $ref: '#/components/parameters/SubjectId'
+      - name: document_id
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    get:
+      tags: [Practice]
+      summary: Read the published questions of one document (enrolled student)
+      description: |
+        Published questions in creation order, each with its correct option: the answer is checked
+        in the browser and there is no route that receives it. Drafts are never included. Not
+        enrolled, another subject, unknown, or nothing published are the same 404. Same switches and
+        consent as the list.
+      responses:
+        '200':
+          description: The questions
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StudentPracticeQuestionList' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403':
+          description: Error code `FORBIDDEN` (not a student) or `CONSENT_REQUIRED`
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+        '404': { $ref: '#/components/responses/NotFound' }
         '500': { $ref: '#/components/responses/InternalError' }
         '503': { $ref: '#/components/responses/ServiceUnavailable' }
   /subjects/{subject_id}/practice-questions/{question_id}:
@@ -1428,6 +1479,40 @@ components:
           items: { $ref: '#/components/schemas/PracticeSourceView' }
         created_at: { type: string, format: date-time }
         updated_at: { type: string, format: date-time }
+    StudentPracticeDocumentList:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items:
+            type: object
+            required: [document_id, filename, question_count]
+            properties:
+              document_id: { type: string, format: uuid }
+              filename: { type: string }
+              question_count: { type: integer }
+    StudentPracticeQuestionList:
+      type: object
+      required: [filename, items]
+      properties:
+        filename: { type: string }
+        items:
+          type: array
+          items: { $ref: '#/components/schemas/StudentPracticeQuestion' }
+    StudentPracticeQuestion:
+      type: object
+      required: [id, text, options, correct_option, explanation, topic, sources]
+      properties:
+        id: { type: string, format: uuid }
+        text: { type: string }
+        options: { type: array, items: { type: string } }
+        correct_option: { type: integer }
+        explanation: { type: string }
+        topic: { $ref: '#/components/schemas/PracticeQuestionTopic' }
+        sources:
+          type: array
+          items: { $ref: '#/components/schemas/PracticeSourceView' }
     PracticeTopicOption:
       type: object
       required: [id, title, start_page, end_page]
