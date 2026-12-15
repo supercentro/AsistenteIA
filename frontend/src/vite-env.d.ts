@@ -14,6 +14,7 @@ interface ImportMetaEnv {
   readonly VITE_PRACTICE_QUESTIONS_ENABLED?: string
   readonly VITE_STUDENT_PRACTICE_ENABLED?: string
   readonly VITE_PRACTICE_HISTORY_ENABLED?: string
+  readonly VITE_LEARNING_PROGRESS_ENABLED?: string
 }
 
 interface ImportMeta {

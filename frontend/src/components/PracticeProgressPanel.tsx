@@ -1,14 +1,26 @@
 import { useId } from 'react'
+import { Link } from 'react-router-dom'
+import { learningProgressEnabled } from '../lib/features'
 import { strings } from '../lib/strings.es'
 import type { ProgressResponse } from '../types/api'
 
 const text = strings.practiceHistory.cumulative
 
 /** Figures over every stored attempt, kept apart from the result of each one. */
-export function PracticeProgressPanel({ progress }: { progress: ProgressResponse }) {
+export function PracticeProgressPanel({
+  progress,
+  subjectId,
+}: {
+  progress: ProgressResponse
+  subjectId: string
+}) {
   const heading = useId()
   const { correct, answered, percent } = progress.subject
   if (percent === null) return null
+  // One entry per document that has figures; only with the progress views switched on.
+  const documents = learningProgressEnabled()
+    ? [...new Map(progress.topics.map((topic) => [topic.document_id, topic.filename])).entries()]
+    : []
   return (
     <section
       aria-labelledby={heading}
@@ -42,6 +54,15 @@ export function PracticeProgressPanel({ progress }: { progress: ProgressResponse
       {progress.topics.some((topic) => topic.few) ? (
         <p className="text-sm text-slate-600">{text.fewAnswers}</p>
       ) : null}
+      {documents.map(([documentId, filename]) => (
+        <Link
+          key={documentId}
+          className="self-start break-words text-sm underline [overflow-wrap:anywhere]"
+          to={`/subjects/${subjectId}/practice-evolution/${documentId}`}
+        >
+          {strings.learningProgress.evolutionLink(filename)}
+        </Link>
+      ))}
     </section>
   )
 }

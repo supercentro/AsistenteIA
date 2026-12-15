@@ -1957,6 +1957,129 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/subjects/{subject_id}/practice-evolution/{document_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                subject_id: components["parameters"]["SubjectId"];
+                document_id: string;
+            };
+            cookie?: never;
+        };
+        /**
+         * Evolution and coverage of the caller's saved practice of one document
+         * @description Needs the four switches (`PRACTICE_QUESTIONS_ENABLED`, `STUDENT_PRACTICE_ENABLED`,
+         *     `PRACTICE_HISTORY_ENABLED` and `LEARNING_PROGRESS_ENABLED`; `404` otherwise) and enrolment in
+         *     the subject. Consent is not required. Derived on reading; nothing is stored.
+         *     One point per saved attempt in time order, with its own (session) result and the cumulative
+         *     result after it (each distinct question counts once, with its latest answer so far).
+         *     `change_points` is the difference between the latest and the first cumulative percentage
+         *     and is `null` with fewer than 3 attempts. `coverage.answered` counts the published
+         *     questions answered at their current revision. An unknown or foreign document is the same
+         *     `404`.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    subject_id: components["parameters"]["SubjectId"];
+                    document_id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The series of the document */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["EvolutionResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorized"];
+                /** @description Error code `FORBIDDEN` (not a student) */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                404: components["responses"]["NotFound"];
+                500: components["responses"]["InternalError"];
+                503: components["responses"]["ServiceUnavailable"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/users/me/practice-overview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Subjects where the caller has saved practice, most recently practised first
+         * @description Needs the four switches (`404` otherwise). Lists only subjects where the student is still
+         *     enrolled; the figures are the cumulative ones of `practice-progress`. Consent is not
+         *     required. Derived on reading; nothing is stored.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    limit?: number;
+                    offset?: number;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description A page of subjects */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["OverviewResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorized"];
+                /** @description Error code `FORBIDDEN` (not a student) */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                404: components["responses"]["NotFound"];
+                500: components["responses"]["InternalError"];
+                503: components["responses"]["ServiceUnavailable"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/users/me/practice-history": {
         parameters: {
             query?: never;
@@ -3027,6 +3150,45 @@ export interface components {
             attempts: number;
             subject: components["schemas"]["CumulativeFigures"];
             topics: components["schemas"]["CumulativeTopic"][];
+        };
+        EvolutionPoint: {
+            /** Format: uuid */
+            attempt_id: string;
+            /** Format: date-time */
+            created_at: string;
+            answered: number;
+            correct: number;
+            session_percent: number;
+            cumulative_answered: number;
+            cumulative_correct: number;
+            cumulative_percent: number;
+        };
+        Coverage: {
+            answered: number;
+            published: number;
+        };
+        EvolutionResponse: {
+            /** Format: uuid */
+            document_id: string;
+            filename: string;
+            points: components["schemas"]["EvolutionPoint"][];
+            change_points: number | null;
+            coverage: components["schemas"]["Coverage"];
+        };
+        OverviewItem: {
+            /** Format: uuid */
+            subject_id: string;
+            subject_name: string;
+            attempts: number;
+            /** Format: date-time */
+            last_practised_at: string;
+            answered: number;
+            correct: number;
+            percent: number;
+        };
+        OverviewResponse: {
+            items: components["schemas"]["OverviewItem"][];
+            total: number;
         };
         PracticeTopicOption: {
             /** Format: uuid */

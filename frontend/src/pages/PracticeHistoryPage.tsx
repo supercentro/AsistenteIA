@@ -102,7 +102,7 @@ function History({ userId, subjectId }: Ids) {
         <EmptyState message={text.empty} />
       ) : (
         <>
-          <PracticeProgressPanel progress={progress.data} />
+          <PracticeProgressPanel progress={progress.data} subjectId={subjectId} />
           <h2 className="text-lg font-semibold">{text.listTitle}</h2>
           <p className="text-sm text-slate-600">{text.compare.hint}</p>
           <ul aria-label={text.listLabel} className="flex flex-col gap-3">
