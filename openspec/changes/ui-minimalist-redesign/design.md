@@ -28,7 +28,7 @@ Alternative: keep raw utilities and agree on a convention. Rejected: nothing wou
 White on it is about 7.9:1 and it stays apart from the red, green and sky of alerts. Alternatives: teal `#0f766e` (5.5:1, close to the success green); keeping near-black `slate-900` (no accent, which the story asks for).
 
 ### Small set of components, no library
-- `Button`: add `danger` and `ghost`; keep `primary` as the default so existing callers do not change. `ConfirmPanel` confirm becomes `danger` (also on teacher and account screens).
+- `Button`: add `danger` and `ghost`; keep `primary` as the default so existing callers do not change. `ConfirmPanel` confirm becomes `danger` (also on teacher and account screens) except where nothing is deleted (enrolment removal, consent withdrawal), which pass `destructive={false}` and keep the primary button they had.
 - `FormField`, `TextAreaField`, `Alert`, `EmptyState`, `ErrorState`, `LoadingState`: same props, new tokens.
 - New: `Card`, `PageHeader` (back link, single `h1`, description), `AuthLayout` (app name and card for login, registration, MFA), and a shared text-link class.
 

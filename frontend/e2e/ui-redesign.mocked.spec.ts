@@ -211,3 +211,43 @@ test('narrowing the window does not hide the conversation that has the focus', a
   await expect(remove).toBeVisible()
   await expect(remove).toBeFocused()
 })
+
+test('a deletion that ends with the list collapsed leaves the focus on its heading', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 800 })
+  const row = (id: string, preview: string) => ({
+    id,
+    subject_id: SUBJECT.id,
+    created_at: WHEN,
+    last_message_preview: preview,
+  })
+  let rows = [row('c1', PREVIEW), row('c2', 'Otra pregunta')]
+  let answer = () => {}
+  const released = new Promise<void>((resolve) => {
+    answer = resolve
+  })
+  await mockApi(page, {
+    ...chatHandlers,
+    'GET /conversations': () => ({ status: 200, body: rows }),
+  })
+  // Registered last, so it wins: the test decides when the deletion is answered.
+  await page.route('**/conversations/c1', async (route) => {
+    if (route.request().method() !== 'DELETE') return route.fallback()
+    await released
+    rows = rows.slice(1)
+    await route.fulfill({ status: 204, headers: { 'access-control-allow-origin': '*' } })
+  })
+  await signIn(page)
+  await page.getByRole('link', { name: `Preguntar sobre ${LONG}` }).click()
+  const toggle = page.getByRole('button', { name: 'Mostrar u ocultar conversaciones' })
+  await toggle.click()
+  await page.getByRole('button', { name: `Eliminar la conversación «${PREVIEW}»` }).click()
+  await page.getByRole('button', { name: 'Eliminar conversación', exact: true }).click()
+  await toggle.click()
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false')
+
+  answer()
+
+  await expect(page.getByRole('heading', { name: 'Conversaciones' })).toBeFocused()
+})

@@ -52,3 +52,11 @@ Work in `frontend/` following `ai-specs/agents/frontend-developer.md` and `docs/
 - Open the pull request to `main` when the owner asks, and remove the worktree after it is merged (`docs/base-standards.md` section 7.1).
 - Ask before recording AI usage in `prompts.md`.
 - Archive the change with `/opsx:archive`.
+
+## 6. Findings of the second independent review (PR #127)
+
+- [x] 6.1 Failing tests first: enrolment removal and consent withdrawal confirmations are not destructive; a browser test that deletes a conversation on a narrow screen finds the focus on the list heading (checked by removing `flushSync`)
+- [x] 6.2 Add `destructive` to `ConfirmPanel` and pass `false` in the two confirmations that delete nothing
+- [x] 6.3 Correct the wording of TD-112 (teacher subject list is restyled)
+- [x] 6.4 Run all frontend gates and `openspec validate --strict` after the last change, record the review and the results in reports
+- [ ] 6.5 Commit, push to PR #127 and update its description; no merge and no archive

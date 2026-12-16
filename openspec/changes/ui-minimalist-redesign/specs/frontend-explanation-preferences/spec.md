@@ -22,5 +22,9 @@ Where the panel exists, it SHALL appear on the chat page as a collapsed control 
 - **THEN** no control and no panel exist
 
 #### Scenario: Not enrolled
-- **WHEN** reading or saving the preferences answers 404
-- **THEN** the panel says so when open, as before
+- **WHEN** saving the preferences answers 404
+- **THEN** the panel says that the student is not enrolled in the subject
+
+#### Scenario: Not available
+- **WHEN** reading the preferences answers 404
+- **THEN** the panel opens by itself and says that the function is not available

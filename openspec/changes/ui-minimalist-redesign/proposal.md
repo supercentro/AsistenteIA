@@ -13,7 +13,7 @@ The interface has no design system: colour classes are spread across components,
 
 ### Out of scope
 
-- Teacher and account views (KAN-4): they only inherit the new base components and tokens.
+- Teacher and account views (KAN-4): they only inherit the new base components and tokens. The exception is the teacher's subject list with its create form, which shares the page of the student's list and is restyled with it.
 - Student practice screens (practise, history, overview, evolution and the recommendations panel of open PR #126): owner decision of 2026-12-16; they inherit the base components only and have no redesign story yet.
 - Backend, endpoints, database, new features, dark mode, changes to legal texts, and new dependencies (icons, fonts, component libraries).
 

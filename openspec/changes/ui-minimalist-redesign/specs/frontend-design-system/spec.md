@@ -20,11 +20,15 @@ The redesigned screens SHALL take their colours, radii and control appearance fr
 - **THEN** its actions, messages and states work as before with the new appearance
 
 ### Requirement: One highlighted primary action
-Each view or form of the redesigned screens SHALL highlight at most one action as primary. Other actions SHALL look secondary, and the control that confirms an irreversible deletion SHALL look destructive.
+Each view or form of the redesigned screens SHALL highlight at most one action as primary. Other actions SHALL look secondary, and the control that confirms an irreversible deletion SHALL look destructive. A confirmation that deletes nothing, such as removing an enrolment or withdrawing the consent, SHALL NOT look destructive.
 
 #### Scenario: Chat with preferences open
 - **WHEN** a student opens the chat page and the preferences panel
 - **THEN** sending the question is the only primary action of the page
+
+#### Scenario: Confirmation that deletes nothing
+- **WHEN** a user opens the confirmation to remove an enrolment or to withdraw the consent
+- **THEN** the confirm control keeps the normal style it had before the redesign
 
 #### Scenario: Deletion confirmation
 - **WHEN** a student opens the confirmation to delete a conversation or the whole history

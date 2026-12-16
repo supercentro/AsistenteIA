@@ -82,6 +82,7 @@ export function EnrollmentsSection({
               </Alert>
             ) : null}
             <ConfirmPanel
+              destructive={false}
               id={item.id}
               triggerLabel={text.remove.action(item.student_email)}
               question={text.remove.question(item.student_email)}

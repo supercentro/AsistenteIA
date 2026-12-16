@@ -67,6 +67,7 @@ export function ConsentSection({ user }: { user: User }) {
         </p>
         {version !== null ? (
           <ConfirmPanel
+            destructive={false}
             id="consent"
             triggerLabel={text.action}
             question={text.question}

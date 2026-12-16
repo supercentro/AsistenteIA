@@ -43,6 +43,27 @@ describe('ConfirmPanel', () => {
     expect(screen.getByRole('button', { name: 'confirmar' })).toHaveClass('bg-danger')
     expect(screen.getByRole('button', { name: 'cancelar' })).toHaveClass('bg-surface')
   })
+
+  it('keeps the normal style on a confirmation that deletes nothing', async () => {
+    render(
+      <ConfirmPanel
+        id="b"
+        destructive={false}
+        triggerLabel="abrir"
+        question="pregunta"
+        body="cuerpo"
+        confirmLabel="confirmar"
+        workingLabel="trabajando"
+        cancelLabel="cancelar"
+        pending={false}
+        busy={false}
+        onConfirm={() => undefined}
+      />,
+    )
+    await userEvent.click(screen.getByRole('button', { name: 'abrir' }))
+
+    expect(screen.getByRole('button', { name: 'confirmar' })).toHaveClass('bg-accent')
+  })
 })
 
 describe('Card', () => {

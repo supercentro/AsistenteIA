@@ -29,3 +29,13 @@ Mutation: expansion after a removed conversation deleted
      × expands the list and focuses its heading when the conversation was already gone 314ms
 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
       Tests  1 failed | 14 passed (15)
+
+Second review (tasks 6.1), before the fix:
+     × keeps the normal style on a confirmation that deletes nothing 63ms
+     × does not style the withdrawal as destructive, since it deletes nothing 115ms
+     × says that nothing is deleted and that enrolling again restores the conversations 117ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  3 failed | 70 passed (73)
+Mutation: flushSync removed (browser test)
+    Error: expect(locator).toBeFocused() failed
+  1 failed

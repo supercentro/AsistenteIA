@@ -21,6 +21,8 @@ interface ConfirmPanelProps {
   onCancel?: () => void
   /** The action cannot be confirmed yet (for example, a required field is empty). */
   confirmDisabled?: boolean
+  /** `false` for an action that deletes nothing: the confirm control is not styled as destructive. */
+  destructive?: boolean
 }
 
 /**
@@ -42,6 +44,7 @@ export function ConfirmPanel({
   children,
   onCancel,
   confirmDisabled = false,
+  destructive = true,
 }: ConfirmPanelProps) {
   const [confirming, setConfirming] = useState(false)
   const panelRef = useRef<HTMLDivElement>(null)
@@ -94,7 +97,7 @@ export function ConfirmPanel({
       {children}
       <div className="flex flex-wrap gap-2">
         <Button
-          variant="danger"
+          variant={destructive ? 'danger' : 'primary'}
           pending={pending}
           disabled={busy || confirmDisabled}
           onClick={onConfirm}
