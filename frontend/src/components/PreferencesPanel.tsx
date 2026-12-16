@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { usePreferences } from '../hooks/usePreferences'
 import { useRemovePreferences } from '../hooks/useRemovePreferences'
 import { useSavePreferences } from '../hooks/useSavePreferences'
@@ -54,6 +54,15 @@ function PanelBody({ userId, subjectId }: { userId: string; subjectId: string })
   const heading = useRef<HTMLHeadingElement>(null)
   // Synchronous guard: a second activation before the next render must not send a second request.
   const inFlight = useRef(false)
+
+  // A message must not stay inside a collapsed panel: open it when there is something to report.
+  const details = useRef<HTMLDetailsElement>(null)
+  const readFailed = stored.isError && stored.data === undefined
+  useEffect(() => {
+    if ((outcome !== null || readFailed) && details.current) {
+      details.current.open = true
+    }
+  }, [outcome, readFailed])
 
   const readError = stored.error instanceof ApiError ? stored.error : null
   if (readError?.status === 401) {
@@ -155,7 +164,7 @@ function PanelBody({ userId, subjectId }: { userId: string; subjectId: string })
   } else {
     body = (
       <div className="flex flex-col gap-4">
-        <p className="text-sm text-slate-700">{text.intro}</p>
+        <p className="text-sm text-ink-muted">{text.intro}</p>
         <Group
           legend={text.lengthLegend}
           name={`length-${subjectId}`}
@@ -192,11 +201,12 @@ function PanelBody({ userId, subjectId }: { userId: string; subjectId: string })
         ) : null}
         {notEnrolled ? null : (
           <div className="flex flex-col gap-2">
-            <p id={noticeId} className="text-sm text-slate-700">
+            <p id={noticeId} className="text-sm text-ink-muted">
               {text.notice}
             </p>
             <div className="flex flex-wrap gap-2">
               <Button
+                variant="secondary"
                 pending={save.isPending}
                 disabled={busy}
                 aria-describedby={noticeId}
@@ -224,12 +234,21 @@ function PanelBody({ userId, subjectId }: { userId: string; subjectId: string })
   return (
     <section
       aria-labelledby={headingId}
-      className="flex flex-col gap-3 rounded-md border border-slate-300 p-4"
+      className="rounded-card border border-line bg-surface px-4"
     >
-      <h2 id={headingId} ref={heading} tabIndex={-1} className="text-lg font-semibold">
-        {text.heading}
-      </h2>
-      {body}
+      <details ref={details}>
+        <summary className="min-h-11 cursor-pointer rounded-control py-3 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-accent">
+          <h2
+            id={headingId}
+            ref={heading}
+            tabIndex={-1}
+            className="inline text-sm font-semibold focus:outline-hidden focus-visible:ring-2 focus-visible:ring-accent"
+          >
+            {text.heading}
+          </h2>
+        </summary>
+        <div className="flex flex-col gap-3 pb-4">{body}</div>
+      </details>
     </section>
   )
 }
@@ -254,16 +273,16 @@ function Group<T extends Length | Style>({
 }: GroupProps<T>) {
   return (
     <fieldset className="flex min-w-0 flex-col gap-1" disabled={disabled}>
-      <legend className="text-sm font-medium text-slate-800">{legend}</legend>
+      <legend className="text-sm font-medium">{legend}</legend>
       {[null, ...options].map((option) => (
         <label
           key={option ?? 'none'}
-          className="flex min-h-11 items-center gap-2 break-words text-sm text-slate-900"
+          className="flex min-h-11 items-center gap-2 break-words text-sm"
         >
           <input
             type="radio"
             name={name}
-            className="h-4 w-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
+            className="h-4 w-4 accent-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             checked={value === option}
             onChange={() => onChange(option)}
           />

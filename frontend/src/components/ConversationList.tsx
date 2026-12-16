@@ -1,5 +1,6 @@
 import type { UseQueryResult } from '@tanstack/react-query'
-import { useRef, useState } from 'react'
+import { useId, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { useDeleteConversation } from '../hooks/useDeleteConversation'
 import { ApiError, messageFor } from '../lib/apiError'
 import { strings } from '../lib/strings.es'
@@ -35,6 +36,21 @@ export function ConversationList({
   const removal = useDeleteConversation(userId, subjectId)
   const [goneNotice, setGoneNotice] = useState(false)
   const headingRef = useRef<HTMLHeadingElement>(null)
+  // Narrow screens only: the control that expands the list is hidden from the `md` width up.
+  const [expanded, setExpanded] = useState(false)
+  const toggleRef = useRef<HTMLButtonElement>(null)
+  const panelId = useId()
+  // Only a list of conversations collapses: loading, empty and failed states are always visible.
+  const collapsible = (conversations.data?.length ?? 0) > 0
+
+  /** Choosing collapses the list; its control takes the focus of the button that disappears. */
+  function choose(conversationId: string | null) {
+    if (expanded) {
+      setExpanded(false)
+      toggleRef.current?.focus()
+    }
+    onSelect(conversationId)
+  }
 
   function onRemove(conversationId: string) {
     if (removal.isPending) {
@@ -43,12 +59,15 @@ export function ConversationList({
     setGoneNotice(false)
     removal.mutate(conversationId, {
       onSuccess: (result) => {
+        // The outcome and the heading that takes the focus must be on screen.
+        flushSync(() => setExpanded(true))
         setGoneNotice(result === 'gone')
         if (selectedId === conversationId) {
           onSelect(null)
         }
         headingRef.current?.focus()
       },
+      onError: () => setExpanded(true),
     })
   }
 
@@ -73,14 +92,14 @@ export function ConversationList({
           return (
             <li
               key={item.id}
-              className="flex flex-col gap-2 rounded-md border border-slate-200 bg-white p-3"
+              className="flex flex-col gap-2 rounded-card border border-line bg-surface p-3"
             >
               <button
                 type="button"
                 aria-current={item.id === selectedId ? 'true' : undefined}
                 disabled={locked}
-                onClick={() => onSelect(item.id)}
-                className="min-h-11 break-words text-left text-sm underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 aria-[current=true]:font-semibold"
+                onClick={() => choose(item.id)}
+                className="min-h-11 break-words rounded-control px-2 text-left text-sm underline-offset-4 hover:underline focus:outline-hidden focus-visible:ring-2 focus-visible:ring-accent aria-[current=true]:bg-accent-soft aria-[current=true]:font-semibold"
               >
                 {preview}
               </button>
@@ -111,22 +130,39 @@ export function ConversationList({
   }
 
   return (
-    <section aria-labelledby="conversations-heading" className="flex flex-col gap-3">
-      <h2
-        id="conversations-heading"
-        ref={headingRef}
-        tabIndex={-1}
-        className="text-lg font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
-      >
-        {text.heading}
-      </h2>
-      <div>
-        <Button variant="secondary" disabled={locked} onClick={() => onSelect(null)}>
-          {text.new}
+    <section aria-labelledby="conversations-heading" className="flex min-w-0 flex-col gap-3">
+      {collapsible ? (
+        <Button
+          ref={toggleRef}
+          variant="secondary"
+          className="md:hidden"
+          aria-expanded={expanded}
+          aria-controls={panelId}
+          onClick={() => setExpanded((value) => !value)}
+        >
+          {text.toggle}
         </Button>
+      ) : null}
+      <div
+        id={panelId}
+        className={`${collapsible && !expanded ? 'hidden focus-within:flex' : 'flex'} flex-col gap-3 md:flex`}
+      >
+        <h2
+          id="conversations-heading"
+          ref={headingRef}
+          tabIndex={-1}
+          className="text-lg font-semibold focus:outline-hidden focus-visible:ring-2 focus-visible:ring-accent"
+        >
+          {text.heading}
+        </h2>
+        <div>
+          <Button variant="secondary" disabled={locked} onClick={() => choose(null)}>
+            {text.new}
+          </Button>
+        </div>
+        {goneNotice ? <Alert variant="info">{text.gone}</Alert> : null}
+        {content}
       </div>
-      {goneNotice ? <Alert variant="info">{text.gone}</Alert> : null}
-      {content}
     </section>
   )
 }

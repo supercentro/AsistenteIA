@@ -24,10 +24,10 @@ export function MessageBubble({
   const mine = author === 'user'
   return (
     <div
-      className={`flex flex-col gap-1 rounded-md p-3 ${mine ? 'bg-slate-100' : 'border border-slate-200 bg-white'}`}
+      className={`flex flex-col gap-1 rounded-card p-3 ${mine ? 'bg-accent-soft' : 'border border-line bg-surface'}`}
       aria-busy={pending}
     >
-      <p className="text-xs font-semibold text-slate-600">{mine ? text.you : text.assistant}</p>
+      <p className="text-xs font-semibold text-ink-muted">{mine ? text.you : text.assistant}</p>
       <p className="whitespace-pre-wrap break-words">{content}</p>
       {mine ? null : <SourcesBlock sources={sources} attribution={attribution} />}
     </div>

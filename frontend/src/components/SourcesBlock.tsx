@@ -25,24 +25,27 @@ export function SourcesBlock({ sources, attribution = null }: SourcesBlockProps)
   const list = (
     <ul className="flex flex-col gap-1">
       {sources.map((source, index) => (
-        <li key={`${source.rank}-${index}`} className="rounded border border-slate-200 p-2 text-sm">
+        <li
+          key={`${source.rank}-${index}`}
+          className="rounded-control border border-line px-3 py-2 text-sm"
+        >
           <p className="break-words font-medium">
             {cited ? (
-              <span className="font-semibold text-slate-700">{text.marker(source.rank)} </span>
+              <span className="font-semibold text-accent">{text.marker(source.rank)} </span>
             ) : null}
             <bdi>{source.filename}</bdi>
             {source.page_number !== null && source.page_number !== undefined ? (
-              <span className="font-normal text-slate-600">
+              <span className="font-normal text-ink-muted">
                 {' · '}
                 {text.page(source.page_number)}
               </span>
             ) : null}
           </p>
           <details>
-            <summary className="cursor-pointer text-xs text-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900">
+            <summary className="min-h-11 cursor-pointer py-3.5 text-xs text-ink-muted focus:outline-hidden focus-visible:ring-2 focus-visible:ring-accent">
               {text.snippet}
             </summary>
-            <p className="mt-1 whitespace-pre-wrap break-words text-slate-700">{source.snippet}</p>
+            <p className="whitespace-pre-wrap break-words text-ink-muted">{source.snippet}</p>
           </details>
         </li>
       ))}
@@ -52,7 +55,7 @@ export function SourcesBlock({ sources, attribution = null }: SourcesBlockProps)
     <div role="group" aria-labelledby={labelId} className="mt-2 flex flex-col gap-1">
       {cited ? (
         <>
-          <p id={labelId} className="text-xs font-semibold text-slate-700">
+          <p id={labelId} className="text-xs font-semibold text-ink-muted">
             {text.cited}
           </p>
           {list}
@@ -61,14 +64,14 @@ export function SourcesBlock({ sources, attribution = null }: SourcesBlockProps)
         <details>
           <summary
             id={labelId}
-            className="cursor-pointer text-xs font-semibold text-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
+            className="min-h-11 cursor-pointer py-3.5 text-xs font-semibold text-ink-muted focus:outline-hidden focus-visible:ring-2 focus-visible:ring-accent"
           >
             {text.retrieved}
           </summary>
           <div className="mt-1">{list}</div>
         </details>
       )}
-      <p className="text-xs text-slate-600">{text.note}</p>
+      <p className="text-xs text-ink-muted">{text.note}</p>
     </div>
   )
 }

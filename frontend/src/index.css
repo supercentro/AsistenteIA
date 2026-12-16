@@ -1,1 +1,41 @@
 @import 'tailwindcss';
+
+/*
+ * Design tokens (change ui-minimalist-redesign), named by role. Contrast of the pairs that are used
+ * together is checked by src/tests/designTokens.test.ts; see docs/frontend-standards.md.
+ */
+@theme {
+  --color-canvas: #f8fafc;
+  --color-surface: #ffffff;
+  --color-line: #e2e8f0;
+  --color-control-line: #64748b;
+  --color-ink: #0f172a;
+  --color-ink-muted: #475569;
+
+  --color-accent: #4338ca;
+  --color-accent-hover: #3730a3;
+  --color-accent-soft: #eef2ff;
+  --color-on-accent: #ffffff;
+
+  --color-danger: #b91c1c;
+  --color-danger-hover: #991b1b;
+  --color-danger-soft: #fef2f2;
+  --color-danger-ink: #7f1d1d;
+  --color-danger-line: #fca5a5;
+
+  --color-success-soft: #f0fdf4;
+  --color-success-ink: #14532d;
+  --color-success-line: #86efac;
+
+  --color-info-soft: #f0f9ff;
+  --color-info-ink: #0c4a6e;
+  --color-info-line: #7dd3fc;
+
+  --radius-control: 0.375rem;
+  --radius-card: 0.75rem;
+}
+
+body {
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+}

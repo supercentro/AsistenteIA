@@ -6,6 +6,7 @@ import { subjectSchema, type SubjectValues } from '../lib/schemas'
 import { strings } from '../lib/strings.es'
 import { Alert } from './Alert'
 import { Button } from './Button'
+import { Card } from './Card'
 import { FormField } from './FormField'
 import { TextAreaField } from './TextAreaField'
 
@@ -44,7 +45,7 @@ export function CreateSubjectForm({ userId }: CreateSubjectFormProps) {
   const showError = error !== null && !(error instanceof ApiError && error.status === 401)
 
   return (
-    <section aria-labelledby="create-subject-heading" className="flex flex-col gap-3">
+    <Card as="section" aria-labelledby="create-subject-heading" className="flex flex-col gap-3">
       <h2 id="create-subject-heading" className="text-lg font-semibold">
         {text.heading}
       </h2>
@@ -68,6 +69,6 @@ export function CreateSubjectForm({ userId }: CreateSubjectFormProps) {
           </Button>
         </div>
       </form>
-    </section>
+    </Card>
   )
 }

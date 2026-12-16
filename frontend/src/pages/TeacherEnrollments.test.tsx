@@ -364,6 +364,8 @@ describe('Removing an enrollment', () => {
     expect(panel).toHaveTextContent(/dejará de ver/)
     expect(panel).not.toHaveTextContent(/irreversible|no se puede deshacer/i)
     expect(calls).toBe(0)
+    // Nothing is deleted, so the confirmation is not styled as destructive.
+    expect(screen.getByRole('button', { name: text.remove.confirm })).not.toHaveClass('bg-danger')
   })
 
   it('deletes after confirming, removes the row and moves the focus to the section heading', async () => {

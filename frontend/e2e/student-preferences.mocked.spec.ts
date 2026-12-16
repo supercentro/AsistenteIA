@@ -93,6 +93,9 @@ test('a student chooses, saves with the notice and removes by keyboard at 320 px
 
   const panel = page.getByRole('region', { name: 'Cómo prefiere que le expliquen' })
   await expect(panel).toBeVisible()
+  // The panel arrives collapsed: open it with the keyboard.
+  await panel.locator('summary').focus()
+  await page.keyboard.press('Enter')
   const length = panel.getByRole('group', { name: 'Largo de la respuesta' })
   await expect(length.getByRole('radio', { name: 'Sin preferencia' })).toBeChecked()
   expect(state.writes).toEqual([])

@@ -6,6 +6,7 @@ import { ChatUnavailable } from '../components/ChatUnavailable'
 import { ConversationList } from '../components/ConversationList'
 import { ErrorState } from '../components/ErrorState'
 import { LoadingState } from '../components/LoadingState'
+import { PageHeader } from '../components/PageHeader'
 import { PreferencesPanel } from '../components/PreferencesPanel'
 import { QuestionBox } from '../components/QuestionBox'
 import { useAskQuestion } from '../hooks/useAskQuestion'
@@ -15,6 +16,7 @@ import { useSession } from '../hooks/useSession'
 import { useSubject } from '../hooks/useSubject'
 import { ApiError, messageFor } from '../lib/apiError'
 import { strings } from '../lib/strings.es'
+import { TEXT_LINK } from '../lib/styles'
 
 const text = strings.chat
 
@@ -68,22 +70,15 @@ function ChatContent({ subjectId }: { subjectId: string }) {
   const pendingQuestion = ask.isPending && ask.variables ? ask.variables.message : null
 
   return (
-    <div className="flex flex-col gap-6">
-      <Link className="text-sm text-slate-900 underline" to="/subjects">
-        {text.back}
-      </Link>
-      <h1 className="break-words text-2xl font-bold">{subject.data.name}</h1>
-      <p className="text-sm text-slate-700">{text.notice}</p>
-      <p>
-        <Link
-          className="text-sm text-slate-900 underline"
-          to="/privacy"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {text.policyLink}
-        </Link>
-      </p>
+    <div className="flex flex-col gap-4">
+      <PageHeader title={subject.data.name} back={{ to: '/subjects', label: text.back }}>
+        <p className="text-sm text-ink-muted">
+          {text.notice}{' '}
+          <Link className={TEXT_LINK} to="/privacy" target="_blank" rel="noopener noreferrer">
+            {text.policyLink}
+          </Link>
+        </p>
+      </PageHeader>
       <PreferencesPanel subjectId={subjectId} />
       <div className="grid grid-cols-1 gap-6 md:grid-cols-[18rem_1fr]">
         <ConversationList
@@ -99,7 +94,7 @@ function ChatContent({ subjectId }: { subjectId: string }) {
         />
         <div className="flex min-w-0 flex-col gap-4">
           {threadGone ? (
-            <p role="alert" className="text-slate-700">
+            <p role="alert" className="text-ink-muted">
               {text.conversations.messagesUnavailable}
             </p>
           ) : (

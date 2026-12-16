@@ -127,6 +127,15 @@ describe('Account page - the actions', () => {
     ).not.toBeInTheDocument()
   })
 
+  it('does not style the withdrawal as destructive, since it deletes nothing', async () => {
+    api(studentUser)
+    open(studentUser)
+    const actor = userEvent.setup()
+    await actor.click(await screen.findByRole('button', { name: text.action }))
+
+    expect(screen.getByRole('button', { name: text.confirm })).not.toHaveClass('bg-danger')
+  })
+
   it('makes no request when the confirmation is cancelled', async () => {
     const requests = api(studentUser)
     open(studentUser)

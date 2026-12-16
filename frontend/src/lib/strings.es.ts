@@ -543,6 +543,7 @@ export const strings = {
       loading: 'Cargando conversaciones…',
       empty: 'Todavía no hay conversaciones en esta asignatura.',
       listLabel: 'Conversaciones de la asignatura',
+      toggle: 'Mostrar u ocultar conversaciones',
       new: 'Nueva conversación',
       // Used when the API gives no preview of the conversation: the date tells them apart.
       untitled: (createdAt: string) =>

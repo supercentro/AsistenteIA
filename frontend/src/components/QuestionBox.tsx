@@ -108,7 +108,7 @@ export function QuestionBox({
     <form onSubmit={onSubmit} noValidate className="flex flex-col gap-2">
       {showError ? <Alert variant="error">{chatErrorMessage(error)}</Alert> : null}
       {ask.isPending ? (
-        <p role="status" className="text-sm text-slate-700">
+        <p role="status" className="text-sm text-ink-muted">
           {text.answering}
         </p>
       ) : null}
@@ -120,7 +120,7 @@ export function QuestionBox({
         {...register('message')}
       />
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="text-xs text-slate-600">{text.box.counter(length)}</span>
+        <span className="text-xs text-ink-muted">{text.box.counter(length)}</span>
         <Button type="submit" pending={ask.isPending}>
           {ask.isPending ? text.box.sending : text.box.send}
         </Button>

@@ -10,7 +10,7 @@ export function ErrorState({ message, onRetry }: ErrorStateProps) {
   return (
     <div
       role="alert"
-      className="flex flex-col items-start gap-3 rounded-md border border-red-300 bg-red-50 p-4 text-red-900"
+      className="flex flex-col items-start gap-3 rounded-card border border-danger-line bg-danger-soft p-4 text-danger-ink"
     >
       <p className="break-words">{message}</p>
       <Button variant="secondary" onClick={onRetry}>

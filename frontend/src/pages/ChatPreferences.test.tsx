@@ -26,12 +26,21 @@ afterEach(() => {
   vi.unstubAllEnvs()
 })
 
+/** The panel arrives collapsed (change ui-minimalist-redesign): open it as the student does. */
+async function expand(region: HTMLElement) {
+  // It opens by itself when it has a message to show: a second click would close it.
+  if (!region.querySelector('details')?.open) {
+    await userEvent.click(within(region).getByText(text.heading))
+  }
+}
+
 async function openPanel(initial: Partial<PreferencesState['stored']> = {}) {
   const chat = serveChat()
   const preferences = servePreferences(CHAT_SUBJECT.id, initial)
   const view = renderApp({ route: CHAT_PAGE, session: { user: studentUser } })
   const group = await screen.findByRole('region', { name: text.heading })
   await within(group).findByRole('button', { name: text.save })
+  await expand(group)
   return { chat, preferences, group, ...view }
 }
 
@@ -90,7 +99,9 @@ describe('The panel exists only where the capability is switched on', () => {
     server.use(http.get(PATH, () => errorResponse(404, 'NOT_FOUND')))
     renderApp({ route: CHAT_PAGE, session: { user: studentUser } })
 
-    expect(await screen.findByText(text.unavailable)).toBeVisible()
+    // Nobody opened the panel: it opens by itself to show the message.
+    const message = await screen.findByText(text.unavailable)
+    await waitFor(() => expect(message).toBeVisible())
     expect(screen.queryByRole('button', { name: text.save })).not.toBeInTheDocument()
     expect(screen.queryByText(/guardaron/i)).not.toBeInTheDocument()
   })
@@ -369,7 +380,9 @@ describe('Failures never claim success', () => {
     renderApp({ route: CHAT_PAGE, session: { user: studentUser } })
     const user = userEvent.setup()
 
-    expect(await screen.findByText(text.loadFailed)).toBeVisible()
+    // Nobody opened the panel: it opens by itself to show the message.
+    const message = await screen.findByText(text.loadFailed)
+    await waitFor(() => expect(message).toBeVisible())
     await user.click(screen.getByRole('button', { name: text.retry }))
 
     await waitFor(() => expect(radio(text.options.brief)).toBeChecked())

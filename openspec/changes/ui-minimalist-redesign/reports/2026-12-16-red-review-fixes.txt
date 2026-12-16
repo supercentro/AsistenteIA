@@ -1,0 +1,41 @@
+     × components/ConfirmPanel.tsx 5ms
+     × lib/styles.ts 3ms
+     × components/AppShell.tsx 1ms
+     × components/ConversationList.tsx 1ms
+     × components/PreferencesPanel.tsx 2ms
+     × components/SourcesBlock.tsx 1ms
+     × pages/ConsentPage.tsx 1ms
+     × shows the empty state of the list without a collapse control 64ms
+     × shows the failed state of the list without a collapse control 30ms
+     × expands the list when a deletion fails after it was collapsed 333ms
+     × opens the preferences panel when the read fails while collapsed 1047ms
+     × opens the preferences panel when a save ends while collapsed 1235ms
+⎯⎯⎯⎯⎯⎯ Failed Tests 12 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  12 failed | 81 passed (93)
+  x   4 [chromium] › e2e\ui-redesign.mocked.spec.ts:161:1 › the name of a subject is shown as a title to its teacher (442ms)
+  x  10 [chromium] › e2e\ui-redesign.mocked.spec.ts:182:1 › a failed conversation list is visible with its retry on a narrow screen (1.5s)
+  2) [chromium] › e2e\ui-redesign.mocked.spec.ts:182:1 › a failed conversation list is visible with its retry on a narrow screen 
+    Error: expect(locator).toBeVisible() failed
+  2 failed
+    [chromium] › e2e\ui-redesign.mocked.spec.ts:182:1 › a failed conversation list is visible with its retry on a narrow screen 
+  8 passed (7.5s)
+    Error: expect(locator).toBeVisible() failed
+    Error: element(s) not found
+  1 failed
+Mutation: focus-within:flex removed
+    Error: expect(locator).toBeVisible() failed
+  1 failed
+Mutation: expansion after a removed conversation deleted
+     × expands the list and focuses its heading when the conversation was already gone 314ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 14 passed (15)
+
+Second review (tasks 6.1), before the fix:
+     × keeps the normal style on a confirmation that deletes nothing 63ms
+     × does not style the withdrawal as destructive, since it deletes nothing 115ms
+     × says that nothing is deleted and that enrolling again restores the conversations 117ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  3 failed | 70 passed (73)
+Mutation: flushSync removed (browser test)
+    Error: expect(locator).toBeFocused() failed
+  1 failed

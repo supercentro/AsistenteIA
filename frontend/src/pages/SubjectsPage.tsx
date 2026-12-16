@@ -1,9 +1,11 @@
 import { Link } from 'react-router-dom'
+import { Card } from '../components/Card'
 import { CreateSubjectForm } from '../components/CreateSubjectForm'
 import { EmptyState } from '../components/EmptyState'
 import { ErrorState } from '../components/ErrorState'
 import { HistorySection } from '../components/HistorySection'
 import { LoadingState } from '../components/LoadingState'
+import { PageHeader } from '../components/PageHeader'
 import { useSession } from '../hooks/useSession'
 import { useSubjects } from '../hooks/useSubjects'
 import { ApiError, messageFor } from '../lib/apiError'
@@ -13,6 +15,7 @@ import {
   studentPracticeEnabled,
 } from '../lib/features'
 import { strings } from '../lib/strings.es'
+import { buttonClasses, STANDALONE_LINK } from '../lib/styles'
 
 /**
  * The subjects the API returns to the signed-in user. A teacher also gets the create form and a
@@ -49,10 +52,14 @@ export default function SubjectsPage() {
     content = (
       <ul aria-label={strings.subjects.listLabel} className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {subjects.data.map((subject) => (
-          <li key={subject.id} className="rounded-md border border-slate-200 bg-white p-4">
-            <h2 className="break-words text-lg font-semibold">
+          <Card
+            as="li"
+            key={subject.id}
+            className="flex min-w-0 flex-col items-start gap-2 [overflow-wrap:anywhere]"
+          >
+            <h2 className="max-w-full break-words text-lg font-semibold">
               {isTeacher ? (
-                <Link className="underline" to={`/subjects/${subject.id}`}>
+                <Link className={`${STANDALONE_LINK} text-lg!`} to={`/subjects/${subject.id}`}>
                   {subject.name}
                 </Link>
               ) : (
@@ -60,14 +67,14 @@ export default function SubjectsPage() {
               )}
             </h2>
             {subject.description ? (
-              <p className="mt-1 whitespace-pre-line break-words text-sm text-slate-600">
+              <p className="max-w-full whitespace-pre-line break-words text-sm text-ink-muted">
                 {subject.description}
               </p>
             ) : null}
             {isTeacher ? null : (
-              <p className="mt-2">
+              <p className="max-w-full">
                 <Link
-                  className="break-words text-sm underline [overflow-wrap:anywhere]"
+                  className={`${buttonClasses('secondary')} max-w-full break-words [overflow-wrap:anywhere]!`}
                   to={`/subjects/${subject.id}/chat`}
                 >
                   {strings.chat.openChat(subject.name)}
@@ -75,26 +82,20 @@ export default function SubjectsPage() {
               </p>
             )}
             {!isTeacher && studentPracticeEnabled() ? (
-              <p className="mt-2">
-                <Link
-                  className="break-words text-sm underline [overflow-wrap:anywhere]"
-                  to={`/subjects/${subject.id}/practice`}
-                >
+              <p className="max-w-full">
+                <Link className={STANDALONE_LINK} to={`/subjects/${subject.id}/practice`}>
                   {strings.studentPractice.link(subject.name)}
                 </Link>
               </p>
             ) : null}
             {!isTeacher && practiceHistoryEnabled() ? (
-              <p className="mt-2">
-                <Link
-                  className="break-words text-sm underline [overflow-wrap:anywhere]"
-                  to={`/subjects/${subject.id}/practice-history`}
-                >
+              <p className="max-w-full">
+                <Link className={STANDALONE_LINK} to={`/subjects/${subject.id}/practice-history`}>
                   {strings.practiceHistory.link(subject.name)}
                 </Link>
               </p>
             ) : null}
-          </li>
+          </Card>
         ))}
       </ul>
     )
@@ -102,13 +103,13 @@ export default function SubjectsPage() {
 
   return (
     <div className="flex flex-col gap-4">
-      <h1 className="text-2xl font-bold">
-        {isTeacher ? strings.subjects.titleTeacher : strings.subjects.titleStudent}
-      </h1>
+      <PageHeader
+        title={isTeacher ? strings.subjects.titleTeacher : strings.subjects.titleStudent}
+      />
       {isTeacher ? <CreateSubjectForm userId={userId} /> : null}
       {!isTeacher && learningProgressEnabled() ? (
         <p>
-          <Link className="text-sm underline" to="/practice-overview">
+          <Link className={STANDALONE_LINK} to="/practice-overview">
             {strings.learningProgress.link}
           </Link>
         </p>
