@@ -74,6 +74,10 @@ Sources: `openspec/changes/archive/2026-10-27-project-scaffold/` and `.../2026-1
 | L67 | A value passed to an experiment must be shown to change its behaviour | rag-retrieval-quality | pending |
 | L68 | A gate criterion needs a test that makes it fail | rag-retrieval-quality | pending |
 | L69 | Check that a relaunched background run is the only one alive | rag-retrieval-quality | pending |
+| L77 | An EXISTS over a column nobody indexed reads the whole table once per row | student-learning-progress | implemented (manual practice) |
+| L78 | A focus-on-mount hook in a page that first shows a loading state never focuses anything | student-learning-progress | implemented |
+| L79 | A mandatory verification step left as "not done" in the final report has to be run before the merge, not deferred | student-learning-progress | implemented (manual practice) |
+| L80 | Files edited on Windows reach CI with CRLF, and a generated file goes stale when its source contract changes | student-learning-progress | implemented (manual practice) |
 
 ## Lessons
 
@@ -720,7 +724,7 @@ Sources: `openspec/changes/archive/2026-10-27-project-scaffold/` and `.../2026-1
 - **What happened:** the coverage of a document asked, for each of its 100 questions, whether the student had an answer to it, searching all the student's answers by question (no index on that column). It passed every test and took 2.06 s with 1 000 000 stored answers. Restricting the search to the at most 50 attempts of the document brought it to 19 ms. Found by the worst-case measurement of the change, before review.
 - **Preventive measure:** a read that correlates with a large table is measured with the table at its documented maximum and its plan is read; limit the inner search by the key the table is indexed on first.
 - **Status:** applied (`student-learning-progress`, design D9; measurements in `reports/`); manual practice.
-- **Evidence:** `openspec/changes/student-learning-progress/reports/`.
+- **Evidence:** `openspec/changes/archive/2026-12-16-student-learning-progress/reports/`.
 
 ### L78. A focus-on-mount hook in a page that first shows a loading state never focuses anything
 
@@ -728,3 +732,17 @@ Sources: `openspec/changes/archive/2026-10-27-project-scaffold/` and `.../2026-1
 - **Preventive measure:** put the heading and its hook in a component that is mounted only with the data, as the history page does, and assert the focus in a component test.
 - **Status:** applied (`FocusHeading`; assertions in `LearningProgress.test.tsx` and the browser test).
 - **Evidence:** `frontend/src/components/FocusHeading.tsx`, `frontend/e2e/learning-progress.mocked.spec.ts`.
+
+### L79. A mandatory verification step left as "not done" in the final report has to be run before the merge, not deferred
+
+- **What happened:** task 7.1 (browser run against a real backend) was reported as not done, with the mocked Playwright suite and the real-server HTTP tests offered instead. The owner's merge authorisation then allowed deferring it only if the official workflow permitted it, and `docs/openspec-tasks-mandatory-steps.md` makes it mandatory for the agent and forbids skipping it. Running it afterwards cost one disposable stack and about 17 checks, and found three defects of the script itself (a reload that lost the in-memory token, a consent page reached through a transient route, a focus check made before the data arrived), none of the product.
+- **Preventive measure:** before the final report, read the mandatory steps of the workflow and run every one of them; an alternative evidence is reported as an alternative only when the owner accepted it beforehand, as was done for `practice-assessment`.
+- **Status:** applied (`student-learning-progress`, task 7.1 executed on 2026-12-16); manual practice.
+- **Evidence:** `openspec/changes/archive/2026-12-16-student-learning-progress/reports/2026-12-16-real-backend-browser-run.txt` and the script next to it.
+
+### L80. Files edited on Windows reach CI with CRLF, and a generated file goes stale when its source contract changes
+
+- **What happened:** the first CI run of the implementation failed `prettier --check` because `strings.es.ts` had been written with CRLF while `origin/main` has LF. The second failed `check:api-types` because a `422` added later to `docs/api-spec.yml` left `api.generated.ts` stale; regenerating it inside a container also had to produce LF. Both passed locally in the disposable containers, which work on a copy.
+- **Preventive measure:** before pushing, check the files of the diff for carriage returns (`git diff --check` and a count of `\r`), run `npm run check:api-types` after any edit of `docs/api-spec.yml`, and regenerate with the container, not with a hand edit.
+- **Status:** applied (`fb99d7a`, `c48f6a0`); manual practice.
+- **Evidence:** the two failed CI runs of pull request #122 and the commits above.

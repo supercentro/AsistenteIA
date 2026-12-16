@@ -4062,3 +4062,167 @@ Entregá los resultados del CI, revisión adversarial y recomendación GO/NO-GO 
 - **Retención:** no hay plazo definido (propuesta: 12 meses); hace falta antes de usar datos reales.
 - **Estado:** la función queda apagada, sin desplegar y solo con datos ficticios. El entorno local sigue en la migración `0017`; antes de usar este código necesita la `0018` y sus permisos, con backup.
 
+## 26. Progreso de aprendizaje del estudiante (`student-learning-progress`)
+
+**Herramientas:** Claude Code (modelo `claude-sonnet-5-5`, según la transcripción), OpenSpec y SpecBoot; Docker (bases PostgreSQL con pgvector, API, worker y servidor web desechables, solo con datos ficticios); Playwright (Test con API simulada y, como biblioteca, contra un backend real descartable); GitHub CLI y CI de GitHub Actions (`backend`, `frontend`, `privileges` y CodeQL); un subagente de solo lectura para la revisión adversarial. No hubo llamadas a Gemini.
+
+Los bloques de 26.1 son el texto de los mensajes del usuario, copiado de la transcripción por un programa; solo se quitó la etiqueta de pegado. La tabla cita cada mensaje corto completo. Los resultados salen de los informes del cambio archivado y de `docs/technical-debt.md`.
+
+### 26.1 Prompts y aprobaciones del usuario
+
+**Prompt 1 (transcripción, línea 44223, 2026-12-15 20:46 UTC; mensaje textual):**
+
+```
+| Feature | Estado |
+|---|---|
+| `practice-question-bank` | ✅ Cerrada |
+| `student-practice-questions` | ✅ Cerrada |
+| `practice-assessment` | ✅ Cerrada |
+| **`student-learning-progress`** | **➡️ Próxima** |
+| `adaptive-learning-recommendations` | Pendiente |
+```
+
+**Prompt 2 (transcripción, línea 44306, 2026-12-15 20:47 UTC; mensaje textual):**
+
+```
+Continuá con la siguiente feature del roadmap de AsistenteIA: `student-learning-progress`, utilizando el workflow oficial OpenSpec + SpecBoot instalado en el proyecto.
+
+Analizá el estado actual de main, el roadmap, las especificaciones vigentes y las capacidades implementadas en `practice-question-bank`, `student-practice-questions` y `practice-assessment`.
+
+El objetivo es planificar el seguimiento y la visualización del progreso académico del estudiante, reutilizando las capacidades existentes y estableciendo las bases para la futura feature `adaptive-learning-recommendations`, sin implementarla ni anticipar su alcance.
+
+Respetá los estándares, controles, skills y lecciones aprendidas del proyecto.
+
+Mantené Gemini como modelo actual, las funcionalidades experimentales desactivadas y las deudas técnicas abiertas sin modificaciones.
+
+Autorizo exclusivamente el análisis y la planificación de la feature, incluyendo la generación y validación de los artefactos OpenSpec correspondientes. No autorizo implementación, migraciones, modificaciones del entorno local, merge ni despliegue.
+
+Entregá el alcance funcional, propuesta técnica, decisiones que requieren aprobación, dependencias, riesgos y recomendación GO/NO-GO para iniciar la implementación.
+```
+
+**Prompt 3 (transcripción, línea 44704, 2026-12-15 20:54 UTC; mensaje textual):**
+
+```
+Apruebo las decisiones D1, D2, D3, D5, D6, D7, D9 y D10 conforme a las alternativas recomendadas. Apruebo también incluir la vista general de asignaturas dentro de student-learning-progress.
+
+Completá la planificación y formalizá las decisiones siguiendo el workflow oficial OpenSpec + SpecBoot, incluyendo la actualización de los documentos de gobierno correspondientes.
+
+Verificá que todas las decisiones del diseño estén resueltas y reutilizá las evidencias existentes, sin repetir controles suficientemente validados.
+
+Autorizo commit, push y apertura del PR de planificación desde el worktree independiente AsistenteIA-slp-wt.
+
+No autorizo merge, implementación, modificaciones del entorno local principal, activación de funcionalidades ni cierre de deudas técnicas.
+
+Mantené Gemini como modelo actual y preservá las restricciones asociadas a TD-104, TD-106 y R-D10. La aprobación de la nueva versión de privacidad no constituye una aprobación legal.
+
+Entregá un informe breve con las decisiones formalizadas, validaciones, estado del CI, hallazgos y recomendación GO/NO-GO para fusionar el PR.
+```
+
+**Prompt 4 (transcripción, línea 44891, 2026-12-15 21:15 UTC; mensaje textual):**
+
+```
+Autorizo fusionar el PR #121 mediante merge commit, previa confirmación del CI final satisfactorio y conforme al workflow oficial OpenSpec + SpecBoot.
+
+Verificá el estado de main después de la fusión y dejá el worktree AsistenteIA-slp-wt preparado y sincronizado para la posterior implementación.
+
+Mantené Gemini como proveedor, los interruptores desactivados y las deudas técnicas abiertas.
+
+No autorizo todavía la implementación, archive de OpenSpec, modificaciones del entorno local principal ni eliminación del worktree.
+
+Entregá un informe breve del resultado y la recomendación GO/NO-GO para iniciar la implementación.
+```
+
+**Prompt 5 (transcripción, línea 44957, 2026-12-15 21:26 UTC; mensaje textual):**
+
+```
+Autorizo la implementación de `student-learning-progress` en el worktree independiente `AsistenteIA-slp-wt`, previa confirmación del resultado satisfactorio del CI de main.
+
+Continuá utilizando el workflow oficial OpenSpec + SpecBoot, respetando las decisiones D1–D10 aprobadas, las especificaciones y los estándares del proyecto.
+
+Resolvé las tareas pendientes conforme al workflow, incluyendo el texto de privacidad 2026-12-v2, que deberá quedar disponible para mi revisión y aprobación definitiva, y la medición de rendimiento del peor caso.
+
+Reutilizá las evidencias existentes y trabajá autónomamente dentro del alcance aprobado, corrigiendo los hallazgos y repitiendo los controles afectados cuando corresponda.
+
+Autorizo implementación, pruebas, documentación, commit, push y apertura del PR.
+
+No autorizo merge, archive, despliegue, sincronización del entorno local principal, cambios en infraestructura persistente ni modificación de skills o estándares ajenos al alcance.
+
+Mantené Gemini como proveedor, los interruptores desactivados y TD-104, TD-106 y R-D10 abiertas.
+
+Entregá un informe final con tareas completadas, evidencias, resultados del CI, revisión adversarial, riesgos residuales y recomendación GO/NO-GO para fusionar el PR.
+```
+
+**Prompt 6 (transcripción, línea 47334, 2026-12-16 00:14 UTC; mensaje textual):**
+
+```
+Complementando la autorización de merge del PR #122:
+
+Acepto los riesgos residuales registrados en TD-110 exclusivamente para el merge, no para producción. La deuda debe permanecer abierta.
+
+Confirmo el criterio diferenciado entre cobertura y cifras acumuladas, y la reaceptación de la política 2026-12-v2. La aprobación funcional del texto no constituye un dictamen legal.
+
+La prueba de navegador contra backend real deberá quedar registrada como pendiente para la validación integral posterior, siempre que el workflow oficial permita diferirla.
+
+Respetá los controles obligatorios de OpenSpec + SpecBoot y no marques como ejecutadas verificaciones omitidas.
+
+Mantené el worktree independiente, Gemini como proveedor, los interruptores apagados y el entorno local principal sin modificaciones.
+
+Tras el merge, informá el estado del CI de main y la recomendación GO/NO-GO para el archive. No archives todavía.
+```
+
+**Prompt 7 (transcripción, línea 48024, 2026-12-16 01:42 UTC; mensaje textual):**
+
+```
+Ratifico expresamente mi aprobación funcional de la redacción de la política de privacidad 2026-12-v2. Autorizo registrar dicha aprobación y cerrar las tareas 1.3 y 3.3. Esto no constituye un dictamen legal.
+
+Autorizo el archive de student-learning-progress, la sincronización de las especificaciones, el registro de lecciones aprendidas y la actualización de prompts.md, siguiendo el workflow oficial OpenSpec + SpecBoot.
+
+Autorizo commit, push y apertura del PR de cierre desde AsistenteIA-slp-wt, sin fusionarlo.
+
+Registrá correctamente las actividades pendientes de la tarea 10.1, sin declararlas ejecutadas ni omitir controles obligatorios.
+
+Mantené TD-104, TD-106, TD-110 y R-D10 abiertas, Gemini como proveedor, los interruptores apagados y el entorno local principal sin modificaciones.
+
+Entregá el informe final y la recomendación GO/NO-GO para fusionar el PR de cierre.
+```
+
+| Línea | Fecha y hora (UTC) | Mensaje |
+| --- | --- | --- |
+| 47071 | 2026-12-15 22:38 | «Dame el informe final cuando termine el CI» |
+| 47155 | 2026-12-15 22:40 | «Dame el informe final cuando termine el CI» |
+| 47282 | 2026-12-16 00:13 | «Dame el informe final cuando termine el CI» |
+
+El mensaje de la línea 47334 se titula como complemento de la autorización de fusionar el PR #122; esa autorización no aparece como un mensaje de texto propio en la transcripción, y no se reconstruye aquí.
+
+**Decisiones del usuario (resumidas, no textuales):** las decisiones D1, D2, D3, D5, D6, D7, D9 y D10 aprobadas con las alternativas recomendadas (derivar al leer, sin tabla ni migración; cuarto interruptor apagado; evolución por documento; cobertura contra las preguntas publicadas; diferencia neutra solo con al menos 3 intentos; trabajo acotado); una vista general de asignaturas dentro del mismo cambio; una nueva versión de la política de privacidad `2026-12-v2`, aprobada en su redacción funcional el 2026-12-16 (no es un dictamen legal); la aceptación de los riesgos residuales de TD-110 solo para fusionar, con la deuda abierta; la prueba de navegador contra backend real como paso obligatorio; el archive, la sincronización de especificaciones, las lecciones y esta entrada, sin fusionar el PR de cierre.
+
+### 26.2 Cómo se usó el flujo y los subagentes
+
+- **Planificación:** análisis de solo lectura del roadmap, propuesta con decisiones y su PR #121 (fusionado, `be1a2c6`).
+- **Implementación:** pruebas primero con la corrida fallida registrada (backend 29 fallidas y 7 superadas; frontend 16 y 8), módulo puro de cálculo, repositorio, servicio y dos rutas de lectura, pantallas de evolución y vista general, cuarto interruptor y política `2026-12-v2`. La sesión principal implementó; un subagente de solo lectura hizo la revisión adversarial.
+- **Entorno:** contenedores desechables creados y eliminados por la sesión; no se tocó ninguna base persistente, ningún puerto ni contenedor del propietario, ni la carpeta principal.
+- **Integración:** PR #122 con CI en verde (9 de 9) fusionado en `main` (`df33655`) y CI de `main` en verde; el cierre va en un PR aparte, sin fusionar.
+
+### 26.3 Correcciones, desviaciones y hallazgos
+
+1. **Diseño:** el texto de la política existente no cubría el uso nuevo; en lugar de editar en silencio la versión `2026-12-v1` se propuso y aprobó una versión nueva `2026-12-v2` (D7), que obliga a volver a aceptar.
+2. **Rendimiento:** la medición del peor caso (1 000 000 de respuestas) mostró 2,06 s para la cobertura; al restringir la búsqueda a los intentos del documento bajó a 19 ms (lección L77).
+3. **Revisión adversarial:** PASS WITH GAPS, sin bloqueantes ni mayores. Se corrigieron el 422 que faltaba en `docs/api-spec.yml`, la prueba de que no se guarda nada en caché ni en almacenamiento del navegador y las cadenas sin uso; quedaron registrados en TD-110 la ausencia de `Cache-Control: no-store` y el mensaje distinto para un identificador mal formado frente a uno desconocido.
+4. **CI:** falló dos veces antes de quedar en verde: `prettier --check` por finales de línea CRLF en `strings.es.ts` y `check:api-types` por tipos generados desactualizados tras añadir el 422 (lección L80).
+5. **Foco del título:** la prueba de navegador falló porque el gancho de foco estaba en una página que muestra primero un estado de carga; se extrajo `FocusHeading` (lección L78).
+6. **Desviación y su corrección:** la prueba de navegador contra un backend real (tarea 7.1) se informó primero como no hecha; el flujo oficial no permite diferirla, así que se ejecutó antes de fusionar (17 comprobaciones superadas) y quedó registrada (lección L79). La prueba usó un script de Playwright como biblioteca y no el MCP, que escribe en la carpeta principal.
+7. **Pruebas de mutación:** cinco comprobaciones (filtro por estudiante en las respuestas y en la cobertura, comprobación de inscripción, regla de revisión de la cobertura y mínimo de 3 intentos); las cinco fueron detectadas.
+8. **Cosas modificadas que no eran nuevas:** unas 28 pruebas y archivos que fijaban `2026-12-v1` pasaron a `2026-12-v2`.
+
+### 26.4 Resultados de validación
+
+- **Versión final:** unitarias 2988; integración 1785; compuerta de privilegios en 7 etapas (156, 552 y 713 pruebas); Vitest 1073 superadas; Playwright Test 57 superadas y 11 omitidas (las del backend real); ruff, formato, `mypy --strict`, ESLint, Prettier, tipos y build sin errores; `openspec validate --strict` válido. `alembic check` no se corrió localmente porque no hay cambio de modelo ni migración; el paso del CI que lo ejecuta quedó en verde.
+- **Rendimiento (peor caso):** evolución 19 ms; vista general de 20 asignaturas 584 ms y de una asignatura 64 ms.
+- **Manual:** curl contra un servidor real con los casos negativos, pruebas por HTTP real con Uvicorn y un recorrido en navegador a 320 px contra un backend real (17 comprobaciones: política `2026-12-v2`, vista general, evolución, foco, sin desplazamiento horizontal ni violaciones de axe, solo solicitudes GET, 404 para un documento desconocido).
+- **Integración:** PR #122 con CI y CodeQL en verde y CI de `main` en verde.
+
+### 26.5 Riesgos residuales
+
+- **TD-110 (abierta):** nueve límites de las cifras mostradas, aceptados solo para fusionar y no para producción.
+- **TD-104, TD-106 y R-D10 (abiertas):** calidad de las preguntas, riesgos de la práctica guardada y dictamen legal sobre perfilado; la aprobación de la redacción de la política es funcional y no es un dictamen legal (TD-064).
+- **Estado:** la función queda apagada, sin desplegar y solo con datos ficticios. El entorno local del propietario no se actualizó ni se activó ningún interruptor; esas tareas (10.4 a 10.6) quedan pendientes y la fusión del PR de cierre espera su autorización.
