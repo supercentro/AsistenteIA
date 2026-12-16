@@ -1973,6 +1973,9 @@ export interface paths {
          *     `ADAPTIVE_RECOMMENDATIONS_ENABLED`; `404` otherwise) and enrolment in the subject. Consent is
          *     not required. Derived on reading from the caller's own saved practice and the published
          *     questions; nothing is stored, no model is called and nothing is sent to a provider.
+         *     `reinforce` and `look` count only answers to questions that are published when the route is
+         *     read; answers to deleted or draft questions stay stored and keep appearing in the history,
+         *     so these figures can differ from the cumulative figures.
          *     Rules, in this order: `reinforce` (a topic with at least 3 distinct answered questions of
          *     which half or more are wrong in their latest answer), `look` (a topic with something wrong
          *     that does not reach that bar; `few` when fewer than 3 were answered), `continue` (a document
