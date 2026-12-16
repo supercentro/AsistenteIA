@@ -59,4 +59,4 @@ Work in `frontend/` following `ai-specs/agents/frontend-developer.md` and `docs/
 - [x] 6.2 Add `destructive` to `ConfirmPanel` and pass `false` in the two confirmations that delete nothing
 - [x] 6.3 Correct the wording of TD-112 (teacher subject list is restyled)
 - [x] 6.4 Run all frontend gates and `openspec validate --strict` after the last change, record the review and the results in reports
-- [ ] 6.5 Commit, push to PR #127 and update its description; no merge and no archive
+- [x] 6.5 Commit, push to PR #127 and update its description; no merge and no archive
