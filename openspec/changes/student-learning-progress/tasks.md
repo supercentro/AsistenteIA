@@ -39,7 +39,7 @@
 
 ## 7. E2E verification (MANDATORY - AGENT MUST EXECUTE)
 
-- [ ] 7.1 Browser run on the real backend of the three views at 320 px (Playwright library script if the MCP would write into the owner's folder, saying so in the report) and the committed suite; environment cleaned; report in `reports/`
+- [x] 7.1 Browser run on the real backend of the three views at 320 px (Playwright library script if the MCP would write into the owner's folder, saying so in the report) and the committed suite; environment cleaned; report in `reports/` (2026-12-16: 17 checks passed on a disposable stack, `reports/2026-12-16-real-backend-browser-run.mjs` and `.txt`; the mocked suite is the committed one)
 
 ## 8. Documentation (MANDATORY)
 

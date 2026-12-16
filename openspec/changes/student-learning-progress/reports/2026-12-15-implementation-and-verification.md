@@ -64,5 +64,30 @@ figure ignores revisions while coverage does not, accepted in the spec and TD-11
 
 - Task 1.3 / 3.3: the owner reviews and approves the wording of the policy `2026-12-v2` (draft in
   `strings.es.ts`, section "purpose"); it is not a legal opinion (TD-064, R-D10 open).
-- Task 7.1: a browser run against the real backend. Covered instead by the mocked 320 px Playwright spec and the
-  real-server HTTP test; no browser was run against a real backend.
+- Task 7.1 was first left undone and then executed on 2026-12-16, because the official workflow
+  (`docs/openspec-tasks-mandatory-steps.md`) makes the interactive browser verification mandatory for the agent
+  and does not allow deferring it. See the next section.
+
+## Browser run against a real backend (task 7.1, 2026-12-16)
+
+Disposable stack only, fictitious data: API (restricted role `asistente_app`, `tests.e2e_app` with the fake model, the
+four practice switches on) and worker (`asistente_worker`) in a throwaway container, a throwaway PostgreSQL 15 cluster
+with the migrated schema (0018), Vite on port 15173 in another container; none of the owner's ports or containers.
+Playwright as a library (the MCP would have written logs into the owner's folder), Chromium at 320 px.
+Script: `reports/2026-12-16-real-backend-browser-run.mjs`; output: `reports/2026-12-16-real-backend-browser-run.txt`.
+
+Flow: a teacher created with the operator command uploads a text file, the worker processes it, the student registers,
+is enrolled, reads the policy `2026-12-v2` on the consent page and accepts it; three published questions are inserted
+with SQL (the model that generates questions is not called); three practices are saved through the API; the student
+then moves only by clicks (the token lives in memory) through the overview, the history with its evolution link and
+the evolution of the document.
+
+Result: **17 passed, 0 failed**: policy version shown; overview with the subject, 3 attempts and 100 %; evolution
+table with three rows and cumulative figures 0, 67 and 100, the neutral change of 100 points and coverage 3 of 3;
+focus on the heading of the overview and of the evolution; no horizontal scroll and no axe violation at 320 px on the
+three views; an unknown document answers 404 from the real server; the three views issued only GET requests; no
+uncaught page error; no 500 and no traceback in the API log. Processes stopped and containers removed afterwards.
+
+Limits: the practice screen was not driven through the interface (attempts were saved through the API), the questions
+were inserted by SQL instead of being generated, and the run is one student with one subject and one document. The
+committed Playwright suite is the mocked one (57 passed, 11 skipped real-backend specs), run earlier.
