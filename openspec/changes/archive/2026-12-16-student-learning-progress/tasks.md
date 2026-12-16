@@ -56,7 +56,7 @@
 
 - [x] 10.1 Commit, push, pull request #122 and its merge into `main` (`df33655`, 2026-12-16): each was authorised by the owner and executed
 - [x] 10.2 Archive of the change, sync of its specification, lessons learned and `prompts.md`, in a closing pull request that is not merged by this session (authorised on 2026-12-16)
-- [ ] 10.3 Merge of the closing pull request: waits for the owner's explicit authorisation
+- [x] 10.3 Merge of the closing pull request #123 into `main` (merge commit `cff3ddf`, 2026-12-16), authorised by the owner; CI and CodeQL of `main` on `cff3ddf` finished successfully; the worktree `AsistenteIA-slp-wt` was removed afterwards under the same authorisation (HEAD equal to the merged head, clean, no ignored files)
 - [ ] 10.4 Update of the owner's local environment with this code: pending, not authorised and not executed (no migration is needed, there is none in this change; the switch is read when the containers start)
 - [ ] 10.5 Activation of `LEARNING_PROGRESS_ENABLED` and `VITE_LEARNING_PROGRESS_ENABLED`: pending, not authorised and not executed; the switches stay off and real students stay blocked by R-D10, TD-003, TD-063 and TD-064
 - [ ] 10.6 Validation of the three views by hand on the owner's stack with the demo data, after 10.4 and 10.5: pending (the browser run of task 7.1 used a disposable stack)
