@@ -39,3 +39,51 @@ FAILED tests/integration/test_practice_recommendations_api.py::test_unpublished_
 
 ## Addendum after the adversarial review (finding 1)
 Mutation of the fix: removing the condition that the document still has published questions fails test_a_topic_whose_document_has_no_published_question_is_not_recommended (unit) and test_wrong_answers_to_questions_since_withdrawn_are_not_recommended (integration): 2 failed, 47 passed.
+
+## Frontend mutation checks (compensation of the TDD deviation, added 2026-12-16 before the merge)
+The panel code was written before its tests; each guarded behaviour was removed in turn in a disposable copy (never in the worktree) and the 30 tests of `PracticeRecommendations.test.tsx` and `PrivacyPage.test.tsx` had to fail. Script: 2026-12-16-frontend-mutation-checks.sh.
+
+== BASELINE
+      Tests  30 passed (30)
+== MUTATION: link to the practice page removed
+     × shows each kind with its figures in words, its rule and a link to the document 310ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/pages/PracticeRecommendations.test.tsx > what to practise next > shows each kind with its figures in words, its rule and a link to the document
+      Tests  1 failed | 29 passed (30)
+== MUTATION: few notice removed
+     × says that few answers conclude nothing, and only for the item that has few 3054ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/pages/PracticeRecommendations.test.tsx > what to practise next > says that few answers conclude nothing, and only for the item that has few
+      Tests  1 failed | 29 passed (30)
+== MUTATION: rule text removed
+     × shows each kind with its figures in words, its rule and a link to the document 249ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/pages/PracticeRecommendations.test.tsx > what to practise next > shows each kind with its figures in words, its rule and a link to the document
+      Tests  1 failed | 29 passed (30)
+== MUTATION: total of suggestions not shown
+     × says how many are shown out of how many were found 3010ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/pages/PracticeRecommendations.test.tsx > what to practise next > says how many are shown out of how many were found
+      Tests  1 failed | 29 passed (30)
+== MUTATION: empty state without saved practice removed
+     × asks for a saved practice when there is none 3007ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/pages/PracticeRecommendations.test.tsx > what to practise next > asks for a saved practice when there is none
+      Tests  1 failed | 29 passed (30)
+== MUTATION: error state removed
+     × keeps the page working when the suggestions fail, and can try again 3011ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/pages/PracticeRecommendations.test.tsx > what to practise next > keeps the page working when the suggestions fail, and can try again
+      Tests  1 failed | 29 passed (30)
+== MUTATION: switch ignored in the page
+     × shows nothing and asks nothing when the fifth switch is off 3030ms
+     × shows nothing and asks nothing when the fourth switch is off 3049ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/pages/PracticeRecommendations.test.tsx > what to practise next > shows nothing and asks nothing when the fifth switch is off
+ FAIL  src/pages/PracticeRecommendations.test.tsx > what to practise next > shows nothing and asks nothing when the fourth switch is off
+      Tests  2 failed | 28 passed (30)
+== MUTATION: frontend switch no longer needs the progress views
+     × shows nothing and asks nothing when the fourth switch is off 3027ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/pages/PracticeRecommendations.test.tsx > what to practise next > shows nothing and asks nothing when the fourth switch is off
+      Tests  1 failed | 29 passed (30)
