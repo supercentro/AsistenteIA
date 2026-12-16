@@ -28,7 +28,7 @@
 - [x] 3.2 Service, hook, panel component and strings in `strings.es.ts`, placed in the saved-practice page of the subject; no new dependency
 - [x] 3.3 D9 approved: the new privacy wording and the re-acceptance flow
 - [x] 3.4 Committed Playwright test of the panel at 320 px with no accessibility violation, with the existing mocked-suite conventions and a request guard that fails on any unexpected call
-- [ ] 3.5 Say in the rule texts of `reinforce` and `look` that only published questions count, test first
+- [x] 3.5 Say in the rule texts of `reinforce` and `look` that only published questions count, test first
 
 ## 4. Review and update existing tests (MANDATORY)
 
@@ -56,7 +56,7 @@
 
 - [x] 9.1 All MUST gates of `docs/base-standards.md` section 9 after the last change (ruff check without cache, ruff format, mypy strict, unit, integration, privilege gate, `alembic check`, frontend tests, lint, build, Playwright)
 - [ ] 9.2 Independent adversarial review by a separate subagent (personal data and authorization): findings, fixes and verdict recorded in `reports/`; no open blocker or major (**reopened 2026-12-16**: the fix of finding 1 is incomplete, see `reports/2026-12-16-focused-review-and-disposable-cases.md`)
-- [ ] 9.3 Traceability before archive: status codes, limits and fields agree across `docs/api-spec.yml`, this spec, the tests and the code (**reopened 2026-12-16**: finding F2 of the same report)
+- [x] 9.3 Traceability before archive: status codes, limits and fields agree across `docs/api-spec.yml`, this spec, the tests and the code (reopened on 2026-12-16 for finding F2 and closed again after the fix; see `reports/2026-12-16-withdrawn-questions-review.md`)
 
 ## 10. Workflow follow-up
 

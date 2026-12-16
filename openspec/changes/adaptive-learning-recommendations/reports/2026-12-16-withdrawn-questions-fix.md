@@ -48,3 +48,7 @@ The deleted-question case stays green under this mutation because the join itsel
 - Role-bound privilege suites: CI (`privileges`). The new join reads `practice_questions`, which the API role could already read; CI is the proof.
 - **Worst-case measurement of D12 with the new join: not repeated.** The figures of `2026-12-16-worst-case-measurement.txt` are for the previous query.
 - The reproduction against a real server (`2026-12-16-disposable-cases.sh`) was not repeated; its output file is the run before the fix.
+
+## CI of the pull request, at `6ab4dc3`
+
+All checks pass: `backend`, `frontend` (types, API types, lint, format, unit and component tests, build, Playwright), `privileges` and CodeQL. The first run, at `fbf163b`, failed `frontend` (findings M1 and M2 of the review).
