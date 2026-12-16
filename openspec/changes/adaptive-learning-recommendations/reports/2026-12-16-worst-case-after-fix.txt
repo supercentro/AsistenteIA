@@ -1,0 +1,16 @@
+# Worst case of D12 after the fix (2026-12-16): the same script and seed shape as the first measurement,
+# on disposable containers (database limited to 3 GB, client to 2 GB). `before` is the repository of 6b37aee on the same machine.
+== after
+seed {'practice_attempts': 12000, 'practice_attempt_answers': 1200000, 'practice_questions': 25000}
+answers behind the heavy subject 200000
+subject of 10 documents (1 000 000 answers behind it): median 102 ms, max 115 ms
+  attempts 500 total 60 shown 5 kinds ['reinforce', 'reinforce', 'reinforce', 'reinforce', 'reinforce'] statements per read 4
+heavy subject of 50 documents, 40 practised: median 187 ms, max 227 ms
+  attempts 2000 total 250 shown 5 kinds ['reinforce', 'reinforce', 'reinforce', 'reinforce', 'reinforce'] statements per read 5
+== before
+seed {'practice_attempts': 12000, 'practice_attempt_answers': 1200000, 'practice_questions': 25000}
+answers behind the heavy subject 200000
+subject of 10 documents (1 000 000 answers behind it): median 111 ms, max 124 ms
+  attempts 500 total 60 shown 5 kinds ['reinforce', 'reinforce', 'reinforce', 'reinforce', 'reinforce'] statements per read 4
+heavy subject of 50 documents, 40 practised: median 184 ms, max 263 ms
+  attempts 2000 total 250 shown 5 kinds ['reinforce', 'reinforce', 'reinforce', 'reinforce', 'reinforce'] statements per read 5

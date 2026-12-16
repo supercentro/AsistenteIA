@@ -20,7 +20,7 @@
 - [x] 2.6 Worst-case measurement of D12 (50 attempts of 100 answers, many documents and topics, a million answers behind it) with a proof that the seed is what was measured; record the result, and stop and report if it is not acceptable (no index is added silently)
 - [x] 2.7 Mutation checks: remove the student filter, the enrolment check, the revision rule, the minimum of 3 questions, the "no saved practice" rule and the cap in turn and show a test fails each time
 - [x] 2.8 Failing tests of D13: a withdrawn topic beside a published one (draft and deleted), a topic withdrawn in part, a question published again, no stored row changed and the history still showing the answers; record the failing run
-- [ ] 2.9 Count only published questions in the reading used for `reinforce` and `look` (D13), with a mutation check of the condition recorded with its output, and the worst-case measurement of D12 again
+- [x] 2.9 Count only published questions in the reading used for `reinforce` and `look` (D13), with a mutation check of the condition recorded with its output, and the worst-case measurement of D12 again
 
 ## 3. Frontend
 
