@@ -4226,3 +4226,89 @@ El mensaje de la línea 47334 se titula como complemento de la autorización de 
 - **TD-110 (abierta):** nueve límites de las cifras mostradas, aceptados solo para fusionar y no para producción.
 - **TD-104, TD-106 y R-D10 (abiertas):** calidad de las preguntas, riesgos de la práctica guardada y dictamen legal sobre perfilado; la aprobación de la redacción de la política es funcional y no es un dictamen legal (TD-064).
 - **Estado:** la función queda apagada, sin desplegar y solo con datos ficticios. El entorno local del propietario no se actualizó ni se activó ningún interruptor; esas tareas (10.4 a 10.6) quedan pendientes y la fusión del PR de cierre espera su autorización.
+
+## 27. Rediseño de la interfaz del estudiante (`ui-minimalist-redesign`, KAN-1)
+
+**Herramientas:** Claude Code (modelo `claude-sonnet-5-5`, también en los subagentes, según la transcripción), OpenSpec y SpecBoot; Jira (lectura de KAN-1); Docker (base PostgreSQL con pgvector, API y worker desechables, con modelo y vectorizador simulados y datos ficticios); Playwright (Test con API simulada y MCP contra el backend desechable); GitHub CLI, CI de GitHub Actions (`backend`, `frontend`, `privileges` y CodeQL) y la revisión automática de Codex en los PR; dos subagentes de solo lectura para las revisiones adversariales. No hubo llamadas a Gemini.
+
+Los bloques de 27.1 y la tabla son el texto de los mensajes del usuario, copiado de la transcripción por un programa; solo se quitaron las etiquetas de pegado y de comando. Los resultados salen de los informes del cambio archivado y de `docs/technical-debt.md`.
+
+### 27.1 Prompts y aprobaciones del usuario
+
+**Prompt 1 (transcripción, línea 9, 2026-12-16 17:41 UTC; mensaje textual):**
+
+```
+/opsx:propose KAN-1 — Diseño UI/UX Asistente AI. Utilizá la historia de usuario refinada en Jira.
+```
+
+**Prompt 2 (transcripción, línea 1467, 2026-12-16 19:06 UTC; mensaje textual):**
+
+```
+Sí, hacé esos arreglos utilizando /opsx:update y /opsx:apply según corresponda, y subilos al PR #127. No hagas merge ni archive todavía.
+```
+
+**Prompt 3 (transcripción, línea 1859, 2026-12-16 20:16 UTC; mensaje textual):**
+
+```
+Actualizá mi stack local para ver el rediseño en el 5173, preservando los datos, volúmenes, credenciales y configuraciones existentes.
+```
+
+**Prompt 4 (transcripción, línea 1999, 2026-12-16 20:22 UTC; mensaje textual):**
+
+```
+Verificá que la carpeta principal de AsistenteIA esté actualizada respecto de origin/main y que contenga:
+
+openspec/changes/archive/2026-12-16-ui-minimalist-redesign/
+
+Comprobá que todos los artefactos, informes, evidencias TDD, scripts y capturas before/after estén presentes tanto en local como en remoto y que no queden archivos exclusivos del worktree.
+
+Confirmá también si el worktree puede eliminarse sin pérdida de información.
+
+Solo lectura. No actualices ramas, no elimines archivos ni modifiques el entorno.
+```
+
+| Línea | Fecha y hora (UTC) | Mensaje |
+| --- | --- | --- |
+| 323 | 2026-12-16 17:49 | «apruebo el índigo #4338ca» |
+| 351 | 2026-12-16 17:50 | «/opsx:apply ui-minimalist-redesign» |
+| 1305 | 2026-12-16 18:30 | «sí, hacé los commits, subí la rama y abrí el PR» |
+| 1396 | 2026-12-16 18:59 | «/adversarial-review» |
+| 1693 | 2026-12-16 19:31 | «hacé merge del PR #127 y archivá el cambio» |
+| 1800 | 2026-12-16 19:35 | «sí, hacé el merge del PR #128 cuando pase el CI» |
+| 2043 | 2026-12-16 20:25 | «Actualizá mi carpeta principal con fast-forward y eliminá el worktree AsistenteIA-ui-redesign-wt» |
+| 2070 | 2026-12-16 20:26 | «Registrá este trabajo en prompts.md» |
+
+Además, ante la pregunta de si las pantallas de práctica entraban en KAN-1, el usuario eligió la opción «Fuera de KAN-1» (línea 144).
+
+**Decisiones del usuario (resumidas, no textuales):** pantallas de práctica fuera de KAN-1; color de acento índigo `#4338ca`; botón de confirmación rojo solo para lo que borra datos (dar de baja a un estudiante y retirar el consentimiento conservan el estilo normal); integrar y archivar; actualizar su entorno local conservando datos y configuración.
+
+### 27.2 Cómo se usó el flujo y los subagentes
+
+- **Propuesta:** `/opsx:propose` a partir de la historia refinada en Jira.
+- **Implementación:** pruebas primero con la corrida fallida registrada (32 fallidas y 1 superada; luego 23 fallidas y 36 superadas), tokens de diseño, componentes base y nuevo diseño de inicio de sesión, registro, consentimiento, privacidad, asignaturas y chat. Sin cambios de backend, API ni dependencias. La sesión principal implementó en un worktree independiente.
+- **Revisión:** un subagente independiente revisó antes del PR y, a pedido del usuario, otro nuevo revisó el PR #127; los arreglos de la segunda se planificaron con `/opsx:update` y se aplicaron con `/opsx:apply`.
+- **Integración:** PR #127 (`348d63a`) y archive en el PR #128 (`6b37aee`), ambos con CI en verde.
+- **Entorno local:** respaldo con restauración comprobada, actualización del código de `0c4a527` a `6b37aee` sin migraciones, actualización de la carpeta principal y eliminación del worktree del cambio.
+
+### 27.3 Correcciones, desviaciones y hallazgos
+
+1. **Primera revisión adversarial:** FAIL por un hallazgo mayor: en pantallas angostas, un error al cargar las conversaciones quedaba dentro de la lista plegada, sin mensaje ni reintento. Se corrigió junto con los menores y el mismo revisor dio PASS WITH GAPS.
+2. **Segunda revisión adversarial:** PASS WITH GAPS con 9 menores y 1 pregunta. Se corrigieron tres textos de las especificaciones delta, la prueba del foco, TD-112 y el estilo de las confirmaciones; lo demás quedó anotado en el informe.
+3. **Prueba que no probaba:** la primera prueba del foco tras borrar una conversación seguía pasando al quitar `flushSync`; se reescribió con la lista plegada mientras el borrado está en curso y entonces sí falla.
+4. **Informe corregido:** el informe de verificación en navegador afirmaba más de lo que hacía su script (estados auditados y recorrido por teclado); se corrigió.
+5. **Hallazgos de las pruebas:** desbordamiento horizontal con nombres largos sin espacios; dos pruebas nuevas dependían de una demora fija y una falló con la máquina cargada.
+6. **Desviaciones:** la prueba de cambio de tamaño de ventana no figura en la corrida fallida registrada (se compensó con una comprobación de mutación); la verificación con backend real y las capturas «after» son anteriores a los arreglos de las revisiones; los últimos cambios tras la segunda revisión no se volvieron a revisar.
+7. **Divergencia informada y no corregida:** los estándares de frontend mencionan Headless UI y el rediseño no lo usa.
+
+### 27.4 Resultados de validación
+
+- **Versión final:** Vitest 1192 superadas y 1 omitida (línea base: 1075 y 1); Playwright Test 70 superadas y 11 omitidas, las del backend real (línea base: 57 y 11); tipos, lint, formato, tipos de la API, build y `openspec validate --strict` sin errores. JavaScript 606315 B y CSS 22806 B (línea base: 599434 y 20512, anterior al PR #126).
+- **Manual:** curl contra un servidor real y recorrido en navegador con contraste calculado de 13 estados sin textos por debajo del mínimo.
+- **Entorno local:** API y frontend responden, `db-verify` correcto, datos idénticos antes y después y sin errores en los registros.
+
+### 27.5 Riesgos residuales
+
+- **TD-112 (abierta):** las vistas de docente, cuenta y práctica conservan su disposición anterior, así que la aplicación se ve mezclada; las de práctica no tienen historia de rediseño.
+- **TD-113 (aceptada):** al angostar la ventana con el foco en la lista, el control la anuncia plegada mientras sigue visible.
+- **Sin verificar:** lector de pantalla, modo de alto contraste de Windows y recorrido por teclado de registro y privacidad; la comprobación de anchos no cubre tres estados.
+- **Entorno local:** la versión de la política de privacidad pasó a `2026-12-v3` por el PR #126, así que los estudiantes deben aceptarla otra vez; las funciones opcionales siguen apagadas.
