@@ -5,27 +5,27 @@ import { strings } from '../lib/strings.es'
 import { Button } from './Button'
 
 const LINK =
-  'rounded px-2 py-1 text-sm font-medium text-slate-700 underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 aria-[current=page]:text-slate-900 aria-[current=page]:underline'
+  'inline-flex min-h-11 items-center rounded-control px-3 text-sm font-medium text-ink hover:bg-canvas aria-[current=page]:bg-accent-soft aria-[current=page]:font-semibold aria-[current=page]:text-accent focus:outline-hidden focus-visible:ring-2 focus-visible:ring-accent'
 
 /** Frame of every authenticated screen: banner, navigation of the role, sign-out and content. */
 export function AppShell() {
   const { user } = useSession()
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
-      <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-          <p className="text-lg font-bold">{strings.app.name}</p>
+    <div className="min-h-screen bg-canvas text-ink">
+      <header className="border-b border-line bg-surface">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-2">
+          <p className="text-lg font-semibold text-accent">{strings.app.name}</p>
           {user?.role === 'admin' ? (
             llmUsageDashboardEnabled() ? (
-              <nav aria-label={strings.nav.label}>
+              <nav aria-label={strings.nav.label} className="flex gap-1">
                 <NavLink to="/admin/usage" className={LINK}>
                   {strings.nav.usage}
                 </NavLink>
               </nav>
             ) : null
           ) : (
-            <nav aria-label={strings.nav.label}>
+            <nav aria-label={strings.nav.label} className="flex gap-1">
               <NavLink to="/subjects" className={LINK}>
                 {strings.nav.subjects}
               </NavLink>
@@ -36,17 +36,17 @@ export function AppShell() {
           )}
           <div className="flex items-center gap-3">
             {user ? (
-              <span className="max-w-[12rem] truncate text-sm text-slate-600">
+              <span className="max-w-[12rem] truncate text-sm text-ink-muted">
                 {strings.nav.signedInAs(user.name)}
               </span>
             ) : null}
-            <Button variant="secondary" onClick={() => void signOut()}>
+            <Button variant="ghost" onClick={() => void signOut()}>
               {strings.nav.signOut}
             </Button>
           </div>
         </div>
       </header>
-      <main className="mx-auto max-w-4xl px-4 py-6">
+      <main className="mx-auto max-w-5xl px-4 py-6">
         <Outlet />
       </main>
     </div>

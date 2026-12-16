@@ -20,7 +20,7 @@ export function ChatThread({ messages, pendingQuestion }: ChatThreadProps) {
       aria-relevant="additions"
       className="flex min-h-40 flex-col gap-3"
     >
-      {empty ? <p className="text-slate-600">{text.thread.empty}</p> : null}
+      {empty ? <p className="text-ink-muted">{text.thread.empty}</p> : null}
       {messages.map((message, index) => (
         <MessageBubble
           // Append-only list: an index key keeps the question in place when its local id is replaced.

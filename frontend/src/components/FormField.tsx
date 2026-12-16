@@ -1,5 +1,6 @@
 import type { InputHTMLAttributes } from 'react'
 import { forwardRef, useId } from 'react'
+import { FIELD } from '../lib/styles'
 
 interface FormFieldProps extends InputHTMLAttributes<HTMLInputElement> {
   name: string
@@ -20,7 +21,7 @@ export const FormField = forwardRef<HTMLInputElement, FormFieldProps>(function F
 
   return (
     <div className="flex flex-col gap-1">
-      <label htmlFor={id} className="text-sm font-medium text-slate-800">
+      <label htmlFor={id} className="text-sm font-medium text-ink">
         {label}
       </label>
       <input
@@ -29,16 +30,16 @@ export const FormField = forwardRef<HTMLInputElement, FormFieldProps>(function F
         name={name}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy || undefined}
-        className={`min-h-11 w-full rounded-md border border-slate-300 px-3 py-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 aria-[invalid=true]:border-red-600 read-only:bg-slate-100 ${className}`}
+        className={`min-h-11 ${FIELD} ${className}`}
         {...rest}
       />
       {hint ? (
-        <p id={hintId} className="text-xs text-slate-600">
+        <p id={hintId} className="text-xs text-ink-muted">
           {hint}
         </p>
       ) : null}
       {error ? (
-        <p id={errorId} role="alert" className="text-xs text-red-700">
+        <p id={errorId} role="alert" className="text-xs text-danger">
           {error}
         </p>
       ) : null}

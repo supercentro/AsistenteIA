@@ -4,7 +4,7 @@ interface EmptyStateProps {
 
 export function EmptyState({ message }: EmptyStateProps) {
   return (
-    <div className="rounded-md border border-dashed border-slate-300 p-6 text-center text-slate-600">
+    <div className="rounded-card border border-dashed border-control-line p-6 text-center text-ink-muted">
       <p>{message}</p>
     </div>
   )

@@ -14,6 +14,7 @@ import { PRIVACY_POLICY_VERSION } from '../lib/privacyPolicy'
 import { homeFor } from '../lib/home'
 import { safeReturnTarget } from '../lib/returnTarget'
 import { strings } from '../lib/strings.es'
+import { STANDALONE_LINK } from '../lib/styles'
 import type { User } from '../types/api'
 
 function returnTarget(state: unknown, home: string): string {
@@ -54,20 +55,15 @@ export default function ConsentPage() {
 
   return (
     <main className="mx-auto flex max-w-2xl flex-col gap-4 px-4 py-8">
-      <h1 ref={heading} tabIndex={-1} className="text-2xl font-bold text-slate-900">
+      <h1 ref={heading} tabIndex={-1} className="text-2xl font-semibold">
         {strings.consent.title}
       </h1>
       <Alert variant="info">{reason(accepted, stored)}</Alert>
       <PolicyView />
-      <a
-        className="text-sm text-slate-900 underline"
-        href="/privacy"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
+      <a className={STANDALONE_LINK} href="/privacy" target="_blank" rel="noopener noreferrer">
         {strings.consent.policyLink}
       </a>
-      <Link className="text-sm text-slate-900 underline" to="/account">
+      <Link className={STANDALONE_LINK} to="/account">
         {strings.consent.account}
       </Link>
       {versionRejected ? <Alert variant="error">{strings.consent.versionChanged}</Alert> : null}
@@ -77,12 +73,12 @@ export default function ConsentPage() {
           onRetry={() => accept.mutate()}
         />
       ) : null}
-      <label className="flex items-start gap-3 text-sm text-slate-900">
+      <label className="flex min-h-11 items-center gap-3 text-sm">
         <input
           type="checkbox"
           checked={ticked}
           onChange={(event) => setTicked(event.target.checked)}
-          className="mt-1 h-5 w-5 rounded border-slate-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
+          className="h-5 w-5 shrink-0 accent-accent focus:outline-hidden focus-visible:ring-2 focus-visible:ring-accent"
         />
         <span>{strings.consent.checkbox(PRIVACY_POLICY_VERSION)}</span>
       </label>

@@ -85,15 +85,20 @@ export function ConfirmPanel({
       role="group"
       aria-labelledby={questionId}
       tabIndex={-1}
-      className="flex flex-col gap-2 rounded-md border border-red-300 bg-red-50 p-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
+      className="flex flex-col gap-2 rounded-card border border-danger-line bg-danger-soft p-3 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-accent"
     >
-      <p id={questionId} className="break-words font-medium text-red-900 [unicode-bidi:isolate]">
+      <p id={questionId} className="break-words font-medium text-danger-ink [unicode-bidi:isolate]">
         {question}
       </p>
-      <p className="text-sm text-red-900">{body}</p>
+      <p className="text-sm text-danger-ink">{body}</p>
       {children}
       <div className="flex flex-wrap gap-2">
-        <Button pending={pending} disabled={busy || confirmDisabled} onClick={onConfirm}>
+        <Button
+          variant="danger"
+          pending={pending}
+          disabled={busy || confirmDisabled}
+          onClick={onConfirm}
+        >
           {pending ? workingLabel : confirmLabel}
         </Button>
         <Button variant="secondary" disabled={pending} onClick={cancel}>

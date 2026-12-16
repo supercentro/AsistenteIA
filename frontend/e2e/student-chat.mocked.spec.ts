@@ -240,6 +240,8 @@ test('the chat has no horizontal scrolling at 320 px with a long answer and a lo
   await page.setViewportSize({ width: 320, height: 700 })
 
   await openChat(page)
+  // At this width the conversations are collapsed until the student opens them.
+  await page.getByRole('button', { name: 'Mostrar u ocultar conversaciones' }).click()
   await page.getByRole('button', { name: long, exact: true }).click()
   await expect(page.getByText('Material citado en la respuesta')).toBeVisible()
   await page.getByText('Material recuperado (la respuesta no indica cuáles fragmentos usó)').click()

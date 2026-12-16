@@ -8,9 +8,9 @@ interface AlertProps {
 }
 
 const STYLES: Record<AlertVariant, string> = {
-  error: 'border-red-300 bg-red-50 text-red-900',
-  success: 'border-green-300 bg-green-50 text-green-900',
-  info: 'border-sky-300 bg-sky-50 text-sky-900',
+  error: 'border-danger-line bg-danger-soft text-danger-ink',
+  success: 'border-success-line bg-success-soft text-success-ink',
+  info: 'border-info-line bg-info-soft text-info-ink',
 }
 
 /** Content is always rendered as React text, never as markup. */
@@ -18,7 +18,7 @@ export function Alert({ variant, children }: AlertProps) {
   return (
     <div
       role={variant === 'error' ? 'alert' : 'status'}
-      className={`break-words rounded-md border px-4 py-3 text-sm ${STYLES[variant]}`}
+      className={`break-words rounded-control border px-4 py-3 text-sm ${STYLES[variant]}`}
     >
       {children}
     </div>

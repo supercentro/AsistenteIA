@@ -22,13 +22,13 @@ export function PolicyView() {
   }
   return (
     <article className="flex flex-col gap-6">
-      <p className="text-sm text-slate-600">
+      <p className="text-sm text-ink-muted">
         {strings.privacy.versionLabel(PRIVACY_POLICY_VERSION)}
       </p>
       <p>{strings.privacy.intro}</p>
       {sections.map(([id, section]) => (
         <section key={id} aria-labelledby={`policy-${id}`} className="flex flex-col gap-2">
-          <h2 id={`policy-${id}`} className="text-lg font-semibold text-slate-900">
+          <h2 id={`policy-${id}`} className="text-lg font-semibold">
             {section.heading}
           </h2>
           {section.paragraphs.map((text) => (

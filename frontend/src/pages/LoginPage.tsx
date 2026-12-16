@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { Link, useLocation } from 'react-router-dom'
 import { Alert } from '../components/Alert'
+import { AuthLayout } from '../components/AuthLayout'
 import { Button } from '../components/Button'
 import { FormField } from '../components/FormField'
 import { LoginIncompleteError, useLogin, useVerifyMfa } from '../hooks/useLogin'
@@ -10,6 +11,7 @@ import { ApiError, messageFor } from '../lib/apiError'
 import { loginSchema, mfaCodeSchema, type LoginValues, type MfaCodeValues } from '../lib/schemas'
 import { clearNotice, peekNotice, type EndReason } from '../lib/session'
 import { strings } from '../lib/strings.es'
+import { STANDALONE_LINK } from '../lib/styles'
 
 const SESSION_NOTICES: Record<EndReason, string> = {
   expired: strings.auth.notices.expired,
@@ -93,8 +95,7 @@ function CodeStep({
 
   return (
     <>
-      <h1 className="text-2xl font-bold text-slate-900">{strings.auth.mfa.title}</h1>
-      <p className="text-sm text-slate-600">{strings.auth.mfa.intro}</p>
+      <p className="text-sm text-ink-muted">{strings.auth.mfa.intro}</p>
       {verify.error ? <Alert variant="error">{codeErrorMessage(verify.error)}</Alert> : null}
       <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
         <FormField
@@ -173,15 +174,14 @@ export default function LoginPage() {
 
   if (challenge !== null) {
     return (
-      <main className="mx-auto flex min-h-screen max-w-md flex-col justify-center gap-4 px-4 py-8">
+      <AuthLayout title={strings.auth.mfa.title}>
         <CodeStep challenge={challenge} onLeave={leaveCodeStep} />
-      </main>
+      </AuthLayout>
     )
   }
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-md flex-col justify-center gap-4 px-4 py-8">
-      <h1 className="text-2xl font-bold text-slate-900">{strings.auth.login.title}</h1>
+    <AuthLayout title={strings.auth.login.title}>
       {mfaNotice ? <Alert variant="info">{mfaNotice}</Alert> : null}
       {notice ? (
         <Alert variant={notice === strings.auth.notices.registered ? 'success' : 'info'}>
@@ -208,9 +208,9 @@ export default function LoginPage() {
           {login.isPending ? strings.auth.login.submitting : strings.auth.login.submit}
         </Button>
       </form>
-      <Link className="text-sm text-slate-900 underline" to="/register">
+      <Link className={`${STANDALONE_LINK} justify-center`} to="/register">
         {strings.auth.login.createAccount}
       </Link>
-    </main>
+    </AuthLayout>
   )
 }

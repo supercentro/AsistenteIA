@@ -2,12 +2,14 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import { Link, useNavigate } from 'react-router-dom'
 import { Alert } from '../components/Alert'
+import { AuthLayout } from '../components/AuthLayout'
 import { Button } from '../components/Button'
 import { FormField } from '../components/FormField'
 import { useRegister } from '../hooks/useRegister'
 import { ApiError, messageFor } from '../lib/apiError'
 import { registerSchema, type RegisterValues } from '../lib/schemas'
 import { strings } from '../lib/strings.es'
+import { STANDALONE_LINK } from '../lib/styles'
 
 function registerErrorMessage(error: Error): string {
   if (error instanceof ApiError) {
@@ -37,8 +39,7 @@ export default function RegisterPage() {
   })
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-md flex-col justify-center gap-4 px-4 py-8">
-      <h1 className="text-2xl font-bold text-slate-900">{strings.auth.register.title}</h1>
+    <AuthLayout title={strings.auth.register.title}>
       {registration.error ? (
         <Alert variant="error">{registerErrorMessage(registration.error)}</Alert>
       ) : null}
@@ -68,12 +69,12 @@ export default function RegisterPage() {
           {registration.isPending ? strings.auth.register.submitting : strings.auth.register.submit}
         </Button>
       </form>
-      <Link className="text-sm text-slate-900 underline" to="/privacy">
+      <Link className={`${STANDALONE_LINK} justify-center`} to="/privacy">
         {strings.auth.register.privacyLink}
       </Link>
-      <Link className="text-sm text-slate-900 underline" to="/login">
+      <Link className={`${STANDALONE_LINK} justify-center`} to="/login">
         {strings.auth.register.haveAccount}
       </Link>
-    </main>
+    </AuthLayout>
   )
 }
