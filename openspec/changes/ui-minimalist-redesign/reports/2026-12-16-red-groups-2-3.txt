@@ -1,0 +1,26 @@
+     × components/AppShell.tsx 5ms
+     × components/ChatThread.tsx 1ms
+     × components/ChatUnavailable.tsx 1ms
+     × components/ConversationList.tsx 1ms
+     × components/MessageBubble.tsx 1ms
+     × components/PolicyView.tsx 1ms
+     × components/PreferencesPanel.tsx 1ms
+     × components/QuestionBox.tsx 1ms
+     × components/SourcesBlock.tsx 1ms
+     × pages/ChatPage.tsx 1ms
+     × pages/ConsentPage.tsx 1ms
+     × pages/LoginPage.tsx 1ms
+     × pages/PrivacyPage.tsx 1ms
+     × pages/RegisterPage.tsx 1ms
+     × pages/SubjectsPage.tsx 1ms
+     × marks the current section and keeps the destinations of the role 277ms
+     × has none for a student, whose chat link looks like a secondary button 47ms
+     × are collapsed on arrival and leave "send" as the only primary action 120ms
+     × starts collapsed, expands and keeps the focus on the control 3019ms
+     × collapses on choosing a conversation and moves the focus to the control 3017ms
+     × collapses on starting a new one and moves the focus to the control 3016ms
+     × leaves the focus on the chosen conversation when it was never collapsed 3017ms
+     × keeps the conversations disabled while a question is pending 3013ms
+⎯⎯⎯⎯⎯⎯ Failed Tests 23 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  2 failed (2)
+      Tests  23 failed | 36 passed (59)

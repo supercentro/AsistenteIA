@@ -1,0 +1,60 @@
+      1       Tests  32 failed | 1 passed (33)
+      1      × accent on accent-soft reaches 4.5:1 0ms
+      1      × accent on canvas reaches 4.5:1 0ms
+      1      × accent on surface reaches 4.5:1 0ms
+      1      × components/Alert.tsx 3ms
+      1      × components/AuthLayout.tsx 1ms
+      1      × components/Button.tsx 1ms
+      1      × components/Card.tsx 0ms
+      1      × components/ConfirmPanel.tsx 1ms
+      1      × components/EmptyState.tsx 1ms
+      1      × components/ErrorState.tsx 1ms
+      1      × components/FormField.tsx 1ms
+      1      × components/LoadingState.tsx 1ms
+      1      × components/PageHeader.tsx 0ms
+      1      × components/TextAreaField.tsx 0ms
+      1      × control-line on canvas reaches 3:1 0ms
+      1      × control-line on surface reaches 3:1 0ms
+      1      × danger on surface reaches 4.5:1 0ms
+      1      × danger-ink on danger-soft reaches 4.5:1 0ms
+      1      × info-ink on info-soft reaches 4.5:1 0ms
+      1      × ink on accent-soft reaches 4.5:1 1ms
+      1      × ink on canvas reaches 4.5:1 1ms
+      1      × ink on surface reaches 4.5:1 1ms
+      1      × ink-muted on accent-soft reaches 4.5:1 0ms
+      1      × ink-muted on canvas reaches 4.5:1 1ms
+      1      × ink-muted on surface reaches 4.5:1 1ms
+      1      × lib/styles.ts 0ms
+      1      × on-accent on accent reaches 4.5:1 0ms
+      1      × on-accent on accent-hover reaches 4.5:1 0ms
+      1      × on-accent on danger reaches 4.5:1 0ms
+      1      × on-accent on danger-hover reaches 4.5:1 0ms
+      1      × success-ink on success-soft reaches 4.5:1 0ms
+      1      × uses the accent approved by the owner 3ms
+     10      10|   if (!match?.[1]) throw new Error(`missing token --color-${name}`)
+      1  FAIL  src/components/designSystem.test.tsx [ src/components/designSystem.test.tsx ]
+      1  FAIL  src/tests/designTokens.test.ts > design tokens > accent on accent-soft reaches 4.5:1
+      1  FAIL  src/tests/designTokens.test.ts > design tokens > accent on canvas reaches 4.5:1
+      1  FAIL  src/tests/designTokens.test.ts > design tokens > accent on surface reaches 4.5:1
+      1  FAIL  src/tests/designTokens.test.ts > design tokens > control-line on canvas reaches 3:1
+      1  FAIL  src/tests/designTokens.test.ts > design tokens > control-line on surface reaches 3:1
+      1  FAIL  src/tests/designTokens.test.ts > design tokens > danger on surface reaches 4.5:1
+      1  FAIL  src/tests/designTokens.test.ts > design tokens > danger-ink on danger-soft reaches 4.5:1
+      1  FAIL  src/tests/designTokens.test.ts > design tokens > info-ink on info-soft reaches 4.5:1
+      1  FAIL  src/tests/designTokens.test.ts > design tokens > ink on accent-soft reaches 4.5:1
+      1  FAIL  src/tests/designTokens.test.ts > design tokens > ink on canvas reaches 4.5:1
+      1  FAIL  src/tests/designTokens.test.ts > design tokens > ink on surface reaches 4.5:1
+      1  FAIL  src/tests/designTokens.test.ts > design tokens > ink-muted on accent-soft reaches 4.5:1
+      1  FAIL  src/tests/designTokens.test.ts > design tokens > ink-muted on canvas reaches 4.5:1
+      1  FAIL  src/tests/designTokens.test.ts > design tokens > ink-muted on surface reaches 4.5:1
+      1  FAIL  src/tests/designTokens.test.ts > design tokens > on-accent on accent reaches 4.5:1
+      1  FAIL  src/tests/designTokens.test.ts > design tokens > on-accent on accent-hover reaches 4.5:1
+      1  FAIL  src/tests/designTokens.test.ts > design tokens > on-accent on danger reaches 4.5:1
+      1  FAIL  src/tests/designTokens.test.ts > design tokens > on-accent on danger-hover reaches 4.5:1
+      1  FAIL  src/tests/designTokens.test.ts > design tokens > success-ink on success-soft reaches 4.5:1
+      1  FAIL  src/tests/designTokens.test.ts > design tokens > uses the accent approved by the owner
+      1  FAIL  src/tests/designTokens.test.ts > redesigned files take their colours from the tokens > components/Alert.tsx
+      1  FAIL  src/tests/designTokens.test.ts > redesigned files take their colours from the tokens > components/AuthLayout.tsx
+      1  FAIL  src/tests/designTokens.test.ts > redesigned files take their colours from the tokens > components/Button.tsx
+      1  FAIL  src/tests/designTokens.test.ts > redesigned files take their colours from the tokens > components/Card.tsx
+      1  FAIL  src/tests/designTokens.test.ts > redesigned files take their colours from the tokens > components/ConfirmPanel.tsx
