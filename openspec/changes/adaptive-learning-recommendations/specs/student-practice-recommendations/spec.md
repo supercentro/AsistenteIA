@@ -26,7 +26,7 @@ The system SHALL answer the recommendation route only when the four practice and
 - **THEN** the recommendation route answers `404` and the history, the figures, the evolution and the overview keep working
 
 ### Requirement: A student reads only their own recommendations
-The system SHALL take the student from the session, SHALL require enrolment in the subject and SHALL NOT take a student, role or limit from the request. An unknown, foreign or malformed subject identifier SHALL give the same `404`. Reading SHALL NOT require consent for the privacy policy version in force at the time the answers were saved.
+The system SHALL take the student from the session, SHALL require enrolment in the subject and SHALL NOT take a student, role or limit from the request. An unknown or foreign subject SHALL give the same `404`, and a malformed identifier a `404` with the same error code. Reading SHALL NOT require consent for the privacy policy version in force at the time the answers were saved.
 
 #### Scenario: Another student
 - **WHEN** a student reads a subject where only another student has saved practice
@@ -42,7 +42,7 @@ The system SHALL take the student from the session, SHALL require enrolment in t
 
 #### Scenario: Malformed identifier
 - **WHEN** the subject identifier is not a valid identifier
-- **THEN** the response is the same `404` as for an unknown one
+- **THEN** the response is the same status and error code as for an unknown one
 
 ### Requirement: Nothing is recommended without saved practice
 The system SHALL return an empty list, with the number of saved attempts, when the student has no saved attempt in the subject, and the interface SHALL say that a saved practice is needed. It SHALL NOT recommend from the question bank alone.
@@ -78,7 +78,7 @@ The system SHALL recommend `look` for a topic with at least one wrong latest ans
 - **THEN** the topic is not recommended by this rule
 
 ### Requirement: A document with questions left
-The system SHALL recommend `continue` for a document of the subject where the student has at least one saved answer and fewer published questions answered at their current revision than published questions, and `start` for a document with at least one published question and no saved answer of the student, only when the student has at least one saved attempt in the subject. A question edited after it was answered SHALL count as not answered.
+The system SHALL recommend `continue` for a document of the subject where the student has at least one saved attempt and fewer published questions answered at their current revision than published questions, and `start` for a document with at least one published question and no saved answer of the student, only when the student has at least one saved attempt in the subject. A question edited after it was answered SHALL count as not answered.
 
 #### Scenario: Questions left
 - **WHEN** a document has 10 published questions and the student answered 4 at their current revision
@@ -89,7 +89,7 @@ The system SHALL recommend `continue` for a document of the subject where the st
 - **THEN** that question no longer counts as answered for `continue`
 
 #### Scenario: Untouched document
-- **WHEN** a document has published questions and the student has no saved answer to any of them, and has saved practice of another document
+- **WHEN** a document has published questions and the student has no saved attempt of that document, and has saved practice of another document
 - **THEN** it is recommended as `start`
 
 #### Scenario: Everything answered

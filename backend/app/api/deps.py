@@ -37,6 +37,7 @@ from app.services.enrollment_service import EnrollmentService
 from app.services.llm_usage_dashboard import UsageDashboardService
 from app.services.practice_assessment_service import PracticeAssessmentService
 from app.services.practice_progress_service import PracticeProgressService
+from app.services.practice_recommendation_service import PracticeRecommendationService
 from app.services.preference_service import PreferenceService
 from app.services.signal_service import LearningSignalService
 from app.services.subject_service import SubjectService
@@ -327,6 +328,22 @@ def require_learning_progress(
     return student
 
 
+def require_adaptive_recommendations(
+    student: Annotated[User, Depends(require_student)], settings: AppSettings
+) -> User:
+    """A student of an installation with the five switches on. Reading needs no consent, as with
+    the history; nothing is written."""
+    if not (
+        settings.practice_questions_enabled
+        and settings.student_practice_enabled
+        and settings.practice_history_enabled
+        and settings.learning_progress_enabled
+        and settings.adaptive_recommendations_enabled
+    ):
+        raise NotFoundError("Resource not found")
+    return student
+
+
 def require_practice_history_save(
     student: Annotated[User, Depends(require_practice_history)], settings: AppSettings
 ) -> User:
@@ -346,6 +363,10 @@ def enforce_practice_save_rate_limit(
 
 def get_practice_progress_service(db: DbSession) -> PracticeProgressService:
     return PracticeProgressService(PracticeAttemptRepository(db))
+
+
+def get_practice_recommendation_service(db: DbSession) -> PracticeRecommendationService:
+    return PracticeRecommendationService(PracticeAttemptRepository(db))
 
 
 def get_practice_assessment_service(

@@ -1,0 +1,21 @@
+# Manual testing with curl (task 6.1, 2026-12-16)
+Disposable stack, fictitious data: real API (restricted role, fake model), 5 switches on, PostgreSQL 15 cluster at migration 0018. Script: 2026-12-16-curl-manual-testing.sh (phase A creates the teacher, two students, the subject, two documents, enrolment; phase B below). Questions were published with SQL (no model call).
+
+1. no token: 401
+2. teacher: 403 FORBIDDEN
+3. student without consent can still read (reading needs none): 200
+4. student 2 not enrolled: 404 {"code":"NOT_FOUND","message":"Resource not found"}
+5. unknown subject: 404  malformed: 404
+6. enrolled, nothing saved, nothing published: 200 {"attempts":0,"total":0,"items":[]}
+7. nothing saved yet, six published: 200 {"attempts":0,"total":0,"items":[]}
+8. save a practice with 3 wrong answers: 201
+9. recommendations: 200 {"attempts":1,"total":2,"items":[{"kind":"reinforce","document_id":"c6a891ae-1efe-4e01-aeb7-1685cdc20d17","filename":"apuntes-alr.txt","title":"Claves","answered":3,"correct":0,"published":null,"few":false},{"kind":"start","document_id":"8613aa1a-f29c-462a-abf0-9237860b9985","filename":"guia-alr.txt","title":null,"answered":0,"correct":null,"published":3,"few":false}]}
+10. keys of the response: ['attempts', 'items', 'total'] ['answered', 'correct', 'document_id', 'few', 'filename', 'kind', 'published', 'title']
+11. student 2 sees nothing of student 1 (not enrolled): 404
+12. POST is not allowed: 405
+
+Reading: 3 is 200 on purpose (reading needs no consent, as the progress views); 1 and 2 show 401 and 403 before anything; 4 and 5 are the same 404 for not enrolled, unknown and malformed; 6 and 7 are the empty list with nothing saved, even with six published questions; 8 saves one practice of three wrong answers; 9 gives a reinforce for the practised file (3 of 3 wrong) and a start for the untouched file; 10 shows only the documented fields; 12 shows no write method exists.
+DB after the run: 1 saved attempt, 3 answers, no new table (migration head 0018 unchanged).
+log-500s=0
+log-sensitive=0
+worker-tracebacks=0

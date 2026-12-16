@@ -12,6 +12,7 @@ from app.api.v1.endpoints import (
     llm_usage,
     practice,
     practice_history,
+    practice_recommendations,
     preferences,
     signals,
     student_practice,
@@ -35,6 +36,7 @@ api_router.include_router(practice.router)
 api_router.include_router(student_practice.router)
 api_router.include_router(practice_history.router)
 api_router.include_router(learning_progress.router)
+api_router.include_router(practice_recommendations.router)
 api_router.include_router(chat.router)
 api_router.include_router(conversations.router)
 api_router.include_router(llm_usage.router)

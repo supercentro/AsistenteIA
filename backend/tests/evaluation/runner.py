@@ -57,7 +57,7 @@ from tests.sql_support import (
     vector_literal,
 )
 
-CONSENT_VERSION = "2026-12-v2"
+CONSENT_VERSION = "2026-12-v3"
 MAX_CONSECUTIVE_MODEL_ERRORS = 2
 
 

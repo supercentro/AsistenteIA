@@ -172,3 +172,28 @@ describe('PrivacyPage - explanation preferences (draft lines, only where the cap
     ).not.toBeInTheDocument()
   })
 })
+
+describe('PrivacyPage - policy 2026-12-v3 names the suggestions of what to practise', () => {
+  it('is the version in force', () => {
+    expect(PRIVACY_POLICY_VERSION).toBe('2026-12-v3')
+  })
+
+  it('says what they are computed from, that no model is used, that nothing is stored and who sees them', async () => {
+    renderApp({ route: '/privacy' })
+
+    const purpose = (
+      await screen.findByRole('heading', { name: strings.privacy.sections.purpose.heading })
+    ).closest('section') as HTMLElement
+    expect(
+      within(purpose).getByText(/una lista de hasta 5 sugerencias de qué practicar a continuación/),
+    ).toBeVisible()
+    const paragraph = within(purpose).getByText(/^Las sugerencias de qué practicar se calculan/)
+    expect(paragraph.textContent).toContain('con cuatro reglas fijas')
+    expect(paragraph.textContent).toContain(
+      'No usan un modelo de inteligencia artificial, no se guardan',
+    )
+    expect(paragraph.textContent).toContain('no las ve nadie más que usted')
+    expect(paragraph.textContent).toContain('no dicen nada de su capacidad')
+    expect(paragraph.textContent).toContain('si borra su práctica guardada, dejan de mostrarse')
+  })
+})

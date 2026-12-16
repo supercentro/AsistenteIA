@@ -13,7 +13,7 @@ from tests.sql_support import count
 
 __all__ = ["world"]
 
-CONSENT = "2026-12-v2"
+CONSENT = "2026-12-v3"
 SWITCHES = {
     "PRACTICE_QUESTIONS_ENABLED": "true",
     "STUDENT_PRACTICE_ENABLED": "true",

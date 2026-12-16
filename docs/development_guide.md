@@ -41,7 +41,7 @@ Backend variables. The column **File** says where each one lives: `API` = `backe
 | `JWT_SECRET` | API | HS256 signing key. **Required in every environment**, at least 32 bytes; values containing `CHANGE_ME`/`changeme` or with fewer than 8 distinct characters are rejected. Generate: `python -c "import secrets; print(secrets.token_urlsafe(48))"` | required |
 | `JWT_ISSUER`, `JWT_AUDIENCE` | API | `iss` and `aud` claims, both validated on every request | `asistenteia`, `asistenteia-api` |
 | `JWT_EXPIRE_MINUTES` | API | Access-token lifetime (1-1440) | `60` |
-| `PRIVACY_POLICY_VERSION` | API | Current privacy-policy version (1-20 chars) that users must accept. Mirror any override in `frontend/src/lib/privacyPolicy.ts` | `2026-12-v2` |
+| `PRIVACY_POLICY_VERSION` | API | Current privacy-policy version (1-20 chars) that users must accept. Mirror any override in `frontend/src/lib/privacyPolicy.ts` | `2026-12-v3` |
 | `LOGIN_RATE_LIMIT` | API | Login attempts per client address, `<n>/<second\|minute\|hour>` | `10/minute` |
 | `REGISTER_RATE_LIMIT` | API | Registrations per client address (independent counters, same format) | `5/minute` |
 | `MAX_UPLOAD_MB` | API | Size limit of one upload | `10` |
@@ -507,9 +507,20 @@ Change `student-learning-progress`, **off by default**: a student reads the evol
 1. In `backend/.env`: `LEARNING_PROGRESS_ENABLED=true` (it has no effect without the three practice switches; the routes answer `404`).
 2. In `frontend/.env`: `VITE_LEARNING_PROGRESS_ENABLED=true`.
 
-**The privacy-policy version is now `2026-12-v2`**: its text names the evolution, the coverage and the overview as uses of the saved practice, so after updating every student has to accept it again, whether the capability is on or not (the draft text awaits the owner's approval and has no legal review). A `PRIVACY_POLICY_VERSION` set in `backend/.env` overrides the default and must be changed there too.
+**The privacy-policy version became `2026-12-v2` with this change (it is now `2026-12-v3`, see the next section)**: its text names the evolution, the coverage and the overview as uses of the saved practice, so after updating every student has to accept it again, whether the capability is on or not (the draft text awaits the owner's approval and has no legal review). A `PRIVACY_POLICY_VERSION` set in `backend/.env` overrides the default and must be changed there too.
 
 Measured at the documented maximum (disposable database, one student, 20 subjects x 10 documents x 50 attempts x 100 answers = 1 000 000 stored answers): evolution of one document 19 ms (median of 7), overview page of 20 subjects 584 ms, of one subject 64 ms. To roll back, switch `LEARNING_PROGRESS_ENABLED` off: nothing was written, nothing to revert. **Do not switch it on for real students** (TD-064, TD-104, TD-106, TD-110).
+
+### What to practise next (suggestions by fixed rules)
+
+Change `adaptive-learning-recommendations`, **off by default**: in the saved-practice page of a subject (`/subjects/{id}/practice-history`) a student reads up to 5 suggestions of what to practise next, each with the rule that produced it and its figures, derived on reading from their own saved practice and the published questions. **Nothing is stored, there is no migration and no model is called**: nothing is sent to a provider. The rules are `reinforce` and `look` (the topic thresholds of the cumulative figures), `continue` (a practised document with published questions not answered at their current revision) and `start` (a document with published questions and no saved attempt); with no saved attempt there is no suggestion. To try it in a **disposable environment with fictitious data**, with the four previous capabilities on:
+
+1. In `backend/.env`: `ADAPTIVE_RECOMMENDATIONS_ENABLED=true` (it has no effect without the four earlier switches; the route answers `404`).
+2. In `frontend/.env`: `VITE_ADAPTIVE_RECOMMENDATIONS_ENABLED=true`.
+
+**The privacy-policy version is now `2026-12-v3`**: its text names the suggestions as a use of the saved practice, so after updating every student has to accept it again, whether the capability is on or not (the wording was approved by the owner as a functional approval, not a legal opinion; it has no legal review). A `PRIVACY_POLICY_VERSION` set in `backend/.env` overrides the default and must be changed there too.
+
+Measured on a disposable database (one student, 1 200 000 stored answers behind it; `openspec/changes/adaptive-learning-recommendations/reports/2026-12-16-worst-case-measurement.txt`): the recommendations of a subject of 10 documents (50 attempts of 100 answers each, 1 000 000 answers behind it) took 118 ms (median of 7), of a heavy subject of 50 documents (200 000 answers of its own) 224 ms, with 5 statements and no index added. To roll back, switch `ADAPTIVE_RECOMMENDATIONS_ENABLED` off: nothing was written, nothing to revert. **Do not switch it on for real students** (TD-064, TD-104, TD-106, TD-110, TD-111).
 
 ## Document ingestion: worker, model and limits
 
