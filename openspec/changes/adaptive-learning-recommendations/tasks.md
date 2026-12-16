@@ -51,12 +51,12 @@
 ## 9. Final verification
 
 - [x] 9.1 All MUST gates of `docs/base-standards.md` section 9 after the last change (ruff check without cache, ruff format, mypy strict, unit, integration, privilege gate, `alembic check`, frontend tests, lint, build, Playwright)
-- [x] 9.2 Independent adversarial review by a separate subagent (personal data and authorization): findings, fixes and verdict recorded in `reports/`; no open blocker or major
-- [x] 9.3 Traceability before archive: status codes, limits and fields agree across `docs/api-spec.yml`, this spec, the tests and the code
+- [ ] 9.2 Independent adversarial review by a separate subagent (personal data and authorization): findings, fixes and verdict recorded in `reports/`; no open blocker or major (**reopened 2026-12-16**: the fix of finding 1 is incomplete, see `reports/2026-12-16-focused-review-and-disposable-cases.md`)
+- [ ] 9.3 Traceability before archive: status codes, limits and fields agree across `docs/api-spec.yml`, this spec, the tests and the code (**reopened 2026-12-16**: finding F2 of the same report)
 
 ## 10. Workflow follow-up
 
-- [ ] 10.1 Commit, push and pull request, each only with the owner's authorisation; merge only with the owner's authorisation
+- [x] 10.1 Commit, push and pull request, each only with the owner's authorisation; merge only with the owner's authorisation (PR #125 planning, PR #126 implementation, both merged)
 - [ ] 10.2 Archive, sync of the specification, lessons learned and `prompts.md`, in a closing pull request, with the owner's authorisation
-- [ ] 10.3 Update of the owner's local environment with this code (no migration is needed) and activation of the fifth switch: only with the owner's authorisation, after the local update window; real students stay blocked by R-D10, TD-003, TD-063 and TD-064
-- [ ] 10.4 Validation of the panel by hand on the owner's stack with the demo data, after 10.3
+
+Activating the feature is not part of this change: the former tasks 10.3 (local environment and fifth switch) and 10.4 (validation by hand) were moved on 2026-12-16, with the owner's approval, to the activation conditions of TD-111 in `docs/technical-debt.md`.

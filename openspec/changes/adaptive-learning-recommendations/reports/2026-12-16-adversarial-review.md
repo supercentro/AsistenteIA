@@ -16,3 +16,5 @@ Reviewer: a separate subagent with a clean context, read-only (no edits, no data
 | 10 | Question | An edited question keeps its old wrong answer for `reinforce` and can also be `continue` | **Accepted** as the spec's rule (same as the cumulative figures), TD-111 item 8 |
 
 Open blockers or majors after the fixes: none. Archiving remains a decision of the owner.
+
+**Superseded on 2026-12-16:** a focused review found that the fix of finding 1 is incomplete and a Major is open; see `2026-12-16-focused-review-and-disposable-cases.md`.

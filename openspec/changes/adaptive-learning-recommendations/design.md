@@ -55,4 +55,4 @@ Why A and not B: the order, the caps and the coverage per document are the logic
 
 ## Open Questions
 
-None. D1 to D10 are approved; the wording of the policy `2026-12-v3` is pending the owner's review (task 1.3). D8 (pages in the response) and the fifth rule of D4 are the two the owner may want to widen later, each as its own change.
+None about the plan. D1 to D10 are approved, and the owner approved the exact wording of the policy `2026-12-v3` on 2026-12-16 (task 1.3; a functional approval, not a legal opinion). D8 (pages in the response) and the fifth rule of D4 are the two the owner may want to widen later, each as its own change.
