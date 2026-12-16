@@ -5,6 +5,7 @@ import { ConfirmPanel } from '../components/ConfirmPanel'
 import { EmptyState } from '../components/EmptyState'
 import { LoadingState } from '../components/LoadingState'
 import { PracticeProgressPanel } from '../components/PracticeProgressPanel'
+import { PracticeRecommendationsPanel } from '../components/PracticeRecommendationsPanel'
 import { PracticeUnread } from '../components/PracticeUnread'
 import { RemovalFeedback } from '../components/RemovalFeedback'
 import { useFocusOnMount } from '../hooks/useFocusOnMount'
@@ -15,6 +16,7 @@ import {
   useRemovePractice,
 } from '../hooks/usePracticeHistory'
 import { useSession } from '../hooks/useSession'
+import { adaptiveRecommendationsEnabled } from '../lib/features'
 import { compareAttempts } from '../lib/practiceComparison'
 import { strings } from '../lib/strings.es'
 import { HISTORY_PAGE_SIZE } from '../services/practiceHistoryService'
@@ -98,6 +100,9 @@ function History({ userId, subjectId }: Ids) {
     <div className="flex flex-col gap-4">
       <Title title={text.title} />
       <RemovalFeedback error={removal.error} done={removal.isSuccess} />
+      {adaptiveRecommendationsEnabled() ? (
+        <PracticeRecommendationsPanel userId={userId} subjectId={subjectId} />
+      ) : null}
       {total === 0 ? (
         <EmptyState message={text.empty} />
       ) : (

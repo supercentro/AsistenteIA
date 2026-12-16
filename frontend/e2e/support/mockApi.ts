@@ -15,7 +15,7 @@ export const API = 'http://localhost:8000/api/v1'
 const APP_ORIGIN = process.env.E2E_BASE_URL ?? 'http://localhost:5173'
 
 /** Must equal PRIVACY_POLICY_VERSION in src/lib/privacyPolicy.ts (a unit test keeps that one in sync). */
-export const POLICY_VERSION = '2026-12-v2'
+export const POLICY_VERSION = '2026-12-v3'
 
 /** A student whose consent is current: the consent gate lets every student route through. */
 export const student: User = {

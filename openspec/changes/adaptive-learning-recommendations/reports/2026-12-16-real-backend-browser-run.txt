@@ -1,0 +1,16 @@
+PASS  the consent step shows the new policy version 2026-12-v3
+PASS  the policy names the suggestions of what to practise next
+PASS  a reinforce suggestion for the practised file (3 of 3 wrong, topic Claves)  (Qué practicar ahora Es una sugerencia hecha con reglas fijas a partir de su práctica guardada, sin ningún modelo de inteligencia artificial. Solo usted la ve. No es una nota ni dice nada de su capacid)
+PASS  a start suggestion for the untouched file (3 published)
+PASS  the rule behind each suggestion is shown
+PASS  the panel says it is made by fixed rules with no model
+PASS  no grade or score words in the panel
+PASS  history with suggestions: no horizontal scroll at 320 px
+PASS  history with suggestions: axe reports no violation
+PASS  the panel issued exactly one recommendations request  (GET /api/v1/subjects/54dcc30f-6732-4fcd-ae7c-c369eec370ec/practice-recommendations)
+PASS  the visit issued only GET requests
+PASS  nothing of the suggestions is kept in the browser storage
+PASS  the start suggestion links to the practice page of the file
+PASS  the link opens the practice page of that file
+PASS  no uncaught page error
+SUMMARY 15 passed, 0 failed

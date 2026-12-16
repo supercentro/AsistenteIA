@@ -82,3 +82,13 @@ export function practiceHistoryEnabled(): boolean {
 export function learningProgressEnabled(): boolean {
   return practiceHistoryEnabled() && import.meta.env.VITE_LEARNING_PROGRESS_ENABLED === 'true'
 }
+
+/**
+ * Switch of the suggestions of what to practise next (change `adaptive-learning-recommendations`).
+ * It needs the progress views, like the backend, which decides. Only `true` turns it on.
+ */
+export function adaptiveRecommendationsEnabled(): boolean {
+  return (
+    learningProgressEnabled() && import.meta.env.VITE_ADAPTIVE_RECOMMENDATIONS_ENABLED === 'true'
+  )
+}

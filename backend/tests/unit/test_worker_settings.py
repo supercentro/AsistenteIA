@@ -74,6 +74,7 @@ API_ONLY = {
     "student_practice_enabled",
     "practice_history_enabled",
     "learning_progress_enabled",
+    "adaptive_recommendations_enabled",
     "practice_save_rate_limit",
 }
 

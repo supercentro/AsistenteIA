@@ -442,7 +442,7 @@ export interface paths {
             requestBody: {
                 content: {
                     "application/json": {
-                        /** @example 2026-12-v2 */
+                        /** @example 2026-12-v3 */
                         consent_version: string;
                     };
                 };
@@ -1957,6 +1957,75 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/subjects/{subject_id}/practice-recommendations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                subject_id: components["parameters"]["SubjectId"];
+            };
+            cookie?: never;
+        };
+        /**
+         * What the caller could practise next in a subject, by four fixed rules
+         * @description Needs the five switches (`PRACTICE_QUESTIONS_ENABLED`, `STUDENT_PRACTICE_ENABLED`,
+         *     `PRACTICE_HISTORY_ENABLED`, `LEARNING_PROGRESS_ENABLED` and
+         *     `ADAPTIVE_RECOMMENDATIONS_ENABLED`; `404` otherwise) and enrolment in the subject. Consent is
+         *     not required. Derived on reading from the caller's own saved practice and the published
+         *     questions; nothing is stored, no model is called and nothing is sent to a provider.
+         *     Rules, in this order: `reinforce` (a topic with at least 3 distinct answered questions of
+         *     which half or more are wrong in their latest answer), `look` (a topic with something wrong
+         *     that does not reach that bar; `few` when fewer than 3 were answered), `continue` (a document
+         *     the caller has practised with published questions not answered at their current revision) and
+         *     `start` (a document with published questions and no saved attempt of the caller). Within a
+         *     kind the lower share of right answers, or the more questions left, comes first, then file
+         *     name, title and identifier. At most 5 items are returned; `total` counts all that qualify.
+         *     With no saved attempt in the subject the list is empty and `attempts` is `0`. An unknown or
+         *     foreign subject is the same `404`; a malformed one has the same status and error code.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    subject_id: components["parameters"]["SubjectId"];
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The recommendations */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["RecommendationsResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorized"];
+                /** @description Error code `FORBIDDEN` (not a student) */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                404: components["responses"]["NotFound"];
+                500: components["responses"]["InternalError"];
+                503: components["responses"]["ServiceUnavailable"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/subjects/{subject_id}/practice-evolution/{document_id}": {
         parameters: {
             query?: never;
@@ -3186,6 +3255,25 @@ export interface components {
             answered: number;
             correct: number;
             percent: number;
+        };
+        RecommendationItem: {
+            /** @enum {string} */
+            kind: "reinforce" | "look" | "continue" | "start";
+            /** Format: uuid */
+            document_id: string;
+            filename: string;
+            title: string | null;
+            answered: number;
+            /** @description Only for `reinforce` and `look` */
+            correct: number | null;
+            /** @description Only for `continue` and `start` */
+            published: number | null;
+            few: boolean;
+        };
+        RecommendationsResponse: {
+            attempts: number;
+            total: number;
+            items: components["schemas"]["RecommendationItem"][];
         };
         OverviewResponse: {
             items: components["schemas"]["OverviewItem"][];

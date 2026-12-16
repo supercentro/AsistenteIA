@@ -206,7 +206,8 @@ export const strings = {
         heading: 'Para qué se usan y con qué base',
         paragraphs: [
           'Los datos se usan para dar el servicio: autenticar la cuenta, generar respuestas con el material de la asignatura y mostrar el historial de conversaciones. Por cada fuente citada también se guardan su posición y su puntuación de similitud, para poder analizar la calidad de las respuestas. Los registros técnicos de la aplicación no incluyen el contenido de los mensajes.',
-          'La práctica que se decide guardar se usa solo para mostrar a quien la guardó su historial, sus cifras acumuladas, la comparación entre intentos y sugerencias de repaso hechas con reglas fijas y, calculadas en el momento de mostrarlas, la evolución de sus resultados en el tiempo por documento, cuántas de las preguntas publicadas ya respondió y un resumen de sus asignaturas. Para eso no se guarda nada más, no se compara con otras personas, no se califica y no se envía a Gemini.',
+          'La práctica que se decide guardar se usa solo para mostrar a quien la guardó su historial, sus cifras acumuladas, la comparación entre intentos y sugerencias de repaso hechas con reglas fijas y, calculadas en el momento de mostrarlas, la evolución de sus resultados en el tiempo por documento, cuántas de las preguntas publicadas ya respondió, un resumen de sus asignaturas y una lista de hasta 5 sugerencias de qué practicar a continuación en cada asignatura. Para eso no se guarda nada más, no se compara con otras personas, no se califica y no se envía a Gemini.',
+          'Las sugerencias de qué practicar se calculan en el momento de mostrarlas, con cuatro reglas fijas, a partir de sus propios resultados guardados y de las preguntas publicadas de la asignatura: temas con respuestas incorrectas, documentos con preguntas sin responder y documentos todavía no practicados. No usan un modelo de inteligencia artificial, no se guardan, no las ve nadie más que usted y no dicen nada de su capacidad: son una ayuda para elegir qué practicar y pueden ser equivocadas, por ejemplo si una pregunta tiene errores. Solo se muestran si guardó práctica en esa asignatura; si borra su práctica guardada, dejan de mostrarse.',
           '[A COMPLETAR POR LA INSTITUCIÓN (revisión legal): fundamento jurídico del tratamiento conforme a la Ley 25.326, incluido el alcance del consentimiento.]',
         ],
         items: [] as readonly string[],
@@ -838,6 +839,34 @@ export const strings = {
       fewAnswers: 'Con pocas respuestas no se puede concluir que un tema presente dificultades.',
       reviewTitle: 'Material para revisar',
     },
+  },
+  practiceRecommendations: {
+    title: 'Qué practicar ahora',
+    notice:
+      'Es una sugerencia hecha con reglas fijas a partir de su práctica guardada, sin ningún modelo de inteligencia artificial. Solo usted la ve. No es una nota ni dice nada de su capacidad, y puede equivocarse: las preguntas pueden tener errores y, si borra intentos, la lista cambia.',
+    loading: 'Cargando las sugerencias…',
+    error: 'No se pudieron leer las sugerencias. El resto de la página sigue disponible.',
+    retry: 'Reintentar',
+    needsPractice: 'Guarde una práctica de esta asignatura para recibir sugerencias.',
+    nothing: 'Con lo que guardó no hay nada para sugerir por ahora.',
+    listLabel: 'Sugerencias de práctica',
+    shown: (shown: number, total: number) => `Se muestran ${shown} de ${total} sugerencias.`,
+    few: 'Son pocas respuestas para concluir algo.',
+    reinforce: (topic: string, filename: string, wrong: number, answered: number) =>
+      `Reforzar «${topic}» de ${filename}: ${wrong} de ${answered} preguntas distintas están mal en su última respuesta.`,
+    look: (topic: string, filename: string, wrong: number, answered: number) =>
+      `Mirar de nuevo «${topic}» de ${filename}: ${wrong} de ${answered} preguntas distintas están mal en su última respuesta.`,
+    continue: (filename: string, answered: number, published: number) =>
+      `Seguir con ${filename}: respondió ${answered} de ${published} preguntas publicadas en su versión actual.`,
+    start: (filename: string, published: number) =>
+      `Empezar ${filename}: tiene ${published} preguntas publicadas y no guardó respuestas.`,
+    rule: {
+      reinforce: 'Regla: al menos 3 preguntas distintas y la mitad o más mal.',
+      look: 'Regla: hay respuestas mal, pero no alcanzan ese punto.',
+      continue: 'Regla: quedan preguntas publicadas sin responder.',
+      start: 'Regla: documento con preguntas y sin respuestas guardadas.',
+    },
+    practise: (filename: string) => `Practicar ${filename}`,
   },
   learningProgress: {
     link: 'Mi progreso',

@@ -746,3 +746,10 @@ Sources: `openspec/changes/archive/2026-10-27-project-scaffold/` and `.../2026-1
 - **Preventive measure:** before pushing, check the files of the diff for carriage returns (`git diff --check` and a count of `\r`), run `npm run check:api-types` after any edit of `docs/api-spec.yml`, and regenerate with the container, not with a hand edit.
 - **Status:** applied (`fb99d7a`, `c48f6a0`); manual practice.
 - **Evidence:** the two failed CI runs of pull request #122 and the commits above.
+
+### L81. A read that loads every stored row and reduces it in Python passes the functional tests and fails the measurement
+
+- **What happened:** the first version of the suggestions read every stored answer of the subject and kept the latest per question in Python. All 46 tests passed; the worst-case measurement (1 200 000 answers behind one student) took 511 ms for a subject of 10 documents and 1 989 ms for one of 50 documents. Reading only the latest answer of each question in the repository (`DISTINCT ON`) brought them to 118 ms and 224 ms with the same results. A first run of the mutation script also applied nothing (the script did not pass its input to the container) and every run printed "47 passed"; it was caught only because no mutation failed.
+- **Preventive measure:** measure a new read at the documented worst case before declaring it done, even when every functional test passes, and read a mutation run as valid only when at least one test fails on each mutation (a baseline run first, and a run in which everything stays green is a defect of the script).
+- **Status:** applied (`adaptive-learning-recommendations`, tasks 2.6 and 2.7); manual practice.
+- **Evidence:** `openspec/changes/adaptive-learning-recommendations/reports/2026-12-16-worst-case-measurement.txt` and `2026-12-16-mutation-checks.txt`.

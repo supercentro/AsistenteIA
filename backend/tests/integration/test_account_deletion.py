@@ -27,7 +27,7 @@ from tests.sql_support import count, insert_chunk, insert_document, run, scalar,
 
 ME = "/api/v1/users/me"
 CONSENT = "/api/v1/users/me/consent"
-CURRENT = "2026-12-v2"
+CURRENT = "2026-12-v3"
 
 
 def delete_me(

@@ -1,0 +1,7 @@
+# Red run, backend, before the implementation (2026-12-16)
+Command: pytest tests/unit/test_practice_recommendations.py tests/integration/test_practice_recommendations_api.py (disposable PostgreSQL 15)
+ERROR tests/unit/test_practice_recommendations.py
+Failure summary: collection error. The module `app.services.practice_recommendations` does not exist
+(ModuleNotFoundError at import of the unit tests); the integration tests need the setting
+`adaptive_recommendations_enabled` and the route `GET /subjects/{id}/practice-recommendations`, which do not exist either.
+No test of the change passes before the implementation.

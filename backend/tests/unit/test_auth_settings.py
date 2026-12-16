@@ -30,7 +30,7 @@ def test_defaults_are_applied() -> None:
     assert settings.jwt_issuer == "asistenteia"
     assert settings.jwt_audience == "asistenteia-api"
     assert settings.jwt_expire_minutes == 60
-    assert settings.privacy_policy_version == "2026-12-v2"
+    assert settings.privacy_policy_version == "2026-12-v3"
     assert settings.login_rate_limit == "10/minute"
     assert settings.register_rate_limit == "5/minute"
     assert settings.jwt_secret.get_secret_value() == TEST_JWT_SECRET

@@ -76,6 +76,7 @@ ROUTES: dict[tuple[str, str], frozenset[UserRole]] = {
     ("GET", SUBJECT + "/practice-progress"): STUDENT,
     ("GET", SUBJECT + "/practice-evolution/{document_id}"): STUDENT,
     ("GET", "/users/me/practice-overview"): STUDENT,
+    ("GET", SUBJECT + "/practice-recommendations"): STUDENT,
     ("DELETE", SUBJECT + "/practice-history/{attempt_id}"): STUDENT,
     ("DELETE", SUBJECT + "/practice-history"): STUDENT,
     ("DELETE", "/users/me/practice-history"): STUDENT,
@@ -99,6 +100,7 @@ SWITCHES = (
     "student_practice_enabled",
     "practice_history_enabled",
     "learning_progress_enabled",
+    "adaptive_recommendations_enabled",
 )
 
 
@@ -210,7 +212,7 @@ def test_an_administrator_manages_only_its_own_account(
     assert me.status_code == 200
     assert me.json()["role"] == "admin" and me.json()["email"] == admin.email
     accepted = client.post(
-        f"{API}/users/me/consent", headers=bearer(token), json={"consent_version": "2026-12-v2"}
+        f"{API}/users/me/consent", headers=bearer(token), json={"consent_version": "2026-12-v3"}
     )
     assert accepted.status_code == 200
     assert client.delete(f"{API}/users/me/consent", headers=bearer(token)).status_code == 200

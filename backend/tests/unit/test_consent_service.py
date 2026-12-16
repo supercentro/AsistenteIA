@@ -40,11 +40,11 @@ def test_user_with_outdated_consent_has_no_current_consent() -> None:
 
 
 def test_user_with_current_consent_has_current_consent() -> None:
-    assert has_current_consent(user("2026-12-v2"), settings()) is True
+    assert has_current_consent(user("2026-12-v3"), settings()) is True
 
 
 def test_consent_becomes_outdated_when_the_configured_version_changes() -> None:
-    accepted = user("2026-12-v2")
+    accepted = user("2026-12-v3")
 
     assert has_current_consent(accepted, settings("2027-01-v2")) is False
 

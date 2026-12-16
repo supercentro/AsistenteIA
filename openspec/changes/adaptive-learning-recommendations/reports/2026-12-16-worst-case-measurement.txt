@@ -1,0 +1,13 @@
+# Worst-case measurement of D12 (2026-12-16), disposable PostgreSQL 15 + pgvector, one student
+Script: 2026-12-16-worst-case-measurement.py (the seed is proven by the counts below: 1 200 000 answers, 200 000 behind the heavy subject)
+
+seed {'practice_attempts': 12000, 'practice_attempt_answers': 1200000, 'practice_questions': 25000}
+answers behind the heavy subject 200000
+subject of 10 documents (1 000 000 answers behind it): median 118 ms, max 138 ms
+  attempts 500 total 60 shown 5 kinds ['reinforce', 'reinforce', 'reinforce', 'reinforce', 'reinforce'] statements per read 4
+heavy subject of 50 documents, 40 practised: median 224 ms, max 252 ms
+  attempts 2000 total 250 shown 5 kinds ['reinforce', 'reinforce', 'reinforce', 'reinforce', 'reinforce'] statements per read 5
+
+Statements per read: 5, constant for both subjects (the user row reload is the test's own rollback; the read itself is 4: enrolment, attempt count, latest answer to each question, coverage per document).
+First measurement, before reading only the latest answer of each question (all stored answers loaded and reduced in Python): 511 ms median for 10 documents and 1989 ms for the heavy subject; replaced by DISTINCT ON in the repository, which is the code measured above.
+Limit recorded: median under 300 ms at the documented maximum of 50 attempts x 100 answers per document; the heavy subject (50 documents) stays under 300 ms as well. The answers table keeps no index on the question: no index was added.

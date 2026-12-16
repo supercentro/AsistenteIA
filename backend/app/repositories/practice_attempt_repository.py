@@ -51,6 +51,16 @@ class OverviewSubject(NamedTuple):
     last_practised_at: datetime
 
 
+class DocumentCoverageRow(NamedTuple):
+    """Coverage of one document by one student (change `adaptive-learning-recommendations`)."""
+
+    document_id: uuid.UUID
+    filename: str
+    published: int
+    answered: int
+    practised: bool
+
+
 class PracticeAttemptRepository:
     def __init__(self, session: Session) -> None:
         self._session = session
@@ -239,6 +249,37 @@ class PracticeAttemptRepository:
         )
         return self._session.execute(statement).all()
 
+    def latest_answers(
+        self, *, student_id: uuid.UUID, subject_id: uuid.UUID
+    ) -> Sequence[AnswerHistoryRow]:
+        """The latest stored answer to each question of the subject (tie by attempt identifier,
+        the rule of `practice_progress`), so that the superseded answers, which can be many, are
+        neither transferred nor sorted in Python."""
+        statement = (
+            select(
+                PracticeAttemptAnswer.question_id,
+                PracticeAttempt.document_id,
+                Document.filename,
+                PracticeAttemptAnswer.topic_title,
+                PracticeAttemptAnswer.is_correct,
+                PracticeAttempt.created_at,
+                PracticeAttempt.id,
+            )
+            .join(PracticeAttempt, PracticeAttempt.id == PracticeAttemptAnswer.attempt_id)
+            .join(Document, Document.id == PracticeAttempt.document_id)
+            .where(
+                PracticeAttempt.student_id == student_id,
+                PracticeAttempt.subject_id == subject_id,
+            )
+            .distinct(PracticeAttemptAnswer.question_id)
+            .order_by(
+                PracticeAttemptAnswer.question_id,
+                PracticeAttempt.created_at.desc(),
+                PracticeAttempt.id.desc(),
+            )
+        )
+        return self._session.execute(statement).all()
+
     def evolution_answers(
         self, *, student_id: uuid.UUID, subject_id: uuid.UUID, document_id: uuid.UUID
     ) -> Sequence[EvolutionRow]:
@@ -283,6 +324,61 @@ class PracticeAttemptRepository:
         )
         published, answered = self._session.execute(statement).one()
         return answered, published
+
+    def document_coverage(
+        self, *, student_id: uuid.UUID, subject_id: uuid.UUID
+    ) -> list[DocumentCoverageRow]:
+        """Per document with published questions: how many, how many the student answered at the
+        question's current revision, and whether the student saved any attempt of it.
+
+        The student's answers of the subject are read once and joined to the published questions
+        (an EXISTS per question would search the unindexed question column once per row).
+        """
+        answered = (
+            select(
+                PracticeAttemptAnswer.question_id.label("question_id"),
+                PracticeAttemptAnswer.question_revision.label("revision"),
+            )
+            .join(PracticeAttempt, PracticeAttempt.id == PracticeAttemptAnswer.attempt_id)
+            .where(
+                PracticeAttempt.student_id == student_id,
+                PracticeAttempt.subject_id == subject_id,
+            )
+            .distinct()
+            .subquery()
+        )
+        practised = (
+            select(PracticeAttempt.document_id.label("document_id"))
+            .where(
+                PracticeAttempt.student_id == student_id,
+                PracticeAttempt.subject_id == subject_id,
+            )
+            .distinct()
+            .subquery()
+        )
+        statement = (
+            select(
+                Document.id,
+                Document.filename,
+                func.count(PracticeQuestion.id),
+                func.count(answered.c.question_id),
+                func.bool_or(practised.c.document_id.is_not(None)),
+            )
+            .select_from(PracticeQuestion)
+            .join(Document, Document.id == PracticeQuestion.document_id)
+            .outerjoin(
+                answered,
+                (answered.c.question_id == PracticeQuestion.id)
+                & (answered.c.revision == PracticeQuestion.revision),
+            )
+            .outerjoin(practised, practised.c.document_id == Document.id)
+            .where(
+                PracticeQuestion.subject_id == subject_id,
+                PracticeQuestion.state == QuestionState.PUBLISHED,
+            )
+            .group_by(Document.id, Document.filename)
+        )
+        return [DocumentCoverageRow(*row) for row in self._session.execute(statement)]
 
     def overview_subjects(
         self, *, student_id: uuid.UUID, limit: int, offset: int
