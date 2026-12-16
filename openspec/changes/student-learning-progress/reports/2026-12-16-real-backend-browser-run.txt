@@ -1,0 +1,18 @@
+PASS  the consent step shows the new policy version 2026-12-v2
+PASS  the student reads three published questions  (3)
+PASS  overview: heading focused on arrival
+PASS  overview: shows the subject with 3 attempts and 100 %
+PASS  overview: no horizontal scroll at 320 px
+PASS  overview: axe reports no violation
+PASS  history with the evolution link: no horizontal scroll at 320 px
+PASS  history with the evolution link: axe reports no violation
+PASS  evolution: heading focused on arrival
+PASS  evolution: the table has one row per attempt (3)  (3)
+PASS  evolution: cumulative figures 0, 67 and 100
+PASS  evolution: neutral change shown (100 points) and coverage 3 of 3
+PASS  evolution: no horizontal scroll at 320 px
+PASS  evolution: axe reports no violation
+PASS  unknown document: 404 from the real server  (404)
+PASS  the three views issued only GET requests
+PASS  no uncaught page error
+SUMMARY 17 passed, 0 failed

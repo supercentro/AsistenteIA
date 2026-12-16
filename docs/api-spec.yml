@@ -269,7 +269,7 @@ paths:
               type: object
               required: [consent_version]
               properties:
-                consent_version: { type: string, minLength: 1, maxLength: 20, example: "2026-12-v1" }
+                consent_version: { type: string, minLength: 1, maxLength: 20, example: "2026-12-v2" }
       responses:
         '200':
           description: Consent recorded (version and date updated, also on re-acceptance)
@@ -1042,6 +1042,70 @@ paths:
         '404': { $ref: '#/components/responses/NotFound' }
         '500': { $ref: '#/components/responses/InternalError' }
         '503': { $ref: '#/components/responses/ServiceUnavailable' }
+  /subjects/{subject_id}/practice-evolution/{document_id}:
+    parameters:
+      - $ref: '#/components/parameters/SubjectId'
+      - name: document_id
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    get:
+      tags: [Practice]
+      summary: Evolution and coverage of the caller's saved practice of one document
+      description: |
+        Needs the four switches (`PRACTICE_QUESTIONS_ENABLED`, `STUDENT_PRACTICE_ENABLED`,
+        `PRACTICE_HISTORY_ENABLED` and `LEARNING_PROGRESS_ENABLED`; `404` otherwise) and enrolment in
+        the subject. Consent is not required. Derived on reading; nothing is stored.
+        One point per saved attempt in time order, with its own (session) result and the cumulative
+        result after it (each distinct question counts once, with its latest answer so far).
+        `change_points` is the difference between the latest and the first cumulative percentage
+        and is `null` with fewer than 3 attempts. `coverage.answered` counts the published
+        questions answered at their current revision. An unknown or foreign document is the same
+        `404`.
+      responses:
+        '200':
+          description: The series of the document
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/EvolutionResponse' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403':
+          description: Error code `FORBIDDEN` (not a student)
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '500': { $ref: '#/components/responses/InternalError' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
+  /users/me/practice-overview:
+    get:
+      tags: [Practice]
+      summary: Subjects where the caller has saved practice, most recently practised first
+      description: |
+        Needs the four switches (`404` otherwise). Lists only subjects where the student is still
+        enrolled; the figures are the cumulative ones of `practice-progress`. Consent is not
+        required. Derived on reading; nothing is stored.
+      parameters:
+        - name: limit
+          in: query
+          required: false
+          schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+        - name: offset
+          in: query
+          required: false
+          schema: { type: integer, minimum: 0, maximum: 1000000, default: 0 }
+      responses:
+        '200':
+          description: A page of subjects
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/OverviewResponse' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403':
+          description: Error code `FORBIDDEN` (not a student)
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/ValidationError' }
+        '500': { $ref: '#/components/responses/InternalError' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
   /users/me/practice-history:
     delete:
       tags: [Practice]
@@ -1792,6 +1856,50 @@ components:
         attempts: { type: integer }
         subject: { $ref: '#/components/schemas/CumulativeFigures' }
         topics: { type: array, items: { $ref: '#/components/schemas/CumulativeTopic' } }
+    EvolutionPoint:
+      type: object
+      required: [attempt_id, created_at, answered, correct, session_percent, cumulative_answered, cumulative_correct, cumulative_percent]
+      properties:
+        attempt_id: { type: string, format: uuid }
+        created_at: { type: string, format: date-time }
+        answered: { type: integer }
+        correct: { type: integer }
+        session_percent: { type: integer }
+        cumulative_answered: { type: integer }
+        cumulative_correct: { type: integer }
+        cumulative_percent: { type: integer }
+    Coverage:
+      type: object
+      required: [answered, published]
+      properties:
+        answered: { type: integer }
+        published: { type: integer }
+    EvolutionResponse:
+      type: object
+      required: [document_id, filename, points, change_points, coverage]
+      properties:
+        document_id: { type: string, format: uuid }
+        filename: { type: string }
+        points: { type: array, items: { $ref: '#/components/schemas/EvolutionPoint' } }
+        change_points: { type: integer, nullable: true }
+        coverage: { $ref: '#/components/schemas/Coverage' }
+    OverviewItem:
+      type: object
+      required: [subject_id, subject_name, attempts, last_practised_at, answered, correct, percent]
+      properties:
+        subject_id: { type: string, format: uuid }
+        subject_name: { type: string }
+        attempts: { type: integer }
+        last_practised_at: { type: string, format: date-time }
+        answered: { type: integer }
+        correct: { type: integer }
+        percent: { type: integer }
+    OverviewResponse:
+      type: object
+      required: [items, total]
+      properties:
+        items: { type: array, items: { $ref: '#/components/schemas/OverviewItem' } }
+        total: { type: integer }
     PracticeTopicOption:
       type: object
       required: [id, title, start_page, end_page]

@@ -23,7 +23,7 @@ from app.schemas.consent import ConsentRequest
 from app.services.consent_service import ConsentService
 from tests.constants import TEST_JWT_SECRET
 
-CURRENT = "2026-12-v1"
+CURRENT = "2026-12-v2"
 
 
 class RecordingSession:

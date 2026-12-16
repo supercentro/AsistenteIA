@@ -27,7 +27,7 @@ from tests.sql_support import count, run, scalar
 
 CONSENT = "/api/v1/users/me/consent"
 ME = "/api/v1/users/me"
-CURRENT = "2026-12-v1"
+CURRENT = "2026-12-v2"
 OUTDATED = "2025-01-v0"
 COLUMNS = "consent_version, consent_accepted_at, consent_withdrawn_at, consent_withdrawn_version"
 Stored = tuple[str | None, datetime | None, datetime | None, str | None]
@@ -278,17 +278,17 @@ def _wait_for_a_blocked_request(url: str) -> None:
     [
         # An acceptance in progress commits first: the withdrawal must see it and move it aside.
         (
-            "UPDATE users SET consent_version = '2026-12-v1', consent_accepted_at = now(), "
+            "UPDATE users SET consent_version = '2026-12-v2', consent_accepted_at = now(), "
             "consent_withdrawn_at = NULL, consent_withdrawn_version = NULL WHERE id = :id",
             "delete",
-            (None, "2026-12-v1"),
+            (None, "2026-12-v2"),
         ),
         # A withdrawal in progress commits first: the acceptance must win and clear it.
         (
             "UPDATE users SET consent_withdrawn_version = consent_version, consent_version = NULL, "
             "consent_withdrawn_at = now() WHERE id = :id",
             "post",
-            ("2026-12-v1", None),
+            ("2026-12-v2", None),
         ),
     ],
 )

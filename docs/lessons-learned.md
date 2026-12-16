@@ -714,3 +714,17 @@ Sources: `openspec/changes/archive/2026-10-27-project-scaffold/` and `.../2026-1
 - **Preventive measure:** when a script could change the system, check a copy in which the dangerous command is textually replaced by a name that does not exist elsewhere, and refuse to run if the original name remains.
 - **Status:** applied to the validation of change `scheduled-audit-purge`; manual practice.
 - **Evidence:** `openspec/changes/archive/2026-12-13-scheduled-audit-purge/reports/`.
+
+### L77. An EXISTS over a column nobody indexed reads the whole table once per row: measure the new query with the largest realistic table
+
+- **What happened:** the coverage of a document asked, for each of its 100 questions, whether the student had an answer to it, searching all the student's answers by question (no index on that column). It passed every test and took 2.06 s with 1 000 000 stored answers. Restricting the search to the at most 50 attempts of the document brought it to 19 ms. Found by the worst-case measurement of the change, before review.
+- **Preventive measure:** a read that correlates with a large table is measured with the table at its documented maximum and its plan is read; limit the inner search by the key the table is indexed on first.
+- **Status:** applied (`student-learning-progress`, design D9; measurements in `reports/`); manual practice.
+- **Evidence:** `openspec/changes/student-learning-progress/reports/`.
+
+### L78. A focus-on-mount hook in a page that first shows a loading state never focuses anything
+
+- **What happened:** the new pages called the hook in the page component, whose heading appears only after the data arrive. The reference was empty when the effect ran, so the heading never received focus. Component tests in jsdom passed because the data were already cached; the committed browser test failed on `toBeFocused`.
+- **Preventive measure:** put the heading and its hook in a component that is mounted only with the data, as the history page does, and assert the focus in a component test.
+- **Status:** applied (`FocusHeading`; assertions in `LearningProgress.test.tsx` and the browser test).
+- **Evidence:** `frontend/src/components/FocusHeading.tsx`, `frontend/e2e/learning-progress.mocked.spec.ts`.

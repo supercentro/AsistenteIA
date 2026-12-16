@@ -44,7 +44,7 @@ from tests.sql_support import insert_document as insert_document_row
 from tests.sql_support import run
 
 API = "/api/v1"
-CURRENT = "2026-12-v1"
+CURRENT = "2026-12-v2"
 MARKDOWN = b"# Limits\n\nA limit describes the value a function approaches near a point."
 TEXT = b"Derivatives measure the rate of change of a function over time."
 
@@ -88,6 +88,14 @@ SCENARIOS = {
         "DELETE",
         f"{API}/users/me/practice-history",
     ): "test_saved_practice_is_written_and_deleted_under_the_app_role",
+    (
+        "GET",
+        f"{API}/subjects/{{subject_id}}/practice-evolution/{{document_id}}",
+    ): "test_learning_progress_is_read_under_the_app_role",
+    (
+        "GET",
+        f"{API}/users/me/practice-overview",
+    ): "test_learning_progress_is_read_under_the_app_role",
     ("GET", f"{API}/health"): "test_registration_login_profile_and_consent_are_persisted",
     ("POST", f"{API}/auth/register"): "test_registration_login_profile_and_consent_are_persisted",
     ("POST", f"{API}/auth/login"): "test_registration_login_profile_and_consent_are_persisted",
@@ -1055,3 +1063,54 @@ def test_saved_practice_is_written_and_deleted_under_the_app_role(
         assert kept() == 0
 
     assert one(cluster, own_database, "SELECT count(*) FROM practice_attempt_answers") == 0
+
+
+def test_learning_progress_is_read_under_the_app_role(cluster: Cluster, own_database: str) -> None:
+    """Change `student-learning-progress`: the two derived readings under the real grants."""
+    admin = cluster.admin(own_database)
+    switches = {
+        "practice_questions_enabled": True,
+        "student_practice_enabled": True,
+        "practice_history_enabled": True,
+        "learning_progress_enabled": True,
+    }
+    student = insert_user(admin, "progress.student@example.com", UserRole.STUDENT)
+    with api(cluster, own_database, **switches) as client:
+        _, _, subject = teacher_and_subject(cluster, own_database, client)
+        insert_enrollment(admin, subject, student.id)
+        document = insert_document_row(admin, uuid.UUID(subject), "notes.md", "ready")
+        question = uuid.uuid4()
+        run(
+            admin,
+            "INSERT INTO practice_questions (id, subject_id, document_id, state, text, options, "
+            "correct_option, explanation, revision) "
+            "VALUES (:q, :s, :d, 'published', 'Q?', '{a,b,c,d}', 0, 'Because.', 1)",
+            q=question,
+            s=uuid.UUID(subject),
+            d=document,
+        )
+        headers = bearer(login_token(client, student.email, DEFAULT_PASSWORD))
+        client.post(f"{API}/users/me/consent", json={"consent_version": CURRENT}, headers=headers)
+        saved = client.post(
+            f"{API}/subjects/{subject}/practice/{document}/attempts",
+            json={
+                "attempt_key": str(uuid.uuid4()),
+                "answers": [{"question_id": str(question), "revision": 1, "selected_option": 0}],
+            },
+            headers=headers,
+        )
+        assert saved.status_code == 201, saved.text
+        before = one(cluster, own_database, "SELECT count(*) FROM practice_attempt_answers")
+
+        evolution = client.get(
+            f"{API}/subjects/{subject}/practice-evolution/{document}", headers=headers
+        )
+        assert evolution.status_code == 200, evolution.text
+        assert evolution.json()["coverage"] == {"answered": 1, "published": 1}
+        assert evolution.json()["points"][0]["cumulative_percent"] == 100
+        overview = client.get(f"{API}/users/me/practice-overview", headers=headers)
+        assert overview.status_code == 200, overview.text
+        assert overview.json()["total"] == 1
+        assert overview.json()["items"][0]["subject_id"] == subject
+
+    assert one(cluster, own_database, "SELECT count(*) FROM practice_attempt_answers") == before

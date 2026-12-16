@@ -206,7 +206,7 @@ export const strings = {
         heading: 'Para qué se usan y con qué base',
         paragraphs: [
           'Los datos se usan para dar el servicio: autenticar la cuenta, generar respuestas con el material de la asignatura y mostrar el historial de conversaciones. Por cada fuente citada también se guardan su posición y su puntuación de similitud, para poder analizar la calidad de las respuestas. Los registros técnicos de la aplicación no incluyen el contenido de los mensajes.',
-          'La práctica que se decide guardar se usa solo para mostrar a quien la guardó su historial, sus cifras acumuladas, la comparación entre intentos y sugerencias de repaso hechas con reglas fijas.',
+          'La práctica que se decide guardar se usa solo para mostrar a quien la guardó su historial, sus cifras acumuladas, la comparación entre intentos y sugerencias de repaso hechas con reglas fijas y, calculadas en el momento de mostrarlas, la evolución de sus resultados en el tiempo por documento, cuántas de las preguntas publicadas ya respondió y un resumen de sus asignaturas. Para eso no se guarda nada más, no se compara con otras personas, no se califica y no se envía a Gemini.',
           '[A COMPLETAR POR LA INSTITUCIÓN (revisión legal): fundamento jurídico del tratamiento conforme a la Ley 25.326, incluido el alcance del consentimiento.]',
         ],
         items: [] as readonly string[],
@@ -837,6 +837,62 @@ export const strings = {
       look: 'Para echarle una mirada.',
       fewAnswers: 'Con pocas respuestas no se puede concluir que un tema presente dificultades.',
       reviewTitle: 'Material para revisar',
+    },
+  },
+  learningProgress: {
+    link: 'Mi progreso',
+    evolutionLink: (name: string) => `Ver la evolución de ${name}`,
+
+    missing: 'La asignatura o el documento no existe o la cuenta ya no tiene acceso a él.',
+    notice:
+      'Solo lo ve usted. Son resultados de su propia práctica guardada, sin calificación. Las preguntas pueden contener errores. Si borra intentos, estas cifras cambian.',
+    overview: {
+      title: 'Mi progreso',
+      empty: 'Todavía no guardó ninguna práctica.',
+      listLabel: 'Asignaturas con práctica guardada',
+      summary: (attempts: number, at: string) =>
+        `${attempts === 1 ? '1 intento guardado' : `${attempts} intentos guardados`}; el último, el ${dateTime(at)}`,
+      figure: (correct: number, answered: number, percent: number) =>
+        `Acumulado: ${correct} de ${answered} preguntas distintas correctas (${percent} %)`,
+      open: (name: string) => `Práctica guardada de ${name}`,
+      newer: 'Más recientes',
+      older: 'Más antiguas',
+      range: (from: number, to: number, total: number) => `${from} a ${to} de ${total}`,
+    },
+    evolution: {
+      title: (name: string) => `Evolución de ${name}`,
+      empty: 'Todavía no guardó ninguna práctica de este documento.',
+      stored: 'Cubre los intentos que siguen guardados.',
+      chartLabel: (attempts: number, first: number, last: number) =>
+        `Gráfico de ${attempts} intentos guardados: el acumulado va de ${first} % a ${last} %. Los mismos datos están en la tabla.`,
+      legendSession: 'Resultado de cada intento',
+      legendCumulative: 'Acumulado después de cada intento',
+      axisAttempt: 'Intento',
+
+      pointLabel: (number: number, session: number, cumulative: number) =>
+        `Intento ${number}: ${session} % en el intento, ${cumulative} % acumulado`,
+      table: {
+        caption: 'Datos del gráfico',
+        at: (iso: string) => dateTime(iso),
+        attempt: 'Intento',
+        date: 'Fecha',
+        session: 'Resultado del intento',
+        cumulative: 'Acumulado después',
+        sessionCell: (correct: number, answered: number, percent: number) =>
+          `${correct} de ${answered} (${percent} %)`,
+        cumulativeCell: (correct: number, answered: number, percent: number) =>
+          `${correct} de ${answered} (${percent} %)`,
+      },
+      change: (points: number) => {
+        const sign = points > 0 ? '+' : points < 0 ? '−' : ''
+        return `Diferencia del acumulado entre el primer y el último intento: ${sign}${Math.abs(points)} puntos porcentuales.`
+      },
+      tooFew: 'Con menos de 3 intentos guardados no se indica una diferencia.',
+      coverage: (answered: number, published: number) =>
+        `Preguntas publicadas respondidas con su redacción actual: ${answered} de ${published}.`,
+      noPublished: 'Este documento no tiene preguntas publicadas.',
+      coverageNote: 'Si el docente cambia una pregunta, deja de contarse como respondida.',
+      history: 'Ver la práctica guardada',
     },
   },
   practiceHistory: {

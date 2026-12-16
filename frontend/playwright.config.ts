@@ -30,6 +30,7 @@ export default defineConfig({
       VITE_PRACTICE_QUESTIONS_ENABLED: 'true',
       VITE_STUDENT_PRACTICE_ENABLED: 'true',
       VITE_PRACTICE_HISTORY_ENABLED: 'true',
+      VITE_LEARNING_PROGRESS_ENABLED: 'true',
     },
   },
 })

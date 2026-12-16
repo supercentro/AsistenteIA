@@ -9,6 +9,7 @@ import { RequireRole } from './components/RequireRole'
 import { RoleHome } from './components/RoleHome'
 import {
   llmUsageDashboardEnabled,
+  learningProgressEnabled,
   practiceHistoryEnabled,
   practiceQuestionsEnabled,
   studentPracticeEnabled,
@@ -34,6 +35,8 @@ const TeacherRecommendationsPage = lazy(() => import('./pages/TeacherRecommendat
 const PracticeQuestionsPage = lazy(() => import('./pages/PracticeQuestionsPage'))
 const StudentPracticePage = lazy(() => import('./pages/StudentPracticePage'))
 const PracticeHistoryPage = lazy(() => import('./pages/PracticeHistoryPage'))
+const PracticeOverviewPage = lazy(() => import('./pages/PracticeOverviewPage'))
+const PracticeEvolutionPage = lazy(() => import('./pages/PracticeEvolutionPage'))
 const ChatPage = lazy(() => import('./pages/ChatPage'))
 const AccountPage = lazy(() => import('./pages/AccountPage'))
 const AdminHomePage = lazy(() => import('./pages/AdminHomePage'))
@@ -116,6 +119,15 @@ export default function App() {
                     <Route
                       path="/subjects/:subjectId/practice-history/:attemptId"
                       element={<PracticeHistoryPage />}
+                    />
+                  </>
+                ) : null}
+                {learningProgressEnabled() ? (
+                  <>
+                    <Route path="/practice-overview" element={<PracticeOverviewPage />} />
+                    <Route
+                      path="/subjects/:subjectId/practice-evolution/:documentId"
+                      element={<PracticeEvolutionPage />}
                     />
                   </>
                 ) : null}

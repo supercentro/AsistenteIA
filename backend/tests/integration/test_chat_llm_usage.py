@@ -26,7 +26,7 @@ from tests.integration.helpers import (
 from tests.sql_support import insert_chunk, insert_document, run, scalar
 
 CONTENT = "algebra equations formulas"
-CONSENT = {"consent_version": "2026-12-v1"}
+CONSENT = {"consent_version": "2026-12-v2"}
 QUESTION = "algebra equations"
 
 

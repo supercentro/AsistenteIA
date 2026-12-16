@@ -74,3 +74,11 @@ export function studentPracticeEnabled(): boolean {
 export function practiceHistoryEnabled(): boolean {
   return studentPracticeEnabled() && import.meta.env.VITE_PRACTICE_HISTORY_ENABLED === 'true'
 }
+
+/**
+ * Switch of the progress views of the saved practice (change `student-learning-progress`). It needs
+ * the saved practice, like the backend, which decides. Only `true` turns it on.
+ */
+export function learningProgressEnabled(): boolean {
+  return practiceHistoryEnabled() && import.meta.env.VITE_LEARNING_PROGRESS_ENABLED === 'true'
+}

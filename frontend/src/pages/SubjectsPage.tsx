@@ -7,7 +7,11 @@ import { LoadingState } from '../components/LoadingState'
 import { useSession } from '../hooks/useSession'
 import { useSubjects } from '../hooks/useSubjects'
 import { ApiError, messageFor } from '../lib/apiError'
-import { practiceHistoryEnabled, studentPracticeEnabled } from '../lib/features'
+import {
+  learningProgressEnabled,
+  practiceHistoryEnabled,
+  studentPracticeEnabled,
+} from '../lib/features'
 import { strings } from '../lib/strings.es'
 
 /**
@@ -102,6 +106,13 @@ export default function SubjectsPage() {
         {isTeacher ? strings.subjects.titleTeacher : strings.subjects.titleStudent}
       </h1>
       {isTeacher ? <CreateSubjectForm userId={userId} /> : null}
+      {!isTeacher && learningProgressEnabled() ? (
+        <p>
+          <Link className="text-sm underline" to="/practice-overview">
+            {strings.learningProgress.link}
+          </Link>
+        </p>
+      ) : null}
       {content}
       {isTeacher ? null : <HistorySection userId={userId} />}
     </div>

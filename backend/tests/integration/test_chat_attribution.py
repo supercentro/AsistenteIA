@@ -25,7 +25,7 @@ from tests.sql_support import insert_chunk, insert_document
 CHAT = "/api/v1/chat"
 CONVERSATIONS = "/api/v1/conversations"
 CONSENT = "/api/v1/users/me/consent"
-CONSENT_VERSION = "2026-12-v1"
+CONSENT_VERSION = "2026-12-v2"
 CONTENT = "algebra equations formulas about attribution"
 
 
