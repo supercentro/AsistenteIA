@@ -6,7 +6,7 @@
 
 - [x] 1.1 Owner approved D1, D2, D3, D5, D6, D7, D9 and D10 with the recommended options, and the overview inside this change, on 2026-12-15
 - [x] 1.2 Recorded the approved authorisation (2026-12-15) in `docs/base-standards.md` section 8, `openspec/config.yaml` and `docs/roadmap.md` with the wording of D10, R-D10, TD-104 and TD-106 left open
-- [ ] 1.3 D7 is approved: the owner reviews the new privacy wording before it is written in the frontend
+- [x] 1.3 D7 is approved: the owner reviews the new privacy wording before it is written in the frontend (the owner ratified the functional approval of the wording of `2026-12-v2` on 2026-12-16; it is not a legal opinion, TD-064 and R-D10 stay open)
 
 ## 2. Backend (no migration: D1; `alembic check` must still report no drift)
 
@@ -22,7 +22,7 @@
 
 - [x] 3.1 Failing component tests: evolution chart and equivalent table, session and cumulative labelled apart, notice of too few attempts, neutral difference with positive, zero and negative values, coverage "n of m" and the empty cases, overview list and empty state, error without stale figures, frontend switch off leaves no entry, route or request
 - [x] 3.2 Service, hooks, chart and table components, strings in `strings.es.ts`, entry points from the saved-practice page and the account area; inline SVG with no new dependency (a library needs its own approval); the `dataviz` skill applied, colour never the only carrier
-- [ ] 3.3 D7 approved: the new privacy wording and the re-acceptance flow
+- [x] 3.3 D7 approved: the new privacy wording and the re-acceptance flow (same ratification of 2026-12-16; the re-acceptance flow was seen in the browser run of task 7.1)
 - [x] 3.4 Committed Playwright test of the evolution, coverage and overview at 320 px with no accessibility violation, using the existing mocked-suite conventions (and a request guard that fails on any unexpected call)
 
 ## 4. Review and update existing tests (MANDATORY)
@@ -44,14 +44,19 @@
 ## 8. Documentation (MANDATORY)
 
 - [x] 8.1 `docs/api-spec.yml` and generated types, `docs/development_guide.md` (switch and measurements), `docs/technical-debt.md` (limits of the figures: unvalidated thresholds, doubtful question quality, dependence on stored attempts; TD-104 and TD-106 stay open), standards text of D10; `docs/data-model.md` unchanged and said so
-- [x] 8.2 `docs/lessons-learned.md` if the review or the measurements show a lesson; `prompts.md` only with the owner's approval
+- [x] 8.2 `docs/lessons-learned.md` if the review or the measurements show a lesson; `prompts.md` only with the owner's approval (approved on 2026-12-16 and written in the closing pull request, section 26)
 
 ## 9. Final verification
 
-- [x] 9.1 All MUST gates of `docs/base-standards.md` section 9 after the last change (ruff check without cache, ruff format, mypy strict, unit, integration, privilege gate, `alembic check`, frontend tests, lint, build, Playwright)
+- [x] 9.1 All MUST gates of `docs/base-standards.md` section 9 after the last change (ruff check without cache, ruff format, mypy strict, unit, integration, privilege gate, `alembic check`, frontend tests, lint, build, Playwright) (`alembic check` was not run locally because there is no model or migration change; the CI step that runs it was green on the pull request and on `main`)
 - [x] 9.2 Independent adversarial review by a separate subagent (personal data and authorization): findings, fixes and verdict recorded in `reports/`; no open blocker or major
 - [x] 9.3 Traceability before archive: status codes, limits and fields agree across `docs/api-spec.yml`, this spec, the tests and the code
 
 ## Workflow follow-up
 
-- [ ] 10.1 Commit, push, pull request, merge, archive, local environment update and any switch activation each wait for the owner's explicit authorisation
+- [x] 10.1 Commit, push, pull request #122 and its merge into `main` (`df33655`, 2026-12-16): each was authorised by the owner and executed
+- [x] 10.2 Archive of the change, sync of its specification, lessons learned and `prompts.md`, in a closing pull request that is not merged by this session (authorised on 2026-12-16)
+- [ ] 10.3 Merge of the closing pull request: waits for the owner's explicit authorisation
+- [ ] 10.4 Update of the owner's local environment with this code: pending, not authorised and not executed (no migration is needed, there is none in this change; the switch is read when the containers start)
+- [ ] 10.5 Activation of `LEARNING_PROGRESS_ENABLED` and `VITE_LEARNING_PROGRESS_ENABLED`: pending, not authorised and not executed; the switches stay off and real students stay blocked by R-D10, TD-003, TD-063 and TD-064
+- [ ] 10.6 Validation of the three views by hand on the owner's stack with the demo data, after 10.4 and 10.5: pending (the browser run of task 7.1 used a disposable stack)
