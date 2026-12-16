@@ -52,7 +52,7 @@ The system SHALL return an empty list, with the number of saved attempts, when t
 - **THEN** the list is empty, the number of attempts is `0` and no document is suggested
 
 ### Requirement: A topic to reinforce
-The system SHALL recommend `reinforce` for a topic (document and title) with at least 3 distinct answered questions of which half or more are wrong in their latest stored answer, with the same rule and thresholds as the cumulative figures of `practice-assessment`.
+The system SHALL recommend `reinforce` for a topic (document and title) with at least 3 distinct answered questions of which half or more are wrong in their latest stored answer, with the thresholds of `practice-assessment`. Only answers to questions published when the list is read SHALL count, for `reinforce` and `look`; no stored answer SHALL be changed or deleted.
 
 #### Scenario: Enough answers, mostly wrong
 - **WHEN** 2 of 3 questions of a topic are wrong in their latest answer
@@ -62,8 +62,24 @@ The system SHALL recommend `reinforce` for a topic (document and title) with at 
 - **WHEN** a question was wrong and its latest answer is right
 - **THEN** it counts as right
 
+#### Scenario: Figures can differ from the history
+- **WHEN** some stored answers belong to questions that are no longer published
+- **THEN** the history and its cumulative figures still count them and the recommendation does not
+
+#### Scenario: A withdrawn topic beside a published one
+- **WHEN** every question of a topic answered wrong is deleted or returned to draft and its document still has other published questions
+- **THEN** the topic is not recommended, the stored answers remain and the history keeps showing them
+
+#### Scenario: A topic withdrawn in part
+- **WHEN** some questions of a topic are no longer published
+- **THEN** only the answers to the published ones are counted, in the figures and against the minimum of 3
+
+#### Scenario: A question published again
+- **WHEN** a question returned to draft is published again and the student has not answered it since
+- **THEN** its latest stored answer counts again
+
 ### Requirement: A topic to look at
-The system SHALL recommend `look` for a topic with at least one wrong latest answer that does not reach the bar of `reinforce`, and SHALL mark the item `few` when fewer than 3 questions of the topic were answered.
+The system SHALL recommend `look` for a topic with at least one wrong latest answer to a published question that does not reach the bar of `reinforce`, and SHALL mark the item `few` when fewer than 3 published questions of the topic were answered.
 
 #### Scenario: Small sample
 - **WHEN** the only answered question of a topic is wrong
@@ -74,7 +90,7 @@ The system SHALL recommend `look` for a topic with at least one wrong latest ans
 - **THEN** the topic is recommended as `look` and not marked `few`
 
 #### Scenario: Nothing wrong
-- **WHEN** every latest answer of a topic is right
+- **WHEN** every latest answer to a published question of a topic is right
 - **THEN** the topic is not recommended by this rule
 
 ### Requirement: A document with questions left
@@ -112,7 +128,7 @@ The system SHALL order the items by kind (`reinforce`, `look`, `continue`, `star
 - **THEN** 5 are returned in order and the total is `8`
 
 ### Requirement: Each recommendation says why
-Each item SHALL carry its kind, the document and the topic title it refers to, and the counts it was derived from (answered, correct and, for the last two kinds, published), and no free text, level, score, rank or prediction. The interface SHALL state, in words, the rule of the kind and the figures, SHALL speak of this practice and never of the student's ability, and SHALL say that the list is a suggestion by fixed rules that can be wrong, with the doubtful quality of the questions as one cause.
+Each item SHALL carry its kind, the document and topic title, and the counts it was derived from, and no free text, level, score, rank or prediction. The interface SHALL state the rule and the figures in words, speaking of this practice and never of the student's ability, and SHALL say that the list is a suggestion by fixed rules that can be wrong.
 
 #### Scenario: Response fields
 - **WHEN** the response is read
@@ -121,6 +137,14 @@ Each item SHALL carry its kind, the document and the topic title it refers to, a
 #### Scenario: Wording
 - **WHEN** an item is shown
 - **THEN** the text names the rule and the figures and does not label the student
+
+#### Scenario: Only published questions
+- **WHEN** a `reinforce` or `look` item is shown
+- **THEN** its rule says that only published questions count
+
+#### Scenario: Doubtful questions
+- **WHEN** the panel is shown
+- **THEN** its notice names the doubtful quality of the questions as one cause of a wrong suggestion
 
 ### Requirement: Derived only, stored nowhere
 The system SHALL compute the list on reading from the saved attempts, their answers and the published questions, SHALL NOT create, change or delete any row, SHALL NOT call a model or send anything to a provider, and SHALL NOT write a figure, an answer, a question text or a question identifier to a log.

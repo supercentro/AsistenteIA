@@ -19,6 +19,8 @@
 - [x] 2.5 D9 approved: policy version `2026-12-v3` in backend settings and the frontend constant, with the tests that fail on drift
 - [x] 2.6 Worst-case measurement of D12 (50 attempts of 100 answers, many documents and topics, a million answers behind it) with a proof that the seed is what was measured; record the result, and stop and report if it is not acceptable (no index is added silently)
 - [x] 2.7 Mutation checks: remove the student filter, the enrolment check, the revision rule, the minimum of 3 questions, the "no saved practice" rule and the cap in turn and show a test fails each time
+- [x] 2.8 Failing tests of D13: a withdrawn topic beside a published one (draft and deleted), a topic withdrawn in part, a question published again, no stored row changed and the history still showing the answers; record the failing run
+- [ ] 2.9 Count only published questions in the reading used for `reinforce` and `look` (D13), with a mutation check of the condition recorded with its output, and the worst-case measurement of D12 again
 
 ## 3. Frontend
 
@@ -26,6 +28,7 @@
 - [x] 3.2 Service, hook, panel component and strings in `strings.es.ts`, placed in the saved-practice page of the subject; no new dependency
 - [x] 3.3 D9 approved: the new privacy wording and the re-acceptance flow
 - [x] 3.4 Committed Playwright test of the panel at 320 px with no accessibility violation, with the existing mocked-suite conventions and a request guard that fails on any unexpected call
+- [ ] 3.5 Say in the rule texts of `reinforce` and `look` that only published questions count, test first
 
 ## 4. Review and update existing tests (MANDATORY)
 
@@ -47,6 +50,7 @@
 
 - [x] 8.1 `docs/api-spec.yml` and generated types, `docs/development_guide.md` (switch and measurements), `docs/technical-debt.md` (new entry: unvalidated thresholds, doubtful question quality, dependence on stored attempts, the order read as a ranking, no legal review; linked to TD-104, TD-106 and TD-110, which stay open), `docs/roadmap.md`, `docs/data-model.md` only if it lists switches or privileges
 - [x] 8.2 `docs/lessons-learned.md` if the review or the measurements show a lesson; `prompts.md` only with the owner's approval
+- [x] 8.3 `docs/api-spec.yml` (and generated types) and TD-111 state the published-question condition
 
 ## 9. Final verification
 

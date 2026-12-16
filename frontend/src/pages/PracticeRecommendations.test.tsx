@@ -58,6 +58,13 @@ describe('what to practise next', () => {
     ).toHaveAttribute('href', `/subjects/${SUBJECT.id}/practice/${OTHER_DOCUMENT}`)
   })
 
+  it('says in the rules of reinforce and look that only published questions count', () => {
+    const { rule } = strings.practiceRecommendations
+
+    expect(rule.reinforce).toContain('publicadas')
+    expect(rule.look).toContain('publicadas')
+  })
+
   it('says that few answers conclude nothing, and only for the item that has few', async () => {
     serveHistory()
     serveRecommendations()
