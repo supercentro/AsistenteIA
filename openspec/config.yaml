@@ -38,7 +38,10 @@ context: |
   `student-learning-progress`, a fourth switch): the student reads the evolution of their own saved practice per document,
   its coverage of the published questions and an overview of their subjects; derived on reading, nothing stored, no model,
   no ranking, level, goal or recommendation, seen only by that student, under a new privacy-policy version that names these
-  uses (not a legal opinion). Recommendations of what to practise (`adaptive-learning-recommendations`) are profiling and need R-D10 and their own decision.
+  uses (not a legal opinion). On 2026-12-16 the owner approved the design of `adaptive-learning-recommendations` (a fifth switch, off by default, fictitious data only):
+  per subject, at most 5 suggestions of what to practise next by four fixed rules over the student's own saved practice, derived on reading,
+  nothing stored, no model, nothing sent to a provider, no score, level, rank or prediction, seen only by that student, under policy version
+  `2026-12-v3` (wording pending the owner's approval; not a legal opinion). Its implementation needs a separate authorisation; R-D10 stays open.
   Other recommendations and any other use of stored results need their own owner decision.
   Do not propose features outside this scope without user approval.
 
