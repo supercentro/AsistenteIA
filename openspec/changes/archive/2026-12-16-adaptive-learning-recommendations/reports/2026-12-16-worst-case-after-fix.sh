@@ -18,7 +18,7 @@ for run in after before; do
   [ $run = before ] && extra=(-v "$OUT/repository_before_fix.py:/app/app/repositories/practice_attempt_repository.py:ro")
   docker run --rm --name $ID-py --network $ID --memory 2g --user root -e PYTHONPATH=/app -e PYTHONDONTWRITEBYTECODE=1 -e APP_ENV=test -e TEST_CLUSTER_IS_DISPOSABLE=true -e DATABASE_URL=postgresql+psycopg://postgres:disposable@$ID-db:5432/application \
     -v "$W/backend/app:/app/app:ro" "${extra[@]}" -v "$W/backend/alembic:/app/alembic:ro" -v "$W/backend/alembic.ini:/app/alembic.ini:ro" -v "$W/backend/tests:/app/tests:ro" \
-    -v "$W/openspec/changes/adaptive-learning-recommendations/reports:/reports:ro" -w /app --entrypoint python asistenteia-migrate:0018-candidate \
+    -v "$D:/reports:ro" -w /app --entrypoint python asistenteia-migrate:0018-candidate \
     /reports/2026-12-16-worst-case-measurement.py postgresql+psycopg://postgres:disposable@$ID-db:5432/${run}_test > "$OUT/$run.txt" 2>&1 || { echo "== $run FAILED"; tail -15 "$OUT/$run.txt"; exit 1; }
   echo "== $run"; grep -v -i -E "^INFO|warn|distinct\(" "$OUT/$run.txt"
 done

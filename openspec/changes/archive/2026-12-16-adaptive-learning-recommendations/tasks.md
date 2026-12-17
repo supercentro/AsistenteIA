@@ -49,7 +49,7 @@
 ## 8. Documentation (MANDATORY)
 
 - [x] 8.1 `docs/api-spec.yml` and generated types, `docs/development_guide.md` (switch and measurements), `docs/technical-debt.md` (new entry: unvalidated thresholds, doubtful question quality, dependence on stored attempts, the order read as a ranking, no legal review; linked to TD-104, TD-106 and TD-110, which stay open), `docs/roadmap.md`, `docs/data-model.md` only if it lists switches or privileges
-- [ ] 8.2 `docs/lessons-learned.md` if the review or the measurements show a lesson; `prompts.md` only with the owner's approval
+- [x] 8.2 `docs/lessons-learned.md` if the review or the measurements show a lesson; `prompts.md` only with the owner's approval
 - [x] 8.3 `docs/api-spec.yml` (and generated types) and TD-111 state the published-question condition
 
 ## 9. Final verification
@@ -61,6 +61,6 @@
 ## 10. Workflow follow-up
 
 - [x] 10.1 Commit, push and pull request, each only with the owner's authorisation; merge only with the owner's authorisation (PR #125 planning, PR #126 implementation, both merged)
-- [ ] 10.2 Archive, sync of the specification, lessons learned and `prompts.md`, in a closing pull request, with the owner's authorisation
+- [x] 10.2 Archive, sync of the specification, lessons learned and `prompts.md`, in a closing pull request, with the owner's authorisation
 
 Activating the feature is not part of this change: the former tasks 10.3 (local environment and fifth switch) and 10.4 (validation by hand) were moved on 2026-12-16, with the owner's approval, to the activation conditions of TD-111 in `docs/technical-debt.md`.
