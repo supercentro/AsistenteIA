@@ -252,9 +252,12 @@ class PracticeAttemptRepository:
     def latest_answers(
         self, *, student_id: uuid.UUID, subject_id: uuid.UUID
     ) -> Sequence[AnswerHistoryRow]:
-        """The latest stored answer to each question of the subject (tie by attempt identifier,
-        the rule of `practice_progress`), so that the superseded answers, which can be many, are
-        neither transferred nor sorted in Python."""
+        """The latest stored answer to each question of the subject that is published now (tie by
+        attempt identifier, the rule of `practice_progress`), so that the superseded answers, which
+        can be many, are neither transferred nor sorted in Python.
+
+        A deleted or draft question cannot be practised, so its answers stay stored but are not
+        read: otherwise a suggestion about it could never be cleared."""
         statement = (
             select(
                 PracticeAttemptAnswer.question_id,
@@ -267,9 +270,12 @@ class PracticeAttemptRepository:
             )
             .join(PracticeAttempt, PracticeAttempt.id == PracticeAttemptAnswer.attempt_id)
             .join(Document, Document.id == PracticeAttempt.document_id)
+            .join(PracticeQuestion, PracticeQuestion.id == PracticeAttemptAnswer.question_id)
             .where(
                 PracticeAttempt.student_id == student_id,
                 PracticeAttempt.subject_id == subject_id,
+                PracticeQuestion.subject_id == subject_id,
+                PracticeQuestion.state == QuestionState.PUBLISHED,
             )
             .distinct(PracticeAttemptAnswer.question_id)
             .order_by(

@@ -752,4 +752,18 @@ Sources: `openspec/changes/archive/2026-10-27-project-scaffold/` and `.../2026-1
 - **What happened:** the first version of the suggestions read every stored answer of the subject and kept the latest per question in Python. All 46 tests passed; the worst-case measurement (1 200 000 answers behind one student) took 511 ms for a subject of 10 documents and 1 989 ms for one of 50 documents. Reading only the latest answer of each question in the repository (`DISTINCT ON`) brought them to 118 ms and 224 ms with the same results. A first run of the mutation script also applied nothing (the script did not pass its input to the container) and every run printed "47 passed"; it was caught only because no mutation failed.
 - **Preventive measure:** measure a new read at the documented worst case before declaring it done, even when every functional test passes, and read a mutation run as valid only when at least one test fails on each mutation (a baseline run first, and a run in which everything stays green is a defect of the script).
 - **Status:** applied (`adaptive-learning-recommendations`, tasks 2.6 and 2.7); manual practice.
-- **Evidence:** `openspec/changes/adaptive-learning-recommendations/reports/2026-12-16-worst-case-measurement.txt` and `2026-12-16-mutation-checks.txt`.
+- **Evidence:** `openspec/changes/archive/2026-12-16-adaptive-learning-recommendations/reports/2026-12-16-worst-case-measurement.txt` and `2026-12-16-mutation-checks.txt`.
+
+### L82. A fix for a review finding has to be tested with the partial case, not only with the total one
+
+- **What happened:** the first review found that topics whose questions had been withdrawn kept being suggested. The fix hid a topic only when its whole document had no published question, and its two tests withdrew every question of the document. They passed, the finding was recorded as fixed, and a focused review later showed that a topic withdrawn beside a published one was still suggested; a run against a real server confirmed it.
+- **Preventive measure:** write the failing test of a fix at the grain of the finding (here the question, not the document), include the mixed case in which only part of the data is affected, and have the fix reviewed again before the finding is closed.
+- **Status:** applied (published-question filter in the reading, design D13; four new tests); manual practice.
+- **Evidence:** `openspec/changes/archive/2026-12-16-adaptive-learning-recommendations/reports/2026-12-16-focused-review-and-disposable-cases.md` and `2026-12-16-withdrawn-questions-fix.md`.
+
+### L83. A change of the contract or of interface text has to pass the generated types and the format check before it is pushed
+
+- **What happened:** after editing a description in `docs/api-spec.yml` and two rule texts, only the backend checks ran locally; the interface checks were stopped for lack of memory and the commit was pushed. CI `frontend` failed: `api.generated.ts` was stale and the text file was not in Prettier format. L80 had already recorded the same two failures.
+- **Preventive measure:** after any edit of `docs/api-spec.yml` or of interface files, run `npm run check:api-types` and `npm run format:check` before pushing; if the whole suite cannot run, run at least those two, or say that the push relies on CI for them.
+- **Status:** applied (`6ab4dc3`); manual practice.
+- **Evidence:** the failed `frontend` runs of pull request #130 at `fbf163b`.

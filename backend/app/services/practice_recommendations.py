@@ -98,8 +98,9 @@ def recommend(
     """
     if attempts == 0:
         return [], 0
-    # A topic of a document with no published question is not recommended: the student could not
-    # practise it, whatever the stored answers to questions since deleted or withdrawn say.
+    # The figures given here already count published questions only (the repository filters
+    # them). This keeps the pure rule safe on its own: a topic of a document with no published
+    # question is never recommended.
     practisable = {doc.document_id for doc in documents if doc.published > 0}
     found = [
         item

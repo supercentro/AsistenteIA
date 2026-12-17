@@ -18,9 +18,11 @@ PY
 echo "== BASELINE (no mutation)"; sync; t
 mut "student filter removed from the latest answers" app/repositories/practice_attempt_repository.py "                PracticeAttempt.student_id == student_id,
                 PracticeAttempt.subject_id == subject_id,
+                PracticeQuestion.subject_id == subject_id," "                PracticeAttempt.subject_id == subject_id,
+                PracticeQuestion.subject_id == subject_id,"
+mut "published-state condition removed from the latest answers" app/repositories/practice_attempt_repository.py "                PracticeQuestion.state == QuestionState.PUBLISHED,
             )
-            .distinct(PracticeAttemptAnswer.question_id)" "                PracticeAttempt.subject_id == subject_id,
-            )
+            .distinct(PracticeAttemptAnswer.question_id)" "            )
             .distinct(PracticeAttemptAnswer.question_id)"
 mut "student filter removed from the answered subquery of the coverage" app/repositories/practice_attempt_repository.py "            .join(PracticeAttempt, PracticeAttempt.id == PracticeAttemptAnswer.attempt_id)
             .where(

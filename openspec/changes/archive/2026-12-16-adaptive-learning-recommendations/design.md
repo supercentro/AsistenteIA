@@ -23,7 +23,7 @@ Why A and not B: the order, the caps and the coverage per document are the logic
 
 ## Decisions
 
-**Approved by the owner on 2026-12-16, D1 to D10, with the recommended option of each, without generative AI and without new persistence. The exact wording of the policy `2026-12-v3` (D9) is still to be reviewed and approved by the owner (functional approval, not a legal opinion). The implementation is not authorised yet.** Each decision states the recommended option and the alternatives, which stay recorded as rejected.
+**Approved by the owner on 2026-12-16, D1 to D10, with the recommended option of each, without generative AI and without new persistence. The owner approved the exact wording of the policy `2026-12-v3` (D9) on 2026-12-16 (functional approval, not a legal opinion). The change is implemented and merged, except D13, which is in pull request #130; its activation is not authorised.** Each decision states the recommended option and the alternatives, which stay recorded as rejected.
 
 - **D1. Deterministic rules derived on reading, on the server (recommended): option A.** Alternatives: B (browser), C and D as above. This is the architecture-affecting decision of the change.
 - **D2. Derive on reading; no table, no migration (recommended).** The API role already reads attempts, answers, questions, documents and enrolments. No grant changes. Alternative: store the last recommendation per student and subject (faster, but a stored profile and a migration; rejected because a stored recommendation can go stale and is more personal data).
@@ -37,6 +37,8 @@ Why A and not B: the order, the caps and the coverage per document are the logic
 - **D10. Standards and the sentence of `student-learning-progress` (needs approval).** Add to `docs/base-standards.md` section 8 and `openspec/config.yaml` the authorisation, with the exact limits of D1 to D9, and record that the requirement "No evaluation, ranking or recommendation" of `student-learning-progress` still holds for the progress routes. Recommended wording is for the owner to approve before it is written (tasks 1.2 and 1.3), as in the two previous changes.
 - **D11. Layering, own names.** Router, `PracticeRecommendationService`, bulk reading methods on the existing attempt repository (scoped by student and subject in the query), a pure module for the rules (reusing the cumulative function), schemas with fixed fields. Frontend: a service, a hook, a panel component and strings in `strings.es.ts`. No new dependency (`docs/backend-standards.md`, `docs/frontend-standards.md`).
 - **D12. Bounded work, measured at the worst case.** A constant number of statements: the student's latest answers of the subject grouped by document and topic, the per-document counts of published questions and of answered questions at their current revision, and the number of attempts. TD-110 (4) says answers have no index on the question: the measurement of the worst case (50 attempts of 100 answers per document, many documents and topics, a million answers behind it) is a task, and the seed is proven to be what was measured. If the figure is not acceptable the change stops and reports instead of adding an index silently.
+
+- **D13. `reinforce` and `look` count only answers to published questions (approved by the owner on 2026-12-16, after the focused review).** The reading of the latest answer of each question joins the question and keeps `state = 'published'`, scoped as before by student and subject. Nothing is written or deleted; history, evolution and cumulative figures are unchanged, so they can show a topic that the panel no longer recommends. A question edited and published again keeps its identifier, so its earlier answer counts again until it is answered (TD-111 item 8). The rule of D4 and its thresholds are unchanged. The new join needs the worst-case measurement of D12 again. Alternative rejected: only require that the pair document and title still has a published question (a topic withdrawn in part would stay recommended with no way to clear it).
 
 ## Privilege and logging
 
@@ -55,4 +57,4 @@ Why A and not B: the order, the caps and the coverage per document are the logic
 
 ## Open Questions
 
-None. D1 to D10 are approved; the wording of the policy `2026-12-v3` is pending the owner's review (task 1.3). D8 (pages in the response) and the fifth rule of D4 are the two the owner may want to widen later, each as its own change.
+None about the plan. D1 to D10 are approved, and the owner approved the exact wording of the policy `2026-12-v3` on 2026-12-16 (task 1.3; a functional approval, not a legal opinion). D8 (pages in the response) and the fifth rule of D4 are the two the owner may want to widen later, each as its own change.

@@ -1,0 +1,26 @@
+0018 (head)
+register teacher-cap: 201
+register student-cap: 201
+create subject: 201
+enrol: 201
+seeded: 7 documents, 3 published questions each
+consent: 200
+A. nothing saved, 7 documents with questions: 200 total=0 items=0
+B. save one practice with 3 wrong answers: 201
+C. more than five candidates: 200 attempts=1 total=7 items=5
+   reinforce doc-0.pdf
+   start     doc-1.pdf
+   start     doc-2.pdf
+   start     doc-3.pdf
+   start     doc-4.pdf
+RESULT: PASS (7 candidates, 5 shown, total 7)
+--- reproduction of the focused-review finding: a withdrawn topic beside a live one
+save Keys 3 wrong: 201
+D. before withdrawing: [('reinforce', 'Keys'), ('continue', 'mixed.pdf')]
+teacher side: the 3 Keys questions are now draft; Joins stays published
+E. after withdrawing Keys: [('continue', 'mixed.pdf')]
+save every published question right: 201
+F. after answering everything available right: []
+RESULT: withdrawn topic still recommended = False
+log lines with 500: 0
+containers: alrclose-1585-db alrclose-1585-api (disposable, --rm)

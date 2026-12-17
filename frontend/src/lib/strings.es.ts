@@ -862,8 +862,8 @@ export const strings = {
     start: (filename: string, published: number) =>
       `Empezar ${filename}: tiene ${published} preguntas publicadas y no guardó respuestas.`,
     rule: {
-      reinforce: 'Regla: al menos 3 preguntas distintas y la mitad o más mal.',
-      look: 'Regla: hay respuestas mal, pero no alcanzan ese punto.',
+      reinforce: 'Regla: al menos 3 preguntas publicadas distintas y la mitad o más mal.',
+      look: 'Regla: hay respuestas mal a preguntas publicadas, pero no alcanzan ese punto.',
       continue: 'Regla: quedan preguntas publicadas sin responder.',
       start: 'Regla: documento con preguntas y sin respuestas guardadas.',
     },

@@ -33,7 +33,7 @@ from tests.integration.test_student_practice_api import (
     make_document,
     world,
 )
-from tests.sql_support import run
+from tests.sql_support import run, scalar
 
 __all__ = ["world"]
 
@@ -243,6 +243,76 @@ def test_wrong_answers_to_questions_since_withdrawn_are_not_recommended(
     )
 
     assert kinds(student) == []
+
+
+def topic_questions(world: World, topic: str, count: int) -> list[uuid.UUID]:
+    return [add_question(world, f"{topic} {n}?", topic=topic) for n in range(count)]
+
+
+def withdraw(world: World, questions: list[uuid.UUID], how: str) -> None:
+    statement = {
+        "draft": "UPDATE practice_questions SET state = 'draft' WHERE id = :q",
+        "deleted": "DELETE FROM practice_questions WHERE id = :q",
+    }[how]
+    for question in questions:
+        run(world.url, statement, q=question)
+
+
+@pytest.mark.parametrize("how", ["draft", "deleted"])
+def test_a_withdrawn_topic_beside_a_published_one_is_not_recommended(
+    student: Student, world: World, how: str
+) -> None:
+    keys = topic_questions(world, "Keys", 3)
+    joins = topic_questions(world, "Joins", 3)
+    student.save([(q, 0) for q in keys])
+    assert ("reinforce", "Keys") in kinds(student)
+
+    withdraw(world, keys, how)
+    student.save([(q, 2) for q in joins])  # everything still published, answered right
+
+    assert kinds(student) == []
+
+
+def test_a_topic_withdrawn_in_part_counts_only_its_published_questions(
+    student: Student, world: World
+) -> None:
+    q1, q2, q3, q4 = topic_questions(world, "Keys", 4)
+    student.save([(q1, 0), (q2, 0), (q3, 0), (q4, 2)])
+
+    withdraw(world, [q1, q2], "draft")
+
+    item = recommendations(student).json()["items"][0]
+    assert (item["kind"], item["answered"], item["correct"], item["few"]) == ("look", 2, 1, True)
+
+
+def test_a_question_published_again_counts_again(student: Student, world: World) -> None:
+    keys = topic_questions(world, "Keys", 3)
+    student.save([(q, 0) for q in keys])
+    withdraw(world, keys, "draft")
+    assert ("reinforce", "Keys") not in kinds(student)
+
+    for question in keys:
+        run(
+            world.url, "UPDATE practice_questions SET state = 'published' WHERE id = :q", q=question
+        )
+
+    assert ("reinforce", "Keys") in kinds(student)
+
+
+def test_withdrawing_keeps_the_stored_answers_and_the_figures_of_the_history(
+    student: Student, world: World
+) -> None:
+    keys = topic_questions(world, "Keys", 3)
+    student.save([(q, 0) for q in keys])
+    history = student.get("practice-history").json()
+    cumulative = student.get("practice-progress").json()
+
+    withdraw(world, keys, "deleted")
+    recommendations(student)
+
+    assert scalar(world.url, "SELECT count(*) FROM practice_attempt_answers") == 3
+    assert student.get("practice-history").json() == history
+    assert student.get("practice-progress").json() == cumulative
 
 
 def test_the_order_is_by_kind_and_the_list_is_bounded_with_its_total(

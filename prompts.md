@@ -4312,3 +4312,227 @@ Además, ante la pregunta de si las pantallas de práctica entraban en KAN-1, el
 - **TD-113 (aceptada):** al angostar la ventana con el foco en la lista, el control la anuncia plegada mientras sigue visible.
 - **Sin verificar:** lector de pantalla, modo de alto contraste de Windows y recorrido por teclado de registro y privacidad; la comprobación de anchos no cubre tres estados.
 - **Entorno local:** la versión de la política de privacidad pasó a `2026-12-v3` por el PR #126, así que los estudiantes deben aceptarla otra vez; las funciones opcionales siguen apagadas.
+
+## 28. Sugerencias de qué practicar (`adaptive-learning-recommendations`)
+
+**Herramientas:** Claude Code (modelo `claude-sonnet-5-5` en las dos sesiones, según las transcripciones), OpenSpec y SpecBoot; Docker (contenedores desechables con PostgreSQL y pgvector, API real con modelo simulado y datos ficticios); Playwright; GitHub CLI y CI de GitHub Actions (`backend`, `frontend`, `privileges` y CodeQL); subagentes de solo lectura para las revisiones adversariales (uno en la implementación y tres en el cierre). La función no usa ningún modelo ni llama a Gemini.
+
+Los bloques de 28.1 son el texto de los mensajes del usuario, copiado de las transcripciones por un programa; solo se quitaron las etiquetas de pegado y los espacios al final de línea. La planificación y la implementación fueron en una sesión y el cierre en otra; las horas son UTC. Los resultados salen de los informes del cambio archivado y de `docs/technical-debt.md`.
+
+### 28.1 Prompts y aprobaciones del usuario
+
+**Prompt 1 (sesión de implementación, línea 48645, 2026-12-16 14:01 UTC; mensaje textual):**
+
+```
+Continuá con `adaptive-learning-recommendations`, utilizando el workflow oficial OpenSpec + SpecBoot, desde un nuevo worktree independiente basado en origin/main actualizado.
+
+Analizá el roadmap, las especificaciones vigentes y las capacidades existentes, especialmente student-learning-progress.
+
+El objetivo es proporcionar recomendaciones personalizadas de aprendizaje basadas en el rendimiento, progreso y dificultades del estudiante.
+
+Evaluá alternativas determinísticas, basadas en IA generativa e híbridas. Priorizá la reutilización de capacidades existentes, la explicabilidad de las recomendaciones y la simplicidad arquitectónica.
+
+Evaluá especialmente las restricciones de privacidad, R-D10 y el impacto de TD-104, TD-106 y TD-110.
+
+Respetá los estándares, skills, controles y lecciones aprendidas del proyecto, sin modificar el workflow instalado.
+
+Autorizo exclusivamente el análisis, planificación, generación y validación de los artefactos OpenSpec.
+
+No autorizo implementación, commit, push, merge, cambios de infraestructura ni modificaciones del entorno local principal.
+
+Mantené Gemini como proveedor, los interruptores apagados, los demás worktrees intactos y las deudas técnicas abiertas.
+
+Entregá el alcance funcional, propuesta técnica, alternativas evaluadas, decisiones que requieren aprobación, dependencias, riesgos y recomendación GO/NO-GO para implementar.
+```
+
+**Prompt 2 (sesión de implementación, línea 48921, 2026-12-16 14:32 UTC; mensaje textual):**
+
+```
+Apruebo D1–D10 conforme a las opciones recomendadas, incluyendo la alternativa determinística en el servidor, sin incorporar IA generativa ni nuevas estructuras de persistencia.
+
+Apruebo la incorporación de la política 2026-12-v3, quedando pendiente mi revisión y aprobación funcional de su redacción exacta.
+
+Completá y formalizá la planificación utilizando el workflow oficial OpenSpec + SpecBoot desde AsistenteIA-alr-wt.
+
+Autorizo commit, push y apertura del PR de planificación, incluyendo los documentos de gobierno correspondientes.
+
+Mantené las deudas técnicas abiertas, R-D10 vigente, Gemini como proveedor de las funcionalidades existentes y los interruptores apagados.
+
+No autorizo implementación, merge, archive, cambios de infraestructura ni modificaciones del entorno local principal.
+
+Entregá el resultado de las validaciones, estado del CI, hallazgos y recomendación GO/NO-GO para fusionar el PR de planificación.
+```
+
+**Prompt 3 (sesión de implementación, línea 49025, 2026-12-16 14:51 UTC; mensaje textual):**
+
+```
+Autorizo fusionar el PR #125 mediante merge commit, siguiendo el workflow oficial OpenSpec + SpecBoot.
+
+Confirmá el CI de main posterior al merge y dejá el worktree AsistenteIA-alr-wt sincronizado y preparado para la implementación.
+
+Presentame la redacción exacta propuesta de la política de privacidad 2026-12-v3 para su aprobación funcional.
+
+Mantené Gemini como proveedor de las funcionalidades existentes, los interruptores apagados y las deudas técnicas abiertas.
+
+No autorizo todavía la implementación, archive, eliminación del worktree ni actualización del entorno local principal.
+
+Entregá un informe breve con el resultado del merge, el texto de privacidad propuesto y la recomendación GO/NO-GO para implementar.
+```
+
+**Prompt 4 (sesión de implementación, línea 49110, 2026-12-16 15:08 UTC; mensaje textual):**
+
+```
+Apruebo expresamente la redacción exacta de los dos párrafos propuestos para la política de privacidad 2026-12-v3. Autorizo registrar esta aprobación y cerrar la tarea 1.3. La aprobación es funcional y no constituye un dictamen legal.
+
+Autorizo la implementación completa de adaptive-learning-recommendations en AsistenteIA-alr-wt, conforme a las decisiones D1–D10 y al workflow oficial OpenSpec + SpecBoot.
+
+Ejecutá autónomamente los procedimientos, controles y revisiones establecidos, reutilizando las evidencias existentes y corrigiendo los hallazgos dentro del alcance aprobado.
+
+Autorizo implementación, pruebas, documentación, commit, push y apertura del PR de implementación.
+
+No autorizo merge, archive, despliegue, cambios de infraestructura persistente ni actualización del entorno local principal.
+
+Si la medición del peor caso requiere cambios de arquitectura, índices o migraciones no aprobados, solicitá autorización antes de realizarlos.
+
+Mantené Gemini como proveedor de las funcionalidades existentes, los interruptores apagados, los demás worktrees intactos y las deudas técnicas abiertas.
+
+Entregá un informe final con tareas completadas, evidencias, rendimiento, revisión adversarial, resultados del CI, riesgos residuales y recomendación GO/NO-GO para fusionar el PR.
+```
+
+**Prompt 5 (sesión de implementación, línea 50977, 2026-12-16 17:36 UTC; mensaje textual):**
+
+```
+Autorizo fusionar el PR #126 mediante merge commit, condicionado al cumplimiento de los controles obligatorios del workflow oficial OpenSpec + SpecBoot.
+
+Acepto los riesgos residuales de TD-111 exclusivamente para el merge, no para producción.
+
+Respecto de la desviación TDD y la línea base local inválida, verificá que el workflow permita su aceptación con las evidencias existentes. No flexibilices controles obligatorios ni declares como ejecutadas verificaciones omitidas. Si existe un bloqueo normativo, informalo antes de fusionar.
+
+Confirmá el CI de main posterior al merge.
+
+Mantené Gemini como proveedor de las funcionalidades existentes, los interruptores apagados, las deudas técnicas abiertas y R-D10 vigente.
+
+No autorizo archive, eliminación del worktree, activación de funcionalidades ni actualización del entorno local principal.
+
+Entregá un informe breve con el resultado y la recomendación GO/NO-GO para el archive.
+```
+
+**Prompt 6 (sesión de cierre, línea 2716, 2026-12-16 22:32 UTC; mensaje textual):**
+
+```
+Revisá el estado de adaptive-learning-recommendations
+utilizando el workflow oficial OpenSpec + SpecBoot.
+
+Analizá las tareas pendientes, las evidencias existentes
+y las condiciones necesarias para completar su archive.
+
+Diferenciá los bloqueos de cierre de las condiciones
+pendientes de activación funcional.
+
+Entregá una recomendación GO/NO-GO y las decisiones
+que requieren mi aprobación.
+
+Solo lectura. No archives, actives funcionalidades,
+detengas contenedores ni elimines worktrees.
+```
+
+**Prompt 7 (sesión de cierre, línea 2870, 2026-12-16 22:38 UTC; mensaje textual):**
+
+```
+Aprobado. Continuá con el cierre de adaptive-learning-recommendations utilizando el workflow oficial OpenSpec + SpecBoot y las recomendaciones presentadas.
+
+Autorizo las correcciones documentales del cambio, la separación de las tareas de activación mediante /opsx:update, la verificación pendiente en un entorno desechable y la revisión independiente focalizada del arreglo del hallazgo mayor.
+
+Antes de modificar base-standards.md u openspec/config.yaml, mostrame el diff propuesto. No autorizo cambios en las reglas ni procedimientos del workflow.
+
+Completá el registro de evidencias, prompts.md, sincronización y archive conforme al workflow oficial.
+
+Autorizo commit, push y apertura del PR de cierre.
+
+No hagas merge, no actives funcionalidades, no modifiques el stack existente ni elimines contenedores o worktrees.
+```
+
+**Prompt 8 (sesión de cierre, línea 3110, 2026-12-16 22:49 UTC; mensaje textual):**
+
+```
+Aprobada la opción A.
+
+Continuá mediante /opsx:update y /opsx:apply, respetando el workflow oficial OpenSpec + SpecBoot.
+
+Corregí el hallazgo mayor, preservando el historial del estudiante y alineando las especificaciones y el contrato API.
+
+Completá los controles y la revisión adversarial independiente.
+
+Autorizo commit y push al PR #130.
+
+No modifiques base-standards.md, openspec/config.yaml, skills, hooks ni estándares.
+
+No hagas merge, archive ni activación. No modifiques el stack existente.
+
+Entregá los resultados, evidencias y recomendación GO/NO-GO.
+```
+
+**Prompt 9 (sesión de cierre, línea 3667, 2026-12-16 23:51 UTC; mensaje textual):**
+
+```
+Aprobado. Continuá con las verificaciones pendientes de adaptive-learning-recommendations utilizando el workflow oficial OpenSpec + SpecBoot.
+
+Completá la medición de rendimiento, la verificación contra el servidor real y el cierre de la revisión adversarial, cuando existan recursos suficientes.
+
+Registrá las evidencias y la deuda técnica identificada.
+
+Autorizo commit y push al PR #130.
+
+Mantené intactos base-standards.md, openspec/config.yaml, skills, hooks, estándares y procedimientos del workflow. Si detectás alguna inconsistencia documental en ellos, informala sin modificar los archivos.
+
+No reduzcas los controles de calidad, no modifiques el stack existente ni ejecutes merge, archive o activación.
+
+Entregá los resultados y la recomendación GO/NO-GO para el cierre.
+```
+
+**Prompt 10 (sesión de cierre, línea 3884, 2026-12-17 00:48 UTC; mensaje textual):**
+
+```
+Aprobado. Completá el cierre de adaptive-learning-recommendations utilizando el workflow oficial OpenSpec + SpecBoot.
+
+Autorizo incorporar las dos lecciones en lessons-learned.md, registrar prompts.md, sincronizar las especificaciones y ejecutar /opsx:archive.
+
+Realizá commit, push y dejá el PR #130 listo para revisión.
+
+Mantené intactos base-standards.md, openspec/config.yaml, skills, hooks y demás estándares del workflow.
+
+No hagas merge, no actives funcionalidades, no modifiques el stack ni elimines worktrees.
+
+Entregá el resultado del cierre y el estado final del CI.
+```
+
+El Prompt 9 se envió dos veces con el mismo texto.
+
+**Decisiones del usuario (resumidas, no textuales):** decisiones D1 a D10 con las opciones recomendadas (reglas fijas en el servidor, sin IA generativa ni persistencia nueva, quinto interruptor); redacción de la política `2026-12-v3`; riesgos de TD-111 aceptados solo para el merge, no para producción; en el cierre, contar solo las respuestas a preguntas publicadas (opción A), dejar la activación fuera del cambio y no modificar `base-standards.md` ni `openspec/config.yaml`.
+
+### 28.2 Cómo se usó el flujo y los subagentes
+
+- **Propuesta:** planificación OpenSpec en un worktree independiente, con alternativas evaluadas, integrada en el PR #125.
+- **Implementación:** backend con pruebas primero, mutaciones y medición del peor caso; una revisión adversarial independiente; PR #126.
+- **Cierre:** revisión del estado, `/opsx:update` para sacar las tareas de activación, una revisión focalizada del arreglo del hallazgo mayor, `/opsx:update` y `/opsx:apply` para corregirlo, dos revisiones más, sincronización de la especificación y `/opsx:archive` en el PR #130.
+
+### 28.3 Correcciones, desviaciones y hallazgos
+
+1. **Rendimiento:** la primera versión leía todas las respuestas guardadas y tardaba 511 ms y 1989 ms; con la lectura de la última respuesta por pregunta bajó a 118 y 224 ms.
+2. **Primera revisión:** un hallazgo mayor (se recomendaban temas con preguntas retiradas), corregido por documento y dado por resuelto.
+3. **Revisión focalizada:** el arreglo estaba incompleto: un tema retirado junto a otro publicado seguía recomendado. Se confirmó contra un servidor real, se reabrieron tareas y no se archivó hasta corregirlo.
+4. **Revisión del arreglo:** FAIL por tipos generados sin regenerar y un formato que CI rechazó, y por la medición sin repetir. Se corrigió, se midió y la revisión de cierre dio PASS WITH GAPS.
+5. **Desviaciones:** el panel del frontend se escribió antes que sus pruebas (compensado con mutaciones); la línea base local de la implementación no fue válida; en el cierre, los controles locales del frontend se detuvieron por falta de memoria y la evidencia es el CI; el informe de curl no incluía el caso de más de cinco sugerencias, que se ejecutó después.
+
+### 28.4 Resultados de validación
+
+- **Implementación:** 2969 pruebas unitarias y 1820 de integración; puerta de privilegios correcta; Vitest 1088 superadas y 1 omitida; Playwright simulado 58 superadas y 11 omitidas; recorrido en navegador contra backend real 15 de 15.
+- **Arreglo del cierre:** las pruebas nuevas fallaban antes del cambio (3 de backend y 1 de interfaz); al quitar la condición vuelven a fallar; 2980 unitarias y 1825 de integración en local; CI completo en verde en el PR #130 antes del archive.
+- **Contra un servidor real:** con 7 candidatas se muestran 5 y el tema retirado deja de recomendarse.
+- **Peor caso** (1 200 000 respuestas detrás de un estudiante): medianas de 102 y 187 ms, contra 111 y 184 ms de la lectura anterior en la misma máquina; límite, 300 ms.
+
+### 28.5 Riesgos residuales
+
+- **TD-111 (abierta):** umbrales sin validación pedagógica; el panel acumulado del historial puede seguir sugiriendo reforzar un tema retirado; no hay pruebas que retiren o editen preguntas por la API del docente; el script de mutación ampliado no se ejecutó completo.
+- **Activación:** la función sigue apagada; activarla requiere autorización y un stack que incluya el arreglo. R-D10, TD-003, TD-063 y TD-064 siguen bloqueando a estudiantes reales.
+- **Documentos sin corregir:** `base-standards.md` §8 y `openspec/config.yaml` todavía dicen que la redacción de la política espera aprobación y que implementar necesita otra autorización.
