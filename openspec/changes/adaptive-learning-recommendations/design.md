@@ -23,7 +23,7 @@ Why A and not B: the order, the caps and the coverage per document are the logic
 
 ## Decisions
 
-**Approved by the owner on 2026-12-16, D1 to D10, with the recommended option of each, without generative AI and without new persistence. The owner approved the exact wording of the policy `2026-12-v3` (D9) on 2026-12-16 (functional approval, not a legal opinion). The change is implemented and merged; its activation is not authorised.** Each decision states the recommended option and the alternatives, which stay recorded as rejected.
+**Approved by the owner on 2026-12-16, D1 to D10, with the recommended option of each, without generative AI and without new persistence. The owner approved the exact wording of the policy `2026-12-v3` (D9) on 2026-12-16 (functional approval, not a legal opinion). The change is implemented and merged, except D13, which is in pull request #130; its activation is not authorised.** Each decision states the recommended option and the alternatives, which stay recorded as rejected.
 
 - **D1. Deterministic rules derived on reading, on the server (recommended): option A.** Alternatives: B (browser), C and D as above. This is the architecture-affecting decision of the change.
 - **D2. Derive on reading; no table, no migration (recommended).** The API role already reads attempts, answers, questions, documents and enrolments. No grant changes. Alternative: store the last recommendation per student and subject (faster, but a stored profile and a migration; rejected because a stored recommendation can go stale and is more personal data).

@@ -2,10 +2,10 @@
 # Worst-case measurement of D12 on disposable containers: the current reading and, on the same machine, the one before the fix.
 set -e
 export MSYS_NO_PATHCONV=1
+D="$(cd "$(dirname "$0")" && pwd -W)"
 W="$(git -C "$D" rev-parse --show-toplevel)"
 OUT="$(cygpath -m "$(mktemp -d)")"
 git -C "$W" show 6b37aee:backend/app/repositories/practice_attempt_repository.py > "$OUT/repository_before_fix.py"
-D="$(cd "$(dirname "$0")" && pwd -W)"
 ID=alrperf-$$
 cleanup() { docker stop $ID-py $ID-db >/dev/null 2>&1 || true; docker network rm $ID >/dev/null 2>&1 || true; }
 trap cleanup EXIT

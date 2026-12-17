@@ -49,13 +49,13 @@
 ## 8. Documentation (MANDATORY)
 
 - [x] 8.1 `docs/api-spec.yml` and generated types, `docs/development_guide.md` (switch and measurements), `docs/technical-debt.md` (new entry: unvalidated thresholds, doubtful question quality, dependence on stored attempts, the order read as a ranking, no legal review; linked to TD-104, TD-106 and TD-110, which stay open), `docs/roadmap.md`, `docs/data-model.md` only if it lists switches or privileges
-- [x] 8.2 `docs/lessons-learned.md` if the review or the measurements show a lesson; `prompts.md` only with the owner's approval
+- [ ] 8.2 `docs/lessons-learned.md` if the review or the measurements show a lesson; `prompts.md` only with the owner's approval
 - [x] 8.3 `docs/api-spec.yml` (and generated types) and TD-111 state the published-question condition
 
 ## 9. Final verification
 
 - [x] 9.1 All MUST gates of `docs/base-standards.md` section 9 after the last change (ruff check without cache, ruff format, mypy strict, unit, integration, privilege gate, `alembic check`, frontend tests, lint, build, Playwright)
-- [ ] 9.2 Independent adversarial review by a separate subagent (personal data and authorization): findings, fixes and verdict recorded in `reports/`; no open blocker or major (**reopened 2026-12-16**: the fix of finding 1 is incomplete, see `reports/2026-12-16-focused-review-and-disposable-cases.md`)
+- [x] 9.2 Independent adversarial review by a separate subagent (personal data and authorization): findings, fixes and verdict recorded in `reports/`; no open blocker or major (reopened on 2026-12-16 for an incomplete fix and closed again with `reports/2026-12-16-closing-review.md`: no open blocker or major)
 - [x] 9.3 Traceability before archive: status codes, limits and fields agree across `docs/api-spec.yml`, this spec, the tests and the code (reopened on 2026-12-16 for finding F2 and closed again after the fix; see `reports/2026-12-16-withdrawn-questions-review.md`)
 
 ## 10. Workflow follow-up
