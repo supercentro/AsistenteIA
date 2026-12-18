@@ -59,6 +59,8 @@ Withheld figures already render as "insufficient data". The dashboards, the rank
 - **A fourth counting site forgets the condition** → the compiled-statement test (D4) and the review checklist.
 - **Audit rows after a downgrade:** see the migration plan.
 
+- **The standards do not mention eligibility** (owner decision of 2026-12-18: no standard is edited) → the rule lives only in OpenSpec (this specification and, once archived, `metrics-student-eligibility`); `docs/data-model.md`, `docs/development_guide.md`, TD-071 and the roadmap point to it, so a reader of the standards alone is sent there by the debt register and the guide.
+
 ## Migration Plan
 
 Migration `0019` (database now `0018`): create the table with the foreign key and its cascade; widen `operation_known` of `operator_audit_events`; the privilege grants and the audit trigger are applied by `db-grants` (the migrator), as for the earlier tables. `alembic check` reports no drift; the migration runs on a clean database.

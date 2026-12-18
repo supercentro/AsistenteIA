@@ -13,7 +13,7 @@ On 2026-12-18 the owner rejected accepting F8 as a written residual risk as the 
 - One **shared eligibility condition** applied in the places where a teacher's aggregate reads count students: the `_scoped` queries of `activity_repository` (activity metrics and, through it, the topic ranking) and `signal_repository` (learning signals), and `enrolled_count`. Figures, rates, topics and signals then describe eligible students only; the minimum group of 5 counts eligible students.
 - A student's activity counts **from the moment of approval onwards** (assumption D6, to confirm), so approving an account never changes a week that already ended.
 - **TD-071 changes status** only after implementation and independent review: from "open, not mitigated" to "mitigated for the demonstrated vector, with residuals" (operator trust and error, a revocation changes past figures, collusion). It is not closed and not accepted as a risk.
-- A migration `0019` (one table, with a working downgrade), the privilege matrix and its verification, tests, and documents (`docs/data-model.md`, `docs/backend-standards.md`, `docs/development_guide.md`, `docs/technical-debt.md`, `docs/roadmap.md`).
+- A migration `0019` (one table, with a working downgrade), the privilege matrix and its verification, tests, and documents (`docs/data-model.md`, `docs/development_guide.md`, `docs/technical-debt.md`, `docs/roadmap.md`).
 
 ### Out of scope (not added)
 
