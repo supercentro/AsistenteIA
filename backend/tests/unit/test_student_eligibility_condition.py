@@ -44,7 +44,7 @@ class _CapturingSession:
 
 
 def _sql(statement: Any) -> str:
-    return str(statement.compile(dialect=postgresql.dialect()))
+    return str(statement.compile(dialect=postgresql.dialect()))  # type: ignore[no-untyped-call]
 
 
 def test_the_activity_scope_requires_an_eligible_student() -> None:

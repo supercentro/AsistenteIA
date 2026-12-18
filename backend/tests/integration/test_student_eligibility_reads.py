@@ -198,12 +198,21 @@ def test_the_signal_reads_ignore_students_who_are_not_eligible(clean_db: str) ->
     try:
         with create_session_factory(engine)() as session:
             repository = SignalRepository(session)
-            window = {"start": at("2026-03-02"), "end": at("2026-03-29")}
-            args = {"teacher_id": room.teacher, "subject_id": room.subject, **window}
-            assert list(repository.messages(**args)) == []
+            start, end = at("2026-03-02"), at("2026-03-29")
+
+            def read() -> int:
+                return len(
+                    list(
+                        repository.messages(
+                            teacher_id=room.teacher, subject_id=room.subject, start=start, end=end
+                        )
+                    )
+                )
+
+            assert read() == 0
             for student in room.students:
                 approve_student(clean_db, student)
-            assert len(list(repository.messages(**args))) == 12
+            assert read() == 12
             assert (
                 ActivityRepository(session).enrolled_count(
                     teacher_id=room.teacher, subject_id=room.subject
@@ -246,7 +255,7 @@ def test_another_teacher_a_student_and_an_anonymous_caller_get_the_same_refusals
 def test_nothing_in_the_api_contract_mentions_the_eligibility(enabled: TestClient) -> None:
     from pathlib import Path
 
-    schema = str(enabled.app.openapi()).lower()
+    schema = str(enabled.app.openapi()).lower()  # type: ignore[attr-defined]
     contract = (Path(__file__).resolve().parents[3] / "docs" / "api-spec.yml").read_text(
         encoding="utf-8"
     )
@@ -256,7 +265,7 @@ def test_nothing_in_the_api_contract_mentions_the_eligibility(enabled: TestClien
 
 
 def test_no_registered_route_grants_or_revokes_it(enabled: TestClient) -> None:
-    paths = [getattr(route, "path", "") for route in enabled.app.routes]
+    paths = [getattr(route, "path", "") for route in enabled.app.routes]  # type: ignore[attr-defined]
 
     assert not [path for path in paths if "eligib" in path or "approv" in path]
 
