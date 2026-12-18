@@ -298,7 +298,7 @@ Retention: `llm-usage-purge` deletes rows older than `LLM_USAGE_RETENTION_DAYS` 
 Reading: the API reads every column but `id`, only to answer `GET /admin/llm-usage` with aggregates by day and model to an `admin` (change `llm-usage-dashboard`, off by default; no migration, a grant only). No operation returns a record.
 
 ### student_metrics_eligibility
-A row means that the **operator** approved a student account as a real student whose activity may count in the aggregates a teacher reads (change `activity-student-eligibility`, migration `0019`, finding F8 / TD-071). The rules (who may grant it, what counts and from when, what is never exposed) are specified only in OpenSpec: `openspec/specs/metrics-student-eligibility/spec.md` once the change is archived, `openspec/changes/activity-student-eligibility/` before. Fictitious data only: the capability enables nothing, and real students stay blocked (R-D10, TD-003, TD-072).
+A row means that the **operator** approved a student account as a real student whose activity may count in the aggregates a teacher reads (change `activity-student-eligibility`, migration `0019`, finding F8 / TD-071). The rules (who may grant it, what counts and from when, what is never exposed) are specified only in OpenSpec: `openspec/specs/metrics-student-eligibility/spec.md` once the change is archived, `openspec/changes/archive/2026-12-18-activity-student-eligibility/` before. Fictitious data only: the capability enables nothing, and real students stay blocked (R-D10, TD-003, TD-072).
 
 | Column | Type | Notes |
 |---|---|---|

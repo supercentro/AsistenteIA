@@ -553,7 +553,7 @@ Sources: `openspec/changes/archive/2026-10-27-project-scaffold/` and `.../2026-1
 - **Solution applied:** the property became independence from the whole past that the marker cuts off (worlds that differ in any student's earlier messages), with a control run on the same worlds without the rule that must differ.
 - **Preventive measure:** every security property is written with a control that fails on the unmitigated system, and the first formulation is checked on a small model before the tests are written; a property is checked for being vacuous before it is accepted as evidence.
 - **Status:** implemented (`backend/tests/unit/test_activity_window_rule.py`, the control and the weaker formulation are tests of their own).
-- **Evidence:** `openspec/changes/activity-privacy-hardening/design.md` ("Security property of V1"), `reports/2026-11-23-a2-results.md`.
+- **Evidence:** `openspec/changes/archive/2026-12-18-activity-privacy-hardening/design.md` ("Security property of V1"), `reports/2026-11-23-a2-results.md`.
 
 ### L52. A dependency that opens a second database session must release the first one
 - **Origin:** `activity-privacy-hardening`, found by the independent review (M-1).
@@ -570,28 +570,28 @@ Sources: `openspec/changes/archive/2026-10-27-project-scaffold/` and `.../2026-1
 - **What happened:** two tests of `frequent-questions-and-topics` used a loader that raised `AssertionError` if it was called. The code under test swallows every error of the loader by design, so the tests passed with the guard removed; a mutation check found it.
 - **Preventive measure:** when the code under test catches broadly, record the calls and assert on the record; mutate the guard to see the test fail.
 - **Status:** implemented (`backend/tests/integration/test_ingestion_topics.py`).
-- **Evidence:** `openspec/changes/frequent-questions-and-topics/reports/2026-11-28-tdd-evidence.md`.
+- **Evidence:** `openspec/changes/archive/2026-12-18-frequent-questions-and-topics/reports/2026-11-28-tdd-evidence.md`.
 
 ### L54. A running stack that mounts the working tree runs whatever branch is checked out
 
 - **What happened:** the local API, worker and frontend containers mount the code of the repository. Implementing in that tree would have run unfinished code against the persistent development database; a worker restart would have used tables that did not exist.
 - **Preventive measure:** before changing code, check what the running containers mount; if they mount the tree, work in a separate git worktree and verify with disposable containers.
 - **Status:** applied (`frequent-questions-and-topics`).
-- **Evidence:** `openspec/changes/frequent-questions-and-topics/reports/2026-11-28-step-0-approvals.md`.
+- **Evidence:** `openspec/changes/archive/2026-12-18-frequent-questions-and-topics/reports/2026-11-28-step-0-approvals.md`.
 
 ### L55. Editing files while a suite runs in the background invalidates the run
 
 - **What happened:** the baseline integration run was started and a migration was added before it finished; six migration tests failed because they read the new head, so the run served as no baseline.
 - **Preventive measure:** do not touch anything a running suite reads; mount the tree read-only in a container, or wait, and rerun after the last change.
 - **Status:** applied.
-- **Evidence:** `openspec/changes/frequent-questions-and-topics/reports/2026-11-28-tdd-evidence.md`.
+- **Evidence:** `openspec/changes/archive/2026-12-18-frequent-questions-and-topics/reports/2026-11-28-tdd-evidence.md`.
 
 ### L56. A refetch that fails still resolves
 
 - **What happened:** after a refused save, "reload" rebuilt the editor when the `refetch()` promise settled. React Query resolves it on failure too, so a `503` replaced the typed rows with the cached ones and hid every message. Found by the independent review of `frequent-questions-and-topics`.
 - **Preventive measure:** read `error` from the result of `refetch()` before discarding anything the user typed, and test the failing reload.
 - **Status:** implemented (`frontend/src/pages/DocumentTopicsPage.test.tsx`).
-- **Evidence:** `openspec/changes/frequent-questions-and-topics/reports/2026-11-28-step-12-adversarial-review.md`.
+- **Evidence:** `openspec/changes/archive/2026-12-18-frequent-questions-and-topics/reports/2026-11-28-step-12-adversarial-review.md`.
 
 ### L57. Layered guards hide an untested inner guard
 
@@ -605,14 +605,14 @@ Sources: `openspec/changes/archive/2026-10-27-project-scaffold/` and `.../2026-1
 - **What happened:** a cost row for an expanding character was published as 0.88 s. An editing command had dropped a backslash, so the script measured the four plain letters repeated; the real figure was 39 s. Found by the independent review.
 - **Preventive measure:** assert in the script the premise of each case (the character, the length) before timing it.
 - **Status:** applied (the cost script of that change asserts it; it is not part of the repository).
-- **Evidence:** `openspec/changes/learning-difficulty-signals/reports/2026-11-29-step-11-adversarial-review.md`.
+- **Evidence:** `openspec/changes/archive/2026-12-18-learning-difficulty-signals/reports/2026-11-29-step-11-adversarial-review.md`.
 
 ### L59. Moving work to fix one cost needs the worst case of every input the new step reads
 
 - **What happened:** to keep answer text out of the process, citation markers were extracted inside PostgreSQL and measured only with short ordinary answers. With answers full of brackets one read took 33 s. Found by the independent review; the extraction moved back to the repository with the existing pattern (4.6 s).
 - **Preventive measure:** when work moves between layers, measure it with extreme values of each column it now processes, not only of the one that motivated the change.
-- **Status:** implemented (figures and cases in `openspec/changes/learning-difficulty-signals/reports/2026-11-29-round-2-corrections.md`; risk TD-082).
-- **Evidence:** `openspec/changes/learning-difficulty-signals/reports/2026-11-29-step-11-adversarial-review.md`.
+- **Status:** implemented (figures and cases in `openspec/changes/archive/2026-12-18-learning-difficulty-signals/reports/2026-11-29-round-2-corrections.md`; risk TD-082).
+- **Evidence:** `openspec/changes/archive/2026-12-18-learning-difficulty-signals/reports/2026-11-29-step-11-adversarial-review.md`.
 
 ### L62. A consistency check has to come from what can change, and test data from what the backend can produce
 
