@@ -194,7 +194,7 @@ The response SHALL hold the window, the minimum group, the inheritance gap, the 
 - **THEN** the response holds nothing about the withheld one, not even that it exists
 
 ### Requirement: The window and guards of the topic ranking apply
-The signals SHALL use only whole ended weeks, at most 12, after the last unenrolment, of students currently enrolled; SHALL take no window parameter; SHALL read no message text when the subject has no topic or fewer than 10 students asked in the window; SHALL read nothing outside the window; SHALL read in one read-only snapshot; and SHALL store nothing.
+The signals SHALL use only whole ended weeks, at most 12, after the last unenrolment, of students currently enrolled and eligible (capability `metrics-student-eligibility`); SHALL take no window parameter; SHALL read no message text when the subject has no topic or fewer than 10 students asked in the window; SHALL read nothing outside the window; SHALL read in one read-only snapshot; and SHALL store nothing.
 
 #### Scenario: Open week
 - **WHEN** the only signals are in the current week

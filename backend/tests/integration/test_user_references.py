@@ -24,6 +24,11 @@ DECLARED: dict[tuple[str, str], tuple[str, str]] = {
         "CASCADE",
         "the student's saved practice is personal data (change practice-assessment)",
     ),
+    ("student_metrics_eligibility", "student_id"): (
+        "CASCADE",
+        "the eligibility follows the account and is erased with it "
+        "(change activity-student-eligibility)",
+    ),
 }
 RULES = {"CASCADE": "c", "RESTRICT": "r"}
 

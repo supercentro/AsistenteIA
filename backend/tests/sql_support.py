@@ -73,6 +73,22 @@ def insert_user(url: str, email: str, role: str = "student") -> uuid.UUID:
     return user_id
 
 
+EPOCH_OF_TESTS = "2000-01-01T00:00:00+00:00"
+
+
+def approve_student(url: str, student_id: uuid.UUID, since: str = EPOCH_OF_TESTS) -> None:
+    """Make a fictitious student eligible for teacher metrics from `since` (change
+    `activity-student-eligibility`). The default is far in the past, so that every message a test
+    inserts counts; pass a time to test the start of the counting."""
+    run(
+        url,
+        "INSERT INTO student_metrics_eligibility (student_id, approved_at) "
+        "VALUES (:student, CAST(:since AS timestamptz))",
+        student=student_id,
+        since=since,
+    )
+
+
 def insert_subject(url: str, teacher_id: uuid.UUID, name: str = "Algebra") -> uuid.UUID:
     subject_id = uuid.uuid4()
     run(

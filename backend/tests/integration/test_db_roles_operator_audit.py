@@ -315,7 +315,7 @@ def test_the_grants_install_the_guards_once_however_often_they_run(
 
     apply_grants(cluster.migrator_url(own_database), names=cluster.names)
 
-    assert len(first) == 6 and guard_objects(cluster, own_database) == first
+    assert len(first) == 8 and guard_objects(cluster, own_database) == first
 
 
 def test_downgrade_removes_the_guards_and_upgrade_brings_them_back(

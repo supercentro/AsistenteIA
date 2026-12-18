@@ -178,7 +178,7 @@ The ranking SHALL cover only ended weeks (one hour of margin), at most 12, only 
 - **THEN** `weeks` is 0 and the ranking is empty
 
 ### Requirement: A topic counts answers that cited it
-The figure of a topic SHALL be the number of distinct answers, to currently enrolled students in the counted weeks, that cited at least one fragment of its document on a page of its range. An answer SHALL count once per topic, and once in each topic it cited. Retrieved fragments that were not cited SHALL NOT count.
+The figure of a topic SHALL be the number of distinct answers, to currently enrolled and eligible students (capability `metrics-student-eligibility`) in the counted weeks, that cited at least one fragment of its document on a page of its range. An answer SHALL count once per topic, and once in each topic it cited. Retrieved fragments that were not cited SHALL NOT count.
 
 #### Scenario: Two fragments of one topic
 - **WHEN** an answer cites two fragments or two pages of the same topic

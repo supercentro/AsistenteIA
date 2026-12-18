@@ -20,7 +20,8 @@ class OperatorAuditEvent(Base):
     __tablename__ = "operator_audit_events"
     __table_args__ = (
         CheckConstraint(
-            "operation IN ('insert', 'update', 'purge_usage', 'purge_audit')",
+            "operation IN ('insert', 'update', 'purge_usage', 'purge_audit', "
+            "'eligibility_add', 'eligibility_del')",
             name="operation_known",
         ),
         Index(None, "occurred_at"),  # the purge reads by time

@@ -5,7 +5,8 @@ knows the role names, and `db-verify` compares the live catalog with these decla
 
 * `operator_guard_users` refuses, for the CLI role, any change of an account that is not an
   administrator, a lower token version and a second-factor generation that goes back.
-* `operator_audit_users` and `operator_audit_usage_purge` record what the CLI role writes, by
+* `operator_audit_users`, `operator_audit_eligibility` and `operator_audit_usage_purge` record what
+  the CLI role writes (the last two: the eligibility of students and the purge of usage), by
   command or by direct statement. They are SECURITY DEFINER with a fixed search path; only the
   names of the changed columns are kept, never a value.
 
@@ -61,6 +62,19 @@ BEGIN
 END
 """
 
+_AUDIT_ELIGIBILITY_BODY: Final = """
+BEGIN
+    IF TG_OP = 'INSERT' THEN
+        INSERT INTO public.operator_audit_events (db_role, operation, account_id, account_role)
+        VALUES (session_user, 'eligibility_add', NEW.student_id, 'student');
+    ELSE
+        INSERT INTO public.operator_audit_events (db_role, operation, account_id, account_role)
+        VALUES (session_user, 'eligibility_del', OLD.student_id, 'student');
+    END IF;
+    RETURN NULL;
+END
+"""
+
 _AUDIT_PURGE_BODY: Final = """
 BEGIN
     INSERT INTO public.operator_audit_events (db_role, operation, row_count)
@@ -101,11 +115,18 @@ FUNCTIONS: Final = (
     GuardFunction("operator_guard_users", _GUARD_BODY, security_definer=False),
     GuardFunction("operator_audit_users", _AUDIT_USERS_BODY, security_definer=True),
     GuardFunction("operator_audit_usage_purge", _AUDIT_PURGE_BODY, security_definer=True),
+    GuardFunction("operator_audit_eligibility", _AUDIT_ELIGIBILITY_BODY, security_definer=True),
 )
 
 TRIGGERS: Final = (
     GuardTrigger("operator_guard_users", "users", "BEFORE UPDATE", "ROW"),
     GuardTrigger("operator_audit_users", "users", "AFTER INSERT OR UPDATE", "ROW"),
+    GuardTrigger(
+        "operator_audit_eligibility",
+        "student_metrics_eligibility",
+        "AFTER INSERT OR DELETE",
+        "ROW",
+    ),
     GuardTrigger(
         "operator_audit_usage_purge",
         "llm_usage_events",

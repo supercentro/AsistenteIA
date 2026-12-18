@@ -497,7 +497,7 @@ def test_a_database_with_the_guards_can_be_adopted_again_and_after_a_rollback(
     again = run_adopt(cluster, database, apply=True)
     apply_grants(cluster.migrator_url(database), names=cluster.names)
 
-    assert sum("function " in line for line in again.planned) == 3  # type: ignore[attr-defined]
+    assert sum("function " in line for line in again.planned) == 4  # type: ignore[attr-defined]
     with cluster.admin_connection(database) as conn:
         owned = conn.execute(
             "SELECT DISTINCT r.rolname FROM pg_catalog.pg_proc p "

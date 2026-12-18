@@ -6,11 +6,19 @@ fake LLM and the fake embedder: no Gemini call. Fictitious data only; the capabi
 
 What it shows: whether a teacher, using only the public API, can reach the state of the padding
 vector (V2): register student accounts, enrol them by email, make them ask in the teacher's own
-subject, and read the aggregate. **No mitigation exists, so the test records the confirmed state;
-if a step is later blocked (for example by verified email) this test must be revisited, not
-deleted.** Limits of the evidence: it does not show that real people have no identity control
-outside the application (for example a real mail domain policy), and a single teacher account
-inserted straight into the database stands for an existing teacher.
+subject, and read the aggregate.
+
+**Change `activity-student-eligibility` (task 4.1): the two confirmation tests became the mitigated
+expectation.** Until then no mitigation existed and they recorded the confirmed state (the figure
+14 minus the controlled accounts' 12 gave the real student's 2). Now a teacher's aggregates count
+only the students the operator approved, so the four controlled accounts do not count and nothing
+is shown. The first two tests below are the expectation that changed; the third records the
+**residual**: if the operator approves the controlled accounts, the figures reappear, which is a
+condition recorded in TD-071 (the operator is the trust anchor), not something the code can prevent.
+The real student is approved in these tests with the helper of the test suite, standing for the
+operator command. Limits of the evidence: it does not show that real people have no identity
+control outside the application, and a single teacher account inserted straight into the database
+stands for an existing teacher.
 """
 
 import uuid
@@ -30,7 +38,7 @@ from tests.integration.helpers import (
     build_app,
     login_token,
 )
-from tests.sql_support import insert_chunk, insert_document, run, scalar
+from tests.sql_support import approve_student, insert_chunk, insert_document, run, scalar
 
 API = "/api/v1"
 CONSENT_VERSION = "2026-12-v3"
@@ -119,9 +127,16 @@ def into_the_last_ended_week(clean_db: str) -> None:
 
 
 def padded_class(
-    api: TestClient, clean_db: str, teacher: TestUser, real_questions: int
+    api: TestClient,
+    clean_db: str,
+    teacher: TestUser,
+    real_questions: int,
+    approved: str = "all",
 ) -> tuple[str, str, str]:
-    """Four accounts the teacher controls (3 questions each) and one real student."""
+    """Four accounts the teacher controls (3 questions each) and one real student.
+
+    `approved` is who the operator approved: "real" (the real student only, the F8 scenario), or
+    "all" (the five accounts, which the erasure tests need to have any figure to observe)."""
     subject_id = create_subject(api, clean_db, teacher)
     teacher_token = login_token(api, teacher.email, teacher.password)
     for number in range(4):
@@ -132,6 +147,14 @@ def padded_class(
     real_token = register(api, "real-student@example.com")
     enrol(api, teacher_token, subject_id, "real-student@example.com")
     ask(api, real_token, subject_id, real_questions)
+    emails = ["real-student@example.com"]
+    if approved == "all":
+        emails += [f"controlled-{number}@example.com" for number in range(4)]
+    for email in emails:
+        approve_student(
+            clean_db,
+            uuid.UUID(str(scalar(clean_db, "SELECT id FROM users WHERE email = :e", e=email))),
+        )
     into_the_last_ended_week(clean_db)
     return subject_id, teacher_token, real_token
 
@@ -143,23 +166,45 @@ def current_week_cell(api: TestClient, token: str, subject_id: str) -> dict[str,
     return body
 
 
-def test_f8_is_confirmed_end_to_end_a_teacher_recovers_one_real_students_questions(
+def test_f8_is_mitigated_a_teacher_cannot_recover_one_real_students_questions(
     api: TestClient, clean_db: str, teacher: TestUser
 ) -> None:
-    subject_id, teacher_token, _ = padded_class(api, clean_db, teacher, real_questions=2)
+    """Changed expectation (was: figure 14, minus the controlled 12, gave the real student's 2)."""
+    subject_id, teacher_token, _ = padded_class(
+        api, clean_db, teacher, real_questions=2, approved="real"
+    )
+
+    body = current_week_cell(api, teacher_token, subject_id)
+
+    assert [row["count"] for row in body["questions"] if row["count"] is not None] == []
+    assert body["active_students"] is None
+    assert body["enrolled_students"] == 5  # every enrolled account: the count shows no approval
+    assert body["suppressed"] is True
+
+
+def test_f8_residual_when_the_operator_approves_the_controlled_accounts_the_figures_reappear(
+    api: TestClient, clean_db: str, teacher: TestUser
+) -> None:
+    """The condition that stays open (TD-071): the operator is the trust anchor. A pass here means
+    the mitigation depends on the operator not approving accounts the teacher controls."""
+    subject_id, teacher_token, _ = padded_class(
+        api, clean_db, teacher, real_questions=2, approved="all"
+    )
 
     body = current_week_cell(api, teacher_token, subject_id)
 
     shown = [row["count"] for row in body["questions"] if row["count"] is not None]
     assert body["active_students"] == 5
-    assert shown == [14]
-    assert shown[0] - 4 * 3 == 2  # the teacher subtracts what its own accounts asked
+    assert shown == [14] and shown[0] - 4 * 3 == 2
 
 
-def test_f8_is_confirmed_end_to_end_the_absence_of_a_figure_reveals_no_activity(
+def test_f8_is_mitigated_the_absence_of_a_figure_reveals_no_activity(
     api: TestClient, clean_db: str, teacher: TestUser
 ) -> None:
-    subject_id, teacher_token, real_token = padded_class(api, clean_db, teacher, real_questions=0)
+    """Changed expectation (was: the figure appeared as soon as the real student asked once)."""
+    subject_id, teacher_token, real_token = padded_class(
+        api, clean_db, teacher, real_questions=0, approved="real"
+    )
 
     quiet = current_week_cell(api, teacher_token, subject_id)
     assert quiet["active_students"] is None
@@ -172,7 +217,9 @@ def test_f8_is_confirmed_end_to_end_the_absence_of_a_figure_reveals_no_activity(
     )
     assert ask_once.status_code == 200
     into_the_last_ended_week(clean_db)
-    assert current_week_cell(api, teacher_token, subject_id)["active_students"] == 5
+    after = current_week_cell(api, teacher_token, subject_id)
+    assert after["active_students"] is None  # the same as before: one asking changes nothing
+    assert all(row["count"] is None for row in after["questions"])
 
 
 def test_a_students_deleted_conversations_leave_the_next_aggregate(

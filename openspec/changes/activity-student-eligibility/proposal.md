@@ -10,7 +10,7 @@ On 2026-12-18 the owner rejected accepting F8 as a written residual risk as the 
 
 - A new **eligibility record per student**: a student is *eligible for teacher metrics* only after the operator approves the account. Registration, enrolment by the teacher, consent and chat never make an account eligible. Existing accounts start not eligible.
 - Two **operator commands** in the existing CLI: `approve-student` and `revoke-student`, by email, with a batch form that reads emails from standard input. They leave the existing operator log line (command, result, account id or count, never an email) and a row in `operator_audit_events`. There is **no HTTP route, no screen and no change of the `admin` role**.
-- One **shared eligibility condition** applied in the places where a teacher's aggregate reads count students: the `_scoped` queries of `activity_repository` (activity metrics and, through it, the topic ranking) and `signal_repository` (learning signals), and `enrolled_count`. Figures, rates, topics and signals then describe eligible students only; the minimum group of 5 counts eligible students.
+- One **shared eligibility condition** applied in the places where a teacher's aggregate reads count students: the `_scoped` queries of `activity_repository` (activity metrics and, through it, the topic ranking) and `signal_repository` (learning signals). Figures, rates, topics and signals then describe eligible students only; the minimum group of 5 counts eligible students. The enrolled count is deliberately not one of the sites (design D5 revised).
 - A student's activity counts **from the moment of approval onwards** (assumption D6, to confirm), so approving an account never changes a week that already ended.
 - **TD-071 changes status** only after implementation and independent review: from "open, not mitigated" to "mitigated for the demonstrated vector, with residuals" (operator trust and error, a revocation changes past figures, collusion). It is not closed and not accepted as a risk.
 - A migration `0019` (one table, with a working downgrade), the privilege matrix and its verification, tests, and documents (`docs/data-model.md`, `docs/development_guide.md`, `docs/technical-debt.md`, `docs/roadmap.md`).
@@ -49,7 +49,7 @@ The earlier analysis listed three repositories. The aggregate reads count studen
 
 1. A separate table, not a column on `users` (D1).
 2. Only the operator CLI grants and revokes; no HTTP and no `admin` extension (D3).
-3. All figures of the three teacher capabilities, including the enrolled count, count eligible students only (D4, D5).
+3. All figures of the three teacher capabilities count eligible students only, except the enrolled count, which counts every enrolled student so that it cannot reveal the approvals (D4, D5; revised on 2026-12-18 after the independent review).
 4. Counting starts at approval (D6). The alternative, counting the whole history of an approved student, would let an approval change past weeks; it is cheaper to read but not safe.
 5. The consent filter of TD-072 is not part of this change (D7).
 6. Existing and new accounts start not eligible; test data is approved explicitly (D8).

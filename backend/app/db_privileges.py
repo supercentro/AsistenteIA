@@ -150,6 +150,7 @@ KNOWN_COLUMNS: Final[dict[str, frozenset[str]]] = {
             "topic_end_page",
         }
     ),
+    "student_metrics_eligibility": frozenset({"student_id", "approved_at"}),
     "llm_usage_events": frozenset(
         {
             "id",
@@ -364,6 +365,9 @@ MATRIX: Final[dict[str, dict[str, TableGrant]]] = {
             select=_all("llm_usage_events") - _cols("id"),
             insert=_all("llm_usage_events"),
         ),
+        # Change `activity-student-eligibility`: read by the aggregates of a teacher; written by the
+        # operator commands only (the foreign key removes a row with its account without a grant).
+        "student_metrics_eligibility": TableGrant(select=_all("student_metrics_eligibility")),
         # Written by triggers and `db-audit-purge` only: closed to every runtime role.
         "operator_audit_events": TableGrant(),
     },
@@ -412,6 +416,7 @@ MATRIX: Final[dict[str, dict[str, TableGrant]]] = {
         "practice_attempts": TableGrant(),
         "practice_attempt_answers": TableGrant(),
         "llm_usage_events": TableGrant(),
+        "student_metrics_eligibility": TableGrant(),
         "operator_audit_events": TableGrant(),
     },
     CLI: {
@@ -447,6 +452,14 @@ MATRIX: Final[dict[str, dict[str, TableGrant]]] = {
         "practice_attempts": TableGrant(),
         "practice_attempt_answers": TableGrant(),
         "llm_usage_events": TableGrant(select=_all("llm_usage_events"), delete=True),
+        # `approve-student` and `revoke-student`: the student id is inserted, never the time (the
+        # column default is the database clock, so an approval cannot be backdated), and a row is
+        # deleted. The audit trigger records both.
+        "student_metrics_eligibility": TableGrant(
+            select=_cols("student_id"),  # not even the time of an approval
+            insert=_cols("student_id"),
+            delete=True,
+        ),
         "operator_audit_events": TableGrant(),
     },
 }
