@@ -1,9 +1,10 @@
 """Eligibility of students for the aggregates a teacher reads (change
 `activity-student-eligibility`, finding F8).
 
-Two parts. The conditions are the one definition of "an eligible student", applied by every query
-that counts students for a teacher (`ActivityRepository`, `SignalRepository`); a read that belongs
-to a student never uses them. The repository writes the table for the operator commands: it is
+Two parts. The condition is the one definition of "an eligible student", applied by every query
+that counts activity for a teacher (`ActivityRepository`, `SignalRepository`); a read that belongs
+to a student never uses it, and neither does the count of enrolled students (design D5: it would
+show which accounts are approved). The repository writes the table for the operator commands: it is
 used only by the command-line role, the application role holds no write privilege on it.
 """
 
@@ -17,11 +18,6 @@ from sqlalchemy.orm import Session
 
 from app.models.student_eligibility import StudentMetricsEligibility
 from app.models.user import User, UserRole
-
-
-def is_eligible(student_id: Any) -> ColumnElement[bool]:
-    """The student has been approved (any time): for the count of enrolled students."""
-    return exists().where(StudentMetricsEligibility.student_id == student_id)
 
 
 def is_eligible_at(student_id: Any, at: Any) -> ColumnElement[bool]:

@@ -72,13 +72,13 @@ def test_the_signal_scope_requires_an_eligible_student() -> None:
     assert "approved_at" in sql
 
 
-def test_the_enrolled_count_requires_an_eligible_student() -> None:
+def test_the_enrolled_count_does_not_depend_on_the_eligibility() -> None:
     session = _CapturingSession()
 
     ActivityRepository(session).enrolled_count(teacher_id=TEACHER, subject_id=SUBJECT)  # type: ignore[arg-type]
 
     [statement] = session.statements
-    assert TABLE in _sql(statement)
+    assert TABLE not in _sql(statement)  # design D5: it would reveal the approvals
 
 
 def test_the_questions_and_answers_go_through_the_same_scope() -> None:

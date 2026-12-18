@@ -64,7 +64,7 @@ def test_a_class_padded_with_controlled_accounts_shows_nothing(
 
     body = read(enabled, owner, room.subject)
 
-    assert body["enrolled_students"] == 1
+    assert body["enrolled_students"] == 5  # every enrolled account, approved or not (design D5)
     assert body["active_students"] is None
     assert body["suppressed"] is True
     assert all(period["count"] is None for period in body["questions"])
@@ -81,19 +81,61 @@ def test_five_eligible_students_show_the_figures_and_count_only_them(
 
     body = read(enabled, owner, room.subject)
 
-    assert body["enrolled_students"] == 5
+    assert body["enrolled_students"] == 7
     assert body["active_students"] == 5
     assert week_cell(body) == 10  # not 14
 
 
-def test_the_enrolled_count_ignores_students_who_are_not_eligible(
+def test_the_enrolled_count_counts_students_who_are_not_eligible_too(
     enabled: TestClient, clean_db: str, owner: TestUser
 ) -> None:
     room = Classroom(clean_db, students=8, teacher=uuid.UUID(owner.id), eligible=6)
 
     body = read(enabled, owner, room.subject)
 
-    assert body["enrolled_students"] == 6
+    assert body["enrolled_students"] == 8
+
+
+def test_the_approvals_change_nothing_a_teacher_can_see_below_the_minimum_group(
+    enabled: TestClient, clean_db: str, owner: TestUser
+) -> None:
+    """Finding F-1 of the review: with fewer than five eligible active students the whole response
+    is the same whatever is approved, the enrolled count included, so the teacher cannot tell
+    which of the accounts it enrolled are eligible nor when an approval happened."""
+    room = Classroom(clean_db, students=6, teacher=uuid.UUID(owner.id), eligible=0)
+    for student in room.students:
+        room.turn(student, at("2026-03-03"))
+    baseline = read(enabled, owner, room.subject)
+
+    assert baseline["enrolled_students"] == 6
+    for student in room.students[:4]:
+        approve_student(clean_db, student)
+        assert read(enabled, owner, room.subject) == baseline
+    run(
+        clean_db,
+        "DELETE FROM student_metrics_eligibility WHERE student_id = :s",
+        s=room.students[0],
+    )
+    assert read(enabled, owner, room.subject) == baseline
+
+
+def test_the_enrolled_count_is_the_same_when_no_whole_week_may_be_shown(
+    enabled: TestClient, clean_db: str, owner: TestUser
+) -> None:
+    room = Classroom(clean_db, students=4, teacher=uuid.UUID(owner.id), eligible=0)
+    token = login_token(enabled, owner.email, owner.password)
+    removed = enabled.delete(
+        f"{API}/subjects/{room.subject}/enrollments/{room.students[3]}", headers=bearer(token)
+    )
+    assert removed.status_code == 204  # the removal is today: no whole week remains
+    before = read(enabled, owner, room.subject)
+    approve_student(clean_db, room.students[0])
+    approve_student(clean_db, room.students[1])
+
+    after = read(enabled, owner, room.subject)
+
+    assert before["window"]["weeks"] == 0 and after == before
+    assert after["enrolled_students"] == 3
 
 
 def test_a_student_who_is_not_eligible_changes_no_decision_to_show(
@@ -155,7 +197,7 @@ def test_a_revocation_removes_the_student_from_every_week_and_a_new_approval_res
         s=room.students[0],
     )
     revoked = read(enabled, owner, room.subject)
-    assert revoked["enrolled_students"] == 5 and week_cell(revoked) == 5
+    assert revoked["enrolled_students"] == 6 and week_cell(revoked) == 5
 
     approve_student(clean_db, room.students[0], since=datetime.now(UTC).isoformat())
     again = read(enabled, owner, room.subject)

@@ -178,7 +178,7 @@ def test_f8_is_mitigated_a_teacher_cannot_recover_one_real_students_questions(
 
     assert [row["count"] for row in body["questions"] if row["count"] is not None] == []
     assert body["active_students"] is None
-    assert body["enrolled_students"] == 1  # only the approved student is counted at all
+    assert body["enrolled_students"] == 5  # every enrolled account: the count shows no approval
     assert body["suppressed"] is True
 
 

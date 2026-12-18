@@ -49,7 +49,7 @@ The earlier analysis listed three repositories. The aggregate reads count studen
 
 1. A separate table, not a column on `users` (D1).
 2. Only the operator CLI grants and revokes; no HTTP and no `admin` extension (D3).
-3. All figures of the three teacher capabilities, including the enrolled count, count eligible students only (D4, D5).
+3. All figures of the three teacher capabilities count eligible students only, except the enrolled count, which counts every enrolled student so that it cannot reveal the approvals (D4, D5; revised on 2026-12-18 after the independent review).
 4. Counting starts at approval (D6). The alternative, counting the whole history of an approved student, would let an approval change past weeks; it is cheaper to read but not safe.
 5. The consent filter of TD-072 is not part of this change (D7).
 6. Existing and new accounts start not eligible; test data is approved explicitly (D8).

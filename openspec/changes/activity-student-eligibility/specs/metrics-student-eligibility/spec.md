@@ -42,6 +42,18 @@ The operator SHALL be able to approve and to revoke a student account by email w
 - **WHEN** a batch holds an email that is not a student account
 - **THEN** no account of the batch changes and the output names the line numbers of the refused lines
 
+#### Scenario: A batch with control characters or unusual line breaks
+- **WHEN** a batch holds a line with a control character, a form feed, U+0085, U+2028 or U+2029, a NUL, or an email written in two spellings that differ only in case or surrounding spaces
+- **THEN** lines are numbered by the line feed only (a carriage return before it is ignored), a line with a control character is refused like any other wrong line, two spellings of one address count once and the refused lines are named by their number in the file
+
+#### Scenario: A batch larger than the limit in bytes
+- **WHEN** the standard input holds more than the limit of bytes that 500 emails can need
+- **THEN** the command stops reading, changes nothing and says so, without reading the rest of the stream
+
+#### Scenario: Concurrent commands
+- **WHEN** two approvals, an approval and a revocation of the same student, or an approval and the deletion of the account run at the same time
+- **THEN** every command ends with a normal result or a refusal, never an unhandled error or a partial batch, the table holds at most one row per student and the audit holds one row per change made
+
 #### Scenario: A batch beyond the limit
 - **WHEN** a batch holds more emails than the limit
 - **THEN** it is refused before any change
@@ -51,7 +63,7 @@ The operator SHALL be able to approve and to revoke a student account by email w
 - **THEN** no email, password, hash or SQL parameter appears in the output, the operator log line or the audit row
 
 ### Requirement: Teacher aggregates count eligible students only
-Every aggregate that a teacher reads about their subject (the activity metrics, the topic ranking and the learning signals) SHALL be computed over eligible students only, including the enrolled and active counts and the minimum group. A student who is not eligible SHALL contribute nothing to any figure and SHALL NOT change whether a figure is shown or withheld.
+Every aggregate that a teacher reads about their subject (the activity metrics, the topic ranking and the learning signals) SHALL be computed over eligible students only, including the active count and the minimum group; the enrolled count is the only exception and SHALL NOT depend on the eligibility. A student who is not eligible SHALL contribute nothing to any figure other than the enrolled count and SHALL NOT change whether a figure is shown or withheld.
 
 #### Scenario: A class padded with controlled accounts
 - **WHEN** a teacher enrols four accounts it controls, none eligible, each asking three questions, and one real eligible student who asks two
@@ -63,7 +75,11 @@ Every aggregate that a teacher reads about their subject (the activity metrics, 
 
 #### Scenario: Non-eligible accounts do not appear in the counts
 - **WHEN** a subject has eligible and non-eligible enrolled students
-- **THEN** the enrolled count, the active count and the minimum group consider only the eligible ones
+- **THEN** the active count and the minimum group consider only the eligible ones, and the enrolled count counts every enrolled student
+
+#### Scenario: The enrolled count does not reveal the approvals
+- **WHEN** two subjects have the same enrolled students and differ only in which of them are eligible, or an enrolled student is approved or revoked
+- **THEN** `enrolled_students` is the same in both, in the response with no whole week as well, and no other field is a function of the enrolled count and the eligibility of a single account
 
 #### Scenario: Topics and signals
 - **WHEN** the topic ranking or the learning signals are read for a subject whose students are not eligible

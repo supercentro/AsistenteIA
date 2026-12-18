@@ -21,7 +21,7 @@ from sqlalchemy.orm import Session
 from app.models.conversation import Conversation, Message, MessageRole, MessageSource
 from app.models.document import Document, DocumentChunk, DocumentStatus
 from app.models.subject import Enrollment, Subject
-from app.repositories.student_eligibility_repository import is_eligible, is_eligible_at
+from app.repositories.student_eligibility_repository import is_eligible_at
 
 SelectT = TypeVar("SelectT", bound=Select[*tuple[Any, ...]])
 
@@ -53,13 +53,15 @@ class ActivityRepository:
         self._session = session
 
     def enrolled_count(self, *, teacher_id: uuid.UUID, subject_id: uuid.UUID) -> int:
+        """Every enrolled student, approved or not: counting only the approved ones would show the
+        teacher which of the accounts it enrolled are eligible (design D5, change
+        `activity-student-eligibility`)."""
         statement = (
             select(func.count(Enrollment.id))
             .join(Subject, Subject.id == Enrollment.subject_id)
             .where(
                 Subject.id == subject_id,
                 Subject.teacher_id == teacher_id,
-                is_eligible(Enrollment.student_id),
             )
         )
         return int(self._session.execute(statement).scalar_one())

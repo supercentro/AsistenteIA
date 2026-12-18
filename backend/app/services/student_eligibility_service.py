@@ -6,16 +6,20 @@ that does not say which case it was; a batch is all or nothing, limited in size,
 counts and line numbers, never by email.
 """
 
+import unicodedata
 import uuid
 from collections.abc import Collection
 from dataclasses import dataclass
-from typing import Protocol
+from typing import Protocol, TextIO
 
 from pydantic import TypeAdapter, ValidationError
 
 from app.schemas.auth import Email
 
 MAX_BATCH = 500
+# What 500 addresses can need (320 characters each, and a line break), with room for blank lines.
+# The standard input is never read beyond it.
+MAX_INPUT_CHARS = MAX_BATCH * 400
 REFUSAL = "No student account matches every email; nothing was changed"
 
 _email_adapter: TypeAdapter[str] = TypeAdapter(Email)
@@ -42,13 +46,30 @@ class EligibilityResult:
     unchanged: int
 
 
+def read_batch(stream: TextIO) -> list[tuple[int, str]]:
+    """Read at most `MAX_INPUT_CHARS` characters of the stream and parse them; a longer input is
+    refused without reading the rest."""
+    text = stream.read(MAX_INPUT_CHARS + 1)
+    if len(text) > MAX_INPUT_CHARS:
+        raise EligibilityRefused("The input is larger than a batch can be; nothing was changed")
+    return parse_batch(text)
+
+
+def _has_forbidden_character(email: str) -> bool:
+    """A control or format character, a NUL, or a line or paragraph separator: never part of an
+    address, and the cause of line numbers that do not match the file."""
+    return any(unicodedata.category(char) in {"Cc", "Cf", "Zl", "Zp"} for char in email)
+
+
 def parse_batch(text: str) -> list[tuple[int, str]]:
     """Non-blank lines as (line number, text), without duplicates (the first line is kept) and
-    without the emails being validated yet. Refused when it is empty or over the limit."""
+    without the emails being validated yet. Lines are numbered by the line feed only (a carriage
+    return before it is ignored), so the numbers match the file in any editor. Refused when it is
+    empty or over the limit."""
     entries: list[tuple[int, str]] = []
     seen: set[str] = set()
-    for number, raw in enumerate(text.splitlines(), start=1):
-        line = raw.strip()
+    for number, raw in enumerate(text.split("\n"), start=1):
+        line = raw.rstrip("\r").strip(" \t")
         if not line:
             continue
         key = line.lower()
@@ -80,6 +101,8 @@ class StudentEligibilityService:
         """The student ids of every entry, or a refusal naming the lines that are not students."""
         valid: dict[int, str] = {}
         for line, email in entries:
+            if _has_forbidden_character(email):
+                continue
             try:
                 valid[line] = _email_adapter.validate_python(email)
             except (ValidationError, ValueError):

@@ -6,6 +6,7 @@ The application role reads it and writes nothing; the command-line role inserts 
 command-line role with the account id and the kind of operation, and nothing else.
 """
 
+from concurrent.futures import ThreadPoolExecutor
 from typing import Any
 
 import pytest
@@ -154,3 +155,46 @@ def test_the_audit_trigger_of_the_table_cannot_be_removed_by_a_runtime_role(
             "DROP FUNCTION operator_audit_eligibility() CASCADE",
         ):
             assert sqlstate_of(conn, sql) == REFUSED, sql
+
+
+def test_concurrent_approvals_and_revocations_leave_one_audit_row_per_change(
+    cluster: Cluster, own_database: str
+) -> None:
+    """Finding F-4 of the independent review, under the real roles: the commands of several
+    operators racing on one student leave at most one row, and the audit holds exactly the changes
+    that were made (the additions minus the removals are the rows that remain)."""
+    clear(cluster, own_database)
+
+    def approve() -> None:
+        with as_role(cluster, "cli", own_database) as conn:
+            for _ in range(150):
+                conn.execute(
+                    f"INSERT INTO {TABLE} (student_id) VALUES ('{STUDENT}') "  # noqa: S608
+                    "ON CONFLICT DO NOTHING"
+                )
+
+    def revoke() -> None:
+        with as_role(cluster, "cli", own_database) as conn:
+            for _ in range(150):
+                conn.execute(f"DELETE FROM {TABLE} WHERE student_id = '{STUDENT}'")  # noqa: S608
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        futures = [pool.submit(job) for job in (approve, revoke)]
+        for future in futures:
+            future.result(timeout=120)  # an unhandled error of any command would raise here
+
+    [(remaining,)] = rows(cluster, own_database, f"SELECT count(*) FROM {TABLE}")  # noqa: S608
+    [(added,)] = rows(
+        cluster,
+        own_database,
+        "SELECT count(*) FROM operator_audit_events WHERE operation = 'eligibility_add'",
+    )
+    [(removed,)] = rows(
+        cluster,
+        own_database,
+        "SELECT count(*) FROM operator_audit_events WHERE operation = 'eligibility_del'",
+    )
+    assert remaining in (0, 1)
+    assert added - removed == remaining
+    text = str(rows(cluster, own_database, "SELECT e::text FROM operator_audit_events e"))
+    assert "@" not in text

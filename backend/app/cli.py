@@ -42,7 +42,7 @@ from app.services.llm_usage_report import build_report, parse_prices
 from app.services.student_eligibility_service import (
     EligibilityRefused,
     StudentEligibilityService,
-    parse_batch,
+    read_batch,
 )
 from app.services.user_admin_service import UserAdminService
 
@@ -356,10 +356,8 @@ def _manage_eligibility(
     """Approve or revoke student accounts. All or nothing: a refusal changes nothing and names the
     lines of a batch, never an email."""
     try:
-        if args.emails_stdin:
-            entries = parse_batch(stdin.read())
-        else:
-            entries = [(1, str(args.email).strip().lower())]
+        single = [(1, str(args.email).strip().lower())]
+        entries = read_batch(stdin) if args.emails_stdin else single
         service = StudentEligibilityService(StudentEligibilityRepository(session))
         if args.command == "approve-student":
             result = service.approve(entries)

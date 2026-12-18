@@ -53,15 +53,16 @@ class WindowedRepository(FakeRepository):
 
     `eligible` models the condition of change `activity-student-eligibility` (the SQL one is proved
     in `tests/integration/test_student_eligibility_reads.py`): when it is a set, only those students
-    count, in the questions, the answers and the enrolled count. `None` is the system before the
-    condition, or an operator that approved every account (the residual of TD-071)."""
+    count, in the questions and the answers (the enrolled count counts every account, design D5).
+    `None` is the system before the condition, or an operator that approved every account (the
+    residual of TD-071)."""
 
     def __init__(self, enrolled: int, eligible: set[uuid.UUID] | None = None) -> None:
         super().__init__(enrolled=enrolled)
         self.eligible = eligible
 
     def enrolled_count(self, *, teacher_id: Any, subject_id: Any) -> int:
-        return self.enrolled if self.eligible is None else len(self.eligible)
+        return self.enrolled
 
     def questions(
         self, *, teacher_id: Any, subject_id: Any, start: Any, end: Any

@@ -1,6 +1,7 @@
 """`approve-student` and `revoke-student`: parsing and rules, with a fake repository (change
 `activity-student-eligibility`, task 2.2). Fictitious emails only."""
 
+import io
 import uuid
 from collections.abc import Collection
 
@@ -9,9 +10,11 @@ import pytest
 from app.cli import build_parser
 from app.services.student_eligibility_service import (
     MAX_BATCH,
+    MAX_INPUT_CHARS,
     EligibilityRefused,
     StudentEligibilityService,
     parse_batch,
+    read_batch,
 )
 
 STUDENT_A = "a@example.com"
@@ -142,3 +145,72 @@ def test_the_parser_error_for_the_commands_does_not_print_a_typed_email(
         build_parser().parse_args(["approve-student", "--email", STUDENT_A, "--unknown", TEACHER])
 
     assert STUDENT_A not in capsys.readouterr().err
+
+
+# Finding F-3 of the independent review: strict parsing of the batch (spec scenarios "A batch with
+# control characters or unusual line breaks" and "A batch larger than the limit in bytes").
+
+
+def _refused_lines(text: str) -> tuple[int, ...]:
+    service = StudentEligibilityService(
+        FakeRepository({STUDENT_A: uuid.uuid4(), STUDENT_B: uuid.uuid4()})
+    )
+    with pytest.raises(EligibilityRefused) as caught:
+        service.approve(parse_batch(text))
+    return caught.value.lines
+
+
+@pytest.mark.parametrize(
+    "separator", ["\x0c", "\x85", "\u2028", "\u2029", "\x00", "\x0b", "\x1c", "\x1f", "\x7f"]
+)
+def test_a_line_with_a_control_or_unusual_separator_is_one_refused_line(separator: str) -> None:
+    """Lines are numbered by the line feed only, so the numbers match the file."""
+    text = f"{STUDENT_A}\n{STUDENT_B[0]}{separator}{STUDENT_B[1:]}\n{STUDENT_B}\n"
+
+    assert _refused_lines(text) == (2,)
+
+
+def test_a_separator_at_the_edge_of_a_line_is_not_trimmed_away() -> None:
+    assert _refused_lines(f"{STUDENT_A}\n{STUDENT_B}\u2028\n") == (2,)
+    assert _refused_lines(f"\x0c{STUDENT_A}\n") == (1,)
+
+
+def test_lines_are_numbered_by_the_line_feed_and_a_carriage_return_is_ignored() -> None:
+    assert parse_batch(f"{STUDENT_A}\r\n\r\n{STUDENT_B}\r\n") == [(1, STUDENT_A), (3, STUDENT_B)]
+    assert parse_batch(f"  {STUDENT_A}\t\n") == [(1, STUDENT_A)]
+
+
+def test_two_spellings_of_one_address_count_once() -> None:
+    service = StudentEligibilityService(FakeRepository({STUDENT_A: uuid.uuid4()}))
+
+    result = service.approve(parse_batch(f"{STUDENT_A}\n  A@EXAMPLE.COM \t\n{STUDENT_A}\n"))
+
+    assert (result.changed, result.unchanged) == (1, 0)
+
+
+class _Stream:
+    """A standard input that records how much was asked of it and never has an end."""
+
+    def __init__(self) -> None:
+        self.asked: list[int] = []
+
+    def read(self, size: int = -1) -> str:
+        self.asked.append(size)
+        assert size >= 0, "an unbounded read of the standard input"
+        return "x" * size
+
+
+def test_the_input_is_read_up_to_a_limit_and_a_larger_one_is_refused() -> None:
+    stream = _Stream()
+
+    with pytest.raises(EligibilityRefused, match="nothing was changed"):
+        read_batch(stream)  # type: ignore[arg-type]
+
+    assert len(stream.asked) == 1 and stream.asked[0] == MAX_INPUT_CHARS + 1
+
+
+def test_a_full_batch_fits_in_the_limit() -> None:
+    lines = "".join(f"{'a' * 64}{n:04}@{'d' * 60}.example.com\r\n" for n in range(MAX_BATCH))
+
+    assert len(lines) <= MAX_INPUT_CHARS
+    assert len(read_batch(io.StringIO(lines))) == MAX_BATCH
