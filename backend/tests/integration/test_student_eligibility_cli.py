@@ -162,7 +162,7 @@ def test_the_operator_log_line_has_no_email(
     lines = [r.getMessage() for r in caplog.records if "operator command=" in r.getMessage()]
     assert any("command=approve-student" in line and "result=ok" in line for line in lines)
     assert any("command=approve-student" in line and "result=refused" in line for line in lines)
-    assert not any("example.com" in line for line in lines)
+    assert not any("@" in line for line in lines)  # no email, whatever its domain
 
 
 def test_deleting_the_account_removes_the_row(cli: Cli, clean_db: str, world: object) -> None:
