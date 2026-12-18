@@ -103,12 +103,16 @@ When any request of a signed-in student is answered with 403 `CONSENT_REQUIRED`,
 - **WHEN** the API answers 403 with another code
 - **THEN** the behaviour is unchanged and the consent screen is not shown
 
-### Requirement: Not accepting leaves only sign-out and the policy
-On the consent screen the student SHALL be able to read the policy and sign out, and SHALL NOT be able to reach any other student route until accepting. Signing out SHALL clear the session as elsewhere.
+### Requirement: Not accepting leaves only sign-out, the policy and the account page
+On the consent screen the student SHALL be able to read the policy, open the account page (to withdraw the consent or delete the account, see `frontend-account-privacy`) and sign out, and SHALL NOT be able to reach any other student route until accepting. Signing out SHALL clear the session as elsewhere.
 
 #### Scenario: Student does not accept
 - **WHEN** the student signs out from the consent screen
 - **THEN** the session is cleared and the login screen is shown
+
+#### Scenario: Account page
+- **WHEN** a held student follows the account link of the consent screen
+- **THEN** the account page is shown and every other student route still leads to the consent screen
 
 #### Scenario: Direct navigation
 - **WHEN** a held student types the address of another student route

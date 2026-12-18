@@ -129,7 +129,7 @@ When the API answers 401 to a request that carried a token, the interface SHALL 
 - **THEN** it is shown as a form error and no redirect or session change happens
 
 ### Requirement: The role comes from the backend
-The signed-in user and role SHALL be taken from `GET /users/me` and never from the contents of the token, which the interface does not decode. The consent fields of the profile SHALL be kept with the profile and SHALL NOT be interpreted, displayed or enforced by this change.
+The signed-in user and role SHALL be taken from `GET /users/me` and never from the contents of the token, which the interface does not decode. The consent fields of the profile SHALL be kept with the profile and SHALL be used only to decide whether a student is held at the consent screen (change `privacy-consent-ui`).
 
 #### Scenario: Role from the profile
 - **WHEN** the profile answers `role: student`, `role: teacher` or `role: admin`
@@ -138,6 +138,10 @@ The signed-in user and role SHALL be taken from `GET /users/me` and never from t
 #### Scenario: Token claims are ignored
 - **WHEN** a token contains a different role claim than the profile
 - **THEN** the interface behaves according to the profile
+
+#### Scenario: Consent fields drive only the consent gate
+- **WHEN** the profile carries `consent_version` and `consent_accepted_at`
+- **THEN** the interface compares the version with the current one to hold or release a student, and shows no other consent data outside the consent screen and the account page (`frontend-account-privacy`)
 
 ### Requirement: Routes are protected by authentication and role
 Protected routes SHALL render only for a signed-in user, and role-restricted routes SHALL render only for the allowed roles. The default home SHALL depend on the role: the administrator home for an `admin`, the subject list otherwise. This is a usability layer: the backend stays the authority and answers 401 and 403 independently.
