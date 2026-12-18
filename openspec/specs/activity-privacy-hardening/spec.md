@@ -1,7 +1,7 @@
 # activity-privacy-hardening Specification
 
 ## Purpose
-TBD - created by archiving change activity-privacy-hardening. Update Purpose after archive.
+States how the aggregate activity of a subject is protected against inferring one student's activity: each inference vector is demonstrated by a test before its mitigation, figures cover only whole ended weeks after the last unenrolment, a read uses one snapshot, erasure is preserved, and every residual risk stays recorded and open without enabling the capability.
 
 ## Requirements
 

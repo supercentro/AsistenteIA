@@ -1,7 +1,7 @@
 # teacher-activity-metrics Specification
 
 ## Purpose
-TBD - created by archiving change activity-events-and-metrics. Update Purpose after archive.
+Lets the teacher who owns a subject read aggregate figures of its students' activity (questions per week, active students, rates of questions without material or without a cited source, and the documents cited), computed from current data of enrolled and eligible students over whole ended weeks, with a minimum group below which a figure is withheld and the capability switched off by default.
 
 ## Requirements
 

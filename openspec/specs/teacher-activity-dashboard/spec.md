@@ -1,7 +1,7 @@
 # teacher-activity-dashboard Specification
 
 ## Purpose
-TBD - created by archiving change teacher-activity-dashboard. Update Purpose after archive.
+Gives the owning teacher a separate, neutral and accessible page that shows the aggregate activity of a subject, reads each withheld figure as «Datos insuficientes», states the limits of the history and of its privacy, and sits behind two switches that are off by default.
 
 ## Requirements
 

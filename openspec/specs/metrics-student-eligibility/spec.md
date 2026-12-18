@@ -1,7 +1,7 @@
 # metrics-student-eligibility Specification
 
 ## Purpose
-TBD - created by archiving change activity-student-eligibility. Update Purpose after archive.
+Makes a student count in the aggregates a teacher reads (activity, topic ranking and learning signals) only after the operator approved the account, only from the approval onwards, and only through operator commands that audit every change without an email; the enrolled count is deliberately not conditioned, and nothing is approved by default.
 
 ## Requirements
 
