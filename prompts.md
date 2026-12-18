@@ -4607,3 +4607,74 @@ Entregá las evidencias, el estado del CI y la recomendación GO/NO-GO para el m
 - **Aprobación de `2026-12-v3`:** la del 2026-12-16 cubre solo los dos párrafos sobre la práctica guardada; es funcional, no una opinión legal.
 - **Estudiantes reales:** archivar no los habilita; no se agregó ninguna barrera técnica y la decisión de agregarla queda pendiente del dueño.
 - **Documentos sin corregir:** `base-standards.md` §8 y `openspec/config.yaml` todavía dicen que la redacción de `2026-12-v3` espera aprobación (no se modificaron por instrucción del usuario).
+
+
+## 30. Cierre de la evaluación del RAG con conjunto de referencia (`rag-golden-set-evaluation`)
+
+**Herramientas:** Claude Code (modelo `claude-sonnet-5-5`, según la transcripción), OpenSpec y SpecBoot (`openspec archive`, `openspec validate`), GitHub CLI y CI de GitHub Actions. En este cierre no se ejecutó ninguna evaluación ni se llamó a Gemini; el trabajo es documental.
+
+Los bloques de 30.1 son el texto de los mensajes del usuario, copiado de la transcripción por un programa; solo se quitaron las etiquetas de pegado y los espacios al final de línea. Las horas son UTC. Los resultados salen del cambio archivado y de `docs/technical-debt.md`.
+
+### 30.1 Prompts y aprobaciones del usuario
+
+**Prompt 1 (línea 5383, 2026-12-18 13:28 UTC; mensaje textual; análisis de solo lectura):**
+
+```
+Revisá el estado de rag-golden-set-evaluation utilizando el workflow oficial OpenSpec + SpecBoot.
+
+Analizá las tareas pendientes, las evidencias existentes, los resultados parciales y los bloqueos relacionados con Gemini.
+
+Evaluá las alternativas para completar la evaluación o cerrar el cambio conservando explícitamente sus limitaciones y deudas técnicas.
+
+Identificá las dependencias con rag-eval, rrq-wt y las investigaciones respaldadas, sin confundir sus respectivos alcances.
+
+Entregá una recomendación GO/NO-GO, alternativas y decisiones que requieren mi aprobación.
+
+Solo lectura. No ejecutes evaluaciones, no consumas tokens de Gemini, no modifiques archivos ni worktrees y no ejecutes archive.
+
+Mantené intacto el workflow OpenSpec + SpecBoot.
+```
+
+**Prompt 2 (línea 5463, 2026-12-18 14:01 UTC; mensaje textual; aprobación de la alternativa A):**
+
+```
+Aprobada la alternativa A.
+
+Continuá con el cierre de rag-golden-set-evaluation utilizando el workflow oficial OpenSpec + SpecBoot.
+
+Mantené la tarea 3.3b sin marcar, trasladá su seguimiento a TD-067 y documentá las limitaciones de la evaluación parcial.
+
+Autorizo sincronización, archive, registro en prompts.md, commit, push y apertura del PR.
+
+No abras un nuevo cambio de seguimiento por ahora. Mantené las deudas técnicas abiertas y los worktrees rag-eval y rrq-wt intactos.
+
+No ejecutes evaluaciones ni llamadas a Gemini.
+
+No modifiques base-standards.md, openspec/config.yaml, skills, hooks ni estándares. No hagas merge ni modifiques el stack.
+
+Entregá las evidencias, el estado del CI y la recomendación GO/NO-GO para el merge.
+```
+
+### 30.2 Cómo se usó el flujo
+
+- **Análisis:** lectura del cambio (26 de 27 tareas), los informes de las dos corridas reales del 2026-11-23, el registro de pedidos, TD-033, TD-062, TD-067, TD-091 y TD-109, y el estado de las dos ramas de investigación pausadas (solo lectura); recomendación GO para archivar sin llamar a Gemini y NO-GO para una tercera corrida.
+- **Cierre (alternativa A):** worktree propio, nota de cierre en la tarea 3.3b sin marcarla, `openspec archive --yes` con sincronización de la especificación `rag-evaluation`, actualización de TD-067, repunte de las rutas del cambio en `docs/development_guide.md` y `docs/roadmap.md`, esta sección y PR.
+
+### 30.3 Correcciones, desviaciones y hallazgos
+
+1. **Cantidad de requisitos:** el análisis previo contó 16 requisitos de la especificación; el archive sincronizó 17 (error de conteo del análisis).
+2. **Propósito de la especificación nueva:** el archive dejó "TBD"; se escribió a mano y dice que el baseline de respuestas nunca se completó.
+3. **Archive con una tarea incompleta:** autorizado por el usuario. La tarea 3.3b queda sin marcar, con nota; no se marca como ejecutada.
+4. **Rutas movidas:** el registro de pedidos del repositorio y el informe de las corridas pasan a la carpeta archivada; el código del arnés recibe la ruta por argumento, así que no cambia.
+
+### 30.4 Resultados de validación
+
+- `openspec validate --all --strict`: 49 de 49 tras el último cambio.
+- Alcance del PR: documentos de OpenSpec (cambio archivado y especificación nueva), `docs/technical-debt.md`, `docs/development_guide.md`, `docs/roadmap.md` y esta sección; ningún archivo de código, estándar, `openspec/config.yaml`, habilidad ni gancho.
+
+### 30.5 Riesgos residuales
+
+- **Sin baseline de respuestas con el modelo real:** las dos corridas parciales (10 de 45 casos, todos respondibles; 8 de 18 pedidos con `503` y `504`) no son un baseline. Lo medido es recuperación y rechazo; la atribución con un modelo real sigue sin medirse a escala (TD-062).
+- **Abiertas:** TD-033, TD-062 y TD-067. El conjunto `v0.2-draft` lo escribió un solo autor y el dueño no lo revisó.
+- **Investigación pausada:** `AsistenteIA-rag-eval` guarda una copia ampliada de este cambio con el mismo nombre (15 commits locales sin empujar); hay que renombrarla antes de integrarla alguna vez. `AsistenteIA-rrq-wt` pertenece a otro cambio (`rag-retrieval-quality`). Ninguno de los dos se tocó.
+- **Sin seguimiento abierto:** por decisión del dueño no se abrió un cambio nuevo para el baseline; una corrida futura necesita su decisión, un `authorised_total` nuevo y que el proveedor esté disponible.
