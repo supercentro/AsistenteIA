@@ -4536,3 +4536,74 @@ El Prompt 9 se envió dos veces con el mismo texto.
 - **TD-111 (abierta):** umbrales sin validación pedagógica; el panel acumulado del historial puede seguir sugiriendo reforzar un tema retirado; no hay pruebas que retiren o editen preguntas por la API del docente; el script de mutación ampliado no se ejecutó completo.
 - **Activación:** la función sigue apagada; activarla requiere autorización y un stack que incluya el arreglo. R-D10, TD-003, TD-063 y TD-064 siguen bloqueando a estudiantes reales.
 - **Documentos sin corregir:** `base-standards.md` §8 y `openspec/config.yaml` todavía dicen que la redacción de la política espera aprobación y que implementar necesita otra autorización.
+
+
+## 29. Cierre de la interfaz de privacidad y consentimiento (`privacy-consent-ui`)
+
+**Herramientas:** Claude Code (modelo `claude-sonnet-5-5`, según la transcripción), OpenSpec y SpecBoot (`openspec archive`, `openspec validate`), GitHub CLI y CI de GitHub Actions. No se usaron subagentes ni modelos de lenguaje en el producto: el cierre es documental.
+
+Los bloques de 29.1 son el texto de los mensajes del usuario, copiado de la transcripción por un programa; solo se quitaron las etiquetas de pegado y los espacios al final de línea. Las horas son UTC. Los resultados salen del cambio archivado y de `docs/technical-debt.md`.
+
+### 29.1 Prompts y aprobaciones del usuario
+
+**Prompt 1 (línea 4903, 2026-12-18 02:37 UTC; mensaje textual; análisis de solo lectura):**
+
+```
+Revisá el estado de privacy-consent-ui utilizando el workflow oficial OpenSpec + SpecBoot.
+
+Analizá las tareas pendientes, las evidencias existentes y las condiciones necesarias para su archive.
+
+Diferenciá los requisitos técnicos de cierre de las condiciones legales y de privacidad necesarias para habilitar el uso con estudiantes reales.
+
+Evaluá si es posible cerrar la feature manteniendo abiertas las obligaciones legales y las deudas técnicas correspondientes.
+
+Entregá una recomendación GO/NO-GO, alternativas y decisiones que requieren mi aprobación.
+
+Solo lectura. No modifiques archivos, no archives, no actives funcionalidades ni modifiques el workflow instalado.
+```
+
+**Prompt 2 (línea 5035, 2026-12-18 12:38 UTC; mensaje textual; aprobación de la alternativa A):**
+
+```
+Aprobada la alternativa A.
+
+Continuá con el cierre de privacy-consent-ui utilizando el workflow oficial OpenSpec + SpecBoot.
+
+Autorizo trasladar las obligaciones legales pendientes a las deudas técnicas correspondientes, actualizar las especificaciones para incluir el acceso a la cuenta y registrar el cierre en prompts.md.
+
+Tené presente la aprobación funcional de la redacción de 2026-12-v3 registrada en adaptive-learning-recommendations, sin interpretarla como aprobación legal ni del texto institucional completo.
+
+Mantené TD-003, TD-063, TD-064 y R-D10 abiertos. No marques como ejecutadas las obligaciones pendientes.
+
+Autorizo sincronización, archive, commit, push y apertura del PR.
+
+No modifiques base-standards.md, openspec/config.yaml, skills, hooks ni estándares.
+
+No hagas merge, no habilites estudiantes reales, no implementes nuevas barreras técnicas ni modifiques el stack.
+
+Entregá las evidencias, el estado del CI y la recomendación GO/NO-GO para el merge.
+```
+
+### 29.2 Cómo se usó el flujo
+
+- **Análisis:** lectura del cambio (37 de 40 tareas), sus informes, las especificaciones, las deudas TD-003, TD-063 y TD-064 y el código vigente; recomendación GO condicionado con cuatro alternativas (A a D).
+- **Cierre (alternativa A):** worktree propio, ajuste del requisito de la pantalla de consentimiento para incluir la cuenta, notas de cierre en 3.2, 3.3 y 6.6 sin marcarlas, `openspec archive --yes` con sincronización de las dos especificaciones, actualización de TD-003, TD-063 y TD-064, esta sección y PR.
+
+### 29.3 Correcciones, desviaciones y hallazgos
+
+1. **La sincronización regresó contenido posterior:** el cambio de `frontend-session-auth` se escribió el 2026-11-18, antes de `admin-role`; al aplicarse reemplazó el requisito completo y quitó `role: admin` del escenario "Role from the profile". Se detectó al revisar la diferencia de la especificación principal y se restauró.
+2. **Texto desactualizado:** "shows no other consent data outside the consent screen" ya no era exacto por la página de la cuenta (`frontend-account-privacy`); se amplió en la especificación principal. La copia archivada del cambio conserva el texto original.
+3. **Propósito de la especificación nueva:** el archive dejó "TBD"; se escribió a mano en `frontend-privacy-consent`.
+4. **Archive con tareas incompletas:** autorizado por el usuario (alternativa A). Las tareas 3.2, 3.3 y 6.6 quedan sin marcar, con nota; no se marcan como ejecutadas.
+
+### 29.4 Resultados de validación
+
+- `openspec validate --all --strict`: 49 de 49.
+- Alcance del PR: documentos de OpenSpec (cambio archivado, dos especificaciones), `docs/technical-debt.md` y esta sección; ningún archivo de código, estándar, `openspec/config.yaml`, habilidad ni gancho.
+
+### 29.5 Riesgos residuales
+
+- **Siguen abiertos:** TD-003, TD-063, TD-064 y R-D10. El texto de la política sigue siendo un borrador con seis marcadores `[A COMPLETAR POR LA INSTITUCIÓN ...]` y no está aprobado como un todo; el control `POLICY_RELEASE_CHECK=1` falla a propósito.
+- **Aprobación de `2026-12-v3`:** la del 2026-12-16 cubre solo los dos párrafos sobre la práctica guardada; es funcional, no una opinión legal.
+- **Estudiantes reales:** archivar no los habilita; no se agregó ninguna barrera técnica y la decisión de agregarla queda pendiente del dueño.
+- **Documentos sin corregir:** `base-standards.md` §8 y `openspec/config.yaml` todavía dicen que la redacción de `2026-12-v3` espera aprobación (no se modificaron por instrucción del usuario).
