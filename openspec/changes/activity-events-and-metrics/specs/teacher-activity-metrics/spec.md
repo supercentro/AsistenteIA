@@ -34,7 +34,7 @@ The response SHALL NOT contain the text of any question or answer, any student i
 - **THEN** no field of the response holds text of a message or an identifier of a student
 
 ### Requirement: Only current data of enrolled students is counted
-The figures SHALL be computed from the data that exists when the request is made, for students enrolled in the subject, so that a conversation deleted by its student no longer counts and an unenrolled student does not count.
+The figures SHALL be computed from the data that exists when the request is made, for students enrolled in the subject and eligible (capability `metrics-student-eligibility`), so that a conversation deleted by its student no longer counts and an unenrolled or non-eligible student does not count.
 
 #### Scenario: A deleted conversation
 - **WHEN** a student deletes a conversation that was counted

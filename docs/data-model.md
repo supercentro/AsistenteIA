@@ -28,6 +28,7 @@ erDiagram
     DOCUMENT_TOPIC_SETS ||--o{ DOCUMENT_TOPICS : "lists"
     USERS ||--o{ STUDENT_SUBJECT_PREFERENCES : "chooses (student)"
     SUBJECTS ||--o{ STUDENT_SUBJECT_PREFERENCES : "scopes"
+    USERS ||--o| STUDENT_METRICS_ELIGIBILITY : "approved by the operator (student)"
 
     USERS {
         uuid id PK
@@ -138,6 +139,10 @@ erDiagram
         string explanation_style "nullable: step_by_step | with_examples"
         timestamptz created_at
         timestamptz updated_at
+    }
+    STUDENT_METRICS_ELIGIBILITY {
+        uuid student_id PK, FK
+        timestamptz approved_at "database clock; counting starts here"
     }
 ```
 
@@ -292,6 +297,16 @@ Retention: `llm-usage-purge` deletes rows older than `LLM_USAGE_RETENTION_DAYS` 
 
 Reading: the API reads every column but `id`, only to answer `GET /admin/llm-usage` with aggregates by day and model to an `admin` (change `llm-usage-dashboard`, off by default; no migration, a grant only). No operation returns a record.
 
+### student_metrics_eligibility
+A row means that the **operator** approved a student account as a real student whose activity may count in the aggregates a teacher reads (change `activity-student-eligibility`, migration `0019`, finding F8 / TD-071). The rules (who may grant it, what counts and from when, what is never exposed) are specified only in OpenSpec: `openspec/specs/metrics-student-eligibility/spec.md` once the change is archived, `openspec/changes/activity-student-eligibility/` before. Fictitious data only: the capability enables nothing, and real students stay blocked (R-D10, TD-003, TD-072).
+
+| Column | Type | Notes |
+|---|---|---|
+| `student_id` | uuid, PK | FK to `users`, `ON DELETE CASCADE` |
+| `approved_at` | timestamptz | `clock_timestamp()`, the database clock; activity counts only from this time |
+
+No account is eligible by default. Only the operator commands `approve-student` and `revoke-student` write it (the CLI role inserts `student_id` and deletes); the application role reads it and cannot write; nothing served over HTTP returns it.
+
 ### operator_audit_events
 One row per **committed** write of the CLI database role, by command or by direct statement (change `operator-audit-and-cli-guard`, migration `0016`). Written by database triggers and by `db-audit-purge`; no runtime role has any privilege on it and the application never reads it. It holds identifiers, column names and counts, **never a value**, a name or an email. `account_id` has no foreign key, so a record survives the account: it is pseudonymous personal data and expires.
 
@@ -300,9 +315,9 @@ One row per **committed** write of the CLI database role, by command or by direc
 | `id` | uuid, PK | `gen_random_uuid()` |
 | `occurred_at` | timestamptz | `clock_timestamp()`, the time of the write; indexed |
 | `db_role` | varchar(63) | `session_user` of the write |
-| `operation` | varchar(16) | `insert`, `update` (accounts), `purge_usage`, `purge_audit` |
-| `account_id` | uuid, null | the account of an insert or update |
-| `account_role` | varchar(16), null | role of a created account |
+| `operation` | varchar(16) | `insert`, `update` (accounts), `purge_usage`, `purge_audit`, `eligibility_add`, `eligibility_del` (migration `0019`: the approvals and revocations of students) |
+| `account_id` | uuid, null | the account of an insert, update or eligibility change |
+| `account_role` | varchar(16), null | role of a created account, or `student` for an eligibility change |
 | `changed_columns` | varchar(63)[], null | names of the changed columns of an update (empty when nothing changed) |
 | `row_count` | bigint, null | rows deleted by a purge |
 
@@ -330,6 +345,7 @@ Retention: **365 days**, a constant (owner decision of 2026-12-12). `db-audit-pu
 | practice_attempts.student_id → users | CASCADE (right to erasure) |
 | practice_attempts.(document_id, subject_id) → documents.(id, subject_id) | CASCADE (and so with the subject) |
 | practice_attempt_answers.attempt_id → practice_attempts | CASCADE |
+| student_metrics_eligibility.student_id → users | CASCADE (the eligibility is erased with the account) |
 
 ## Data protection rules
 
@@ -340,6 +356,7 @@ Retention: **365 days**, a constant (owner decision of 2026-12-12). `db-audit-pu
 - Teacher statistics (change `activity-events-and-metrics`, switched off by default): computed on the fly from `conversations`, `messages`, `message_sources`, `enrollments` and `documents` for the teacher who owns the subject; aggregate only (no text, no student identifier, no per-student figure), every figure withheld below 5 distinct students, weekly cells over a window of at most 12 whole weeks, only students currently enrolled. Nothing is stored (no table, counter or event), so a deletion by a student lowers the next result and no migration is involved. Only current documents are listed: a deleted one leaves nothing but its file name in the stored sources, and adding by name could reveal a withheld figure. **The figures are aggregates but not anonymous**: they can allow inferences about few students or one (TD-069, TD-071), so they must be treated as data about students. Students must be told about it, with that limit, in the privacy text before it is enabled. The read does not look at `consent_version` or `consent_accepted_at`: it would count earlier activity written under earlier policies (TD-072). Which legal basis covers that history is for a legal evaluation of the real data, a condition of activation of its own.
 - Topic ranking (change `frequent-questions-and-topics`, switched off by default, fictitious data only): computed on read under the rules of the teacher statistics above; the topic tables hold material metadata and no student data. It adds an inference: with accounts it controls, a teacher can learn **which pages** one student's answers cited (TD-073, TD-074).
 - Learning signals (change `learning-difficulty-signals`, experimental, switched off by default, fictitious data only): computed on read under the same rules; **it is the one teacher statistic that reads the text of students' questions**, in memory, only to derive aggregate counts per topic; answers are used only to obtain their citation markers. No schema change, nothing stored; no text is returned, logged or sent to a provider.
+- Eligibility for teacher aggregates (change `activity-student-eligibility`, fictitious data only): every figure a teacher reads counts only the students the operator approved, and only their activity from the approval; see `student_metrics_eligibility`. It adds no personal data about a student that is returned to anyone: the table holds an id and a time, is not exposed, and goes with the account.
 - Explanation preferences (change `student-learning-profile`, experimental, switched off by default, fictitious data only): explicit choices from closed sets, per student and subject, optional, visible, editable and deletable by the student (one subject or all, also with the capability off and without consent); removed when the student is unenrolled from the subject, and with the account or the subject. Withdrawal of consent keeps them without applying them (the chat is refused). **Nothing is inferred**; the choices only select constant sentences of the prompt, which is sent to Gemini like the rest of it. **A restore of a backup brings deleted rows back** (TD-085), and a row that survives for a student who is no longer enrolled would apply again on re-enrolment (debt recorded). The legal opinion on profiling (R-D10) is deferred for this slice and **still blocks any real student**.
 - Saved practice (change `practice-assessment`, experimental, switched off by default, fictitious data only): stored only on the student's explicit action and with current consent; read by that student only and only while enrolled; deletable one by one, per subject or all together, also with the capability off, without consent and after an unenrolment (which hides and does not delete); removed with the account, the document or the subject. No retention period: a limit of 50 attempts per student and document bounds it; **a period must be decided before real students**. A restore of a backup brings deleted attempts back: repeat the deletions from the log lines, which carry identifiers only. Never sent to a provider. R-D10 and the legal opinion stay open.
 - Third-party processing: message text and retrieved chunks are sent to Gemini. This must be disclosed in the privacy policy shown at consent time.
@@ -389,14 +406,15 @@ Column lists are exact; `SELECT *` means every column of the table. A blank cell
 | `practice_attempts` | SELECT (every column but `policy_version`); INSERT (all but `id` and `created_at`); DELETE (no update) | nothing | |
 | `practice_attempt_answers` | SELECT *; INSERT (no update or delete: rows leave with their attempt) | nothing | |
 | `llm_usage_events` | INSERT; SELECT on every column but `id` (no update or delete) | nothing | SELECT, DELETE (report and purge) |
+| `student_metrics_eligibility` | SELECT *; nothing else | nothing | SELECT (`student_id`); INSERT (`student_id`, never the time); DELETE |
 | `operator_audit_events` | | | |
 
 **Guards of the CLI role** (migration `0016`; installed by `db-grants`, in the same transaction as the privileges, and checked by `db-verify`). Declared in `backend/app/db_admin/guards.py`; they act only when the current role is `asistente_cli`:
 
 - `operator_guard_users` (before update of `users`) refuses any change of an account that is not an `admin`, a lower `token_version` and a `mfa_generation` other than the current one, its reset (negative) or the next one.
-- `operator_audit_users` (after insert or update of `users`) and `operator_audit_usage_purge` (after delete on `llm_usage_events`) write `operator_audit_events`. Both are `SECURITY DEFINER` with `search_path = pg_catalog, pg_temp`.
+- `operator_audit_users` (after insert or update of `users`), `operator_audit_eligibility` (after insert or delete on `student_metrics_eligibility`, migration `0019`: the account id and the kind of change, no email) and `operator_audit_usage_purge` (after delete on `llm_usage_events`) write `operator_audit_events`. All are `SECURITY DEFINER` with `search_path = pg_catalog, pg_temp`.
 
-The three triggers are `ENABLE ALWAYS`, and `db-adopt` recognises the three functions and moves their ownership with the tables. `db-grants` takes a `SHARE ROW EXCLUSIVE` lock on `users` and `llm_usage_events`: it waits up to 10 s for open writes, and writes wait while it runs.
+The four triggers (`operator_guard_users` and the three audit ones) are `ENABLE ALWAYS`, and `db-adopt` recognises the four functions and moves their ownership with the tables. `db-grants` takes a `SHARE ROW EXCLUSIVE` lock on `users` and `llm_usage_events`: it waits up to 10 s for open writes, and writes wait while it runs.
 
 They do not protect against the migrator, the database administrator or the host, and the CLI role can still create teacher and administrator accounts, enable a disabled administrator and clear a factor lock: those writes are recorded, not prevented (TD-100).
 
