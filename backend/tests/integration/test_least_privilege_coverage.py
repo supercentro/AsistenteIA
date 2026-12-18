@@ -44,6 +44,13 @@ CLI_SCENARIOS = {
     ),
     **{
         command: (
+            "test_db_roles_student_eligibility",
+            "test_the_commands_write_one_audit_row_per_change_and_none_for_a_repeat",
+        )
+        for command in ("approve-student", "revoke-student")
+    },
+    **{
+        command: (
             "test_db_roles_account_security",
             "test_the_commands_work_end_to_end_under_the_cli_role",
         )

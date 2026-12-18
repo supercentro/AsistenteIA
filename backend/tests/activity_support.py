@@ -9,6 +9,7 @@ from datetime import UTC, datetime
 from typing import Literal
 
 from tests.sql_support import (
+    approve_student,
     insert_document,
     insert_enrollment,
     insert_subject,
@@ -58,7 +59,10 @@ class Classroom:
         students: int = 6,
         prefix: str = "act",
         teacher: uuid.UUID | None = None,
+        eligible: int | None = None,
     ) -> None:
+        """`eligible` is how many of the first students the operator approved (all by default,
+        from long ago, so that every message counts); the others are enrolled and not eligible."""
         self.url = url
         self.teacher = teacher or insert_user(url, f"teacher-{prefix}@example.com", "teacher")
         self.subject = insert_subject(url, self.teacher, f"Fictitious subject {prefix}")
@@ -67,6 +71,8 @@ class Classroom:
         ]
         for student in self.students:
             insert_enrollment(url, self.subject, student)
+        for student in self.students[:eligible]:
+            approve_student(url, student)
         self.document_a, self.chunk_a = insert_document_with_chunk(url, self.subject, "a.pdf")
         self.document_b, self.chunk_b = insert_document_with_chunk(url, self.subject, "b.pdf")
         self._conversations: dict[uuid.UUID, uuid.UUID] = {}

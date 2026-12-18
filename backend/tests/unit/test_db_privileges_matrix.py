@@ -84,7 +84,7 @@ def test_the_decided_least_privilege_properties() -> None:
     assert not any(g.delete for g in MATRIX[WORKER].values())
     # E9: the three unused grants on conversations and messages are gone. `llm_usage_events` is the
     # one addition (change `llm-usage-metering`, M6): operational figures, no personal data.
-    cli_allowed = {"users", "llm_usage_events"}
+    cli_allowed = {"users", "llm_usage_events", "student_metrics_eligibility"}
     usage = MATRIX[CLI]["llm_usage_events"]
     assert usage.delete and not usage.insert and not usage.update
     app_usage = MATRIX[APP]["llm_usage_events"]
@@ -111,6 +111,7 @@ def test_the_deletions_are_exactly_the_decided_ones() -> None:
         (APP, "subjects"),
         (APP, "users"),
         (CLI, "llm_usage_events"),  # change `llm-usage-metering`: the retention purge
+        (CLI, "student_metrics_eligibility"),  # change `activity-student-eligibility`: revoke
     ]
     assert MATRIX[APP]["users"].delete
     for table in ("messages", "message_sources"):
@@ -234,3 +235,15 @@ def test_mutation_granting_the_role_to_the_application_is_rejected(inventory: In
 def test_mutation_a_stale_gap_is_rejected(inventory: Inventory) -> None:
     stale = {(APP, "ingestion_jobs", "UPDATE", "locked_by"): "not needed by any code"}
     assert any("no longer needed" in p for p in compare(MATRIX, inventory, KNOWN_COLUMNS, stale))
+
+
+def test_the_eligibility_table_is_written_by_the_operator_role_only() -> None:
+    """Change `activity-student-eligibility`, task 2.4: the application reads it and cannot write
+    it; the command-line role inserts the student id (never the time) and deletes; nobody else."""
+    table = "student_metrics_eligibility"
+
+    assert MATRIX[APP][table] == TableGrant(select=KNOWN_COLUMNS[table])
+    assert MATRIX[CLI][table] == TableGrant(
+        select=frozenset({"student_id"}), insert=frozenset({"student_id"}), delete=True
+    )
+    assert MATRIX[WORKER][table] == TableGrant()

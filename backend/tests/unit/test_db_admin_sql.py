@@ -219,6 +219,10 @@ def test_nothing_is_granted_beyond_the_matrix() -> None:
             f'GRANT SELECT ON TABLE "public"."users" TO {cli}',
             f'GRANT SELECT ON TABLE "public"."llm_usage_events" TO {cli}',
             f'GRANT DELETE ON TABLE "public"."llm_usage_events" TO {cli}',
+            # change `activity-student-eligibility`: approve (the id only) and revoke
+            f'GRANT SELECT ("student_id") ON TABLE "public"."student_metrics_eligibility" TO {cli}',  # noqa: E501
+            f'GRANT INSERT ("student_id") ON TABLE "public"."student_metrics_eligibility" TO {cli}',
+            f'GRANT DELETE ON TABLE "public"."student_metrics_eligibility" TO {cli}',
             f'GRANT INSERT ("email", "name", "password_hash", "role") ON TABLE "public"."users" TO {cli}',  # noqa: E501
             f'GRANT UPDATE ("disabled_at", "mfa_failed_count", "mfa_generation", "mfa_locked_until", "password_hash", "token_version") ON TABLE "public"."users" TO {cli}',  # noqa: E501
         ]

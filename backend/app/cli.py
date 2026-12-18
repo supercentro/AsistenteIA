@@ -30,6 +30,7 @@ from app.core.errors import ConflictError
 from app.core.security import PasswordService
 from app.models.user import User, UserRole
 from app.repositories.llm_usage_repository import LLMUsageRepository
+from app.repositories.student_eligibility_repository import StudentEligibilityRepository
 from app.repositories.user_repository import UserRepository
 from app.schemas.auth import (
     MAX_PASSWORD_LENGTH,
@@ -38,6 +39,11 @@ from app.schemas.auth import (
     ensure_no_control_characters,
 )
 from app.services.llm_usage_report import build_report, parse_prices
+from app.services.student_eligibility_service import (
+    EligibilityRefused,
+    StudentEligibilityService,
+    parse_batch,
+)
 from app.services.user_admin_service import UserAdminService
 
 SEED_VARIABLES = (
@@ -150,6 +156,11 @@ ADMIN_ACTIONS = {
 }
 NO_ADMINISTRATOR = "No administrator account matches this email; nothing was changed"
 
+# Operator commands on the eligibility of students for teacher aggregates (change
+# `activity-student-eligibility`, F8): the word of the output. Only role `student`; anything else,
+# known or not, gets one refusal. Never an email in the output, the log or the audit.
+ELIGIBILITY_ACTIONS = {"approve-student": "Approved", "revoke-student": "Revoked"}
+
 # Commands of the CLI role that are neither account creations nor administrator operations.
 OTHER_COMMANDS = ("llm-usage-report", "llm-usage-purge", "seed")
 
@@ -189,6 +200,20 @@ def build_parser() -> argparse.ArgumentParser:
                 action="store_true",
                 help="read the new password from the first line of standard input",
             )
+
+    for command in ELIGIBILITY_ACTIONS:
+        eligibility = commands.add_parser(
+            command,
+            help=f"{command[:-8]} student accounts for teacher aggregates (operator only)",
+            allow_abbrev=False,
+        )
+        source = eligibility.add_mutually_exclusive_group(required=True)
+        source.add_argument("--email", help="one student account")
+        source.add_argument(
+            "--emails-stdin",
+            action="store_true",
+            help="read the emails from standard input, one per line (all or nothing)",
+        )
 
     usage = commands.add_parser(
         "llm-usage-report", help="model consumption and estimated cost", allow_abbrev=False
@@ -325,6 +350,35 @@ def _manage_administrator(
     out(f"{ADMIN_ACTIONS[args.command]} administrator id={administrator.id}")
 
 
+def _manage_eligibility(
+    args: argparse.Namespace, session: Session, stdin: TextIO, out: Callable[[str], None]
+) -> None:
+    """Approve or revoke student accounts. All or nothing: a refusal changes nothing and names the
+    lines of a batch, never an email."""
+    try:
+        if args.emails_stdin:
+            entries = parse_batch(stdin.read())
+        else:
+            entries = [(1, str(args.email).strip().lower())]
+        service = StudentEligibilityService(StudentEligibilityRepository(session))
+        if args.command == "approve-student":
+            result = service.approve(entries)
+        else:
+            result = service.revoke(entries)
+    except EligibilityRefused as exc:
+        where = f" (lines {', '.join(map(str, exc.lines))})" if args.emails_stdin else ""
+        raise CliError(f"{exc}{where}") from None
+    session.commit()
+    _record(args.command, "ok", count=result.changed)
+    if result.changed == 0:
+        out(f"Nothing was changed: {result.unchanged} account(s) already in that state")
+    else:
+        out(
+            f"{ELIGIBILITY_ACTIONS[args.command]} {result.changed} student account(s); "
+            f"{result.unchanged} already in that state"
+        )
+
+
 def _seed(
     settings: CliSettings,
     session: Session,
@@ -447,6 +501,8 @@ def run(
             _create_account(args, session, passwords, stdin, prompt_password, out)
         elif args.command in ADMIN_ACTIONS:
             _manage_administrator(args, session, passwords, stdin, prompt_password, out, settings)
+        elif args.command in ELIGIBILITY_ACTIONS:
+            _manage_eligibility(args, session, stdin, out)
         elif args.command == "llm-usage-report":
             return _usage_report(args, settings, session, out)
         elif args.command == "llm-usage-purge":
@@ -473,7 +529,13 @@ def main(argv: list[str] | None = None) -> int:
 
 def _known_command(arguments: list[str]) -> str:
     """The command name for a refused command line; anything else typed there is not repeated."""
-    known = {*ACCOUNT_COMMANDS, *ADMIN_ACTIONS, *DATABASE_COMMANDS, *OTHER_COMMANDS}
+    known = {
+        *ACCOUNT_COMMANDS,
+        *ADMIN_ACTIONS,
+        *ELIGIBILITY_ACTIONS,
+        *DATABASE_COMMANDS,
+        *OTHER_COMMANDS,
+    }
     return arguments[0] if arguments and arguments[0] in known else "unknown"
 
 

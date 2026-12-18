@@ -1,6 +1,9 @@
 """Demonstration of the individual-inference vectors of the aggregate teacher activity.
 
-Change `activity-privacy-hardening`, part A (tasks 1.1 to 1.4). **No mitigation is implemented.**
+Change `activity-privacy-hardening`, part A (tasks 1.1 to 1.4). **No mitigation was implemented
+there.** Since change `activity-student-eligibility` V2 (F8) is mitigated for the demonstrated
+vector (only students the operator approved count); its property test is no longer `xfail` and the
+residual (an operator that approves the controlled accounts) has its own test. V3 stays open.
 Fictitious data and the in-memory repository only: nothing here reads or writes a database.
 
 Two kinds of test, so that the suite stays green while the vectors stay open (V1 is mitigated by
@@ -46,17 +49,40 @@ TODAY = date(2026, 6, 1)
 
 
 class WindowedRepository(FakeRepository):
-    """The in-memory repository, filtering by the window like the SQL one does."""
+    """The in-memory repository, filtering by the window like the SQL one does.
+
+    `eligible` models the condition of change `activity-student-eligibility` (the SQL one is proved
+    in `tests/integration/test_student_eligibility_reads.py`): when it is a set, only those students
+    count, in the questions, the answers and the enrolled count. `None` is the system before the
+    condition, or an operator that approved every account (the residual of TD-071)."""
+
+    def __init__(self, enrolled: int, eligible: set[uuid.UUID] | None = None) -> None:
+        super().__init__(enrolled=enrolled)
+        self.eligible = eligible
+
+    def enrolled_count(self, *, teacher_id: Any, subject_id: Any) -> int:
+        return self.enrolled if self.eligible is None else len(self.eligible)
 
     def questions(
         self, *, teacher_id: Any, subject_id: Any, start: Any, end: Any
     ) -> list[QuestionFact]:
-        return [q for q in self.question_facts if start <= q.asked_at < end]
+        return [
+            q
+            for q in self.question_facts
+            if start <= q.asked_at < end and self._counts(q.student_id)
+        ]
 
     def answers(
         self, *, teacher_id: Any, subject_id: Any, start: Any, end: Any
     ) -> list[AnswerFact]:
-        return [a for a in self.answer_facts if start <= a.answered_at < end]
+        return [
+            a
+            for a in self.answer_facts
+            if start <= a.answered_at < end and self._counts(a.student_id)
+        ]
+
+    def _counts(self, student: uuid.UUID) -> bool:
+        return self.eligible is None or student in self.eligible
 
 
 REMOVAL = datetime(2026, 3, 4, 12, tzinfo=UTC)  # the teacher removes a student on a Wednesday
@@ -143,13 +169,18 @@ def test_v1_property_holds_the_read_after_the_removal_does_not_cover_the_weeks_o
 CONTROLLED_QUESTIONS = 4 * 3  # four accounts the teacher controls, 3 questions each
 
 
-def v2_read(real_questions: int) -> Any:
-    repo = WindowedRepository(enrolled=5)
+def v2_read(real_questions: int, *, only_the_real_student_is_eligible: bool = False) -> Any:
+    """The padded class. By default every account counts (the arithmetic of the service, and the
+    case of an operator that approved the controlled accounts); with the flag only the real student
+    counts, as when the operator approved the real student alone."""
+    real = uuid.uuid4()
+    repo = WindowedRepository(
+        enrolled=5, eligible={real} if only_the_real_student_is_eligible else None
+    )
     for _ in range(4):
         controlled = uuid.uuid4()
         for _ in range(3):
             repo.turn(controlled, WEEK1)
-    real = uuid.uuid4()
     for _ in range(real_questions):
         repo.turn(real, WEEK1)
     return read(repo, FOUR_WEEKS)
@@ -170,16 +201,22 @@ def test_v2_is_reproduced_at_service_level_the_presence_of_a_figure_reveals_acti
     assert v2_read(real_questions=1).active_students == 5  # one question is enough to show it
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="V2/F8 open (feasibility: see the end-to-end test); needs an identity control",
-)
 def test_v2_property_holds_the_real_students_activity_is_not_recoverable() -> None:
-    result = v2_read(real_questions=2)
-    silent = v2_read(real_questions=0)
+    """Change `activity-student-eligibility` (task 4.2): with the condition, the property that was
+    `xfail(strict=True)` holds unchanged. The marker was removed on 2026-12-18 because it passes."""
+    result = v2_read(real_questions=2, only_the_real_student_is_eligible=True)
+    silent = v2_read(real_questions=0, only_the_real_student_is_eligible=True)
 
-    assert shown(result, WEEK1) - CONTROLLED_QUESTIONS != 2
+    assert week_cell(result, WEEK1) != CONTROLLED_QUESTIONS + 2  # the old figure, 14, is gone
     assert (silent.active_students is None) == (result.active_students is None)
+    assert result.active_students is None and week_cell(result, WEEK1) is None
+
+
+def test_v2_residual_the_property_fails_if_the_operator_approves_the_controlled_accounts() -> None:
+    """The condition that stays open (TD-071): nothing in the service prevents it."""
+    result = v2_read(real_questions=2)
+
+    assert shown(result, WEEK1) - CONTROLLED_QUESTIONS == 2
 
 
 # --- V3: window differencing (task 1.3) ------------------------------------------------------

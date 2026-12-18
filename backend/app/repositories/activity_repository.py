@@ -1,7 +1,9 @@
 """Aggregate reads of the activity of a subject, for its owning teacher.
 
 Every query takes the teacher and the subject and joins `subjects.teacher_id`, and counts only the
-conversations of students enrolled in the subject (`docs/base-standards.md` section 9.4). The
+conversations of students enrolled in the subject (`docs/base-standards.md` section 9.4) and
+eligible for these aggregates, from the time the operator approved them (change
+`activity-student-eligibility`: the eligibility decides who counts, not the teacher). The
 repository returns facts, never rows to show: the service reduces them to numbers. Nothing is
 written. The text of an answer is read only so that the service can derive whether it cited its
 sources, and it never leaves the service.
@@ -19,6 +21,7 @@ from sqlalchemy.orm import Session
 from app.models.conversation import Conversation, Message, MessageRole, MessageSource
 from app.models.document import Document, DocumentChunk, DocumentStatus
 from app.models.subject import Enrollment, Subject
+from app.repositories.student_eligibility_repository import is_eligible, is_eligible_at
 
 SelectT = TypeVar("SelectT", bound=Select[*tuple[Any, ...]])
 
@@ -53,7 +56,11 @@ class ActivityRepository:
         statement = (
             select(func.count(Enrollment.id))
             .join(Subject, Subject.id == Enrollment.subject_id)
-            .where(Subject.id == subject_id, Subject.teacher_id == teacher_id)
+            .where(
+                Subject.id == subject_id,
+                Subject.teacher_id == teacher_id,
+                is_eligible(Enrollment.student_id),
+            )
         )
         return int(self._session.execute(statement).scalar_one())
 
@@ -145,7 +152,8 @@ class ActivityRepository:
         end: datetime,
         role: MessageRole,
     ) -> SelectT:
-        """Messages of one role in the window, of the teacher's subject, enrolled students only."""
+        """Messages of one role in the window, of the teacher's subject, enrolled students only,
+        eligible and not earlier than their approval."""
         return (
             statement.join(Conversation, Conversation.id == Message.conversation_id)
             .join(Subject, Subject.id == Conversation.subject_id)
@@ -160,5 +168,6 @@ class ActivityRepository:
                 Message.role == role,
                 Message.created_at >= start,
                 Message.created_at < end,
+                is_eligible_at(Conversation.student_id, Message.created_at),
             )
         )

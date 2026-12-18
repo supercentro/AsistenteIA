@@ -152,8 +152,11 @@ def test_api_needs_derived_from_orm_statements(inventory: Inventory) -> None:
 
 def test_cli_needs_only_users_and_the_usage_figures(inventory: Inventory) -> None:
     cli = inventory.required("cli")
-    assert set(cli) == {"users", "llm_usage_events"}
+    assert set(cli) == {"users", "llm_usage_events", "student_metrics_eligibility"}
     assert set(cli["llm_usage_events"]) == {"SELECT", "DELETE"}
+    # Change `activity-student-eligibility`: approve inserts the id, revoke deletes by id.
+    assert set(cli["student_metrics_eligibility"]) == {"SELECT", "INSERT", "DELETE"}
+    assert cli["student_metrics_eligibility"]["INSERT"] == {"student_id"}
     api_usage = inventory.required("api")["llm_usage_events"]
     assert set(api_usage) == {"INSERT", "SELECT"}
     assert "id" not in api_usage["SELECT"] and len(api_usage["SELECT"]) == 12

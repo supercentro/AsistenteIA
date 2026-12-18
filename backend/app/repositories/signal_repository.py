@@ -20,6 +20,7 @@ from sqlalchemy.orm import Session
 from app.models.conversation import Conversation, Message, MessageRole, MessageSource
 from app.models.document import DocumentChunk
 from app.models.subject import Enrollment, Subject
+from app.repositories.student_eligibility_repository import is_eligible_at
 from app.services.prompt_builder import mentioned_numbers
 from app.services.signal_rules import MAX_READ_CHARS
 
@@ -135,7 +136,8 @@ class SignalRepository:
         start: datetime,
         end: datetime,
     ) -> SelectT:
-        """Messages of the window, of the teacher's subject, of enrolled students only."""
+        """Messages of the window, of the teacher's subject, of enrolled students only, eligible
+        and not earlier than their approval (change `activity-student-eligibility`)."""
         return (
             statement.join(Conversation, Conversation.id == Message.conversation_id)
             .join(Subject, Subject.id == Conversation.subject_id)
@@ -149,5 +151,6 @@ class SignalRepository:
                 Subject.teacher_id == teacher_id,
                 Message.created_at >= start,
                 Message.created_at < end,
+                is_eligible_at(Conversation.student_id, Message.created_at),
             )
         )

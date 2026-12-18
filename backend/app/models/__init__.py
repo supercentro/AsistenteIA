@@ -6,6 +6,7 @@ from app.models.operator_audit import OperatorAuditEvent
 from app.models.practice import PracticeQuestion, PracticeQuestionSource, QuestionState
 from app.models.practice_attempt import PracticeAttempt, PracticeAttemptAnswer
 from app.models.preference import AnswerLength, ExplanationStyle, StudentSubjectPreference
+from app.models.student_eligibility import StudentMetricsEligibility
 from app.models.subject import Enrollment, Subject
 from app.models.topic import DocumentTopic, DocumentTopicSet, TopicSource
 from app.models.user import User, UserRole
@@ -33,6 +34,7 @@ __all__ = [
     "PracticeQuestion",
     "PracticeQuestionSource",
     "QuestionState",
+    "StudentMetricsEligibility",
     "StudentSubjectPreference",
     "Subject",
     "TopicSource",
