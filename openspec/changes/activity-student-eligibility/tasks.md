@@ -46,7 +46,7 @@
 ## 6. Review and gates
 
 - [x] 6.1 *(Done 2026-12-18: two independent reviews, `reports/2026-12-18-step-6-1-adversarial-review.md` FAIL with one Major, closed by section 8, and `reports/2026-12-18-step-8-6-second-adversarial-review.md` PASS WITH GAPS.)* Independent adversarial review (authorization and personal data) by a separate session: can a teacher, a student or an administrator obtain or change the eligibility; does any figure, count or error still leak the population of non-eligible accounts; does the audit or the log keep an email; does the downgrade or a rollback of the code reopen F8; report with findings, fixes and verdict, no open blocker or major. Only then does TD-071 change status (never to "closed" or "accepted").
-- [ ] 6.2 Final verification of the MUST gates of `docs/base-standards.md` section 9, re-run after the last change: `ruff check --no-cache`, `ruff format --check`, `mypy --strict`, backend unit and integration suites, the `privileges` job, `alembic check`, `openspec validate --all --strict`, and the CI jobs of the pull request.
+- [x] 6.2 *(Done 2026-12-18 on head `04ac5a7`: gates and reports in `reports/2026-12-18-step-8-6-corrections-and-verification.md`; CI `backend`, `privileges` and `frontend` green.)* Final verification of the MUST gates of `docs/base-standards.md` section 9, re-run after the last change: `ruff check --no-cache`, `ruff format --check`, `mypy --strict`, backend unit and integration suites, the `privileges` job, `alembic check`, `openspec validate --all --strict`, and the CI jobs of the pull request.
 
 ## 7. Alignment with the unarchived metric changes
 
