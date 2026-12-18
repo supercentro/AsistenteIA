@@ -77,3 +77,14 @@ M10 is caught by the edge-of-line test only, because the e-mail validator alread
 ## Addendum to the manual run of step 5.3
 
 The transcript of `2026-12-18-step-5-3-manual-run.md` was taken with the first version of D5 (eligible-only enrolled count): it shows `enrolled: 0, 1, 5, 1`. With D5 revised the same run gives the number of enrolled accounts (5) in every step; the figures, the refusals and the audit are unchanged. The scenario is covered again by the integration tests above; the manual run was not repeated because only that one field changes.
+
+## Second review and its corrections (task 8.7)
+
+The second independent review (`2026-12-18-step-8-6-second-adversarial-review.md`) gave PASS WITH GAPS, no Blocker or Major, F-1 closed. Its minor findings were fixed in a further commit, tests first:
+
+- N-1 (an approval racing the deletion of the account failed with a foreign-key error and a traceback): red run of the new deterministic two-session test (`ForeignKeyViolation`), then the repository locks the accounts (`ORDER BY id`, `FOR KEY SHARE`) before inserting; the test passes and the real CLI role runs the commands (`test_db_roles_student_eligibility.py`, `test_least_privilege_coverage.py`: 74 passed). Cost recorded in TD-114 (11): the lock needs the `UPDATE` privilege that the CLI role holds on `users`.
+- N-2: input that is not UTF-8 is refused; a lone carriage return ends a line on a real standard input (spec says so); `--email` is normalised like a batch line (`normalise_single`). Red run: collection error (`normalise_single` missing).
+- N-3: the racing tests are labelled as smoke tests. N-4: wording fixed in proposal, ticked tasks, development guide and spec. Q-1: sequence written in TD-114 for the owner to accept.
+- TD-071 now reads "mitigated for the demonstrated vector, with residuals (TD-114)"; it stays open, never closed or accepted.
+
+Final gates after the last change: `ruff check --no-cache` and `ruff format --check` clean; unit 2889 passed (the same 3 failures and 4 errors of this host as before); integration 1826 passed, 40 skipped and 1 error, a Windows teardown of the temporary `server.log` of `test_student_learning_progress_real_server.py` (WinError 32) that passed in the previous run and does not touch this change; role-bound 558 passed and the same 4 Windows API-process failures; `openspec validate --all --strict` 50 passed. `mypy --strict` and `alembic check` are left to the CI.

@@ -49,10 +49,18 @@ class EligibilityResult:
 def read_batch(stream: TextIO) -> list[tuple[int, str]]:
     """Read at most `MAX_INPUT_CHARS` characters of the stream and parse them; a longer input is
     refused without reading the rest."""
-    text = stream.read(MAX_INPUT_CHARS + 1)
+    try:
+        text = stream.read(MAX_INPUT_CHARS + 1)
+    except UnicodeDecodeError:
+        raise EligibilityRefused("The input is not valid UTF-8; nothing was changed") from None
     if len(text) > MAX_INPUT_CHARS:
         raise EligibilityRefused("The input is larger than a batch can be; nothing was changed")
     return parse_batch(text)
+
+
+def normalise_single(email: str) -> str:
+    """The same normalisation as a line of a batch, for the `--email` form."""
+    return email.rstrip("\r").strip(" \t").lower()
 
 
 def _has_forbidden_character(email: str) -> bool:

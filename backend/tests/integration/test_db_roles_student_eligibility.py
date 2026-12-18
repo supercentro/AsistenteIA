@@ -160,7 +160,8 @@ def test_the_audit_trigger_of_the_table_cannot_be_removed_by_a_runtime_role(
 def test_concurrent_approvals_and_revocations_leave_one_audit_row_per_change(
     cluster: Cluster, own_database: str
 ) -> None:
-    """Finding F-4 of the independent review, under the real roles: the commands of several
+    """Finding F-4 of the independent review, a smoke test under the real roles (raw statements,
+    not the command code path, which the tests above run): the commands of several
     operators racing on one student leave at most one row, and the audit holds exactly the changes
     that were made (the additions minus the removals are the rows that remain)."""
     clear(cluster, own_database)

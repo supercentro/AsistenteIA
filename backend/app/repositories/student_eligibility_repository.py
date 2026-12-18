@@ -42,9 +42,17 @@ class StudentEligibilityRepository:
     def approve(self, student_ids: Collection[uuid.UUID]) -> int:
         """Approve the students that are not approved yet; returns how many changed. The time is
         the database clock; an approved student keeps its original time."""
-        source = select(User.id).where(
-            User.id.in_(list(student_ids)), User.role == UserRole.STUDENT
+        # The accounts are locked in a fixed order before the insert: an account that is being
+        # deleted makes this wait and then be skipped (the foreign key would fail otherwise), and
+        # two batches cannot lock the same accounts in opposite orders.
+        locked = (
+            select(User.id)
+            .where(User.id.in_(list(student_ids)), User.role == UserRole.STUDENT)
+            .order_by(User.id)
+            .with_for_update(key_share=True)
+            .cte("locked_students")
         )
+        source = select(locked.c.id)
         statement = (
             insert(StudentMetricsEligibility)
             .from_select(["student_id"], source)

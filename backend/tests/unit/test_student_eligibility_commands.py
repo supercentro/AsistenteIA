@@ -13,6 +13,7 @@ from app.services.student_eligibility_service import (
     MAX_INPUT_CHARS,
     EligibilityRefused,
     StudentEligibilityService,
+    normalise_single,
     parse_batch,
     read_batch,
 )
@@ -214,3 +215,26 @@ def test_a_full_batch_fits_in_the_limit() -> None:
 
     assert len(lines) <= MAX_INPUT_CHARS
     assert len(read_batch(io.StringIO(lines))) == MAX_BATCH
+
+
+# Second review, N-2: the real standard input is a text stream, not a `StringIO`.
+
+
+def test_input_that_is_not_utf8_is_refused_without_a_traceback() -> None:
+    stream = io.TextIOWrapper(io.BytesIO(b"a@example.com\n\xff\xfe\n"), encoding="utf-8")
+
+    with pytest.raises(EligibilityRefused, match="nothing was changed"):
+        read_batch(stream)
+
+
+def test_a_lone_carriage_return_ends_a_line_on_a_real_standard_input() -> None:
+    """The text layer of the platform turns it into a line feed; the numbering follows the
+    stream, as an editor does (the spec says so)."""
+    stream = io.TextIOWrapper(io.BytesIO(b"a@example.com\rb@example.com\r\n"), encoding="utf-8")
+
+    assert read_batch(stream) == [(1, STUDENT_A), (2, STUDENT_B)]
+
+
+def test_a_single_email_is_normalised_like_a_line_of_a_batch() -> None:
+    assert normalise_single("  A@Example.com\t") == STUDENT_A
+    assert normalise_single("\x0cA@Example.com") == "\x0ca@example.com"  # refused later, as a line

@@ -44,15 +44,19 @@ The operator SHALL be able to approve and to revoke a student account by email w
 
 #### Scenario: A batch with control characters or unusual line breaks
 - **WHEN** a batch holds a line with a control character, a form feed, U+0085, U+2028 or U+2029, a NUL, or an email written in two spellings that differ only in case or surrounding spaces
-- **THEN** lines are numbered by the line feed only (a carriage return before it is ignored), a line with a control character is refused like any other wrong line, two spellings of one address count once and the refused lines are named by their number in the file
+- **THEN** lines are numbered by the line feed only (a carriage return before it is ignored; on a real standard input the platform's text layer also turns a lone carriage return into a line feed, and the numbering follows the stream), a line with a control character is refused like any other wrong line, two spellings of one address count once and the refused lines are named by their number in the file
 
-#### Scenario: A batch larger than the limit in bytes
-- **WHEN** the standard input holds more than the limit of bytes that 500 emails can need
+#### Scenario: Input that is not text
+- **WHEN** the standard input is not valid UTF-8
+- **THEN** the command refuses it with a message that names no content, changes nothing and ends without a traceback
+
+#### Scenario: A batch larger than the limit in characters
+- **WHEN** the standard input holds more than the limit of characters that 500 emails can need
 - **THEN** the command stops reading, changes nothing and says so, without reading the rest of the stream
 
 #### Scenario: Concurrent commands
 - **WHEN** two approvals, an approval and a revocation of the same student, or an approval and the deletion of the account run at the same time
-- **THEN** every command ends with a normal result or a refusal, never an unhandled error or a partial batch, the table holds at most one row per student and the audit holds one row per change made
+- **THEN** an approval waits for an uncommitted deletion of the account and then skips it, every command ends with a normal result or a refusal, never an unhandled error or a partial batch, the table holds at most one row per student and the audit holds one row per change made
 
 #### Scenario: A batch beyond the limit
 - **WHEN** a batch holds more emails than the limit
@@ -79,7 +83,7 @@ Every aggregate that a teacher reads about their subject (the activity metrics, 
 
 #### Scenario: The enrolled count does not reveal the approvals
 - **WHEN** two subjects have the same enrolled students and differ only in which of them are eligible, or an enrolled student is approved or revoked
-- **THEN** `enrolled_students` is the same in both, in the response with no whole week as well, and no other field is a function of the enrolled count and the eligibility of a single account
+- **THEN** `enrolled_students` is the same in both, in the response with no whole week as well, and no field is a function of the enrolled count and the eligibility of a single account; the only dependence left is the shown or withheld state of the active count and of the figures, which depends on whether five or more eligible students asked (recorded in TD-114)
 
 #### Scenario: Topics and signals
 - **WHEN** the topic ranking or the learning signals are read for a subject whose students are not eligible
