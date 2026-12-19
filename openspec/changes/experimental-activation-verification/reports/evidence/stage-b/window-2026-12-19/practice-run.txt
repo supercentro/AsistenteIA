@@ -1,0 +1,17 @@
+PASS login
+PASS login
+PASS generation: one provider call stored draft questions
+drafts stored 5, discarded 0, duplicates 0
+PASS publish a draft
+PASS publish a draft
+PASS publish a draft
+PASS publish a draft
+PASS publish a draft
+PASS the student reads the published questions
+PASS the student saves one practice
+PASS history answers 200 with the saved practice
+PASS progress of the subject answers 200 with the saved practice
+PASS overview of the subjects answers 200 with the saved practice
+PASS adaptive recommendations answers 200 with the saved practice
+PASS evolution of the document answers 200 with the saved practice
+DONE

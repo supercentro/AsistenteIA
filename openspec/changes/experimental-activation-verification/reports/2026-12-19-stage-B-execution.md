@@ -63,3 +63,25 @@ The database and worker containers kept their ids (`2e1b07416f34`, `889e3c341062
 Synthetic data only (every new address ends in `@seed.example.com`); no real student; the owner's accounts and the demo data untouched and unapproved; Gemini budget 40/10 (2 used); the backup of 22:40 UTC is the basis for any restore, which was not needed and is never taken without the owner's explicit authorisation; the owner's compose files and `.env` files were not edited (an override file outside the repository carries the switches); no secret or address was printed or committed.
 
 Rollback of the features: `bash rollback.sh` with the window environment (recreates backend and frontend without the override). Removal of the synthetic rows is a separate procedure for 13.16 and was not run.
+
+## 7. Update after the owner's second authorisation (2026-12-19)
+
+Owner authorisation (quoted): "Autorizo un único reintento del chat con Gemini, limitado a una llamada efectiva al proveedor, sin reintentos automáticos adicionales."
+
+- The application retries a chat by itself (`CHAT_LLM_MAX_ATTEMPTS`, 2 by default, which is why the first failure counted 2 attempts). For the retry only, it was set to 1 through an override file outside the repository, applied with the same activation script; the default was restored right after.
+- **The retry passed:** the chat answered 200 with at least one source and exactly one call was counted (3 of 40). The metering shows one `success` row next to the earlier `provider_error`. The first failure is unexplained; since the same key, model and network worked minutes later, it was most probably transient (not proven; no log of the first attempt survives).
+- **13.11 and the dependent switches, with the real provider:** one generation (count 5) stored 5 drafts (0 discarded, 0 duplicates); the synthetic teacher published them without human review; a synthetic student read them, saved one practice and the views of history, progress, overview, adaptive recommendations and evolution answered 200 (`practice-run.txt`). Calls counted: **4 of 40**.
+- **F-3 (13.23) is complete:** the real 429 of the application and the main flow with its source both passed.
+- Open now: switch 12 and the administrator (MFA, owner), the weekly close (after 2026-12-21 01:00 UTC), the owner's reading of TD-104, and 13.16.
+- The default of `CHAT_LLM_MAX_ATTEMPTS` is back to 2 (the variable is absent in the container) and the 11 switches are on.
+
+### MFA enrolment, step by step (owner, in the owner's own terminal)
+
+The agent never sees the key, the password or the secret. Nothing below is run through Claude Code (the script refuses to).
+
+1. Open **Git Bash** in the folder `AsistenteIA-eav-wt/openspec/changes/experimental-activation-verification/reports/evidence/stage-b` (this folder holds the script after the pull request is merged; until then use the copy in `C:/Users/anico/AsistenteIA-local/eav/stage-b`).
+2. `source /c/Users/anico/AsistenteIA-local/eav/window/owner-env.sh` (paths only, no secret).
+3. `bash owner-admin-setup.sh make-key "$MFA_ENV_FILE"` creates the key file outside any repository without showing it. Keep a safe copy of that file: without it the administrator cannot sign in.
+4. `bash owner-admin-setup.sh create-admin admin@seed.example.com` asks for the password twice, hidden.
+5. `bash owner-admin-setup.sh enroll admin@seed.example.com` prints the `otpauth://` address and the Base32 secret **once**, only in your terminal: add it to your authenticator app, then clear the terminal. If you lose it, `admin-mfa-reset` exists.
+6. Tell the agent only "done". The agent then activates switch 12 with `MFA_ENV_FILE` pointing at that file (its content is never read), checks the guards (401 anonymous, 403 teacher) and the container environment, and you sign in at `http://localhost:5173` as the administrator with your password and the six-digit code to check the dashboard (this is the 200 that the agent cannot check).
