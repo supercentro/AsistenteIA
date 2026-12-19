@@ -6,12 +6,12 @@ t1, st = login(w, "docente1"), login(w, "alumno04")
 tok = {"t": t1, "s": st}
 routes = {"activity": ("t", f"/subjects/{sid}/activity"), "topics": ("t", f"/subjects/{sid}/activity/topics"), "signals": ("t", f"/subjects/{sid}/activity/signals"),
           "preferences": ("s", f"/subjects/{sid}/preferences"), "practice": ("s", f"/subjects/{sid}/practice"), "history": ("s", f"/subjects/{sid}/practice-history"),
-          "progress": ("s", f"/subjects/{sid}/practice-progress"), "adaptive": ("s", f"/subjects/{sid}/practice-recommendations")}
+          "progress": ("s", "/users/me/practice-overview"), "adaptive": ("s", f"/subjects/{sid}/practice-recommendations")}
 # (switches on, route that must answer 404, route that must answer 200 or None)
 cases = [(["topics"], "topics", None), (["signals"], "signals", None), (["activity", "signals"], "signals", None), (["topics", "signals"], "signals", None),
          (["activity", "topics", "signals"], None, "signals"),
          (["practice"], "practice", None), (["questions", "history"], "history", None), (["history"], "history", None), (["practice", "history"], "history", None),
-         (["questions", "practice", "progress"], "progress", None), (["progress"], "progress", None),
+         (["questions", "practice", "progress"], "progress", None), (["questions", "practice", "history"], "progress", None), (["questions", "practice", "history", "progress"], None, "progress"), (["progress"], "progress", None),
          (["questions", "practice", "history", "adaptive"], "adaptive", None), (["questions", "practice", "history", "progress", "adaptive"], None, "adaptive")]
 for on, no, yes in cases:
     code, _ = stack("flags", *on)

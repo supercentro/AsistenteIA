@@ -56,7 +56,7 @@ Real model quality (TD-104), real rate limits, Gemini quota and cost, behaviour 
 
 ## Dependencies of the switches (tasks 6.1, 8.2 to 8.5)
 
-`evidence/suite_deps.py` (26 checks, 0 failures): signals with any of activity or topics off, practice without questions, saved practice without practice, progress without saved practice and adaptive recommendations without progress all answer 404; with every prerequisite on they answer 200.
+`evidence/suite_deps.py` (30 checks, 0 failures): signals with any of activity or topics off, practice without questions, saved practice without practice, progress without saved practice and adaptive recommendations without progress all answer 404; with every prerequisite on they answer 200.
 
 ## Verdict per functionality (stage A, substitute models)
 
@@ -75,11 +75,11 @@ Real model quality (TD-104), real rate limits, Gemini quota and cost, behaviour 
 | 11 | Usage metering | PASS | phase 5, phase 6 |
 | 12 | Usage dashboard | PASS WITH GAPS: the text alternative of the charts was **not** checked in the browser (task 9.2 left open) | phase 5, `admin-usage` spec |
 
-Only one Playwright MCP session was run (teacher activity page); the other screens are covered by the committed real-backend specs, not by MCP snapshots (task 11.4 left open for that reason and for the two environment failures above).
+Playwright MCP walked three screens (see the second pass); the other screens (topics, signals, suggestions, preferences, saved practice, progress) are covered by the committed real-backend specs, not by MCP snapshots, so tasks 5.4, 6.3, 7.2 and 8.6 rest on those specs plus the three MCP screens. The run output is `evidence/results/playwright-real-backend.txt`.
 
 ## Notes on the independent review (task 12.2)
 
-The first review returned FAIL with three Majors, all in reports and tasks. Handled: (a) the curl row "stale revision -> 200": the earlier "owner defines" write repeated the stored definition, which does not raise the revision, so the next write with that revision was current, not stale; the stale case is asserted by phase 1b `2-stale` (409) and the script now documents it; (b) task 1.2 now quotes the owner's authorisation; (c) tasks 9.2 and 11.4 were unticked and this report now has a verdict per functionality. Minor findings handled: `failing-run.txt` regenerated, the port guard added to `syntheticWorld.ts` (it also needs `E2E_BASE_URL`), the signals spec rewritten (it navigates inside the application and asserts that no aggregate endpoint answers 200; re-run: pass), the docs wording softened, F-3 reclassified. Not handled yet: entries in `docs/technical-debt.md` and `docs/lessons-learned.md` (task 12.1, to do with the owner's approval before archive); a second review of the corrected files has not been run, so 12.2 stays open.
+The first review returned FAIL with three Majors, all in reports and tasks. Handled: (a) the curl row "stale revision -> 200": the earlier "owner defines" write repeated the stored definition, which does not raise the revision, so the next write with that revision was current, not stale; the stale case is asserted by phase 1b `2-stale` (409) and the script now documents it; (b) task 1.2 now quotes the owner's authorisation; (c) tasks 9.2 and 11.4 were unticked and this report now has a verdict per functionality. Minor findings handled: `failing-run.txt` regenerated, the port guard added to `syntheticWorld.ts` (it also needs `E2E_BASE_URL`), the signals spec rewritten (it navigates inside the application and asserts that no aggregate endpoint answers 200; re-run: pass), the docs wording softened, F-3 reclassified. The entries in `docs/technical-debt.md` and `docs/lessons-learned.md` were added in the second pass (authorised 2026-12-19).
 
 ## Setup evidence (tasks 2.2, 3.2, 3.3, 4.3)
 
@@ -87,3 +87,21 @@ The first review returned FAIL with three Majors, all in reports and tasks. Hand
 - 3.2 images: `asistenteia-eav-api:e291c64` 71f8aa5fcce8, `asistenteia-eav-worker:e291c64` d7c571620919, `asistenteia-eav-frontend:e291c64` 286edd0649a7, database `pgvector/pgvector:0.8.7-pg15` 47af0b65960b.
 - 3.3 isolation: `stack.sh up` checks the cluster with `db-verify`, the network is `Internal=true`, no provider key is in any environment, an outbound call from the API container failed, and ports 5173, 8000, 5442 and 5434 are refused; the owner's state is identical before and after.
 - 4.3 data: `evidence/results/seed.jsonl` (77 checks: counts by role, all addresses `@eav.example.com`, documents `ready`, enrolments).
+
+## Second pass (owner's authorisation of 2026-12-19: complete the pending controls)
+
+- **Correction found while rehearsing**: `LEARNING_PROGRESS_ENABLED` gates the evolution (`practice-evolution`) and the overview (`practice-overview`); `practice-progress` belongs to the saved-practice switch. The dependency suite had used `practice-progress` for "progress", so its progress cases proved only that history was missing. `suite_deps.py` now uses the overview and two cases were added (history without progress answers 404; with progress 200): 30 checks, 0 failures. The other suites assert the routes with all prerequisites on and are unaffected.
+- **Task 10.3 (rehearsal of the stage B scripts)**: `evidence/stage-b/` holds `activate-switch.sh` (writes an override file outside the repository, recreates only `backend` and `frontend` with `docker compose ... up -d --no-deps --no-build`, fails if the database or worker container id changes), `rollback.sh` (the same command without the override), a rehearsal compose file that stands in for the two services, `smoke.py` and `rehearse.sh`. The rehearsal ran the twelve switches one at a time in the order of design D8, with a smoke check before (404) and after (200) each, then the rollback and ten more 404 checks: 12 activations, 2 rollbacks, 32 smoke checks, 0 failures, guarded containers unchanged every time. SHA-256 of the scripts as rehearsed: `evidence/stage-b/rehearsal-checksums.txt`. What it does not prove: the owner's compose file (its bind mounts, build targets and env files) was not used; stage B step 13.1 must run the preflight against it before the first activation.
+- **Task 11.4 (Playwright MCP)**: three screens walked with MCP and zero console errors: teacher activity, administrator usage (with the second step), student practice list (`evidence/results/eav-*.png`); plus the committed suite (12 passed, 2 environment failures, see above).
+- **Task 9.2 stays open**: the usage screen showed its text table ("Detalle por día y modelo") and the indicators, but the chart tables ("Llamadas y fallos por día" and the cost table) appear only for provider days, and the substitute model produces none, so the text alternative of the charts can only be checked in stage B or with the mocked suite.
+- **Owner decisions of 2026-12-19**: `technical-debt.md` (TD-115) and `lessons-learned.md` (L84 to L86) updated; for stage B the real activity dates are respected and the first figures appear after the next week boundary (no date shift on the persistent database).
+- Leftover handling: the run folder kept two files of the rehearsal (`web.base.env`, the override); they were removed by literal name and `stack.sh down` now lists them. No container, network, volume or file of any run remains and `state.sh` is identical before and after.
+
+## Second independent review (task 12.2)
+
+Verdict of the second review: PASS WITH GAPS, formally FAIL until three Majors were handled; no Blocker and no safety problem in the stage B scripts. Handled: TD-115 rewritten with the seven columns; the Rollback paragraph of the development guide now points to the rehearsed scripts; the stale sentences about MCP and the register were reconciled; run output saved. Dispositions and residuals:
+
+- **F-3 (main-flow E2E and the real 429 test cannot pass on the stage A stack)** is not a defect of the application. Disposition: it is a MUST gate to be met in stage B against the real provider and the real limits (TD-115 item 4); **the owner must accept this disposition** before 12.2 can be ticked.
+- The rehearsal proves only the activate and rollback scripts byte for byte; `smoke.py` uses the disposable harness and cannot run on the owner's stack, so a stage B smoke check has to be written under 13.x, as do the backup, account, approval and purge-unchanged steps (13.2 to 13.5, 13.15).
+- `GUARD_CONTAINERS` is optional in the scripts (an unset value guards nothing); stage B must set it. The rehearsal did not re-check that metering and the browser-only switch are off after the rollback, and the recommendations smoke proves the container environment, not the page. Changing the scripts would change the checksums, so this was left as a note.
+- The index of `docs/lessons-learned.md` jumps from L80 to L84 (L81 to L83 have entries but no index rows); pre-existing, reported and not changed.
