@@ -1,0 +1,1 @@
+{"suite": "mutation-check", "id": "M-1", "desc": "mutation: health asserted with the WRONG status (500) must fail -> 500", "ok": false, "detail": "got 200"}

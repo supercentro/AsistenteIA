@@ -1,0 +1,77 @@
+{"suite": "seed", "id": "4.1-docente1", "desc": "create-teacher docente1", "ok": true, "detail": ""}
+{"suite": "seed", "id": "4.1-docente2", "desc": "create-teacher docente2", "ok": true, "detail": ""}
+{"suite": "seed", "id": "4.1-admin1", "desc": "create-admin admin1", "ok": true, "detail": ""}
+{"suite": "seed", "id": "4.1-admin-mfa", "desc": "enrol the administrator's second factor", "ok": true, "detail": ""}
+{"suite": "seed", "id": "4.1-alumno01", "desc": "register alumno01 -> 201", "ok": true, "detail": "got 201"}
+{"suite": "seed", "id": "4.1-alumno02", "desc": "register alumno02 -> 201", "ok": true, "detail": "got 201"}
+{"suite": "seed", "id": "4.1-alumno03", "desc": "register alumno03 -> 201", "ok": true, "detail": "got 201"}
+{"suite": "seed", "id": "4.1-alumno04", "desc": "register alumno04 -> 201", "ok": true, "detail": "got 201"}
+{"suite": "seed", "id": "4.1-alumno05", "desc": "register alumno05 -> 201", "ok": true, "detail": "got 201"}
+{"suite": "seed", "id": "4.1-alumno06", "desc": "register alumno06 -> 201", "ok": true, "detail": "got 201"}
+{"suite": "seed", "id": "4.1-alumno07", "desc": "register alumno07 -> 201", "ok": true, "detail": "got 201"}
+{"suite": "seed", "id": "4.1-alumno08", "desc": "register alumno08 -> 201", "ok": true, "detail": "got 201"}
+{"suite": "seed", "id": "4.1-alumno09", "desc": "register alumno09 -> 201", "ok": true, "detail": "got 201"}
+{"suite": "seed", "id": "4.1-alumno10", "desc": "register alumno10 -> 201", "ok": true, "detail": "got 201"}
+{"suite": "seed", "id": "4.1-alumno11", "desc": "register alumno11 -> 201", "ok": true, "detail": "got 201"}
+{"suite": "seed", "id": "4.1-alumno12", "desc": "register alumno12 -> 201", "ok": true, "detail": "got 201"}
+{"suite": "seed", "id": "4.1-externo1", "desc": "register externo1 -> 201", "ok": true, "detail": "got 201"}
+{"suite": "seed", "id": "4.1-relleno1", "desc": "register relleno1 -> 201", "ok": true, "detail": "got 201"}
+{"suite": "seed", "id": "4.1-relleno2", "desc": "register relleno2 -> 201", "ok": true, "detail": "got 201"}
+{"suite": "seed", "id": "4.1-relleno3", "desc": "register relleno3 -> 201", "ok": true, "detail": "got 201"}
+{"suite": "seed", "id": "4.1-relleno4", "desc": "register relleno4 -> 201", "ok": true, "detail": "got 201"}
+{"suite": "seed", "id": "4.2-alumno01", "desc": "alumno01 accepts 2026-12-v3 -> 200", "ok": true, "detail": "got 200"}
+{"suite": "seed", "id": "4.2-alumno02", "desc": "alumno02 accepts 2026-12-v3 -> 200", "ok": true, "detail": "got 200"}
+{"suite": "seed", "id": "4.2-alumno03", "desc": "alumno03 accepts 2026-12-v3 -> 200", "ok": true, "detail": "got 200"}
+{"suite": "seed", "id": "4.2-alumno04", "desc": "alumno04 accepts 2026-12-v3 -> 200", "ok": true, "detail": "got 200"}
+{"suite": "seed", "id": "4.2-alumno05", "desc": "alumno05 accepts 2026-12-v3 -> 200", "ok": true, "detail": "got 200"}
+{"suite": "seed", "id": "4.2-alumno06", "desc": "alumno06 accepts 2026-12-v3 -> 200", "ok": true, "detail": "got 200"}
+{"suite": "seed", "id": "4.2-alumno07", "desc": "alumno07 accepts 2026-12-v3 -> 200", "ok": true, "detail": "got 200"}
+{"suite": "seed", "id": "4.2-alumno08", "desc": "alumno08 accepts 2026-12-v3 -> 200", "ok": true, "detail": "got 200"}
+{"suite": "seed", "id": "4.2-alumno09", "desc": "alumno09 accepts 2026-12-v3 -> 200", "ok": true, "detail": "got 200"}
+{"suite": "seed", "id": "4.2-alumno10", "desc": "alumno10 accepts 2026-12-v3 -> 200", "ok": true, "detail": "got 200"}
+{"suite": "seed", "id": "4.2-alumno11", "desc": "alumno11 accepts 2026-12-v3 -> 200", "ok": true, "detail": "got 200"}
+{"suite": "seed", "id": "4.2-alumno12", "desc": "alumno12 accepts 2026-12-v3 -> 200", "ok": true, "detail": "got 200"}
+{"suite": "seed", "id": "4.2-externo1", "desc": "externo1 accepts 2026-12-v3 -> 200", "ok": true, "detail": "got 200"}
+{"suite": "seed", "id": "4.2-relleno1", "desc": "relleno1 accepts 2026-12-v3 -> 200", "ok": true, "detail": "got 200"}
+{"suite": "seed", "id": "4.2-relleno2", "desc": "relleno2 accepts 2026-12-v3 -> 200", "ok": true, "detail": "got 200"}
+{"suite": "seed", "id": "4.2-relleno3", "desc": "relleno3 accepts 2026-12-v3 -> 200", "ok": true, "detail": "got 200"}
+{"suite": "seed", "id": "4.2-relleno4", "desc": "relleno4 accepts 2026-12-v3 -> 200", "ok": true, "detail": "got 200"}
+{"suite": "seed", "id": "4.1-subject", "desc": "create EAV Bases de Datos -> 201", "ok": true, "detail": "got 201"}
+{"suite": "seed", "id": "4.1-subject", "desc": "create EAV Redes -> 201", "ok": true, "detail": "got 201"}
+{"suite": "seed", "id": "4.1-subject", "desc": "create EAV Otra materia -> 201", "ok": true, "detail": "got 201"}
+{"suite": "seed", "id": "4.1-upload", "desc": "upload modelo-relacional.pdf -> 202", "ok": true, "detail": "got 202"}
+{"suite": "seed", "id": "4.1-upload", "desc": "upload transacciones.pdf -> 202", "ok": true, "detail": "got 202"}
+{"suite": "seed", "id": "4.1-upload", "desc": "upload indices.pdf -> 202", "ok": true, "detail": "got 202"}
+{"suite": "seed", "id": "4.1-upload", "desc": "upload redes.pdf -> 202", "ok": true, "detail": "got 202"}
+{"suite": "seed", "id": "4.1-upload", "desc": "upload redes.pdf -> 202", "ok": true, "detail": "got 202"}
+{"suite": "seed", "id": "4.1-ready", "desc": "documents of a subject processed: {'indices.pdf': 'ready', 'transacciones.pdf': 'ready', 'modelo-relacional.pdf': 'ready'}", "ok": true, "detail": "{'indices.pdf': 'ready', 'transacciones.pdf': 'ready', 'modelo-relacional.pdf': 'ready'}"}
+{"suite": "seed", "id": "4.1-ready", "desc": "documents of a subject processed: {'redes.pdf': 'ready'}", "ok": true, "detail": "{'redes.pdf': 'ready'}"}
+{"suite": "seed", "id": "4.1-ready", "desc": "documents of a subject processed: {'redes.pdf': 'ready'}", "ok": true, "detail": "{'redes.pdf': 'ready'}"}
+{"suite": "seed", "id": "4.1-enrol", "desc": "enrol alumno01 -> 201", "ok": true, "detail": "got 201"}
+{"suite": "seed", "id": "4.1-enrol", "desc": "enrol alumno02 -> 201", "ok": true, "detail": "got 201"}
+{"suite": "seed", "id": "4.1-enrol", "desc": "enrol alumno03 -> 201", "ok": true, "detail": "got 201"}
+{"suite": "seed", "id": "4.1-enrol", "desc": "enrol alumno04 -> 201", "ok": true, "detail": "got 201"}
+{"suite": "seed", "id": "4.1-enrol", "desc": "enrol alumno05 -> 201", "ok": true, "detail": "got 201"}
+{"suite": "seed", "id": "4.1-enrol", "desc": "enrol alumno06 -> 201", "ok": true, "detail": "got 201"}
+{"suite": "seed", "id": "4.1-enrol", "desc": "enrol alumno07 -> 201", "ok": true, "detail": "got 201"}
+{"suite": "seed", "id": "4.1-enrol", "desc": "enrol alumno08 -> 201", "ok": true, "detail": "got 201"}
+{"suite": "seed", "id": "4.1-enrol", "desc": "enrol alumno09 -> 201", "ok": true, "detail": "got 201"}
+{"suite": "seed", "id": "4.1-enrol", "desc": "enrol alumno10 -> 201", "ok": true, "detail": "got 201"}
+{"suite": "seed", "id": "4.1-enrol", "desc": "enrol alumno11 -> 201", "ok": true, "detail": "got 201"}
+{"suite": "seed", "id": "4.1-enrol", "desc": "enrol alumno12 -> 201", "ok": true, "detail": "got 201"}
+{"suite": "seed", "id": "4.1-enrol", "desc": "enrol relleno1 -> 201", "ok": true, "detail": "got 201"}
+{"suite": "seed", "id": "4.1-enrol", "desc": "enrol relleno2 -> 201", "ok": true, "detail": "got 201"}
+{"suite": "seed", "id": "4.1-enrol", "desc": "enrol relleno3 -> 201", "ok": true, "detail": "got 201"}
+{"suite": "seed", "id": "4.1-enrol", "desc": "enrol relleno4 -> 201", "ok": true, "detail": "got 201"}
+{"suite": "seed", "id": "4.1-enrol", "desc": "enrol alumno01 -> 201", "ok": true, "detail": "got 201"}
+{"suite": "seed", "id": "4.1-enrol", "desc": "enrol alumno02 -> 201", "ok": true, "detail": "got 201"}
+{"suite": "seed", "id": "4.1-enrol", "desc": "enrol alumno03 -> 201", "ok": true, "detail": "got 201"}
+{"suite": "seed", "id": "4.1-enrol", "desc": "enrol alumno04 -> 201", "ok": true, "detail": "got 201"}
+{"suite": "seed", "id": "4.1-enrol", "desc": "enrol alumno05 -> 201", "ok": true, "detail": "got 201"}
+{"suite": "seed", "id": "4.1-enrol", "desc": "enrol alumno06 -> 201", "ok": true, "detail": "got 201"}
+{"suite": "seed", "id": "4.1-enrol", "desc": "enrol alumno07 -> 201", "ok": true, "detail": "got 201"}
+{"suite": "seed", "id": "4.1-enrol", "desc": "enrol alumno08 -> 201", "ok": true, "detail": "got 201"}
+{"suite": "seed", "id": "4.1-enrol", "desc": "enrol alumno09 -> 201", "ok": true, "detail": "got 201"}
+{"suite": "seed", "id": "4.1-enrol", "desc": "enrol alumno10 -> 201", "ok": true, "detail": "got 201"}
+{"suite": "seed", "id": "4.1-enrol", "desc": "enrol alumno11 -> 201", "ok": true, "detail": "got 201"}
+{"suite": "seed", "id": "4.1-enrol", "desc": "enrol alumno12 -> 201", "ok": true, "detail": "got 201"}

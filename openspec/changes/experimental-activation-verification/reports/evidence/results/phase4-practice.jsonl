@@ -1,0 +1,78 @@
+{"suite": "phase4-practice", "id": "5-gen", "desc": "the owner generates 6 drafts from the document (substitute model)", "ok": true, "detail": "201"}
+{"suite": "phase4-practice", "id": "5-d-gen-student", "desc": "student generates questions -> 403", "ok": true, "detail": "got 403"}
+{"suite": "phase4-practice", "id": "5-d-list-student", "desc": "student lists the drafts -> 403", "ok": true, "detail": "got 403"}
+{"suite": "phase4-practice", "id": "5-d-gen-anonymous", "desc": "anonymous generates questions -> 401", "ok": true, "detail": "got 401"}
+{"suite": "phase4-practice", "id": "5-d-list-anonymous", "desc": "anonymous lists the drafts -> 401", "ok": true, "detail": "got 401"}
+{"suite": "phase4-practice", "id": "5-d-gen-other teacher", "desc": "other teacher generates questions -> 404", "ok": true, "detail": "got 404"}
+{"suite": "phase4-practice", "id": "5-d-list-other teacher", "desc": "other teacher lists the drafts -> 404", "ok": true, "detail": "got 404"}
+{"suite": "phase4-practice", "id": "5-d-gen-administrator", "desc": "administrator generates questions -> 403/404", "ok": true, "detail": "got 403"}
+{"suite": "phase4-practice", "id": "5-d-list-administrator", "desc": "administrator lists the drafts -> 403/404", "ok": true, "detail": "got 403"}
+{"suite": "phase4-practice", "id": "5-d-count0", "desc": "count 0 is a validation error -> 422", "ok": true, "detail": "got 422"}
+{"suite": "phase4-practice", "id": "5-d-count11", "desc": "count 11 is a validation error -> 422", "ok": true, "detail": "got 422"}
+{"suite": "phase4-practice", "id": "5-d-extra", "desc": "an unknown field is a validation error -> 422", "ok": true, "detail": "got 422"}
+{"suite": "phase4-practice", "id": "5-d-otherdoc", "desc": "a document of another subject answers 404 -> 404", "ok": true, "detail": "got 404"}
+{"suite": "phase4-practice", "id": "5-hidden", "desc": "the student sees no draft", "ok": true, "detail": ""}
+{"suite": "phase4-practice", "id": "5-edit", "desc": "the owner edits a draft: revision grows", "ok": true, "detail": "200"}
+{"suite": "phase4-practice", "id": "5-stale", "desc": "an edit based on the old revision is refused -> 409", "ok": true, "detail": "got 409"}
+{"suite": "phase4-practice", "id": "5-bad-3-options", "desc": "invalid edit refused (3 options) -> 400/422", "ok": true, "detail": "got 422"}
+{"suite": "phase4-practice", "id": "5-bad-correct-5", "desc": "invalid edit refused (correct 5) -> 400/422", "ok": true, "detail": "got 422"}
+{"suite": "phase4-practice", "id": "5-bad-huge-text", "desc": "invalid edit refused (huge text) -> 400/422", "ok": true, "detail": "got 422"}
+{"suite": "phase4-practice", "id": "5-bad-unknown-field", "desc": "invalid edit refused (unknown field) -> 400/422", "ok": true, "detail": "got 422"}
+{"suite": "phase4-practice", "id": "5-d-edit-student", "desc": "student edits a question -> 403", "ok": true, "detail": "got 403"}
+{"suite": "phase4-practice", "id": "5-d-pub-student", "desc": "student publishes a question -> 403", "ok": true, "detail": "got 403"}
+{"suite": "phase4-practice", "id": "5-d-edit-other teacher", "desc": "other teacher edits a question -> 404", "ok": true, "detail": "got 404"}
+{"suite": "phase4-practice", "id": "5-d-pub-other teacher", "desc": "other teacher publishes a question -> 404", "ok": true, "detail": "got 404"}
+{"suite": "phase4-practice", "id": "5-view", "desc": "an enrolled student with consent sees the 6 published questions", "ok": true, "detail": "200"}
+{"suite": "phase4-practice", "id": "5-list", "desc": "the list shows the document and its question count", "ok": true, "detail": ""}
+{"suite": "phase4-practice", "id": "5-d-out", "desc": "a student not enrolled is refused -> 403/404", "ok": true, "detail": "got 404"}
+{"suite": "phase4-practice", "id": "5-d-teacher", "desc": "a teacher is refused -> 403", "ok": true, "detail": "got 403"}
+{"suite": "phase4-practice", "id": "5-d-anon", "desc": "anonymous refused -> 401", "ok": true, "detail": "got 401"}
+{"suite": "phase4-practice", "id": "5-d-consent", "desc": "a student without the current consent is refused (CONSENT_REQUIRED)", "ok": true, "detail": "(403, 'CONSENT_REQUIRED')"}
+{"suite": "phase4-practice", "id": "5-nostore", "desc": "practising (reading) stores nothing", "ok": true, "detail": ""}
+{"suite": "phase4-practice", "id": "5-unpub", "desc": "an unpublished question disappears from the student's view", "ok": true, "detail": "200"}
+{"suite": "phase4-practice", "id": "5-save", "desc": "saving is explicit and graded by the server (5 answered, 5 correct)", "ok": true, "detail": "(201, {'id': '40660fd2-0220-4746-a976-f56a2c99202d', 'document_id': '0ab6abfe-1ea2-49bc-b1e3-bead8a23ba70', 'filename': 'transacciones.pdf', 'created_at': '2026-12-19T00:37:18.799673Z', 'answered': 5,"}
+{"suite": "phase4-practice", "id": "5-twice", "desc": "saving twice with the same key stores once (200)", "ok": true, "detail": "200"}
+{"suite": "phase4-practice", "id": "5-keyretry", "desc": "the same key on the same document returns the stored attempt (200) and stores nothing new", "ok": true, "detail": "200"}
+{"suite": "phase4-practice", "id": "5-nocheat", "desc": "the client cannot send its own grade (unknown field) -> 422", "ok": true, "detail": "got 422"}
+{"suite": "phase4-practice", "id": "5-d-nokey", "desc": "an attempt without key is refused -> 422", "ok": true, "detail": "got 422"}
+{"suite": "phase4-practice", "id": "5-d-empty", "desc": "an attempt without answers is refused -> 422", "ok": true, "detail": "got 422"}
+{"suite": "phase4-practice", "id": "5-d-out-save", "desc": "a student not enrolled cannot save -> 403/404", "ok": true, "detail": "got 404"}
+{"suite": "phase4-practice", "id": "5-d-teacher-save", "desc": "a teacher cannot save -> 403", "ok": true, "detail": "got 403"}
+{"suite": "phase4-practice", "id": "5-changed", "desc": "answers to a question that changed are not counted (skipped or refused)", "ok": true, "detail": "(201, 1)"}
+{"suite": "phase4-practice", "id": "5-hist", "desc": "the student reads their own history", "ok": true, "detail": "200"}
+{"suite": "phase4-practice", "id": "5-hist-iso", "desc": "another student's history is empty", "ok": true, "detail": ""}
+{"suite": "phase4-practice", "id": "5-d-hist-other", "desc": "another student reads the detail of that attempt: not found -> 404", "ok": true, "detail": "got 404"}
+{"suite": "phase4-practice", "id": "5-d-hist-del-other", "desc": "another student cannot delete it -> 404", "ok": true, "detail": "got 404"}
+{"suite": "phase4-practice", "id": "5-d-hist-teacher", "desc": "teacher cannot read saved practice -> 403", "ok": true, "detail": "got 403"}
+{"suite": "phase4-practice", "id": "5-d-hist-detail-teacher", "desc": "teacher cannot read an attempt -> 403", "ok": true, "detail": "got 403"}
+{"suite": "phase4-practice", "id": "5-d-hist-administrator", "desc": "administrator cannot read saved practice -> 403/404", "ok": true, "detail": "got 403"}
+{"suite": "phase4-practice", "id": "5-d-hist-detail-administrator", "desc": "administrator cannot read an attempt -> 403/404", "ok": true, "detail": "got 403"}
+{"suite": "phase4-practice", "id": "5-d-hist-anonymous", "desc": "anonymous cannot read saved practice -> 401", "ok": true, "detail": "got 401"}
+{"suite": "phase4-practice", "id": "5-d-hist-detail-anonymous", "desc": "anonymous cannot read an attempt -> 401", "ok": true, "detail": "got 401"}
+{"suite": "phase4-practice", "id": "5-cols", "desc": "only ids, numbers and times are stored (no text column)", "ok": true, "detail": "attempt_id,attempt_key,created_at,document_id,id,is_correct,policy_version,position,question_id,question_revision,selected_option,student_id,subject_id,topic_end_page,topic_start_page,topic_title"}
+{"suite": "phase4-practice", "id": "5-detail", "desc": "the owner reads the detail of an attempt", "ok": true, "detail": "200"}
+{"suite": "phase4-practice", "id": "5-del", "desc": "the owner deletes one attempt -> 200/204", "ok": true, "detail": "got 204"}
+{"suite": "phase4-practice", "id": "5-del-404", "desc": "deleting it again answers 404 -> 404", "ok": true, "detail": "got 404"}
+{"suite": "phase4-practice", "id": "5-prog", "desc": "progress holds the attempts, the subject total and one row per document", "ok": true, "detail": "(200, 3)"}
+{"suite": "phase4-practice", "id": "5-evo", "desc": "evolution has a point per attempt and the coverage counts the 4 still published (an edited question went back to draft)", "ok": true, "detail": "(200, 3)"}
+{"suite": "phase4-practice", "id": "5-evo-neutral", "desc": "the change is stated neutrally (change_points present, no level, rank or goal)", "ok": true, "detail": ""}
+{"suite": "phase4-practice", "id": "5-over", "desc": "overview lists the student's subjects", "ok": true, "detail": "200"}
+{"suite": "phase4-practice", "id": "5-derived", "desc": "reading progress stores nothing and creates no table", "ok": true, "detail": ""}
+{"suite": "phase4-practice", "id": "5-prog-iso", "desc": "another student's progress is empty", "ok": true, "detail": ""}
+{"suite": "phase4-practice", "id": "5-d-prog-teacher", "desc": "teacher cannot read progress -> 403", "ok": true, "detail": "got 403"}
+{"suite": "phase4-practice", "id": "5-d-evo-teacher", "desc": "teacher cannot read the evolution -> 403", "ok": true, "detail": "got 403"}
+{"suite": "phase4-practice", "id": "5-d-prog-out", "desc": "out cannot read progress -> 403/404", "ok": true, "detail": "got 404"}
+{"suite": "phase4-practice", "id": "5-d-evo-out", "desc": "out cannot read the evolution -> 403/404", "ok": true, "detail": "got 404"}
+{"suite": "phase4-practice", "id": "5-d-prog-anonymous", "desc": "anonymous cannot read progress -> 401", "ok": true, "detail": "got 401"}
+{"suite": "phase4-practice", "id": "5-d-evo-anonymous", "desc": "anonymous cannot read the evolution -> 401", "ok": true, "detail": "got 401"}
+{"suite": "phase4-practice", "id": "5-d-over-teacher", "desc": "a teacher cannot read an overview -> 403", "ok": true, "detail": "got 403"}
+{"suite": "phase4-practice", "id": "5-rec-none", "desc": "nothing is recommended without saved practice", "ok": true, "detail": "200"}
+{"suite": "phase4-practice", "id": "5-rec", "desc": "at most 5 recommendations, ordered, each with its reason", "ok": true, "detail": "{\"attempts\": 3, \"total\": 1, \"items\": [{\"kind\": \"reinforce\", \"document_id\": \"0ab6abfe-1ea2-49bc-b1e3-bead8a23ba70\", \"filename\": \"transacciones.pdf\", \"title\": null, \"answered\": 4, \"correct\": 0, \"publish"}
+{"suite": "phase4-practice", "id": "5-rec-nopredict", "desc": "no score, level, rank or prediction", "ok": true, "detail": ""}
+{"suite": "phase4-practice", "id": "5-d-rec-teacher", "desc": "teacher cannot read recommendations -> 403", "ok": true, "detail": "got 403"}
+{"suite": "phase4-practice", "id": "5-d-rec-out", "desc": "out cannot read recommendations -> 403/404", "ok": true, "detail": "got 404"}
+{"suite": "phase4-practice", "id": "5-d-rec-anonymous", "desc": "anonymous cannot read recommendations -> 401", "ok": true, "detail": "got 401"}
+{"suite": "phase4-practice", "id": "5-del-subject", "desc": "the student deletes the saved practice of the subject -> 200/204", "ok": true, "detail": "got 204"}
+{"suite": "phase4-practice", "id": "5-del-subject-rows", "desc": "none of their rows remains", "ok": true, "detail": ""}
+{"suite": "phase4-practice", "id": "5-del-all", "desc": "the student deletes all their saved practice -> 200/204", "ok": true, "detail": "got 204"}
+{"suite": "phase4-practice", "id": "5-del-all-rows", "desc": "none remains", "ok": true, "detail": ""}

@@ -1,0 +1,16 @@
+{"suite": "failing-run", "id": "F-1", "desc": "activity: the owning teacher reads it -> 200", "ok": false, "detail": "got 404"}
+{"suite": "failing-run", "id": "F-2", "desc": "topics: the owning teacher reads the ranking -> 200", "ok": false, "detail": "got 404"}
+{"suite": "failing-run", "id": "F-2b", "desc": "topics: the owning teacher reads a document's topics -> 200", "ok": false, "detail": "got 404"}
+{"suite": "failing-run", "id": "F-3", "desc": "signals: the owning teacher reads them -> 200", "ok": false, "detail": "got 404"}
+{"suite": "failing-run", "id": "F-5", "desc": "preferences: an enrolled student reads them -> 200", "ok": false, "detail": "got 404"}
+{"suite": "failing-run", "id": "F-6", "desc": "practice questions: the owning teacher lists them -> 200", "ok": false, "detail": "got 404"}
+{"suite": "failing-run", "id": "F-7", "desc": "student practice: an enrolled student lists the documents -> 200", "ok": false, "detail": "got 404"}
+{"suite": "failing-run", "id": "F-8", "desc": "history: a student reads their saved practice -> 200", "ok": false, "detail": "got 404"}
+{"suite": "failing-run", "id": "F-9", "desc": "progress: a student reads it -> 200", "ok": false, "detail": "got 404"}
+{"suite": "failing-run", "id": "F-10", "desc": "adaptive recommendations: a student reads them -> 200", "ok": false, "detail": "got 404"}
+{"suite": "failing-run", "id": "F-12", "desc": "dashboard: the administrator reads the usage -> 200", "ok": false, "detail": "got 404"}
+{"suite": "failing-run", "id": "F-d1", "desc": "activity: a student is refused (403) -> 403", "ok": true, "detail": "got 403"}
+{"suite": "failing-run", "id": "F-d2", "desc": "activity: an anonymous caller is refused (401) -> 401", "ok": true, "detail": "got 401"}
+{"suite": "failing-run", "id": "F-d3", "desc": "activity: the administrator is refused -> 403/404", "ok": true, "detail": "got 403"}
+{"suite": "failing-run", "id": "F-d4", "desc": "dashboard: a teacher is refused -> 403/404", "ok": true, "detail": "got 403"}
+{"suite": "failing-run", "id": "F-d5", "desc": "dashboard: anonymous refused (401) -> 401", "ok": true, "detail": "got 401"}

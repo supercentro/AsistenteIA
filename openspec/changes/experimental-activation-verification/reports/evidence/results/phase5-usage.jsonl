@@ -1,0 +1,27 @@
+{"suite": "phase5-usage", "id": "6-d-student", "desc": "student is refused -> 403", "ok": true, "detail": "got 403"}
+{"suite": "phase5-usage", "id": "6-d-teacher", "desc": "teacher is refused -> 403", "ok": true, "detail": "got 403"}
+{"suite": "phase5-usage", "id": "6-d-anonymous", "desc": "anonymous is refused -> 401", "ok": true, "detail": "got 401"}
+{"suite": "phase5-usage", "id": "6-admin", "desc": "an administrator with MFA reads the aggregates", "ok": true, "detail": "200"}
+{"suite": "phase5-usage", "id": "6-shape", "desc": "no record id, hour, person, subject or conversation in the body", "ok": true, "detail": "None"}
+{"suite": "phase5-usage", "id": "6-null", "desc": "figures that are not known are null, never zero (tokens, cost, retries)", "ok": true, "detail": ""}
+{"suite": "phase5-usage", "id": "6-meter", "desc": "two chat answers add two calls of the substitute model in rows and in fake_model_calls", "ok": true, "detail": "(2, 0)"}
+{"suite": "phase5-usage", "id": "6-fake-apart", "desc": "calls of the substitute model are not counted as provider calls in totals and days", "ok": true, "detail": ""}
+{"suite": "phase5-usage", "id": "6-rows", "desc": "rows are by UTC day and model, with the backend", "ok": true, "detail": ""}
+{"suite": "phase5-usage", "id": "6-nomat", "desc": "an answer without material calls no model and records nothing", "ok": true, "detail": ""}
+{"suite": "phase5-usage", "id": "6-f-ok", "desc": "a valid range and model are accepted -> 200", "ok": true, "detail": "got 200"}
+{"suite": "phase5-usage", "id": "6-f-model", "desc": "a model that was not used gives no rows", "ok": true, "detail": ""}
+{"suite": "phase5-usage", "id": "6-f-reversed", "desc": "invalid filter (reversed) is a validation error, never a 500 -> 422", "ok": true, "detail": "got 422"}
+{"suite": "phase5-usage", "id": "6-f-malformed", "desc": "invalid filter (malformed) is a validation error, never a 500 -> 422", "ok": true, "detail": "got 422"}
+{"suite": "phase5-usage", "id": "6-f-future", "desc": "invalid filter (future) is a validation error, never a 500 -> 422", "ok": true, "detail": "got 422"}
+{"suite": "phase5-usage", "id": "6-f-outside-retention", "desc": "invalid filter (outside retention) is a validation error, never a 500 -> 422", "ok": true, "detail": "got 422"}
+{"suite": "phase5-usage", "id": "6-f-long-model", "desc": "invalid filter (long model) is a validation error, never a 500 -> 422", "ok": true, "detail": "got 422"}
+{"suite": "phase5-usage", "id": "6-f-control-char", "desc": "invalid filter (control char) is a validation error, never a 500 -> 422", "ok": true, "detail": "got 422"}
+{"suite": "phase5-usage", "id": "6-f-empty-model", "desc": "invalid filter (empty model) is a validation error, never a 500 -> 422", "ok": true, "detail": "got 422"}
+{"suite": "phase5-usage", "id": "6-budget", "desc": "no limit configured: both limits are 'not_configured'", "ok": true, "detail": ""}
+{"suite": "phase5-usage", "id": "6-cols", "desc": "the stored record has no text, e-mail, user, subject or conversation column", "ok": true, "detail": "attempts,backend,cached_tokens,http_status,id,input_tokens,latency_ms,model,occurred_at,outcome,output_tokens,purpose,reasoning_tokens"}
+{"suite": "phase5-usage", "id": "6-noreach-documents", "desc": "the administrator reaches no course data (documents)", "ok": true, "detail": "403"}
+{"suite": "phase5-usage", "id": "6-noreach-activity", "desc": "the administrator reaches no course data (activity)", "ok": true, "detail": "403"}
+{"suite": "phase5-usage", "id": "6-noreach-conversations", "desc": "the administrator reaches no course data (conversations)", "ok": true, "detail": "403"}
+{"suite": "phase5-usage", "id": "6-noreach-preferences", "desc": "the administrator reaches no course data (preferences)", "ok": true, "detail": "403"}
+{"suite": "phase5-usage", "id": "6-noreach-subjects", "desc": "the administrator reaches no course data (subjects)", "ok": true, "detail": "403"}
+{"suite": "phase5-usage", "id": "6-chat", "desc": "the chat keeps answering with metering on -> 200", "ok": true, "detail": "got 200"}

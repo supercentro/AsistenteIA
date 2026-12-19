@@ -1,0 +1,24 @@
+{"suite": "phase3-preferences", "id": "4-empty", "desc": "an enrolled student reads empty preferences", "ok": true, "detail": "200"}
+{"suite": "phase3-preferences", "id": "4-put", "desc": "an enrolled student sets two closed options", "ok": true, "detail": "200"}
+{"suite": "phase3-preferences", "id": "4-get", "desc": "and reads them back", "ok": true, "detail": ""}
+{"suite": "phase3-preferences", "id": "4-iso", "desc": "another student does not see them", "ok": true, "detail": ""}
+{"suite": "phase3-preferences", "id": "4-bad-free-text", "desc": "invalid preference refused (free text) -> 400/422", "ok": true, "detail": "got 422"}
+{"suite": "phase3-preferences", "id": "4-bad-unknown-field", "desc": "invalid preference refused (unknown field) -> 400/422", "ok": true, "detail": "got 422"}
+{"suite": "phase3-preferences", "id": "4-bad-wrong-type", "desc": "invalid preference refused (wrong type) -> 400/422", "ok": true, "detail": "got 422"}
+{"suite": "phase3-preferences", "id": "4-bad-injection-in-option", "desc": "invalid preference refused (injection in option) -> 400/422", "ok": true, "detail": "got 422"}
+{"suite": "phase3-preferences", "id": "4-bad-unchanged", "desc": "refused writes changed nothing", "ok": true, "detail": ""}
+{"suite": "phase3-preferences", "id": "4-d-anon", "desc": "anonymous refused -> 401", "ok": true, "detail": "got 401"}
+{"suite": "phase3-preferences", "id": "4-d-teacher", "desc": "a teacher is refused -> 403", "ok": true, "detail": "got 403"}
+{"suite": "phase3-preferences", "id": "4-d-out", "desc": "a student not enrolled is refused -> 403/404", "ok": true, "detail": "got 404"}
+{"suite": "phase3-preferences", "id": "4-d-out-put", "desc": "a student not enrolled cannot write -> 403/404", "ok": true, "detail": "got 404"}
+{"suite": "phase3-preferences", "id": "4-d-other-subject", "desc": "an enrolled student cannot read the preferences of a subject they are not in -> 403/404", "ok": true, "detail": "got 404"}
+{"suite": "phase3-preferences", "id": "4-d-consent", "desc": "a student without the current consent is refused", "ok": true, "detail": "(403, 'CONSENT_REQUIRED')"}
+{"suite": "phase3-preferences", "id": "4-chat", "desc": "the chat still answers from the material with its source", "ok": true, "detail": "200"}
+{"suite": "phase3-preferences", "id": "4-chat-nomat", "desc": "an off-topic question gets the controlled 'no material' answer without the model", "ok": true, "detail": "(200, True)"}
+{"suite": "phase3-preferences", "id": "4-rows", "desc": "one row for the student that set preferences", "ok": true, "detail": "[['1', '1']]"}
+{"suite": "phase3-preferences", "id": "4-cols", "desc": "the table has no free-text column", "ok": true, "detail": "[['answer_length,created_at,explanation_style,id,student_id,subject_id,updated_at']]"}
+{"suite": "phase3-preferences", "id": "4-del-subject", "desc": "the student deletes the preferences of the subject -> 200/204", "ok": true, "detail": "got 204"}
+{"suite": "phase3-preferences", "id": "4-del-all", "desc": "the student deletes every preference they hold -> 200/204", "ok": true, "detail": "got 204"}
+{"suite": "phase3-preferences", "id": "4-del-rows", "desc": "only the other student's row remains", "ok": true, "detail": "[['1']]"}
+{"suite": "phase3-preferences", "id": "4-erase", "desc": "account deletion with the password -> 200/204", "ok": true, "detail": "got 204"}
+{"suite": "phase3-preferences", "id": "4-erase-rows", "desc": "the preferences of the deleted account are gone", "ok": true, "detail": ""}

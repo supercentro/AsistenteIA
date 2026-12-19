@@ -1,0 +1,25 @@
+{"suite": "baseline", "id": "B-admin", "desc": "administrator signs in with the second factor -> 200", "ok": true, "detail": "got 200"}
+{"suite": "baseline", "id": "B-health", "desc": "health -> 200", "ok": true, "detail": "got 200"}
+{"suite": "baseline", "id": "B-401", "desc": "subjects without a token -> 401", "ok": true, "detail": "got 401"}
+{"suite": "baseline", "id": "B-act", "desc": "GET activity while its switch is off -> 404", "ok": true, "detail": "got 404"}
+{"suite": "baseline", "id": "B-top", "desc": "GET activity/topics while its switch is off -> 404", "ok": true, "detail": "got 404"}
+{"suite": "baseline", "id": "B-sig", "desc": "GET activity/signals while its switch is off -> 404", "ok": true, "detail": "got 404"}
+{"suite": "baseline", "id": "B-dtop", "desc": "GET documents/8af988e4-3c5c-4063-bec0-7b8f6b3247c9/topics while its switch is off -> 404", "ok": true, "detail": "got 404"}
+{"suite": "baseline", "id": "B-pq", "desc": "GET documents/8af988e4-3c5c-4063-bec0-7b8f6b3247c9/practice-questions while its switch is off -> 404", "ok": true, "detail": "got 404"}
+{"suite": "baseline", "id": "B-pref", "desc": "GET preferences while its switch is off -> 404", "ok": true, "detail": "got 404"}
+{"suite": "baseline", "id": "B-prac", "desc": "GET practice while its switch is off -> 404", "ok": true, "detail": "got 404"}
+{"suite": "baseline", "id": "B-hist", "desc": "GET practice-history while its switch is off -> 404", "ok": true, "detail": "got 404"}
+{"suite": "baseline", "id": "B-prog", "desc": "GET practice-progress while its switch is off -> 404", "ok": true, "detail": "got 404"}
+{"suite": "baseline", "id": "B-rec", "desc": "GET practice-recommendations while its switch is off -> 404", "ok": true, "detail": "got 404"}
+{"suite": "baseline", "id": "B-over", "desc": "GET practice-overview while its switch is off -> 404", "ok": true, "detail": "got 404"}
+{"suite": "baseline", "id": "B-evo", "desc": "GET practice-evolution/8af988e4-3c5c-4063-bec0-7b8f6b3247c9 while its switch is off -> 404", "ok": true, "detail": "got 404"}
+{"suite": "baseline", "id": "B-dash", "desc": "GET /admin/llm-usage while its switch is off -> 404", "ok": true, "detail": "got 404"}
+{"suite": "baseline", "id": "B-put-pref", "desc": "PUT preferences while off -> 404/422", "ok": true, "detail": "got 404"}
+{"suite": "baseline", "id": "B-del-pref", "desc": "DELETE /users/me/preferences keeps working while off -> 200/204", "ok": true, "detail": "got 204"}
+{"suite": "baseline", "id": "B-del-hist", "desc": "DELETE /users/me/practice-history keeps working while off -> 200/204", "ok": true, "detail": "got 204"}
+{"suite": "baseline", "id": "B-del-subj-pref", "desc": "DELETE own preferences of a subject keeps working while off -> 200/204", "ok": true, "detail": "got 204"}
+{"suite": "baseline", "id": "B-del-subj-hist", "desc": "DELETE own saved practice of a subject keeps working while off -> 200/204", "ok": true, "detail": "got 204"}
+{"suite": "baseline", "id": "B-chat", "desc": "chat answers with a source (substitute model) -> 200", "ok": true, "detail": "200"}
+{"suite": "baseline", "id": "B-chat-out", "desc": "a student not enrolled is refused by the chat -> 403/404", "ok": true, "detail": "got 403"}
+{"suite": "baseline", "id": "B-docs", "desc": "teacher lists material -> 200", "ok": true, "detail": "got 200"}
+{"suite": "baseline", "id": "B-docs-other", "desc": "another teacher cannot list the material -> 403/404", "ok": true, "detail": "got 404"}

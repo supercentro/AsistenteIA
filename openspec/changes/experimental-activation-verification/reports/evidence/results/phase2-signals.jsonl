@@ -1,0 +1,17 @@
+{"suite": "phase2-signals", "id": "3-d-student", "desc": "student reads the signals -> 403", "ok": true, "detail": "got 403"}
+{"suite": "phase2-signals", "id": "3-d-anonymous", "desc": "anonymous reads the signals -> 401", "ok": true, "detail": "got 401"}
+{"suite": "phase2-signals", "id": "3-d-other teacher", "desc": "other teacher reads the signals -> 404", "ok": true, "detail": "got 404"}
+{"suite": "phase2-signals", "id": "3-d-administrator", "desc": "administrator reads the signals -> 403/404", "ok": true, "detail": "got 403"}
+{"suite": "phase2-signals", "id": "3-d-nosubj", "desc": "an unknown subject answers 404 -> 404", "ok": true, "detail": "got 404"}
+{"suite": "phase2-signals", "id": "3-shape", "desc": "catalogue v3-draft, minimum group 5, inheritance gap 30 minutes", "ok": true, "detail": ""}
+{"suite": "phase2-signals", "id": "3-listed-55", "desc": "5 with a signal and 5 without in one topic: listed with aggregates", "ok": true, "detail": "{'topic_id': 'be2b0d34-2d49-485e-8d70-6baebffa9b48', 'title': 'Transacciones ACID', 'document_id': '0ab6abfe-1ea2-49bc-b1e3-bead8a23ba70', 'filename': 'transacciones.pdf', 'start_page': 1, 'end_page':"}
+{"suite": "phase2-signals", "id": "3-define", "desc": "owner defines the two topics of indices.pdf -> 200", "ok": true, "detail": "got 200"}
+{"suite": "phase2-signals", "id": "3-four", "desc": "4 with a signal and 5 without: the topic is not listed", "ok": true, "detail": "['Transacciones ACID']"}
+{"suite": "phase2-signals", "id": "3-denied", "desc": "'no estoy perdido, entendi todo' is not a declaration: still not listed", "ok": true, "detail": ""}
+{"suite": "phase2-signals", "id": "3-five", "desc": "5 with a signal and 5 without: the topic is listed (10 asked, 5 with a signal)", "ok": true, "detail": "{'topic_id': '4d4d59ee-f8a4-496b-a8a8-d06418ffaa41', 'title': 'Indices B-tree', 'document_id': '8fefa7ee-839a-4c66-b592-87007225b277', 'filename': 'indices.pdf', 'start_page': 1, 'end_page': 1, 'count"}
+{"suite": "phase2-signals", "id": "3-polite", "desc": "'no me lo explicas de nuevo?' is a declaration: 11 asked, 6 with a signal", "ok": true, "detail": "{'topic_id': '4d4d59ee-f8a4-496b-a8a8-d06418ffaa41', 'title': 'Indices B-tree', 'document_id': '8fefa7ee-839a-4c66-b592-87007225b277', 'filename': 'indices.pdf', 'start_page': 1, 'end_page': 1, 'count"}
+{"suite": "phase2-signals", "id": "3-almost", "desc": "8 with a signal and 4 without: not listed", "ok": true, "detail": "['Indices B-tree', 'Transacciones ACID']"}
+{"suite": "phase2-signals", "id": "3-noleak", "desc": "no student, e-mail, id of an account or question text in the body", "ok": true, "detail": ""}
+{"suite": "phase2-signals", "id": "3-fields", "desc": "a listed topic carries only its aggregates", "ok": true, "detail": "[['counted_since', 'document_id', 'end_page', 'filename', 'start_page', 'students_asked', 'students_with_signal', 'title', 'topic_id']]"}
+{"suite": "phase2-signals", "id": "3-nolog", "desc": "the API log holds no question text, e-mail or password", "ok": true, "detail": "4699"}
+{"suite": "phase2-signals", "id": "3-roles", "desc": "a teacher cannot list the conversations of students through any route", "ok": true, "detail": "403"}
