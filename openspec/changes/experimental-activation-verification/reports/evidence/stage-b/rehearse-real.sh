@@ -52,7 +52,7 @@ PY
 export PROJECT="$P" PROJECT_DIR="$MAIN" COMPOSE_FILES="$MAIN/docker-compose.yml|$LOCAL/compose.upgrade.override.yml|$RUN_DIR/rehearsal.override.yml"
 CF=(-p "$P" --project-directory "$MAIN" -f "$MAIN/docker-compose.yml" -f "$LOCAL/compose.upgrade.override.yml" -f "$RUN_DIR/rehearsal.override.yml")
 cleanup() { docker rm -f "eav-loader-$P" >/dev/null 2>&1 || true; docker compose "${CF[@]}" --profile cli down -v --remove-orphans >/dev/null 2>&1 || true
-  ( cd -P -- "$RUN" 2>/dev/null && safe_run_dir "$PWD" && rm -f -- ./env.db ./env.roles ./env.migrate ./env.cli ./env.api ./env.worker ./env.web ./rehearsal.override.yml ./compose.experimental.override.yml ./leftover.override.yml ./fixture.json ./fixture-bad.json ./.smoke-state.json ./out && cd .. && rmdir -- "$ID" ) || echo "NOTE run dir $ID left for inspection"; }
+  ( cd -P -- "$RUN" 2>/dev/null && safe_run_dir "$PWD" && rm -f -- ./env.db ./env.roles ./env.migrate ./env.cli ./env.api ./env.worker ./env.web ./rehearsal.override.yml ./compose.experimental.override.yml ./leftover.override.yml ./fixture.json ./mfa.env ./ratelimit.override.yml ./incidents.log ./fixture-nototp.json ./fixture-bad.json ./.smoke-state.json ./out && cd .. && rmdir -- "$ID" ) || echo "NOTE run dir $ID left for inspection"; }
 trap cleanup EXIT
 echo "## 2. temporary project $P from the owner's compose files (db volume, network and containers are its own)"
 docker compose "${CF[@]}" config --quiet && echo "PASS the merged compose configuration is valid"
@@ -74,7 +74,11 @@ python seed_min.py "$RUN_DIR/fixture.json" "$(cygpath -m "$E")/material/transacc
 export OVERRIDE="$RUN_DIR/compose.experimental.override.yml" HEALTH_URL=http://127.0.0.1:18100/api/v1/health GUARD_CONTAINERS="$P-db-1 $P-worker-1" REAL_DB_CONTAINER="$P-db-1" RUN_DIR
 export SMOKE_API=http://127.0.0.1:18100/api/v1 SMOKE_WEB=http://127.0.0.1:15273 SMOKE_FIXTURE="$RUN_DIR/fixture.json" SMOKE_STATE="$RUN_DIR/.smoke-state.json"
 export SMOKE_CALLS_CMD="bash $PWD/calls-rehearsal-real.sh" CALLS_SCRIPT="$PWD/calls-rehearsal-real.sh" CHECKSUMS="$PWD/rehearsal-real-checksums.txt"
-sha256sum activate-switch.sh rollback.sh smoke_b.py calls-rehearsal-real.sh sequence.sh second_api.py seed_min.py > rehearsal-real-checksums.txt
+sha256sum activate-switch.sh rollback.sh critical-rollback.sh owner-admin-setup.sh smoke_b.py calls-rehearsal-real.sh sequence.sh second_api.py seed_min.py > rehearsal-real-checksums.txt
+# the owner's key file, rehearsed with the disposable key of this run (copied without printing it); a login limit of 10/minute for the 429 check
+grep '^MFA_MASTER_KEY=' "$RUN_DIR/env.api" > "$RUN_DIR/mfa.env"; export MFA_ENV_FILE="$RUN_DIR/mfa.env"
+printf 'services:\n  backend:\n    environment:\n      LOGIN_RATE_LIMIT: "10/minute"\n' > "$RUN_DIR/ratelimit.override.yml"
+export RATELIMIT_OVERRIDE="$RUN_DIR/ratelimit.override.yml" SMOKE_CORS_ORIGIN=http://localhost:15273
 bash sequence.sh
 echo "## 5b. temporary second API with the substitute model (task 13.21), rehearsed on the temporary project only"
 python - "$RUN_DIR/fixture.json" <<'PY' | docker compose "${CF[@]}" --profile cli run --rm --no-deps -T cli approve-student --emails-stdin | tail -1

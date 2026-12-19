@@ -11,9 +11,10 @@ grep VITE_API_URL "$RUN_DIR/web.env" > "$RUN_DIR/web.base.env"
 # hand api and frontend over to compose: remove the two containers stack.sh created (database and worker stay)
 docker rm -f "eav-api-$S" "eav-web-$S" >/dev/null 2>&1 || true
 export COMPOSE_FILES="$(cygpath -m "$PWD/compose.rehearsal.yml")" OVERRIDE="$RUN_DIR/compose.experimental.override.yml" HEALTH_URL=http://127.0.0.1:18000/api/v1/health GUARD_CONTAINERS="eav-db-$S eav-worker-$S"
-SUMS="activate-switch.sh rollback.sh compose.rehearsal.yml smoke_b.py calls-rehearsal.sh sequence.sh"
+SUMS="activate-switch.sh rollback.sh critical-rollback.sh owner-admin-setup.sh compose.rehearsal.yml smoke_b.py calls-rehearsal.sh sequence.sh"
 sha256sum $SUMS > rehearsal-checksums.txt
 export SMOKE_API=http://127.0.0.1:18000/api/v1 SMOKE_WEB=http://127.0.0.1:15173 SMOKE_FIXTURE="$RUN_DIR/fixture.json" SMOKE_STATE="$RUN_DIR/.smoke-state.json"
+export MFA_ALREADY_CONFIGURED=1
 export SMOKE_CALLS_CMD="bash $PWD/calls-rehearsal.sh" SMOKE_ALLOW_UNMETERED_CHAT=1
 python make-fixture.py "$RUN_DIR/world.json" "$RUN_DIR/fixture.json"
 export RUN_DIR CHECKSUMS="$PWD/rehearsal-checksums.txt" CALLS_SCRIPT="$PWD/calls-rehearsal.sh"

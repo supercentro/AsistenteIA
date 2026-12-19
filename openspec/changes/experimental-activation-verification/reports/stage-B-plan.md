@@ -10,10 +10,11 @@ Status: **plan, updated 2026-12-19 after the owner's answers. B0 is done (`2026-
 | Population | 12 synthetic students (`student01..12@seed.example.com`), 2 synthetic teachers; the owner's personal accounts are preserved and not approved |
 | Switches | Global, on the local experimental stack at 5173 (accepted: the owner's teacher and student accounts see the new views of their own subjects, D6) |
 | Dates | Real dates, no shift on the persistent database (D11) |
-| F-3 | Mandatory gate of stage B (TD-115 item 4, D14) |
+| F-3 | Mandatory gate of stage B (TD-115 item 4, D14); covered by the smoke script with a synthetic address: the real 429 of the application login limiter (not Gemini) and the main flow with its source |
 | Gemini call budget | At most 40 calls in total and 10 per step (answered 2026-12-19; the cap in the Google account is still to be confirmed) |
 | Policy `2026-12-v3` | Approved exclusively for tests with synthetic data; legal obligations and R-D10 stay pending |
-| Administrator | Synthetic `admin@seed.example.com`, MFA under the owner's control (custody of the secret and who enrols it still open) |
+| Administrator | Synthetic `admin@seed.example.com`; the owner enrols the MFA personally and generates and keeps `MFA_MASTER_KEY` outside the repository; the agent never sees a secret (D13) |
+| Rollback | The rollback of the features is authorised in advance for a closed list of critical failures; a restore of the database never is (D15) |
 | Window | Option 2 (date and hours still to be fixed) |
 | Not authorised | Execution of stage B, switching anything on, writing to the persistent database, calling Gemini, changing the installed workflow |
 
@@ -107,7 +108,7 @@ Switch order is metering, activity, topics, signals, teacher suggestions, prefer
 
 **GO per switch:** its smoke passes; the db and worker containers, the purge task and the revision are unchanged; every later switch is still off; Gemini calls within the budget.
 
-**NO-GO, stop and roll back:** a guarded container id changes; an address outside the list appears; a response with per-student data; a 5xx on a new route; the metering does not match the calls; a provider error or 429; the owner is not present.
+**NO-GO, stop and roll back (the rollback of the features is authorised in advance, D15; a database restore is not):** a guarded container id changes; an address outside the list appears; a response with per-student data; a 5xx on a new route; the metering does not match the calls; a provider error or 429; the owner is not present.
 
 **Always NO-GO:** real students (R-D10, TD-114, TD-071, TD-072 open); any use not covered by the approved scope.
 
