@@ -6,7 +6,7 @@
 /asistenteia-postgres 682f7d81734aba3078e07226d9d90923dde6359842f763093e39c69042e81c4c 2026-12-11T22:39:29.857273851Z running
 last success: 2026-12-13; up to date
 task: Ready last=12/19/2026 10:00:01 result=0 next=12/20/2026 10:00:00
-## 2. temporary project eavrealawkpuj from the owner's compose files (db volume, network and containers are its own)
+## 2. temporary project eavrealubrpkv from the owner's compose files (db volume, network and containers are its own)
 PASS the merged compose configuration is valid
 PASS the temporary project is up: services backend db frontend worker 
 ## 3. bind mounts: the temporary containers mount the same sources as the owner's
@@ -65,7 +65,15 @@ PASS alumno11 enrolled
 PASS alumno12 enrolled
 PASS document processed by the worker
 fixture written (no credential printed)
-guarded containers before: eavrealawkpuj-db-1=5cf7c8dee57b eavrealawkpuj-worker-1=d096a6cc8121 
+guarded containers before: eavrealubrpkv-db-1=71ef01fcac9b eavrealubrpkv-worker-1=f999c5c81b28 
+ Container eavrealubrpkv-backend-1 Recreate 
+ Container eavrealubrpkv-backend-1 Recreated 
+ Container eavrealubrpkv-frontend-1 Recreate 
+ Container eavrealubrpkv-frontend-1 Recreated 
+ Container eavrealubrpkv-backend-1 Starting 
+ Container eavrealubrpkv-backend-1 Started 
+ Container eavrealubrpkv-frontend-1 Starting 
+ Container eavrealubrpkv-frontend-1 Started 
 PASS rolled back: backend and frontend recreated without the override; no switch is on in either; guarded containers unchanged
 PASS window start recorded; budget 40 calls in total, 10 per step
 PASS activation without GUARD_CONTAINERS is refused
@@ -73,57 +81,205 @@ PASS rollback without GUARD_CONTAINERS is refused
 PASS activation with a guarded container that does not exist is refused
 PASS a fixture with an address outside the synthetic domains is refused before any request
 PASS a reached budget aborts with status 3 and nothing is sent
-PASS a rollback that leaves a switch on is detected (mutation check)
+PASS the real 429 check fails when the limit is not the real one (mutation check)
+ Container eavrealubrpkv-backend-1 Recreate 
+ Container eavrealubrpkv-backend-1 Recreated 
+ Container eavrealubrpkv-frontend-1 Recreate 
+ Container eavrealubrpkv-frontend-1 Recreated 
+ Container eavrealubrpkv-backend-1 Starting 
+ Container eavrealubrpkv-backend-1 Started 
+ Container eavrealubrpkv-frontend-1 Starting 
+ Container eavrealubrpkv-frontend-1 Started 
 PASS rolled back: backend and frontend recreated without the override; no switch is on in either; guarded containers unchanged
-PASS switches on: metering; environment read back matches; guarded containers unchanged: eavrealawkpuj-db-1 eavrealawkpuj-worker-1
-## smoke metering on: 2 passed, 0 failed
+PASS ratelimit: a 429 arrives within the probes
+PASS ratelimit: the answers before the 429 are 401, never a 5xx
+PASS ratelimit: Retry-After is an integer of 1..120 seconds
+PASS ratelimit: the browser origin may read Retry-After (allowed origin and Access-Control-Expose-Headers)
+PASS ratelimit: no provider call was counted
+PASS ratelimit: after the wait the limit is lifted (401, not 429)
+## smoke ratelimit: 6 passed, 0 failed
+PASS the real 429: 401s, then 429 with an integer Retry-After exposed to the browser origin, no provider call, limit lifted
+PASS the real 429 check fails when the browser origin may not read Retry-After (mutation check)
+ Container eavrealubrpkv-backend-1 Recreate 
+ Container eavrealubrpkv-backend-1 Recreated 
+ Container eavrealubrpkv-frontend-1 Recreate 
+ Container eavrealubrpkv-frontend-1 Recreated 
+ Container eavrealubrpkv-backend-1 Starting 
+ Container eavrealubrpkv-backend-1 Started 
+ Container eavrealubrpkv-frontend-1 Starting 
+ Container eavrealubrpkv-frontend-1 Started 
+PASS rolled back: backend and frontend recreated without the override; no switch is on in either; guarded containers unchanged
+PASS the dashboard without the owner's key file or an existing key is refused
+PASS a rollback that leaves a switch on is detected (mutation check)
+ Container eavrealubrpkv-backend-1 Recreate 
+ Container eavrealubrpkv-backend-1 Recreated 
+ Container eavrealubrpkv-frontend-1 Recreate 
+ Container eavrealubrpkv-frontend-1 Recreated 
+ Container eavrealubrpkv-backend-1 Starting 
+ Container eavrealubrpkv-backend-1 Started 
+ Container eavrealubrpkv-frontend-1 Starting 
+ Container eavrealubrpkv-frontend-1 Started 
+PASS rolled back: backend and frontend recreated without the override; no switch is on in either; guarded containers unchanged
+ Container eavrealubrpkv-backend-1 Recreate 
+ Container eavrealubrpkv-backend-1 Recreated 
+ Container eavrealubrpkv-frontend-1 Recreate 
+ Container eavrealubrpkv-frontend-1 Recreated 
+ Container eavrealubrpkv-backend-1 Starting 
+ Container eavrealubrpkv-backend-1 Started 
+ Container eavrealubrpkv-frontend-1 Starting 
+ Container eavrealubrpkv-frontend-1 Started 
+PASS switches on: metering; environment read back matches; guarded containers unchanged: eavrealubrpkv-db-1 eavrealubrpkv-worker-1
+## smoke metering on: 3 passed, 0 failed
 PASS switch metering
 ## smoke activity off: 1 passed, 0 failed
-PASS switches on: metering activity; environment read back matches; guarded containers unchanged: eavrealawkpuj-db-1 eavrealawkpuj-worker-1
+ Container eavrealubrpkv-backend-1 Recreate 
+ Container eavrealubrpkv-backend-1 Recreated 
+ Container eavrealubrpkv-frontend-1 Recreate 
+ Container eavrealubrpkv-frontend-1 Recreated 
+ Container eavrealubrpkv-backend-1 Starting 
+ Container eavrealubrpkv-backend-1 Started 
+ Container eavrealubrpkv-frontend-1 Starting 
+ Container eavrealubrpkv-frontend-1 Started 
+PASS switches on: metering activity; environment read back matches; guarded containers unchanged: eavrealubrpkv-db-1 eavrealubrpkv-worker-1
 ## smoke activity on: 1 passed, 0 failed
 PASS switch activity
 ## smoke topics off: 1 passed, 0 failed
-PASS switches on: metering activity topics; environment read back matches; guarded containers unchanged: eavrealawkpuj-db-1 eavrealawkpuj-worker-1
+ Container eavrealubrpkv-backend-1 Recreate 
+ Container eavrealubrpkv-backend-1 Recreated 
+ Container eavrealubrpkv-frontend-1 Recreate 
+ Container eavrealubrpkv-frontend-1 Recreated 
+ Container eavrealubrpkv-backend-1 Starting 
+ Container eavrealubrpkv-backend-1 Started 
+ Container eavrealubrpkv-frontend-1 Starting 
+ Container eavrealubrpkv-frontend-1 Started 
+PASS switches on: metering activity topics; environment read back matches; guarded containers unchanged: eavrealubrpkv-db-1 eavrealubrpkv-worker-1
 ## smoke topics on: 1 passed, 0 failed
 PASS switch topics
 ## smoke signals off: 1 passed, 0 failed
-PASS switches on: metering activity topics signals; environment read back matches; guarded containers unchanged: eavrealawkpuj-db-1 eavrealawkpuj-worker-1
+ Container eavrealubrpkv-backend-1 Recreate 
+ Container eavrealubrpkv-backend-1 Recreated 
+ Container eavrealubrpkv-frontend-1 Recreate 
+ Container eavrealubrpkv-frontend-1 Recreated 
+ Container eavrealubrpkv-backend-1 Starting 
+ Container eavrealubrpkv-backend-1 Started 
+ Container eavrealubrpkv-frontend-1 Starting 
+ Container eavrealubrpkv-frontend-1 Started 
+PASS switches on: metering activity topics signals; environment read back matches; guarded containers unchanged: eavrealubrpkv-db-1 eavrealubrpkv-worker-1
 ## smoke signals on: 1 passed, 0 failed
 PASS switch signals
 ## smoke recommendations off: 1 passed, 0 failed
-PASS switches on: metering activity topics signals recommendations; environment read back matches; guarded containers unchanged: eavrealawkpuj-db-1 eavrealawkpuj-worker-1
+ Container eavrealubrpkv-backend-1 Running 
+ Container eavrealubrpkv-frontend-1 Recreate 
+ Container eavrealubrpkv-frontend-1 Recreated 
+ Container eavrealubrpkv-frontend-1 Starting 
+ Container eavrealubrpkv-frontend-1 Started 
+PASS switches on: metering activity topics signals recommendations; environment read back matches; guarded containers unchanged: eavrealubrpkv-db-1 eavrealubrpkv-worker-1
 ## smoke recommendations on: 1 passed, 0 failed
 PASS switch recommendations
 ## smoke preferences off: 1 passed, 0 failed
-PASS switches on: metering activity topics signals recommendations preferences; environment read back matches; guarded containers unchanged: eavrealawkpuj-db-1 eavrealawkpuj-worker-1
+ Container eavrealubrpkv-backend-1 Recreate 
+ Container eavrealubrpkv-backend-1 Recreated 
+ Container eavrealubrpkv-frontend-1 Recreate 
+ Container eavrealubrpkv-frontend-1 Recreated 
+ Container eavrealubrpkv-backend-1 Starting 
+ Container eavrealubrpkv-backend-1 Started 
+ Container eavrealubrpkv-frontend-1 Starting 
+ Container eavrealubrpkv-frontend-1 Started 
+PASS switches on: metering activity topics signals recommendations preferences; environment read back matches; guarded containers unchanged: eavrealubrpkv-db-1 eavrealubrpkv-worker-1
 ## smoke preferences on: 1 passed, 0 failed
 PASS switch preferences
 ## smoke questions off: 1 passed, 0 failed
-PASS switches on: metering activity topics signals recommendations preferences questions; environment read back matches; guarded containers unchanged: eavrealawkpuj-db-1 eavrealawkpuj-worker-1
+ Container eavrealubrpkv-backend-1 Recreate 
+ Container eavrealubrpkv-backend-1 Recreated 
+ Container eavrealubrpkv-frontend-1 Recreate 
+ Container eavrealubrpkv-frontend-1 Recreated 
+ Container eavrealubrpkv-backend-1 Starting 
+ Container eavrealubrpkv-backend-1 Started 
+ Container eavrealubrpkv-frontend-1 Starting 
+ Container eavrealubrpkv-frontend-1 Started 
+PASS switches on: metering activity topics signals recommendations preferences questions; environment read back matches; guarded containers unchanged: eavrealubrpkv-db-1 eavrealubrpkv-worker-1
 ## smoke questions on: 1 passed, 0 failed
 PASS switch questions
 ## smoke practice off: 1 passed, 0 failed
-PASS switches on: metering activity topics signals recommendations preferences questions practice; environment read back matches; guarded containers unchanged: eavrealawkpuj-db-1 eavrealawkpuj-worker-1
+ Container eavrealubrpkv-backend-1 Recreate 
+ Container eavrealubrpkv-backend-1 Recreated 
+ Container eavrealubrpkv-frontend-1 Recreate 
+ Container eavrealubrpkv-frontend-1 Recreated 
+ Container eavrealubrpkv-backend-1 Starting 
+ Container eavrealubrpkv-backend-1 Started 
+ Container eavrealubrpkv-frontend-1 Starting 
+ Container eavrealubrpkv-frontend-1 Started 
+PASS switches on: metering activity topics signals recommendations preferences questions practice; environment read back matches; guarded containers unchanged: eavrealubrpkv-db-1 eavrealubrpkv-worker-1
 ## smoke practice on: 1 passed, 0 failed
 PASS switch practice
 ## smoke history off: 1 passed, 0 failed
-PASS switches on: metering activity topics signals recommendations preferences questions practice history; environment read back matches; guarded containers unchanged: eavrealawkpuj-db-1 eavrealawkpuj-worker-1
+ Container eavrealubrpkv-backend-1 Recreate 
+ Container eavrealubrpkv-backend-1 Recreated 
+ Container eavrealubrpkv-frontend-1 Recreate 
+ Container eavrealubrpkv-frontend-1 Recreated 
+ Container eavrealubrpkv-backend-1 Starting 
+ Container eavrealubrpkv-backend-1 Started 
+ Container eavrealubrpkv-frontend-1 Starting 
+ Container eavrealubrpkv-frontend-1 Started 
+PASS switches on: metering activity topics signals recommendations preferences questions practice history; environment read back matches; guarded containers unchanged: eavrealubrpkv-db-1 eavrealubrpkv-worker-1
 ## smoke history on: 1 passed, 0 failed
 PASS switch history
 ## smoke progress off: 1 passed, 0 failed
-PASS switches on: metering activity topics signals recommendations preferences questions practice history progress; environment read back matches; guarded containers unchanged: eavrealawkpuj-db-1 eavrealawkpuj-worker-1
+ Container eavrealubrpkv-backend-1 Recreate 
+ Container eavrealubrpkv-backend-1 Recreated 
+ Container eavrealubrpkv-frontend-1 Recreate 
+ Container eavrealubrpkv-frontend-1 Recreated 
+ Container eavrealubrpkv-backend-1 Starting 
+ Container eavrealubrpkv-backend-1 Started 
+ Container eavrealubrpkv-frontend-1 Starting 
+ Container eavrealubrpkv-frontend-1 Started 
+PASS switches on: metering activity topics signals recommendations preferences questions practice history progress; environment read back matches; guarded containers unchanged: eavrealubrpkv-db-1 eavrealubrpkv-worker-1
 ## smoke progress on: 1 passed, 0 failed
 PASS switch progress
 ## smoke adaptive off: 1 passed, 0 failed
-PASS switches on: metering activity topics signals recommendations preferences questions practice history progress adaptive; environment read back matches; guarded containers unchanged: eavrealawkpuj-db-1 eavrealawkpuj-worker-1
+ Container eavrealubrpkv-backend-1 Recreate 
+ Container eavrealubrpkv-backend-1 Recreated 
+ Container eavrealubrpkv-frontend-1 Recreate 
+ Container eavrealubrpkv-frontend-1 Recreated 
+ Container eavrealubrpkv-backend-1 Starting 
+ Container eavrealubrpkv-backend-1 Started 
+ Container eavrealubrpkv-frontend-1 Starting 
+ Container eavrealubrpkv-frontend-1 Started 
+PASS switches on: metering activity topics signals recommendations preferences questions practice history progress adaptive; environment read back matches; guarded containers unchanged: eavrealubrpkv-db-1 eavrealubrpkv-worker-1
 ## smoke adaptive on: 1 passed, 0 failed
 PASS switch adaptive
-## smoke dashboard off: 1 passed, 0 failed
-PASS switches on: metering activity topics signals recommendations preferences questions practice history progress adaptive dashboard; environment read back matches; guarded containers unchanged: eavrealawkpuj-db-1 eavrealawkpuj-worker-1
-## smoke dashboard on: 1 passed, 0 failed
+## smoke dashboard off: 3 passed, 0 failed
+ Container eavrealubrpkv-backend-1 Recreate 
+ Container eavrealubrpkv-backend-1 Recreated 
+ Container eavrealubrpkv-frontend-1 Recreate 
+ Container eavrealubrpkv-frontend-1 Recreated 
+ Container eavrealubrpkv-backend-1 Starting 
+ Container eavrealubrpkv-backend-1 Started 
+ Container eavrealubrpkv-frontend-1 Starting 
+ Container eavrealubrpkv-frontend-1 Started 
+NOTE MFA_MASTER_KEY is present in the backend (value not read or printed)
+PASS switches on: metering activity topics signals recommendations preferences questions practice history progress adaptive dashboard; environment read back matches; guarded containers unchanged: eavrealubrpkv-db-1 eavrealubrpkv-worker-1
+## smoke dashboard on: 3 passed, 0 failed
 PASS switch dashboard
 provider calls since the start of the window: 1 of 40
-PASS rolled back: backend and frontend recreated without the override; no switch is on in either; guarded containers unchanged
+PASS dashboard: an anonymous caller gets 401
+PASS dashboard: a teacher gets 403
+NOTE no second-step secret in the fixture: the switch is proved by the environment read-back and the 200 is checked by the owner in the browser
+## smoke dashboard on: 2 passed, 0 failed
+PASS dashboard on, without the second-step secret: guards 401 and 403 hold
+PASS a reason outside the advance authorisation is refused (a database restore is never one)
+ Container eavrealubrpkv-backend-1 Recreate 
+ Container eavrealubrpkv-backend-1 Recreated 
+ Container eavrealubrpkv-frontend-1 Recreate 
+ Container eavrealubrpkv-frontend-1 Recreated 
+ Container eavrealubrpkv-backend-1 Starting 
+ Container eavrealubrpkv-backend-1 Started 
+ Container eavrealubrpkv-frontend-1 Starting 
+ Container eavrealubrpkv-frontend-1 Started 
+DONE features rolled back for 'budget-reached'. The database was not touched; a restore is the owner's decision.
+PASS the critical rollback left its two lines (started, done) in the incident log
+<utc> rollback-started reason=budget-reached
+<utc> rollback-done reason=budget-reached
 PASS off again after the rollback: activity
 PASS off again after the rollback: topics
 PASS off again after the rollback: signals
@@ -135,12 +291,15 @@ PASS off again after the rollback: history
 PASS off again after the rollback: progress
 PASS off again after the rollback: adaptive
 PASS off again after the rollback: dashboard
-guarded containers after:  eavrealawkpuj-db-1=5cf7c8dee57b eavrealawkpuj-worker-1=d096a6cc8121 
+PASS dashboard off again, without the second-step secret: guards 401 and 403 hold
+guarded containers after:  eavrealubrpkv-db-1=71ef01fcac9b eavrealubrpkv-worker-1=f999c5c81b28 
 PASS scripts unchanged during the rehearsal (checksums)
-checks: 30, failed: 0
+checks: 38, failed: 0
 SEQUENCE DONE
 ## 5b. temporary second API with the substitute model (task 13.21), rehearsed on the temporary project only
-2026-12-19 16:12:04,099 INFO app.cli operator command=approve-student count=12 result=ok
+ Container eavrealubrpkv-cli-run-da1be041c908 Creating 
+ Container eavrealubrpkv-cli-run-da1be041c908 Created 
+2026-12-19 21:01:05,050 INFO app.cli operator command=approve-student count=12 result=ok
 Approved 12 student account(s); 0 already in that state
 PASS the loader API is up (no published port, fake model, every switch off)
 PASS loader: no published port
@@ -153,8 +312,24 @@ PASS the loader is removed
 PASS the plan of 22 questions left 44 messages (22 questions and 22 answers)
 PASS the loader wrote no metering row (the dashboard keeps only real usage)
 PASS no loader container is left
-PASS switches on: activity; environment read back matches; guarded containers unchanged: eavrealawkpuj-db-1 eavrealawkpuj-worker-1
+ Container eavrealubrpkv-backend-1 Recreate 
+ Container eavrealubrpkv-backend-1 Recreated 
+ Container eavrealubrpkv-frontend-1 Recreate 
+ Container eavrealubrpkv-frontend-1 Recreated 
+ Container eavrealubrpkv-backend-1 Starting 
+ Container eavrealubrpkv-backend-1 Started 
+ Container eavrealubrpkv-frontend-1 Starting 
+ Container eavrealubrpkv-frontend-1 Started 
+PASS switches on: activity; environment read back matches; guarded containers unchanged: eavrealubrpkv-db-1 eavrealubrpkv-worker-1
 PASS activity figures after a week has ended (disposable database only): active students 12, questions 22; expected 12 and 22
+ Container eavrealubrpkv-backend-1 Recreate 
+ Container eavrealubrpkv-backend-1 Recreated 
+ Container eavrealubrpkv-frontend-1 Recreate 
+ Container eavrealubrpkv-frontend-1 Recreated 
+ Container eavrealubrpkv-backend-1 Starting 
+ Container eavrealubrpkv-backend-1 Started 
+ Container eavrealubrpkv-frontend-1 Starting 
+ Container eavrealubrpkv-frontend-1 Started 
 PASS rolled back: backend and frontend recreated without the override; no switch is on in either; guarded containers unchanged
 ## 6. the same mounts after the sequence
  .../AsistenteIA-upg-wt/backend/app 

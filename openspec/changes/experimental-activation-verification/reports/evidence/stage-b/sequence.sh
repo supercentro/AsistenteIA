@@ -28,6 +28,19 @@ rows0=$(bash "$CALLS_SCRIPT")
 set +e; SMOKE_TOTAL_BUDGET=0 python smoke_b.py check metering on >/dev/null 2>&1; rc=$?; set -e
 rows1=$(bash "$CALLS_SCRIPT")
 [ "$rc" = 3 ] && [ "$rows0" = "$rows1" ] && ok "a reached budget aborts with status 3 and nothing is sent" || ko "budget abort (status $rc, rows $rows0 -> $rows1)"
+# F-3 (D14): the real 429 of the application login limiter. The rehearsal stacks run with a high limit, so the check must FAIL there
+# (mutation check); with the real limit (10/minute, an override applied through rollback.sh) it must pass, and it must fail again if
+# the browser origin may not read Retry-After. RATELIMIT_OVERRIDE is set only by the rehearsal that has CORS and rate limits of its own.
+if [ -n "${RATELIMIT_OVERRIDE:-}" ]; then
+  expect_fail "the real 429 check fails when the limit is not the real one (mutation check)" python smoke_b.py check ratelimit
+  COMPOSE_FILES="$COMPOSE_FILES|$RATELIMIT_OVERRIDE" bash rollback.sh | tail -1
+  python smoke_b.py check ratelimit >"$RUN_DIR/out" 2>&1 || true; cat "$RUN_DIR/out"
+  grep -q "^## smoke ratelimit: .* 0 failed" "$RUN_DIR/out" && ok "the real 429: 401s, then 429 with an integer Retry-After exposed to the browser origin, no provider call, limit lifted" || ko "the real 429 check"
+  expect_fail "the real 429 check fails when the browser origin may not read Retry-After (mutation check)" env SMOKE_CORS_ORIGIN=http://origin-not-allowed.invalid python smoke_b.py check ratelimit
+  bash rollback.sh | tail -1
+fi
+# the dashboard needs the key of the second step: refused unless the owner's file is given or the stack already has it (13.15)
+expect_fail "the dashboard without the owner's key file or an existing key is refused" env -u MFA_ENV_FILE -u MFA_ALREADY_CONFIGURED bash activate-switch.sh dashboard
 # mutation check of the rollback read-back: a leftover override keeps one switch on, so the rollback must fail loudly, then be repaired
 printf 'services:\n  backend:\n    environment:\n      TEACHER_ACTIVITY_ENABLED: "true"\n' > "$RUN_DIR/leftover.override.yml"
 expect_fail "a rollback that leaves a switch on is detected (mutation check)" env COMPOSE_FILES="$COMPOSE_FILES|$RUN_DIR/leftover.override.yml" bash rollback.sh
@@ -42,12 +55,28 @@ for step in metering activity topics signals recommendations preferences questio
   grep -q "^## .* 0 failed" "$RUN_DIR/out" && ok "switch $step" || { cat "$RUN_DIR/out" | tail -3; ko "switch $step"; }
 done
 python smoke_b.py calls
-bash rollback.sh
+# the administrator's second step belongs to the owner: without the secret the smoke asserts only the guards (401, 403)
+python - "$RUN_DIR" <<'PY'
+import json, sys
+d = sys.argv[1]; fx = json.load(open(d + "/fixture.json")); fx["users"]["admin"].pop("totp", None)
+json.dump(fx, open(d + "/fixture-nototp.json", "w"))
+PY
+SMOKE_FIXTURE="$RUN_DIR/fixture-nototp.json" python smoke_b.py check dashboard on >"$RUN_DIR/out" 2>&1 || true; cat "$RUN_DIR/out"
+grep -q "^## smoke dashboard on: .* 0 failed" "$RUN_DIR/out" && grep -q "^NOTE no second-step secret" "$RUN_DIR/out" && ok "dashboard on, without the second-step secret: guards 401 and 403 hold" || ko "dashboard on without the secret"
+# advance-authorised rollback of the features on a critical failure (never a database restore)
+INCIDENT_LOG="$RUN_DIR/incidents.log"
+expect_fail "a reason outside the advance authorisation is refused (a database restore is never one)" env INCIDENT_LOG="$INCIDENT_LOG" bash critical-rollback.sh restore-the-database
+INCIDENT_LOG="$INCIDENT_LOG" bash critical-rollback.sh budget-reached | tail -1
+[ "$(grep -c 'rollback-' "$INCIDENT_LOG")" = 2 ] && grep -q 'rollback-done reason=budget-reached' "$INCIDENT_LOG" && ok "the critical rollback left its two lines (started, done) in the incident log" || ko "incident log"
+sed -E 's/^[0-9TZ:-]+ /<utc> /' "$INCIDENT_LOG"
+rm -f "$INCIDENT_LOG"
 for step in activity topics signals recommendations preferences questions practice history progress adaptive dashboard; do
   for try in 1 2 3 4 5 6 7 8 9 10; do python smoke_b.py check "$step" off >"$RUN_DIR/out" 2>&1 && break; sleep 3; done
   grep -q "^## .* 0 failed" "$RUN_DIR/out" && ok "off again after the rollback: $step" || ko "off again after the rollback: $step"
 done
-rm -f "$RUN_DIR/out"
+SMOKE_FIXTURE="$RUN_DIR/fixture-nototp.json" python smoke_b.py check dashboard off >"$RUN_DIR/out" 2>&1 || true
+grep -q "^## smoke dashboard off: .* 0 failed" "$RUN_DIR/out" && ok "dashboard off again, without the second-step secret: guards 401 and 403 hold" || ko "dashboard off without the secret"
+rm -f "$RUN_DIR/out" "$RUN_DIR/fixture-nototp.json"
 echo "guarded containers after:  $(guard_ids)"
 sha256sum -c "$CHECKSUMS" >/dev/null && ok "scripts unchanged during the rehearsal (checksums)" || ko "checksums changed"
 echo "checks: $n, failed: $bad"; [ "$bad" = 0 ] || exit 1

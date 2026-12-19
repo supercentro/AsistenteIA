@@ -9,6 +9,21 @@ Usage
   smoke_b.py init                 record the start of the window: the counter now (the baseline); the calls used are counted from it
   smoke_b.py check <switch> <on|off>   one check of one switch: <on> expects the route to answer, <off> expects 404
   smoke_b.py calls                print the provider calls used so far against the budget
+  smoke_b.py check ratelimit      the real login rate limit (gate F-3, TD-115 item 4): see below
+
+Gate F-3 (design D14). `check metering on` also asserts the main flow of the product with the real provider: the synthetic
+student's answer is not the controlled "no material" one, has text and carries at least one source (the teacher's upload and
+the enrolment are made by the loader before the window). `check ratelimit` is the real 429 of the APPLICATION login limiter
+(LOGIN_RATE_LIMIT, 10/minute by default), not a provider 429: it sends wrong-password logins for ONE synthetic address that
+does not exist until the first 429, asserts the earlier answers were 401, that Retry-After is an integer of 1..120 seconds
+and that a response to a browser origin allows that origin and exposes it (Access-Control-Allow-Origin and -Expose-Headers; the expose header alone is sent even to a refused origin), asserts that no provider call was counted,
+and waits for the limit to lift. It locks every login from this address for about a minute. It takes no switch and no budget.
+SMOKE_CORS_ORIGIN is the browser origin to present (default: SMOKE_WEB).
+
+Switch 12 without the second step: the owner enrols the administrator and keeps the secret (the agent never sees it), so the
+fixture has no "totp". `check dashboard` then asserts, in BOTH states, that an anonymous caller gets 401 and a teacher 403
+(the guards come before the switch); the switch itself is proved by the environment read-back of activate-switch.sh and the
+200 of the page is checked by the owner in the browser. With a "totp" (disposable stacks) the 200/404 check is made too.
 
 Switches: metering activity topics signals recommendations preferences questions practice history progress adaptive dashboard
 
@@ -53,6 +68,7 @@ ALLOWED_DOMAINS = ("@eav.example.com", "@seed.example.com")
 LOCAL_HOSTS = ("127.0.0.1", "localhost")
 SWITCHES = "metering activity topics signals recommendations preferences questions practice history progress adaptive dashboard".split()
 EXIT_FAIL, EXIT_BUDGET = 1, 3
+MAX_LOGIN_PROBES = 25  # the default limit is 10 a minute; more than this means the limit is not the real one
 TOTAL_BUDGET = int(os.environ.get("SMOKE_TOTAL_BUDGET", "40"))
 STEP_BUDGET = int(os.environ.get("SMOKE_STEP_BUDGET", "10"))
 API = os.environ.get("SMOKE_API", "http://127.0.0.1:8000/api/v1").rstrip("/")
@@ -107,6 +123,49 @@ def request(method: str, path: str, token: str | None = None, body: dict | None 
         return status, (json.loads(text) if text else None)
     except ValueError:
         return status, text.decode("utf-8", "replace")
+
+
+def raw_post(path: str, body: dict, origin: str | None = None) -> tuple[int, dict[str, str]]:
+    """POST without following anything: the status and the response headers (lower-cased names)."""
+    headers = {"Content-Type": "application/json"}
+    if origin:
+        headers["Origin"] = origin
+    req = urllib.request.Request(API + path, data=json.dumps(body).encode(), method="POST", headers=headers)
+    try:
+        with urllib.request.urlopen(req, timeout=30) as response:
+            return response.status, {k.lower(): v for k, v in response.headers.items()}
+    except urllib.error.HTTPError as error:
+        error.read()
+        return error.code, {k.lower(): v for k, v in error.headers.items()}
+
+
+def check_ratelimit(report: "Report", state: dict) -> None:
+    """The real 429 of the application login limiter (gate F-3). One synthetic address, no account behind it."""
+    origin = os.environ.get("SMOKE_CORS_ORIGIN") or WEB
+    probe = "ratelimit-probe" + ALLOWED_DOMAINS[1]
+    before = calls_since(state)
+    earlier: list[int] = []
+    limited: dict[str, str] | None = None
+    for _ in range(MAX_LOGIN_PROBES):
+        status, headers = raw_post("/auth/login", {"email": probe, "password": "wrong-password-value"}, origin)
+        if status == 429:
+            limited = headers
+            break
+        earlier.append(status)
+    report.check("ratelimit: a 429 arrives within the probes", limited is not None, f"statuses {sorted(set(earlier))}")
+    report.check("ratelimit: the answers before the 429 are 401, never a 5xx", set(earlier) <= {401}, f"statuses {sorted(set(earlier))}")
+    wait = 0
+    if limited is not None:
+        raw = limited.get("retry-after", "")
+        wait = int(raw) if re.fullmatch(r"\d{1,3}", raw) else 0
+        report.check("ratelimit: Retry-After is an integer of 1..120 seconds", 1 <= wait <= 120, f"value '{raw}'")
+        exposed = [part.strip().lower() for part in limited.get("access-control-expose-headers", "").split(",")]
+        allowed = limited.get("access-control-allow-origin", "") in (origin, "*")
+        report.check("ratelimit: the browser origin may read Retry-After (allowed origin and Access-Control-Expose-Headers)", allowed and "retry-after" in exposed, f"origin {origin}, allowed {allowed}")
+    report.check("ratelimit: no provider call was counted", calls_since(state) == before, f"counted {calls_since(state) - before}")
+    time.sleep(wait + 2)
+    status, _ = raw_post("/auth/login", {"email": probe, "password": "wrong-password-value"}, origin)
+    report.check("ratelimit: after the wait the limit is lifted (401, not 429)", status == 401, f"status {status}")
 
 
 def totp(secret_b32: str) -> str:
@@ -203,8 +262,14 @@ def main(argv: list[str]) -> int:
         used = calls_since(state)
         print(f"provider calls since the start of the window: {used} of {TOTAL_BUDGET}")
         return 0 if used < TOTAL_BUDGET else EXIT_BUDGET
+    if cmd == "check" and argv[1:] == ["ratelimit"]:
+        report = Report()
+        guard_budget(state)
+        check_ratelimit(report, state)
+        print(f"## smoke ratelimit: {report.total - report.failed} passed, {report.failed} failed")
+        return EXIT_FAIL if report.failed else 0
     if cmd != "check" or len(argv) != 3 or argv[1] not in SWITCHES or argv[2] not in ("on", "off"):
-        die("usage: check <switch> <on|off>")
+        die("usage: check <switch> <on|off>  |  check ratelimit")
     name, want_on = argv[1], argv[2] == "on"
     report = Report()
     start = guard_budget(state)
@@ -215,6 +280,13 @@ def main(argv: list[str]) -> int:
         before = start
         status, body = request("POST", "/chat", token, {"subject_id": fx["subject_id"], "message": fx["chat_question"]})
         report.check("metering: the chat answers", status == 200, f"status {status}")
+        if want_on:
+            answer = body if isinstance(body, dict) else {}
+            report.check(
+                "main flow (F-3): an answer with text and at least one source, not the no-material reply",
+                bool(str(answer.get("answer", "")).strip()) and answer.get("no_material") is False and len(answer.get("sources") or []) >= 1,
+                f"no_material {answer.get('no_material')}, sources {len(answer.get('sources') or [])}",
+            )
         time.sleep(1)
         delta = calls_since(state) - before
         expected = 1 if want_on else 0
@@ -232,7 +304,18 @@ def main(argv: list[str]) -> int:
     else:
         tokens = {"teacher": login(fx["users"]["teacher"]), "student": login(fx["users"]["student"])}
         if name == "dashboard":
-            tokens["admin"] = login(fx["users"]["admin"])
+            admin = fx["users"].get("admin")
+            if admin and admin.get("totp"):
+                tokens["admin"] = login(admin)
+            # the guards come before the switch: these two hold in both states, and need no administrator session
+            status, _ = request("GET", "/admin/llm-usage")
+            report.check("dashboard: an anonymous caller gets 401", status == 401, f"status {status}")
+            status, _ = request("GET", "/admin/llm-usage", tokens["teacher"])
+            report.check("dashboard: a teacher gets 403", status == 403, f"status {status}")
+            if "admin" not in tokens:
+                print("NOTE no second-step secret in the fixture: the switch is proved by the environment read-back and the 200 is checked by the owner in the browser")
+                print(f"## smoke {name} {argv[2]}: {report.total - report.failed} passed, {report.failed} failed")
+                return EXIT_FAIL if report.failed else 0
         token, path = route_for(name, fx, tokens)
         status, _ = request("GET", path, token)
         report.check(f"{name} {'on' if want_on else 'off'}: route answers {200 if want_on else 404}", status == (200 if want_on else 404), f"status {status}")
