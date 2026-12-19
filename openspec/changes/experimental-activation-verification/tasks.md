@@ -86,7 +86,7 @@
 - [x] 12.1 Findings: classify every defect (Blocker, Major, Minor, Question) and trace it to its capability and scenario; none is fixed here: each goes to `/opsx:update` or a new change; residual risks to `docs/technical-debt.md` and lessons to `docs/lessons-learned.md` with evidence.
 - [x] 12.2 Independent adversarial review (`adversarial-review` skill, a separate subagent or clean-context session, not the implementing session), because the change handles personal data and authorisation. Verify: the report records findings, fixes and the verdict; no open blocker or major.
 - [x] 12.3 Final verification of the MUST gates of `docs/base-standards.md` section 9 for what the change touches (secrets, lint, no real service, documentation), re-run after the last edit; `openspec validate experimental-activation-verification --strict` and `openspec validate --all --strict`. Verify: outputs in the final report.
-- [ ] 12.4 Commit and Pull Request of stage A (the reports, the specs under `frontend/e2e/`, the documentation); merge only with the owner's authorisation. The change is **not archived** until section 13 is either done or explicitly cancelled by the owner.
+- [x] 12.4 Commit and Pull Request of stage A (the reports, the specs under `frontend/e2e/`, the documentation); merge only with the owner's authorisation. The change is **not archived** until section 13 is either done or explicitly cancelled by the owner.
 
 ## 13. Stage B: activation on the owner's stack at port 5173 (NOT AUTHORISED; each task needs its own authorisation)
 
