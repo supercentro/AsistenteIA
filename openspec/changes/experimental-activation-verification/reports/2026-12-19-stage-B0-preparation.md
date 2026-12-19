@@ -37,7 +37,7 @@ Conditions before the window (all on the owner):
 2. Task 1.3: confirm the spending cap or budget alert in the Google account (D12, safeguard 1); without it there is no first Gemini call.
 3. Task 1.6: where the MFA secret is kept and who enrols it (only needed for 13.15; switch 12 waits otherwise).
 4. Task 1.5: a separate authorisation for each task of section 13, with its quotation.
-5. The owner's authorisation to dump the persistent database, and the verified **restore in a disposable environment** (a temporary database restored from the dump, fingerprints compared) before stage B (owner's requirement of 2026-12-19, task 13.2; closes F-B0-7).
+5. *(Done 2026-12-19 after the owner's authorisation: the backup and the restore proof passed, see `evidence/stage-b/backup-restore-proof-2026-12-19.txt`; F-B0-7 is closed for the procedure. A fresh backup is still taken in the window right before the first write.)*
 6. On the day: `preflight-window.sh` with the cut-off at 0 hard failures, CI green on `main`, and the verified backup (13.2) before the first write.
 
 Per switch, the existing rules stand: its smoke passes, the guarded containers, the purge task and the revision are unchanged, every later switch is still off, and Gemini calls stay within 40 in total and 10 per step. **Always NO-GO:** real students (R-D10, TD-114, TD-071, TD-072 open).
