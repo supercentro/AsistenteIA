@@ -1,6 +1,6 @@
 # Stage B plan: activation on the owner's stack at port 5173
 
-Status: **plan only, 2026-12-19. Nothing here is authorised for execution.** Stage A is merged (PR #141, `d736822`; post-merge CI and CodeQL passed). Source decisions: design D1 to D14, tasks 1.3 to 1.7 and 13.1 to 13.23.
+Status: **plan, updated 2026-12-19 after the owner's answers. B0 is done (`2026-12-19-stage-B0-preparation.md`); the window (13.1 to 13.17) and the gates (13.23) are NOT authorised.** PR #142 was merged as `a2b4aa9` (CI and CodeQL green). Stage A is merged (PR #141, `d736822`; post-merge CI and CodeQL passed). Source decisions: design D1 to D14, tasks 1.3 to 1.7 and 13.1 to 13.23.
 
 ## 1. Decisions already taken (owner, 2026-12-19)
 
@@ -11,9 +11,15 @@ Status: **plan only, 2026-12-19. Nothing here is authorised for execution.** Sta
 | Switches | Global, on the local experimental stack at 5173 (accepted: the owner's teacher and student accounts see the new views of their own subjects, D6) |
 | Dates | Real dates, no shift on the persistent database (D11) |
 | F-3 | Mandatory gate of stage B (TD-115 item 4, D14) |
-| Not authorised | Execution of stage B, switching anything on, writing to the persistent database, changing the installed workflow |
+| Gemini call budget | At most 40 calls in total and 10 per step (answered 2026-12-19; the cap in the Google account is still to be confirmed) |
+| Policy `2026-12-v3` | Approved exclusively for tests with synthetic data; legal obligations and R-D10 stay pending |
+| Administrator | Synthetic `admin@seed.example.com`, MFA under the owner's control (custody of the secret and who enrols it still open) |
+| Window | Option 2 (date and hours still to be fixed) |
+| Not authorised | Execution of stage B, switching anything on, writing to the persistent database, calling Gemini, changing the installed workflow |
 
-## 2. Decisions still pending (presented separately)
+## 2. The four decisions presented separately (answered on 2026-12-19; what is still open is marked)
+
+The owner's answers and what remains open are in `2026-12-19-stage-B-owner-approvals.md`. The tables below are the original presentation.
 
 ### 2.1 Gemini limits and quota (task 1.3, D12)
 
@@ -97,7 +103,7 @@ Switch order is metering, activity, topics, signals, teacher suggestions, prefer
 
 ## 5. GO / NO-GO
 
-**GO to start the window:** decisions 2.1 and 2.4 answered (and 2.3 for switch 12, 2.2 for switches 8 to 10); B0 done with the rehearsal against the real compose files at 0 failures; backup verified; preflight clean; CI green on `main` (done: `d736822`).
+**GO to start the window:** decisions 2.1 and 2.4 answered (and 2.3 for switch 12, 2.2 for switches 8 to 10); B0 done with the rehearsal against the real compose files at 0 failures; backup verified; preflight clean; CI green on `main`. **Status 2026-12-19:** B0 done with 0 failures; CI green on `a2b4aa9`; open: the Google-account cap, the date and hours of the window, the MFA custody; the verdict and its conditions are in `2026-12-19-stage-B0-preparation.md` section 3 (conditional GO; NO-GO to start today).
 
 **GO per switch:** its smoke passes; the db and worker containers, the purge task and the revision are unchanged; every later switch is still off; Gemini calls within the budget.
 
@@ -110,6 +116,6 @@ Switch order is metering, activity, topics, signals, teacher suggestions, prefer
 - Figures are empty until a week ends (D11, F-1).
 - The substitute model proves plumbing, not the quality of Gemini answers or questions (TD-104).
 - Global switches include the owner's own accounts (D6).
-- `smoke.py` of stage A does not run on the owner's stack: 13.18 replaces it.
-- The second API shares the persistent database: 13.21 needs its own rehearsal and authorisation.
+- `smoke.py` of stage A does not run on the owner's stack: `smoke_b.py` of 13.18 replaces it (done in B0).
+- The second API shares the persistent database: rehearsed in B0 on a temporary project (it refuses the owner's project without `--window` and the owner's separate authorisation); that authorisation is still required before it touches the persistent database.
 - Persistent synthetic rows remain after stage B until the owner asks for their removal.

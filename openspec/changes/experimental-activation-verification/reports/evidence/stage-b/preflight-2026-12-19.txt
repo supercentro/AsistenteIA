@@ -1,0 +1,54 @@
+## time
+local: 2026-12-19 13:12:51 -0300
+utc:   2026-12-19 16:12:51
+FAIL the window must not start before 2026-12-21T00:00:00
+## owner's stack (state.sh, read only)
+/asistenteia-db-1 2e1b07416f34101a37ed6ba9330211f28a7cc16aa5edb99163e3147cf03c8387 2026-12-11T22:53:17.891690106Z running
+/asistenteia-backend-1 84f5edf5702dc9dcab62255d05c9bb32773ee064cb2dd4e2a1f98b75f8f41229 2026-12-18T21:34:08.170836226Z running
+/asistenteia-worker-1 889e3c341062aa9c089d70fa40ab195358ce9ff169e8d55fd507015ebc76c30b 2026-12-18T21:34:08.324318888Z running
+/asistenteia-frontend-1 ad53be80df04aa3699be0bcd01e0988dd6ea647a1dae1be5ab906f40d86d4613 2026-12-18T21:34:08.479985131Z running
+/asistenteia-postgres 682f7d81734aba3078e07226d9d90923dde6359842f763093e39c69042e81c4c 2026-12-11T22:39:29.857273851Z running
+## revision
+0019
+PASS asistenteia-db-1 is running
+PASS asistenteia-backend-1 is running
+PASS asistenteia-worker-1 is running
+PASS asistenteia-frontend-1 is running
+PASS revision is 0019
+PASS no switch is on in backend, worker or frontend
+PASS llm_usage_events has 0 rows (nothing metered yet)
+student_metrics_eligibility|0
+## accounts by role and domain (no addresses)
+teacher|example.com|9
+teacher|gmail.com|1
+teacher|seed.example.com|1
+student|example.com|16
+student|hotmail.com|1
+student|seed.example.com|6
+PASS seed.example.com holds the baseline (1 teacher, 6 students: the demo data of 2026-11-28)
+## audit purge
+last success: 2026-12-13; up to date
+task: Ready last=12/19/2026 10:00:01 result=0 next=12/20/2026 10:00:00
+PASS the purge task is Ready and its last result is 0
+## repository
+main folder status (untracked personal files expected, nothing else):
+  ?? AsistenteIA-Presentacion-Tecnica.md
+  ?? AsistenteIA_Flujo_SDD_OpenSpec_SpecBoot.docx
+  ?? AsistenteIA_Flujo_SDD_OpenSpec_SpecBoot.md
+  ?? Guia_Reutilizable_SDD_OpenSpec_SpecBoot_Prompts.docx
+  ?? Guia_Reutilizable_SDD_OpenSpec_SpecBoot_Prompts.md
+  ?? Guia_SDD_OpenSpec_SpecBoot_Revisada.md
+  ?? Guia_SDD_OpenSpec_SpecBoot_Validada.md
+  ?? flujo.md
+PASS the main folder holds no tracked change
+worktrees:
+  AsistenteIA          d736822 [main]
+  stage-b0-preparation]
+  rag-multisource-evaluation] locked
+  rag-retrieval-quality] locked
+  AsistenteIA-upg-wt   257b738 (detached HEAD)
+## containers of the harness and of rehearsals (none should be left)
+PASS no rehearsal container is left
+## difference with the reference state
+PASS identical to the reference state (stage A, after)
+## result: 1 hard failure(s)

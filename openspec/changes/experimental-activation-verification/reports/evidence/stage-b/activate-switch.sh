@@ -4,10 +4,13 @@
 # OUTSIDE the repository and recreating ONLY backend and frontend:
 #   docker compose -p $PROJECT -f <base> [-f <more>] -f $OVERRIDE up -d --no-deps --no-build backend frontend
 # With no switch it writes an override that sets everything false; rollback.sh runs the same command WITHOUT the override.
-# Environment: PROJECT, COMPOSE_FILES (space separated, each -f), OVERRIDE (file to write), HEALTH_URL,
-#              GUARD_CONTAINERS (space separated names whose container id must not change, e.g. the database and the worker).
+# Environment: PROJECT, COMPOSE_FILES (separated by |, each one a -f), OVERRIDE (file to write), HEALTH_URL,
+#              GUARD_CONTAINERS (REQUIRED, space separated names whose container id must not change: the database and the worker).
+# Hardened for task 13.19: GUARD_CONTAINERS is required and each guarded container must exist; the override file must be
+# outside any git work tree; after the recreation the environment of backend and frontend is read back and compared
+# with the requested set (no switch on that was not asked for, none missing).
 set -euo pipefail
-: "${PROJECT:?}" "${COMPOSE_FILES:?}" "${OVERRIDE:?}" "${HEALTH_URL:?}"
+: "${PROJECT:?}" "${COMPOSE_FILES:?}" "${OVERRIDE:?}" "${HEALTH_URL:?}" "${GUARD_CONTAINERS:?GUARD_CONTAINERS is required (database and worker names)}"
 ORDER="metering activity topics signals recommendations preferences questions practice history progress adaptive dashboard"
 pair() { case "$1" in
   activity) echo "TEACHER_ACTIVITY_ENABLED|VITE_TEACHER_ACTIVITY_ENABLED";; topics) echo "TEACHER_TOPICS_ENABLED|VITE_TEACHER_TOPICS_ENABLED";;
@@ -17,8 +20,11 @@ pair() { case "$1" in
   progress) echo "LEARNING_PROGRESS_ENABLED|VITE_LEARNING_PROGRESS_ENABLED";; adaptive) echo "ADAPTIVE_RECOMMENDATIONS_ENABLED|VITE_ADAPTIVE_RECOMMENDATIONS_ENABLED";;
   metering) echo "LLM_USAGE_METERING_ENABLED|";; dashboard) echo "LLM_USAGE_DASHBOARD_ENABLED|VITE_LLM_USAGE_DASHBOARD_ENABLED";; *) return 1;; esac; }
 for s in "$@"; do pair "$s" >/dev/null || { echo "FAIL unknown switch $s"; exit 1; }; done
-FILES=(); for f in $COMPOSE_FILES; do FILES+=(-f "$f"); done
-before=""; for c in ${GUARD_CONTAINERS:-}; do before+="$c=$(docker inspect -f '{{.Id}}' "$c") "; done
+# COMPOSE_FILES is separated by "|" (the owner's folder path contains a space). PROJECT_DIR is optional (--project-directory).
+IFS='|' read -ra CF <<< "$COMPOSE_FILES"; FILES=(); for f in "${CF[@]}"; do FILES+=(-f "$f"); done
+[ -z "${PROJECT_DIR:-}" ] || FILES=(--project-directory "$PROJECT_DIR" "${FILES[@]}")
+if git -C "$(dirname "$OVERRIDE")" rev-parse --is-inside-work-tree >/dev/null 2>&1; then echo "FAIL the override file must be outside any git work tree"; exit 1; fi
+before=""; for c in $GUARD_CONTAINERS; do id=$(docker inspect -f '{{.Id}}' "$c" 2>/dev/null) || { echo "FAIL guarded container $c does not exist"; exit 1; }; before+="$c=$id "; done
 { echo "services:"; echo "  backend:"; echo "    environment:"
   for n in $ORDER; do p=$(pair "$n"); b=${p%%|*}; [ -n "$b" ] || continue; v=false; for s in "$@"; do [ "$s" = "$n" ] && v=true; done; echo "      $b: \"$v\""
   done
@@ -28,6 +34,13 @@ before=""; for c in ${GUARD_CONTAINERS:-}; do before+="$c=$(docker inspect -f '{
 docker compose -p "$PROJECT" "${FILES[@]}" -f "$OVERRIDE" up -d --no-deps --no-build backend frontend >/dev/null
 for i in $(seq 1 90); do [ "$(curl -s -o /dev/null -w '%{http_code}' "$HEALTH_URL")" = 200 ] && break; sleep 1; done
 [ "$(curl -s -o /dev/null -w '%{http_code}' "$HEALTH_URL")" = 200 ] || { echo "FAIL api not healthy"; exit 1; }
-after=""; for c in ${GUARD_CONTAINERS:-}; do after+="$c=$(docker inspect -f '{{.Id}}' "$c") "; done
+after=""; for c in $GUARD_CONTAINERS; do after+="$c=$(docker inspect -f '{{.Id}}' "$c") "; done
 [ "$before" = "$after" ] || { echo "FAIL a guarded container changed"; exit 1; }
-echo "PASS switches on: ${*:-none}; guarded containers unchanged: ${GUARD_CONTAINERS:-none}"
+# read back what the two recreated containers really received
+envof() { docker inspect -f '{{range .Config.Env}}{{println .}}{{end}}' "$(docker compose -p "$PROJECT" "${FILES[@]}" ps -q "$1")"; }
+BE=$(envof backend); FE=$(envof frontend)
+for n in $ORDER; do p=$(pair "$n"); b=${p%%|*}; f=${p##*|}; want=false; for s in "$@"; do [ "$s" = "$n" ] && want=true; done
+  if [ -n "$b" ]; then got=$(printf '%s\n' "$BE" | sed -n "s/^$b=//p"); [ "$got" = "$want" ] || { echo "FAIL backend $b is '${got:-unset}', expected $want"; exit 1; }; fi
+  if [ -n "$f" ]; then got=$(printf '%s\n' "$FE" | sed -n "s/^$f=//p"); [ "$got" = "$want" ] || { echo "FAIL frontend $f is '${got:-unset}', expected $want"; exit 1; }; fi
+done
+echo "PASS switches on: ${*:-none}; environment read back matches; guarded containers unchanged: $GUARD_CONTAINERS"

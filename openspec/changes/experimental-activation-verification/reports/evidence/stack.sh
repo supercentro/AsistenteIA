@@ -164,7 +164,7 @@ status) ID=$(cur); echo "run: ${ID:-none}"; docker ps -a --filter "label=reh.run
 down)
   ID=$(cur); [ -n "$ID" ] || die "no current run"; safe_run_dir "$BASE/$ID" || die "unsafe run dir"
   remove_labelled "$ID"
-  ( cd -P -- "$BASE/$ID" && safe_run_dir "$PWD" && rm -f -- ./secrets.env ./admin.env ./migrate.env ./cli.env ./api.base.env ./api.env ./web.env ./worker.env ./world.json && cd .. && rmdir -- "$ID" ) || die "run dir not removed"
+  ( cd -P -- "$BASE/$ID" && safe_run_dir "$PWD" && rm -f -- ./secrets.env ./admin.env ./migrate.env ./cli.env ./api.base.env ./api.env ./web.env ./web.base.env ./compose.experimental.override.yml ./worker.env ./world.json ./fixture.json ./.smoke-state.json && cd .. && rmdir -- "$ID" ) || die "run dir not removed"
   rm -f -- "$LOCAL/eav/current"
   echo "PASS removed run $ID: containers, network and its files"
   ;;

@@ -1,0 +1,50 @@
+## containers (name id started status)
+/asistenteia-db-1 2e1b07416f34101a37ed6ba9330211f28a7cc16aa5edb99163e3147cf03c8387 2026-12-11T22:53:17.891690106Z running
+/asistenteia-backend-1 84f5edf5702dc9dcab62255d05c9bb32773ee064cb2dd4e2a1f98b75f8f41229 2026-12-18T21:34:08.170836226Z running
+/asistenteia-worker-1 889e3c341062aa9c089d70fa40ab195358ce9ff169e8d55fd507015ebc76c30b 2026-12-18T21:34:08.324318888Z running
+/asistenteia-frontend-1 ad53be80df04aa3699be0bcd01e0988dd6ea647a1dae1be5ab906f40d86d4613 2026-12-18T21:34:08.479985131Z running
+/asistenteia-postgres 682f7d81734aba3078e07226d9d90923dde6359842f763093e39c69042e81c4c 2026-12-11T22:39:29.857273851Z running
+## ports
+asistenteia-backend-1 127.0.0.1:8000->8000/tcp
+asistenteia-frontend-1 127.0.0.1:5173->5173/tcp
+asistenteia-worker-1 
+asistenteia-db-1 127.0.0.1:5442->5432/tcp
+asistenteia-postgres 0.0.0.0:5434->5432/tcp, [::]:5434->5432/tcp
+## revision
+0019
+## fingerprints (table|rows|digest)
+conversations|122|cc1c1a7cf95b4922215a1d4b45b11270
+document_chunks|87|286ba780077074a85a64ccf362133099
+document_topic_sets|3|c0e497e48be995af6f08eb218070700a
+document_topics|10|feabe4f14eae5114cc63f098cbddc99e
+documents|19|2c7a8d1f58d719adbd0d32d541f14c65
+enrollments|20|0d466c5a443de3e8da35277b5804dcd0
+ingestion_jobs|19|329aef02084544103edd8b9509a50cc2
+llm_usage_events|0|d41d8cd98f00b204e9800998ecf8427e
+message_sources|157|a580634224033c33cb3836ef6ed288e3
+messages|270|b1f1eee39fc57b1d835a93879dc373a5
+practice_attempt_answers|0|d41d8cd98f00b204e9800998ecf8427e
+practice_attempts|0|d41d8cd98f00b204e9800998ecf8427e
+practice_question_sources|0|d41d8cd98f00b204e9800998ecf8427e
+practice_questions|0|d41d8cd98f00b204e9800998ecf8427e
+student_metrics_eligibility|0|d41d8cd98f00b204e9800998ecf8427e
+student_subject_preferences|0|d41d8cd98f00b204e9800998ecf8427e
+subjects|11|3e045254bc6df369ca8a7ad46e96c567
+users|34|2a464ae0ea63a1bd514ec948912457d1
+## switches in the three application containers (names and values only)
+asistenteia-backend-1: no *_ENABLED variable and no LLM_BACKEND set (defaults: every switch off, gemini)
+asistenteia-worker-1: no *_ENABLED variable and no LLM_BACKEND set (defaults: every switch off, gemini)
+asistenteia-frontend-1: no *_ENABLED variable and no LLM_BACKEND set (defaults: every switch off, gemini)
+d7c3db35f664e79fed7e*C:/Users/anico/AppData/Local/AsistenteIA/audit-purge/config.json
+f442c2de18ee196a8d1d*C:/Users/anico/AppData/Local/AsistenteIA/audit-purge/audit_purge_runner.py
+## accounts by role and domain (no addresses)
+teacher|example.com|9
+teacher|gmail.com|1
+teacher|seed.example.com|1
+student|example.com|16
+student|hotmail.com|1
+student|seed.example.com|6
+last success: 2026-12-13; up to date
+task: Ready last=12/19/2026 10:00:01 result=0 next=12/20/2026 10:00:00
+d7c3db35f664e79fed7e*C:/Users/anico/AppData/Local/AsistenteIA/audit-purge/config.json
+f442c2de18ee196a8d1d*C:/Users/anico/AppData/Local/AsistenteIA/audit-purge/audit_purge_runner.py
