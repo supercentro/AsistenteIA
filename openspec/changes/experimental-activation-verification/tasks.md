@@ -2,6 +2,8 @@
 
 > Planned on 2026-12-18; **the owner approved the planning the same day** (12 synthetic students, substitute models in stage A, the new Playwright specs, Gemini kept on the operative stack, personal accounts preserved). **Nothing below is authorised for execution yet.** Section 1 holds the owner's decisions. Sections 2 to 12 are stage A (disposable stack, substitute providers, synthetic data) and need the owner's authorisation to start. Section 13 is stage B (the owner's stack at port 5173): **each task of it needs its own explicit authorisation** and none is executed together with another unless the owner says so. No task changes application code, a migration, a standard, a skill, a hook or `openspec/config.yaml`.
 
+> **Stage B planning, 2026-12-19 (owner):** B2 option A (the activity of the 12 synthetic students is produced with the substitute model through a temporary second API, no Gemini call), Gemini for the real functional tests only, global switches on the local experimental stack, and **real dates** (no date shift on the persistent database). The plan is in `reports/stage-B-plan.md`. Still pending and **not decided**: Gemini limits (1.3), policy wording (1.4), administrator (1.6) and execution window (1.7). Nothing of section 13 is authorised.
+
 ## 0. Branch (MANDATORY - FIRST STEP)
 
 - [x] 0.1 Step 0: branch `feature/experimental-activation-verification` from `main` (the planning branch was created from `2595a55` in worktree `AsistenteIA-eav-wt`; the apply session verifies it is up to date with `origin/main` and rebases before starting). Verify: `git branch --show-current` and `git status --porcelain` clean.
@@ -14,6 +16,8 @@
 - [ ] 1.3 The owner decides the Gemini safeguards that this change cannot set (D5): a quota in their own Google account, and the number of questions they accept. Verify: recorded in `step-1-decisions.md`.
 - [ ] 1.4 The owner approves the exact wording of the privacy policy `2026-12-v3` (D10), or says that the three dependent functionalities stay off. Verify: recorded; without it, tasks 13.12 to 13.14 are not executed.
 - [ ] 1.5 For each task of section 13 the owner gives a separate authorisation when it is reached (the report quotes it). Verify: no task of section 13 is ticked without its quotation.
+- [ ] 1.6 The owner decides the administrator account: the (synthetic) address, where the one-time MFA secret and the credentials file are kept (outside the repository), and who enrols the MFA (D13). Verify: recorded in `step-1-decisions.md`; without it 13.15 is not executed and switch 12 stays off.
+- [ ] 1.7 The owner decides the execution window: date and hours, that they are present, and the cut-off before which the approvals and the questions must be done to count in the week that ends on Sunday 2026-12-20 (D11). Verify: recorded in `step-1-decisions.md`.
 
 ## 2. Tests first: the checks of the verification (written before the stack exists)
 
@@ -90,13 +94,15 @@
 
 ## 13. Stage B: activation on the owner's stack at port 5173 (NOT AUTHORISED; each task needs its own authorisation)
 
+> Order: first the preparation 13.18 to 13.22 (B0: scripts and rehearsals, **no write to the persistent database**), then 13.1 to 13.17 in numeric order, then 13.23 (the stage B gates inherited from stage A). Real dates (D11): the aggregates show only ended weeks and only activity after the approval. Generated activity uses the substitute model (D5, option A); Gemini is used only for the real functional tests (13.6, 13.11, 13.23), under the call budget of D12.
+
 - [ ] 13.1 Preflight, read-only: containers, revision `0019`, switches off, images, the override files in place, no `-wt` reference other than the deployment worktree, the main folder clean. Verify: output saved.
 - [ ] 13.2 Verified backup (dump, roles, per-table fingerprints, SHA-256) in the two folders of the owner. Verify: checksums match; `pg_restore --list` reads it.
-- [ ] 13.3 Create the synthetic teachers and students on the persistent database through the public API and the operator commands, only the addresses of the authorised list; credentials in a file outside the repository. Verify: counts by role and domain; no address outside the list.
+- [ ] 13.3 Create the 2 synthetic teachers and the 12 synthetic students (`student01..12@seed.example.com`) on the persistent database through the public API and the operator commands, only the addresses of the authorised list; credentials in a file outside the repository. Verify: counts by role and domain; no address outside the list.
 - [ ] 13.4 Synthetic subjects and material, enrolments and consent of the current version. Verify: the list of subjects and accounts of the report (D6).
-- [ ] 13.5 Approve the authorised synthetic students with `approve-student` (the image of `validate-cli-0019.sh`), in the groups the owner lists. Verify: one audit row per change and no e-mail in any output.
-- [ ] 13.6 Metering on, limits configured, Gemini quota confirmed by the owner (1.3). Smoke check: one synthetic question with Gemini answers with a citation and leaves one metering row.
-- [ ] 13.7 Switch 1 (activity) through the override file with `--no-deps --no-build backend frontend`; smoke check; the database container and the scheduled purge unchanged.
+- [ ] 13.5 Approve the authorised synthetic students with `approve-student` (the image of `validate-cli-0019.sh`), in the groups of 4, 5 and 12 (D3, D7), never the owner's own accounts unless named. Verify: one audit row per change and no e-mail in any output.
+- [ ] 13.6 Metering on, limits configured, the Gemini limits and quota decided by the owner (1.3, D12). Smoke check: one synthetic question with Gemini answers with a citation and leaves one metering row.
+- [ ] 13.7 Generate the activity of the synthetic students with the temporary second API and the substitute model (13.21), then switch 1 (activity) through the override file with `--no-deps --no-build backend frontend`; smoke check; the database container and the scheduled purge unchanged.
 - [ ] 13.8 Switch 2 (topics); smoke check.
 - [ ] 13.9 Switch 3 (signals) and the browser-only suggestions; smoke check.
 - [ ] 13.10 Switch 5 (preferences); smoke check.
@@ -107,3 +113,9 @@
 - [ ] 13.15 Administrator (`create-admin` with its MFA, own authorisation) and switch 12 (dashboard); smoke check.
 - [ ] 13.16 State report and handover to the owner: the twelve switches on, the accounts and subjects, the credentials file location (not its content), the single rollback command, the removal procedure of the synthetic rows, and the residual risks (TD-104, TD-110, TD-111, TD-114, R-D10).
 - [ ] 13.17 Rollback, only when the owner asks: recreate the two containers without the override; verify every switch off, same revision and fingerprints.
+- [ ] 13.18 B0-a. Write the stage B smoke script (public API and operator commands only, synthetic accounts only, no dependency on the disposable harness): one check per switch (404 before, expected status after), a counter of Gemini calls read from the metering rows that aborts at the budget of D12, and a refusal of any address outside the list. Verify: it passes against the disposable stack of a rehearsal and its checksums are recorded.
+- [ ] 13.19 B0-b. Harden `activate-switch.sh` and `rollback.sh` (stage A report, second review, m-3): `GUARD_CONTAINERS` is required, the rollback verifies that the backend and the browser-only switches are off again, and the recommendations smoke checks the page, not only the container environment. Re-run the rehearsal and refresh the checksums. Verify: 12 activations, rollback and smoke checks with 0 failures.
+- [ ] 13.20 B0-c. Rehearse the whole sequence against the real compose files of the owner in the `--rehearse` mode of the windows (a restored copy and a temporary project, never the persistent database), checking the bind mounts, the env files and that the scheduled purge keeps working. Verify: the report with the preflight output and the id of every guarded container before and after.
+- [ ] 13.21 B0-d. Prepare the temporary second API with the substitute model (option A of B2), modelled on `AsistenteIA-demo-data/demo_data.py`: no published port, own run, removed afterwards, the fake-backend guards of the application respected, and a written reason why it may share the persistent database. Verify: a rehearsal on the restored copy produces the expected figures and leaves no container; needs its own authorisation before it touches the persistent database.
+- [ ] 13.22 B0-e. Preflight of the window: `date` against the cut-off of D11, the owner's state with `state.sh` (read-only), the containers, the revision `0019`, all switches off, the purge task. Verify: output saved; any difference stops the window.
+- [ ] 13.23 Stage B gates inherited from stage A (F-3, TD-115 item 4): `main-flow.real-backend` with Gemini and a synthetic teacher and student, and the real rate-limit check, against the stack at 5173. The guard of `frontend/e2e/support/syntheticWorld.ts` refuses `:5173`: either an opt-in guarded by an explicit variable is added through `/opsx:update` and a small pull request approved by the owner, or the same checks are run with the stage B smoke script. Verify: results in the report; the choice is the owner's (D14).
