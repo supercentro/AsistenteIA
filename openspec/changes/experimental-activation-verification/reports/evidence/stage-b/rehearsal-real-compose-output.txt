@@ -1,0 +1,167 @@
+## 1. owner's stack before (read only)
+/asistenteia-db-1 2e1b07416f34101a37ed6ba9330211f28a7cc16aa5edb99163e3147cf03c8387 2026-12-11T22:53:17.891690106Z running
+/asistenteia-backend-1 84f5edf5702dc9dcab62255d05c9bb32773ee064cb2dd4e2a1f98b75f8f41229 2026-12-18T21:34:08.170836226Z running
+/asistenteia-worker-1 889e3c341062aa9c089d70fa40ab195358ce9ff169e8d55fd507015ebc76c30b 2026-12-18T21:34:08.324318888Z running
+/asistenteia-frontend-1 ad53be80df04aa3699be0bcd01e0988dd6ea647a1dae1be5ab906f40d86d4613 2026-12-18T21:34:08.479985131Z running
+/asistenteia-postgres 682f7d81734aba3078e07226d9d90923dde6359842f763093e39c69042e81c4c 2026-12-11T22:39:29.857273851Z running
+last success: 2026-12-13; up to date
+task: Ready last=12/19/2026 10:00:01 result=0 next=12/20/2026 10:00:00
+## 2. temporary project eavrealawkpuj from the owner's compose files (db volume, network and containers are its own)
+PASS the merged compose configuration is valid
+PASS the temporary project is up: services backend db frontend worker 
+## 3. bind mounts: the temporary containers mount the same sources as the owner's
+PASS backend bind mounts identical: ;.../AsistenteIA-upg-wt/backend/app -> /app/app rw=true;
+PASS worker bind mounts identical: ;.../AsistenteIA-upg-wt/backend/app -> /app/app rw=false;
+PASS frontend bind mounts identical: ;.../AsistenteIA-upg-wt/frontend -> /app rw=true;
+## 4. the owner's env files (names and switch values only, no secret is printed)
+present backend/.env: 21 lines; 
+present backend/.env.worker: 39 lines; 
+present frontend/.env: 2 lines; 
+present backend/.env.db: 3 lines; 
+present backend/.env.roles: 5 lines; 
+present backend/.env.migrate: 1 lines; 
+present backend/.env.cli: 1 lines; 
+## 5. synthetic world and the sequence
+PASS create-teacher docente1
+PASS create-admin admin1
+PASS administrator second step enrolled (secret kept only in the fixture file)
+PASS alumno01 registered
+PASS alumno01 accepts 2026-12-v3
+PASS alumno02 registered
+PASS alumno02 accepts 2026-12-v3
+PASS alumno03 registered
+PASS alumno03 accepts 2026-12-v3
+PASS alumno04 registered
+PASS alumno04 accepts 2026-12-v3
+PASS alumno05 registered
+PASS alumno05 accepts 2026-12-v3
+PASS alumno06 registered
+PASS alumno06 accepts 2026-12-v3
+PASS alumno07 registered
+PASS alumno07 accepts 2026-12-v3
+PASS alumno08 registered
+PASS alumno08 accepts 2026-12-v3
+PASS alumno09 registered
+PASS alumno09 accepts 2026-12-v3
+PASS alumno10 registered
+PASS alumno10 accepts 2026-12-v3
+PASS alumno11 registered
+PASS alumno11 accepts 2026-12-v3
+PASS alumno12 registered
+PASS alumno12 accepts 2026-12-v3
+PASS subject created
+PASS document uploaded
+PASS alumno01 enrolled
+PASS alumno02 enrolled
+PASS alumno03 enrolled
+PASS alumno04 enrolled
+PASS alumno05 enrolled
+PASS alumno06 enrolled
+PASS alumno07 enrolled
+PASS alumno08 enrolled
+PASS alumno09 enrolled
+PASS alumno10 enrolled
+PASS alumno11 enrolled
+PASS alumno12 enrolled
+PASS document processed by the worker
+fixture written (no credential printed)
+guarded containers before: eavrealawkpuj-db-1=5cf7c8dee57b eavrealawkpuj-worker-1=d096a6cc8121 
+PASS rolled back: backend and frontend recreated without the override; no switch is on in either; guarded containers unchanged
+PASS window start recorded; budget 40 calls in total, 10 per step
+PASS activation without GUARD_CONTAINERS is refused
+PASS rollback without GUARD_CONTAINERS is refused
+PASS activation with a guarded container that does not exist is refused
+PASS a fixture with an address outside the synthetic domains is refused before any request
+PASS a reached budget aborts with status 3 and nothing is sent
+PASS a rollback that leaves a switch on is detected (mutation check)
+PASS rolled back: backend and frontend recreated without the override; no switch is on in either; guarded containers unchanged
+PASS switches on: metering; environment read back matches; guarded containers unchanged: eavrealawkpuj-db-1 eavrealawkpuj-worker-1
+## smoke metering on: 2 passed, 0 failed
+PASS switch metering
+## smoke activity off: 1 passed, 0 failed
+PASS switches on: metering activity; environment read back matches; guarded containers unchanged: eavrealawkpuj-db-1 eavrealawkpuj-worker-1
+## smoke activity on: 1 passed, 0 failed
+PASS switch activity
+## smoke topics off: 1 passed, 0 failed
+PASS switches on: metering activity topics; environment read back matches; guarded containers unchanged: eavrealawkpuj-db-1 eavrealawkpuj-worker-1
+## smoke topics on: 1 passed, 0 failed
+PASS switch topics
+## smoke signals off: 1 passed, 0 failed
+PASS switches on: metering activity topics signals; environment read back matches; guarded containers unchanged: eavrealawkpuj-db-1 eavrealawkpuj-worker-1
+## smoke signals on: 1 passed, 0 failed
+PASS switch signals
+## smoke recommendations off: 1 passed, 0 failed
+PASS switches on: metering activity topics signals recommendations; environment read back matches; guarded containers unchanged: eavrealawkpuj-db-1 eavrealawkpuj-worker-1
+## smoke recommendations on: 1 passed, 0 failed
+PASS switch recommendations
+## smoke preferences off: 1 passed, 0 failed
+PASS switches on: metering activity topics signals recommendations preferences; environment read back matches; guarded containers unchanged: eavrealawkpuj-db-1 eavrealawkpuj-worker-1
+## smoke preferences on: 1 passed, 0 failed
+PASS switch preferences
+## smoke questions off: 1 passed, 0 failed
+PASS switches on: metering activity topics signals recommendations preferences questions; environment read back matches; guarded containers unchanged: eavrealawkpuj-db-1 eavrealawkpuj-worker-1
+## smoke questions on: 1 passed, 0 failed
+PASS switch questions
+## smoke practice off: 1 passed, 0 failed
+PASS switches on: metering activity topics signals recommendations preferences questions practice; environment read back matches; guarded containers unchanged: eavrealawkpuj-db-1 eavrealawkpuj-worker-1
+## smoke practice on: 1 passed, 0 failed
+PASS switch practice
+## smoke history off: 1 passed, 0 failed
+PASS switches on: metering activity topics signals recommendations preferences questions practice history; environment read back matches; guarded containers unchanged: eavrealawkpuj-db-1 eavrealawkpuj-worker-1
+## smoke history on: 1 passed, 0 failed
+PASS switch history
+## smoke progress off: 1 passed, 0 failed
+PASS switches on: metering activity topics signals recommendations preferences questions practice history progress; environment read back matches; guarded containers unchanged: eavrealawkpuj-db-1 eavrealawkpuj-worker-1
+## smoke progress on: 1 passed, 0 failed
+PASS switch progress
+## smoke adaptive off: 1 passed, 0 failed
+PASS switches on: metering activity topics signals recommendations preferences questions practice history progress adaptive; environment read back matches; guarded containers unchanged: eavrealawkpuj-db-1 eavrealawkpuj-worker-1
+## smoke adaptive on: 1 passed, 0 failed
+PASS switch adaptive
+## smoke dashboard off: 1 passed, 0 failed
+PASS switches on: metering activity topics signals recommendations preferences questions practice history progress adaptive dashboard; environment read back matches; guarded containers unchanged: eavrealawkpuj-db-1 eavrealawkpuj-worker-1
+## smoke dashboard on: 1 passed, 0 failed
+PASS switch dashboard
+provider calls since the start of the window: 1 of 40
+PASS rolled back: backend and frontend recreated without the override; no switch is on in either; guarded containers unchanged
+PASS off again after the rollback: activity
+PASS off again after the rollback: topics
+PASS off again after the rollback: signals
+PASS off again after the rollback: recommendations
+PASS off again after the rollback: preferences
+PASS off again after the rollback: questions
+PASS off again after the rollback: practice
+PASS off again after the rollback: history
+PASS off again after the rollback: progress
+PASS off again after the rollback: adaptive
+PASS off again after the rollback: dashboard
+guarded containers after:  eavrealawkpuj-db-1=5cf7c8dee57b eavrealawkpuj-worker-1=d096a6cc8121 
+PASS scripts unchanged during the rehearsal (checksums)
+checks: 30, failed: 0
+SEQUENCE DONE
+## 5b. temporary second API with the substitute model (task 13.21), rehearsed on the temporary project only
+2026-12-19 16:12:04,099 INFO app.cli operator command=approve-student count=12 result=ok
+Approved 12 student account(s); 0 already in that state
+PASS the loader API is up (no published port, fake model, every switch off)
+PASS loader: no published port
+PASS loader: fake model
+PASS loader: no switch on
+PASS loader: code mounted read only
+PASS loader: same network as the project
+LOADED questions sent 22, answered 22, students 12
+PASS the loader is removed
+PASS the plan of 22 questions left 44 messages (22 questions and 22 answers)
+PASS the loader wrote no metering row (the dashboard keeps only real usage)
+PASS no loader container is left
+PASS switches on: activity; environment read back matches; guarded containers unchanged: eavrealawkpuj-db-1 eavrealawkpuj-worker-1
+PASS activity figures after a week has ended (disposable database only): active students 12, questions 22; expected 12 and 22
+PASS rolled back: backend and frontend recreated without the override; no switch is on in either; guarded containers unchanged
+## 6. the same mounts after the sequence
+ .../AsistenteIA-upg-wt/backend/app 
+ .../AsistenteIA-upg-wt/frontend 
+## 7. the owner's stack after (read only) and the comparison
+owner's container ids before: 2e1b07416f34 84f5edf5702d 889e3c341062 ad53be80df04 
+owner's container ids after:  2e1b07416f34 84f5edf5702d 889e3c341062 ad53be80df04 
+PASS the owner's containers were not recreated
+PASS the owner's state (containers, ports, revision, row digests, switches, purge status, task, hashes) is identical before and after
+REAL COMPOSE REHEARSAL DONE (the temporary project is removed on exit)

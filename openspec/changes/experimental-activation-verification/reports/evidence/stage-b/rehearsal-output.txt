@@ -1,47 +1,76 @@
-PASS rolled back: backend and frontend recreated without the override
-PASS switches on: metering; guarded containers unchanged: eav-db-jNyElp eav-worker-jNyElp
-## stage-b-rehearsal: 1 passed, 0 failed
-## stage-b-rehearsal: 1 passed, 0 failed
-PASS switches on: metering activity; guarded containers unchanged: eav-db-jNyElp eav-worker-jNyElp
-## stage-b-rehearsal: 1 passed, 0 failed
-## stage-b-rehearsal: 1 passed, 0 failed
-PASS switches on: metering activity topics; guarded containers unchanged: eav-db-jNyElp eav-worker-jNyElp
-## stage-b-rehearsal: 1 passed, 0 failed
-## stage-b-rehearsal: 1 passed, 0 failed
-PASS switches on: metering activity topics signals; guarded containers unchanged: eav-db-jNyElp eav-worker-jNyElp
-## stage-b-rehearsal: 1 passed, 0 failed
-PASS switches on: metering activity topics signals recommendations; guarded containers unchanged: eav-db-jNyElp eav-worker-jNyElp
-## stage-b-rehearsal: 1 passed, 0 failed
-## stage-b-rehearsal: 1 passed, 0 failed
-PASS switches on: metering activity topics signals recommendations preferences; guarded containers unchanged: eav-db-jNyElp eav-worker-jNyElp
-## stage-b-rehearsal: 1 passed, 0 failed
-## stage-b-rehearsal: 1 passed, 0 failed
-PASS switches on: metering activity topics signals recommendations preferences questions; guarded containers unchanged: eav-db-jNyElp eav-worker-jNyElp
-## stage-b-rehearsal: 1 passed, 0 failed
-## stage-b-rehearsal: 1 passed, 0 failed
-PASS switches on: metering activity topics signals recommendations preferences questions practice; guarded containers unchanged: eav-db-jNyElp eav-worker-jNyElp
-## stage-b-rehearsal: 1 passed, 0 failed
-## stage-b-rehearsal: 1 passed, 0 failed
-PASS switches on: metering activity topics signals recommendations preferences questions practice history; guarded containers unchanged: eav-db-jNyElp eav-worker-jNyElp
-## stage-b-rehearsal: 1 passed, 0 failed
-## stage-b-rehearsal: 1 passed, 0 failed
-PASS switches on: metering activity topics signals recommendations preferences questions practice history progress; guarded containers unchanged: eav-db-jNyElp eav-worker-jNyElp
-## stage-b-rehearsal: 1 passed, 0 failed
-## stage-b-rehearsal: 1 passed, 0 failed
-PASS switches on: metering activity topics signals recommendations preferences questions practice history progress adaptive; guarded containers unchanged: eav-db-jNyElp eav-worker-jNyElp
-## stage-b-rehearsal: 1 passed, 0 failed
-## stage-b-rehearsal: 1 passed, 0 failed
-PASS switches on: metering activity topics signals recommendations preferences questions practice history progress adaptive dashboard; guarded containers unchanged: eav-db-jNyElp eav-worker-jNyElp
-## stage-b-rehearsal: 1 passed, 0 failed
-PASS rolled back: backend and frontend recreated without the override
-## stage-b-rehearsal: 1 passed, 0 failed
-## stage-b-rehearsal: 1 passed, 0 failed
-## stage-b-rehearsal: 1 passed, 0 failed
-## stage-b-rehearsal: 1 passed, 0 failed
-## stage-b-rehearsal: 1 passed, 0 failed
-## stage-b-rehearsal: 1 passed, 0 failed
-## stage-b-rehearsal: 1 passed, 0 failed
-## stage-b-rehearsal: 1 passed, 0 failed
-## stage-b-rehearsal: 1 passed, 0 failed
-## stage-b-rehearsal: 1 passed, 0 failed
+fixture written (no credential printed)
+guarded containers before: eav-db-xFDDn9=1e432e35946f eav-worker-xFDDn9=d0d65c35b4b0 
+PASS rolled back: backend and frontend recreated without the override; no switch is on in either; guarded containers unchanged
+PASS window start recorded; budget 40 calls in total, 10 per step
+PASS activation without GUARD_CONTAINERS is refused
+PASS rollback without GUARD_CONTAINERS is refused
+PASS activation with a guarded container that does not exist is refused
+PASS a fixture with an address outside the synthetic domains is refused before any request
+PASS a reached budget aborts with status 3 and nothing is sent
+PASS a rollback that leaves a switch on is detected (mutation check)
+PASS rolled back: backend and frontend recreated without the override; no switch is on in either; guarded containers unchanged
+PASS switches on: metering; environment read back matches; guarded containers unchanged: eav-db-xFDDn9 eav-worker-xFDDn9
+## smoke metering on: 2 passed, 0 failed
+PASS switch metering
+## smoke activity off: 1 passed, 0 failed
+PASS switches on: metering activity; environment read back matches; guarded containers unchanged: eav-db-xFDDn9 eav-worker-xFDDn9
+## smoke activity on: 1 passed, 0 failed
+PASS switch activity
+## smoke topics off: 1 passed, 0 failed
+PASS switches on: metering activity topics; environment read back matches; guarded containers unchanged: eav-db-xFDDn9 eav-worker-xFDDn9
+## smoke topics on: 1 passed, 0 failed
+PASS switch topics
+## smoke signals off: 1 passed, 0 failed
+PASS switches on: metering activity topics signals; environment read back matches; guarded containers unchanged: eav-db-xFDDn9 eav-worker-xFDDn9
+## smoke signals on: 1 passed, 0 failed
+PASS switch signals
+## smoke recommendations off: 1 passed, 0 failed
+PASS switches on: metering activity topics signals recommendations; environment read back matches; guarded containers unchanged: eav-db-xFDDn9 eav-worker-xFDDn9
+## smoke recommendations on: 1 passed, 0 failed
+PASS switch recommendations
+## smoke preferences off: 1 passed, 0 failed
+PASS switches on: metering activity topics signals recommendations preferences; environment read back matches; guarded containers unchanged: eav-db-xFDDn9 eav-worker-xFDDn9
+## smoke preferences on: 1 passed, 0 failed
+PASS switch preferences
+## smoke questions off: 1 passed, 0 failed
+PASS switches on: metering activity topics signals recommendations preferences questions; environment read back matches; guarded containers unchanged: eav-db-xFDDn9 eav-worker-xFDDn9
+## smoke questions on: 1 passed, 0 failed
+PASS switch questions
+## smoke practice off: 1 passed, 0 failed
+PASS switches on: metering activity topics signals recommendations preferences questions practice; environment read back matches; guarded containers unchanged: eav-db-xFDDn9 eav-worker-xFDDn9
+## smoke practice on: 1 passed, 0 failed
+PASS switch practice
+## smoke history off: 1 passed, 0 failed
+PASS switches on: metering activity topics signals recommendations preferences questions practice history; environment read back matches; guarded containers unchanged: eav-db-xFDDn9 eav-worker-xFDDn9
+## smoke history on: 1 passed, 0 failed
+PASS switch history
+## smoke progress off: 1 passed, 0 failed
+PASS switches on: metering activity topics signals recommendations preferences questions practice history progress; environment read back matches; guarded containers unchanged: eav-db-xFDDn9 eav-worker-xFDDn9
+## smoke progress on: 1 passed, 0 failed
+PASS switch progress
+## smoke adaptive off: 1 passed, 0 failed
+PASS switches on: metering activity topics signals recommendations preferences questions practice history progress adaptive; environment read back matches; guarded containers unchanged: eav-db-xFDDn9 eav-worker-xFDDn9
+## smoke adaptive on: 1 passed, 0 failed
+PASS switch adaptive
+## smoke dashboard off: 1 passed, 0 failed
+PASS switches on: metering activity topics signals recommendations preferences questions practice history progress adaptive dashboard; environment read back matches; guarded containers unchanged: eav-db-xFDDn9 eav-worker-xFDDn9
+## smoke dashboard on: 1 passed, 0 failed
+PASS switch dashboard
+provider calls since the start of the window: 1 of 40
+PASS rolled back: backend and frontend recreated without the override; no switch is on in either; guarded containers unchanged
+PASS off again after the rollback: activity
+PASS off again after the rollback: topics
+PASS off again after the rollback: signals
+PASS off again after the rollback: recommendations
+PASS off again after the rollback: preferences
+PASS off again after the rollback: questions
+PASS off again after the rollback: practice
+PASS off again after the rollback: history
+PASS off again after the rollback: progress
+PASS off again after the rollback: adaptive
+PASS off again after the rollback: dashboard
+guarded containers after:  eav-db-xFDDn9=1e432e35946f eav-worker-xFDDn9=d0d65c35b4b0 
+PASS scripts unchanged during the rehearsal (checksums)
+checks: 30, failed: 0
+SEQUENCE DONE
 REHEARSAL DONE
