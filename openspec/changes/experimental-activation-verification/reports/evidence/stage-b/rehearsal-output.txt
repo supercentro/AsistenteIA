@@ -1,0 +1,47 @@
+PASS rolled back: backend and frontend recreated without the override
+PASS switches on: metering; guarded containers unchanged: eav-db-jNyElp eav-worker-jNyElp
+## stage-b-rehearsal: 1 passed, 0 failed
+## stage-b-rehearsal: 1 passed, 0 failed
+PASS switches on: metering activity; guarded containers unchanged: eav-db-jNyElp eav-worker-jNyElp
+## stage-b-rehearsal: 1 passed, 0 failed
+## stage-b-rehearsal: 1 passed, 0 failed
+PASS switches on: metering activity topics; guarded containers unchanged: eav-db-jNyElp eav-worker-jNyElp
+## stage-b-rehearsal: 1 passed, 0 failed
+## stage-b-rehearsal: 1 passed, 0 failed
+PASS switches on: metering activity topics signals; guarded containers unchanged: eav-db-jNyElp eav-worker-jNyElp
+## stage-b-rehearsal: 1 passed, 0 failed
+PASS switches on: metering activity topics signals recommendations; guarded containers unchanged: eav-db-jNyElp eav-worker-jNyElp
+## stage-b-rehearsal: 1 passed, 0 failed
+## stage-b-rehearsal: 1 passed, 0 failed
+PASS switches on: metering activity topics signals recommendations preferences; guarded containers unchanged: eav-db-jNyElp eav-worker-jNyElp
+## stage-b-rehearsal: 1 passed, 0 failed
+## stage-b-rehearsal: 1 passed, 0 failed
+PASS switches on: metering activity topics signals recommendations preferences questions; guarded containers unchanged: eav-db-jNyElp eav-worker-jNyElp
+## stage-b-rehearsal: 1 passed, 0 failed
+## stage-b-rehearsal: 1 passed, 0 failed
+PASS switches on: metering activity topics signals recommendations preferences questions practice; guarded containers unchanged: eav-db-jNyElp eav-worker-jNyElp
+## stage-b-rehearsal: 1 passed, 0 failed
+## stage-b-rehearsal: 1 passed, 0 failed
+PASS switches on: metering activity topics signals recommendations preferences questions practice history; guarded containers unchanged: eav-db-jNyElp eav-worker-jNyElp
+## stage-b-rehearsal: 1 passed, 0 failed
+## stage-b-rehearsal: 1 passed, 0 failed
+PASS switches on: metering activity topics signals recommendations preferences questions practice history progress; guarded containers unchanged: eav-db-jNyElp eav-worker-jNyElp
+## stage-b-rehearsal: 1 passed, 0 failed
+## stage-b-rehearsal: 1 passed, 0 failed
+PASS switches on: metering activity topics signals recommendations preferences questions practice history progress adaptive; guarded containers unchanged: eav-db-jNyElp eav-worker-jNyElp
+## stage-b-rehearsal: 1 passed, 0 failed
+## stage-b-rehearsal: 1 passed, 0 failed
+PASS switches on: metering activity topics signals recommendations preferences questions practice history progress adaptive dashboard; guarded containers unchanged: eav-db-jNyElp eav-worker-jNyElp
+## stage-b-rehearsal: 1 passed, 0 failed
+PASS rolled back: backend and frontend recreated without the override
+## stage-b-rehearsal: 1 passed, 0 failed
+## stage-b-rehearsal: 1 passed, 0 failed
+## stage-b-rehearsal: 1 passed, 0 failed
+## stage-b-rehearsal: 1 passed, 0 failed
+## stage-b-rehearsal: 1 passed, 0 failed
+## stage-b-rehearsal: 1 passed, 0 failed
+## stage-b-rehearsal: 1 passed, 0 failed
+## stage-b-rehearsal: 1 passed, 0 failed
+## stage-b-rehearsal: 1 passed, 0 failed
+## stage-b-rehearsal: 1 passed, 0 failed
+REHEARSAL DONE

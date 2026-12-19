@@ -1,0 +1,34 @@
+{"suite": "phase1-activity", "id": "1-read", "desc": "owning teacher reads the activity -> 200", "ok": true, "detail": "got 200"}
+{"suite": "phase1-activity", "id": "1-shape", "desc": "minimum group is 5 and the window is whole ended weeks", "ok": true, "detail": "{'start': '2026-09-21', 'end': '2026-12-13', 'granularity': 'week', 'weeks': 12}"}
+{"suite": "phase1-activity", "id": "1-enrolled", "desc": "enrolled_students counts every enrolled student (16)", "ok": true, "detail": "16"}
+{"suite": "phase1-activity", "id": "1-d-student", "desc": "a student is refused -> 403", "ok": true, "detail": "got 403"}
+{"suite": "phase1-activity", "id": "1-d-anon", "desc": "an anonymous caller is refused -> 401", "ok": true, "detail": "got 401"}
+{"suite": "phase1-activity", "id": "1-d-other", "desc": "a teacher who does not own the subject is refused -> 403/404", "ok": true, "detail": "got 404"}
+{"suite": "phase1-activity", "id": "1-d-admin", "desc": "the administrator is refused -> 403/404", "ok": true, "detail": "got 403"}
+{"suite": "phase1-activity", "id": "1-d-window", "desc": "a reversed window is a validation error, never a 500 -> 400/422", "ok": true, "detail": "got 422"}
+{"suite": "phase1-activity", "id": "1-d-gran", "desc": "a granularity other than week is a validation error -> 400/422", "ok": true, "detail": "got 422"}
+{"suite": "phase1-activity", "id": "1-d-long", "desc": "13 ended weeks is a validation error -> 400/422", "ok": true, "detail": "got 422"}
+{"suite": "phase1-activity", "id": "1-d-nosubj", "desc": "a subject that does not exist answers 404 -> 404", "ok": true, "detail": "got 404"}
+{"suite": "phase1-activity", "id": "1-read", "desc": "owning teacher reads the activity -> 200", "ok": true, "detail": "got 200"}
+{"suite": "phase1-activity", "id": "1-r0", "desc": "nobody approved: active students withheld and no weekly figure", "ok": true, "detail": "(None, [])"}
+{"suite": "phase1-activity", "id": "1-r0-rates", "desc": "nobody approved: the rates are withheld", "ok": true, "detail": ""}
+{"suite": "phase1-activity", "id": "1-ap4", "desc": "operator approves four students", "ok": true, "detail": "Approved 4 student account(s); 0 already in that state\n2026-12-19 00:36:34,290 I"}
+{"suite": "phase1-activity", "id": "1-read", "desc": "owning teacher reads the activity -> 200", "ok": true, "detail": "got 200"}
+{"suite": "phase1-activity", "id": "1-r1", "desc": "four approved: still withheld although 16 accounts asked (padders and unapproved do not count)", "ok": true, "detail": "(None, [])"}
+{"suite": "phase1-activity", "id": "1-r1-enrolled", "desc": "enrolled_students does not reveal who is approved (still 16)", "ok": true, "detail": ""}
+{"suite": "phase1-activity", "id": "1-ap5", "desc": "operator approves the fifth", "ok": true, "detail": ""}
+{"suite": "phase1-activity", "id": "1-read", "desc": "owning teacher reads the activity -> 200", "ok": true, "detail": "got 200"}
+{"suite": "phase1-activity", "id": "1-r2", "desc": "five approved: the group appears (active students = 5)", "ok": true, "detail": "5"}
+{"suite": "phase1-activity", "id": "1-r2-week", "desc": "exactly one week reaches the minimum group and counts its 10 questions", "ok": true, "detail": "[10]"}
+{"suite": "phase1-activity", "id": "1-r2-enrolled", "desc": "enrolled_students unchanged (16)", "ok": true, "detail": ""}
+{"suite": "phase1-activity", "id": "1-r2-nolist", "desc": "no student, e-mail or id in the body", "ok": true, "detail": ""}
+{"suite": "phase1-activity", "id": "1-rev", "desc": "operator revokes the fifth", "ok": true, "detail": ""}
+{"suite": "phase1-activity", "id": "1-read", "desc": "owning teacher reads the activity -> 200", "ok": true, "detail": "got 200"}
+{"suite": "phase1-activity", "id": "1-rev-read", "desc": "after the revocation the figures are withheld again", "ok": true, "detail": "None"}
+{"suite": "phase1-activity", "id": "1-reap", "desc": "operator approves the fifth again", "ok": true, "detail": ""}
+{"suite": "phase1-activity", "id": "1-read", "desc": "owning teacher reads the activity -> 200", "ok": true, "detail": "got 200"}
+{"suite": "phase1-activity", "id": "1-reap-read", "desc": "the earlier activity of that student does not count after a new approval", "ok": true, "detail": "None"}
+{"suite": "phase1-activity", "id": "1-read", "desc": "owning teacher reads the activity -> 200", "ok": true, "detail": "got 200"}
+{"suite": "phase1-activity", "id": "1-reap-ask", "desc": "activity after the new approval counts again", "ok": true, "detail": "5"}
+{"suite": "phase1-activity", "id": "1-audit", "desc": "one audit row per change (adds 6, deletes 1)", "ok": true, "detail": "[['eligibility_add', '6'], ['eligibility_del', '1']]"}
+{"suite": "phase1-activity", "id": "1-audit-noemail", "desc": "no e-mail in the audit rows", "ok": true, "detail": ""}

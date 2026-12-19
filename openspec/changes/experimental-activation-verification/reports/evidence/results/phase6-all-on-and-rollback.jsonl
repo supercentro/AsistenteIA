@@ -1,0 +1,40 @@
+{"suite": "phase6-all-on-and-rollback", "id": "7-on-activity", "desc": "all on: teacher reads activity -> 200", "ok": true, "detail": "got 200"}
+{"suite": "phase6-all-on-and-rollback", "id": "7-on-topics", "desc": "all on: teacher reads activity/topics -> 200", "ok": true, "detail": "got 200"}
+{"suite": "phase6-all-on-and-rollback", "id": "7-on-signals", "desc": "all on: teacher reads activity/signals -> 200", "ok": true, "detail": "got 200"}
+{"suite": "phase6-all-on-and-rollback", "id": "7-on-preferences", "desc": "all on: student reads preferences -> 200", "ok": true, "detail": "got 200"}
+{"suite": "phase6-all-on-and-rollback", "id": "7-on-practice", "desc": "all on: student reads practice -> 200", "ok": true, "detail": "got 200"}
+{"suite": "phase6-all-on-and-rollback", "id": "7-on-practice-history", "desc": "all on: student reads practice-history -> 200", "ok": true, "detail": "got 200"}
+{"suite": "phase6-all-on-and-rollback", "id": "7-on-practice-progress", "desc": "all on: student reads practice-progress -> 200", "ok": true, "detail": "got 200"}
+{"suite": "phase6-all-on-and-rollback", "id": "7-on-practice-recommendations", "desc": "all on: student reads practice-recommendations -> 200", "ok": true, "detail": "got 200"}
+{"suite": "phase6-all-on-and-rollback", "id": "7-on-practice-overview", "desc": "all on: student reads practice-overview -> 200", "ok": true, "detail": "got 200"}
+{"suite": "phase6-all-on-and-rollback", "id": "7-on-llm-usage", "desc": "all on: admin reads llm-usage -> 200", "ok": true, "detail": "got 200"}
+{"suite": "phase6-all-on-and-rollback", "id": "7-chat", "desc": "the chat answers with all twelve on -> 200", "ok": true, "detail": "got 200"}
+{"suite": "phase6-all-on-and-rollback", "id": "7-data", "desc": "data of the switches exists before the rollback", "ok": true, "detail": "['1', '6', '1', '5', '12', '4']"}
+{"suite": "phase6-all-on-and-rollback", "id": "7-off", "desc": "all switches off (api and frontend recreated)", "ok": true, "detail": "PASS api healthy; frontend started; switches on: none\n"}
+{"suite": "phase6-all-on-and-rollback", "id": "7-off-activity", "desc": "all off: teacher reads activity -> 404", "ok": true, "detail": "got 404"}
+{"suite": "phase6-all-on-and-rollback", "id": "7-off-topics", "desc": "all off: teacher reads activity/topics -> 404", "ok": true, "detail": "got 404"}
+{"suite": "phase6-all-on-and-rollback", "id": "7-off-signals", "desc": "all off: teacher reads activity/signals -> 404", "ok": true, "detail": "got 404"}
+{"suite": "phase6-all-on-and-rollback", "id": "7-off-preferences", "desc": "all off: student reads preferences -> 404", "ok": true, "detail": "got 404"}
+{"suite": "phase6-all-on-and-rollback", "id": "7-off-practice", "desc": "all off: student reads practice -> 404", "ok": true, "detail": "got 404"}
+{"suite": "phase6-all-on-and-rollback", "id": "7-off-practice-history", "desc": "all off: student reads practice-history -> 404", "ok": true, "detail": "got 404"}
+{"suite": "phase6-all-on-and-rollback", "id": "7-off-practice-progress", "desc": "all off: student reads practice-progress -> 404", "ok": true, "detail": "got 404"}
+{"suite": "phase6-all-on-and-rollback", "id": "7-off-practice-recommendations", "desc": "all off: student reads practice-recommendations -> 404", "ok": true, "detail": "got 404"}
+{"suite": "phase6-all-on-and-rollback", "id": "7-off-practice-overview", "desc": "all off: student reads practice-overview -> 404", "ok": true, "detail": "got 404"}
+{"suite": "phase6-all-on-and-rollback", "id": "7-off-llm-usage", "desc": "all off: admin reads llm-usage -> 404", "ok": true, "detail": "got 404"}
+{"suite": "phase6-all-on-and-rollback", "id": "7-keep", "desc": "nothing was deleted by the rollback (same counts)", "ok": true, "detail": "(['1', '6', '1', '5', '12', '4'], ['1', '6', '1', '5', '12', '4'])"}
+{"suite": "phase6-all-on-and-rollback", "id": "7-chat-off", "desc": "the chat keeps answering with every switch off -> 200", "ok": true, "detail": "got 200"}
+{"suite": "phase6-all-on-and-rollback", "id": "7-off-write", "desc": "writing a preference is not possible while off -> 404", "ok": true, "detail": "got 404"}
+{"suite": "phase6-all-on-and-rollback", "id": "7-off-del-pref", "desc": "deleting preferences still works while off -> 200/204", "ok": true, "detail": "got 204"}
+{"suite": "phase6-all-on-and-rollback", "id": "7-off-del-hist", "desc": "deleting saved practice still works while off -> 200/204", "ok": true, "detail": "got 204"}
+{"suite": "phase6-all-on-and-rollback", "id": "7-off-del-all", "desc": "deleting all saved practice still works while off -> 200/204", "ok": true, "detail": "got 204"}
+{"suite": "phase6-all-on-and-rollback", "id": "7-on-again", "desc": "all twelve on again", "ok": true, "detail": ""}
+{"suite": "phase6-all-on-and-rollback", "id": "7-back-activity", "desc": "on again: teacher reads activity -> 200", "ok": true, "detail": "got 200"}
+{"suite": "phase6-all-on-and-rollback", "id": "7-back-topics", "desc": "on again: teacher reads activity/topics -> 200", "ok": true, "detail": "got 200"}
+{"suite": "phase6-all-on-and-rollback", "id": "7-back-signals", "desc": "on again: teacher reads activity/signals -> 200", "ok": true, "detail": "got 200"}
+{"suite": "phase6-all-on-and-rollback", "id": "7-back-preferences", "desc": "on again: student reads preferences -> 200", "ok": true, "detail": "got 200"}
+{"suite": "phase6-all-on-and-rollback", "id": "7-back-practice", "desc": "on again: student reads practice -> 200", "ok": true, "detail": "got 200"}
+{"suite": "phase6-all-on-and-rollback", "id": "7-back-practice-history", "desc": "on again: student reads practice-history -> 200", "ok": true, "detail": "got 200"}
+{"suite": "phase6-all-on-and-rollback", "id": "7-back-practice-progress", "desc": "on again: student reads practice-progress -> 200", "ok": true, "detail": "got 200"}
+{"suite": "phase6-all-on-and-rollback", "id": "7-back-practice-recommendations", "desc": "on again: student reads practice-recommendations -> 200", "ok": true, "detail": "got 200"}
+{"suite": "phase6-all-on-and-rollback", "id": "7-back-practice-overview", "desc": "on again: student reads practice-overview -> 200", "ok": true, "detail": "got 200"}
+{"suite": "phase6-all-on-and-rollback", "id": "7-back-llm-usage", "desc": "on again: admin reads llm-usage -> 200", "ok": true, "detail": "got 200"}

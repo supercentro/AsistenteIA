@@ -1,0 +1,30 @@
+{"suite": "deps", "id": "d-up-topics", "desc": "stack recreated with topics", "ok": true, "detail": ""}
+{"suite": "deps", "id": "d-404-topics-with-topics", "desc": "topics with only topics on: not served -> 404", "ok": true, "detail": "got 404"}
+{"suite": "deps", "id": "d-up-signals", "desc": "stack recreated with signals", "ok": true, "detail": ""}
+{"suite": "deps", "id": "d-404-signals-with-signals", "desc": "signals with only signals on: not served -> 404", "ok": true, "detail": "got 404"}
+{"suite": "deps", "id": "d-up-activity+signals", "desc": "stack recreated with activity+signals", "ok": true, "detail": ""}
+{"suite": "deps", "id": "d-404-signals-with-activity+signals", "desc": "signals with only activity+signals on: not served -> 404", "ok": true, "detail": "got 404"}
+{"suite": "deps", "id": "d-up-topics+signals", "desc": "stack recreated with topics+signals", "ok": true, "detail": ""}
+{"suite": "deps", "id": "d-404-signals-with-topics+signals", "desc": "signals with only topics+signals on: not served -> 404", "ok": true, "detail": "got 404"}
+{"suite": "deps", "id": "d-up-activity+topics+signals", "desc": "stack recreated with activity+topics+signals", "ok": true, "detail": ""}
+{"suite": "deps", "id": "d-200-signals-with-activity+topics+signals", "desc": "signals with activity+topics+signals on: served -> 200", "ok": true, "detail": "got 200"}
+{"suite": "deps", "id": "d-up-practice", "desc": "stack recreated with practice", "ok": true, "detail": ""}
+{"suite": "deps", "id": "d-404-practice-with-practice", "desc": "practice with only practice on: not served -> 404", "ok": true, "detail": "got 404"}
+{"suite": "deps", "id": "d-up-questions+history", "desc": "stack recreated with questions+history", "ok": true, "detail": ""}
+{"suite": "deps", "id": "d-404-history-with-questions+history", "desc": "history with only questions+history on: not served -> 404", "ok": true, "detail": "got 404"}
+{"suite": "deps", "id": "d-up-history", "desc": "stack recreated with history", "ok": true, "detail": ""}
+{"suite": "deps", "id": "d-404-history-with-history", "desc": "history with only history on: not served -> 404", "ok": true, "detail": "got 404"}
+{"suite": "deps", "id": "d-up-practice+history", "desc": "stack recreated with practice+history", "ok": true, "detail": ""}
+{"suite": "deps", "id": "d-404-history-with-practice+history", "desc": "history with only practice+history on: not served -> 404", "ok": true, "detail": "got 404"}
+{"suite": "deps", "id": "d-up-questions+practice+progress", "desc": "stack recreated with questions+practice+progress", "ok": true, "detail": ""}
+{"suite": "deps", "id": "d-404-progress-with-questions+practice+progress", "desc": "progress with only questions+practice+progress on: not served -> 404", "ok": true, "detail": "got 404"}
+{"suite": "deps", "id": "d-up-questions+practice+history", "desc": "stack recreated with questions+practice+history", "ok": true, "detail": ""}
+{"suite": "deps", "id": "d-404-progress-with-questions+practice+history", "desc": "progress with only questions+practice+history on: not served -> 404", "ok": true, "detail": "got 404"}
+{"suite": "deps", "id": "d-up-questions+practice+history+progress", "desc": "stack recreated with questions+practice+history+progress", "ok": true, "detail": ""}
+{"suite": "deps", "id": "d-200-progress-with-questions+practice+history+progress", "desc": "progress with questions+practice+history+progress on: served -> 200", "ok": true, "detail": "got 200"}
+{"suite": "deps", "id": "d-up-progress", "desc": "stack recreated with progress", "ok": true, "detail": ""}
+{"suite": "deps", "id": "d-404-progress-with-progress", "desc": "progress with only progress on: not served -> 404", "ok": true, "detail": "got 404"}
+{"suite": "deps", "id": "d-up-questions+practice+history+adaptive", "desc": "stack recreated with questions+practice+history+adaptive", "ok": true, "detail": ""}
+{"suite": "deps", "id": "d-404-adaptive-with-questions+practice+history+adaptive", "desc": "adaptive with only questions+practice+history+adaptive on: not served -> 404", "ok": true, "detail": "got 404"}
+{"suite": "deps", "id": "d-up-questions+practice+history+progress+adaptive", "desc": "stack recreated with questions+practice+history+progress+adaptive", "ok": true, "detail": ""}
+{"suite": "deps", "id": "d-200-adaptive-with-questions+practice+history+progress+adaptive", "desc": "adaptive with questions+practice+history+progress+adaptive on: served -> 200", "ok": true, "detail": "got 200"}

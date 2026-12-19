@@ -1,0 +1,68 @@
+
+== teacher aggregates
+GET    /subjects/acbab55d-4573-429f-b095-aac8b3b5a068/activity        owner                      -> 200
+GET    /subjects/acbab55d-4573-429f-b095-aac8b3b5a068/activity/topics owner                      -> 200
+GET    /subjects/acbab55d-4573-429f-b095-aac8b3b5a068/activity/signal owner                      -> 200
+GET    /subjects/acbab55d-4573-429f-b095-aac8b3b5a068/activity        student                    -> 403
+GET    /subjects/acbab55d-4573-429f-b095-aac8b3b5a068/activity        anonymous                  -> 401
+GET    /subjects/acbab55d-4573-429f-b095-aac8b3b5a068/activity        other teacher              -> 404
+GET    /subjects/acbab55d-4573-429f-b095-aac8b3b5a068/activity?start= reversed window            -> 422
+GET    /subjects/acbab55d-4573-429f-b095-aac8b3b5a068/activity?granul granularity day            -> 422
+GET    /subjects/00000000-0000-0000-0000-000000000000/activity        unknown subject            -> 404
+
+== document topics
+GET    /subjects/acbab55d-4573-429f-b095-aac8b3b5a068/documents/0ab6a owner                      -> 200
+PUT    /subjects/acbab55d-4573-429f-b095-aac8b3b5a068/documents/0ab6a invalid (empty title)      -> 422
+PUT    /subjects/acbab55d-4573-429f-b095-aac8b3b5a068/documents/0ab6a owner defines (current rev) -> 200
+PUT    /subjects/acbab55d-4573-429f-b095-aac8b3b5a068/documents/0ab6a stale revision             -> 200
+PUT    /subjects/acbab55d-4573-429f-b095-aac8b3b5a068/documents/0ab6a other teacher              -> 404
+
+== preferences
+GET    /subjects/acbab55d-4573-429f-b095-aac8b3b5a068/preferences     enrolled student           -> 200
+PUT    /subjects/acbab55d-4573-429f-b095-aac8b3b5a068/preferences     set                        -> 200
+PUT    /subjects/acbab55d-4573-429f-b095-aac8b3b5a068/preferences     free text                  -> 422
+GET    /subjects/acbab55d-4573-429f-b095-aac8b3b5a068/preferences     teacher                    -> 403
+GET    /subjects/acbab55d-4573-429f-b095-aac8b3b5a068/preferences     not enrolled               -> 404
+DELETE /subjects/acbab55d-4573-429f-b095-aac8b3b5a068/preferences     delete                     -> 204
+DELETE /users/me/preferences                                          delete all                 -> 204
+
+== practice questions (teacher)
+POST   /subjects/acbab55d-4573-429f-b095-aac8b3b5a068/documents/0ab6a owner generates            -> 201
+POST   /subjects/acbab55d-4573-429f-b095-aac8b3b5a068/documents/0ab6a count 0                    -> 422
+POST   /subjects/acbab55d-4573-429f-b095-aac8b3b5a068/documents/0ab6a student                    -> 403
+GET    /subjects/acbab55d-4573-429f-b095-aac8b3b5a068/documents/0ab6a list drafts                -> 200
+PUT    /subjects/acbab55d-4573-429f-b095-aac8b3b5a068/practice-questi edit                       -> 200
+POST   /subjects/acbab55d-4573-429f-b095-aac8b3b5a068/practice-questi publish (stale rev)        -> 409
+POST   /subjects/acbab55d-4573-429f-b095-aac8b3b5a068/practice-questi publish                    -> 200
+
+== student practice, saved practice, progress, recommendations
+GET    /subjects/acbab55d-4573-429f-b095-aac8b3b5a068/practice        list                       -> 200
+GET    /subjects/acbab55d-4573-429f-b095-aac8b3b5a068/practice/0ab6ab view                       -> 200
+GET    /subjects/acbab55d-4573-429f-b095-aac8b3b5a068/practice/0ab6ab not enrolled               -> 404
+GET    /subjects/acbab55d-4573-429f-b095-aac8b3b5a068/practice/0ab6ab teacher                    -> 403
+POST   /subjects/acbab55d-4573-429f-b095-aac8b3b5a068/practice/0ab6ab save                       -> 201
+POST   /subjects/acbab55d-4573-429f-b095-aac8b3b5a068/practice/0ab6ab save again, same key       -> 200
+POST   /subjects/acbab55d-4573-429f-b095-aac8b3b5a068/practice/0ab6ab no key                     -> 422
+POST   /subjects/acbab55d-4573-429f-b095-aac8b3b5a068/practice/0ab6ab teacher saves              -> 403
+GET    /subjects/acbab55d-4573-429f-b095-aac8b3b5a068/practice-histor history                    -> 200
+GET    /subjects/acbab55d-4573-429f-b095-aac8b3b5a068/practice-histor history (other student)    -> 200
+GET    /subjects/acbab55d-4573-429f-b095-aac8b3b5a068/practice-histor history (teacher)          -> 403
+GET    /subjects/acbab55d-4573-429f-b095-aac8b3b5a068/practice-progre progress                   -> 200
+GET    /subjects/acbab55d-4573-429f-b095-aac8b3b5a068/practice-evolut evolution                  -> 200
+GET    /users/me/practice-overview                                    overview                   -> 200
+GET    /subjects/acbab55d-4573-429f-b095-aac8b3b5a068/practice-recomm recommendations            -> 200
+GET    /subjects/acbab55d-4573-429f-b095-aac8b3b5a068/practice-recomm recommendations (teacher)  -> 403
+DELETE /subjects/acbab55d-4573-429f-b095-aac8b3b5a068/practice-histor delete saved (subject)     -> 204
+DELETE /users/me/practice-history                                     delete saved (all)         -> 204
+
+== usage dashboard
+GET    /admin/llm-usage                                               admin                      -> 200
+GET    /admin/llm-usage?model=none                                    admin, model filter        -> 200
+GET    /admin/llm-usage?from=2026-12-10&to=2026-12-01                 reversed range             -> 422
+GET    /admin/llm-usage?to=2999-01-01                                 future                     -> 422
+GET    /admin/llm-usage                                               student                    -> 403
+GET    /admin/llm-usage                                               teacher                    -> 403
+GET    /admin/llm-usage                                               anonymous                  -> 401
+
+== chat is unaffected
+POST   /chat                                                          question with citation     -> 200

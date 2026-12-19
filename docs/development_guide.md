@@ -564,6 +564,46 @@ Change `adaptive-learning-recommendations`, **off by default**: in the saved-pra
 
 Measured on a disposable database (one student, 1 200 000 stored answers behind it; `openspec/changes/archive/2026-12-16-adaptive-learning-recommendations/reports/2026-12-16-worst-case-measurement.txt`): the recommendations of a subject of 10 documents (50 attempts of 100 answers each, 1 000 000 answers behind it) took 118 ms (median of 7), of a heavy subject of 50 documents (200 000 answers of its own) 224 ms, with 5 statements and no index added. After the reading joined the published questions (same script and seed, `2026-12-16-worst-case-after-fix.txt`) the medians were 102 ms and 187 ms. To roll back, switch `ADAPTIVE_RECOMMENDATIONS_ENABLED` off: nothing was written, nothing to revert. **Do not switch it on for real students** (TD-064, TD-104, TD-106, TD-110, TD-111).
 
+## Verifying and activating the optional functionalities
+
+Change `experimental-activation-verification` (stage A, fictitious data only). The twelve optional functionalities are switched off by default; this section says how they depend on each other, how they were verified on a disposable stack and how to roll back. Stage B (activation on the owner's local stack) is a separate step that needs its own authorisation.
+
+### Switches and dependencies
+
+| # | Functionality | Backend switch | Frontend `VITE_` | Needs |
+|---|---|---|---|---|
+| 1 | Teacher activity | `TEACHER_ACTIVITY_ENABLED` | `VITE_TEACHER_ACTIVITY_ENABLED` | students approved by the operator (`approve-student`) |
+| 2 | Topics and ranking | `TEACHER_TOPICS_ENABLED` | `VITE_TEACHER_TOPICS_ENABLED` | 1 |
+| 3 | Learning signals | `TEACHER_SIGNALS_ENABLED` | `VITE_TEACHER_SIGNALS_ENABLED` | 1, 2 |
+| 4 | Teacher suggestions | none (browser only) | `VITE_TEACHER_RECOMMENDATIONS_ENABLED` | 2, 3 |
+| 5 | Explanation preferences | `STUDENT_PREFERENCES_ENABLED` | `VITE_STUDENT_PREFERENCES_ENABLED` | |
+| 6 | Practice questions (teacher) | `PRACTICE_QUESTIONS_ENABLED` | `VITE_PRACTICE_QUESTIONS_ENABLED` | |
+| 7 | Student practice | `STUDENT_PRACTICE_ENABLED` | `VITE_STUDENT_PRACTICE_ENABLED` | 6 |
+| 8 | Saved practice | `PRACTICE_HISTORY_ENABLED` | `VITE_PRACTICE_HISTORY_ENABLED` | 6, 7 |
+| 9 | Learning progress | `LEARNING_PROGRESS_ENABLED` | `VITE_LEARNING_PROGRESS_ENABLED` | 6, 7, 8 |
+| 10 | Adaptive recommendations | `ADAPTIVE_RECOMMENDATIONS_ENABLED` | `VITE_ADAPTIVE_RECOMMENDATIONS_ENABLED` | 6, 7, 8, 9 |
+| 11 | Usage metering | `LLM_USAGE_METERING_ENABLED` | none | |
+| 12 | Usage dashboard | `LLM_USAGE_DASHBOARD_ENABLED` | `VITE_LLM_USAGE_DASHBOARD_ENABLED` | an `admin` account with MFA; it shows rows only if 11 is on |
+
+A route whose switch is off answers `404` to its authorised role; a student gets `403` and an anonymous caller `401` on the teacher routes whatever the switch. Deleting one's own data (preferences, saved practice) keeps working with the switches off.
+
+### What the aggregates need
+
+- The activity window is whole ended weeks (Monday to Sunday, UTC), at most 12, and a week counts as ended one hour after its Sunday. Questions asked this week appear only from the next one.
+- Only students the operator approved count (`python -m app.cli approve-student --emails-stdin`, `revoke-student`), and only what they did from the approval onwards. `enrolled_students` does not depend on the approval.
+- Every figure needs at least 5 students (`MINIMUM_GROUP`); signals need 5 with a signal and 5 without in the same topic.
+- Synthetic activity therefore cannot be produced "live": the verification moved `messages.created_at`, `conversations.created_at` and `student_metrics_eligibility.approved_at` back by the same number of days on a **disposable** database. Never do this on a database that holds anything else.
+
+### Rollback
+
+Rehearsed in stage A (scripts in `openspec/changes/experimental-activation-verification/reports/evidence/stage-b/`, checksums beside them; the owner's own compose file was not used): activation uses an override file outside the repository that sets the backend and `VITE_` variables of the next switch; the two containers are recreated with `docker compose ... up -d --no-deps --no-build backend frontend`. No `.env` file is edited. The rollback is the same command without the override: every switch returns to off, nothing is deleted (the rows stay and are served again when the switch is turned back on), and the revision and the data fingerprints do not change. Never run `docker compose start` or `up` without `--no-deps` on a stack with data: the bootstrap resets the database role passwords.
+
+### What the verification proved and what it did not
+
+It ran on a disposable stack (own network, temporary database, substitute language model and embedder, no key and no outbound call, `APP_ENV=test`) with synthetic accounts under `@eav.example.com`. It exercised the routes of the twelve functionalities (success, denied roles, invalid input, rollback; see the curl table and the suites of the change) and the committed Playwright specs `*.real-backend.spec.ts` against it.
+
+It did **not** prove: the quality of real model answers or of generated questions (TD-104), real rate limits (they were raised on the disposable stack), the Gemini quota or cost, the behaviour with real students (open R-D10, TD-003, TD-063, TD-064, TD-069 to TD-072, TD-114), or that the privacy-policy wording `2026-12-v3` is approved. `docs/api-spec.yml` and `docs/data-model.md` are unchanged by this change.
+
 ## Document ingestion: worker, model and limits
 
 Uploads (`POST /api/v1/subjects/{id}/documents`) store the file and a job in PostgreSQL and answer `202`; the **worker** (`python -m app.worker`, Compose service `worker`, image target `worker`) extracts text, chunks it, embeds it with the real model and writes the chunks. The API also loads the embedding model at startup for RAG queries (`POST /chat`). Follow the progress by listing the documents of the subject (`status`: `pending`, `processing`, `ready`, `failed`; a failed document has `error_code` and `error_message`).

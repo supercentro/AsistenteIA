@@ -1,0 +1,36 @@
+{"suite": "phase1b-topics", "id": "2-bm", "desc": "a PDF with bookmarks gets its topics from them (source bookmarks, revision 1)", "ok": true, "detail": "(200, 'bookmarks')"}
+{"suite": "phase1b-topics", "id": "2-nobm", "desc": "a PDF without bookmarks has no topics and is editable (revision 0)", "ok": true, "detail": ""}
+{"suite": "phase1b-topics", "id": "2-rank", "desc": "owner reads the ranking -> 200", "ok": true, "detail": "got 200"}
+{"suite": "phase1b-topics", "id": "2-rank-min", "desc": "ranking holds at most 5 topics, each with at least 5 students behind (answers >= 5)", "ok": true, "detail": "1"}
+{"suite": "phase1b-topics", "id": "2-rank-docs", "desc": "documents without topics are reported with the reason", "ok": true, "detail": "[{'document_id': '8fefa7ee-839a-4c66-b592-87007225b277', 'filename': 'indices.pdf', 'reason': 'not_defined'}, {'document_id': '0ab6abfe-1ea2-49bc-b1e3-bead8a23ba70', 'filename': 'transacciones.pdf', '"}
+{"suite": "phase1b-topics", "id": "2-rank-shape", "desc": "the ranking says its window and the minimum group; no student data", "ok": true, "detail": ""}
+{"suite": "phase1b-topics", "id": "2-d-get-student", "desc": "student reads topics -> 403", "ok": true, "detail": "got 403"}
+{"suite": "phase1b-topics", "id": "2-d-put-student", "desc": "student writes topics -> 403", "ok": true, "detail": "got 403"}
+{"suite": "phase1b-topics", "id": "2-d-get-anonymous", "desc": "anonymous reads topics -> 401", "ok": true, "detail": "got 401"}
+{"suite": "phase1b-topics", "id": "2-d-put-anonymous", "desc": "anonymous writes topics -> 401", "ok": true, "detail": "got 401"}
+{"suite": "phase1b-topics", "id": "2-d-get-administrator", "desc": "administrator reads topics -> 403/404", "ok": true, "detail": "got 403"}
+{"suite": "phase1b-topics", "id": "2-d-put-administrator", "desc": "administrator writes topics -> 403/404", "ok": true, "detail": "got 403"}
+{"suite": "phase1b-topics", "id": "2-d-get-other teacher", "desc": "other teacher reads topics -> 404", "ok": true, "detail": "got 404"}
+{"suite": "phase1b-topics", "id": "2-d-put-other teacher", "desc": "other teacher writes topics -> 404", "ok": true, "detail": "got 404"}
+{"suite": "phase1b-topics", "id": "2-d-nochange", "desc": "nothing changed after the refused writes", "ok": true, "detail": ""}
+{"suite": "phase1b-topics", "id": "2-d-otherdoc", "desc": "a document of another subject answers 404 -> 404", "ok": true, "detail": "got 404"}
+{"suite": "phase1b-topics", "id": "2-bad-empty-title", "desc": "invalid definition refused (empty title), never a 500", "ok": true, "detail": "422"}
+{"suite": "phase1b-topics", "id": "2-bad-blank-title", "desc": "invalid definition refused (blank title), never a 500", "ok": true, "detail": "422"}
+{"suite": "phase1b-topics", "id": "2-bad-long-title", "desc": "invalid definition refused (long title), never a 500", "ok": true, "detail": "422"}
+{"suite": "phase1b-topics", "id": "2-bad-control-char", "desc": "invalid definition refused (control char), never a 500", "ok": true, "detail": "422"}
+{"suite": "phase1b-topics", "id": "2-bad-direction-char", "desc": "invalid definition refused (direction char), never a 500", "ok": true, "detail": "422"}
+{"suite": "phase1b-topics", "id": "2-bad-page-0", "desc": "invalid definition refused (page 0), never a 500", "ok": true, "detail": "422"}
+{"suite": "phase1b-topics", "id": "2-bad-end-before-start", "desc": "invalid definition refused (end before start), never a 500", "ok": true, "detail": "422"}
+{"suite": "phase1b-topics", "id": "2-bad-past-last-page", "desc": "invalid definition refused (past last page), never a 500", "ok": true, "detail": "422"}
+{"suite": "phase1b-topics", "id": "2-bad-101-topics", "desc": "invalid definition refused (101 topics), never a 500", "ok": true, "detail": "422"}
+{"suite": "phase1b-topics", "id": "2-bad-nochange", "desc": "none of them changed the stored set", "ok": true, "detail": ""}
+{"suite": "phase1b-topics", "id": "2-bad-extra", "desc": "an unknown field is refused", "ok": true, "detail": "422"}
+{"suite": "phase1b-topics", "id": "2-put", "desc": "the owner defines three topics on a PDF without bookmarks", "ok": true, "detail": "200"}
+{"suite": "phase1b-topics", "id": "2-stale", "desc": "a write based on an older revision is refused (409 stale)", "ok": true, "detail": "(409, {'reason': 'stale'})"}
+{"suite": "phase1b-topics", "id": "2-untrusted", "desc": "a title with markup is stored as text (API returns it verbatim, escaped by the interface)", "ok": true, "detail": "200"}
+{"suite": "phase1b-topics", "id": "2-cite", "desc": "the question cites a page of transacciones.pdf", "ok": true, "detail": "(1, 'transacciones.pdf')"}
+{"suite": "phase1b-topics", "id": "2-four", "desc": "four eligible students asked about the topic: it is not ranked", "ok": true, "detail": "[]"}
+{"suite": "phase1b-topics", "id": "2-five", "desc": "five distinct eligible students: the topic is ranked", "ok": true, "detail": "['Transacciones ACID:5']"}
+{"suite": "phase1b-topics", "id": "2-order", "desc": "ordered by figure, at most 5", "ok": true, "detail": ""}
+{"suite": "phase1b-topics", "id": "2-padding", "desc": "eleven unapproved accounts asking the same changes no figure", "ok": true, "detail": "([5], [5])"}
+{"suite": "phase1b-topics", "id": "2-nolog", "desc": "the ranking of the other teacher's subject is not reachable", "ok": true, "detail": ""}

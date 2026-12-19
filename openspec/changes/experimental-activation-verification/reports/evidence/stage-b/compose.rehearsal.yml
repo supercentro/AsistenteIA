@@ -1,0 +1,15 @@
+# REHEARSAL ONLY (stage A): stands in for the two services of the owner's compose file that the override touches.
+# The database and the worker are plain containers created by stack.sh, so --no-deps must leave them alone.
+services:
+  backend:
+    image: asistenteia-eav-api:e291c64
+    env_file: ["${RUN_DIR}/api.base.env"]
+    labels: { reh.run: "${ID}" }
+    networks: { eav: { aliases: [api] } }
+  frontend:
+    image: asistenteia-eav-frontend:e291c64
+    env_file: ["${RUN_DIR}/web.base.env"]
+    labels: { reh.run: "${ID}" }
+    networks: { eav: { aliases: [web] } }
+networks:
+  eav: { external: true, name: "${EAV_NET}" }

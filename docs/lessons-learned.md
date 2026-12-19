@@ -78,6 +78,12 @@ Sources: `openspec/changes/archive/2026-10-27-project-scaffold/` and `.../2026-1
 | L78 | A focus-on-mount hook in a page that first shows a loading state never focuses anything | student-learning-progress | implemented |
 | L79 | A mandatory verification step left as "not done" in the final report has to be run before the merge, not deferred | student-learning-progress | implemented (manual practice) |
 | L80 | Files edited on Windows reach CI with CRLF, and a generated file goes stale when its source contract changes | student-learning-progress | implemented (manual practice) |
+| L81 | A read that loads every stored row and reduces it in Python passes the functional tests and fails the measurement | adaptive-learning-recommendations | implemented (manual practice) |
+| L82 | A fix for a review finding has to be tested with the partial case, not only with the total one | adaptive-learning-recommendations | implemented (manual practice) |
+| L83 | A change of the contract or of interface text has to pass the generated types and the format check before it is pushed | adaptive-learning-recommendations | implemented (manual practice) |
+| L84 | Aggregates over ended weeks and forward-only eligibility cannot be exercised live: the verification needs a documented date fixture on a disposable database | experimental-activation-verification | implemented (harness, TD-115) |
+| L85 | A session kept in memory and one shared account break parallel browser specs: reload ends the session and a logout revokes the others | experimental-activation-verification | implemented (`--workers=1`) |
+| L86 | A checklist tick needs evidence that matches its own Verify line; the first independent review of stage A failed on ticks without it | experimental-activation-verification | implemented (manual practice) |
 
 ## Lessons
 
@@ -767,3 +773,25 @@ Sources: `openspec/changes/archive/2026-10-27-project-scaffold/` and `.../2026-1
 - **Preventive measure:** after any edit of `docs/api-spec.yml` or of interface files, run `npm run check:api-types` and `npm run format:check` before pushing; if the whole suite cannot run, run at least those two, or say that the push relies on CI for them.
 - **Status:** applied (`6ab4dc3`); manual practice.
 - **Evidence:** the failed `frontend` runs of pull request #130 at `fbf163b`.
+
+
+### L84. Aggregates over ended weeks and forward-only eligibility cannot be exercised live
+
+- **What happened:** the activity window covers only ended weeks and eligibility counts only what happened after the operator's approval, so synthetic questions asked now never appeared in any figure. The first phase of the verification showed suppressed figures for the wrong reason.
+- **Preventive measure:** state in the plan how time is handled; on a disposable database move the message, conversation and approval times back by the same number of days, keeping their order; never do it on a database that holds anything else; on the persistent database respect real dates (owner decision of 2026-12-19).
+- **Status:** applied in the harness; residual in TD-115.
+- **Evidence:** `openspec/changes/experimental-activation-verification/reports/evidence/suite_phase1.py` and `eavlib.py` (`shift_days`).
+
+### L85. A session kept in memory and one shared account break parallel browser specs
+
+- **What happened:** the frontend keeps its token in memory only, so `page.goto` or a reload ends the session (a spec that did so passed for the wrong reason); and specs that share one teacher account failed intermittently because the logout of one raised the token version and revoked the others.
+- **Preventive measure:** move inside the application (links, history) in real-backend specs, assert on the network when a route must be closed, and run real-backend specs with `--workers=1` or one account per spec.
+- **Status:** applied (`e2e.sh` of the evidence, rewritten signals spec).
+- **Evidence:** `reports/2026-12-19-stage-A-verification.md` (F-2) and `frontend/e2e/teacher-signals.real-backend.spec.ts`.
+
+### L86. A checklist tick needs evidence that matches its own Verify line
+
+- **What happened:** the first independent review of stage A returned FAIL: tasks were ticked with an overall results table where the task asked for a snapshot per screen or for a quoted authorisation, and a curl row (a write that repeated the stored definition) looked like an accepted stale write.
+- **Preventive measure:** before ticking, read the task's Verify line and point to the file that satisfies it; leave the box open and say so when only part is covered; explain every surprising row of a manual table in the report.
+- **Status:** applied (tasks 9.2, 11.4 and 10.3 reopened); manual practice.
+- **Evidence:** the review notes in `reports/2026-12-19-stage-A-verification.md`.
