@@ -35,7 +35,7 @@ TDD evidence (task 2): `evidence/results/failing-run.txt` is the run before any 
 1. `main-flow.real-backend` expects the quoted sentence of the document in the answer; the substitute model never quotes it and the citation panel is collapsed (element found, "hidden"). It needs the real provider (stage B).
 2. `real-backend` "a real 429" needs the real rate limit, raised here.
 
-Playwright MCP was also used once (teacher signs in, opens the activity page, no console error); screenshot `evidence/results/eav-teacher-activity.png`.
+Playwright MCP was used on three screens (teacher activity page in the first run; administrator usage and student practice list in the second pass), no console error; screenshots `evidence/results/eav-*.png`.
 
 ## Findings (none fixed here; each goes to `/opsx:update` or a new change)
 
@@ -73,7 +73,7 @@ Real model quality (TD-104), real rate limits, Gemini quota and cost, behaviour 
 | 9 | Learning progress | PASS | phase 4 |
 | 10 | Adaptive recommendations | PASS | phase 4, deps |
 | 11 | Usage metering | PASS | phase 5, phase 6 |
-| 12 | Usage dashboard | PASS WITH GAPS: the text alternative of the charts was **not** checked in the browser (task 9.2 left open) | phase 5, `admin-usage` spec |
+| 12 | Usage dashboard | PASS WITH GAPS: the text alternative of the charts was **not** checked in the browser (text alternative later checked with mocks, task 9.2, see Closure of stage A) | phase 5, `admin-usage` spec |
 
 Playwright MCP walked three screens (see the second pass); the other screens (topics, signals, suggestions, preferences, saved practice, progress) are covered by the committed real-backend specs, not by MCP snapshots, so tasks 5.4, 6.3, 7.2 and 8.6 rest on those specs plus the three MCP screens. The run output is `evidence/results/playwright-real-backend.txt`.
 
@@ -93,7 +93,7 @@ The first review returned FAIL with three Majors, all in reports and tasks. Hand
 - **Correction found while rehearsing**: `LEARNING_PROGRESS_ENABLED` gates the evolution (`practice-evolution`) and the overview (`practice-overview`); `practice-progress` belongs to the saved-practice switch. The dependency suite had used `practice-progress` for "progress", so its progress cases proved only that history was missing. `suite_deps.py` now uses the overview and two cases were added (history without progress answers 404; with progress 200): 30 checks, 0 failures. The other suites assert the routes with all prerequisites on and are unaffected.
 - **Task 10.3 (rehearsal of the stage B scripts)**: `evidence/stage-b/` holds `activate-switch.sh` (writes an override file outside the repository, recreates only `backend` and `frontend` with `docker compose ... up -d --no-deps --no-build`, fails if the database or worker container id changes), `rollback.sh` (the same command without the override), a rehearsal compose file that stands in for the two services, `smoke.py` and `rehearse.sh`. The rehearsal ran the twelve switches one at a time in the order of design D8, with a smoke check before (404) and after (200) each, then the rollback and ten more 404 checks: 12 activations, 2 rollbacks, 32 smoke checks, 0 failures, guarded containers unchanged every time. SHA-256 of the scripts as rehearsed: `evidence/stage-b/rehearsal-checksums.txt`. What it does not prove: the owner's compose file (its bind mounts, build targets and env files) was not used; stage B step 13.1 must run the preflight against it before the first activation.
 - **Task 11.4 (Playwright MCP)**: three screens walked with MCP and zero console errors: teacher activity, administrator usage (with the second step), student practice list (`evidence/results/eav-*.png`); plus the committed suite (12 passed, 2 environment failures, see above).
-- **Task 9.2 stays open**: the usage screen showed its text table ("Detalle por día y modelo") and the indicators, but the chart tables ("Llamadas y fallos por día" and the cost table) appear only for provider days, and the substitute model produces none, so the text alternative of the charts can only be checked in stage B or with the mocked suite.
+- **Task 9.2 (superseded by the Closure of stage A, where it is checked with mocks)**: the usage screen showed its text table ("Detalle por día y modelo") and the indicators, but the chart tables ("Llamadas y fallos por día" and the cost table) appear only for provider days, and the substitute model produces none, so the text alternative of the charts can only be checked in stage B or with the mocked suite.
 - **Owner decisions of 2026-12-19**: `technical-debt.md` (TD-115) and `lessons-learned.md` (L84 to L86) updated; for stage B the real activity dates are respected and the first figures appear after the next week boundary (no date shift on the persistent database).
 - Leftover handling: the run folder kept two files of the rehearsal (`web.base.env`, the override); they were removed by literal name and `stack.sh down` now lists them. No container, network, volume or file of any run remains and `state.sh` is identical before and after.
 
@@ -101,7 +101,14 @@ The first review returned FAIL with three Majors, all in reports and tasks. Hand
 
 Verdict of the second review: PASS WITH GAPS, formally FAIL until three Majors were handled; no Blocker and no safety problem in the stage B scripts. Handled: TD-115 rewritten with the seven columns; the Rollback paragraph of the development guide now points to the rehearsed scripts; the stale sentences about MCP and the register were reconciled; run output saved. Dispositions and residuals:
 
-- **F-3 (main-flow E2E and the real 429 test cannot pass on the stage A stack)** is not a defect of the application. Disposition: it is a MUST gate to be met in stage B against the real provider and the real limits (TD-115 item 4); **the owner must accept this disposition** before 12.2 can be ticked.
+- **F-3 (main-flow E2E and the real 429 test cannot pass on the stage A stack)** is not a defect of the application. Disposition: it is a MUST gate to be met in stage B against the real provider and the real limits (TD-115 item 4); the owner accepted this disposition on 2026-12-19 (see Closure of stage A).
 - The rehearsal proves only the activate and rollback scripts byte for byte; `smoke.py` uses the disposable harness and cannot run on the owner's stack, so a stage B smoke check has to be written under 13.x, as do the backup, account, approval and purge-unchanged steps (13.2 to 13.5, 13.15).
 - `GUARD_CONTAINERS` is optional in the scripts (an unset value guards nothing); stage B must set it. The rehearsal did not re-check that metering and the browser-only switch are off after the rollback, and the recommendations smoke proves the container environment, not the page. Changing the scripts would change the checksums, so this was left as a note.
-- The index of `docs/lessons-learned.md` jumps from L80 to L84 (L81 to L83 have entries but no index rows); pre-existing, reported and not changed.
+- The index of `docs/lessons-learned.md` jumps from L80 to L84 (L81 to L83 have entries but no index rows); pre-existing; corrected in the Closure of stage A (rows L81 to L83 added).
+
+## Closure of stage A (owner's instruction of 2026-12-19, second message)
+
+- **F-3 accepted as a mandatory gate of stage B** (owner, TD-115 item 4): the committed main-flow E2E against the real provider and the real rate-limit test must pass in stage B before the change is considered delivered. It is not a defect of stage A.
+- **Task 9.2 (text alternative of the charts), by mocks**: `frontend/e2e/admin-usage.mocked.spec.ts` (3 passed, run on a private port with the API origin stubbed; output in `evidence/results/admin-usage-mocked.txt`) asserts the tables "Llamadas y fallos por día" and "Coste estimado por día" (with "Desconocido" for unknown cost) and the budget states; `src/pages/AdminUsage.test.tsx` (14 passed) covers "the series as tables". The real stack cannot show them because the substitute model produces no provider day (see the second pass). Nothing else was re-run: the earlier controls were sufficient.
+- **Index of `lessons-learned.md`**: rows L81 to L83 added (their sections already existed).
+- **Independent confirmation of the three Majors**: see the section below.

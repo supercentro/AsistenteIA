@@ -78,6 +78,9 @@ Sources: `openspec/changes/archive/2026-10-27-project-scaffold/` and `.../2026-1
 | L78 | A focus-on-mount hook in a page that first shows a loading state never focuses anything | student-learning-progress | implemented |
 | L79 | A mandatory verification step left as "not done" in the final report has to be run before the merge, not deferred | student-learning-progress | implemented (manual practice) |
 | L80 | Files edited on Windows reach CI with CRLF, and a generated file goes stale when its source contract changes | student-learning-progress | implemented (manual practice) |
+| L81 | A read that loads every stored row and reduces it in Python passes the functional tests and fails the measurement | adaptive-learning-recommendations | implemented (manual practice) |
+| L82 | A fix for a review finding has to be tested with the partial case, not only with the total one | adaptive-learning-recommendations | implemented (manual practice) |
+| L83 | A change of the contract or of interface text has to pass the generated types and the format check before it is pushed | adaptive-learning-recommendations | implemented (manual practice) |
 | L84 | Aggregates over ended weeks and forward-only eligibility cannot be exercised live: the verification needs a documented date fixture on a disposable database | experimental-activation-verification | implemented (harness, TD-115) |
 | L85 | A session kept in memory and one shared account break parallel browser specs: reload ends the session and a logout revokes the others | experimental-activation-verification | implemented (`--workers=1`) |
 | L86 | A checklist tick needs evidence that matches its own Verify line; the first independent review of stage A failed on ticks without it | experimental-activation-verification | implemented (manual practice) |

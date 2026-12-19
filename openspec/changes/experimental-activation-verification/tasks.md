@@ -64,7 +64,7 @@
 ## 9. Phase 5: usage metering and dashboard (switches 11 and 12)
 
 - [x] 9.1 Metering on: one row per model call without content or identity; the dashboard off: 404 for an administrator; on: an administrator with MFA reads aggregates by day and model, filters by date and model, sees the budget status and the text equivalent of the charts; a teacher, a student and an anonymous caller are refused; nothing per student, teacher, subject or conversation.
-- [ ] 9.2 Browser: Playwright MCP and the committed spec of the administrator, plus a check of the text alternative of the charts.
+- [x] 9.2 Browser: Playwright MCP and the committed spec of the administrator, plus a check of the text alternative of the charts.
 
 ## 10. Phase 6: everything on, rollback and closure of stage A
 
@@ -84,7 +84,7 @@
 ## 12. Review and closure of stage A
 
 - [x] 12.1 Findings: classify every defect (Blocker, Major, Minor, Question) and trace it to its capability and scenario; none is fixed here: each goes to `/opsx:update` or a new change; residual risks to `docs/technical-debt.md` and lessons to `docs/lessons-learned.md` with evidence.
-- [ ] 12.2 Independent adversarial review (`adversarial-review` skill, a separate subagent or clean-context session, not the implementing session), because the change handles personal data and authorisation. Verify: the report records findings, fixes and the verdict; no open blocker or major.
+- [x] 12.2 Independent adversarial review (`adversarial-review` skill, a separate subagent or clean-context session, not the implementing session), because the change handles personal data and authorisation. Verify: the report records findings, fixes and the verdict; no open blocker or major.
 - [x] 12.3 Final verification of the MUST gates of `docs/base-standards.md` section 9 for what the change touches (secrets, lint, no real service, documentation), re-run after the last edit; `openspec validate experimental-activation-verification --strict` and `openspec validate --all --strict`. Verify: outputs in the final report.
 - [ ] 12.4 Commit and Pull Request of stage A (the reports, the specs under `frontend/e2e/`, the documentation); merge only with the owner's authorisation. The change is **not archived** until section 13 is either done or explicitly cancelled by the owner.
 

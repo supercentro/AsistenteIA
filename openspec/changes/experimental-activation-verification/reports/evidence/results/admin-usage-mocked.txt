@@ -1,0 +1,8 @@
+
+Running 3 tests using 3 workers
+
+  ok 1 [chromium] › e2e\admin-usage.mocked.spec.ts:58:3 › a teacher is offered no usage link and cannot open the screen (1.1s)
+  ok 3 [chromium] › e2e\admin-usage.mocked.spec.ts:58:3 › a student is offered no usage link and cannot open the screen (1.1s)
+  ok 2 [chromium] › e2e\admin-usage.mocked.spec.ts:14:1 › an administrator reaches the usage screen from the navigation and filters it (1.4s)
+
+  3 passed (2.1s)
