@@ -1,0 +1,77 @@
+PASS create-teacher teacher01
+PASS create-teacher teacher02
+PASS register student01
+PASS register student02
+PASS register student03
+PASS register student04
+PASS register student05
+PASS register student06
+PASS register student07
+PASS register student08
+PASS register student09
+PASS register student10
+PASS register student11
+PASS register student12
+PASS login teacher01
+PASS login teacher02
+PASS login student01
+PASS student01 accepts 2026-12-v3
+PASS login student02
+PASS student02 accepts 2026-12-v3
+PASS login student03
+PASS student03 accepts 2026-12-v3
+PASS login student04
+PASS student04 accepts 2026-12-v3
+PASS login student05
+PASS student05 accepts 2026-12-v3
+PASS login student06
+PASS student06 accepts 2026-12-v3
+PASS login student07
+PASS student07 accepts 2026-12-v3
+PASS login student08
+PASS student08 accepts 2026-12-v3
+PASS login student09
+PASS student09 accepts 2026-12-v3
+PASS login student10
+PASS student10 accepts 2026-12-v3
+PASS login student11
+PASS student11 accepts 2026-12-v3
+PASS login student12
+PASS student12 accepts 2026-12-v3
+PASS create subject [EAV] Bases de Datos
+PASS upload modelo-relacional.pdf to [EAV] Bases de Datos
+PASS upload transacciones.pdf to [EAV] Bases de Datos
+PASS upload indices.pdf to [EAV] Bases de Datos
+PASS create subject [EAV] Redes
+PASS upload redes.pdf to [EAV] Redes
+PASS create subject [EAV] Otra materia
+PASS upload redes.pdf to [EAV] Otra materia
+PASS documents of [EAV] Bases de Datos processed: ['ready']
+PASS documents of [EAV] Redes processed: ['ready']
+PASS documents of [EAV] Otra materia processed: ['ready']
+PASS enrol student01 in [EAV] Bases de Datos
+PASS enrol student02 in [EAV] Bases de Datos
+PASS enrol student03 in [EAV] Bases de Datos
+PASS enrol student04 in [EAV] Bases de Datos
+PASS enrol student05 in [EAV] Bases de Datos
+PASS enrol student06 in [EAV] Bases de Datos
+PASS enrol student07 in [EAV] Bases de Datos
+PASS enrol student08 in [EAV] Bases de Datos
+PASS enrol student09 in [EAV] Bases de Datos
+PASS enrol student10 in [EAV] Bases de Datos
+PASS enrol student11 in [EAV] Bases de Datos
+PASS enrol student12 in [EAV] Bases de Datos
+PASS enrol student01 in [EAV] Redes
+PASS enrol student02 in [EAV] Redes
+PASS enrol student03 in [EAV] Redes
+PASS enrol student04 in [EAV] Redes
+PASS enrol student05 in [EAV] Redes
+PASS enrol student06 in [EAV] Redes
+PASS enrol student07 in [EAV] Redes
+PASS enrol student08 in [EAV] Redes
+PASS enrol student09 in [EAV] Redes
+PASS enrol student10 in [EAV] Redes
+PASS enrol student11 in [EAV] Redes
+PASS enrol student12 in [EAV] Redes
+PASS enrol student01 in the other teacher's subject
+DONE 2 teachers, 12 students, 3 subjects

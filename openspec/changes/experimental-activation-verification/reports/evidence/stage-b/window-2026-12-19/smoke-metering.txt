@@ -1,0 +1,4 @@
+FAIL metering: the chat answers [status 502]
+FAIL main flow (F-3): an answer with text and at least one source, not the no-material reply [no_material None, sources 0]
+FAIL metering on: 1 provider call(s) counted for one answer [counted 2]
+## smoke metering on: 0 passed, 3 failed

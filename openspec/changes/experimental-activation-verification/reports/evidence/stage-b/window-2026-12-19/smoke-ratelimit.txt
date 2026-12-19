@@ -1,0 +1,7 @@
+PASS ratelimit: a 429 arrives within the probes
+PASS ratelimit: the answers before the 429 are 401, never a 5xx
+PASS ratelimit: Retry-After is an integer of 1..120 seconds
+PASS ratelimit: the browser origin may read Retry-After (allowed origin and Access-Control-Expose-Headers)
+PASS ratelimit: no provider call was counted
+PASS ratelimit: after the wait the limit is lifted (401, not 429)
+## smoke ratelimit: 6 passed, 0 failed

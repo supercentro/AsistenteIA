@@ -1,0 +1,12 @@
+students 1..4:  Container asistenteia-cli-run-52322d187fd7 Creating 
+ Container asistenteia-cli-run-52322d187fd7 Created 
+Approved 4 student account(s); 0 already in that state
+2026-12-19 22:45:45,765 INFO app.cli operator command=approve-student count=4 result=ok
+students 5..9:  Container asistenteia-cli-run-bad61f46b1c4 Creating 
+ Container asistenteia-cli-run-bad61f46b1c4 Created 
+Approved 5 student account(s); 0 already in that state
+2026-12-19 22:45:48,097 INFO app.cli operator command=approve-student count=5 result=ok
+students 1..12:  Container asistenteia-cli-run-a80ecfbbdaeb Creating 
+ Container asistenteia-cli-run-a80ecfbbdaeb Created 
+Approved 3 student account(s); 9 already in that state
+2026-12-19 22:45:50,158 INFO app.cli operator command=approve-student count=3 result=ok

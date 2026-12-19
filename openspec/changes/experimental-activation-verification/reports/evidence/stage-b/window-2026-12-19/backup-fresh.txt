@@ -1,0 +1,17 @@
+## backup asistenteia_stageB_20261219T224010Z
+PASS dump (read-only session)
+PASS roles
+PASS nothing was written between the fingerprints, so the dump matches them
+PASS checksums match in both folders
+size: 285799 bytes; tables fingerprinted: 19
+PASS pg_restore --list reads the dump
+## restore proof in a disposable cluster (internal network, no published port, memory only)
+PASS isolated network
+PASS cluster
+PASS cluster ready
+PASS roles restored
+PASS restore
+PASS restored data equals the database, table by table (count and digest)
+revision of the restored copy: 0019
+PASS the disposable cluster and its network are removed
+BACKUP AND RESTORE PROOF DONE: asistenteia_stageB_20261219T224010Z
