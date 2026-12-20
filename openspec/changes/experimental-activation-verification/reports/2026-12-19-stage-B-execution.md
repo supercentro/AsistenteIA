@@ -85,3 +85,11 @@ The agent never sees the key, the password or the secret. Nothing below is run t
 4. `bash owner-admin-setup.sh create-admin admin@seed.example.com` asks for the password twice, hidden.
 5. `bash owner-admin-setup.sh enroll admin@seed.example.com` prints the `otpauth://` address and the Base32 secret **once**, only in your terminal: add it to your authenticator app, then clear the terminal. If you lose it, `admin-mfa-reset` exists.
 6. Tell the agent only "done". The agent then activates switch 12 with `MFA_ENV_FILE` pointing at that file (its content is never read), checks the guards (401 anonymous, 403 teacher) and the container environment, and you sign in at `http://localhost:5173` as the administrator with your password and the six-digit code to check the dashboard (this is the 200 that the agent cannot check).
+
+## 8. Switch 12 (2026-12-20)
+
+- The owner generated the key, created the administrator `admin@seed.example.com` and enrolled the MFA in their own terminal. The agent never saw the key, the password or the TOTP secret; only the existence and size of the key file were checked.
+- `activate-switch.sh` with the twelve switches and `MFA_ENV_FILE` (file named in the override, never read): PASS. Environment read-back matches, `MFA_MASTER_KEY` present in the backend, db and worker containers unchanged, API health 200.
+- `smoke_b.py check dashboard on`: 2 passed, 0 failed (anonymous 401, teacher 403). The 200 with the administrator session is the owner's check in the browser at the local port 5173 and is NOT recorded as done.
+- No Gemini call in this step: still 4 of 40.
+- Still pending: owner's dashboard check (13.15), weekly close after 2026-12-21 01:00 UTC (13.7), owner's reading of TD-104 (13.11), handover (13.16).
