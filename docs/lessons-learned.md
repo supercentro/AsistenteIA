@@ -85,6 +85,10 @@ Sources: `openspec/changes/archive/2026-10-27-project-scaffold/` and `.../2026-1
 | L85 | A session kept in memory and one shared account break parallel browser specs: reload ends the session and a logout revokes the others | experimental-activation-verification | implemented (`--workers=1`) |
 | L86 | A checklist tick needs evidence that matches its own Verify line; the first independent review of stage A failed on ticks without it | experimental-activation-verification | implemented (manual practice) |
 | L87 | Data made presentable for a demo must be labelled apart from validated behaviour; a build is not proven by editing it, only by running it | functional-demo-environment | implemented (manual practice) |
+| L88 | A review verdict covers one commit: what is merged after it is not reviewed unless it is said | ui-minimalist-redesign (PR #127) | pending (manual practice) |
+| L89 | Asking for "the official workflow" does not invoke its commands: name them | prompts.md (personal-data-erasure, subjects-and-enrollments) | pending (manual practice) |
+| L90 | A summary table or index copied from its entries drifts from them: 16 of 87 rows of this table were missing | lessons-learned (review of 2026-12-20) | pending (manual practice) |
+| L91 | Archiving moves a change's folder, so evidence paths written before it stop resolving | lessons-learned and technical-debt (review of 2026-12-20) | pending (manual practice) |
 
 ## Lessons
 
@@ -803,3 +807,31 @@ Sources: `openspec/changes/archive/2026-10-27-project-scaffold/` and `.../2026-1
 - **Preventive measure:** label every figure that depends on artificial data as demo data in the guide, the report and the spec; check each number of a guide with a query before publishing; after changing a build script, run it again in a disposable second environment rather than relying on `bash -n`. Residual limit: TD-116.
 - **Status:** applied (guide, report and spec of `functional-demo-environment`); manual practice.
 - **Evidence:** `openspec/changes/functional-demo-environment/reports/2026-12-20-adversarial-review.md`.
+
+### L88. A review verdict covers one commit: what is merged after it is not reviewed unless it is said
+
+- **What happened:** in `ui-minimalist-redesign` the independent second review and the automatic Codex review of PR #127 cover commit `c31bc6c`. The merged head was `05a81d1`; the two commits in between, `a7bd3c3` and `05a81d1`, changed 17 files (9 of them frontend code and tests, among them `ConfirmPanel.tsx`). The step 6 report says only that "the changes of this step were not independently reviewed", and the PR page still shows a review with no findings.
+- **Preventive measure:** write the reviewed commit in every review report; before merging, compare it with the head (`git log <reviewed>..<head>`) and either have the later code reviewed or state in the PR description which commits were not.
+- **Status:** pending (manual practice). Related: L25 covers the gates after a late edit, not the reviews.
+- **Evidence:** `openspec/changes/archive/2026-12-16-ui-minimalist-redesign/reports/2026-12-16-step-6-second-review.md`; commits `c31bc6c..05a81d1` of PR #127.
+
+### L89. Asking for "the official workflow" does not invoke its commands: name them
+
+- **What happened:** in `prompts.md`, the prompts of `subjects-and-enrollments` and `personal-data-erasure` ask to proceed "through the official workflow" (`workflow oficial`) without naming a command, while the prompts that name `/opsx:propose` or `/opsx:apply` (for example section 27, `/opsx:propose KAN-1`) leave an unambiguous record. `/opsx:apply` appears 12 times in the 25 sections of `prompts.md`. This is an observation: its effect on the outcome of those changes is not proven.
+- **Preventive measure:** put the command and the change name in the prompt (`/opsx:apply <change-name>`), and state the approval it needs; keep the prompt short and leave the procedure to the command.
+- **Status:** pending (manual practice).
+- **Evidence:** `prompts.md`, sections of `subjects-and-enrollments` and `personal-data-erasure`, and section 27.
+
+### L90. A summary table or index copied from its entries drifts from them
+
+- **What happened:** the summary table at the top of this document has no row for L50-L57, L62 and L70-L76 (16 of the 87 entries that have a heading), and neither a row nor a heading for L60 and L61. Nothing compares the table with the headings, so the gaps grew over several changes.
+- **Preventive measure:** when a change appends a lesson, compare the list of rows with the list of headings before closing; keep a status or an index in the document that owns it and link to it from elsewhere (see L06).
+- **Status:** pending (manual practice); the missing rows are not added by this entry.
+- **Evidence:** comparison of `^| L` rows with `^### L` headings in this file (2026-12-20).
+
+### L91. Archiving moves a change's folder, so evidence paths written before it stop resolving
+
+- **What happened:** six evidence paths in this document (in L15 `subjects-and-enrollments`, L16 `frontend-foundation`, L63, L65 and L66 `student-learning-profile`, and L87 `functional-demo-environment`) and two in `docs/technical-debt.md` (`security-hardening-supply-chain`, `source-attribution-offline-evaluation`) point to `openspec/changes/<name>/` although those changes were archived to `openspec/changes/archive/<date>-<name>/`. L87 was written the day the change was archived.
+- **Preventive measure:** write the path the evidence will have after archive (`openspec/changes/archive/<date>-<name>/...`) when the archive date is known, and check every cited path at archive time.
+- **Status:** pending (manual practice); the existing paths are not corrected by this entry.
+- **Evidence:** existence check of every `openspec/changes/...` path cited in the two documents (2026-12-20); the archived folders exist.
