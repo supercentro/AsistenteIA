@@ -18,5 +18,5 @@
 - [x] 3.4e The owner's stack on 5173/8000 was only visited anonymously for 70 s as a control (no sign-in, no write); no authentication code, standard or installed workflow was changed. Verify: `reports/2026-12-20-relay-reload-fix.md`, section Scope
 - [x] 3.4f The owner repeated the manual test of the demo on localhost:15173 after the relay fix and confirmed that the session is no longer lost during navigation (owner's message of 2026-12-20; accounts and duration not stated). Verify: `reports/2026-12-20-relay-reload-fix.md`, section Owner's manual validation
 - [x] 3.4g Controls before closing: `openspec validate --all --strict`, CI of the fix commit `bcb17a3` (green; the CI of the later documentation commits is read in the pull request), the two automated review findings answered (relay: fixed; attempt order: latent, 0 groups affected, comment corrected) and the recommendation GO/NO-GO. Verify: `reports/2026-12-20-relay-reload-fix.md`, section Closing controls
-- [ ] 3.4c Owner review of the pull request
-- [ ] 3.5 Before removing the worktree `AsistenteIA-demo-wt`: run `demo-stack.sh down` (the demo mounts its code)
+- [x] 3.4c Owner review and authorisation to merge and archive (owner's message of 2026-12-20)
+- [x] 3.5 Recorded: the running demo mounts the code of the worktree `AsistenteIA-demo-wt`, which therefore is NOT removed at closure; remove it only after `demo-stack.sh down` (listed in the closing report)
