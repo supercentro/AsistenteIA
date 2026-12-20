@@ -4,7 +4,7 @@ Disposable copy of the synthetic `[PRUEBA]` scenario with four closed weeks. Eve
 
 ## Start, stop, remove
 
-From the repository root of this change (Git Bash):
+Requirements: Windows with Docker Desktop, Git Bash and Python on the host; the local images `asistenteia-backend`, `asistenteia-worker`, `asistenteia-frontend`, `asistenteia-migrate:0019-candidate` and `pgvector/pgvector:0.8.7-pg15`; the source database container (`asistenteia-db-1`) running, because it is read once. From the repository root (Git Bash):
 
 ```
 bash openspec/changes/functional-demo-environment/reports/evidence/demo/demo-stack.sh build    # ~1 min, needs Docker and the images of the local stack
@@ -13,7 +13,7 @@ bash .../demo-stack.sh admin     # optional: demo administrator with its own MFA
 ```
 
 - Web: http://localhost:15173 · API: http://127.0.0.1:18000/api/v1 (loopback only). The owner's stack on 5173/8000 is not involved.
-- Accounts (all `@seed.example.com`): `teacher01` (Bases de Datos), `teacher02` (Inteligencia Artificial), `student01`..`student12`. One password for all, generated at each build and written to `C:\Users\anico\AsistenteIA-local\eav-demo\demo-credentials.txt` (outside any repository). It is not the operational password of any account.
+- Accounts (all `@seed.example.com`): `teacher01` (Bases de Datos), `teacher02` (Inteligencia Artificial), `student01`..`student12`. One password for all, generated at each build and written to `eav-demo\demo-credentials.txt` under the local folder `AsistenteIA-local` of your user profile (outside any repository). It is not the operational password of any account.
 - `down` removes containers, network, volume and files. `build` again recomputes the four weeks from the then last closed Sunday.
 
 ## Weeks of the history (build of 2026-12-20; anchor Sunday 2026-12-13)
@@ -33,20 +33,20 @@ Weeks before 2026-11-16 are shown as suppressed (`null`) by design: eligibility 
 2. **Frequent topics**: 5 topics ranked per subject (those cited by at least 5 students). Topics asked by fewer stay hidden.
 3. **Learning signals** (experimental, catalogue `v3-draft`): 3 topics in Bases de Datos, 4 in Inteligencia Artificial, each with at least 5 students with a signal and 5 asking without one.
 4. **Suggestions**: composed in the browser from topic and signal figures; they appear when those figures exist.
-5. **Practice questions**: 12 published questions per subject; the teacher can unpublish and republish. Generating new ones needs a provider and is not available (no provider key).
+5. **Practice questions**: 24 published questions per subject (8 documents, 3 each); the teacher can unpublish and republish. Generating new ones needs a provider and is not available (no provider key).
 
 ## Students (student01..student12)
 
 | Student | What to see |
 |---|---|
-| 01 | strong results; history of 4 saved practices |
+| 01 | strong results; 8 saved practices (one per document, both subjects) |
 | 02 | about 60 % |
 | 03 | weak results (about 25 %): four "reinforce" recommendations |
-| 04 | improving: evolution over several weeks on one document, 6 saved practices |
+| 04 | improving: 12 saved practices; the documents with three attempts show an evolution over several weeks |
 | 05 | declining: recommendations `reinforce`, `look`, `look`, `start` |
 | 06 | irregular results |
-| 07 | reads and asks, practises nothing |
-| 08 | no activity: every empty state |
+| 07 | asks questions, practises nothing: empty history, progress and recommendations |
+| 08 | asks the most questions (16 conversations) but has no saved practice: same empty practice states as 07 |
 | 09 | one document at 100 %: three `start` recommendations |
 | 10, 11, 12 | partial, concentrated and broad practice |
 
@@ -56,6 +56,8 @@ For each: **Preferences** (choose per subject; deletable), **Practice** (answers
 
 By default the demo has no administrator. `demo-stack.sh admin` creates `demo-admin@seed.example.com` with the demo password and prints nothing secret; the TOTP enrolment data go only to the credentials file. The dashboard shows no data (the metering is emptied in the copy).
 
-## What is artificial
+## What is demo data and what is validated
 
-Dates were moved and citation markers were added to the copy of the answers so the aggregates have content; neither exists in the persistent data. The demo shows behaviour of the application, not the quality of a real model (TD-104) and is not authorisation for real students (R-D10).
+**Demo data (artificial, to see the screens):** the dates moved to four weeks, the answers of the substitute model, and the citation markers appended to them in the copy. The simulated model writes no citation marker; without the added ones the topic ranking and the learning signals are empty, and that is also true of the `[PRUEBA]` data on the persistent database. So the topics (5 per subject), the signals (3 and 4) and `no_cited_source_rate` of about 0.155 show only that the screens and routes work with such data. They do **not** validate how a real model cites, the quality of its answers or the accuracy of the signal catalogue.
+
+**Real validations (elsewhere):** isolation, thresholds, ownership and suppression are covered by the test suite and the stage B report; behaviour with a real model stays pending (TD-104 and the 13 Gemini calls of stage B). The demo is not authorisation for real students (R-D10).

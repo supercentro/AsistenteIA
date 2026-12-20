@@ -10,7 +10,8 @@ set -u -o pipefail
 export MSYS_NO_PATHCONV=1
 HERE="$(cd "$(dirname "$0")" && pwd)"
 LOCAL="$(cygpath -m "$USERPROFILE")/AsistenteIA-local"; DEMO="$LOCAL/eav-demo"
-CODE="$(cygpath -m "${DEMO_CODE_ROOT:-$(cd "$HERE/../../../../../.." && pwd)}")"  # the repository root that holds this change
+CODE="$(cygpath -m "${DEMO_CODE_ROOT:-$(git -C "$HERE" rev-parse --show-toplevel)}")"  # the repository root (also after the change is archived)
+[ -d "$CODE/backend/app" ] || { echo "FAIL $CODE/backend/app not found (set DEMO_CODE_ROOT)"; exit 1; }
 API_PORT=${DEMO_API_PORT:-18000}; WEB_PORT=${DEMO_WEB_PORT:-15173}; SOURCE_DB=${DEMO_SOURCE_DB:-asistenteia-db-1}
 API_IMG=${DEMO_API_IMAGE:-asistenteia-backend:latest}; WORKER_IMG=${DEMO_WORKER_IMAGE:-asistenteia-worker:latest}; WEB_IMG=${DEMO_WEB_IMAGE:-asistenteia-frontend:latest}
 DB_IMG=pgvector/pgvector:0.8.7-pg15
@@ -110,7 +111,7 @@ start_app() {
 
 case "${1:-}" in
 build)
-  for p in $API_PORT $WEB_PORT; do case "$p" in 5173|8000|5442|5434) die "port $p belongs to the owner's stack";; esac; python -c "import socket;s=socket.socket();s.bind(('127.0.0.1',$p))" 2>/dev/null || die "port $p is taken"; done
+  for p in $API_PORT $WEB_PORT; do case "$p" in 5173|8000|5442|5434) die "port $p belongs to the owner's stack";; esac; python -c "import socket;s=socket.socket();s.bind(('127.0.0.1',$p))" 2>/dev/null || die "port $p is taken"; [ -z "$(docker ps -q --filter publish=$p)" ] || die "port $p is published by a container"; done
   for im in $API_IMG $WORKER_IMG $WEB_IMG $DB_IMG $MIGRATE_IMG; do docker image inspect "$im" >/dev/null 2>&1 || die "image $im missing"; done
   docker inspect "$SOURCE_DB" >/dev/null 2>&1 || die "source database container $SOURCE_DB not found"
   [ -z "$(docker ps -aq --filter label=purpose=eav-demo)" ] && [ -z "$(docker volume ls -q --filter name=^$VOL$)" ] && [ ! -e "$DEMO/secrets.env" ] || die "a demo already exists: demo-stack.sh down first"
@@ -121,9 +122,10 @@ names=["PG_PASSWORD","DB_MIGRATOR_PASSWORD","DB_APP_PASSWORD","DB_WORKER_PASSWOR
 open(sys.argv[1],"w").write("".join(f"{n}={secrets.token_hex(24)}\n" for n in names)+"DEMO_PASSWORD=Demo-"+secrets.token_urlsafe(12)+"\n")
 PY
   . "$DEMO/secrets.env"
+  printf "POSTGRES_USER=asistente\nPOSTGRES_DB=postgres\nPOSTGRES_PASSWORD=%s\n" "$PG_PASSWORD" > "$DEMO/db.env"
   docker network create --internal --label purpose=eav-demo "$NET" >/dev/null || die "network"
   docker volume create --label purpose=eav-demo "$VOL" >/dev/null || die "volume"
-  docker run -d --label purpose=eav-demo --name "$DB" --network "$NET" --network-alias db -e POSTGRES_USER=asistente -e POSTGRES_DB=postgres -e POSTGRES_PASSWORD="$PG_PASSWORD" -v "$VOL:/var/lib/postgresql/data" "$DB_IMG" >/dev/null || die "db"
+  docker run -d --label purpose=eav-demo --name "$DB" --network "$NET" --network-alias db --env-file "$DEMO/db.env" -v "$VOL:/var/lib/postgresql/data" "$DB_IMG" >/dev/null || die "db"
   for i in $(seq 1 60); do docker exec "$DB" pg_isready -h 127.0.0.1 -U asistente >/dev/null 2>&1 && break; sleep 1; done
   docker exec "$DB" pg_isready -h 127.0.0.1 -U asistente >/dev/null || die "db not ready"
   { echo "ADMIN_DATABASE_URL=$(U asistente "$PG_PASSWORD" postgres)"; grep -E '^DB_.*_PASSWORD=' "$DEMO/secrets.env"; } > "$DEMO/admin.env"
@@ -149,9 +151,9 @@ PY
   [ "${spread_ok:-0}" = 1 ] || { tail -3 "$DEMO/spread.err"; die "no salt satisfied the rules"; }
   rm -f "$DEMO/spread.err"
   # demo logins: ONE new password for the 14 synthetic accounts (not the operational ones), hashed by the application itself
-  HASH=$(printf '%s' "$DEMO_PASSWORD" | docker run --rm -i "${CM[@]}" "$API_IMG" python -c "import sys;from app.core.security import PasswordService;print(PasswordService().hash(sys.stdin.read()))") || die "hash"
+  HASH=$(printf '%s' "$DEMO_PASSWORD" | docker run --rm -i --network none "${CM[@]}" "$API_IMG" python -c "import sys;from app.core.security import PasswordService;print(PasswordService().hash(sys.stdin.read()))") || die "hash"
   [ -n "$HASH" ] || die "empty hash"
-  printf "update users set password_hash = :'h', token_version = token_version + 1;\n" | sql -v h="$HASH" || die "demo logins"
+  printf "update users set password_hash = '%s', token_version = token_version + 1;\n" "$HASH" | sql || die "demo logins"
   { echo "Demo environment (disposable). Web http://localhost:$WEB_PORT  API http://localhost:$API_PORT/api/v1"
     echo "Password of every demo account: $DEMO_PASSWORD"
     echo "Accounts: teacher01@seed.example.com (Bases de Datos), teacher02@seed.example.com (Inteligencia Artificial), student01..student12@seed.example.com"; } > "$DEMO/demo-credentials.txt"
@@ -174,8 +176,9 @@ status) docker ps -a --filter label=purpose=eav-demo --format '{{.Names}} {{.Sta
 down)
   docker rm -f -v $(docker ps -aq --filter label=purpose=eav-demo) >/dev/null 2>&1
   docker network rm "$NET" >/dev/null 2>&1; docker volume rm "$VOL" >/dev/null 2>&1
-  [ -d "$DEMO" ] && rm -f "$DEMO"/secrets.env "$DEMO"/admin.env "$DEMO"/migrate.env "$DEMO"/cli.env "$DEMO"/api.env "$DEMO"/web.env "$DEMO"/worker.env "$DEMO"/demo-credentials.txt "$DEMO"/spread.out "$DEMO"/admin-mfa.txt && rmdir "$DEMO" 2>/dev/null
-  echo "PASS the demo is removed: containers, network, volume and files"
+  [ -d "$DEMO" ] && rm -rf "$DEMO"
+  left=$(docker ps -aq --filter label=purpose=eav-demo | wc -l)$(docker volume ls -q --filter label=purpose=eav-demo | wc -l)$(docker network ls -q --filter label=purpose=eav-demo | wc -l)
+  if [ "$left" = 000 ] && [ ! -e "$DEMO" ]; then echo "PASS the demo is removed: containers, network, volume and files"; else echo "FAIL something of the demo is left (containers/volumes/networks: $left)"; exit 1; fi
   ;;
 *) sed -n 2,10p "$0"; exit 1;;
 esac

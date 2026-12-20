@@ -10,6 +10,8 @@ delete from users where email <> all (array['teacher01@seed.example.com','teache
   'student01@seed.example.com','student02@seed.example.com','student03@seed.example.com','student04@seed.example.com',
   'student05@seed.example.com','student06@seed.example.com','student07@seed.example.com','student08@seed.example.com',
   'student09@seed.example.com','student10@seed.example.com','student11@seed.example.com','student12@seed.example.com']);
+-- the hashes copied from the source must not survive a failed build: replaced by an unusable value until the demo logins are set
+update users set password_hash = '!', token_version = token_version + 1;
 truncate operator_audit_events;
 truncate llm_usage_events;   -- the operational metering is not copied; the demo has no provider usage
 alter table users enable trigger user;

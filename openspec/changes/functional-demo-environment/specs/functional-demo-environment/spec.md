@@ -29,9 +29,24 @@ The spread SHALL place conversations and saved attempts in the four weeks that e
 - **WHEN** students with different profiles read their history, evolution, progress and recommendations
 - **THEN** each sees its own state, including empty ones, and no student sees another's data
 
+### Requirement: Demo data are labelled and are not a validation
+The spread SHALL append citation markers to the stored answers of the copy only, because the substitute model writes none and without them topics and signals stay empty; every document of this change that shows a figure derived from them SHALL say that it is demo data and that it does not validate how a real model cites, the quality of answers or the accuracy of the signals.
+
+#### Scenario: A figure that depends on the added markers
+- **WHEN** the guide or the report shows topics, signals or the cited-source rate of the demo
+- **THEN** it states that they depend on the markers added to the copy and are not a validation of the model
+
+#### Scenario: The persistent data
+- **WHEN** the build runs
+- **THEN** no marker is added to, and nothing is written on, the persistent database
+
 ### Requirement: The demo is reusable and disposable
 The script SHALL rebuild the demo from a clean state after `down`, and `down` SHALL remove the containers, network, volume and every demo file; the demo password lives only in a file outside the repository and is never printed or committed.
 
 #### Scenario: Removal
 - **WHEN** `down` runs
-- **THEN** no object labelled `purpose=eav-demo` and no demo file remains
+- **THEN** no object labelled `purpose=eav-demo` and no demo file remains, and `down` reports failure instead of PASS if something is left
+
+#### Scenario: After the change is archived
+- **WHEN** the script is run from the archived folder
+- **THEN** it finds the repository root with git and refuses to run if `backend/app` is missing

@@ -10,4 +10,7 @@
 
 ## 3. Documentation and delivery
 - [x] 3.1 Usage guide and execution report under `reports/`
-- [ ] 3.2 Pull request opened, CI green, owner review (no merge, no archive without authorisation)
+- [x] 3.2 Pull request #150 opened, CI green
+- [x] 3.3 Independent adversarial review (report `reports/2026-12-20-adversarial-review.md`); findings fixed in code, spec and docs
+- [ ] 3.4 Owner review; entries in `docs/technical-debt.md` and `docs/lessons-learned.md` for the citation limitation (pending the owner's approval)
+- [ ] 3.5 Before removing the worktree `AsistenteIA-demo-wt`: run `demo-stack.sh down` (the demo mounts its code)

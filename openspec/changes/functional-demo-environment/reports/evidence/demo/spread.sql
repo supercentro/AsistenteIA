@@ -4,6 +4,7 @@
 --   * a conversation keeps its messages together (one shift per conversation); the attempts of one student on one document keep their order,
 --     the oldest in the oldest week, so the evolution of a document spans weeks;
 --   * every week of every subject has at least 5 distinct students asking (else this salt is refused and the caller tries the next one).
+-- The order of the attempts of one student on one document is kept by construction (row_number by the original creation time, newest group gets the newest week).
 -- Usage: psql -v anchor=YYYY-MM-DD -v salt=<text> -f spread.sql
 \set ON_ERROR_STOP on
 begin;
@@ -78,6 +79,8 @@ begin
   if exists (select 1 from conversations c join student_metrics_eligibility e on e.student_id = c.student_id where c.created_at < e.approved_at) then raise exception 'spread: activity before approval'; end if;
   if exists (select 1 from practice_attempts a join practice_questions q on q.document_id = a.document_id where a.created_at < q.created_at) then raise exception 'spread: attempt before its questions'; end if;
   if exists (select 1 from conversations where created_at >= (current_setting('demo.anchor')::date + 1)::timestamp at time zone 'UTC') then raise exception 'spread: activity after the anchor week'; end if;
+  if exists (select 1 from messages where created_at >= (current_setting('demo.anchor')::date + 1)::timestamp at time zone 'UTC') then raise exception 'spread: a message after the anchor week'; end if;
+  if exists (select 1 from practice_attempts where created_at >= (current_setting('demo.anchor')::date + 1)::timestamp at time zone 'UTC') then raise exception 'spread: an attempt after the anchor week'; end if;
 end $$;
 select subject, week_start, questions, students from weekly order by 1, 2;
 commit;
