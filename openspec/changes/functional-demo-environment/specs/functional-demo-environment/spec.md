@@ -1,0 +1,37 @@
+## ADDED Requirements
+
+### Requirement: The demo is isolated and cannot reach operational resources
+The demo SHALL use its own internal network, volume, containers and freshly generated secrets, publish only `127.0.0.1:15173` and `127.0.0.1:18000`, refuse ports 5173, 8000, 5442 and 5434, carry no provider key and no operational credential, and use the substitute model. Its only access to the owner's stack is one dump opened in a read-only session.
+
+#### Scenario: A forbidden or busy port
+- **WHEN** the build is started with a forbidden or occupied port
+- **THEN** it stops before creating anything
+
+#### Scenario: The source database is not changed
+- **WHEN** the build finishes
+- **THEN** the source database container is the same, its data are unchanged and no write was made on it
+
+### Requirement: Only synthetic data remain before any service starts
+After the data copy and before the API, the worker or the web start, the demo SHALL delete every subject whose name does not start with `[PRUEBA]` and every account outside the 14 synthetic accounts, empty the operator audit and the model-usage metering, and assert the result; any failed assertion aborts the build.
+
+#### Scenario: Foreign data in the copy
+- **WHEN** the copy contains an administrator, the owner's accounts or other subjects
+- **THEN** they are absent after the purge and the assertions pass only with exactly 2 subjects and 14 accounts
+
+### Requirement: The history covers four closed weeks and respects the application's rules
+The spread SHALL place conversations and saved attempts in the four weeks that ended before the last closed Sunday (UTC), computed at build time without changing the system clock, keep every conversation with its messages, keep the attempts of one student on one document in order, place eligibility, accounts, enrolments, subjects, documents and questions before the first week, and be refused when any week of any subject has fewer than 5 distinct students asking.
+
+#### Scenario: Teacher figures
+- **WHEN** a teacher reads the activity, topics and signals of a `[PRUEBA]` subject
+- **THEN** four weeks with figures appear, older weeks stay suppressed, and topics and signals are not empty
+
+#### Scenario: Student states
+- **WHEN** students with different profiles read their history, evolution, progress and recommendations
+- **THEN** each sees its own state, including empty ones, and no student sees another's data
+
+### Requirement: The demo is reusable and disposable
+The script SHALL rebuild the demo from a clean state after `down`, and `down` SHALL remove the containers, network, volume and every demo file; the demo password lives only in a file outside the repository and is never printed or committed.
+
+#### Scenario: Removal
+- **WHEN** `down` runs
+- **THEN** no object labelled `purpose=eav-demo` and no demo file remains
