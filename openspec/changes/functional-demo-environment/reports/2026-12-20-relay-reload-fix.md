@@ -30,3 +30,18 @@ A local replica of the relay shows the same: with the timeout left on the socket
 - The closing was seen by the browser at the first traffic after the idle time (the ping), not at 5 s: the host side of the published port seems to report it late. That part is an inference; the A/B against 5173 and the before/after runs are the evidence.
 - The API relay had the same limit: a response slower than 5 s would have been cut. It is corrected by the same line, but no slow request was tried; it matters for a real model (the later change that makes Gemini optional in the demo).
 - Candidate lesson (not added to `docs/lessons-learned.md`, which the owner approves): a connect timeout must be cleared once the socket is connected, or it becomes a read timeout.
+
+## Owner's manual validation (2026-12-20)
+The owner tested the demo again on `localhost:15173` after the relays were recreated and confirmed in the conversation that the session is no longer lost during navigation. Not stated: the accounts used and how long the test lasted, so this entry supports the automated runs above and does not replace them.
+
+## Closing controls
+| Control | Result |
+|---|---|
+| `openspec validate --all --strict` | PASS (52 of 52) |
+| Documents touched | only the change folder; no authentication code, standard, workflow or 5173 stack |
+| CI of the fix commit `bcb17a3` | backend, frontend, privileges, CodeQL and analyze: success |
+| Automated review, finding on the relay timeout (commit `a56bbab`) | fixed by `bcb17a3`; its suggestion (keep the timeout for connecting, restore blocking reads) is what was applied |
+| Automated review, finding on the order of attempts (`spread.sql`) | valid for sources with 5 or more attempts of one student on one document; the demo copy has none (0 of 75), so its data meet the requirement. The comment that claimed order "by construction" was corrected; a tie-break is not added because it needs a rebuild of the demo, which is not authorised now |
+| Owner review of the pull request (3.4c) | pending, belongs to the owner |
+| Worktree removal (3.5) | after the merge, running `demo-stack.sh down` first |
+| Independent adversarial review of this fix | not run: it is demo tooling with no authentication, personal data or security surface (`base-standards.md` 9.8); the automated review read the same line |

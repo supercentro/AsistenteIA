@@ -4,7 +4,9 @@
 --   * a conversation keeps its messages together (one shift per conversation); the attempts of one student on one document keep their order,
 --     the oldest in the oldest week, so the evolution of a document spans weeks;
 --   * every week of every subject has at least 5 distinct students asking (else this salt is refused and the caller tries the next one).
--- The order of the attempts of one student on one document is kept by construction (row_number by the original creation time, newest group gets the newest week).
+-- The order of the attempts of one student on one document is kept by construction ONLY up to 4 attempts (row_number by the original creation time, newest gets the newest week,
+-- one week each). With 5 or more, several attempts share a week and their day and time are drawn independently, so their order may reverse (finding of the automated review of the
+-- pull request). The copy used here has no such group (checked: 0 of 75 attempts); another source would need a tie-break before this script is reused.
 -- Usage: psql -v anchor=YYYY-MM-DD -v salt=<text> -f spread.sql
 \set ON_ERROR_STOP on
 begin;
