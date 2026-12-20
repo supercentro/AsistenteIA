@@ -20,4 +20,4 @@
 - [x] 4.4 E2E: run the committed Playwright suite only against a disposable stack on other ports, or record why it is not applicable to a dev-dependency patch bump (no application code changed). *(not applicable: no application code changed; reason in the report)*
 - [x] 4.5 Documentation: no `docs/` change is needed (record this check); `docs/technical-debt.md` is not edited here; if the owner wants the closed alert noted there, it is a separate decision.
 - [x] 4.6 Final verification of the MUST gates of `docs/base-standards.md` section 9 after the last edit; `openspec validate frontend-vite-security-update --strict`.
-- [ ] 4.7 Publish the pull request with the evidence; no merge and no archive without the owner's authorisation; the owner decides when to rebuild the frontend container (not done here).
+- [x] 4.7 Publish the pull request with the evidence; no merge and no archive without the owner's authorisation; the owner decides when to rebuild the frontend container (not done here). *(PR #147 opened; no merge, no archive, no rebuild)*
