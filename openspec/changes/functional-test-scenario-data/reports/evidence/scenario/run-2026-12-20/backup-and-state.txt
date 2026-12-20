@@ -1,0 +1,6 @@
+Backup before the first write: asistenteia_stageB_20261220T152302Z (UTC), 321521 bytes, 19 tables, checksums equal in both folders, pg_restore --list OK,
+disposable restore equal table by table, revision 0019 (this restore was in a disposable cluster; nothing was restored on the owner's database).
+Rows after the load (read-only count): [PRUEBA] Bases de Datos: documents 4, topics 12, enrolled 12, conversations 84, published questions 24, saved practice 37.
+                                       [PRUEBA] Inteligencia Artificial: documents 4, topics 12, enrolled 12, conversations 84, published questions 12, saved practice 18.
+Gemini calls counted (all time): 11 of 40 (4 before + 7 here: 6 generations succeeded, the 7th ended in a provider timeout, reported as 502, not retried). Per-step limit 10: used 7.
+Loader containers left: none. Guarded containers (db 2e1b07416f34, worker 889e3c341062): unchanged. CHAT_LLM_MAX_ATTEMPTS restored to its default.

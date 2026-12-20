@@ -1,0 +1,58 @@
+PASS login teacher01
+PASS call budget of the step not exceeded (0/10)
+PASS generation Bases de Datos/01-modelo-relacional.pdf: status 201
+INFO stored 6, discarded 0, duplicates 0
+PASS publish a draft
+PASS publish a draft
+PASS publish a draft
+PASS publish a draft
+PASS publish a draft
+PASS publish a draft
+PASS call budget of the step not exceeded (1/10)
+PASS generation Bases de Datos/02-sql-y-consultas.pdf: status 201
+INFO stored 6, discarded 0, duplicates 0
+PASS publish a draft
+PASS publish a draft
+PASS publish a draft
+PASS publish a draft
+PASS publish a draft
+PASS publish a draft
+PASS call budget of the step not exceeded (2/10)
+PASS generation Bases de Datos/03-normalizacion.pdf: status 201
+INFO stored 6, discarded 0, duplicates 0
+PASS publish a draft
+PASS publish a draft
+PASS publish a draft
+PASS publish a draft
+PASS publish a draft
+PASS publish a draft
+PASS call budget of the step not exceeded (3/10)
+PASS generation Bases de Datos/04-indices-y-transacciones.pdf: status 201
+INFO stored 6, discarded 0, duplicates 0
+PASS publish a draft
+PASS publish a draft
+PASS publish a draft
+PASS publish a draft
+PASS publish a draft
+PASS publish a draft
+PASS login teacher02
+PASS call budget of the step not exceeded (4/10)
+PASS generation Inteligencia Artificial/01-busqueda-y-heuristicas.pdf: status 201
+INFO stored 6, discarded 0, duplicates 0
+PASS publish a draft
+PASS publish a draft
+PASS publish a draft
+PASS publish a draft
+PASS publish a draft
+PASS publish a draft
+PASS call budget of the step not exceeded (5/10)
+PASS generation Inteligencia Artificial/02-aprendizaje-supervisado.pdf: status 201
+INFO stored 6, discarded 0, duplicates 0
+PASS publish a draft
+PASS publish a draft
+PASS publish a draft
+PASS publish a draft
+PASS publish a draft
+PASS publish a draft
+PASS call budget of the step not exceeded (6/10)
+FAIL generation Inteligencia Artificial/03-redes-neuronales.pdf: status 502
