@@ -15,4 +15,4 @@
 - [x] 3.1 Scenario report with evidence (no credentials, no addresses beyond the synthetic domain).
 - [x] 3.2 Functional test guide per role with the expected results of the 12 functionalities and what appears only after the week closes.
 - [x] 3.3 Review of existing unit tests (none affected), documentation check (`docs/` unchanged), `openspec validate --strict`. *(no unit test or doc affected; `docs/` unchanged)*
-- [ ] 3.4 Publish the pull request for the owner's review; no merge, no archive.
+- [x] 3.4 Publish the pull request for the owner's review; no merge, no archive. *(PR opened; no merge, no archive)*
