@@ -1,0 +1,21 @@
+PASS login teacher01
+PASS login teacher02
+PASS call budget of the step not exceeded (0/2)
+PASS generation Inteligencia Artificial/03-redes-neuronales.pdf: status 201
+INFO stored 6, discarded 0, duplicates 0
+PASS publish a draft
+PASS publish a draft
+PASS publish a draft
+PASS publish a draft
+PASS publish a draft
+PASS publish a draft
+PASS call budget of the step not exceeded (1/2)
+PASS generation Inteligencia Artificial/04-evaluacion-de-modelos.pdf: status 201
+INFO stored 6, discarded 0, duplicates 0
+PASS publish a draft
+PASS publish a draft
+PASS publish a draft
+PASS publish a draft
+PASS publish a draft
+PASS publish a draft
+DONE generations 2

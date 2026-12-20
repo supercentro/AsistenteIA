@@ -7,8 +7,8 @@
 - [x] 2.1 Preflight (state, switches, budget, guarded containers) and a fresh verified backup with a disposable restore proof. *(backup `asistenteia_stageB_20261220T152302Z`; the preflight reports two expected differences: switches on and the synthetic accounts)*
 - [x] 2.2 Create the two `[PRUEBA]` subjects, upload the documents, enrol the 12 students, verify the topics.
 - [x] 2.3 Chat activity through the temporary second API (no Gemini), then remove it.
-- [ ] 2.4 Generate the question bank with the provider (8 calls, `CHAT_LLM_MAX_ATTEMPTS=1`), publish, restore the default. *(PARTIAL 2026-12-20: 6 of 8 generations done and published; the 7th timed out (502), not retried; default restored. Open: documents 3 and 4 of Inteligencia Artificial, 2 calls, pending the owner's authorisation to retry)*
-- [ ] 2.5 Saved practice of the student profiles; verify the student views. *(PARTIAL: 55 attempts saved for the documents that have questions; the practice of the two pending documents is resumable with deterministic keys)*
+- [x] 2.4 Generate the question bank with the provider (8 calls, `CHAT_LLM_MAX_ATTEMPTS=1`), publish, restore the default. *(2026-12-20: 6 of 8 generations first; the 7th timed out (502) and was not retried; the owner then authorised the last 2 without automatic retry and both succeeded; default restored; calls 13 of 40)*
+- [x] 2.5 Saved practice of the student profiles; verify the student views. *(74 attempts: 37 per subject; verified for every student of both subjects)*
 - [x] 2.6 Final state: switches, guarded containers, calls counted, rows per subject.
 
 ## 3. Deliverables
