@@ -93,3 +93,13 @@ The agent never sees the key, the password or the secret. Nothing below is run t
 - `smoke_b.py check dashboard on`: 2 passed, 0 failed (anonymous 401, teacher 403). The 200 with the administrator session is the owner's check in the browser at the local port 5173 and is NOT recorded as done.
 - No Gemini call in this step: still 4 of 40.
 - Still pending: owner's dashboard check (13.15), weekly close after 2026-12-21 01:00 UTC (13.7), owner's reading of TD-104 (13.11), handover (13.16).
+
+### Owner's dashboard check (2026-12-20)
+
+The owner logged in as administrator with MFA and reported that the usage dashboard shows the Gemini calls, failures, retries, tokens, latencies and aggregates by day and model. Task 13.15 is done on that statement.
+
+### Dependabot alert 41 (assessment only, no change made)
+
+- Advisory GHSA-p4f5-76q4-ffq7 (CVE-2026-140097), `vite` 8.3.5 in `frontend/package-lock.json` (range >= 8.3.0, < 8.3.7, fixed in 8.3.7), development dependency, severity critical.
+- It applies only when the Vite dev server is exposed to the network. Here the container runs `npm run dev` with `server.host 0.0.0.0` inside the container, but compose publishes it only on `127.0.0.1:5173`. It is therefore reachable from the owner's own machine only, not from the network. There is no production build served from Vite.
+- Risk for stage B: low (synthetic data, local loopback). Not a blocker for the handover; it is a defect to fix in its own change (bump `vite` to 8.3.7 and regenerate the lock file), which needs the owner's authorisation and a frontend rebuild.
