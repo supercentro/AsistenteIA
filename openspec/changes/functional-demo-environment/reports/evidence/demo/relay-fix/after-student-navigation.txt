@@ -1,0 +1,37 @@
+   0.3s WS-OPEN 
+   0.3s CONSOLE [vite] connected.
+   0.4s LOAD /login
+   0.7s LOGGED-IN /subjects
+   3.7s CLICK /subjects
+   6.8s CLICK /account
+   9.8s CLICK /subjects
+  12.8s CLICK /subjects/b9f2800b-1e73-417d-b51b-08a9bd7a0aa0/chat
+  15.9s CLICK /subjects
+  18.9s CLICK /subjects/b9f2800b-1e73-417d-b51b-08a9bd7a0aa0/practice-history
+  21.9s CLICK /subjects/b9f2800b-1e73-417d-b51b-08a9bd7a0aa0/practice-evolution/199cf7ff-5c84-4b0f-b9fe-8392d1d5a626
+  25.0s CLICK /account
+  28.0s CLICK /subjects
+  31.0s CLICK /subjects
+  34.1s CLICK /account
+  37.1s CLICK /account
+  40.1s CLICK /subjects
+  43.2s CLICK /subjects/b9f2800b-1e73-417d-b51b-08a9bd7a0aa0/practice
+  46.2s CLICK /subjects/b9f2800b-1e73-417d-b51b-08a9bd7a0aa0/practice/fec998f6-4467-492c-95fa-48e588ceac8f
+  49.2s CLICK /subjects
+  52.2s CLICK /subjects/b53b6b30-8175-4ed6-b5b5-20251bb45fc7/practice
+  55.3s CLICK /subjects/b53b6b30-8175-4ed6-b5b5-20251bb45fc7/practice/6d21cf9a-5d64-4073-9f46-5fad1ffcd4d6
+  58.3s CLICK /subjects
+  61.3s CLICK /account
+  64.4s CLICK /subjects
+  67.4s CLICK /subjects/b9f2800b-1e73-417d-b51b-08a9bd7a0aa0/chat
+  70.4s CLICK /subjects
+  73.5s CLICK /subjects/b9f2800b-1e73-417d-b51b-08a9bd7a0aa0/practice-history
+  76.5s CLICK /subjects/b9f2800b-1e73-417d-b51b-08a9bd7a0aa0/practice/199cf7ff-5c84-4b0f-b9fe-8392d1d5a626
+  79.5s CLICK /account
+  82.6s CLICK /subjects
+  85.6s CLICK /subjects
+  88.6s CLICK /account
+  91.7s CLICK /account
+  94.7s CLICK /subjects
+  97.7s CLICK /subjects/b9f2800b-1e73-417d-b51b-08a9bd7a0aa0/practice
+ 100.8s RESULT PASS: document loads=1 (1 expected), session lost=false, watched 100s

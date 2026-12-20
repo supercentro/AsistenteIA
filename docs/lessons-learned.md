@@ -84,6 +84,7 @@ Sources: `openspec/changes/archive/2026-10-27-project-scaffold/` and `.../2026-1
 | L84 | Aggregates over ended weeks and forward-only eligibility cannot be exercised live: the verification needs a documented date fixture on a disposable database | experimental-activation-verification | implemented (harness, TD-115) |
 | L85 | A session kept in memory and one shared account break parallel browser specs: reload ends the session and a logout revokes the others | experimental-activation-verification | implemented (`--workers=1`) |
 | L86 | A checklist tick needs evidence that matches its own Verify line; the first independent review of stage A failed on ticks without it | experimental-activation-verification | implemented (manual practice) |
+| L87 | Data made presentable for a demo must be labelled apart from validated behaviour; a build is not proven by editing it, only by running it | functional-demo-environment | implemented (manual practice) |
 
 ## Lessons
 
@@ -795,3 +796,10 @@ Sources: `openspec/changes/archive/2026-10-27-project-scaffold/` and `.../2026-1
 - **Preventive measure:** before ticking, read the task's Verify line and point to the file that satisfies it; leave the box open and say so when only part is covered; explain every surprising row of a manual table in the report.
 - **Status:** applied (tasks 9.2, 11.4 and 10.3 reopened); manual practice.
 - **Evidence:** the review notes in `reports/2026-12-19-stage-A-verification.md`.
+
+### L87. Demo data are not validation, and fixes to a build script are proven by running it
+
+- **What happened:** the first demo showed topics and signals that existed only because the copy had citation markers added (the substitute model writes none), and the report marked them PASS without saying so; the independent review also found wrong figures in the guide that nobody had compared with the database.
+- **Preventive measure:** label every figure that depends on artificial data as demo data in the guide, the report and the spec; check each number of a guide with a query before publishing; after changing a build script, run it again in a disposable second environment rather than relying on `bash -n`. Residual limit: TD-116.
+- **Status:** applied (guide, report and spec of `functional-demo-environment`); manual practice.
+- **Evidence:** `openspec/changes/functional-demo-environment/reports/2026-12-20-adversarial-review.md`.

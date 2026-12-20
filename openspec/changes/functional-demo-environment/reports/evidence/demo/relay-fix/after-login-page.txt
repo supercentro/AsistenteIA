@@ -1,0 +1,4 @@
+   0.3s WS-OPEN 
+   0.3s CONSOLE [vite] connected.
+   0.4s LOAD /login
+ 102.7s RESULT PASS: document loads=1 (1 expected), session lost=false, watched 100s
