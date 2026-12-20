@@ -14,5 +14,7 @@
 - [x] 3.3 Independent adversarial review (report `reports/2026-12-20-adversarial-review.md`); findings fixed in code, spec and docs
 - [x] 3.4 Entries TD-116 in `docs/technical-debt.md` and L87 in `docs/lessons-learned.md` for the citation limitation (owner approved on 2026-12-20)
 - [x] 3.4b Fixes validated on a second disposable demo (`DEMO_NAME=v2`), first demo untouched
+- [x] 3.4d Diagnosed and corrected the involuntary reload of the demo page every 30 s: the relays left `timeout=5` on the data socket, which cut idle connections (the Vite HMR WebSocket) and made Vite reload the page. Fix in `relay()` plus the command `demo-stack.sh relays`; only the two relays of the running demo were recreated. Verify: `reports/2026-12-20-relay-reload-fix.md` and `reports/evidence/demo/relay-fix/` (before FAIL with 3 loads in 70 s, after PASS on the login page, a student and a teacher over 100 s)
+- [x] 3.4e The owner's stack on 5173/8000 was only visited anonymously for 70 s as a control (no sign-in, no write); no authentication code, standard or installed workflow was changed. Verify: `reports/2026-12-20-relay-reload-fix.md`, section Scope
 - [ ] 3.4c Owner review of the pull request
 - [ ] 3.5 Before removing the worktree `AsistenteIA-demo-wt`: run `demo-stack.sh down` (the demo mounts its code)

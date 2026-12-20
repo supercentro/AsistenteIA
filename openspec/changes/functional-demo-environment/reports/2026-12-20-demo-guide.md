@@ -8,7 +8,7 @@ Requirements: Windows with Docker Desktop, Git Bash and Python on the host; the 
 
 ```
 bash openspec/changes/functional-demo-environment/reports/evidence/demo/demo-stack.sh build    # ~1 min, needs Docker and the images of the local stack
-bash .../demo-stack.sh status | stop | start | down
+bash .../demo-stack.sh status | stop | start | relays | down
 bash .../demo-stack.sh admin     # optional: demo administrator with its own MFA, switches the dashboard on
 ```
 

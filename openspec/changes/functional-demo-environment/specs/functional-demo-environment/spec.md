@@ -50,3 +50,14 @@ The script SHALL rebuild the demo from a clean state after `down`, and `down` SH
 #### Scenario: After the change is archived
 - **WHEN** the script is run from the archived folder
 - **THEN** it finds the repository root with git and refuses to run if `backend/app` is missing
+
+### Requirement: The port relays keep idle connections open
+The relays that publish the web and API ports SHALL forward bytes without limiting how long a connection may stay silent: the timeout of the connection to the target applies to connecting only. The page served by the demo SHALL NOT reload by itself while it is used, so a session kept only in the page memory lasts until its token expires, it is closed or the page is reloaded on purpose.
+
+#### Scenario: Watching the demo for longer than the Vite heartbeat
+- **WHEN** a page of the demo stays open for 100 seconds, as an anonymous visitor on the login page and signed in with a synthetic teacher or student account while navigating
+- **THEN** the document loads once, the Vite WebSocket does not close and the session is not lost
+
+#### Scenario: Correcting the relays of a running demo
+- **WHEN** `demo-stack.sh relays` runs
+- **THEN** only the two relay containers are recreated; the database, API, worker and web containers keep their identifiers and the data are unchanged

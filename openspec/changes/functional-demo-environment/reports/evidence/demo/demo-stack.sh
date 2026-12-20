@@ -4,6 +4,7 @@
 #   demo-stack.sh build     create everything and start it (database, copy, purge, spread, demo logins, services, checks)
 #   demo-stack.sh admin     optional: create a DEMO administrator with its own MFA and switch the dashboard on (secret goes to the demo file only)
 #   demo-stack.sh status | stop | start | down        (down removes containers, network, volume and every demo file)
+#   demo-stack.sh relays    recreate only the two port relays (services, data and sessions of the database are untouched)
 # Ports (loopback only): web 15173, API 18000. Never 5173, 8000, 5442 or 5434. No provider key, no outgoing network (internal network + relays).
 # Reusable: `down` then `build` again recomputes the four weeks from the last closed Sunday.
 set -u -o pipefail
@@ -89,7 +90,7 @@ def pipe(a,b):
 srv=socket.socket(); srv.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1); srv.bind(('0.0.0.0',$inner)); srv.listen(128)
 while True:
     c,_=srv.accept()
-    try: u=socket.create_connection(('$target',$inner),timeout=5)
+    try: u=socket.create_connection(('$target',$inner),timeout=5); u.settimeout(None)  # the timeout is for connecting only; left on the socket it cut every idle connection (Vite HMR) and reloaded the page every 30 s
     except OSError: c.close(); continue
     threading.Thread(target=pipe,args=(c,u),daemon=True).start(); threading.Thread(target=pipe,args=(u,c),daemon=True).start()
 " >/dev/null || die "relay $name"
@@ -172,6 +173,11 @@ admin)
   write_envs $DEFAULT_ON dashboard; start_app; echo "switches on: $(switches_on)"
   ;;
 start) [ -e "$DEMO/secrets.env" ] || die "no demo"; start_app;;
+relays) [ -e "$DEMO/secrets.env" ] || die "no demo"
+  docker rm -f -v $RELAY_API $RELAY_WEB >/dev/null 2>&1
+  relay $RELAY_API "$API_PORT" api 8000; relay $RELAY_WEB "$WEB_PORT" web 5173
+  for i in $(seq 1 30); do curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$WEB_PORT/" | grep -q 200 && break; sleep 1; done
+  echo "relays recreated (the services and the data are untouched): api via relay $(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$API_PORT/api/v1/health"), frontend via relay $(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$WEB_PORT/")";;
 stop) docker rm -f -v "$API" "$WEB" "$WORKER" $RELAY_API $RELAY_WEB >/dev/null 2>&1; echo "services stopped (database and volume kept)";;
 status) docker ps -a --filter label=$LABEL --format '{{.Names}} {{.Status}}'; docker volume ls --filter label=$LABEL --format 'volume {{.Name}}';;
 down)

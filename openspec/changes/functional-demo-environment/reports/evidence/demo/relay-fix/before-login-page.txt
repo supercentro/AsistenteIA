@@ -1,0 +1,14 @@
+   0.3s WS-OPEN 
+   0.3s CONSOLE [vite] connected.
+   0.4s LOAD /login
+  30.4s WS-CLOSE 
+  30.4s CONSOLE [vite] server connection lost. Polling for restart...
+  30.4s WS-OPEN 
+  30.4s CONSOLE [vite] connected.
+  30.4s LOAD /login
+  60.4s WS-CLOSE 
+  60.4s CONSOLE [vite] server connection lost. Polling for restart...
+  60.5s WS-OPEN 
+  60.5s CONSOLE [vite] connected.
+  60.5s LOAD /login
+  72.6s RESULT FAIL: document loads=3 (1 expected), session lost=false, watched 70s
