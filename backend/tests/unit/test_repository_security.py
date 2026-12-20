@@ -149,11 +149,16 @@ def test_security_policy_has_its_sections_and_no_personal_data() -> None:
 # Change `frontend-vite-security-update`; add a row when another critical alert is closed.
 LOCKED_ADVISORIES: tuple[tuple[str, str, tuple[int, ...], tuple[int, ...]], ...] = (
     ("GHSA-p4f5-76q4-ffq7", "vite", (8, 3, 0), (8, 3, 7)),
+    ("GHSA-p4f5-76q4-ffq7", "vite", (8, 2, 0), (8, 2, 5)),
+    ("GHSA-p4f5-76q4-ffq7", "vite", (8, 0, 0), (8, 1, 7)),
+    ("GHSA-p4f5-76q4-ffq7", "vite", (7, 0, 0), (7, 3, 8)),
+    ("GHSA-p4f5-76q4-ffq7", "vite", (4, 0, 0), (6, 4, 6)),
 )
 
 
 def _version_tuple(version: str) -> tuple[int, ...]:
-    match = re.match(r"(\d+)\.(\d+)\.(\d+)", version)
+    assert "-" not in version, f"pre-release version {version!r} is not accepted in the lock"
+    match = re.fullmatch(r"(\d+)\.(\d+)\.(\d+)", version)
     assert match, f"unexpected version {version!r}"
     return tuple(int(part) for part in match.groups())
 
@@ -161,8 +166,15 @@ def _version_tuple(version: str) -> tuple[int, ...]:
 def test_frontend_lock_avoids_recorded_critical_advisories() -> None:
     lock = json.loads((REPO / "frontend" / "package-lock.json").read_text(encoding="utf-8"))
     for advisory, package, first_affected, first_patched in LOCKED_ADVISORIES:
-        locked = _version_tuple(lock["packages"][f"node_modules/{package}"]["version"])
-        assert not (first_affected <= locked < first_patched), (
-            f"{advisory}: {package} {'.'.join(map(str, locked))} is affected; "
-            f"use {'.'.join(map(str, first_patched))} or later"
-        )
+        copies = {
+            key: entry["version"]
+            for key, entry in lock["packages"].items()
+            if key == f"node_modules/{package}" or key.endswith(f"/node_modules/{package}")
+        }
+        assert copies, f"{package} is not in the lock file"
+        for key, version in copies.items():
+            locked = _version_tuple(version)
+            assert not (first_affected <= locked < first_patched), (
+                f"{advisory}: {key} {version} is affected; "
+                f"use {'.'.join(map(str, first_patched))} or later"
+            )

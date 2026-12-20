@@ -11,15 +11,18 @@ GHSA-p4f5-76q4-ffq7 (CVE-2026-140097), Dependabot alert 41, critical, open since
 - Failing first, on 8.3.5: `AssertionError: GHSA-p4f5-76q4-ffq7: vite 8.3.5 is affected; use 8.3.7 or later`; 1 failed, 10 passed.
 - After the update: `tests/unit/test_repository_security.py` 11 passed.
 - Mutation check: the previous lock file in a copy (`REPO_UNDER_TEST`) makes the new test fail with the same message.
-- `ruff check --no-cache` and `ruff format --check --no-cache` on the changed file: clean. `mypy` was not run (also blocked on this host; the gate covers `backend/app` and runs in CI).
+- `ruff check --no-cache` and `ruff format --check --no-cache` on the changed file: clean. `mypy` was not run (also blocked on this host). `mypy --strict` covers `backend/app`, not `backend/tests`, so the new test has no type check; ruff covers it.
 
 ## Frontend gates (host, no port of the owner's stack used)
 `npm ci` from the lock; `eslint` clean; `prettier --check` clean; `tsc -b --noEmit` clean; `vitest run`: 71 files passed, 1193 passed and 1 skipped; `npm run build` succeeded (Vite 8.3.7).
 
 ## Manual check of the patched dev server
-A throwaway dev server (`--host 127.0.0.1 --port 5199`, started and stopped by its process id, which matched the start time) reported `VITE v8.3.7`. `GET /` gave 200; `GET /@fs/<decoy file outside the project>` gave 403; the injection request of the advisory (`/@id/__vite-browser-external:` with the crafted suffix) did not make the decoy readable: a later `GET /@fs/<decoy>` gave 403 and its body did not contain the canary text. The decoy folder was removed. The owner's port 5173 kept answering 200 throughout and was not touched.
+A throwaway dev server (`--host 127.0.0.1 --port 5199`, started and stopped by its process id, which matched the start time) reported `VITE v8.3.7`. `GET /` gave 200; `GET /@fs/<decoy file outside the project>` gave 403; the injection request of the advisory (`/@id/__vite-browser-external:` with the crafted suffix) did not serve the decoy file: a later `GET /@fs/<decoy>` gave 403 and its body did not contain the canary text. The decoy folder was removed. This shows no file was served by 8.3.7; no negative control on 8.3.5 was run, so it does not prove that the request detects the flaw (the advisory's own proof of concept is the reference). The owner's port 5173 kept answering 200 throughout and was not touched.
 
 ## Not done, by design
 - Owner's stack not rebuilt or restarted: its frontend container keeps running 8.3.5 on loopback only until the owner authorises a rebuild.
 - Playwright E2E suite not run: no application code changed and the suite would hit the owner's ports; the Vitest suite, type check and production build cover the toolchain change. CI runs the same gates.
 - `docs/` unchanged (nothing in the API, data model or standards is affected). `docs/technical-debt.md` not edited.
+
+## Adversarial review (independent subagent, 2026-12-20)
+Verdict PASS WITH GAPS, no blocker or major. Verified: advisory ranges and patched version, `vite` 8.3.7 integrity and provenance, every changed lock entry required by vite 8.3.7 (all `resolved` URLs on registry.npmjs.org, no new install script, WASM chain optional), Node engines compatible with `node:24-slim`, no scope creep. Minor gaps and their handling: (1) only the 8.3.x range was enforced -> the test now records all five vite ranges of the advisory; (2) pre-release versions parsed as releases -> now rejected; (3) nested `vite` copies and a missing key -> the test now scans every `vite` entry and fails with a clear message; (4) the manual check had no negative control -> wording softened above; (5) mypy wording -> corrected above; (6) CI conclusion re-checked before the GO/NO-GO.
