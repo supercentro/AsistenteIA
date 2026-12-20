@@ -103,3 +103,7 @@ The owner logged in as administrator with MFA and reported that the usage dashbo
 - Advisory GHSA-p4f5-76q4-ffq7 (CVE-2026-140097), `vite` 8.3.5 in `frontend/package-lock.json` (range >= 8.3.0, < 8.3.7, fixed in 8.3.7), development dependency, severity critical.
 - It applies only when the Vite dev server is exposed to the network. Here the container runs `npm run dev` with `server.host 0.0.0.0` inside the container, but compose publishes it only on `127.0.0.1:5173`. It is therefore reachable from the owner's own machine only, not from the network. There is no production build served from Vite.
 - Risk for stage B: low (synthetic data, local loopback). Not a blocker for the handover; it is a defect to fix in its own change (bump `vite` to 8.3.7 and regenerate the lock file), which needs the owner's authorisation and a frontend rebuild.
+
+### Bounded acceptance of TD-104 (2026-12-20)
+
+The owner read TD-104 and accepted it exclusively for experimental use with synthetic data. TD-104 stays open until its closing criteria are met (human grading of the 55 questions, a new authorised real-model run, R-D10 and the legal and pedagogical conditions before any real student). The register `docs/technical-debt.md` was not changed in this pull request. Task 13.11 is done on that basis.
