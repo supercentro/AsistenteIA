@@ -6,6 +6,7 @@ when `SECURITY.md` loses a section or gains a personal address. `REPO_UNDER_TEST
 at a copy of the repository, which is how the mutation and rollback checks run.
 """
 
+import json
 import os
 import re
 from pathlib import Path
@@ -142,3 +143,26 @@ def test_security_policy_has_its_sections_and_no_personal_data() -> None:
     assert "fictitious" in text
     assert "No response time" in text
     assert "without technical details" in text
+
+
+# Critical advisories with a patched release, as (id, package, first affected, first patched).
+# Change `frontend-vite-security-update`; add a row when another critical alert is closed.
+LOCKED_ADVISORIES: tuple[tuple[str, str, tuple[int, ...], tuple[int, ...]], ...] = (
+    ("GHSA-p4f5-76q4-ffq7", "vite", (8, 3, 0), (8, 3, 7)),
+)
+
+
+def _version_tuple(version: str) -> tuple[int, ...]:
+    match = re.match(r"(\d+)\.(\d+)\.(\d+)", version)
+    assert match, f"unexpected version {version!r}"
+    return tuple(int(part) for part in match.groups())
+
+
+def test_frontend_lock_avoids_recorded_critical_advisories() -> None:
+    lock = json.loads((REPO / "frontend" / "package-lock.json").read_text(encoding="utf-8"))
+    for advisory, package, first_affected, first_patched in LOCKED_ADVISORIES:
+        locked = _version_tuple(lock["packages"][f"node_modules/{package}"]["version"])
+        assert not (first_affected <= locked < first_patched), (
+            f"{advisory}: {package} {'.'.join(map(str, locked))} is affected; "
+            f"use {'.'.join(map(str, first_patched))} or later"
+        )
