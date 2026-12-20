@@ -1,4 +1,4 @@
-"""Scenario step 2.3: writes, for each [PRUEBA] subject, the plan file and the fixture that second_api.py load reads (no Gemini: the
+"""Scenario step 2.3: writes, for each [PRUEBA] subject, the plan file and its subject id for second_api.py load (no Gemini: the
 loader API uses the substitute model). Usage: scenario_chat_plan.py <world.json> <out-dir>. Prints counts only."""
 import json, random, sys
 from pathlib import Path
@@ -27,8 +27,7 @@ for short, owner in SUBJECTS:
     plan += [{"student": 2, "text": OFFTOPIC}, {"student": 9, "text": OFFTOPIC}]
     random.Random(short).shuffle(plan)
     sub = world["subjects"][PREFIX + short]
-    fixture = {"users": {"students": [{"email": world["users"][k]["email"], "password": world["users"][k]["password"]} for k in STUDENTS]}, "subject_id": sub["id"]}
     slug = short.replace(" ", "-")
     (out / f"plan-{slug}.json").write_text(json.dumps(plan), encoding="utf-8")
-    (out / f"fixture-{slug}.json").write_text(json.dumps(fixture), encoding="utf-8")
+    (out / f"subject-{slug}.txt").write_text(sub["id"], encoding="utf-8")  # the fixture with the logins is built by the harness (see the report), never by a script of the repository
     print(f"{short}: {len(plan)} questions, {len(set(p['student'] for p in plan))} students")
