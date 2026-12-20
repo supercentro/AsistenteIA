@@ -14,6 +14,7 @@ bash .../demo-stack.sh admin     # optional: demo administrator with its own MFA
 
 - Web: http://localhost:15173 · API: http://127.0.0.1:18000/api/v1 (loopback only). The owner's stack on 5173/8000 is not involved.
 - Accounts (all `@seed.example.com`): `teacher01` (Bases de Datos), `teacher02` (Inteligencia Artificial), `student01`..`student12`. One password for all, generated at each build and written to `eav-demo\demo-credentials.txt` under the local folder `AsistenteIA-local` of your user profile (outside any repository). It is not the operational password of any account.
+- A second, independent demo can run beside this one: `DEMO_NAME=v2 DEMO_API_PORT=18100 DEMO_WEB_PORT=15273 bash .../demo-stack.sh build` (the same variables for `down`).
 - `down` removes containers, network, volume and files. `build` again recomputes the four weeks from the then last closed Sunday.
 
 ## Weeks of the history (build of 2026-12-20; anchor Sunday 2026-12-13)

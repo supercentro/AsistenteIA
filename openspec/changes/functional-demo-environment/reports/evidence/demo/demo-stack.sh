@@ -9,14 +9,15 @@
 set -u -o pipefail
 export MSYS_NO_PATHCONV=1
 HERE="$(cd "$(dirname "$0")" && pwd)"
-LOCAL="$(cygpath -m "$USERPROFILE")/AsistenteIA-local"; DEMO="$LOCAL/eav-demo"
-CODE="$(cygpath -m "${DEMO_CODE_ROOT:-$(git -C "$HERE" rev-parse --show-toplevel)}")"  # the repository root (also after the change is archived)
+LOCAL="$(cygpath -m "$USERPROFILE")/AsistenteIA-local"; P="eav-demo${DEMO_NAME:+-$DEMO_NAME}"  # DEMO_NAME lets a second, independent demo run beside the first
+LABEL="purpose=$P"; DEMO="$LOCAL/$P"
+CODE="$(cygpath -m "${DEMO_CODE_ROOT:-$(cd "$HERE" && git rev-parse --show-toplevel)}")"  # the repository root (also after the change is archived)
 [ -d "$CODE/backend/app" ] || { echo "FAIL $CODE/backend/app not found (set DEMO_CODE_ROOT)"; exit 1; }
 API_PORT=${DEMO_API_PORT:-18000}; WEB_PORT=${DEMO_WEB_PORT:-15173}; SOURCE_DB=${DEMO_SOURCE_DB:-asistenteia-db-1}
 API_IMG=${DEMO_API_IMAGE:-asistenteia-backend:latest}; WORKER_IMG=${DEMO_WORKER_IMAGE:-asistenteia-worker:latest}; WEB_IMG=${DEMO_WEB_IMAGE:-asistenteia-frontend:latest}
 DB_IMG=pgvector/pgvector:0.8.7-pg15
 MIGRATE_IMG=${DEMO_MIGRATE_IMAGE:-asistenteia-migrate:0019-candidate}  # carries the Alembic revisions up to 0019 (the application image is older)
-NET=eav-demo-net; VOL=eav-demo-db; DB=eav-demo-db; API=eav-demo-api; WORKER=eav-demo-worker; WEB=eav-demo-web
+NET=$P-net; VOL=$P-db; DB=$P-db; API=$P-api; WORKER=$P-worker; WEB=$P-web; RELAY_API=$P-relay-api; RELAY_WEB=$P-relay-web
 ALL="activity topics signals recommendations preferences questions practice history progress adaptive metering dashboard"
 die() { echo "FAIL $*"; exit 1; }
 flag_pair() { case "$1" in
@@ -75,7 +76,7 @@ DEFAULT_ON="activity topics signals recommendations preferences questions practi
 
 relay() {  # published loopback port -> container:port in the internal network (only forwards bytes)
   local name=$1 port=$2 target=$3 inner=$4
-  docker run -d --label purpose=eav-demo --name "$name" -p "127.0.0.1:$port:$inner" --entrypoint python "$API_IMG" -c "
+  docker run -d --label $LABEL --name "$name" -p "127.0.0.1:$port:$inner" --entrypoint python "$API_IMG" -c "
 import socket,threading
 def pipe(a,b):
     try:
@@ -96,15 +97,15 @@ while True:
 }
 
 start_app() {
-  docker rm -f -v "$API" "$WEB" "$WORKER" eav-demo-relay-api eav-demo-relay-web >/dev/null 2>&1
-  docker run -d --label purpose=eav-demo --name "$WORKER" --network "$NET" --env-file "$DEMO/worker.env" "${CM[@]}" "$WORKER_IMG" >/dev/null || die "worker"
-  docker run -d --label purpose=eav-demo --name "$API" --network "$NET" --network-alias api --env-file "$DEMO/api.env" "${CM[@]}" "$API_IMG" >/dev/null || die "api"
-  docker run -d --label purpose=eav-demo --name "$WEB" --network "$NET" --network-alias web --env-file "$DEMO/web.env" -v "$CODE/frontend:/app" -v /app/node_modules "$WEB_IMG" >/dev/null || die "frontend"
+  docker rm -f -v "$API" "$WEB" "$WORKER" $RELAY_API $RELAY_WEB >/dev/null 2>&1
+  docker run -d --label $LABEL --name "$WORKER" --network "$NET" --env-file "$DEMO/worker.env" "${CM[@]}" "$WORKER_IMG" >/dev/null || die "worker"
+  docker run -d --label $LABEL --name "$API" --network "$NET" --network-alias api --env-file "$DEMO/api.env" "${CM[@]}" "$API_IMG" >/dev/null || die "api"
+  docker run -d --label $LABEL --name "$WEB" --network "$NET" --network-alias web --env-file "$DEMO/web.env" -v "$CODE/frontend:/app" -v /app/node_modules "$WEB_IMG" >/dev/null || die "frontend"
   for i in $(seq 1 90); do
     code=$(docker run --rm --network "$NET" --entrypoint python "$API_IMG" -c "import urllib.request as u;print(u.urlopen('http://api:8000/api/v1/health',timeout=3).status)" 2>/dev/null); [ "$code" = 200 ] && break; sleep 2
   done
   [ "${code:-}" = 200 ] || { docker logs "$API" 2>&1 | tail -5 | cut -c1-200; die "api did not become healthy"; }
-  relay eav-demo-relay-api "$API_PORT" api 8000; relay eav-demo-relay-web "$WEB_PORT" web 5173
+  relay $RELAY_API "$API_PORT" api 8000; relay $RELAY_WEB "$WEB_PORT" web 5173
   for i in $(seq 1 90); do curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$WEB_PORT/" | grep -q 200 && break; sleep 2; done
   echo "api via relay $(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$API_PORT/api/v1/health"), frontend via relay $(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$WEB_PORT/")"
 }
@@ -114,7 +115,7 @@ build)
   for p in $API_PORT $WEB_PORT; do case "$p" in 5173|8000|5442|5434) die "port $p belongs to the owner's stack";; esac; python -c "import socket;s=socket.socket();s.bind(('127.0.0.1',$p))" 2>/dev/null || die "port $p is taken"; [ -z "$(docker ps -q --filter publish=$p)" ] || die "port $p is published by a container"; done
   for im in $API_IMG $WORKER_IMG $WEB_IMG $DB_IMG $MIGRATE_IMG; do docker image inspect "$im" >/dev/null 2>&1 || die "image $im missing"; done
   docker inspect "$SOURCE_DB" >/dev/null 2>&1 || die "source database container $SOURCE_DB not found"
-  [ -z "$(docker ps -aq --filter label=purpose=eav-demo)" ] && [ -z "$(docker volume ls -q --filter name=^$VOL$)" ] && [ ! -e "$DEMO/secrets.env" ] || die "a demo already exists: demo-stack.sh down first"
+  [ -z "$(docker ps -aq --filter label=$LABEL)" ] && [ -z "$(docker volume ls -q --filter name=^$VOL$)" ] && [ ! -e "$DEMO/secrets.env" ] || die "a demo already exists: demo-stack.sh down first"
   mkdir -p "$DEMO"
   python - "$DEMO/secrets.env" <<'PY'
 import secrets,sys
@@ -123,9 +124,9 @@ open(sys.argv[1],"w").write("".join(f"{n}={secrets.token_hex(24)}\n" for n in na
 PY
   . "$DEMO/secrets.env"
   printf "POSTGRES_USER=asistente\nPOSTGRES_DB=postgres\nPOSTGRES_PASSWORD=%s\n" "$PG_PASSWORD" > "$DEMO/db.env"
-  docker network create --internal --label purpose=eav-demo "$NET" >/dev/null || die "network"
-  docker volume create --label purpose=eav-demo "$VOL" >/dev/null || die "volume"
-  docker run -d --label purpose=eav-demo --name "$DB" --network "$NET" --network-alias db --env-file "$DEMO/db.env" -v "$VOL:/var/lib/postgresql/data" "$DB_IMG" >/dev/null || die "db"
+  docker network create --internal --label $LABEL "$NET" >/dev/null || die "network"
+  docker volume create --label $LABEL "$VOL" >/dev/null || die "volume"
+  docker run -d --label $LABEL --name "$DB" --network "$NET" --network-alias db --env-file "$DEMO/db.env" -v "$VOL:/var/lib/postgresql/data" "$DB_IMG" >/dev/null || die "db"
   for i in $(seq 1 60); do docker exec "$DB" pg_isready -h 127.0.0.1 -U asistente >/dev/null 2>&1 && break; sleep 1; done
   docker exec "$DB" pg_isready -h 127.0.0.1 -U asistente >/dev/null || die "db not ready"
   { echo "ADMIN_DATABASE_URL=$(U asistente "$PG_PASSWORD" postgres)"; grep -E '^DB_.*_PASSWORD=' "$DEMO/secrets.env"; } > "$DEMO/admin.env"
@@ -171,13 +172,13 @@ admin)
   write_envs $DEFAULT_ON dashboard; start_app; echo "switches on: $(switches_on)"
   ;;
 start) [ -e "$DEMO/secrets.env" ] || die "no demo"; start_app;;
-stop) docker rm -f -v "$API" "$WEB" "$WORKER" eav-demo-relay-api eav-demo-relay-web >/dev/null 2>&1; echo "services stopped (database and volume kept)";;
-status) docker ps -a --filter label=purpose=eav-demo --format '{{.Names}} {{.Status}}'; docker volume ls --filter label=purpose=eav-demo --format 'volume {{.Name}}';;
+stop) docker rm -f -v "$API" "$WEB" "$WORKER" $RELAY_API $RELAY_WEB >/dev/null 2>&1; echo "services stopped (database and volume kept)";;
+status) docker ps -a --filter label=$LABEL --format '{{.Names}} {{.Status}}'; docker volume ls --filter label=$LABEL --format 'volume {{.Name}}';;
 down)
-  docker rm -f -v $(docker ps -aq --filter label=purpose=eav-demo) >/dev/null 2>&1
+  docker rm -f -v $(docker ps -aq --filter label=$LABEL) >/dev/null 2>&1
   docker network rm "$NET" >/dev/null 2>&1; docker volume rm "$VOL" >/dev/null 2>&1
   [ -d "$DEMO" ] && rm -rf "$DEMO"
-  left=$(docker ps -aq --filter label=purpose=eav-demo | wc -l)$(docker volume ls -q --filter label=purpose=eav-demo | wc -l)$(docker network ls -q --filter label=purpose=eav-demo | wc -l)
+  left=$(docker ps -aq --filter label=$LABEL | wc -l)$(docker volume ls -q --filter label=$LABEL | wc -l)$(docker network ls -q --filter label=$LABEL | wc -l)
   if [ "$left" = 000 ] && [ ! -e "$DEMO" ]; then echo "PASS the demo is removed: containers, network, volume and files"; else echo "FAIL something of the demo is left (containers/volumes/networks: $left)"; exit 1; fi
   ;;
 *) sed -n 2,10p "$0"; exit 1;;

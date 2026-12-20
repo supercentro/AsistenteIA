@@ -19,5 +19,20 @@ Network internal; the owner's `asistenteia-*` containers untouched; purge leaves
 | 9 | Minor | Guide hard-coded a user path, omitted the migrate image and Windows assumptions; design cited TD-104 loosely | Guide states requirements; design reworded |
 | 10 | Question | The running demo mounts the worktree | Design note and task 3.5: run `down` before removing the worktree, or use `DEMO_CODE_ROOT` |
 
+## Validation of the fixes (second disposable demo, 2026-12-20)
+A second demo (`DEMO_NAME=v2`, ports 18100/15273, own network, volume, folder and label) was built with the edited script while the first kept running, and removed afterwards. Only the controls touched by the fixes were checked.
+
+| Control | Result |
+|---|---|
+| Code root resolved with git from the change folder; mount is the worktree `backend/app` | PASS (first attempt failed because `git -C` does not take the Git Bash path; fixed to `cd` then `git rev-parse`) |
+| Port guard with Docker-published ports; hashing container with `--network none`; database password by env-file (no password in the container command or arguments) | PASS |
+| Purge with the hash reset, then demo logins: no account keeps a non-argon hash; teacher01 logs in | PASS |
+| New spread assertions (messages and attempts after the anchor) executed in the build with salt `demo1` | PASS (identical week table) |
+| Figures of the guide still true on the rebuilt demo (activity 11/23/18/32 and 11/13/30/30, topics 5 and 5, signals 3 and 4, student05 recommendations `reinforce, look, look, start`) | PASS, as demo data |
+| `down` on the second demo: PASS only after verifying that no container, volume, network or folder of that instance remains; the first demo kept running (6 containers; web 15173 and API 18000 answered 200) | PASS |
+| Owner's db `2e1b07416f34` and worker `889e3c341062` unchanged; Gemini calls 13 of 40 | PASS |
+
+Not exercised: the failure path of `down` (something left), the reset hash of a build that fails before the logins, and the rejection of a salt. They are covered by reading the code and the build's `set -u -o pipefail` only.
+
 ## Verdict
-Initial: FAIL (3 Major, no Blocker). After the fixes above all Majors are closed; Minors fixed or accepted as stated. Not re-run end to end: the demo is in use, so `build` was not repeated; the edited script passes `bash -n` and the new assertions were checked read-only. A rebuild proof is left for the owner's `down`/`build` or for an authorised window.
+Initial: FAIL (3 Major, no Blocker). After the fixes above all Majors are closed; Minors fixed or accepted as stated. After the fixes, the rebuild proof was done on a second disposable demo (section above); the first demo was not rebuilt.
