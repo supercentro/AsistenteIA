@@ -5,7 +5,7 @@
 #   make-key <file>            creates <file> with one line MFA_MASTER_KEY=<random>, mode 600; refuses an existing file or a
 #                              place inside a git work tree. Prints no value. The same file feeds activate-switch.sh
 #                              (MFA_ENV_FILE) and the enrolment below.
-#   create-admin <email>       creates the administrator (the CLI asks for the password in your terminal); <email> must end in
+#   create-admin <email>       creates the administrator (this script asks for the password in your terminal, hidden); <email> must end in
 #                              @seed.example.com
 #   enroll <email>             runs admin-mfa-enroll with the key from <file>; the otpauth:// URI and the Base32 secret appear
 #                              ONLY in your terminal, once: add them to your authenticator app. Nothing is written or logged.
@@ -28,10 +28,13 @@ case "$cmd" in
     echo "created $arg (value not shown). Keep a copy somewhere safe: without it the administrator cannot sign in.";;
   create-admin)
     : "${PROJECT:?}" "${COMPOSE_FILES:?}"; domain_ok "$arg"
-    compose --profile cli run --rm --no-deps cli create-admin --email "$arg" --name "Administrador sintetico";;
+    # The password is typed here, in your terminal (no echo), and goes to the command on its standard input: no Docker terminal is needed.
+    read -rsp "Password for the administrator (not shown): " pw1; echo; read -rsp "Repeat it: " pw2; echo
+    [ -n "$pw1" ] && [ "$pw1" = "$pw2" ] || { echo "REFUSED: empty or different passwords"; exit 2; }
+    printf '%s\n' "$pw1" | compose --profile cli run --rm --no-deps -T cli create-admin --email "$arg" --name "Administrador sintetico" --password-stdin; unset pw1 pw2;;
   enroll)
     : "${PROJECT:?}" "${COMPOSE_FILES:?}" "${MFA_ENV_FILE:?}"; domain_ok "$arg"
     [ -f "$MFA_ENV_FILE" ] || { echo "REFUSED: MFA_ENV_FILE does not exist"; exit 2; }
-    ( set -a; . "$MFA_ENV_FILE"; set +a; compose --profile cli run --rm --no-deps -e MFA_MASTER_KEY cli admin-mfa-enroll --email "$arg" );;
+    ( set -a; . "$MFA_ENV_FILE"; set +a; compose --profile cli run --rm --no-deps -T -e MFA_MASTER_KEY cli admin-mfa-enroll --email "$arg" );;
   *) echo "usage: $0 make-key <file> | create-admin <email> | enroll <email>"; exit 2;;
 esac

@@ -1,0 +1,4 @@
+PASS metering: the chat answers
+PASS main flow (F-3): an answer with text and at least one source, not the no-material reply
+PASS metering on: 1 provider call(s) counted for one answer
+## smoke metering on: 3 passed, 0 failed

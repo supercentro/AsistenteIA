@@ -1,0 +1,67 @@
+## containers (name id started status)
+/asistenteia-db-1 2e1b07416f34101a37ed6ba9330211f28a7cc16aa5edb99163e3147cf03c8387 2026-12-11T22:53:17.891690106Z running
+/asistenteia-backend-1 4fd40fa661dd069d4d07823c52e1805ded219e5cb44d605a782628a6711a4a2e 2026-12-19T22:52:52.0005259Z running
+/asistenteia-worker-1 889e3c341062aa9c089d70fa40ab195358ce9ff169e8d55fd507015ebc76c30b 2026-12-18T21:34:08.324318888Z running
+/asistenteia-frontend-1 7215d3aafb9e985d2bc1abc3f69f2a3d2a47400f71d8a2b57cda71ecdfe4750d 2026-12-19T22:52:52.166975219Z running
+/asistenteia-postgres 682f7d81734aba3078e07226d9d90923dde6359842f763093e39c69042e81c4c 2026-12-11T22:39:29.857273851Z running
+## ports
+asistenteia-frontend-1 127.0.0.1:5173->5173/tcp
+asistenteia-backend-1 127.0.0.1:8000->8000/tcp
+asistenteia-worker-1 
+asistenteia-db-1 127.0.0.1:5442->5432/tcp
+asistenteia-postgres 0.0.0.0:5434->5432/tcp, [::]:5434->5432/tcp
+## revision
+0019
+## fingerprints (table|rows|digest)
+conversations|144|24c89dc22bf83426379886b02dd40ab6
+document_chunks|102|84a983cce09516e7c4390f13b6cb549d
+document_topic_sets|6|c7ae72bbb1bde0e1a7e0e995c3ad100a
+document_topics|20|9e387beb3de21c22390552578be8ad55
+documents|24|78ba977da215d6df19b1dcf80cbb04dc
+enrollments|45|c375303143722a84f1647f454c3a4fdb
+ingestion_jobs|24|a3206471f1b46268190a4b45fa44bd01
+llm_usage_events|1|75d8bc269fac1df264c4eb965a5957fe
+message_sources|179|89551db480bac5687d9303cc4763e8bf
+messages|314|e73ea5b1d7040eac907d8e00d252cd50
+practice_attempt_answers|0|d41d8cd98f00b204e9800998ecf8427e
+practice_attempts|0|d41d8cd98f00b204e9800998ecf8427e
+practice_question_sources|0|d41d8cd98f00b204e9800998ecf8427e
+practice_questions|0|d41d8cd98f00b204e9800998ecf8427e
+student_metrics_eligibility|12|2c331efc5b274f72cfd288acfbd42104
+student_subject_preferences|0|d41d8cd98f00b204e9800998ecf8427e
+subjects|14|b7ea7281ddf6ac47a1168c07f6708616
+users|48|672d8b65511c5aab00f48a40a60a3028
+## switches in the three application containers (names and values only)
+asistenteia-backend-1 ADAPTIVE_RECOMMENDATIONS_ENABLED=true
+asistenteia-backend-1 LEARNING_PROGRESS_ENABLED=true
+asistenteia-backend-1 LLM_USAGE_DASHBOARD_ENABLED=false
+asistenteia-backend-1 LLM_USAGE_METERING_ENABLED=true
+asistenteia-backend-1 PRACTICE_HISTORY_ENABLED=true
+asistenteia-backend-1 PRACTICE_QUESTIONS_ENABLED=true
+asistenteia-backend-1 STUDENT_PRACTICE_ENABLED=true
+asistenteia-backend-1 STUDENT_PREFERENCES_ENABLED=true
+asistenteia-backend-1 TEACHER_ACTIVITY_ENABLED=true
+asistenteia-backend-1 TEACHER_SIGNALS_ENABLED=true
+asistenteia-backend-1 TEACHER_TOPICS_ENABLED=true
+asistenteia-worker-1: no *_ENABLED variable and no LLM_BACKEND set (defaults: every switch off, gemini)
+asistenteia-frontend-1 VITE_ADAPTIVE_RECOMMENDATIONS_ENABLED=true
+asistenteia-frontend-1 VITE_LEARNING_PROGRESS_ENABLED=true
+asistenteia-frontend-1 VITE_LLM_USAGE_DASHBOARD_ENABLED=false
+asistenteia-frontend-1 VITE_PRACTICE_HISTORY_ENABLED=true
+asistenteia-frontend-1 VITE_PRACTICE_QUESTIONS_ENABLED=true
+asistenteia-frontend-1 VITE_STUDENT_PRACTICE_ENABLED=true
+asistenteia-frontend-1 VITE_STUDENT_PREFERENCES_ENABLED=true
+asistenteia-frontend-1 VITE_TEACHER_ACTIVITY_ENABLED=true
+asistenteia-frontend-1 VITE_TEACHER_RECOMMENDATIONS_ENABLED=true
+asistenteia-frontend-1 VITE_TEACHER_SIGNALS_ENABLED=true
+asistenteia-frontend-1 VITE_TEACHER_TOPICS_ENABLED=true
+## audit purge (hashes)
+d7c3db35f664e79fed7e*C:/Users/anico/AppData/Local/AsistenteIA/audit-purge/config.json
+f442c2de18ee196a8d1d*C:/Users/anico/AppData/Local/AsistenteIA/audit-purge/audit_purge_runner.py
+## accounts by role and domain (no addresses)
+teacher|example.com|9
+teacher|gmail.com|1
+teacher|seed.example.com|3
+student|example.com|16
+student|hotmail.com|1
+student|seed.example.com|18
