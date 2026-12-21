@@ -54,7 +54,7 @@ Every group writes its failing tests first and records the failing run in `repor
 
 - [x] 9.1 Independent adversarial review (`adversarial-review` skill, separate subagent): route guard, stored data, cached subject name, accessibility in both themes; no open blocker or major
 - [x] 9.2 After tasks 6, 8 and 9.1, update the TD-112 entry of `docs/technical-debt.md` strictly from their evidence: list the screens validated in both themes and at the four widths, close the entry only if every screen it names was validated, and otherwise keep it open naming what remains; verify each claim points to a report and `openspec validate --all --strict` passes
-- [ ] 9.3 Final check of the MUST gates of `docs/base-standards.md` section 9 after the last change, pull request and CI green
+- [x] 9.3 Final check of the MUST gates of `docs/base-standards.md` section 9 after the last change, pull request and CI green
 
 ## Workflow follow-up
 
