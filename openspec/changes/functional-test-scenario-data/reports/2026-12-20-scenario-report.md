@@ -36,3 +36,15 @@ Both subjects (after the completion): Inteligencia Artificial gives the same rec
 
 ## 7. Removal
 The owner deletes the two `[PRUEBA]` subjects with their teachers (or asks for a removal change): conversations, documents, questions and saved practice of those subjects go with them; `[EAV]`, `[DEMO]` and personal data are untouched. A database restore is never done without the owner's explicit authorisation at that moment; the backup of this step is `asistenteia_stageB_20261220T152302Z` in `~/Backups/AsistenteIA` and `AsistenteIA-copy2`.
+
+## 8. Real teacher metrics after the weekly close (read 2026-12-21 01:30 UTC, owner's stack, API as teacher01 and teacher02, no Gemini)
+The week 14-20 December ended at 2026-12-21 01:00 UTC. Read-only calls to `/activity`, `/activity/topics` and `/activity/signals` (logins paced 7 s):
+
+| Subject | Enrolled / active | Questions, week 14 Dec | No-material rate | Ranking of topics | Signals |
+|---|---|---|---|---|---|
+| [PRUEBA] Bases de Datos | 12 / 12 | 84 | 0.024 (2 of 84) | empty (12 topics defined) | empty |
+| [PRUEBA] Inteligencia Artificial | 12 / 12 | 84 | 0.024 (2 of 84) | empty (12 topics defined) | empty |
+
+The earlier eleven weeks show `count: null` (below the minimum group, suppressed), and `suppressed: true`; no figure per student appears. Activity matches the guide exactly (12 enrolled, 12 active, 84 questions, 2 without material).
+
+**Divergence, expected and labelled (TD-116):** the guide predicted a ranking and three signals per subject. They are empty because the answers stored by the substitute model carry no `[n]` markers, so the application counts no answer as citing a topic (`no_cited_source_rate` is 1.0). This is a limit of the test data, not a defect of the application, and it is already recorded as TD-116 / L87. The ranking and the signals can be seen with the designed values in the isolated demo environment (change `functional-demo-environment`, markers added only on its own copy), or on the persistent database only with answers that really cite (the owner's Gemini chat). The guide was corrected accordingly (rows 2 to 4). Nothing was written to the database; Gemini calls stay at 13 of 40.
