@@ -596,7 +596,7 @@ A route whose switch is off answers `404` to its authorised role; a student gets
 
 ### Rollback
 
-Rehearsed in stage A (scripts in `openspec/changes/experimental-activation-verification/reports/evidence/stage-b/`, checksums beside them; the owner's own compose file was not used): activation uses an override file outside the repository that sets the backend and `VITE_` variables of the next switch; the two containers are recreated with `docker compose ... up -d --no-deps --no-build backend frontend`. No `.env` file is edited. The rollback is the same command without the override: every switch returns to off, nothing is deleted (the rows stay and are served again when the switch is turned back on), and the revision and the data fingerprints do not change. Never run `docker compose start` or `up` without `--no-deps` on a stack with data: the bootstrap resets the database role passwords.
+Rehearsed in stage A (scripts in `openspec/changes/archive/2026-12-20-experimental-activation-verification/reports/evidence/stage-b/`, checksums beside them; the owner's own compose file was not used): activation uses an override file outside the repository that sets the backend and `VITE_` variables of the next switch; the two containers are recreated with `docker compose ... up -d --no-deps --no-build backend frontend`. No `.env` file is edited. The rollback is the same command without the override: every switch returns to off, nothing is deleted (the rows stay and are served again when the switch is turned back on), and the revision and the data fingerprints do not change. Never run `docker compose start` or `up` without `--no-deps` on a stack with data: the bootstrap resets the database role passwords.
 
 ### What the verification proved and what it did not
 
