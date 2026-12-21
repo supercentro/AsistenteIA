@@ -1,0 +1,55 @@
+PASS login teacher01
+PASS login teacher02
+PASS create subject [PRUEBA] Bases de Datos
+PASS upload 01-modelo-relacional.pdf to [PRUEBA] Bases de Datos
+PASS upload 02-sql-y-consultas.pdf to [PRUEBA] Bases de Datos
+PASS upload 03-normalizacion.pdf to [PRUEBA] Bases de Datos
+PASS upload 04-indices-y-transacciones.pdf to [PRUEBA] Bases de Datos
+PASS create subject [PRUEBA] Inteligencia Artificial
+PASS upload 01-busqueda-y-heuristicas.pdf to [PRUEBA] Inteligencia Artificial
+PASS upload 02-aprendizaje-supervisado.pdf to [PRUEBA] Inteligencia Artificial
+PASS upload 03-redes-neuronales.pdf to [PRUEBA] Inteligencia Artificial
+PASS upload 04-evaluacion-de-modelos.pdf to [PRUEBA] Inteligencia Artificial
+PASS documents of Bases de Datos processed: ['ready']
+PASS documents of Inteligencia Artificial processed: ['ready']
+PASS enrol student01 in Bases de Datos
+PASS enrol student02 in Bases de Datos
+PASS enrol student03 in Bases de Datos
+PASS enrol student04 in Bases de Datos
+PASS enrol student05 in Bases de Datos
+PASS enrol student06 in Bases de Datos
+PASS enrol student07 in Bases de Datos
+PASS enrol student08 in Bases de Datos
+PASS enrol student09 in Bases de Datos
+PASS enrol student10 in Bases de Datos
+PASS enrol student11 in Bases de Datos
+PASS enrol student12 in Bases de Datos
+PASS enrol student01 in Inteligencia Artificial
+PASS enrol student02 in Inteligencia Artificial
+PASS enrol student03 in Inteligencia Artificial
+PASS enrol student04 in Inteligencia Artificial
+PASS enrol student05 in Inteligencia Artificial
+PASS enrol student06 in Inteligencia Artificial
+PASS enrol student07 in Inteligencia Artificial
+PASS enrol student08 in Inteligencia Artificial
+PASS enrol student09 in Inteligencia Artificial
+PASS enrol student10 in Inteligencia Artificial
+PASS enrol student11 in Inteligencia Artificial
+PASS enrol student12 in Inteligencia Artificial
+INFO Bases de Datos 01-modelo-relacional.pdf: status 200, topics 3
+PASS 3 topics from the bookmarks of 01-modelo-relacional.pdf
+INFO Bases de Datos 02-sql-y-consultas.pdf: status 200, topics 3
+PASS 3 topics from the bookmarks of 02-sql-y-consultas.pdf
+INFO Bases de Datos 03-normalizacion.pdf: status 200, topics 3
+PASS 3 topics from the bookmarks of 03-normalizacion.pdf
+INFO Bases de Datos 04-indices-y-transacciones.pdf: status 200, topics 3
+PASS 3 topics from the bookmarks of 04-indices-y-transacciones.pdf
+INFO Inteligencia Artificial 01-busqueda-y-heuristicas.pdf: status 200, topics 3
+PASS 3 topics from the bookmarks of 01-busqueda-y-heuristicas.pdf
+INFO Inteligencia Artificial 02-aprendizaje-supervisado.pdf: status 200, topics 3
+PASS 3 topics from the bookmarks of 02-aprendizaje-supervisado.pdf
+INFO Inteligencia Artificial 03-redes-neuronales.pdf: status 200, topics 3
+PASS 3 topics from the bookmarks of 03-redes-neuronales.pdf
+INFO Inteligencia Artificial 04-evaluacion-de-modelos.pdf: status 200, topics 3
+PASS 3 topics from the bookmarks of 04-evaluacion-de-modelos.pdf
+DONE seed

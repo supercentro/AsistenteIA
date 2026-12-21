@@ -1,0 +1,17 @@
+PASS login student04
+student04 history 200  attempts=6
+student04 progress 200 
+student04 recommendations 200  kinds=['look'] n=4
+student04 overview 200 
+student04 evolution 200 3 ['document_id', 'filename', 'points', 'change_points', 'coverage']
+PASS login student01
+student01 history 200  attempts=4
+student01 progress 200 
+student01 recommendations 200  kinds=['look'] n=4
+student01 overview 200 
+student01 evolution 200 1 ['document_id', 'filename', 'points', 'change_points', 'coverage']
+PASS login teacher01
+teacher01 /activity 200 ['window', 'minimum_group', 'enrolled_students', 'active_students', 'questions', 'no_material_rate']
+teacher01 /activity/topics 200 ['window', 'minimum_group', 'topics_defined', 'topics', 'documents_without_topics', 'restarted_documents']
+teacher01 /activity/signals 200 ['window', 'minimum_group', 'inheritance_gap_minutes', 'catalogue_version', 'topics_defined', 'topics']
+teacher bank 200 6

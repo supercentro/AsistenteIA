@@ -1,0 +1,19 @@
+01 history=4 recs=['look', 'look', 'look', 'look']
+02 history=4 recs=['look', 'look', 'look', 'look']
+03 history=4 recs=['reinforce', 'reinforce', 'reinforce', 'reinforce']
+04 history=6 recs=['look', 'look', 'look', 'look'] evolution(doc1)=200 points=3
+05 history=5 recs=['reinforce', 'look', 'look', 'start'] evolution(doc2)=200 points=3
+06 history=4 recs=['reinforce', 'look', 'start', 'start'] evolution(doc3)=200 points=3
+07 history=0 recs=[]
+08 history=0 recs=[]
+09 history=1 recs=['start', 'start', 'start']
+10 history=2 recs=['reinforce', 'reinforce', 'start', 'start']
+11 history=3 recs=['look', 'start', 'start', 'start'] evolution(doc4)=200 points=3
+12 history=4 recs=['look', 'look', 'look', 'look']
+teacher02 bank 200 6
+teacher02 bank 200 6
+teacher02 bank 200 6
+teacher02 bank 200 6
+teacher02 activity 200
+teacher02 activity/topics 200
+teacher02 activity/signals 200

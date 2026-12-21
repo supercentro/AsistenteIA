@@ -1,0 +1,143 @@
+PASS login student01
+PASS student01 reads the questions of Bases de Datos/01-modelo-relacional.pdf
+PASS student01 saves attempt 1 on Bases de Datos/01-modelo-relacional.pdf
+PASS student01 reads the questions of Bases de Datos/02-sql-y-consultas.pdf
+PASS student01 saves attempt 1 on Bases de Datos/02-sql-y-consultas.pdf
+PASS student01 reads the questions of Bases de Datos/03-normalizacion.pdf
+PASS student01 saves attempt 1 on Bases de Datos/03-normalizacion.pdf
+PASS student01 reads the questions of Bases de Datos/04-indices-y-transacciones.pdf
+PASS student01 saves attempt 1 on Bases de Datos/04-indices-y-transacciones.pdf
+PASS login student02
+PASS student02 reads the questions of Bases de Datos/01-modelo-relacional.pdf
+PASS student02 saves attempt 1 on Bases de Datos/01-modelo-relacional.pdf
+PASS student02 reads the questions of Bases de Datos/02-sql-y-consultas.pdf
+PASS student02 saves attempt 1 on Bases de Datos/02-sql-y-consultas.pdf
+PASS student02 reads the questions of Bases de Datos/03-normalizacion.pdf
+PASS student02 saves attempt 1 on Bases de Datos/03-normalizacion.pdf
+PASS student02 reads the questions of Bases de Datos/04-indices-y-transacciones.pdf
+PASS student02 saves attempt 1 on Bases de Datos/04-indices-y-transacciones.pdf
+PASS login student03
+PASS student03 reads the questions of Bases de Datos/01-modelo-relacional.pdf
+PASS student03 saves attempt 1 on Bases de Datos/01-modelo-relacional.pdf
+PASS student03 reads the questions of Bases de Datos/02-sql-y-consultas.pdf
+PASS student03 saves attempt 1 on Bases de Datos/02-sql-y-consultas.pdf
+PASS student03 reads the questions of Bases de Datos/03-normalizacion.pdf
+PASS student03 saves attempt 1 on Bases de Datos/03-normalizacion.pdf
+PASS student03 reads the questions of Bases de Datos/04-indices-y-transacciones.pdf
+PASS student03 saves attempt 1 on Bases de Datos/04-indices-y-transacciones.pdf
+PASS login student04
+PASS student04 reads the questions of Bases de Datos/01-modelo-relacional.pdf
+PASS student04 saves attempt 1 on Bases de Datos/01-modelo-relacional.pdf
+PASS student04 saves attempt 2 on Bases de Datos/01-modelo-relacional.pdf
+PASS student04 saves attempt 3 on Bases de Datos/01-modelo-relacional.pdf
+PASS student04 reads the questions of Bases de Datos/02-sql-y-consultas.pdf
+PASS student04 saves attempt 1 on Bases de Datos/02-sql-y-consultas.pdf
+PASS student04 reads the questions of Bases de Datos/03-normalizacion.pdf
+PASS student04 saves attempt 1 on Bases de Datos/03-normalizacion.pdf
+PASS student04 reads the questions of Bases de Datos/04-indices-y-transacciones.pdf
+PASS student04 saves attempt 1 on Bases de Datos/04-indices-y-transacciones.pdf
+PASS login student05
+PASS student05 reads the questions of Bases de Datos/02-sql-y-consultas.pdf
+PASS student05 saves attempt 1 on Bases de Datos/02-sql-y-consultas.pdf
+PASS student05 saves attempt 2 on Bases de Datos/02-sql-y-consultas.pdf
+PASS student05 saves attempt 3 on Bases de Datos/02-sql-y-consultas.pdf
+PASS student05 reads the questions of Bases de Datos/01-modelo-relacional.pdf
+PASS student05 saves attempt 1 on Bases de Datos/01-modelo-relacional.pdf
+PASS student05 reads the questions of Bases de Datos/03-normalizacion.pdf
+PASS student05 saves attempt 1 on Bases de Datos/03-normalizacion.pdf
+PASS login student06
+PASS student06 reads the questions of Bases de Datos/03-normalizacion.pdf
+PASS student06 saves attempt 1 on Bases de Datos/03-normalizacion.pdf
+PASS student06 saves attempt 2 on Bases de Datos/03-normalizacion.pdf
+PASS student06 saves attempt 3 on Bases de Datos/03-normalizacion.pdf
+PASS student06 reads the questions of Bases de Datos/04-indices-y-transacciones.pdf
+PASS student06 saves attempt 1 on Bases de Datos/04-indices-y-transacciones.pdf
+PASS login student09
+PASS student09 reads the questions of Bases de Datos/01-modelo-relacional.pdf
+PASS student09 saves attempt 1 on Bases de Datos/01-modelo-relacional.pdf
+PASS login student10
+PASS student10 reads the questions of Bases de Datos/01-modelo-relacional.pdf
+PASS student10 saves attempt 1 on Bases de Datos/01-modelo-relacional.pdf
+PASS student10 reads the questions of Bases de Datos/04-indices-y-transacciones.pdf
+PASS student10 saves attempt 1 on Bases de Datos/04-indices-y-transacciones.pdf
+PASS login student11
+PASS student11 reads the questions of Bases de Datos/04-indices-y-transacciones.pdf
+PASS student11 saves attempt 1 on Bases de Datos/04-indices-y-transacciones.pdf
+PASS student11 saves attempt 2 on Bases de Datos/04-indices-y-transacciones.pdf
+PASS student11 saves attempt 3 on Bases de Datos/04-indices-y-transacciones.pdf
+PASS login student12
+PASS student12 reads the questions of Bases de Datos/01-modelo-relacional.pdf
+PASS student12 saves attempt 1 on Bases de Datos/01-modelo-relacional.pdf
+PASS student12 reads the questions of Bases de Datos/02-sql-y-consultas.pdf
+PASS student12 saves attempt 1 on Bases de Datos/02-sql-y-consultas.pdf
+PASS student12 reads the questions of Bases de Datos/03-normalizacion.pdf
+PASS student12 saves attempt 1 on Bases de Datos/03-normalizacion.pdf
+PASS student12 reads the questions of Bases de Datos/04-indices-y-transacciones.pdf
+PASS student12 saves attempt 1 on Bases de Datos/04-indices-y-transacciones.pdf
+PASS student01 reads the questions of Inteligencia Artificial/01-busqueda-y-heuristicas.pdf
+PASS student01 saves attempt 1 on Inteligencia Artificial/01-busqueda-y-heuristicas.pdf
+PASS student01 reads the questions of Inteligencia Artificial/02-aprendizaje-supervisado.pdf
+PASS student01 saves attempt 1 on Inteligencia Artificial/02-aprendizaje-supervisado.pdf
+PASS student01 reads the questions of Inteligencia Artificial/03-redes-neuronales.pdf
+PASS student01 saves attempt 1 on Inteligencia Artificial/03-redes-neuronales.pdf
+PASS student01 reads the questions of Inteligencia Artificial/04-evaluacion-de-modelos.pdf
+PASS student01 saves attempt 1 on Inteligencia Artificial/04-evaluacion-de-modelos.pdf
+PASS student02 reads the questions of Inteligencia Artificial/01-busqueda-y-heuristicas.pdf
+PASS student02 saves attempt 1 on Inteligencia Artificial/01-busqueda-y-heuristicas.pdf
+PASS student02 reads the questions of Inteligencia Artificial/02-aprendizaje-supervisado.pdf
+PASS student02 saves attempt 1 on Inteligencia Artificial/02-aprendizaje-supervisado.pdf
+PASS student02 reads the questions of Inteligencia Artificial/03-redes-neuronales.pdf
+PASS student02 saves attempt 1 on Inteligencia Artificial/03-redes-neuronales.pdf
+PASS student02 reads the questions of Inteligencia Artificial/04-evaluacion-de-modelos.pdf
+PASS student02 saves attempt 1 on Inteligencia Artificial/04-evaluacion-de-modelos.pdf
+PASS student03 reads the questions of Inteligencia Artificial/01-busqueda-y-heuristicas.pdf
+PASS student03 saves attempt 1 on Inteligencia Artificial/01-busqueda-y-heuristicas.pdf
+PASS student03 reads the questions of Inteligencia Artificial/02-aprendizaje-supervisado.pdf
+PASS student03 saves attempt 1 on Inteligencia Artificial/02-aprendizaje-supervisado.pdf
+PASS student03 reads the questions of Inteligencia Artificial/03-redes-neuronales.pdf
+PASS student03 saves attempt 1 on Inteligencia Artificial/03-redes-neuronales.pdf
+PASS student03 reads the questions of Inteligencia Artificial/04-evaluacion-de-modelos.pdf
+PASS student03 saves attempt 1 on Inteligencia Artificial/04-evaluacion-de-modelos.pdf
+PASS student04 reads the questions of Inteligencia Artificial/01-busqueda-y-heuristicas.pdf
+PASS student04 saves attempt 1 on Inteligencia Artificial/01-busqueda-y-heuristicas.pdf
+PASS student04 saves attempt 2 on Inteligencia Artificial/01-busqueda-y-heuristicas.pdf
+PASS student04 saves attempt 3 on Inteligencia Artificial/01-busqueda-y-heuristicas.pdf
+PASS student04 reads the questions of Inteligencia Artificial/02-aprendizaje-supervisado.pdf
+PASS student04 saves attempt 1 on Inteligencia Artificial/02-aprendizaje-supervisado.pdf
+PASS student04 reads the questions of Inteligencia Artificial/03-redes-neuronales.pdf
+PASS student04 saves attempt 1 on Inteligencia Artificial/03-redes-neuronales.pdf
+PASS student04 reads the questions of Inteligencia Artificial/04-evaluacion-de-modelos.pdf
+PASS student04 saves attempt 1 on Inteligencia Artificial/04-evaluacion-de-modelos.pdf
+PASS student05 reads the questions of Inteligencia Artificial/02-aprendizaje-supervisado.pdf
+PASS student05 saves attempt 1 on Inteligencia Artificial/02-aprendizaje-supervisado.pdf
+PASS student05 saves attempt 2 on Inteligencia Artificial/02-aprendizaje-supervisado.pdf
+PASS student05 saves attempt 3 on Inteligencia Artificial/02-aprendizaje-supervisado.pdf
+PASS student05 reads the questions of Inteligencia Artificial/01-busqueda-y-heuristicas.pdf
+PASS student05 saves attempt 1 on Inteligencia Artificial/01-busqueda-y-heuristicas.pdf
+PASS student05 reads the questions of Inteligencia Artificial/03-redes-neuronales.pdf
+PASS student05 saves attempt 1 on Inteligencia Artificial/03-redes-neuronales.pdf
+PASS student06 reads the questions of Inteligencia Artificial/03-redes-neuronales.pdf
+PASS student06 saves attempt 1 on Inteligencia Artificial/03-redes-neuronales.pdf
+PASS student06 saves attempt 2 on Inteligencia Artificial/03-redes-neuronales.pdf
+PASS student06 saves attempt 3 on Inteligencia Artificial/03-redes-neuronales.pdf
+PASS student06 reads the questions of Inteligencia Artificial/04-evaluacion-de-modelos.pdf
+PASS student06 saves attempt 1 on Inteligencia Artificial/04-evaluacion-de-modelos.pdf
+PASS student09 reads the questions of Inteligencia Artificial/01-busqueda-y-heuristicas.pdf
+PASS student09 saves attempt 1 on Inteligencia Artificial/01-busqueda-y-heuristicas.pdf
+PASS student10 reads the questions of Inteligencia Artificial/01-busqueda-y-heuristicas.pdf
+PASS student10 saves attempt 1 on Inteligencia Artificial/01-busqueda-y-heuristicas.pdf
+PASS student10 reads the questions of Inteligencia Artificial/04-evaluacion-de-modelos.pdf
+PASS student10 saves attempt 1 on Inteligencia Artificial/04-evaluacion-de-modelos.pdf
+PASS student11 reads the questions of Inteligencia Artificial/04-evaluacion-de-modelos.pdf
+PASS student11 saves attempt 1 on Inteligencia Artificial/04-evaluacion-de-modelos.pdf
+PASS student11 saves attempt 2 on Inteligencia Artificial/04-evaluacion-de-modelos.pdf
+PASS student11 saves attempt 3 on Inteligencia Artificial/04-evaluacion-de-modelos.pdf
+PASS student12 reads the questions of Inteligencia Artificial/01-busqueda-y-heuristicas.pdf
+PASS student12 saves attempt 1 on Inteligencia Artificial/01-busqueda-y-heuristicas.pdf
+PASS student12 reads the questions of Inteligencia Artificial/02-aprendizaje-supervisado.pdf
+PASS student12 saves attempt 1 on Inteligencia Artificial/02-aprendizaje-supervisado.pdf
+PASS student12 reads the questions of Inteligencia Artificial/03-redes-neuronales.pdf
+PASS student12 saves attempt 1 on Inteligencia Artificial/03-redes-neuronales.pdf
+PASS student12 reads the questions of Inteligencia Artificial/04-evaluacion-de-modelos.pdf
+PASS student12 saves attempt 1 on Inteligencia Artificial/04-evaluacion-de-modelos.pdf
+DONE attempts 74
