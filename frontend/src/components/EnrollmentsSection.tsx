@@ -69,7 +69,7 @@ export function EnrollmentsSection({
         {enrollments.data.map((item) => (
           <li
             key={item.id}
-            className="flex flex-col gap-2 rounded-md border border-slate-200 bg-white p-4"
+            className="flex flex-col gap-2 rounded-card border border-line bg-surface p-4"
           >
             <p className="break-words font-medium">
               <bdi>{item.student_email}</bdi>
@@ -106,7 +106,7 @@ export function EnrollmentsSection({
         id="enrollments-heading"
         ref={headingRef}
         tabIndex={-1}
-        className="text-lg font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
+        className="text-lg font-semibold focus:outline-hidden focus-visible:ring-2 focus-visible:ring-accent"
       >
         {text.heading}
       </h2>

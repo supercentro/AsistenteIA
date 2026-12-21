@@ -260,7 +260,7 @@ describe('Sources: shown as provided, without guarantees', () => {
 
     expect(document.querySelector('main i')).toBeNull()
     expect(document.querySelector('main script')).toBeNull()
-    expect(document.querySelector('bdi')?.textContent).toContain('fdp.txt')
+    expect(document.querySelector('main bdi')?.textContent).toContain('fdp.txt')
   })
 
   it('has no serious accessibility violation in either state', async () => {

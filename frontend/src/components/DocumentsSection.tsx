@@ -78,7 +78,7 @@ export function DocumentsSection({ userId, subjectId, documents }: DocumentsSect
           id="documents-heading"
           ref={headingRef}
           tabIndex={-1}
-          className="text-lg font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
+          className="text-lg font-semibold focus:outline-hidden focus-visible:ring-2 focus-visible:ring-accent"
         >
           {text.heading}
         </h2>

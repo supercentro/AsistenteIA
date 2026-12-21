@@ -6,7 +6,7 @@ export function PracticeSourceList({ sources }: { sources: readonly PracticeSour
   return (
     <ul className="flex flex-col gap-2 text-sm">
       {sources.map((source, index) => (
-        <li key={index} className="rounded-md border border-slate-200 p-2">
+        <li key={index} className="rounded-control border border-line p-2">
           {source.page_number === null ? null : (
             <p className="font-medium">{strings.studentPractice.page(source.page_number)}</p>
           )}

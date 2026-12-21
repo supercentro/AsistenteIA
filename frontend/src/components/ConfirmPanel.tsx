@@ -1,10 +1,13 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Button } from './Button'
+import { Icon, type IconName } from './icons'
 
 interface ConfirmPanelProps {
   /** Unique within the page: names the question for assistive technology. */
   id: string
   triggerLabel: string
+  /** Shows the trigger as this icon; `triggerLabel` stays its accessible name. */
+  triggerIcon?: IconName
   question: string
   body: string
   confirmLabel: string
@@ -33,6 +36,7 @@ interface ConfirmPanelProps {
 export function ConfirmPanel({
   id,
   triggerLabel,
+  triggerIcon,
   question,
   body,
   confirmLabel,
@@ -72,10 +76,20 @@ export function ConfirmPanel({
         <Button
           ref={triggerRef}
           variant="secondary"
-          className="max-w-full text-left [overflow-wrap:anywhere]"
+          className={
+            triggerIcon ? 'min-w-11 px-2' : 'max-w-full text-left [overflow-wrap:anywhere]'
+          }
+          title={triggerIcon ? triggerLabel : undefined}
           onClick={() => setConfirming(true)}
         >
-          {triggerLabel}
+          {triggerIcon ? (
+            <>
+              <Icon name={triggerIcon} />
+              <span className="sr-only">{triggerLabel}</span>
+            </>
+          ) : (
+            triggerLabel
+          )}
         </Button>
       </div>
     )

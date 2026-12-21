@@ -6,7 +6,7 @@ interface PrivacyNoteProps {
 
 export function PrivacyNote({ minimumGroup }: PrivacyNoteProps) {
   return (
-    <p className="rounded-md border border-slate-300 bg-slate-50 p-3 text-sm text-slate-700">
+    <p className="rounded-control border border-line bg-canvas p-3 text-sm text-ink">
       {strings.activity.note(minimumGroup)}
     </p>
   )

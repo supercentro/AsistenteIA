@@ -1,6 +1,7 @@
 import { join } from 'node:path'
 import { expect, test, type Page } from '@playwright/test'
 import { mockApi, signInHandlers, student, subject, type Handlers } from './support/mockApi.ts'
+import { openMenu } from './support/shell.ts'
 
 const AXE = join(process.cwd(), 'node_modules', 'axe-core', 'axe.min.js')
 
@@ -152,6 +153,7 @@ test('a student deletes all preferences from the account page by keyboard', asyn
   await page.getByLabel('Correo electrónico').fill('ana@example.com')
   await page.getByLabel('Contraseña').fill('a-very-long-password')
   await page.getByRole('button', { name: 'Entrar' }).click()
+  await openMenu(page)
   await page.getByRole('link', { name: 'Mi cuenta' }).click()
 
   const action = page.getByRole('button', { name: 'Borrar todas mis preferencias' })

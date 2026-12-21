@@ -1,3 +1,4 @@
+import { join } from 'node:path'
 import { expect, test, type Page } from '@playwright/test'
 import {
   errorBody,
@@ -8,8 +9,11 @@ import {
   teacher,
   unconsentedStudent,
 } from './support/mockApi.ts'
+import { SCREENS } from './support/screens.ts'
+import { openMenu } from './support/shell.ts'
 
-// Layout rules of the redesigned screens that jsdom cannot prove (change ui-minimalist-redesign).
+// Layout rules of the screens that jsdom cannot prove (changes ui-minimalist-redesign and
+// redesign-interface-themes-and-navigation).
 const WIDTHS = [320, 360, 768, 1280]
 const LONG = 'Biologia' + 'muylarga'.repeat(12)
 const SUBJECT = subject({ name: LONG, description: LONG })
@@ -69,6 +73,8 @@ async function expectLayout(page: Page) {
       const name = (element: Element) =>
         `${element.tagName.toLowerCase()} "${(element.textContent ?? '').trim().slice(0, 40)}"`
       for (const element of Array.from(document.querySelectorAll('body *'))) {
+        // A table wider than its column is reached by scrolling its own region.
+        if (element.closest('.overflow-x-auto')) continue
         const box = element.getBoundingClientRect()
         if (box.width > 0 && (box.right > limit + 1 || box.left < -1)) {
           found.push(`outside: ${name(element)}`)
@@ -76,7 +82,7 @@ async function expectLayout(page: Page) {
       }
       // Links inside running text are excepted by the requirement.
       const targets = document.querySelectorAll(
-        'button, summary, textarea, input:not([type=radio]):not([type=checkbox]), nav a, a:not(p a), a.min-h-11, label:has(input[type=checkbox]), label:has(input[type=radio])',
+        'button, summary, textarea, select, input:not([type=radio]):not([type=checkbox]), nav a, a:not(p a), a.min-h-11, label:has(input[type=checkbox]), label:has(input[type=radio])',
       )
       for (const element of Array.from(targets)) {
         const box = element.getBoundingClientRect()
@@ -250,4 +256,102 @@ test('a deletion that ends with the list collapsed leaves the focus on its headi
   answer()
 
   await expect(page.getByRole('heading', { name: 'Conversaciones' })).toBeFocused()
+})
+
+const AXE = join(process.cwd(), 'node_modules', 'axe-core', 'axe.min.js')
+
+/** Serious and critical violations, colour contrast included (a real browser renders it). */
+async function expectNoViolations(page: Page) {
+  await page.addScriptTag({ path: AXE })
+  const found = await page.evaluate(async () => {
+    const axe = (window as unknown as { axe: typeof import('axe-core') }).axe
+    const result = await axe.run(document)
+    return result.violations
+      .filter((item) => item.impact === 'serious' || item.impact === 'critical')
+      .map((item) => `${item.id}: ${item.nodes.map((node) => node.target.join(' ')).join(', ')}`)
+  })
+  expect(found).toEqual([])
+}
+
+const CANVAS = { light: 'rgb(244, 247, 247)', dark: 'rgb(15, 23, 24)' } as const
+const background = (page: Page) =>
+  page.evaluate(() => getComputedStyle(document.body).backgroundColor)
+
+for (const scheme of ['light', 'dark'] as const) {
+  for (const screen of SCREENS) {
+    test(`${screen.name} fits every width and passes the scan in ${scheme}`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: scheme })
+      await screen.open(page)
+      expect(await background(page)).toBe(CANVAS[scheme])
+      await expectNoViolations(page)
+      await expectLayout(page)
+    })
+  }
+
+  test(`the three theme options work on a ${scheme} system`, async ({ page }) => {
+    const other = scheme === 'light' ? 'dark' : 'light'
+    await page.emulateMedia({ colorScheme: scheme })
+    await mockApi(page, {})
+    await page.goto('/login')
+    const theme = page.getByRole('combobox', { name: 'Tema' })
+    await expect(theme).toHaveValue('system')
+    expect(await background(page)).toBe(CANVAS[scheme])
+
+    await theme.selectOption(other)
+    expect(await background(page)).toBe(CANVAS[other])
+    await page.reload()
+    await expect(theme).toHaveValue(other)
+    expect(await background(page)).toBe(CANVAS[other])
+
+    await theme.selectOption(scheme)
+    expect(await background(page)).toBe(CANVAS[scheme])
+
+    await theme.selectOption('system')
+    await page.emulateMedia({ colorScheme: other })
+    expect(await background(page)).toBe(CANVAS[other])
+  })
+}
+
+test('the narrow menu works with the keyboard and shows a long subject name', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 })
+  await openChat(page)
+  const menu = page.getByRole('button', { name: 'Menú' })
+  const subjects = page.getByRole('link', { name: 'Asignaturas', exact: true })
+  await expect(subjects).toBeHidden()
+
+  await menu.focus()
+  await page.keyboard.press('Enter')
+  await expect(menu).toHaveAttribute('aria-expanded', 'true')
+  await expect(page.getByRole('navigation', { name: LONG })).toBeVisible()
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  )
+  expect(overflow).toBeLessThanOrEqual(0)
+  await page.keyboard.press('Escape')
+  await expect(subjects).toBeHidden()
+  await expect(menu).toBeFocused()
+
+  await openMenu(page)
+  await subjects.focus()
+  await page.keyboard.press('Enter')
+  await expect(page.getByRole('heading', { level: 1, name: 'Mis asignaturas' })).toBeVisible()
+  await expect(subjects).toBeHidden()
+})
+
+test('the collapsed side bar keeps the name of every destination', async ({ page }) => {
+  await openChat(page)
+  const names = () =>
+    page
+      .getByRole('navigation')
+      .getByRole('link')
+      .evaluateAll((links) => links.map((link) => link.textContent))
+  const before = await names()
+
+  const collapse = page.getByRole('button', { name: 'Contraer navegación' })
+  await collapse.focus()
+  await page.keyboard.press('Enter')
+
+  await expect(page.getByRole('button', { name: 'Expandir navegación' })).toBeFocused()
+  expect(await names()).toEqual(before)
+  await expectLayout(page)
 })

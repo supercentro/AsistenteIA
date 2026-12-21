@@ -3,7 +3,7 @@ import { ErrorState } from '../components/ErrorState'
 import { InsufficientData } from '../components/InsufficientData'
 import { LoadingState } from '../components/LoadingState'
 import { TopicRanking } from '../components/TopicRanking'
-import { TopicsNotAvailable } from '../components/TopicsNotAvailable'
+import { SubjectNotFound } from '../components/SubjectNotFound'
 import { useFocusOnMount } from '../hooks/useFocusOnMount'
 import { useSession } from '../hooks/useSession'
 import { useTopicRanking } from '../hooks/useTopics'
@@ -12,6 +12,7 @@ import { ApiError, messageFor } from '../lib/apiError'
 import { strings } from '../lib/strings.es'
 import type { TopicRankingResponse } from '../types/api'
 import ForbiddenPage from './ForbiddenPage'
+import { STANDALONE_LINK } from '../lib/styles'
 
 const text = strings.topics.ranking
 
@@ -26,7 +27,7 @@ function Content({ subjectId }: { subjectId: string }) {
   const error = query.error instanceof ApiError ? query.error : null
 
   if (error?.status === 403) return <ForbiddenPage />
-  if (error?.status === 404 || error?.status === 422) return <TopicsNotAvailable />
+  if (error?.status === 404 || error?.status === 422) return <SubjectNotFound />
   if (query.isPending || error?.status === 401) return <LoadingState label={text.loading} />
   if (query.data === undefined) {
     return (
@@ -41,22 +42,22 @@ function Content({ subjectId }: { subjectId: string }) {
 
 function Figures({ data }: { data: TopicRankingResponse }) {
   if (data.topics_defined === 0) {
-    return <p className="rounded-md border border-slate-300 bg-white p-4">{text.noTopics}</p>
+    return <p className="rounded-card border border-line bg-surface p-4">{text.noTopics}</p>
   }
   if (data.window.weeks === 0) {
     return (
-      <p role="status" className="rounded-md border border-slate-300 bg-white p-4">
+      <p role="status" className="rounded-card border border-line bg-surface p-4">
         {strings.activity.noWeeks}
       </p>
     )
   }
   if (data.topics.length === 0) {
     return (
-      <div role="status" className="rounded-md border border-slate-300 bg-white p-4">
+      <div role="status" className="rounded-card border border-line bg-surface p-4">
         <p className="font-medium">
           <InsufficientData />
         </p>
-        <p className="text-sm text-slate-600">{text.nothingToShow}</p>
+        <p className="text-sm text-ink-muted">{text.nothingToShow}</p>
       </div>
     )
   }
@@ -67,14 +68,14 @@ function Loaded({ subjectId, data }: { subjectId: string; data: TopicRankingResp
   const heading = useFocusOnMount<HTMLHeadingElement>()
   return (
     <div className="flex flex-col gap-6">
-      <Link className="text-sm text-slate-900 underline" to={`/subjects/${subjectId}/activity`}>
+      <Link className={STANDALONE_LINK} to={`/subjects/${subjectId}/activity`}>
         {text.back}
       </Link>
-      <h1 ref={heading} tabIndex={-1} className="text-2xl font-bold">
+      <h1 ref={heading} tabIndex={-1} className="text-2xl font-semibold">
         {text.title}
       </h1>
       {data.window.weeks > 0 ? (
-        <p className="text-slate-600">
+        <p className="text-ink-muted">
           {strings.activity.window(formatDay(data.window.start), formatDay(data.window.end))}
         </p>
       ) : null}
@@ -102,10 +103,10 @@ function Loaded({ subjectId, data }: { subjectId: string; data: TopicRankingResp
             {data.documents_without_topics.map((item) => (
               <li key={item.document_id} className="flex flex-col">
                 <bdi className="font-medium">{item.filename}</bdi>
-                <span className="text-slate-600">{text.reasons[item.reason]}</span>
+                <span className="text-ink-muted">{text.reasons[item.reason]}</span>
                 {item.reason === 'not_defined' ? (
                   <Link
-                    className="text-slate-900 underline"
+                    className={STANDALONE_LINK}
                     to={`/subjects/${subjectId}/documents/${item.document_id}/topics`}
                   >
                     {text.define(item.filename)}
@@ -116,7 +117,7 @@ function Loaded({ subjectId, data }: { subjectId: string; data: TopicRankingResp
           </ul>
         </section>
       ) : null}
-      <p className="text-sm text-slate-600">{text.note(data.minimum_group)}</p>
+      <p className="text-sm text-ink-muted">{text.note(data.minimum_group)}</p>
     </div>
   )
 }

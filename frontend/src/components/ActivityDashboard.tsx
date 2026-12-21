@@ -22,13 +22,13 @@ export function ActivityDashboard({ data }: ActivityDashboardProps) {
   return (
     <div className="flex flex-col gap-6">
       {noWeeks ? null : (
-        <p className="text-slate-600">
+        <p className="text-ink-muted">
           {text.window(formatDay(data.window.start), formatDay(data.window.end))}
         </p>
       )}
-      <p className="text-sm text-slate-600">{text.wholeWeeksOnly}</p>
+      <p className="text-sm text-ink-muted">{text.wholeWeeksOnly}</p>
       {limited ? (
-        <p className="rounded-md border border-slate-300 bg-white p-3 text-sm">{text.limited}</p>
+        <p className="rounded-control border border-line bg-surface p-3 text-sm">{text.limited}</p>
       ) : null}
       <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <MetricCard label={text.cards.enrolled}>{data.enrolled_students}</MetricCard>
@@ -36,9 +36,9 @@ export function ActivityDashboard({ data }: ActivityDashboardProps) {
           {data.active_students === null ? <InsufficientData /> : data.active_students}
         </MetricCard>
       </dl>
-      {noWeeks ? null : <p className="text-sm text-slate-600">{text.cards.activeNote}</p>}
+      {noWeeks ? null : <p className="text-sm text-ink-muted">{text.cards.activeNote}</p>}
       {nothingToShow ? (
-        <p role="status" className="rounded-md border border-slate-300 bg-white p-4">
+        <p role="status" className="rounded-card border border-line bg-surface p-4">
           {noWeeks ? text.noWeeks : text.allSuppressed}
         </p>
       ) : (

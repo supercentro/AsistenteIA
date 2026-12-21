@@ -113,6 +113,7 @@ export function ConversationList({
               <ConfirmPanel
                 id={item.id}
                 triggerLabel={text.remove.action(preview)}
+                triggerIcon="remove"
                 question={text.remove.question(preview)}
                 body={text.remove.body}
                 confirmLabel={text.remove.confirm}

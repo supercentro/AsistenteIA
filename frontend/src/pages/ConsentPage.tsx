@@ -4,6 +4,7 @@ import { Alert } from '../components/Alert'
 import { Button } from '../components/Button'
 import { ErrorState } from '../components/ErrorState'
 import { PolicyView } from '../components/PolicyView'
+import { ThemeSelect } from '../components/ThemeSelect'
 import { useAcceptConsent } from '../hooks/useAcceptConsent'
 import { useFocusOnMount } from '../hooks/useFocusOnMount'
 import { signOut, useSession } from '../hooks/useSession'
@@ -55,6 +56,7 @@ export default function ConsentPage() {
 
   return (
     <main className="mx-auto flex max-w-2xl flex-col gap-4 px-4 py-8">
+      <ThemeSelect className="self-end" />
       <h1 ref={heading} tabIndex={-1} className="text-2xl font-semibold">
         {strings.consent.title}
       </h1>

@@ -38,7 +38,7 @@ function Indicators({ data }: { data: LlmUsageResponse }) {
         ))}
       </dl>
       {notes.map((note) => (
-        <p key={note} className="text-sm text-slate-600">
+        <p key={note} className="text-sm text-ink-muted">
           {note}
         </p>
       ))}
@@ -107,7 +107,7 @@ export function UsageFiguresView({ data }: { data: LlmUsageResponse }) {
         <table className="w-full border-collapse text-left text-sm">
           <caption className="mb-2 text-left text-lg font-semibold">{text.detail}</caption>
           <thead>
-            <tr className="border-b border-slate-300 text-slate-600">
+            <tr className="border-b border-line text-ink-muted">
               {[
                 text.day,
                 text.model,
@@ -129,10 +129,7 @@ export function UsageFiguresView({ data }: { data: LlmUsageResponse }) {
           </thead>
           <tbody className="tabular-nums">
             {data.rows.map((row) => (
-              <tr
-                key={`${row.day} ${row.backend} ${row.model}`}
-                className="border-b border-slate-200"
-              >
+              <tr key={`${row.day} ${row.backend} ${row.model}`} className="border-b border-line">
                 <td className="py-2 pr-3 whitespace-nowrap">{formatDay(row.day)}</td>
                 <td className="py-2 pr-3 [overflow-wrap:anywhere]">
                   <bdi>{row.model}</bdi>

@@ -1,7 +1,7 @@
 import { useQueryClient } from '@tanstack/react-query'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { ChatThread } from '../components/ChatThread'
+import { ChatThread, answerNumber } from '../components/ChatThread'
 import { ChatUnavailable } from '../components/ChatUnavailable'
 import { ConversationList } from '../components/ConversationList'
 import { ErrorState } from '../components/ErrorState'
@@ -9,8 +9,10 @@ import { LoadingState } from '../components/LoadingState'
 import { PageHeader } from '../components/PageHeader'
 import { PreferencesPanel } from '../components/PreferencesPanel'
 import { QuestionBox } from '../components/QuestionBox'
+import { SourcesPanel } from '../components/SourcesPanel'
 import { useAskQuestion } from '../hooks/useAskQuestion'
 import { useConversations } from '../hooks/useConversations'
+import { useMediaQuery } from '../hooks/useMediaQuery'
 import { useMessages } from '../hooks/useMessages'
 import { useSession } from '../hooks/useSession'
 import { useSubject } from '../hooks/useSubject'
@@ -19,6 +21,9 @@ import { strings } from '../lib/strings.es'
 import { TEXT_LINK } from '../lib/styles'
 
 const text = strings.chat
+
+/** From this width the sources have their own column. */
+const WIDE = '(min-width: 1280px)'
 
 /** One page per subject: the key drops the state of the previous subject when the route changes. */
 export default function ChatPage() {
@@ -36,6 +41,18 @@ function ChatContent({ subjectId }: { subjectId: string }) {
   const ask = useAskQuestion(userId, subjectId)
   const [unavailable, setUnavailable] = useState(false)
   const [conversationGone, setConversationGone] = useState(false)
+  const wide = useMediaQuery(WIDE)
+  // The message whose sources the student asked for; `null` follows the latest answer.
+  const [chosen, setChosen] = useState<number | null>(null)
+  // A resize across the breakpoint removes the focused source: the focus goes to the thread.
+  const conversationColumn = useRef<HTMLDivElement>(null)
+  const lastFocused = useRef<Element | null>(null)
+  useEffect(() => {
+    const last = lastFocused.current
+    if (last && !last.isConnected && document.activeElement === document.body) {
+      conversationColumn.current?.querySelector<HTMLElement>('[role="log"]')?.focus()
+    }
+  }, [wide])
   const queryClient = useQueryClient()
   const messagesGone =
     messages.error instanceof ApiError &&
@@ -68,6 +85,13 @@ function ChatContent({ subjectId }: { subjectId: string }) {
   }
 
   const pendingQuestion = ask.isPending && ask.variables ? ask.variables.message : null
+  const thread = threadGone ? [] : (messages.data ?? [])
+  const latest = thread.reduce(
+    (found, message, index) => (message.sources.length > 0 ? index : found),
+    -1,
+  )
+  const shownIndex = chosen !== null && thread[chosen]?.sources.length ? chosen : latest
+  const shown = thread[shownIndex]
 
   return (
     <div className="flex flex-col gap-4">
@@ -80,7 +104,12 @@ function ChatContent({ subjectId }: { subjectId: string }) {
         </p>
       </PageHeader>
       <PreferencesPanel subjectId={subjectId} />
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-[18rem_1fr]">
+      <div
+        onFocus={(event) => {
+          lastFocused.current = event.target
+        }}
+        className="grid grid-cols-1 gap-6 md:grid-cols-[16rem_minmax(0,1fr)] xl:grid-cols-[13rem_minmax(0,1fr)_18rem]"
+      >
         <ConversationList
           userId={userId}
           subjectId={subjectId}
@@ -88,17 +117,22 @@ function ChatContent({ subjectId }: { subjectId: string }) {
           selectedId={selectedId}
           onSelect={(conversationId) => {
             setConversationGone(false)
+            setChosen(null)
             setSelectedId(conversationId)
           }}
           locked={ask.isPending}
         />
-        <div className="flex min-w-0 flex-col gap-4">
+        <div ref={conversationColumn} className="flex min-w-0 flex-col gap-4">
           {threadGone ? (
             <p role="alert" className="text-ink-muted">
               {text.conversations.messagesUnavailable}
             </p>
           ) : (
-            <ChatThread messages={messages.data ?? []} pendingQuestion={pendingQuestion} />
+            <ChatThread
+              messages={messages.data ?? []}
+              pendingQuestion={pendingQuestion}
+              panel={wide ? { shown: shown ? shownIndex : null, onShow: setChosen } : undefined}
+            />
           )}
           <QuestionBox
             conversationId={threadGone ? null : selectedId}
@@ -110,10 +144,24 @@ function ChatContent({ subjectId }: { subjectId: string }) {
             onUnavailable={() => setUnavailable(true)}
             onConversationGone={() => {
               setConversationGone(true)
+              setChosen(null)
               setSelectedId(null)
             }}
           />
         </div>
+        {wide ? (
+          <SourcesPanel
+            // Another conversation starts with its disclosures closed.
+            key={selectedId ?? 'new'}
+            shown={
+              shown
+                ? { message: shown, number: answerNumber(thread, shownIndex) }
+                : selectedId === null || threadGone || messages.data !== undefined
+                  ? null
+                  : undefined
+            }
+          />
+        ) : null}
       </div>
     </div>
   )

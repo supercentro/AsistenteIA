@@ -51,7 +51,10 @@ export default function AdminUsagePage() {
     if (error?.status === 404) return <EmptyState message={text.notEnabled} />
     if (error?.status === 422) {
       return (
-        <p role="alert" className="rounded-md border border-red-300 bg-red-50 p-4 text-red-900">
+        <p
+          role="alert"
+          className="rounded-control border border-danger-line bg-danger-soft p-4 text-danger-ink"
+        >
           {text.invalidFilter}
         </p>
       )
@@ -68,11 +71,11 @@ export default function AdminUsagePage() {
     const data = query.data
     return (
       <div aria-busy={query.isPlaceholderData} className="flex flex-col gap-6">
-        <p className="text-sm text-slate-600">
+        <p className="text-sm text-ink-muted">
           {text.period(formatDay(data.first_day), formatDay(data.last_day))}
         </p>
         {data.recording ? null : (
-          <p role="status" className="rounded-md border border-amber-600 bg-white p-4">
+          <p role="status" className="rounded-control border border-warning-line bg-surface p-4">
             {text.notRecording}
           </p>
         )}
@@ -88,10 +91,10 @@ export default function AdminUsagePage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <h1 ref={heading} tabIndex={-1} className="text-2xl font-bold">
+      <h1 ref={heading} tabIndex={-1} className="text-2xl font-semibold">
         {text.title}
       </h1>
-      <p className="text-sm text-slate-600">{text.estimate}</p>
+      <p className="text-sm text-ink-muted">{text.estimate}</p>
       <form onSubmit={submit} noValidate className="flex flex-wrap items-end gap-3">
         <FormField
           name="from"
@@ -108,13 +111,13 @@ export default function AdminUsagePage() {
           value={draft.to}
           onChange={(event) => setDraft({ ...draft, to: event.target.value })}
         />
-        <label className="flex flex-col gap-1 text-sm font-medium text-slate-800">
+        <label className="flex flex-col gap-1 text-sm font-medium text-ink">
           {text.model}
           <select
             name="model"
             value={draft.model}
             onChange={(event) => setDraft({ ...draft, model: event.target.value })}
-            className="min-h-11 rounded-md border border-slate-300 bg-white px-3 py-2 font-normal focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
+            className="min-h-11 rounded-control border border-control-line bg-surface px-3 py-2 font-normal focus:outline-hidden focus-visible:ring-2 focus-visible:ring-accent"
           >
             <option value="">{text.allModels}</option>
             {options.map((model) => (

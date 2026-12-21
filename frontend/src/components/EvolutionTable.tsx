@@ -9,7 +9,7 @@ export function EvolutionTable({ points }: { points: EvolutionPoint[] }) {
     <table className="w-full table-fixed border-collapse text-left text-sm">
       <caption className="pb-2 text-left font-medium">{text.caption}</caption>
       <thead>
-        <tr className="border-b border-slate-300">
+        <tr className="border-b border-line">
           <th scope="col" className="w-14 py-1 pr-2 font-medium">
             {text.attempt}
           </th>
@@ -26,7 +26,7 @@ export function EvolutionTable({ points }: { points: EvolutionPoint[] }) {
       </thead>
       <tbody>
         {points.map((point, index) => (
-          <tr key={point.attempt_id} className="border-b border-slate-200 align-top">
+          <tr key={point.attempt_id} className="border-b border-line align-top">
             <th scope="row" className="py-1 pr-2 font-normal">
               {index + 1}
             </th>

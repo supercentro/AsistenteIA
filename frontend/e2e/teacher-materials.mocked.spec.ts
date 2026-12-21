@@ -76,6 +76,9 @@ test('a teacher creates a subject, uploads a file, sees it become ready and dele
 
   await expect(page).toHaveURL(new RegExp(`${BASE}$`))
   await expect(page.getByRole('heading', { level: 1, name: 'Fisica General' })).toBeVisible()
+  await page.getByRole('link', { name: 'Ver materiales' }).click()
+  await expect(page).toHaveURL(new RegExp(`${BASE}/documents$`))
+  await expect(page.getByRole('heading', { level: 1, name: 'Materiales' })).toBeVisible()
   await expect(page.getByText(/documentos ficticios/)).toBeVisible()
   await page.getByLabel('Archivo').setInputFiles({
     name: 'mecanica.txt',
@@ -122,6 +125,7 @@ test('every failure of the upload and a failed document are explained in Spanish
 
   await signInAsTeacher(page)
   await page.getByRole('link', { name: 'Fisica General' }).click()
+  await page.getByRole('link', { name: 'Ver materiales' }).click()
   await expect(
     page.getByText('No se pudo extraer texto del archivo', { exact: false }),
   ).toBeVisible()
@@ -137,7 +141,7 @@ test('every failure of the upload and a failed document are explained in Spanish
   await expect(page.getByText('server side text')).toHaveCount(0)
 })
 
-test('the subject page has no horizontal scrolling at 320 px and works with the keyboard', async ({
+test('the materials screen has no horizontal scrolling at 320 px and works with the keyboard', async ({
   page,
 }) => {
   await mockApi(page, {
@@ -161,6 +165,7 @@ test('the subject page has no horizontal scrolling at 320 px and works with the 
   await signInAsTeacher(page)
   await page.getByRole('link', { name: 'Fisica General' }).click()
   await expect(page.getByRole('heading', { level: 1, name: 'Fisica General' })).toBeVisible()
+  await page.getByRole('link', { name: 'Ver materiales' }).click()
   await expect(page.getByText('nombre-muy-largo-', { exact: false }).first()).toBeVisible()
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth > window.innerWidth,

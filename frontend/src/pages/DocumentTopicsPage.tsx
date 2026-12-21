@@ -5,7 +5,7 @@ import { Button } from '../components/Button'
 import { ErrorState } from '../components/ErrorState'
 import { LoadingState } from '../components/LoadingState'
 import { TopicEditor } from '../components/TopicEditor'
-import { TopicsNotAvailable } from '../components/TopicsNotAvailable'
+import { SubjectNotFound } from '../components/SubjectNotFound'
 import { useFocusOnMount } from '../hooks/useFocusOnMount'
 import { useSession } from '../hooks/useSession'
 import { useDocumentTopics, useSaveDocumentTopics } from '../hooks/useTopics'
@@ -14,6 +14,7 @@ import { ApiError, messageFor } from '../lib/apiError'
 import { strings } from '../lib/strings.es'
 import type { DocumentTopicsResponse } from '../types/api'
 import ForbiddenPage from './ForbiddenPage'
+import { STANDALONE_LINK } from '../lib/styles'
 
 const text = strings.topics.editor
 
@@ -33,7 +34,7 @@ function Content({ subjectId, documentId }: Ids) {
   const error = query.error instanceof ApiError ? query.error : null
 
   if (error?.status === 403) return <ForbiddenPage />
-  if (error?.status === 404) return <TopicsNotAvailable />
+  if (error?.status === 404) return <SubjectNotFound />
   if (query.isPending || error?.status === 401) return <LoadingState label={text.loading} />
   if (query.data === undefined) {
     return (
@@ -85,30 +86,27 @@ function Loaded({ subjectId, documentId, data, reload }: LoadedProps) {
 
   return (
     <div className="flex flex-col gap-5">
-      <Link className="text-sm text-slate-900 underline" to={`/subjects/${subjectId}`}>
-        {text.back}
+      <Link className={STANDALONE_LINK} to={`/subjects/${subjectId}/documents`}>
+        {strings.materials.backToList}
       </Link>
       <header className="flex flex-col gap-1">
-        <h1 ref={heading} tabIndex={-1} className="text-2xl font-bold">
+        <h1 ref={heading} tabIndex={-1} className="text-2xl font-semibold">
           {text.title}
         </h1>
-        <p className="break-words text-slate-600">
+        <p className="break-words text-ink-muted">
           <bdi>{data.filename}</bdi>
         </p>
-        <Link
-          className="text-sm text-slate-900 underline"
-          to={`/subjects/${subjectId}/activity/topics`}
-        >
+        <Link className={STANDALONE_LINK} to={`/subjects/${subjectId}/activity/topics`}>
           {strings.topics.link}
         </Link>
       </header>
       {data.source === 'bookmarks' ? (
-        <p className="text-sm text-slate-600">{text.fromBookmarks}</p>
+        <p className="text-sm text-ink-muted">{text.fromBookmarks}</p>
       ) : null}
       {data.counting_from ? (
-        <p className="text-sm text-slate-600">{text.countingFrom(formatDay(data.counting_from))}</p>
+        <p className="text-sm text-ink-muted">{text.countingFrom(formatDay(data.counting_from))}</p>
       ) : null}
-      <p role="status" className="text-sm font-medium text-slate-900">
+      <p role="status" className="text-sm font-medium text-ink">
         {save.isSuccess ? text.saved : ''}
       </p>
       {shown.editable && shown.last_page !== null ? (
@@ -135,7 +133,7 @@ function Loaded({ subjectId, documentId, data, reload }: LoadedProps) {
           }}
         />
       ) : (
-        <p className="rounded-md border border-slate-300 bg-white p-4">
+        <p className="rounded-card border border-line bg-surface p-4">
           {text.unavailable[shown.reason ?? 'not_ready']}
         </p>
       )}

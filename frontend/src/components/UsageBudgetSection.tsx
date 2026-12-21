@@ -13,10 +13,10 @@ const MARKS: Record<State, string> = {
   cannot_be_checked: '?',
 }
 const BORDERS: Record<State, string> = {
-  within: 'border-slate-300',
-  passed: 'border-red-600 border-2',
-  not_configured: 'border-slate-300',
-  cannot_be_checked: 'border-amber-600 border-2',
+  within: 'border-line',
+  passed: 'border-danger border-2',
+  not_configured: 'border-line',
+  cannot_be_checked: 'border-warning-line border-2',
 }
 
 function Status({ state }: { state: State }) {
@@ -34,9 +34,9 @@ export function UsageBudgetSection({ budget }: { budget: UsageBudget }) {
       <h2 id="usage-budget" className="text-lg font-semibold">
         {text.heading}
       </h2>
-      <p className="text-sm text-slate-600">{text.note}</p>
+      <p className="text-sm text-ink-muted">{text.note}</p>
       <div className="grid gap-3 sm:grid-cols-2">
-        <div className={`rounded-md border bg-white p-4 ${BORDERS[budget.daily_status]}`}>
+        <div className={`rounded-control border bg-surface p-4 ${BORDERS[budget.daily_status]}`}>
           <Status state={budget.daily_status} />
           <p className="text-sm">{text.requests(budget.requests_today)}</p>
           {budget.daily_requests_limit === null ? null : (
@@ -48,7 +48,7 @@ export function UsageBudgetSection({ budget }: { budget: UsageBudget }) {
             </p>
           ) : null}
         </div>
-        <div className={`rounded-md border bg-white p-4 ${BORDERS[budget.monthly_status]}`}>
+        <div className={`rounded-control border bg-surface p-4 ${BORDERS[budget.monthly_status]}`}>
           <Status state={budget.monthly_status} />
           <p className="text-sm">{text.monthCost(orUnknown(budget.month_cost_usd, formatUsd))}</p>
           {budget.monthly_cost_limit_usd === null ? null : (

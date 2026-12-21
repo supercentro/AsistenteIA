@@ -15,7 +15,7 @@ export function CitedDocumentsTable({ documents }: CitedDocumentsTableProps) {
       <table className="w-full border-collapse text-left">
         <caption className="mb-2 text-left text-lg font-semibold">{text.documents.caption}</caption>
         <thead>
-          <tr className="border-b border-slate-300 text-sm text-slate-600">
+          <tr className="border-b border-line text-sm text-ink-muted">
             <th scope="col" className="py-1 pr-4 font-normal">
               {text.documents.name}
             </th>
@@ -28,7 +28,7 @@ export function CitedDocumentsTable({ documents }: CitedDocumentsTableProps) {
           {documents.map((document, index) => (
             <tr
               key={`${document.document_id ?? 'deleted'}-${index}`}
-              className="border-b border-slate-200"
+              className="border-b border-line"
             >
               <td className="break-all py-2 pr-4">
                 <bdi>{document.filename}</bdi>
@@ -44,7 +44,7 @@ export function CitedDocumentsTable({ documents }: CitedDocumentsTableProps) {
           ))}
         </tbody>
       </table>
-      <p className="text-sm text-slate-600">{text.documents.note}</p>
+      <p className="text-sm text-ink-muted">{text.documents.note}</p>
     </div>
   )
 }

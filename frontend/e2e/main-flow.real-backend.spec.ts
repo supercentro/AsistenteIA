@@ -72,6 +72,7 @@ test.describe('main flow on the real backend', () => {
     await page.getByRole('link', { name: subjectName }).click()
     await expect(page.getByRole('heading', { level: 1, name: subjectName })).toBeVisible()
     subjectId = new URL(page.url()).pathname.split('/')[2]
+    await page.getByRole('link', { name: 'Ver materiales' }).click()
 
     await page.getByLabel('Archivo').setInputFiles({
       name: filename,
@@ -82,6 +83,7 @@ test.describe('main flow on the real backend', () => {
     const row = page.getByRole('listitem').filter({ hasText: filename })
     await expect(row.getByText('Listo')).toBeVisible({ timeout: 60_000 })
     await expect(row.getByText(/\d+ fragmentos?/)).toBeVisible()
+    await page.getByRole('link', { name: 'Volver a la asignatura' }).click()
 
     await page.getByLabel('Correo electrónico del estudiante').fill(enrolled)
     await page.getByRole('button', { name: 'Inscribir estudiante' }).click()
@@ -94,6 +96,8 @@ test.describe('main flow on the real backend', () => {
 
     expect(question).not.toContain(token)
     expect(question).not.toMatch(/\[\d+\]/)
+    // Below 1280 px the sources stay under each answer (wider, they are in the side panel).
+    await page.setViewportSize({ width: 1100, height: 720 })
     await signIn(page, enrolled, password)
     await acceptConsent(page)
     await page.getByRole('link', { name: `Preguntar sobre ${subjectName}` }).click()

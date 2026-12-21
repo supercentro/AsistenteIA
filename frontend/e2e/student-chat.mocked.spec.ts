@@ -406,6 +406,8 @@ test('sources that were only retrieved are collapsed and open with the keyboard;
   }
   await mockApi(page, chatHandlers(state))
 
+  // Below 1280 px the sources stay under each answer (wider, they are in the side panel).
+  await page.setViewportSize({ width: 1100, height: 720 })
   await openChat(page)
   await page.getByRole('button', { name: 'Que son las mitocondrias?', exact: true }).click()
 

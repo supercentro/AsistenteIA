@@ -2,6 +2,7 @@ import { join } from 'node:path'
 import { expect, test, type Page } from '@playwright/test'
 import type { components } from '../src/types/api.generated.ts'
 import { mockApi, signInHandlers, subject, teacher, type Handlers } from './support/mockApi.ts'
+import { expectSignedIn } from './support/shell.ts'
 
 // Needs a dev server with VITE_PRACTICE_QUESTIONS_ENABLED=true (playwright.config.ts sets it).
 type Question = components['schemas']['PracticeQuestionView']
@@ -55,7 +56,7 @@ async function signIn(page: Page) {
   await page.getByLabel('Correo electrónico').fill('tomas@example.com')
   await page.getByLabel('Contraseña').fill('a-very-long-password')
   await page.getByRole('button', { name: 'Entrar' }).click()
-  await expect(page.getByRole('button', { name: 'Cerrar sesión' })).toBeVisible()
+  await expectSignedIn(page)
 }
 
 async function violations(page: Page): Promise<string[]> {

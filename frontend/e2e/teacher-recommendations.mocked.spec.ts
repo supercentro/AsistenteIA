@@ -1,6 +1,7 @@
 import { join } from 'node:path'
 import { expect, test, type Page } from '@playwright/test'
 import type { components } from '../src/types/api.generated.ts'
+import { expectSignedIn } from './support/shell.ts'
 import {
   errorBody,
   mockApi,
@@ -76,7 +77,7 @@ async function signIn(page: Page, email = 'tomas@example.com') {
   await page.getByLabel('Correo electrónico').fill(email)
   await page.getByLabel('Contraseña').fill('a-very-long-password')
   await page.getByRole('button', { name: 'Entrar' }).click()
-  await expect(page.getByRole('button', { name: 'Cerrar sesión' })).toBeVisible()
+  await expectSignedIn(page)
 }
 
 async function openFromSubject(page: Page) {

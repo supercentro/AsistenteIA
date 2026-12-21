@@ -1,5 +1,6 @@
 import { join } from 'node:path'
 import { expect, test, type Page } from '@playwright/test'
+import { openMenu } from './support/shell.ts'
 import {
   POLICY_VERSION,
   errorBody,
@@ -70,6 +71,7 @@ test('a student withdraws by keyboard at 320 px, is held and can accept again', 
   await page.setViewportSize({ width: 320, height: 700 })
   await page.goto('/login')
   await signIn(page)
+  await openMenu(page)
   await page.getByRole('link', { name: 'Mi cuenta' }).click()
   await expect(page.getByRole('heading', { level: 1, name: 'Mi cuenta' })).toBeFocused()
 
@@ -95,6 +97,7 @@ test('a student withdraws by keyboard at 320 px, is held and can accept again', 
   )
 
   // Held from now on: the subjects lead to the consent screen, with the wording of a withdrawal.
+  await openMenu(page)
   await page.getByRole('link', { name: 'Asignaturas' }).click()
   await expect(page).toHaveURL(/\/consent$/)
   await expect(page.getByText('El consentimiento fue retirado.')).toBeVisible()
@@ -122,6 +125,7 @@ test('a student deletes the account by keyboard at 320 px after a wrong password
   await page.setViewportSize({ width: 320, height: 700 })
   await page.goto('/login')
   await signIn(page)
+  await openMenu(page)
   await page.getByRole('link', { name: 'Mi cuenta' }).click()
 
   await page.getByRole('button', { name: 'Eliminar la cuenta', exact: true }).focus()

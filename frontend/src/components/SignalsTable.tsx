@@ -11,7 +11,7 @@ export function SignalsTable({ topics }: { topics: LearningSignalsResponse['topi
     <table className="w-full table-fixed border-collapse text-left text-sm">
       <caption className="mb-2 text-left text-lg font-semibold">{text.caption}</caption>
       <thead>
-        <tr className="border-b border-slate-300 text-slate-600">
+        <tr className="border-b border-line text-ink-muted">
           <th scope="col" className="py-1 pr-2 font-normal [overflow-wrap:anywhere]">
             {text.topic}
           </th>
@@ -25,16 +25,16 @@ export function SignalsTable({ topics }: { topics: LearningSignalsResponse['topi
       </thead>
       <tbody>
         {topics.map((topic) => (
-          <tr key={topic.topic_id} className="border-b border-slate-200 align-top">
+          <tr key={topic.topic_id} className="border-b border-line align-top">
             <th scope="row" className="py-2 pr-2 font-medium [overflow-wrap:anywhere]">
               <bdi>{topic.title}</bdi>
-              <span className="block font-normal text-slate-600">
+              <span className="block font-normal text-ink-muted">
                 <bdi>{topic.filename}</bdi>
               </span>
-              <span className="block font-normal text-slate-600">
+              <span className="block font-normal text-ink-muted">
                 {material.pages(topic.start_page, topic.end_page)}
               </span>
-              <span className="block font-normal text-slate-600">
+              <span className="block font-normal text-ink-muted">
                 {material.since(formatDay(topic.counted_since))}
               </span>
             </th>

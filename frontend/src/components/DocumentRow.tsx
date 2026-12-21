@@ -9,6 +9,7 @@ import { strings } from '../lib/strings.es'
 import type { Document } from '../types/api'
 import { Alert } from './Alert'
 import { ConfirmPanel } from './ConfirmPanel'
+import { STANDALONE_LINK } from '../lib/styles'
 
 interface DocumentRowProps {
   document: Document
@@ -36,39 +37,41 @@ export function DocumentRow({
   onDelete,
 }: DocumentRowProps) {
   return (
-    <li className="flex flex-col gap-2 rounded-md border border-slate-200 bg-white p-4">
+    <li className="flex flex-col gap-2 rounded-card border border-line bg-surface p-4">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <p className="min-w-0 break-words font-medium">
           <bdi>{item.filename}</bdi>
         </p>
         <p className="text-sm font-semibold">{text.status[item.status]}</p>
       </div>
-      <p className="flex flex-wrap gap-x-3 text-sm text-slate-600">
+      <p className="flex flex-wrap gap-x-3 text-sm text-ink-muted">
         <span>{text.documents.types[item.content_type] ?? text.documents.otherType}</span>
         <span>{text.documents.size(item.size_bytes)}</span>
         <span>{text.documents.chunks(item.chunks_count)}</span>
       </p>
       {item.status === 'failed' ? (
-        <p className="break-words text-sm text-red-800">{failureSentence(item.error_code)}</p>
+        <p className="break-words text-sm text-danger-ink">{failureSentence(item.error_code)}</p>
       ) : null}
-      {teacherTopicsEnabled() &&
-      item.status === 'ready' &&
-      item.content_type === 'application/pdf' ? (
-        <Link
-          className="text-sm text-slate-900 underline [overflow-wrap:anywhere]"
-          to={`/subjects/${item.subject_id}/documents/${item.id}/topics`}
-        >
-          {strings.topics.documentLink(item.filename)}
-        </Link>
-      ) : null}
-      {practiceQuestionsEnabled() && item.status === 'ready' ? (
-        <Link
-          className="text-sm text-slate-900 underline [overflow-wrap:anywhere]"
-          to={`/subjects/${item.subject_id}/documents/${item.id}/practice`}
-        >
-          {strings.practice.documentLink(item.filename)}
-        </Link>
-      ) : null}
+      <div className="flex flex-wrap gap-x-6 empty:hidden">
+        {teacherTopicsEnabled() &&
+        item.status === 'ready' &&
+        item.content_type === 'application/pdf' ? (
+          <Link
+            className={STANDALONE_LINK}
+            to={`/subjects/${item.subject_id}/documents/${item.id}/topics`}
+          >
+            {strings.topics.documentLink(item.filename)}
+          </Link>
+        ) : null}
+        {practiceQuestionsEnabled() && item.status === 'ready' ? (
+          <Link
+            className={STANDALONE_LINK}
+            to={`/subjects/${item.subject_id}/documents/${item.id}/practice`}
+          >
+            {strings.practice.documentLink(item.filename)}
+          </Link>
+        ) : null}
+      </div>
       {deleteError ? (
         <Alert variant="error">
           {deleteError instanceof ApiError ? messageFor(deleteError) : strings.errors.unknown}

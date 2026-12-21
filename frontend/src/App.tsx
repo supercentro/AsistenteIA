@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react'
 import { Route, Routes } from 'react-router-dom'
 import { AppShell } from './components/AppShell'
+import { SidebarState } from './components/SidebarState'
 import { LoadingState } from './components/LoadingState'
 import { RedirectIfAuthenticated } from './components/RedirectIfAuthenticated'
 import { RequireAuth } from './components/RequireAuth'
@@ -27,6 +28,7 @@ const PrivacyPage = lazy(() => import('./pages/PrivacyPage'))
 const ConsentPage = lazy(() => import('./pages/ConsentPage'))
 const SubjectsPage = lazy(() => import('./pages/SubjectsPage'))
 const TeacherSubjectPage = lazy(() => import('./pages/TeacherSubjectPage'))
+const TeacherMaterialsPage = lazy(() => import('./pages/TeacherMaterialsPage'))
 const TeacherActivityPage = lazy(() => import('./pages/TeacherActivityPage'))
 const TeacherTopicsPage = lazy(() => import('./pages/TeacherTopicsPage'))
 const DocumentTopicsPage = lazy(() => import('./pages/DocumentTopicsPage'))
@@ -55,91 +57,97 @@ export default function App() {
         <Route element={<RequireAuth />}>
           <Route path="/" element={<RoleHome />} />
           <Route path="/consent" element={<ConsentPage />} />
-          {/* Outside the consent gate: a held student may withdraw or delete from here. */}
-          <Route element={<AppShell />}>
-            <Route element={<RequireRole roles={['student', 'teacher']} />}>
-              <Route path="/account" element={<AccountPage />} />
-            </Route>
-          </Route>
-          <Route element={<RequireConsent />}>
+          <Route element={<SidebarState />}>
+            {/* Outside the consent gate: a held student may withdraw or delete from here. */}
             <Route element={<AppShell />}>
               <Route element={<RequireRole roles={['student', 'teacher']} />}>
-                <Route path="/subjects" element={<SubjectsPage />} />
+                <Route path="/account" element={<AccountPage />} />
               </Route>
-              <Route element={<RequireRole roles={['teacher']} />}>
-                <Route path="/subjects/:subjectId" element={<TeacherSubjectPage />} />
-                {practiceQuestionsEnabled() ? (
-                  <Route
-                    path="/subjects/:subjectId/documents/:documentId/practice"
-                    element={<PracticeQuestionsPage />}
-                  />
-                ) : null}
-                {teacherActivityEnabled() ? (
-                  <Route path="/subjects/:subjectId/activity" element={<TeacherActivityPage />} />
-                ) : null}
-                {teacherTopicsEnabled() ? (
-                  <>
+            </Route>
+            <Route element={<RequireConsent />}>
+              <Route element={<AppShell />}>
+                <Route element={<RequireRole roles={['student', 'teacher']} />}>
+                  <Route path="/subjects" element={<SubjectsPage />} />
+                </Route>
+                <Route element={<RequireRole roles={['teacher']} />}>
+                  <Route path="/subjects/:subjectId" element={<TeacherSubjectPage />} />
+                  <Route path="/subjects/:subjectId/documents" element={<TeacherMaterialsPage />} />
+                  {practiceQuestionsEnabled() ? (
                     <Route
-                      path="/subjects/:subjectId/activity/topics"
-                      element={<TeacherTopicsPage />}
+                      path="/subjects/:subjectId/documents/:documentId/practice"
+                      element={<PracticeQuestionsPage />}
                     />
+                  ) : null}
+                  {teacherActivityEnabled() ? (
+                    <Route path="/subjects/:subjectId/activity" element={<TeacherActivityPage />} />
+                  ) : null}
+                  {teacherTopicsEnabled() ? (
+                    <>
+                      <Route
+                        path="/subjects/:subjectId/activity/topics"
+                        element={<TeacherTopicsPage />}
+                      />
+                      <Route
+                        path="/subjects/:subjectId/documents/:documentId/topics"
+                        element={<DocumentTopicsPage />}
+                      />
+                    </>
+                  ) : null}
+                  {teacherSignalsEnabled() ? (
                     <Route
-                      path="/subjects/:subjectId/documents/:documentId/topics"
-                      element={<DocumentTopicsPage />}
+                      path="/subjects/:subjectId/activity/signals"
+                      element={<TeacherSignalsPage />}
                     />
-                  </>
-                ) : null}
-                {teacherSignalsEnabled() ? (
-                  <Route
-                    path="/subjects/:subjectId/activity/signals"
-                    element={<TeacherSignalsPage />}
-                  />
-                ) : null}
-                {teacherRecommendationsEnabled() ? (
-                  <Route
-                    path="/subjects/:subjectId/activity/recommendations"
-                    element={<TeacherRecommendationsPage />}
-                  />
-                ) : null}
-              </Route>
-              <Route element={<RequireRole roles={['admin']} />}>
-                <Route path="/admin" element={<AdminHomePage />} />
-                {llmUsageDashboardEnabled() ? (
-                  <Route path="/admin/usage" element={<AdminUsagePage />} />
-                ) : null}
-              </Route>
-              <Route element={<RequireRole roles={['student']} />}>
-                <Route path="/subjects/:subjectId/chat" element={<ChatPage />} />
-                {practiceHistoryEnabled() ? (
-                  <>
+                  ) : null}
+                  {teacherRecommendationsEnabled() ? (
                     <Route
-                      path="/subjects/:subjectId/practice-history"
-                      element={<PracticeHistoryPage />}
+                      path="/subjects/:subjectId/activity/recommendations"
+                      element={<TeacherRecommendationsPage />}
                     />
-                    <Route
-                      path="/subjects/:subjectId/practice-history/:attemptId"
-                      element={<PracticeHistoryPage />}
-                    />
-                  </>
-                ) : null}
-                {learningProgressEnabled() ? (
-                  <>
-                    <Route path="/practice-overview" element={<PracticeOverviewPage />} />
-                    <Route
-                      path="/subjects/:subjectId/practice-evolution/:documentId"
-                      element={<PracticeEvolutionPage />}
-                    />
-                  </>
-                ) : null}
-                {studentPracticeEnabled() ? (
-                  <>
-                    <Route path="/subjects/:subjectId/practice" element={<StudentPracticePage />} />
-                    <Route
-                      path="/subjects/:subjectId/practice/:documentId"
-                      element={<StudentPracticePage />}
-                    />
-                  </>
-                ) : null}
+                  ) : null}
+                </Route>
+                <Route element={<RequireRole roles={['admin']} />}>
+                  <Route path="/admin" element={<AdminHomePage />} />
+                  {llmUsageDashboardEnabled() ? (
+                    <Route path="/admin/usage" element={<AdminUsagePage />} />
+                  ) : null}
+                </Route>
+                <Route element={<RequireRole roles={['student']} />}>
+                  <Route path="/subjects/:subjectId/chat" element={<ChatPage />} />
+                  {practiceHistoryEnabled() ? (
+                    <>
+                      <Route
+                        path="/subjects/:subjectId/practice-history"
+                        element={<PracticeHistoryPage />}
+                      />
+                      <Route
+                        path="/subjects/:subjectId/practice-history/:attemptId"
+                        element={<PracticeHistoryPage />}
+                      />
+                    </>
+                  ) : null}
+                  {learningProgressEnabled() ? (
+                    <>
+                      <Route path="/practice-overview" element={<PracticeOverviewPage />} />
+                      <Route
+                        path="/subjects/:subjectId/practice-evolution/:documentId"
+                        element={<PracticeEvolutionPage />}
+                      />
+                    </>
+                  ) : null}
+                  {studentPracticeEnabled() ? (
+                    <>
+                      <Route
+                        path="/subjects/:subjectId/practice"
+                        element={<StudentPracticePage />}
+                      />
+                      <Route
+                        path="/subjects/:subjectId/practice/:documentId"
+                        element={<StudentPracticePage />}
+                      />
+                    </>
+                  ) : null}
+                </Route>
               </Route>
             </Route>
           </Route>

@@ -43,6 +43,7 @@ test.describe('teacher materials on the real backend', () => {
       await page.getByRole('button', { name: 'Crear asignatura' }).click()
       await page.getByRole('link', { name: subjectName }).click()
       await expect(page.getByRole('heading', { level: 1, name: subjectName })).toBeVisible()
+      await page.getByRole('link', { name: 'Ver materiales' }).click()
 
       await page.getByLabel('Archivo').setInputFiles({
         name: 'mecanica.txt',

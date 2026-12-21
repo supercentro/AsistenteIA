@@ -14,7 +14,7 @@ const BUTTON_VARIANTS = {
   primary: 'bg-accent text-on-accent hover:bg-accent-hover',
   secondary: 'border border-control-line bg-surface text-ink hover:bg-canvas',
   ghost: 'bg-transparent text-ink hover:bg-accent-soft',
-  danger: 'bg-danger text-on-accent hover:bg-danger-hover',
+  danger: 'bg-danger text-on-danger hover:bg-danger-hover',
 } as const
 
 export type ButtonVariant = keyof typeof BUTTON_VARIANTS

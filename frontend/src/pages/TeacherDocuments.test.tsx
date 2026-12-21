@@ -4,7 +4,13 @@ import { HttpResponse, delay, http } from 'msw'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { strings } from '../lib/strings.es'
 import { API, documentItem, errorResponse, teacherUser } from '../tests/api'
-import { ERROR_CODES, SUBJECT, SUBJECT_PAGE, serveSubject, noEnrollments } from '../tests/materials'
+import {
+  ERROR_CODES,
+  SUBJECT,
+  MATERIALS_PAGE,
+  serveSubject,
+  noEnrollments,
+} from '../tests/materials'
 import { server } from '../tests/server'
 import { renderApp } from '../tests/utils'
 
@@ -24,7 +30,7 @@ describe('Status of the documents', () => {
     serveSubject([
       documentItem({ status, error_code: status === 'failed' ? 'CORRUPT_FILE' : null }),
     ])
-    renderApp({ route: SUBJECT_PAGE, session: { user: teacherUser } })
+    renderApp({ route: MATERIALS_PAGE, session: { user: teacherUser } })
 
     const row = await screen.findByRole('listitem')
     expect(within(row).getByText(label)).toBeVisible()
@@ -41,7 +47,7 @@ describe('Status of the documents', () => {
           chunks_count: 0,
         }),
       ])
-      renderApp({ route: SUBJECT_PAGE, session: { user: teacherUser } })
+      renderApp({ route: MATERIALS_PAGE, session: { user: teacherUser } })
 
       const row = await screen.findByRole('listitem')
       expect(within(row).getByText(text.failures[code])).toBeVisible()
@@ -64,7 +70,7 @@ describe('Status of the documents', () => {
         chunks_count: 0,
       }),
     ])
-    renderApp({ route: SUBJECT_PAGE, session: { user: teacherUser } })
+    renderApp({ route: MATERIALS_PAGE, session: { user: teacherUser } })
 
     const row = await screen.findByRole('listitem')
     expect(within(row).getByText(text.failures.generic)).toBeVisible()
@@ -76,7 +82,7 @@ describe('Following the processing', () => {
   it('refreshes by itself while a document is pending and announces when it is ready', async () => {
     vi.useFakeTimers({ shouldAdvanceTime: true })
     const state = serveSubject([documentItem({ status: 'pending', chunks_count: 0 })])
-    renderApp({ route: SUBJECT_PAGE, session: { user: teacherUser } })
+    renderApp({ route: MATERIALS_PAGE, session: { user: teacherUser } })
     expect(await screen.findByText(text.status.pending)).toBeVisible()
 
     state.documents = [documentItem({ status: 'ready', chunks_count: 7 })]
@@ -92,7 +98,7 @@ describe('Following the processing', () => {
   it('announces a document that failed', async () => {
     vi.useFakeTimers({ shouldAdvanceTime: true })
     const state = serveSubject([documentItem({ status: 'processing', chunks_count: 0 })])
-    renderApp({ route: SUBJECT_PAGE, session: { user: teacherUser } })
+    renderApp({ route: MATERIALS_PAGE, session: { user: teacherUser } })
     await screen.findByText(text.status.processing)
 
     state.documents = [
@@ -106,7 +112,7 @@ describe('Following the processing', () => {
   it('stops asking once every document is final', async () => {
     vi.useFakeTimers({ shouldAdvanceTime: true })
     const state = serveSubject([documentItem({ status: 'pending', chunks_count: 0 })])
-    renderApp({ route: SUBJECT_PAGE, session: { user: teacherUser } })
+    renderApp({ route: MATERIALS_PAGE, session: { user: teacherUser } })
     await screen.findByText(text.status.pending)
 
     state.documents = [documentItem({ status: 'ready' })]
@@ -122,7 +128,7 @@ describe('Following the processing', () => {
   it('never polls when everything is already final', async () => {
     vi.useFakeTimers({ shouldAdvanceTime: true })
     const state = serveSubject([documentItem({ status: 'ready' })])
-    renderApp({ route: SUBJECT_PAGE, session: { user: teacherUser } })
+    renderApp({ route: MATERIALS_PAGE, session: { user: teacherUser } })
     await screen.findByText(text.status.ready)
 
     await act(() => vi.advanceTimersByTimeAsync(20000))
@@ -134,7 +140,7 @@ describe('Following the processing', () => {
     vi.useFakeTimers({ shouldAdvanceTime: true })
     const state = serveSubject([documentItem({ status: 'pending', chunks_count: 0 })])
     const { unmountAndDetach } = renderApp({
-      route: SUBJECT_PAGE,
+      route: MATERIALS_PAGE,
       session: { user: teacherUser },
     })
     await screen.findByText(text.status.pending)
@@ -149,7 +155,7 @@ describe('Following the processing', () => {
   it('does not poll while the tab is hidden', async () => {
     vi.useFakeTimers({ shouldAdvanceTime: true })
     const state = serveSubject([documentItem({ status: 'pending', chunks_count: 0 })])
-    renderApp({ route: SUBJECT_PAGE, session: { user: teacherUser } })
+    renderApp({ route: MATERIALS_PAGE, session: { user: teacherUser } })
     await screen.findByText(text.status.pending)
     const callsBeforeHiding = state.listCalls
 
@@ -176,7 +182,7 @@ describe('Following the processing', () => {
           : HttpResponse.json([documentItem({ status: 'pending', chunks_count: 0 })])
       }),
     )
-    renderApp({ route: SUBJECT_PAGE, session: { user: teacherUser } })
+    renderApp({ route: MATERIALS_PAGE, session: { user: teacherUser } })
     await screen.findByText(text.status.pending)
 
     failing = true
@@ -201,7 +207,7 @@ describe('Following the processing', () => {
           : HttpResponse.json([documentItem({ status: 'pending', chunks_count: 0 })]),
       ),
     )
-    const { currentLocation } = renderApp({ route: SUBJECT_PAGE, session: { user: teacherUser } })
+    const { currentLocation } = renderApp({ route: MATERIALS_PAGE, session: { user: teacherUser } })
     await screen.findByText(text.status.pending)
 
     unauthorized = true
@@ -212,7 +218,7 @@ describe('Following the processing', () => {
 
   it('requests the list once when the teacher asks to refresh', async () => {
     const state = serveSubject([documentItem({ status: 'ready' })])
-    renderApp({ route: SUBJECT_PAGE, session: { user: teacherUser } })
+    renderApp({ route: MATERIALS_PAGE, session: { user: teacherUser } })
     await screen.findByText(text.status.ready)
     const before = state.listCalls
     state.documents = [documentItem({ status: 'ready', filename: 'renovado.pdf' })]
@@ -247,7 +253,7 @@ describe('Deleting a document', () => {
     const state = serveSubject([documentItem()])
     let deletes = 0
     deleteHandler(() => (deletes += 1))
-    renderApp({ route: SUBJECT_PAGE, session: { user: teacherUser } })
+    renderApp({ route: MATERIALS_PAGE, session: { user: teacherUser } })
 
     await ask()
 
@@ -267,7 +273,7 @@ describe('Deleting a document', () => {
       ids.push(id)
       state.documents = []
     })
-    renderApp({ route: SUBJECT_PAGE, session: { user: teacherUser } })
+    renderApp({ route: MATERIALS_PAGE, session: { user: teacherUser } })
     const { user } = await ask()
 
     await user.click(screen.getByRole('button', { name: text.remove.confirm }))
@@ -281,7 +287,7 @@ describe('Deleting a document', () => {
     serveSubject([documentItem()])
     let deletes = 0
     deleteHandler(() => (deletes += 1))
-    renderApp({ route: SUBJECT_PAGE, session: { user: teacherUser } })
+    renderApp({ route: MATERIALS_PAGE, session: { user: teacherUser } })
     const { user } = await ask()
 
     await user.click(screen.getByRole('button', { name: text.remove.cancel }))
@@ -296,7 +302,7 @@ describe('Deleting a document', () => {
   it('removes the row with a notice when the document no longer existed (404)', async () => {
     serveSubject([documentItem()])
     deleteHandler(undefined, 404)
-    renderApp({ route: SUBJECT_PAGE, session: { user: teacherUser } })
+    renderApp({ route: MATERIALS_PAGE, session: { user: teacherUser } })
     const { user } = await ask()
 
     await user.click(screen.getByRole('button', { name: text.remove.confirm }))
@@ -308,7 +314,7 @@ describe('Deleting a document', () => {
   it('keeps the document and shows an error when the deletion fails, and allows trying again', async () => {
     serveSubject([documentItem()])
     deleteHandler(undefined, 500)
-    renderApp({ route: SUBJECT_PAGE, session: { user: teacherUser } })
+    renderApp({ route: MATERIALS_PAGE, session: { user: teacherUser } })
     const { user } = await ask()
 
     await user.click(screen.getByRole('button', { name: text.remove.confirm }))
@@ -327,7 +333,7 @@ describe('Deleting a document', () => {
         deletes += 1
         state.documents = []
       })
-      renderApp({ route: SUBJECT_PAGE, session: { user: teacherUser } })
+      renderApp({ route: MATERIALS_PAGE, session: { user: teacherUser } })
       const { user } = await ask()
 
       await user.click(screen.getByRole('button', { name: text.remove.confirm }))
@@ -346,7 +352,7 @@ describe('Deleting a document', () => {
         return new HttpResponse(null, { status: 204 })
       }),
     )
-    renderApp({ route: SUBJECT_PAGE, session: { user: teacherUser } })
+    renderApp({ route: MATERIALS_PAGE, session: { user: teacherUser } })
     const { user } = await ask()
     const confirm = screen.getByRole('button', { name: text.remove.confirm })
 

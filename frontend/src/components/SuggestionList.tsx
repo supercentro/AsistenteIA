@@ -34,12 +34,12 @@ export function SuggestionList({ items }: { items: Suggestion[] }) {
         return (
           <li
             key={topic.topic_id}
-            className="flex flex-col gap-1 rounded-md border border-slate-300 bg-white p-4 text-sm [overflow-wrap:anywhere]"
+            className="flex flex-col gap-1 rounded-card border border-line bg-surface p-4 text-sm [overflow-wrap:anywhere]"
           >
             <h3 className="text-base font-semibold">
               <bdi>{topic.title}</bdi>
             </h3>
-            <p className="text-slate-600">
+            <p className="text-ink-muted">
               <bdi>{topic.filename}</bdi> · {material.pages(topic.start_page, topic.end_page)} ·{' '}
               {material.since(formatDay(topic.counted_since))}
             </p>

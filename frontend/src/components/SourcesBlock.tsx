@@ -27,7 +27,8 @@ export function SourcesBlock({ sources, attribution = null }: SourcesBlockProps)
       {sources.map((source, index) => (
         <li
           key={`${source.rank}-${index}`}
-          className="rounded-control border border-line px-3 py-2 text-sm"
+          // The bar is the mark of a cited fragment; the marker number says it too.
+          className={`rounded-control border border-line px-3 py-2 text-sm ${cited ? 'border-l-4 border-l-accent' : ''}`}
         >
           <p className="break-words font-medium">
             {cited ? (

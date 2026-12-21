@@ -35,7 +35,7 @@ export function PracticeQuestionCard({
   const topic = question.topic
 
   return (
-    <li className="flex flex-col gap-3 rounded-md border border-slate-200 bg-white p-4">
+    <li className="flex flex-col gap-3 rounded-card border border-line bg-surface p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="font-bold">{text.heading(number)}</h2>
         <p className="text-sm font-semibold">{text.states[question.state]}</p>
@@ -60,16 +60,16 @@ export function PracticeQuestionCard({
               <li key={index} className="break-words">
                 <bdi>{option}</bdi>
                 {index === question.correct_option ? (
-                  <strong className="ml-2 text-green-800">{text.correct}</strong>
+                  <strong className="ml-2 text-success-ink">{text.correct}</strong>
                 ) : null}
               </li>
             ))}
           </ol>
-          <p className="break-words text-sm text-slate-700">
+          <p className="break-words text-sm text-ink">
             <bdi>{question.explanation}</bdi>
           </p>
           {topic ? (
-            <p className="break-words text-sm text-slate-600">
+            <p className="break-words text-sm text-ink-muted">
               {text.fromTopic(topic.title, topic.start_page, topic.end_page)}
             </p>
           ) : null}
@@ -79,7 +79,7 @@ export function PracticeQuestionCard({
             </summary>
             <ul className="flex flex-col gap-2">
               {question.sources.map((source, index) => (
-                <li key={index} className="break-words rounded border border-slate-200 p-2">
+                <li key={index} className="break-words rounded border border-line p-2">
                   {source.page_number !== null ? (
                     <p className="font-semibold">{text.page(source.page_number)}</p>
                   ) : null}

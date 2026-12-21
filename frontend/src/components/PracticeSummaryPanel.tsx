@@ -15,7 +15,7 @@ export const PracticeSummaryPanel = forwardRef<
   return (
     <section
       aria-labelledby={heading}
-      className="flex flex-col gap-3 rounded-md border border-slate-200 bg-white p-4"
+      className="flex flex-col gap-3 rounded-card border border-line bg-surface p-4"
     >
       <h2 id={heading} ref={title} tabIndex={-1} className="text-lg font-semibold">
         {text.title}
@@ -48,7 +48,7 @@ export const PracticeSummaryPanel = forwardRef<
               </li>
             ))}
           </ul>
-          {few ? <p className="text-sm text-slate-600">{text.fewAnswers}</p> : null}
+          {few ? <p className="text-sm text-ink-muted">{text.fewAnswers}</p> : null}
         </>
       ) : null}
       {summary.review.length > 0 ? (

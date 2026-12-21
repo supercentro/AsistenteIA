@@ -9,6 +9,7 @@ import { ATTEMPT_LIMIT } from '../services/practiceHistoryService'
 import type { StudentPracticeQuestion } from '../types/api'
 import { Alert } from './Alert'
 import { Button } from './Button'
+import { STANDALONE_LINK } from '../lib/styles'
 
 const text = strings.practiceHistory.save
 
@@ -65,7 +66,10 @@ export function SavePracticePanel({
   }
 
   const history = (
-    <Link className="self-start text-sm underline" to={`/subjects/${subjectId}/practice-history`}>
+    <Link
+      className={`self-start ${STANDALONE_LINK}`}
+      to={`/subjects/${subjectId}/practice-history`}
+    >
       {text.history}
     </Link>
   )
@@ -76,7 +80,7 @@ export function SavePracticePanel({
       <div
         ref={done}
         tabIndex={-1}
-        className="flex flex-col gap-2 rounded-md border border-slate-200 bg-white p-4"
+        className="flex flex-col gap-2 rounded-card border border-line bg-surface p-4"
       >
         <div role="status" className="flex flex-col gap-1">
           <p className="font-medium">{text.done(correct, answered, percent)}</p>
@@ -96,8 +100,8 @@ export function SavePracticePanel({
   // notice above already says that the oldest attempt goes; the server stays the authority.
   const atLimit = count.data !== undefined && count.data >= ATTEMPT_LIMIT
   return (
-    <div className="flex flex-col gap-2 rounded-md border border-slate-200 bg-white p-4">
-      <p className="text-sm text-slate-600">{text.notice(ATTEMPT_LIMIT)}</p>
+    <div className="flex flex-col gap-2 rounded-card border border-line bg-surface p-4">
+      <p className="text-sm text-ink-muted">{text.notice(ATTEMPT_LIMIT)}</p>
       {atLimit ? <Alert variant="info">{text.atLimit(ATTEMPT_LIMIT)}</Alert> : null}
       {save.error && error?.status !== 401 ? (
         <Alert variant="error">

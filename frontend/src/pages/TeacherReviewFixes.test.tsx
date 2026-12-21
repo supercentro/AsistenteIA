@@ -7,10 +7,10 @@ import { ApiError } from '../lib/apiError'
 import { strings } from '../lib/strings.es'
 import { documentService } from '../services/documentService'
 import { API, documentItem, errorResponse, subject, teacherUser } from '../tests/api'
-import { SUBJECT, SUBJECT_PAGE, serveSubject, noEnrollments } from '../tests/materials'
+import { SUBJECT, MATERIALS_PAGE, serveSubject, noEnrollments } from '../tests/materials'
 import { server } from '../tests/server'
 import { renderApp, renderWithProviders } from '../tests/utils'
-import TeacherSubjectPage from './TeacherSubjectPage'
+import TeacherMaterialsPage from './TeacherMaterialsPage'
 
 const text = strings.materials
 
@@ -32,7 +32,7 @@ describe('Review: a 503 tells how long to wait when the API says so', () => {
       ),
     )
     const user = userEvent.setup({ applyAccept: false })
-    renderApp({ route: SUBJECT_PAGE, session: { user: teacherUser } })
+    renderApp({ route: MATERIALS_PAGE, session: { user: teacherUser } })
     await user.upload(await screen.findByLabelText(text.upload.fileLabel), file())
     await user.click(screen.getByRole('button', { name: text.upload.submit }))
 
@@ -58,7 +58,7 @@ describe('Review: a slow upload', () => {
     serveSubject()
     vi.spyOn(documentService, 'upload').mockRejectedValue(new ApiError({ kind: 'timeout' }))
     const user = userEvent.setup({ applyAccept: false })
-    renderApp({ route: SUBJECT_PAGE, session: { user: teacherUser } })
+    renderApp({ route: MATERIALS_PAGE, session: { user: teacherUser } })
     await user.upload(await screen.findByLabelText(text.upload.fileLabel), file())
     await user.click(screen.getByRole('button', { name: text.upload.submit }))
 
@@ -86,7 +86,7 @@ describe('Review: an answer that was already on its way does not undo a change',
       }),
     )
     const user = userEvent.setup()
-    renderApp({ route: SUBJECT_PAGE, session: { user: teacherUser } })
+    renderApp({ route: MATERIALS_PAGE, session: { user: teacherUser } })
     await screen.findByText('apuntes.pdf')
 
     await user.click(screen.getByRole('button', { name: text.documents.refresh }))
@@ -117,7 +117,7 @@ describe('Review: an answer that was already on its way does not undo a change',
       ),
     )
     const user = userEvent.setup({ applyAccept: false })
-    renderApp({ route: SUBJECT_PAGE, session: { user: teacherUser } })
+    renderApp({ route: MATERIALS_PAGE, session: { user: teacherUser } })
     await screen.findByText('viejo.pdf')
 
     await user.click(screen.getByRole('button', { name: text.documents.refresh }))
@@ -134,7 +134,7 @@ describe('Review: names are isolated from the text around them', () => {
   it('wraps a file name in a bidirectional isolate', async () => {
     const name = `fdp.‮txt`
     serveSubject([documentItem({ filename: name })])
-    renderApp({ route: SUBJECT_PAGE, session: { user: teacherUser } })
+    renderApp({ route: MATERIALS_PAGE, session: { user: teacherUser } })
 
     const row = await screen.findByRole('listitem')
     const isolate = row.querySelector('bdi')
@@ -164,12 +164,12 @@ describe('Review: moving to another subject does not keep the previous refusal',
     )
     renderWithProviders(
       <>
-        <Jump to={`/subjects/${other.id}`} />
+        <Jump to={`/subjects/${other.id}/documents`} />
         <Routes>
-          <Route path="/subjects/:subjectId" element={<TeacherSubjectPage />} />
+          <Route path="/subjects/:subjectId/documents" element={<TeacherMaterialsPage />} />
         </Routes>
       </>,
-      { route: SUBJECT_PAGE, session: { user: teacherUser } },
+      { route: MATERIALS_PAGE, session: { user: teacherUser } },
     )
     const user = userEvent.setup({ applyAccept: false })
     await user.upload(await screen.findByLabelText(text.upload.fileLabel), file())
@@ -178,7 +178,8 @@ describe('Review: moving to another subject does not keep the previous refusal',
 
     await user.click(screen.getByRole('button', { name: 'jump' }))
 
-    expect(await screen.findByRole('heading', { level: 1, name: 'Quimica' })).toBeVisible()
+    expect(await screen.findByRole('heading', { level: 1, name: text.title })).toBeVisible()
+    expect(screen.getByText('Quimica')).toBeVisible()
     expect(screen.queryByRole('heading', { name: text.notFound.title })).not.toBeInTheDocument()
   })
 })
@@ -198,7 +199,7 @@ describe('Review: a failed refresh of the subject keeps the page', () => {
         HttpResponse.json([documentItem()]),
       ),
     )
-    const { client } = renderApp({ route: SUBJECT_PAGE, session: { user: teacherUser } })
+    const { client } = renderApp({ route: MATERIALS_PAGE, session: { user: teacherUser } })
     await screen.findByText('apuntes.pdf')
 
     await act(() => client.invalidateQueries({ queryKey: ['subject'] }))
@@ -216,7 +217,7 @@ describe('Review: announcements, focus and the deletions of other rows', () => {
       documentItem({ id: 'a', filename: 'uno.pdf', status: 'pending', chunks_count: 0 }),
       documentItem({ id: 'b', filename: 'dos.pdf', status: 'processing', chunks_count: 0 }),
     ])
-    renderApp({ route: SUBJECT_PAGE, session: { user: teacherUser } })
+    renderApp({ route: MATERIALS_PAGE, session: { user: teacherUser } })
     await screen.findByText('uno.pdf')
 
     state.documents = [
@@ -241,7 +242,7 @@ describe('Review: announcements, focus and the deletions of other rows', () => {
       }),
     )
     const user = userEvent.setup()
-    renderApp({ route: SUBJECT_PAGE, session: { user: teacherUser } })
+    renderApp({ route: MATERIALS_PAGE, session: { user: teacherUser } })
     await user.click(await screen.findByRole('button', { name: text.remove.action('apuntes.pdf') }))
 
     await user.click(screen.getByRole('button', { name: text.remove.confirm }))
@@ -259,7 +260,7 @@ describe('Review: announcements, focus and the deletions of other rows', () => {
       }),
     )
     const user = userEvent.setup({ applyAccept: false })
-    renderApp({ route: SUBJECT_PAGE, session: { user: teacherUser } })
+    renderApp({ route: MATERIALS_PAGE, session: { user: teacherUser } })
     await user.upload(await screen.findByLabelText(text.upload.fileLabel), file())
     const submit = screen.getByRole('button', { name: text.upload.submit })
 
@@ -281,7 +282,7 @@ describe('Review: announcements, focus and the deletions of other rows', () => {
       }),
     )
     const user = userEvent.setup()
-    renderApp({ route: SUBJECT_PAGE, session: { user: teacherUser } })
+    renderApp({ route: MATERIALS_PAGE, session: { user: teacherUser } })
     await user.click(await screen.findByRole('button', { name: text.remove.action('uno.pdf') }))
     await user.click(screen.getByRole('button', { name: text.remove.action('dos.pdf') }))
     const confirms = screen.getAllByRole('button', { name: text.remove.confirm })
@@ -295,7 +296,7 @@ describe('Review: announcements, focus and the deletions of other rows', () => {
   it('polls again when the tab becomes visible', async () => {
     vi.useFakeTimers({ shouldAdvanceTime: true })
     const state = serveSubject([documentItem({ status: 'pending', chunks_count: 0 })])
-    renderApp({ route: SUBJECT_PAGE, session: { user: teacherUser } })
+    renderApp({ route: MATERIALS_PAGE, session: { user: teacherUser } })
     await screen.findByText(text.status.pending)
 
     const visibility = vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('hidden')

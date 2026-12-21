@@ -89,7 +89,8 @@ describe('The enrolled students of the subject page', () => {
     renderApp({ route: SUBJECT_PAGE, session: { user: teacherUser } })
 
     expect(await screen.findByText(strings.errors.byStatus.server)).toBeVisible()
-    expect(await screen.findByText('apuntes.pdf')).toBeVisible()
+    // The rest of the page stays.
+    expect(screen.getByRole('heading', { level: 1, name: SUBJECT.name })).toBeVisible()
     await userEvent.setup().click(
       within(screen.getByRole('region', { name: text.heading })).getByRole('button', {
         name: strings.states.retry,

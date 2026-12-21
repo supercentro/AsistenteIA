@@ -87,6 +87,12 @@ export const strings = {
     body: 'La cuenta no tiene acceso a esta sección.',
     backHome: 'Volver al inicio',
   },
+  theme: {
+    label: 'Tema',
+    system: 'Sistema',
+    light: 'Claro',
+    dark: 'Oscuro',
+  },
   nav: {
     label: 'Navegación principal',
     subjects: 'Asignaturas',
@@ -94,6 +100,20 @@ export const strings = {
     usage: 'Consumo del modelo',
     signOut: 'Cerrar sesión',
     signedInAs: (name: string) => `Sesión de ${name}`,
+    menu: 'Menú',
+    collapse: 'Contraer navegación',
+    expand: 'Expandir navegación',
+    overview: 'Progreso general',
+    thisSubject: 'Esta asignatura',
+    chat: 'Chat',
+    practice: 'Practicar',
+    history: 'Historial',
+    subjectHome: 'Ficha',
+    materials: 'Materiales',
+    activity: 'Actividad',
+    topics: 'Temas',
+    signals: 'Señales',
+    suggestions: 'Sugerencias',
   },
   auth: {
     login: {
@@ -389,6 +409,10 @@ export const strings = {
     },
   },
   materials: {
+    title: 'Materiales',
+    open: 'Ver materiales',
+    backToSubject: 'Volver a la asignatura',
+    backToList: 'Volver a los materiales',
     back: 'Volver a las asignaturas',
     loading: 'Cargando asignatura…',
     notFound: {
@@ -448,6 +472,9 @@ export const strings = {
       generic: 'El documento no se pudo procesar.',
     },
     upload: {
+      dropHint: 'O arrastre un archivo aquí.',
+      selected: (name: string) => `Archivo seleccionado: ${name}`,
+      oneAtATime: 'Se sube un archivo por vez. No se seleccionó ninguno.',
       heading: 'Subir material',
       fileLabel: 'Archivo',
       notice:
@@ -536,6 +563,10 @@ export const strings = {
       marker: (rank: number) => `[${rank}]`,
       page: (page: number) => `página ${page}`,
       snippet: 'Ver fragmento',
+      panel: 'Fuentes de la respuesta',
+      of: (number: number) => `Respuesta ${number} de la conversación`,
+      show: (number: number) => `Ver fuentes de la respuesta ${number}`,
+      none: 'Ninguna respuesta de esta conversación tiene fuentes para mostrar.',
       note: 'Fragmentos del material asociados a esta respuesta. Compruebe la información en el documento original.',
     },
     conversations: {

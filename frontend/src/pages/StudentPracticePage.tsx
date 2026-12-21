@@ -13,6 +13,7 @@ import { practiceHistoryEnabled } from '../lib/features'
 import { summarizePractice } from '../lib/practiceSummary'
 import { strings } from '../lib/strings.es'
 import type { StudentPracticeQuestion } from '../types/api'
+import { STANDALONE_LINK } from '../lib/styles'
 
 const text = strings.studentPractice
 
@@ -37,10 +38,10 @@ function Heading({ title }: { title: string }) {
   const heading = useFocusOnMount<HTMLHeadingElement>()
   return (
     <>
-      <h1 ref={heading} tabIndex={-1} className="break-words text-2xl font-bold">
+      <h1 ref={heading} tabIndex={-1} className="break-words text-2xl font-semibold">
         {title}
       </h1>
-      <p className="text-sm text-slate-600">
+      <p className="text-sm text-ink-muted">
         {practiceHistoryEnabled() ? text.noticeSaving : text.notice}
       </p>
     </>
@@ -71,19 +72,19 @@ function Documents({ userId, subjectId }: Ids) {
       ) : (
         <ul aria-label={text.listLabel} className="flex flex-col gap-3">
           {query.data.items.map((item) => (
-            <li key={item.document_id} className="rounded-md border border-slate-200 bg-white p-4">
+            <li key={item.document_id} className="rounded-card border border-line bg-surface p-4">
               <Link
-                className="break-words underline [overflow-wrap:anywhere]"
+                className={STANDALONE_LINK}
                 to={`/subjects/${subjectId}/practice/${item.document_id}`}
               >
                 {text.document(item.filename)}
               </Link>
-              <p className="text-sm text-slate-600">{text.count(item.question_count)}</p>
+              <p className="text-sm text-ink-muted">{text.count(item.question_count)}</p>
             </li>
           ))}
         </ul>
       )}
-      <Link className="text-sm underline" to="/subjects">
+      <Link className={STANDALONE_LINK} to="/subjects">
         {text.backToSubjects}
       </Link>
     </div>
@@ -110,7 +111,7 @@ function Run({ userId, subjectId, documentId }: Ids & { documentId: string }) {
         subjectId={subjectId}
         documentId={documentId}
       />
-      <Link className="text-sm underline" to={`/subjects/${subjectId}/practice`}>
+      <Link className={STANDALONE_LINK} to={`/subjects/${subjectId}/practice`}>
         {text.back}
       </Link>
     </div>
@@ -173,7 +174,7 @@ function Practice({
 
   return (
     <>
-      <section className="flex flex-col gap-3 rounded-md border border-slate-200 bg-white p-4">
+      <section className="flex flex-col gap-3 rounded-card border border-line bg-surface p-4">
         <h2 ref={heading} tabIndex={-1} className="font-semibold">
           {text.heading(position + 1, questions.length)}
         </h2>
@@ -181,11 +182,11 @@ function Practice({
           <fieldset disabled={checked || saved || saving} className="flex min-w-0 flex-col gap-2">
             <legend className="mb-2 break-words [overflow-wrap:anywhere]">{question.text}</legend>
             {question.options.map((option, index) => (
-              <label key={`${question.id}-${index}`} className="flex items-start gap-2">
+              <label key={`${question.id}-${index}`} className="flex min-h-11 items-center gap-2">
                 <input
                   type="radio"
                   name={question.id}
-                  className="mt-1"
+                  className="shrink-0"
                   checked={chosen === index}
                   onChange={() => setChosen(index)}
                 />

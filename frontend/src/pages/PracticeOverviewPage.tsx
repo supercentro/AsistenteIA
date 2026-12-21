@@ -8,9 +8,10 @@ import { useOverview } from '../hooks/useLearningProgress'
 import { useSession } from '../hooks/useSession'
 import { strings } from '../lib/strings.es'
 import { OVERVIEW_PAGE_SIZE } from '../services/learningProgressService'
+import { STANDALONE_LINK } from '../lib/styles'
 
 const text = strings.learningProgress
-const CARD = 'rounded-md border border-slate-200 bg-white p-4'
+const CARD = 'rounded-card border border-line bg-surface p-4'
 
 /** The subjects where the student saved practice, with their cumulative figure. */
 export default function PracticeOverviewPage() {
@@ -32,7 +33,7 @@ export default function PracticeOverviewPage() {
   return (
     <div className="flex flex-col gap-4">
       <FocusHeading title={text.overview.title} />
-      <p className="text-sm text-slate-600">{text.notice}</p>
+      <p className="text-sm text-ink-muted">{text.notice}</p>
       {total === 0 ? (
         <EmptyState message={text.overview.empty} />
       ) : (
@@ -43,12 +44,12 @@ export default function PracticeOverviewPage() {
                 <p className="break-words font-medium [overflow-wrap:anywhere]">
                   {item.subject_name}
                 </p>
-                <p className="text-sm text-slate-600">
+                <p className="text-sm text-ink-muted">
                   {text.overview.summary(item.attempts, item.last_practised_at)}
                 </p>
                 <p>{text.overview.figure(item.correct, item.answered, item.percent)}</p>
                 <Link
-                  className="self-start break-words text-sm underline [overflow-wrap:anywhere]"
+                  className={`self-start ${STANDALONE_LINK}`}
                   to={`/subjects/${item.subject_id}/practice-history`}
                 >
                   {text.overview.open(item.subject_name)}

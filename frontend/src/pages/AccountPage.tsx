@@ -21,7 +21,7 @@ export default function AccountPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <h1 ref={heading} tabIndex={-1} className="text-2xl font-bold">
+      <h1 ref={heading} tabIndex={-1} className="text-2xl font-semibold">
         {strings.account.title}
       </h1>
       <ConsentSection user={user} />

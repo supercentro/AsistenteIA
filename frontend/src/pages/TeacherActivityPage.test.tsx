@@ -206,7 +206,8 @@ describe('TeacherActivityPage - one request and no comparison', () => {
     await screen.findByRole('heading', { level: 1, name: text.title })
 
     expect(screen.queryByRole('textbox')).toBeNull()
-    expect(screen.queryByRole('combobox')).toBeNull()
+    // The only selector of the screen is the theme of the frame.
+    expect(within(screen.getByRole('main')).queryByRole('combobox')).toBeNull()
     expect(screen.queryByLabelText(/fecha|desde|hasta|período/i)).toBeNull()
     expect(screen.queryByRole('button', { name: /exportar|descargar|comparar/i })).toBeNull()
     expect(screen.queryByText(/%\s*(más|menos)|respecto|anterior|variación/i)).toBeNull()

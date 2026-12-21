@@ -16,7 +16,7 @@ export function WeeklyQuestions({ weeks }: WeeklyQuestionsProps) {
     <table className="w-full border-collapse text-left">
       <caption className="mb-2 text-left text-lg font-semibold">{text.weekly.caption}</caption>
       <thead>
-        <tr className="border-b border-slate-300 text-sm text-slate-600">
+        <tr className="border-b border-line text-sm text-ink-muted">
           <th scope="col" className="py-1 pr-4 font-normal">
             {text.weekly.week}
           </th>
@@ -27,7 +27,7 @@ export function WeeklyQuestions({ weeks }: WeeklyQuestionsProps) {
       </thead>
       <tbody>
         {weeks.map((week) => (
-          <tr key={week.period_start} className="border-b border-slate-200">
+          <tr key={week.period_start} className="border-b border-line">
             <td className="py-2 pr-4">{formatDay(week.period_start)}</td>
             <td className="py-2">
               {week.count === null ? (
@@ -35,11 +35,11 @@ export function WeeklyQuestions({ weeks }: WeeklyQuestionsProps) {
               ) : (
                 <span className="flex items-center gap-3">
                   <span className="w-10 tabular-nums">{week.count}</span>
-                  <span aria-hidden="true" className="block h-2 flex-1 rounded bg-slate-200">
+                  <span aria-hidden="true" className="block h-2 flex-1 rounded bg-line">
                     <span
                       data-bar
                       aria-hidden="true"
-                      className="block h-2 rounded bg-slate-700"
+                      className="block h-2 rounded bg-accent"
                       style={{ width: barWidth(week.count, maximum) }}
                     />
                   </span>

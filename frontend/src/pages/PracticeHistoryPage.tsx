@@ -21,9 +21,10 @@ import { compareAttempts } from '../lib/practiceComparison'
 import { strings } from '../lib/strings.es'
 import { HISTORY_PAGE_SIZE } from '../services/practiceHistoryService'
 import type { AttemptDetail, AttemptSummary } from '../types/api'
+import { STANDALONE_LINK } from '../lib/styles'
 
 const text = strings.practiceHistory
-const CARD = 'rounded-md border border-slate-200 bg-white p-4'
+const CARD = 'rounded-card border border-line bg-surface p-4'
 
 export default function PracticeHistoryPage() {
   const { subjectId = '', attemptId } = useParams()
@@ -39,10 +40,10 @@ function Title({ title }: { title: string }) {
   const heading = useFocusOnMount<HTMLHeadingElement>()
   return (
     <>
-      <h1 ref={heading} tabIndex={-1} className="break-words text-2xl font-bold">
+      <h1 ref={heading} tabIndex={-1} className="break-words text-2xl font-semibold">
         {title}
       </h1>
-      <p className="text-sm text-slate-600">{text.notice}</p>
+      <p className="text-sm text-ink-muted">{text.notice}</p>
     </>
   )
 }
@@ -109,7 +110,7 @@ function History({ userId, subjectId }: Ids) {
         <>
           <PracticeProgressPanel progress={progress.data} subjectId={subjectId} />
           <h2 className="text-lg font-semibold">{text.listTitle}</h2>
-          <p className="text-sm text-slate-600">{text.compare.hint}</p>
+          <p className="text-sm text-ink-muted">{text.compare.hint}</p>
           <ul aria-label={text.listLabel} className="flex flex-col gap-3">
             {items.map((attempt) => (
               <li key={attempt.id} className={`flex flex-col gap-2 ${CARD}`}>
@@ -117,7 +118,7 @@ function History({ userId, subjectId }: Ids) {
                   {text.attempt(attempt.filename, attempt.created_at)}
                 </p>
                 <p>{text.result(attempt.correct, attempt.answered, attempt.percent)}</p>
-                <label className="flex items-center gap-2 text-sm">
+                <label className="flex min-h-11 items-center gap-2 text-sm">
                   <input
                     type="checkbox"
                     checked={picked.some((item) => item.id === attempt.id)}
@@ -127,7 +128,7 @@ function History({ userId, subjectId }: Ids) {
                   {text.compare.select(attempt.created_at)}
                 </label>
                 <Link
-                  className="self-start text-sm underline"
+                  className={`self-start ${STANDALONE_LINK}`}
                   to={`/subjects/${subjectId}/practice-history/${attempt.id}`}
                 >
                   {text.open(attempt.created_at)}
@@ -190,7 +191,7 @@ function History({ userId, subjectId }: Ids) {
           />
         </>
       )}
-      <Link className="text-sm underline" to={`/subjects/${subjectId}/practice`}>
+      <Link className={STANDALONE_LINK} to={`/subjects/${subjectId}/practice`}>
         {strings.studentPractice.back}
       </Link>
     </div>
@@ -287,12 +288,12 @@ function Attempt({ userId, subjectId, attemptId }: Ids & { attemptId: string }) 
                 </p>
               </>
             ) : (
-              <p className="text-sm text-slate-600">{text.detail.changed}</p>
+              <p className="text-sm text-ink-muted">{text.detail.changed}</p>
             )}
           </li>
         ))}
       </ol>
-      <Link className="text-sm underline" to={`/subjects/${subjectId}/practice-history`}>
+      <Link className={STANDALONE_LINK} to={`/subjects/${subjectId}/practice-history`}>
         {text.detail.back}
       </Link>
     </div>

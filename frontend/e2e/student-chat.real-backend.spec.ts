@@ -84,6 +84,8 @@ test.describe('student chat on the real backend', () => {
       })
       expect(enrolled.status()).toBe(201)
 
+      // Below 1280 px the sources stay under each answer (wider, they are in the side panel).
+      await page.setViewportSize({ width: 1100, height: 720 })
       await page.goto('/login')
       await page.getByLabel('Correo electrónico').fill(studentEmail as string)
       await page.getByLabel('Contraseña').fill(studentPassword as string)

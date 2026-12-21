@@ -1,4 +1,5 @@
 import { strings } from '../lib/strings.es'
+import { FOCUS_RING } from '../lib/styles'
 import type { Message } from '../types/api'
 import { SourcesBlock } from './SourcesBlock'
 
@@ -9,6 +10,8 @@ interface MessageBubbleProps {
   attribution?: Message['attribution']
   /** The question is on its way: it is shown as sent but not saved yet. */
   pending?: boolean
+  /** Set when the sources are read in the side panel: the message offers to show them there. */
+  panel?: { number: number; selected: boolean; onShow: () => void }
 }
 
 const text = strings.chat.thread
@@ -20,6 +23,7 @@ export function MessageBubble({
   sources = [],
   attribution = null,
   pending = false,
+  panel,
 }: MessageBubbleProps) {
   const mine = author === 'user'
   return (
@@ -29,7 +33,18 @@ export function MessageBubble({
     >
       <p className="text-xs font-semibold text-ink-muted">{mine ? text.you : text.assistant}</p>
       <p className="whitespace-pre-wrap break-words">{content}</p>
-      {mine ? null : <SourcesBlock sources={sources} attribution={attribution} />}
+      {mine ? null : panel === undefined ? (
+        <SourcesBlock sources={sources} attribution={attribution} />
+      ) : sources.length > 0 ? (
+        <button
+          type="button"
+          aria-pressed={panel.selected}
+          onClick={panel.onShow}
+          className={`min-h-11 self-start rounded-control px-3 text-sm font-medium text-accent hover:bg-accent-soft aria-pressed:bg-accent-soft aria-pressed:font-semibold ${FOCUS_RING}`}
+        >
+          {strings.chat.sources.show(panel.number)}
+        </button>
+      ) : null}
     </div>
   )
 }

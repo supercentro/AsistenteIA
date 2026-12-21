@@ -37,7 +37,7 @@ export function BarTable({ caption, rowHeading, columns, rows }: BarTableProps) 
       <table className="w-full border-collapse text-left text-sm">
         <caption className="mb-2 text-left text-lg font-semibold">{caption}</caption>
         <thead>
-          <tr className="border-b border-slate-300 text-slate-600">
+          <tr className="border-b border-line text-ink-muted">
             <th scope="col" className="py-1 pr-4 font-normal">
               {rowHeading}
             </th>
@@ -50,7 +50,7 @@ export function BarTable({ caption, rowHeading, columns, rows }: BarTableProps) 
         </thead>
         <tbody>
           {rows.map((row) => (
-            <tr key={row.key} className="border-b border-slate-200">
+            <tr key={row.key} className="border-b border-line">
               <th scope="row" className="py-2 pr-4 font-normal whitespace-nowrap">
                 {row.label}
               </th>
@@ -65,7 +65,7 @@ export function BarTable({ caption, rowHeading, columns, rows }: BarTableProps) 
                       <span aria-hidden="true" className="mt-1 block h-2 min-w-16">
                         <span
                           data-bar
-                          className="block h-2 rounded-r bg-slate-700"
+                          className="block h-2 rounded-r bg-accent"
                           style={{ width: barWidth(value, maximum) }}
                         />
                       </span>

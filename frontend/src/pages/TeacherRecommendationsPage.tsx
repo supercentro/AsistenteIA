@@ -4,7 +4,7 @@ import { ErrorState } from '../components/ErrorState'
 import { LeftOutDocuments } from '../components/LeftOutDocuments'
 import { LoadingState } from '../components/LoadingState'
 import { SuggestionList } from '../components/SuggestionList'
-import { TopicsNotAvailable } from '../components/TopicsNotAvailable'
+import { SubjectNotFound } from '../components/SubjectNotFound'
 import { useFocusOnMount } from '../hooks/useFocusOnMount'
 import { useRecommendationSources } from '../hooks/useRecommendationSources'
 import { useSession } from '../hooks/useSession'
@@ -14,10 +14,11 @@ import { composeRecommendations, type Recommendations } from '../lib/recommendat
 import { strings } from '../lib/strings.es'
 import type { TopicRankingResponse } from '../types/api'
 import ForbiddenPage from './ForbiddenPage'
+import { STANDALONE_LINK } from '../lib/styles'
 
 const text = strings.recommendations
 const material = strings.topics.ranking
-const BOX = 'rounded-md border border-slate-300 bg-white p-4'
+const BOX = 'rounded-card border border-line bg-surface p-4'
 
 export default function TeacherRecommendationsPage() {
   const { subjectId = '' } = useParams()
@@ -35,7 +36,7 @@ function Content({ subjectId }: { subjectId: string }) {
 
   // Either source can refuse or not exist: then nothing of the other one is shown.
   if (has(403)) return <ForbiddenPage />
-  if (has(404, 422)) return <TopicsNotAvailable />
+  if (has(404, 422)) return <SubjectNotFound />
   if (isReading || has(401)) return <LoadingState label={text.loading} />
   if (ranking.isError || signals.isError || !ranking.data || !signals.data) {
     return (
@@ -72,7 +73,7 @@ function Suggestions({ subjectId, composed }: { subjectId: string; composed: Rec
   return (
     <>
       <Section id="deepen" title={text.deepenHeading}>
-        <p className="text-sm text-slate-600">{text.interest}</p>
+        <p className="text-sm text-ink-muted">{text.interest}</p>
         {composed.deepen.length > 0 ? (
           <SuggestionList items={composed.deepen} />
         ) : (
@@ -80,11 +81,8 @@ function Suggestions({ subjectId, composed }: { subjectId: string; composed: Rec
         )}
       </Section>
       <Section id="reinforce" title={text.reinforceHeading}>
-        <p className="text-sm text-slate-600">{text.counted}</p>
-        <Link
-          className="text-sm text-slate-900 underline"
-          to={`/subjects/${subjectId}/activity/signals`}
-        >
+        <p className="text-sm text-ink-muted">{text.counted}</p>
+        <Link className={STANDALONE_LINK} to={`/subjects/${subjectId}/activity/signals`}>
           {strings.signals.link}
         </Link>
         {composed.reinforce.length > 0 ? (
@@ -110,10 +108,10 @@ function Loaded({ subjectId, data, composed, minimum }: LoadedProps) {
   const empty = data.topics_defined === 0 || data.window.weeks === 0
   return (
     <div className="flex flex-col gap-6">
-      <Link className="text-sm text-slate-900 underline" to={`/subjects/${subjectId}`}>
+      <Link className={STANDALONE_LINK} to={`/subjects/${subjectId}`}>
         {strings.signals.back}
       </Link>
-      <h1 ref={heading} tabIndex={-1} className="text-2xl font-bold">
+      <h1 ref={heading} tabIndex={-1} className="text-2xl font-semibold">
         {text.title}
       </h1>
       <div className={`${BOX} flex flex-col gap-1`}>
@@ -121,7 +119,7 @@ function Loaded({ subjectId, data, composed, minimum }: LoadedProps) {
         <p className="font-medium">{text.decision}</p>
       </div>
       {data.window.weeks > 0 ? (
-        <p className="text-sm text-slate-600">
+        <p className="text-sm text-ink-muted">
           {strings.activity.window(formatDay(data.window.start), formatDay(data.window.end))}
         </p>
       ) : null}

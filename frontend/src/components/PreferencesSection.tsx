@@ -41,7 +41,7 @@ export function PreferencesSection({ userId }: { userId: string }) {
       <h2 id="preferences-heading" className="text-lg font-semibold">
         {text.heading}
       </h2>
-      <p className="text-sm text-slate-700">{text.intro}</p>
+      <p className="text-sm text-ink">{text.intro}</p>
       {showError ? (
         <Alert variant="error">
           {outcomeUnknown(error)
