@@ -1,0 +1,53 @@
+Summary and failure lines of the three real-backend runs of 2026-12-21 (full logs not kept).
+e2e-real: this change. e2e-base: frontend and specs of main (f22ada2), same stack. e2e-main: this change with CI's tests.e2e_app model.
+
+== e2e-real
+  1) [chromium] › e2e\main-flow.real-backend.spec.ts:65:3 › main flow on the real backend › upload, processing, enrolment, question and answer with its source 
+    Locator: getByRole('log', { name: 'Mensajes de la conversación' }).getByText('El protocolo Zafiro registra la clave d0523a9054ca en el cuaderno del laboratorio.').first()
+    Expected: visible
+    > 109 |     await expect(log.getByText(sentence, { exact: false }).first()).toBeVisible({
+  2) [chromium] › e2e\real-backend.spec.ts:155:3 › real backend › a real 429 states the wait: Retry-After is exposed through CORS 
+    Locator: getByRole('alert')
+    Expected pattern: /Espere \d+ segundos/
+    > 169 |     await expect(page.getByRole('alert')).toContainText(/Espere \d+ segundos/)
+  3) [chromium] › e2e\student-practice-flow.real-backend.spec.ts:12:3 › student practice on the real backend › practises without sending anything, then reads the summary 
+    > 22 |       .click()
+  4) [chromium] › e2e\teacher-aggregates.real-backend.spec.ts:13:3 › teacher aggregates on the real backend › activity, topics, signals and suggestions show only aggregates and no student 
+    Locator: getByRole('table', { name: 'Preguntas por semana' })
+    Expected: visible
+    > 25 |     await expect(page.getByRole('table', { name: 'Preguntas por semana' })).toBeVisible()
+  4 failed
+  1 skipped
+  10 passed (1.8m)
+== e2e-base
+  1) [chromium] › e2e\main-flow.real-backend.spec.ts:65:3 › main flow on the real backend › upload, processing, enrolment, question and answer with its source 
+    Locator: getByRole('log', { name: 'Mensajes de la conversación' }).getByText('El protocolo Zafiro registra la clave 1879f939fec5 en el cuaderno del laboratorio.').first()
+    Expected: visible
+    > 105 |     await expect(log.getByText(sentence, { exact: false }).first()).toBeVisible({
+  2) [chromium] › e2e\real-backend.spec.ts:155:3 › real backend › a real 429 states the wait: Retry-After is exposed through CORS 
+    Locator: getByRole('alert')
+    Expected pattern: /Espere \d+ segundos/
+    > 169 |     await expect(page.getByRole('alert')).toContainText(/Espere \d+ segundos/)
+  3) [chromium] › e2e\student-practice-flow.real-backend.spec.ts:12:3 › student practice on the real backend › practises without sending anything, then reads the summary 
+    > 22 |       .click()
+  4) [chromium] › e2e\teacher-aggregates.real-backend.spec.ts:13:3 › teacher aggregates on the real backend › activity, topics, signals and suggestions show only aggregates and no student 
+    Locator: getByRole('table', { name: 'Preguntas por semana' })
+    Expected: visible
+    > 25 |     await expect(page.getByRole('table', { name: 'Preguntas por semana' })).toBeVisible()
+  4 failed
+  1 skipped
+  10 passed (1.8m)
+== e2e-main
+  1) [chromium] › e2e\real-backend.spec.ts:155:3 › real backend › a real 429 states the wait: Retry-After is exposed through CORS 
+    Locator: getByRole('alert')
+    Expected pattern: /Espere \d+ segundos/
+    > 169 |     await expect(page.getByRole('alert')).toContainText(/Espere \d+ segundos/)
+  2) [chromium] › e2e\student-practice-flow.real-backend.spec.ts:12:3 › student practice on the real backend › practises without sending anything, then reads the summary 
+    > 22 |       .click()
+  3) [chromium] › e2e\teacher-aggregates.real-backend.spec.ts:13:3 › teacher aggregates on the real backend › activity, topics, signals and suggestions show only aggregates and no student 
+    Locator: getByRole('table', { name: 'Preguntas por semana' })
+    Expected: visible
+    > 25 |     await expect(page.getByRole('table', { name: 'Preguntas por semana' })).toBeVisible()
+  3 failed
+  1 skipped
+  12 passed (1.3m)
