@@ -785,7 +785,7 @@ Sources: `openspec/changes/archive/2026-10-27-project-scaffold/` and `.../2026-1
 - **What happened:** the activity window covers only ended weeks and eligibility counts only what happened after the operator's approval, so synthetic questions asked now never appeared in any figure. The first phase of the verification showed suppressed figures for the wrong reason.
 - **Preventive measure:** state in the plan how time is handled; on a disposable database move the message, conversation and approval times back by the same number of days, keeping their order; never do it on a database that holds anything else; on the persistent database respect real dates (owner decision of 2026-12-19).
 - **Status:** applied in the harness; residual in TD-115.
-- **Evidence:** `openspec/changes/experimental-activation-verification/reports/evidence/suite_phase1.py` and `eavlib.py` (`shift_days`).
+- **Evidence:** `openspec/changes/archive/2026-12-20-experimental-activation-verification/reports/evidence/suite_phase1.py` and `eavlib.py` (`shift_days`).
 
 ### L85. A session kept in memory and one shared account break parallel browser specs
 
