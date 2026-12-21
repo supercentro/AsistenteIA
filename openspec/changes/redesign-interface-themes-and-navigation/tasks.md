@@ -68,7 +68,7 @@ Reference: the KAN-2 mockups and design decisions 8 and 12-17. Failing tests fir
 - [x] 10.6 Extend the browser checks to 1920 and 2560 px in both themes and run `npm run test:e2e` on another port; repeat the task 7.1 curl checks only if a request changed, and say so
 - [x] 10.7 Compare every screen with the mockups on the 15273 demo, both themes and each role; save screenshots and a report, with what differs and why
 - [x] 10.8 Update `docs/frontend-standards.md` section 4.1 and the TD-112 entry from the evidence; independent adversarial review with no open blocker or major
-- [ ] 10.9 Owner's visual approval on the demo, then commit, push to PR #155 and CI green
+- [x] 10.9 Owner's visual approval on the demo, then commit, push to PR #155 and CI green (approved 2026-12-21; PR #155, 9 of 9 checks green on 7163b2c; no merge or archive)
 
 ## Workflow follow-up
 
