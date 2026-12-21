@@ -37,10 +37,10 @@ A teacher SHALL see a form on the subject list with a name (1 to 150 characters 
 - **THEN** it is shown literally after creation, never interpreted
 
 ### Requirement: A teacher opens the page of one of their subjects
-A teacher SHALL be able to open `/subjects/{subject_id}` from the subject list. The page SHALL show the subject name and description and the list of its documents, with loading, empty and error states. Students and visitors without a teacher session SHALL NOT see it.
+A teacher SHALL be able to open `/subjects/{subject_id}` from the subject list, which shows the subject name and description, its links and its enrolled students, and `/subjects/{subject_id}/documents`, the materials screen, which shows the list of its documents and the upload control, with loading, empty and error states. Students and visitors without a teacher session SHALL NOT see either.
 
 #### Scenario: Owner opens the page
-- **WHEN** the owner teacher opens the page of their subject
+- **WHEN** the owner teacher opens the materials screen of their subject
 - **THEN** the subject and its documents (name, type, size, chunk count, status) are shown in the order received
 
 #### Scenario: Subject of another teacher or unknown subject
@@ -48,7 +48,7 @@ A teacher SHALL be able to open `/subjects/{subject_id}` from the subject list. 
 - **THEN** the interface shows a not-found view that does not reveal whether the subject exists, with a link back to the list
 
 #### Scenario: Student opens the route
-- **WHEN** a student opens `/subjects/{subject_id}`
+- **WHEN** a student opens `/subjects/{subject_id}` or its materials screen
 - **THEN** the forbidden screen is shown and no request about that subject is sent
 
 #### Scenario: Anonymous visitor opens the route
@@ -64,7 +64,7 @@ A teacher SHALL be able to open `/subjects/{subject_id}` from the subject list. 
 - **THEN** a loading state or an error state with a retry control is shown, and a 401 ends the session without flashing an error
 
 ### Requirement: A teacher uploads one document at a time
-The page SHALL let the teacher choose one file and send it to `POST /subjects/{subject_id}/documents` as the single field `file`. The interface SHALL NOT decide the type or the size itself: the API does, and each documented failure SHALL have its own Spanish message chosen by the stable code (and, for 422, by `details.reason`). On 202 the document SHALL appear with status `pending`.
+The materials screen SHALL let the teacher choose one file, with the file control or by dropping it on the upload area, and send it to `POST /subjects/{subject_id}/documents` as the single field `file`. The interface SHALL NOT decide the type or the size itself: the API does, and each documented failure SHALL have its own Spanish message chosen by the stable code (and, for 422, by `details.reason`). On 202 the document SHALL appear with status `pending`.
 
 #### Scenario: Upload accepted
 - **WHEN** the teacher chooses a file and the API answers 202
@@ -102,6 +102,14 @@ The page SHALL let the teacher choose one file and send it to `POST /subjects/{s
 - **WHEN** the API answers 404 or 403 to the upload
 - **THEN** the interface shows the not-found or forbidden view for the subject and keeps no stale document
 
+#### Scenario: A file is dropped
+- **WHEN** the teacher drops one file on the upload area
+- **THEN** it is selected as if chosen with the file control, and it is sent only when the teacher submits
+
+#### Scenario: Several files are dropped
+- **WHEN** the teacher drops more than one file
+- **THEN** none is selected or sent and a message says that one file is uploaded at a time
+
 ### Requirement: The processing status is shown and followed
 Each document SHALL show its status (`pending`, `processing`, `ready`, `failed`) as text, not only by colour. While any document is `pending` or `processing` the list SHALL refresh by itself, and it SHALL stop refreshing when all are final. A `failed` document SHALL show a Spanish explanation chosen by its `error_code`; the server `error_message` SHALL NOT be shown. A manual refresh control SHALL always be available.
 
@@ -130,7 +138,7 @@ Each document SHALL show its status (`pending`, `processing`, `ready`, `failed`)
 - **THEN** the list is requested once and the result replaces the previous one
 
 #### Scenario: Leaving the page
-- **WHEN** the teacher leaves the subject page or the tab is hidden
+- **WHEN** the teacher leaves the materials screen or the tab is hidden
 - **THEN** automatic refresh does not continue in the background
 
 ### Requirement: A teacher deletes a document after confirmation
@@ -168,7 +176,7 @@ Every new screen and message SHALL use the single Spanish copy module, accessibl
 - **THEN** no user-facing string is written inline
 
 #### Scenario: Accessibility
-- **WHEN** the automated accessibility scan runs on the subject list with the form and on the subject page in each state
+- **WHEN** the automated accessibility scan runs on the subject list with the form and on the materials screen in each state
 - **THEN** it reports no serious violation
 
 #### Scenario: Keyboard and narrow screens
@@ -178,3 +186,14 @@ Every new screen and message SHALL use the single Spanish copy module, accessibl
 #### Scenario: Nothing sensitive in diagnostics
 - **WHEN** an upload or deletion fails
 - **THEN** diagnostics contain only method, path without query, and status, never the file name, the file content or the server message
+
+### Requirement: Documents are listed compactly
+The documents SHALL be listed in the order received with their name, type, size, chunk count, status and actions, keeping list semantics. Where the list is wide enough it SHALL be laid out as a table with column headings; where it is not, each document SHALL be a stacked block with the same content. Each action SHALL name its document to assistive technology, and the visible text of an action SHALL be part of that name. The file control SHALL show Spanish text.
+
+#### Scenario: Actions of one document
+- **WHEN** the teacher moves through the list with the keyboard
+- **THEN** each link and the delete control say which document they act on, and deleting still asks for confirmation
+
+#### Scenario: Error of a failed document
+- **WHEN** a document is failed
+- **THEN** its explanation is shown with its row
