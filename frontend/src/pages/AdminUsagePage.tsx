@@ -4,6 +4,7 @@ import { EmptyState } from '../components/EmptyState'
 import { ErrorState } from '../components/ErrorState'
 import { FormField } from '../components/FormField'
 import { LoadingState } from '../components/LoadingState'
+import { PageHeader } from '../components/PageHeader'
 import { UsageBudgetSection } from '../components/UsageBudgetSection'
 import { UsageFiguresView } from '../components/UsageFiguresView'
 import { useFocusOnMount } from '../hooks/useFocusOnMount'
@@ -12,6 +13,7 @@ import { useSession } from '../hooks/useSession'
 import { formatDay } from '../lib/activityFormat'
 import { ApiError, messageFor } from '../lib/apiError'
 import { strings } from '../lib/strings.es'
+import { PANEL } from '../lib/styles'
 import type { UsageFilters } from '../services/llmUsageService'
 import ForbiddenPage from './ForbiddenPage'
 
@@ -70,7 +72,7 @@ export default function AdminUsagePage() {
     }
     const data = query.data
     return (
-      <div aria-busy={query.isPlaceholderData} className="flex flex-col gap-6">
+      <div aria-busy={query.isPlaceholderData} className="flex flex-col gap-4">
         <p className="text-sm text-ink-muted">
           {text.period(formatDay(data.first_day), formatDay(data.last_day))}
         </p>
@@ -79,23 +81,24 @@ export default function AdminUsagePage() {
             {text.notRecording}
           </p>
         )}
-        <UsageBudgetSection budget={data.budget} />
         {data.rows.length === 0 ? (
-          <EmptyState message={text.noData} />
+          <>
+            <UsageBudgetSection budget={data.budget} />
+            <EmptyState message={text.noData} />
+          </>
         ) : (
-          <UsageFiguresView data={data} />
+          <UsageFiguresView data={data} aside={<UsageBudgetSection budget={data.budget} />} />
         )}
       </div>
     )
   }
 
   return (
-    <div className="flex flex-col gap-6">
-      <h1 ref={heading} tabIndex={-1} className="text-2xl font-semibold">
-        {text.title}
-      </h1>
-      <p className="text-sm text-ink-muted">{text.estimate}</p>
-      <form onSubmit={submit} noValidate className="flex flex-wrap items-end gap-3">
+    <div className="flex flex-col gap-4">
+      <PageHeader title={text.title} headingRef={heading}>
+        <p className="text-sm text-ink-muted">{text.estimate}</p>
+      </PageHeader>
+      <form onSubmit={submit} noValidate className={`${PANEL} flex flex-wrap items-end gap-3`}>
         <FormField
           name="from"
           type="date"

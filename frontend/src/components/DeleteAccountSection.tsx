@@ -1,3 +1,4 @@
+import { PANEL } from '../lib/styles'
 import { useEffect, useRef, useState } from 'react'
 import { useDeleteAccount } from '../hooks/useDeleteAccount'
 import { ApiError, messageFor } from '../lib/apiError'
@@ -62,7 +63,7 @@ export function DeleteAccountSection({ user }: { user: User }) {
   const message = deletion.error ? failureText(deletion.error) : null
 
   return (
-    <section aria-labelledby="deletion-heading" className="flex flex-col gap-3">
+    <section aria-labelledby="deletion-heading" className={`${PANEL} flex flex-col gap-3`}>
       <h2 id="deletion-heading" className="text-lg font-semibold">
         {text.heading}
       </h2>

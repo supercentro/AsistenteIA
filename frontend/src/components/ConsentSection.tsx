@@ -12,7 +12,7 @@ import { Button } from './Button'
 import { ConfirmPanel } from './ConfirmPanel'
 import { ErrorState } from './ErrorState'
 import { LoadingState } from './LoadingState'
-import { STANDALONE_LINK } from '../lib/styles'
+import { STANDALONE_LINK, PANEL } from '../lib/styles'
 
 const text = strings.account.consent
 
@@ -94,7 +94,7 @@ export function ConsentSection({ user }: { user: User }) {
   }
 
   return (
-    <section aria-labelledby="consent-heading" className="flex flex-col gap-3">
+    <section aria-labelledby="consent-heading" className={`${PANEL} flex flex-col gap-3`}>
       <h2 id="consent-heading" ref={headingRef} tabIndex={-1} className="text-lg font-semibold">
         {text.heading}
       </h2>

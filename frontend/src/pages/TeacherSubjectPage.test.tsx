@@ -43,7 +43,6 @@ describe('TeacherSubjectPage - the owner opens the page', () => {
     renderApp({ route: MATERIALS_PAGE, session: { user: teacherUser } })
 
     expect(await screen.findByRole('heading', { level: 1, name: text.title })).toBeVisible()
-    expect(within(screen.getByRole('main')).getByText('Algebra lineal')).toBeVisible()
     const rows = await screen.findAllByRole('listitem')
     expect(rows).toHaveLength(2)
     expect(within(rows[0]!).getByText('segundo.pdf')).toBeVisible()
@@ -53,10 +52,11 @@ describe('TeacherSubjectPage - the owner opens the page', () => {
     expect(within(rows[0]!).getByText(text.status.ready)).toBeVisible()
     expect(within(rows[1]!).getByText('primero.md')).toBeVisible()
     expect(within(rows[1]!).getByText(text.status.pending)).toBeVisible()
-    expect(screen.getByRole('link', { name: text.backToSubject })).toHaveAttribute(
-      'href',
-      SUBJECT_PAGE,
-    )
+    expect(
+      within(screen.getByRole('navigation', { name: strings.nav.breadcrumb })).getByRole('link', {
+        name: 'Algebra lineal',
+      }),
+    ).toHaveAttribute('href', SUBJECT_PAGE)
   })
 
   it('shows the name, the description and the way back on the subject page', async () => {

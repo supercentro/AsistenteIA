@@ -1,3 +1,4 @@
+import { Breadcrumbs } from '../components/Breadcrumbs'
 import { Link, useParams } from 'react-router-dom'
 import { EvolutionChart } from '../components/EvolutionChart'
 import { EvolutionTable } from '../components/EvolutionTable'
@@ -6,10 +7,10 @@ import { PracticeUnread } from '../components/PracticeUnread'
 import { useEvolution } from '../hooks/useLearningProgress'
 import { useSession } from '../hooks/useSession'
 import { strings } from '../lib/strings.es'
-import { STANDALONE_LINK } from '../lib/styles'
+import { PANEL, STANDALONE_LINK } from '../lib/styles'
 
 const text = strings.learningProgress
-const CARD = 'rounded-card border border-line bg-surface p-4'
+const CARD = PANEL
 
 /** Evolution and coverage of the student's own saved practice of one document. */
 export default function PracticeEvolutionPage() {
@@ -31,8 +32,23 @@ export default function PracticeEvolutionPage() {
 
   return (
     <div className="flex flex-col gap-4">
-      <FocusHeading title={text.evolution.title(filename)} />
-      <p className="text-sm text-ink-muted">{text.notice}</p>
+      <FocusHeading
+        title={text.evolution.title(filename)}
+        crumbs={
+          <Breadcrumbs
+            subjectId={subjectId}
+            current={filename}
+            via={[
+              {
+                to: `/subjects/${subjectId}/practice-history`,
+                label: strings.practiceHistory.crumb,
+              },
+            ]}
+          />
+        }
+      >
+        <p className="max-w-[110ch] text-sm text-ink-muted">{text.notice}</p>
+      </FocusHeading>
       <section className={`flex flex-col gap-2 ${CARD}`}>
         <p>
           {coverage.published === 0

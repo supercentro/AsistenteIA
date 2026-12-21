@@ -1,3 +1,5 @@
+import { Breadcrumbs } from '../components/Breadcrumbs'
+import { PageHeader } from '../components/PageHeader'
 import { Link, useParams } from 'react-router-dom'
 import { ErrorState } from '../components/ErrorState'
 import { LoadingState } from '../components/LoadingState'
@@ -11,11 +13,11 @@ import { ApiError, messageFor } from '../lib/apiError'
 import { strings } from '../lib/strings.es'
 import type { LearningSignalsResponse } from '../types/api'
 import ForbiddenPage from './ForbiddenPage'
-import { STANDALONE_LINK } from '../lib/styles'
+import { PANEL, STANDALONE_LINK } from '../lib/styles'
 
 const text = strings.signals
 const material = strings.topics.ranking
-const BOX = 'rounded-card border border-line bg-surface p-4'
+const BOX = PANEL
 
 export default function TeacherSignalsPage() {
   const { subjectId = '' } = useParams()
@@ -58,13 +60,17 @@ function Figures({ data }: { data: LearningSignalsResponse }) {
       </div>
     )
   }
-  return <SignalsTable topics={data.topics} />
+  return (
+    <div className={PANEL}>
+      <SignalsTable topics={data.topics} />
+    </div>
+  )
 }
 
 /** What the view must say with or without rows: how a student is counted and what is left out. */
 function HowToRead({ minimumGroup }: { minimumGroup: number }) {
   return (
-    <section aria-labelledby="signals-how" className="flex flex-col gap-2 text-sm">
+    <section aria-labelledby="signals-how" className={`${PANEL} flex flex-col gap-2 text-sm`}>
       <h2 id="signals-how" className="text-lg font-semibold">
         {text.noteHeading}
       </h2>
@@ -83,13 +89,12 @@ function HowToRead({ minimumGroup }: { minimumGroup: number }) {
 function Loaded({ subjectId, data }: { subjectId: string; data: LearningSignalsResponse }) {
   const heading = useFocusOnMount<HTMLHeadingElement>()
   return (
-    <div className="flex flex-col gap-6">
-      <Link className={STANDALONE_LINK} to={`/subjects/${subjectId}`}>
-        {text.back}
-      </Link>
-      <h1 ref={heading} tabIndex={-1} className="text-2xl font-semibold">
-        {text.title}
-      </h1>
+    <div className="flex flex-col gap-4">
+      <PageHeader
+        title={text.title}
+        headingRef={heading}
+        crumbs={<Breadcrumbs subjectId={subjectId} current={strings.nav.signals} />}
+      />
       <p className={BOX}>{text.experimental}</p>
       <div className="flex flex-col gap-2 text-sm text-ink-muted">
         {data.window.weeks > 0 ? (
@@ -98,8 +103,12 @@ function Loaded({ subjectId, data }: { subjectId: string; data: LearningSignalsR
         <p>{text.rule}</p>
         <p>{text.linking(data.inheritance_gap_minutes)}</p>
       </div>
-      <Figures data={data} />
-      <HowToRead minimumGroup={data.minimum_group} />
+      <div className="grid grid-cols-1 items-start gap-4 xl:grid-cols-[minmax(0,2fr)_minmax(20rem,1fr)]">
+        <div className="min-w-0">
+          <Figures data={data} />
+        </div>
+        <HowToRead minimumGroup={data.minimum_group} />
+      </div>
       {data.restarted_documents.length > 0 ? (
         <section aria-labelledby="signals-restarted" className="flex flex-col gap-2">
           <h2 id="signals-restarted" className="text-lg font-semibold">

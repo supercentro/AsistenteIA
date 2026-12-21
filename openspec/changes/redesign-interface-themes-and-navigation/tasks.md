@@ -56,6 +56,20 @@ Every group writes its failing tests first and records the failing run in `repor
 - [x] 9.2 After tasks 6, 8 and 9.1, update the TD-112 entry of `docs/technical-debt.md` strictly from their evidence: list the screens validated in both themes and at the four widths, close the entry only if every screen it names was validated, and otherwise keep it open naming what remains; verify each claim points to a report and `openspec validate --all --strict` passes
 - [x] 9.3 Final check of the MUST gates of `docs/base-standards.md` section 9 after the last change, pull request and CI green
 
+## 10. Second iteration: visual refinement (approved 2026-12-21)
+
+Reference: the KAN-2 mockups and design decisions 8 and 12-17. Failing tests first, red runs recorded in `reports/`. No file under `backend/`, `docker/` or `docs/api-spec.yml`.
+
+- [x] 10.1 Failing tests, then the shared base: fluid width, page header with breadcrumb, surfaces and type tokens, indicator cards with icons, table and form styles, refined navigation; verify contrast, breadcrumb and name tests pass
+- [x] 10.2 Failing tests, then chat (author icon, server time, compact conversation list and composer, cited snippets open in the panel) and materials (table, Spanish file control, drop area); verify 2.1 and material tests still pass
+- [x] 10.3 Failing tests, then column charts with their tables, activity and usage layouts; verify same values in chart and table and the withheld-value cases
+- [x] 10.4 Recompose the remaining screens (subject list and page, topics, signals, suggestions, practice, history, evolution, overview, account, signed-out, errors); verify their tests pass
+- [x] 10.5 Review touched tests (none weakened); run typecheck, lint, format:check, test:coverage, check:api-types, build and `openspec validate --all --strict`
+- [x] 10.6 Extend the browser checks to 1920 and 2560 px in both themes and run `npm run test:e2e` on another port; repeat the task 7.1 curl checks only if a request changed, and say so
+- [x] 10.7 Compare every screen with the mockups on the 15273 demo, both themes and each role; save screenshots and a report, with what differs and why
+- [x] 10.8 Update `docs/frontend-standards.md` section 4.1 and the TD-112 entry from the evidence; independent adversarial review with no open blocker or major
+- [ ] 10.9 Owner's visual approval on the demo, then commit, push to PR #155 and CI green
+
 ## Workflow follow-up
 
 - Merge only with the owner's approval; update the local stacks only with a separate authorisation.

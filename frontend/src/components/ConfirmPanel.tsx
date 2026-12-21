@@ -8,6 +8,8 @@ interface ConfirmPanelProps {
   triggerLabel: string
   /** Shows the trigger as this icon; `triggerLabel` stays its accessible name. */
   triggerIcon?: IconName
+  /** Short visible text of the trigger; `triggerLabel`, which contains it, stays its name. */
+  triggerText?: string
   question: string
   body: string
   confirmLabel: string
@@ -37,6 +39,7 @@ export function ConfirmPanel({
   id,
   triggerLabel,
   triggerIcon,
+  triggerText,
   question,
   body,
   confirmLabel,
@@ -75,10 +78,11 @@ export function ConfirmPanel({
       <div>
         <Button
           ref={triggerRef}
-          variant="secondary"
+          variant={triggerIcon ? 'ghost' : 'secondary'}
           className={
-            triggerIcon ? 'min-w-11 px-2' : 'max-w-full text-left [overflow-wrap:anywhere]'
+            triggerIcon ? 'min-w-11 px-2!' : 'max-w-full text-left [overflow-wrap:anywhere]'
           }
+          aria-label={triggerText ? triggerLabel : undefined}
           title={triggerIcon ? triggerLabel : undefined}
           onClick={() => setConfirming(true)}
         >
@@ -88,7 +92,7 @@ export function ConfirmPanel({
               <span className="sr-only">{triggerLabel}</span>
             </>
           ) : (
-            triggerLabel
+            (triggerText ?? triggerLabel)
           )}
         </Button>
       </div>

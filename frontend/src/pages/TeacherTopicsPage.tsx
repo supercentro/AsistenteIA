@@ -1,3 +1,5 @@
+import { Breadcrumbs } from '../components/Breadcrumbs'
+import { PageHeader } from '../components/PageHeader'
 import { Link, useParams } from 'react-router-dom'
 import { ErrorState } from '../components/ErrorState'
 import { InsufficientData } from '../components/InsufficientData'
@@ -12,7 +14,7 @@ import { ApiError, messageFor } from '../lib/apiError'
 import { strings } from '../lib/strings.es'
 import type { TopicRankingResponse } from '../types/api'
 import ForbiddenPage from './ForbiddenPage'
-import { STANDALONE_LINK } from '../lib/styles'
+import { PANEL, STANDALONE_LINK } from '../lib/styles'
 
 const text = strings.topics.ranking
 
@@ -61,27 +63,43 @@ function Figures({ data }: { data: TopicRankingResponse }) {
       </div>
     )
   }
-  return <TopicRanking topics={data.topics} />
+  return (
+    <div className={PANEL}>
+      <TopicRanking topics={data.topics} />
+    </div>
+  )
 }
 
 function Loaded({ subjectId, data }: { subjectId: string; data: TopicRankingResponse }) {
   const heading = useFocusOnMount<HTMLHeadingElement>()
   return (
-    <div className="flex flex-col gap-6">
-      <Link className={STANDALONE_LINK} to={`/subjects/${subjectId}/activity`}>
-        {text.back}
-      </Link>
-      <h1 ref={heading} tabIndex={-1} className="text-2xl font-semibold">
-        {text.title}
-      </h1>
-      {data.window.weeks > 0 ? (
-        <p className="text-ink-muted">
-          {strings.activity.window(formatDay(data.window.start), formatDay(data.window.end))}
-        </p>
-      ) : null}
+    <div className="flex flex-col gap-4">
+      <PageHeader
+        title={text.title}
+        headingRef={heading}
+        crumbs={
+          <Breadcrumbs
+            subjectId={subjectId}
+            current={strings.nav.topics}
+            via={[
+              {
+                to: `/subjects/${subjectId}/activity`,
+                label: strings.nav.activity,
+                name: text.back,
+              },
+            ]}
+          />
+        }
+      >
+        {data.window.weeks > 0 ? (
+          <p className="text-sm text-ink-muted">
+            {strings.activity.window(formatDay(data.window.start), formatDay(data.window.end))}
+          </p>
+        ) : null}
+      </PageHeader>
       <Figures data={data} />
       {data.restarted_documents.length > 0 ? (
-        <section aria-labelledby="topics-restarted" className="flex flex-col gap-2">
+        <section aria-labelledby="topics-restarted" className={`${PANEL} flex flex-col gap-2`}>
           <h2 id="topics-restarted" className="text-lg font-semibold">
             {text.restartedHeading}
           </h2>
@@ -95,7 +113,7 @@ function Loaded({ subjectId, data }: { subjectId: string; data: TopicRankingResp
         </section>
       ) : null}
       {data.documents_without_topics.length > 0 ? (
-        <section aria-labelledby="topics-without" className="flex flex-col gap-2">
+        <section aria-labelledby="topics-without" className={`${PANEL} flex flex-col gap-2`}>
           <h2 id="topics-without" className="text-lg font-semibold">
             {text.withoutHeading}
           </h2>
@@ -117,7 +135,7 @@ function Loaded({ subjectId, data }: { subjectId: string; data: TopicRankingResp
           </ul>
         </section>
       ) : null}
-      <p className="text-sm text-ink-muted">{text.note(data.minimum_group)}</p>
+      <p className="max-w-[110ch] text-sm text-ink-muted">{text.note(data.minimum_group)}</p>
     </div>
   )
 }

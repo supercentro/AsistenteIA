@@ -40,6 +40,35 @@ The interface SHALL store in the browser only an explicit light or dark choice, 
 - **WHEN** the storage is not available or holds a value other than light or dark
 - **THEN** the screens work and follow the system preference
 
+### Requirement: The signed-in content uses the available width
+The content of signed-in screens SHALL NOT have a fixed maximum width: it SHALL grow with the window, arranging blocks side by side where there is room. Running text and single forms MAY keep a reading measure inside their block.
+
+#### Scenario: Wide screen
+- **WHEN** a screen with several blocks is shown at 1920 or 2560 px
+- **THEN** the content reaches both side paddings and no empty band is left beside a centred column
+
+#### Scenario: Narrow screen
+- **WHEN** the same screen is shown below 768 px
+- **THEN** the blocks stack in reading order
+
+### Requirement: Indicators are compact and adapt to the width
+Each indicator SHALL be a card with a decorative icon, its label and its value, and the cards SHALL take as many columns as the width allows. No figure SHALL be added, derived or removed.
+
+#### Scenario: Same figures at any width
+- **WHEN** a screen with indicators is shown at a narrow and at a wide width
+- **THEN** the same labels and values are shown, in the same order, in more or fewer columns
+
+### Requirement: Column charts have an equivalent table
+The weekly questions and the daily calls and failures SHALL be drawn as columns from 768 px, with each value written and an unknown value left as a labelled gap. The columns SHALL be hidden from assistive technology and a table with the same values SHALL be present; below 768 px that table SHALL be visible. Periods that do not fit SHALL NOT be squeezed: the chart SHALL scroll inside its panel, without page scroll, and the scrolling area SHALL then be reachable by keyboard.
+
+#### Scenario: Same values
+- **WHEN** the columns are drawn
+- **THEN** the table holds the same periods and values
+
+#### Scenario: Withheld or unknown value
+- **WHEN** a period has no value
+- **THEN** it has no column and no zero, and reads with the existing unknown or insufficient-data text
+
 ## MODIFIED Requirements
 
 ### Requirement: Redesigned screens use shared tokens and base components
@@ -84,7 +113,7 @@ In both themes, text SHALL reach a contrast of 4.5:1 (3:1 for large text), contr
 - **THEN** every control is reachable in reading order with a visible focus
 
 ### Requirement: No horizontal scrolling at the reference widths
-Every screen SHALL show its content without horizontal page scrolling or clipping at 320, 360, 768 and 1280 px, in both themes.
+Every screen SHALL show its content without horizontal page scrolling or clipping at 320, 360, 768, 1280, 1920 and 2560 px, in both themes.
 
 #### Scenario: Reference widths with long content
 - **WHEN** a screen with long unbroken names and texts is rendered at each width

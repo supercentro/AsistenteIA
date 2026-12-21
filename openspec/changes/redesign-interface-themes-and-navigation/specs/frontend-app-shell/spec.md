@@ -36,6 +36,17 @@ Inside a subject, the group of subject links SHALL be headed by the subject's na
 - **WHEN** the user moves to another subject, or signs out and another user signs in
 - **THEN** no name of the previous subject or user is shown
 
+### Requirement: Screens below the subject list show the way to them
+A signed-in screen below the subject list SHALL show a breadcrumb in its header, with links to the levels above, in place of a separate back link. The subject level SHALL follow the naming rules of the navigation and SHALL NOT cause a request.
+
+#### Scenario: Screen of a subject
+- **WHEN** a user opens a screen inside a subject
+- **THEN** the breadcrumb links to the subject list and, for a screen below the subject's first one, to that screen, and marks the current level
+
+#### Scenario: Subject not available or not allowed
+- **WHEN** the subject is reported as not available or not allowed
+- **THEN** no subject name is shown and the link to the list remains
+
 ## MODIFIED Requirements
 
 ### Requirement: Authenticated layout with role navigation

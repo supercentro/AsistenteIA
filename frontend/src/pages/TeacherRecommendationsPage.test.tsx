@@ -178,7 +178,8 @@ describe('TeacherRecommendationsPage - the owner', () => {
       within(main)
         .getAllByRole('link')
         .map((link) => link.getAttribute('href')),
-    ).toEqual([`/subjects/${SUBJECT.id}`, `/subjects/${SUBJECT.id}/activity/signals`])
+      // The two of the breadcrumb and the one to the signals: nothing that acts on a suggestion.
+    ).toEqual(['/subjects', `/subjects/${SUBJECT.id}`, `/subjects/${SUBJECT.id}/activity/signals`])
   })
 
   it('reads each source once, without parameters, and writes nothing', async () => {
@@ -369,7 +370,8 @@ describe('TeacherRecommendationsPage - two reads', () => {
 
     await userEvent.click(await screen.findByRole('link', { name: text.link }))
     await screen.findByRole('region', { name: text.deepenHeading })
-    await userEvent.click(screen.getByRole('link', { name: strings.signals.back }))
+    const crumbs = screen.getByRole('navigation', { name: strings.nav.breadcrumb })
+    await userEvent.click(within(crumbs).getByRole('link', { name: SUBJECT.name }))
     await userEvent.click(await screen.findByRole('link', { name: text.link }))
     await screen.findByRole('region', { name: text.deepenHeading })
 

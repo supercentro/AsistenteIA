@@ -1,3 +1,5 @@
+import { Breadcrumbs } from '../components/Breadcrumbs'
+import { PageHeader } from '../components/PageHeader'
 import type { ReactNode } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ErrorState } from '../components/ErrorState'
@@ -14,11 +16,11 @@ import { composeRecommendations, type Recommendations } from '../lib/recommendat
 import { strings } from '../lib/strings.es'
 import type { TopicRankingResponse } from '../types/api'
 import ForbiddenPage from './ForbiddenPage'
-import { STANDALONE_LINK } from '../lib/styles'
+import { PANEL, STANDALONE_LINK } from '../lib/styles'
 
 const text = strings.recommendations
 const material = strings.topics.ranking
-const BOX = 'rounded-card border border-line bg-surface p-4'
+const BOX = PANEL
 
 export default function TeacherRecommendationsPage() {
   const { subjectId = '' } = useParams()
@@ -60,7 +62,7 @@ function Content({ subjectId }: { subjectId: string }) {
 
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <section aria-labelledby={id} className="flex flex-col gap-3">
+    <section aria-labelledby={id} className="flex min-w-0 flex-col gap-3">
       <h2 id={id} className="text-lg font-semibold">
         {title}
       </h2>
@@ -107,13 +109,12 @@ function Loaded({ subjectId, data, composed, minimum }: LoadedProps) {
   const heading = useFocusOnMount<HTMLHeadingElement>()
   const empty = data.topics_defined === 0 || data.window.weeks === 0
   return (
-    <div className="flex flex-col gap-6">
-      <Link className={STANDALONE_LINK} to={`/subjects/${subjectId}`}>
-        {strings.signals.back}
-      </Link>
-      <h1 ref={heading} tabIndex={-1} className="text-2xl font-semibold">
-        {text.title}
-      </h1>
+    <div className="flex flex-col gap-4">
+      <PageHeader
+        title={text.title}
+        headingRef={heading}
+        crumbs={<Breadcrumbs subjectId={subjectId} current={strings.nav.suggestions} />}
+      />
       <div className={`${BOX} flex flex-col gap-1`}>
         <p>{text.experimental}</p>
         <p className="font-medium">{text.decision}</p>
@@ -129,8 +130,12 @@ function Loaded({ subjectId, data, composed, minimum }: LoadedProps) {
           {strings.activity.noWeeks}
         </p>
       ) : null}
-      {empty ? null : <Suggestions subjectId={subjectId} composed={composed} />}
-      <div className="flex flex-col gap-2 text-sm">
+      {empty ? null : (
+        <div className="grid grid-cols-1 items-start gap-4 xl:grid-cols-2">
+          <Suggestions subjectId={subjectId} composed={composed} />
+        </div>
+      )}
+      <div className="flex max-w-[110ch] flex-col gap-2 text-sm">
         <p>{text.absence(minimum)}</p>
         <p>{text.limits}</p>
         <p>{text.anonymity}</p>

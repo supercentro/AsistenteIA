@@ -26,7 +26,7 @@ export function ChatThread({ messages, pendingQuestion, panel }: ChatThreadProps
       tabIndex={-1}
       aria-label={text.thread.label}
       aria-relevant="additions"
-      className="flex min-h-40 flex-col gap-3"
+      className="flex min-h-40 flex-1 flex-col gap-4"
     >
       {empty ? <p className="text-ink-muted">{text.thread.empty}</p> : null}
       {messages.map((message, index) => (
@@ -35,6 +35,7 @@ export function ChatThread({ messages, pendingQuestion, panel }: ChatThreadProps
           key={index}
           author={message.role}
           content={message.content}
+          createdAt={message.created_at}
           sources={message.sources}
           attribution={message.attribution}
           panel={

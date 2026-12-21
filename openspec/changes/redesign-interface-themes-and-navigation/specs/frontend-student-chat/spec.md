@@ -1,13 +1,30 @@
 # Spec Delta
 
+## ADDED Requirements
+
+### Requirement: Messages show their author and time
+Each message SHALL show a decorative generic icon for its author beside the existing author label, and the time of the message as the server gave it (`created_at`), with the date when it is not today. A message the server has not returned yet SHALL show no time. No photo, name or other datum SHALL be added and no request SHALL change.
+
+#### Scenario: Stored message
+- **WHEN** the messages of a conversation are read
+- **THEN** each shows the time of its `created_at` in the browser's time zone, also readable by assistive technology
+
+#### Scenario: Message not yet confirmed
+- **WHEN** a question is pending, or an answer is shown before the conversation is read again
+- **THEN** no time is shown for it
+
 ## MODIFIED Requirements
 
 ### Requirement: Sources are shown as provided, without guarantees
-Each assistant message SHALL give access to the sources the API associates with it: file name, page when there is one, and the snippet in an expandable detail. Below 1280 px they are listed with their message. From 1280 px they SHALL be shown in a side panel that shows one answer at a time: the latest answer with sources until the student chooses another, and the panel SHALL say which answer it shows. A source SHALL NOT be shown twice at once. The interface SHALL NOT state or imply that a source proves a statement, and SHALL show a neutral note that the information must be checked in the original document.
+Each assistant message SHALL give access to the sources the API associates with it: file name, page when there is one, and the snippet. Below 1280 px they are listed with their message, the snippet in an expandable detail. In the side panel the snippet of a cited source SHALL be visible; retrieved fragments stay apart and collapsed. From 1280 px they SHALL be shown in a side panel that shows one answer at a time: the latest answer with sources until the student chooses another, and the panel SHALL say which answer it shows. A source SHALL NOT be shown twice at once. The interface SHALL NOT state or imply that a source proves a statement, and SHALL show a neutral note that the information must be checked in the original document.
 
 #### Scenario: Answer with sources
 - **WHEN** an answer has sources
-- **THEN** each source shows its file name and page (when not null) and an expandable snippet shown as text, in the order given by the API
+- **THEN** each source shows its file name and page (when not null) and its snippet shown as text, in the order given by the API
+
+#### Scenario: Cited snippet in the panel
+- **WHEN** the side panel shows an answer with cited sources
+- **THEN** each snippet is readable without opening anything
 
 #### Scenario: Choosing an answer on a wide screen
 - **WHEN** the student chooses the sources of an earlier answer with the keyboard
@@ -34,7 +51,7 @@ Each assistant message SHALL give access to the sources the API associates with 
 - **THEN** it is shown as text and never interpreted
 
 ### Requirement: The conversation is the centre of the chat page
-The chat page SHALL give the thread and the question box the main space. From 1280 px a secondary column at the side MAY hold the source panel and the collapsed preferences control. Above the thread there SHALL be only the way back, the subject name, one compact notice with the policy link, the collapsed preferences control and, on narrow screens, the collapsed conversation control, except while the list is loading, empty or failed, when its heading, the new-conversation action and its state are shown there instead of the control. The list of conversations and the side column SHALL be secondary.
+The chat page SHALL give the thread and the question box the main space. From 1280 px a secondary column at the side MAY hold the source panel and the collapsed preferences control. Above the thread there SHALL be only the breadcrumb, the subject name, one compact notice with the policy link, the collapsed preferences control and, on narrow screens, the collapsed conversation control, except while the list is loading, empty or failed, when its heading, the new-conversation action and its state are shown there instead of the control. The list of conversations and the side column SHALL be secondary.
 
 #### Scenario: Layout on a wide screen
 - **WHEN** a student opens the chat on a wide screen

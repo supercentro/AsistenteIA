@@ -16,3 +16,20 @@ No behaviour assertion was removed. Each change keeps what the test checks and o
 | `tests/setup.ts` | the storage guard allows only the theme key with `light` or `dark` | approved theme choice |
 
 Backend tests are not touched.
+
+## Second iteration (group 10)
+
+No expectation was removed without a replacement.
+
+| Test | Change and why |
+|---|---|
+| `designSystem` "PageHeader" | `back` became `crumbs`; also checks the actions slot |
+| `TeacherSubjectPage`, `TeacherMaterials`, `TeacherSignalsPage`, `TeacherRecommendationsPage`, `TeacherActivityPage` | the way back is now a breadcrumb link; the subject name is read from it |
+| `TeacherRecommendationsPage` "no control that records, sends or applies" | the links are the two of the breadcrumb and the one to the signals |
+| `TeacherActivityPage` "links from above the enrolments" | the link precedes the enrolments in the document instead of sitting in a `header` element |
+| `SubjectsPage` student links | short visible label; the full accessible name is asserted too |
+| `ChatSourcesPanel` focus on resize | the disclosure left in the panel is the one of retrieved fragments (cited ones are open) |
+| `ChatAsking` direction isolation | looks at the thread, not at the first `bdi` of the page |
+| `designTokens` | adds the pairs of the `head` and `chart-alt` tokens |
+| e2e `screens`, `student-chat.mocked`, `ui-redesign.mocked` | no "Ver fragmento" to open at 1280 px; two widths and a width-use check added |
+| e2e `main-flow.real-backend` | leaves the materials screen through the breadcrumb |

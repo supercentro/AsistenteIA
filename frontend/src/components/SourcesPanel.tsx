@@ -1,5 +1,6 @@
 import { useId } from 'react'
 import { strings } from '../lib/strings.es'
+import { PANEL } from '../lib/styles'
 import type { Message } from '../types/api'
 import { SourcesBlock } from './SourcesBlock'
 
@@ -19,7 +20,7 @@ export function SourcesPanel({ shown }: SourcesPanelProps) {
   return (
     <section
       aria-labelledby={headingId}
-      className="flex min-w-0 flex-col gap-2 rounded-card border border-line bg-surface p-4 xl:sticky xl:top-6 xl:max-h-[calc(100vh-3rem)] xl:self-start xl:overflow-y-auto"
+      className={`${PANEL} flex flex-col gap-2 xl:sticky xl:top-4 xl:max-h-[calc(100vh-2rem)] xl:self-start xl:overflow-y-auto`}
     >
       <h2 id={headingId} className="text-lg font-semibold">
         {text.panel}
@@ -34,6 +35,7 @@ export function SourcesPanel({ shown }: SourcesPanelProps) {
             key={shown.number}
             sources={shown.message.sources}
             attribution={shown.message.attribution}
+            open
           />
         </>
       )}

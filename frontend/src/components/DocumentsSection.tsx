@@ -4,6 +4,7 @@ import { useDeleteDocument } from '../hooks/useDeleteDocument'
 import { useDocumentAnnouncement } from '../hooks/useDocumentAnnouncement'
 import { ApiError, messageFor } from '../lib/apiError'
 import { strings } from '../lib/strings.es'
+import { TABLE_HEAD } from '../lib/styles'
 import type { Document } from '../types/api'
 import { Alert } from './Alert'
 import { Button } from './Button'
@@ -56,18 +57,31 @@ export function DocumentsSection({ userId, subjectId, documents }: DocumentsSect
     content = <EmptyState message={text.empty} />
   } else {
     content = (
-      <ul aria-label={text.listLabel} className="flex flex-col gap-3">
-        {documents.data.map((item) => (
-          <DocumentRow
-            key={item.id}
-            document={item}
-            deleting={removal.isPending && removal.variables === item.id}
-            deletionBusy={removal.isPending}
-            deleteError={removal.isError && removal.variables === item.id ? removal.error : null}
-            onDelete={onDelete}
-          />
-        ))}
-      </ul>
+      <div className="@container overflow-hidden rounded-card border border-line bg-surface shadow-xs [--document-columns:minmax(10rem,1fr)_5rem_5rem_7rem_7rem_16rem]">
+        {/* For the eye: each value of a row says what it is by itself. */}
+        <div
+          aria-hidden="true"
+          className={`hidden gap-x-4 px-4 py-2 text-sm font-medium @3xl:grid @3xl:grid-cols-[var(--document-columns)] ${TABLE_HEAD}`}
+        >
+          {text.columns.map((column) => (
+            <span key={column} className="last:text-right">
+              {column}
+            </span>
+          ))}
+        </div>
+        <ul aria-label={text.listLabel}>
+          {documents.data.map((item) => (
+            <DocumentRow
+              key={item.id}
+              document={item}
+              deleting={removal.isPending && removal.variables === item.id}
+              deletionBusy={removal.isPending}
+              deleteError={removal.isError && removal.variables === item.id ? removal.error : null}
+              onDelete={onDelete}
+            />
+          ))}
+        </ul>
+      </div>
     )
   }
 

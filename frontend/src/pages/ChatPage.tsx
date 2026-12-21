@@ -1,6 +1,7 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import { Breadcrumbs } from '../components/Breadcrumbs'
 import { ChatThread, answerNumber } from '../components/ChatThread'
 import { ChatUnavailable } from '../components/ChatUnavailable'
 import { ConversationList } from '../components/ConversationList'
@@ -94,35 +95,43 @@ function ChatContent({ subjectId }: { subjectId: string }) {
   const shown = thread[shownIndex]
 
   return (
-    <div className="flex flex-col gap-4">
-      <PageHeader title={subject.data.name} back={{ to: '/subjects', label: text.back }}>
-        <p className="text-sm text-ink-muted">
+    <div className="flex flex-col gap-3">
+      <PageHeader title={subject.data.name} crumbs={<Breadcrumbs subjectId={subjectId} />}>
+        <p className="text-xs text-ink-muted">
           {text.notice}{' '}
           <Link className={TEXT_LINK} to="/privacy" target="_blank" rel="noopener noreferrer">
             {text.policyLink}
           </Link>
         </p>
       </PageHeader>
-      <PreferencesPanel subjectId={subjectId} />
       <div
         onFocus={(event) => {
           lastFocused.current = event.target
         }}
-        className="grid grid-cols-1 gap-6 md:grid-cols-[16rem_minmax(0,1fr)] xl:grid-cols-[13rem_minmax(0,1fr)_18rem]"
+        className="grid grid-cols-1 gap-4 md:grid-cols-[17rem_minmax(0,1fr)] xl:grid-cols-[17rem_minmax(0,1fr)_minmax(18rem,24rem)] xl:grid-rows-[auto_1fr] xl:gap-y-0"
       >
-        <ConversationList
-          userId={userId}
-          subjectId={subjectId}
-          conversations={conversations}
-          selectedId={selectedId}
-          onSelect={(conversationId) => {
-            setConversationGone(false)
-            setChosen(null)
-            setSelectedId(conversationId)
-          }}
-          locked={ask.isPending}
-        />
-        <div ref={conversationColumn} className="flex min-w-0 flex-col gap-4">
+        {/* Above the thread below 1280 px; on top of the side column from there. */}
+        <div className="min-w-0 empty:hidden md:col-span-2 xl:col-span-1 xl:col-start-3 xl:row-start-1 xl:not-empty:mb-3">
+          <PreferencesPanel subjectId={subjectId} />
+        </div>
+        <div className="min-w-0 xl:col-start-1 xl:row-span-2 xl:row-start-1">
+          <ConversationList
+            userId={userId}
+            subjectId={subjectId}
+            conversations={conversations}
+            selectedId={selectedId}
+            onSelect={(conversationId) => {
+              setConversationGone(false)
+              setChosen(null)
+              setSelectedId(conversationId)
+            }}
+            locked={ask.isPending}
+          />
+        </div>
+        <div
+          ref={conversationColumn}
+          className="flex min-w-0 flex-col gap-4 xl:col-start-2 xl:row-span-2 xl:row-start-1 xl:min-h-[calc(100vh-11rem)] xl:self-start"
+        >
           {threadGone ? (
             <p role="alert" className="text-ink-muted">
               {text.conversations.messagesUnavailable}
@@ -150,17 +159,19 @@ function ChatContent({ subjectId }: { subjectId: string }) {
           />
         </div>
         {wide ? (
-          <SourcesPanel
-            // Another conversation starts with its disclosures closed.
-            key={selectedId ?? 'new'}
-            shown={
-              shown
-                ? { message: shown, number: answerNumber(thread, shownIndex) }
-                : selectedId === null || threadGone || messages.data !== undefined
-                  ? null
-                  : undefined
-            }
-          />
+          <div className="min-w-0 xl:col-start-3 xl:row-start-2">
+            <SourcesPanel
+              // Another conversation starts with its disclosures closed.
+              key={selectedId ?? 'new'}
+              shown={
+                shown
+                  ? { message: shown, number: answerNumber(thread, shownIndex) }
+                  : selectedId === null || threadGone || messages.data !== undefined
+                    ? null
+                    : undefined
+              }
+            />
+          </div>
         ) : null}
       </div>
     </div>

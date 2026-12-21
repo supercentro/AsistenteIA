@@ -1,11 +1,14 @@
 import { useId } from 'react'
 import { strings } from '../lib/strings.es'
 import type { Source, SourceAttribution } from '../types/api'
+import { Icon } from './icons'
 
 interface SourcesBlockProps {
   sources: readonly Source[]
   /** Absent or null (an older server): the sources are shown as retrieved material. */
   attribution?: SourceAttribution | null
+  /** The side panel: the snippets of cited sources are read without opening anything. */
+  open?: boolean
 }
 
 const text = strings.chat.sources
@@ -16,7 +19,7 @@ const text = strings.chat.sources
  * collapsed, with no number. Nothing here says that a source proves or supports a statement
  * (TD-062).
  */
-export function SourcesBlock({ sources, attribution = null }: SourcesBlockProps) {
+export function SourcesBlock({ sources, attribution = null, open = false }: SourcesBlockProps) {
   const labelId = useId()
   if (sources.length === 0) {
     return null
@@ -28,26 +31,36 @@ export function SourcesBlock({ sources, attribution = null }: SourcesBlockProps)
         <li
           key={`${source.rank}-${index}`}
           // The bar is the mark of a cited fragment; the marker number says it too.
-          className={`rounded-control border border-line px-3 py-2 text-sm ${cited ? 'border-l-4 border-l-accent' : ''}`}
+          className={`rounded-control border border-line px-3 py-2 text-sm ${cited && !open ? 'border-l-4 border-l-accent' : ''}`}
         >
-          <p className="break-words font-medium">
-            {cited ? (
-              <span className="font-semibold text-accent">{text.marker(source.rank)} </span>
-            ) : null}
-            <bdi>{source.filename}</bdi>
-            {source.page_number !== null && source.page_number !== undefined ? (
-              <span className="font-normal text-ink-muted">
-                {' · '}
-                {text.page(source.page_number)}
-              </span>
-            ) : null}
+          <p className="flex items-start gap-2 font-medium">
+            <span aria-hidden="true" className="text-ink-muted">
+              <Icon name="file" />
+            </span>
+            <span className="min-w-0 break-words">
+              {cited ? (
+                <span className="font-semibold text-accent">{text.marker(source.rank)} </span>
+              ) : null}
+              <bdi>{source.filename}</bdi>
+              {source.page_number !== null && source.page_number !== undefined ? (
+                <span className="block text-xs font-normal text-ink-muted">
+                  {text.page(source.page_number)}
+                </span>
+              ) : null}
+            </span>
           </p>
-          <details>
-            <summary className="min-h-11 cursor-pointer py-3.5 text-xs text-ink-muted focus:outline-hidden focus-visible:ring-2 focus-visible:ring-accent">
-              {text.snippet}
-            </summary>
-            <p className="whitespace-pre-wrap break-words text-ink-muted">{source.snippet}</p>
-          </details>
+          {open && cited ? (
+            <p className="mt-2 rounded-control border-l-4 border-l-accent bg-head px-3 py-2 break-words whitespace-pre-wrap">
+              {source.snippet}
+            </p>
+          ) : (
+            <details>
+              <summary className="min-h-11 cursor-pointer py-3.5 text-xs text-ink-muted focus:outline-hidden focus-visible:ring-2 focus-visible:ring-accent">
+                {text.snippet}
+              </summary>
+              <p className="break-words whitespace-pre-wrap text-ink-muted">{source.snippet}</p>
+            </details>
+          )}
         </li>
       ))}
     </ul>

@@ -83,7 +83,10 @@ test.describe('main flow on the real backend', () => {
     const row = page.getByRole('listitem').filter({ hasText: filename })
     await expect(row.getByText('Listo')).toBeVisible({ timeout: 60_000 })
     await expect(row.getByText(/\d+ fragmentos?/)).toBeVisible()
-    await page.getByRole('link', { name: 'Volver a la asignatura' }).click()
+    await page
+      .getByRole('navigation', { name: 'Ruta de navegación' })
+      .getByRole('link', { name: subjectName })
+      .click()
 
     await page.getByLabel('Correo electrónico del estudiante').fill(enrolled)
     await page.getByRole('button', { name: 'Inscribir estudiante' }).click()

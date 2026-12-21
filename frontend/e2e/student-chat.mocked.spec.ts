@@ -115,7 +115,6 @@ test('a student asks, reads the sources, continues and deletes a conversation wi
   await expect(page.getByText('Material citado en la respuesta')).toBeVisible()
   await expect(box).toBeFocused()
   await expect(page.getByText('mitocondrias.txt')).toBeVisible()
-  await page.getByText('Ver fragmento').click()
   await expect(page.getByText('Las mitocondrias producen la energia de la celula.')).toBeVisible()
   expect(asked).toEqual([{ subject_id: SUBJECT.id, message: 'Que son las mitocondrias?' }])
 

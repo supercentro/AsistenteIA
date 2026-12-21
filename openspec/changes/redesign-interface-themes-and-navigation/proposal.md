@@ -11,7 +11,13 @@ The interface mixes two looks: the student flow uses design tokens (change `ui-m
 - Every screen (student, teacher, administrator, authentication, account, consent, privacy, error pages) moves to the shared tokens and base components. This absorbs KAN-4 and the practice screens of TD-112.
 - The chat shows the sources of an answer in a side panel on wide screens.
 - The teacher's material gets its own screen, `/subjects/:subjectId/documents`, with a drag-and-drop area besides the file control. The subject page keeps the description, the links and the enrolments.
-- Mockups are visual guidance: they are adapted to the existing data and functions.
+- The mockups attached to KAN-2 are the primary visual reference, adapted to the existing data and functions.
+
+Second iteration (approved by the owner on 2026-12-21 after validating the first one on screen; same change and pull request):
+
+- Every screen is recomposed to be compact and balanced and to use the available width, with no fixed limit to the page width.
+- A page header with the way there (breadcrumb), compact indicator cards with icons that adapt to the width, column charts for the weekly questions and the daily calls, materials as a table, and a refined chat, navigation, forms and tables.
+- Chat messages show a generic author icon and, when the server gave it, their time.
 
 Delivered in four phases inside this one change: foundation, student, teacher, the rest.
 

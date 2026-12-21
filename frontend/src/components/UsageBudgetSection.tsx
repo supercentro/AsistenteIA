@@ -1,4 +1,5 @@
 import { strings } from '../lib/strings.es'
+import { PANEL } from '../lib/styles'
 import { formatUsd, orUnknown } from '../lib/usageFormat'
 import type { UsageBudget } from '../types/api'
 
@@ -30,13 +31,13 @@ function Status({ state }: { state: State }) {
 
 export function UsageBudgetSection({ budget }: { budget: UsageBudget }) {
   return (
-    <section aria-labelledby="usage-budget" className="flex flex-col gap-3">
-      <h2 id="usage-budget" className="text-lg font-semibold">
+    <section aria-labelledby="usage-budget" className={`${PANEL} flex flex-col gap-2`}>
+      <h2 id="usage-budget" className="text-base font-semibold">
         {text.heading}
       </h2>
       <p className="text-sm text-ink-muted">{text.note}</p>
-      <div className="grid gap-3 sm:grid-cols-2">
-        <div className={`rounded-control border bg-surface p-4 ${BORDERS[budget.daily_status]}`}>
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,15rem),1fr))] gap-3">
+        <div className={`rounded-control border bg-canvas p-3 ${BORDERS[budget.daily_status]}`}>
           <Status state={budget.daily_status} />
           <p className="text-sm">{text.requests(budget.requests_today)}</p>
           {budget.daily_requests_limit === null ? null : (
@@ -48,7 +49,7 @@ export function UsageBudgetSection({ budget }: { budget: UsageBudget }) {
             </p>
           ) : null}
         </div>
-        <div className={`rounded-control border bg-surface p-4 ${BORDERS[budget.monthly_status]}`}>
+        <div className={`rounded-control border bg-canvas p-3 ${BORDERS[budget.monthly_status]}`}>
           <Status state={budget.monthly_status} />
           <p className="text-sm">{text.monthCost(orUnknown(budget.month_cost_usd, formatUsd))}</p>
           {budget.monthly_cost_limit_usd === null ? null : (

@@ -51,3 +51,16 @@ e2e-real: this change. e2e-base: frontend and specs of main (f22ada2), same stac
   3 failed
   1 skipped
   12 passed (1.3m)
+
+== e2e-refinement (second iteration, 2026-12-21): main-flow selector follows the breadcrumb; CI's tests.e2e_app model, disposable stack on 18200/15373
+  1) [chromium] › e2e\real-backend.spec.ts:155:3 › real backend › a real 429 states the wait: Retry-After is exposed through CORS 
+    Locator: getByRole('alert')
+    > 169 |     await expect(page.getByRole('alert')).toContainText(/Espere \d+ segundos/)
+  2) [chromium] › e2e\student-practice-flow.real-backend.spec.ts:12:3 › student practice on the real backend › practises without sending anything, then reads the summary 
+    > 22 |       .click()
+  3) [chromium] › e2e\teacher-aggregates.real-backend.spec.ts:13:3 › teacher aggregates on the real backend › activity, topics, signals and suggestions show only aggregates and no student 
+    Locator: getByRole('table', { name: 'Preguntas por semana' })
+    > 25 |     await expect(page.getByRole('table', { name: 'Preguntas por semana' })).toBeVisible()
+  3 failed
+  1 skipped
+  12 passed (1.3m)

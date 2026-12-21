@@ -9,12 +9,13 @@ import {
   teacher,
   unconsentedStudent,
 } from './support/mockApi.ts'
-import { SCREENS } from './support/screens.ts'
+import { admin, goInApp, signIn as signInAs, SCREENS } from './support/screens.ts'
+import { usage } from '../src/tests/usage.ts'
 import { openMenu } from './support/shell.ts'
 
 // Layout rules of the screens that jsdom cannot prove (changes ui-minimalist-redesign and
 // redesign-interface-themes-and-navigation).
-const WIDTHS = [320, 360, 768, 1280]
+const WIDTHS = [320, 360, 768, 1280, 1920, 2560]
 const LONG = 'Biologia' + 'muylarga'.repeat(12)
 const SUBJECT = subject({ name: LONG, description: LONG })
 const BASE = `/subjects/${SUBJECT.id}`
@@ -93,6 +94,13 @@ async function expectLayout(page: Page) {
       return found
     })
     expect(problems, `at ${width} px`).toEqual([])
+    // Signed-in screens use the width of large monitors: no fixed limit leaves it empty.
+    if (width >= 1920 && (await page.getByRole('navigation').count()) > 0) {
+      const used = await page.evaluate(
+        () => document.querySelector('main > *')?.getBoundingClientRect().width ?? 0,
+      )
+      expect(used, `content width at ${width} px`).toBeGreaterThan(width - 360)
+    }
   }
   await page.setViewportSize({ width: 1280, height: 800 })
 }
@@ -138,7 +146,8 @@ test('the subject list fits every reference width and has no primary action', as
 test('the chat fits every reference width with everything opened', async ({ page }) => {
   await openChat(page)
   await page.getByRole('button', { name: PREVIEW, exact: true }).click()
-  await page.getByText('Ver fragmento').click()
+  // A cited fragment is already open in the source panel.
+  await expect(page.getByText(LONG, { exact: true }).last()).toBeVisible()
   await page.getByText('Cómo prefiere que le expliquen').click()
   await expect(page.getByRole('button', { name: 'Guardar preferencias' })).toBeVisible()
   await expect(page.locator('button.bg-accent:visible')).toHaveCount(1)
@@ -354,4 +363,35 @@ test('the collapsed side bar keeps the name of every destination', async ({ page
   await expect(page.getByRole('button', { name: 'Expandir navegación' })).toBeFocused()
   expect(await names()).toEqual(before)
   await expectLayout(page)
+})
+
+test('ninety days of columns scroll inside their panel, without squeezing or page scroll', async ({
+  page,
+}) => {
+  const data = usage()
+  const days = Array.from({ length: 90 }, (_, at) => ({
+    ...data.days[1]!,
+    day: new Date(Date.UTC(2026, 8, 12 + at)).toISOString().slice(0, 10),
+  }))
+  await mockApi(page, {
+    ...signInHandlers(admin),
+    'GET /admin/llm-usage': () => ({ status: 200, body: { ...data, days } }),
+  })
+  await signInAs(page, admin)
+  await goInApp(page, '/admin/usage')
+  const plot = page.getByRole('group', { name: 'Llamadas y fallos por día' })
+  await expect(plot).toBeVisible()
+  await expectLayout(page)
+
+  // It starts at the latest day, the labels do not overlap and the keyboard reaches it.
+  const state = await plot.evaluate((element) => ({
+    atEnd: element.scrollLeft + element.clientWidth >= element.scrollWidth - 1,
+    overlaps: Array.from(element.querySelectorAll('[data-plot] > div')).filter(
+      (column) => column.lastElementChild!.scrollWidth > column.clientWidth + 1,
+    ).length,
+  }))
+  expect(state).toEqual({ atEnd: true, overlaps: 0 })
+  await plot.focus()
+  await expect(plot).toBeFocused()
+  await expectNoViolations(page)
 })

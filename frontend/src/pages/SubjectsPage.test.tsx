@@ -124,8 +124,10 @@ describe('SubjectsPage - content', () => {
     expect(screen.getAllByRole('link').map((link) => link.textContent)).toEqual([
       strings.nav.subjects,
       strings.nav.account,
-      strings.chat.openChat('Algebra'),
+      strings.chat.openChatShort,
     ])
+    // The short visible label keeps the subject in the accessible name.
+    expect(screen.getByRole('link', { name: strings.chat.openChat('Algebra') })).toBeVisible()
     expect(screen.queryByRole('textbox')).not.toBeInTheDocument()
   })
 

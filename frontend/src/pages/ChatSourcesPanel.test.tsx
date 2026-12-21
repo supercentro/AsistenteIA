@@ -142,10 +142,11 @@ describe('source panel from 1280 px', () => {
 
   it.each([
     ['the control that chooses an answer', () => choose(1)],
-    ['a disclosure of the panel', () => screen.getByText(strings.chat.sources.snippet)],
+    ['a disclosure of the panel', () => screen.getByText(strings.chat.sources.retrieved)],
   ])('keeps the focus in the thread when a resize removes %s', async (_what, find) => {
     const resize = viewport(true)
-    serveChat({ conversations: [FIRST], messages: { c1: [answer(1)] } })
+    const attribution = _what === 'a disclosure of the panel' ? 'retrieved' : 'cited'
+    serveChat({ conversations: [FIRST], messages: { c1: [answer(1, { attribution })] } })
     await open()
     await panel()
     find().focus()

@@ -3,6 +3,7 @@ import { useRef, useState } from 'react'
 import { useRemoveEnrollment } from '../hooks/useRemoveEnrollment'
 import { ApiError, messageFor } from '../lib/apiError'
 import { strings } from '../lib/strings.es'
+import { CARD_GRID, PANEL } from '../lib/styles'
 import type { Enrollment } from '../types/api'
 import { Alert } from './Alert'
 import { ConfirmPanel } from './ConfirmPanel'
@@ -65,13 +66,13 @@ export function EnrollmentsSection({
     content = <EmptyState message={text.empty} />
   } else {
     content = (
-      <ul aria-label={text.listLabel} className="flex flex-col gap-3">
+      <ul aria-label={text.listLabel} className={CARD_GRID}>
         {enrollments.data.map((item) => (
           <li
             key={item.id}
-            className="flex flex-col gap-2 rounded-card border border-line bg-surface p-4"
+            className={`${PANEL} flex flex-wrap items-center justify-between gap-2 py-2 [&>[role=alert]]:basis-full [&>[role=group]]:basis-full`}
           >
-            <p className="break-words font-medium">
+            <p className="min-w-0 flex-1 break-words font-medium [overflow-wrap:anywhere]">
               <bdi>{item.student_email}</bdi>
             </p>
             {removal.isError && removal.variables === item.student_id ? (
@@ -85,6 +86,7 @@ export function EnrollmentsSection({
               destructive={false}
               id={item.id}
               triggerLabel={text.remove.action(item.student_email)}
+              triggerText={text.remove.short}
               question={text.remove.question(item.student_email)}
               body={text.remove.body}
               confirmLabel={text.remove.confirm}
@@ -110,12 +112,14 @@ export function EnrollmentsSection({
       >
         {text.heading}
       </h2>
-      <EnrollStudentForm
-        userId={userId}
-        subjectId={subjectId}
-        onSubjectUnavailable={onSubjectUnavailable}
-        onEnrolled={() => setGoneNotice(false)}
-      />
+      <div className={`${PANEL} max-w-2xl`}>
+        <EnrollStudentForm
+          userId={userId}
+          subjectId={subjectId}
+          onSubjectUnavailable={onSubjectUnavailable}
+          onEnrolled={() => setGoneNotice(false)}
+        />
+      </div>
       {enrollments.isError && enrollments.data !== undefined ? (
         <Alert variant="error">{messageFor(enrollments.error as ApiError)}</Alert>
       ) : null}

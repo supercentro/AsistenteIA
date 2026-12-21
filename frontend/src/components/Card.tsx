@@ -1,11 +1,10 @@
 import type { HTMLAttributes } from 'react'
+import { PANEL } from '../lib/styles'
 
 interface CardProps extends HTMLAttributes<HTMLElement> {
   as?: 'div' | 'li' | 'section'
 }
 
 export function Card({ as: Element = 'div', className = '', ...rest }: CardProps) {
-  return (
-    <Element className={`rounded-card border border-line bg-surface p-4 ${className}`} {...rest} />
-  )
+  return <Element className={`${PANEL} ${className}`} {...rest} />
 }

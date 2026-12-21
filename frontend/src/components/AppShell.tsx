@@ -11,7 +11,7 @@ import { ThemeSelect } from './ThemeSelect'
 import { SidebarContext } from './sidebarContext'
 
 const ITEM = `flex min-h-11 items-center gap-3 rounded-control px-3 text-sm font-medium text-ink hover:bg-canvas ${FOCUS_RING}`
-const LINK = `${ITEM} aria-[current=page]:bg-accent-soft aria-[current=page]:font-semibold aria-[current=page]:text-accent`
+const LINK = `${ITEM} aria-[current=page]:bg-accent-soft aria-[current=page]:font-semibold aria-[current=page]:text-accent aria-[current=page]:shadow-[inset_3px_0_0_var(--color-accent)]`
 const ICON_BUTTON = `min-h-11 min-w-11 items-center justify-center rounded-control text-ink hover:bg-canvas ${FOCUS_RING}`
 
 interface NavListProps {
@@ -86,12 +86,15 @@ export function AppShell() {
   return (
     <div className="min-h-screen bg-canvas text-ink md:flex">
       <header
-        className={`border-b border-line bg-surface md:sticky md:top-0 md:flex md:h-screen md:shrink-0 md:flex-col md:overflow-y-auto md:border-r md:border-b-0 ${collapsed ? 'md:w-24' : 'md:w-64'}`}
+        className={`border-b border-line bg-surface md:sticky md:top-0 md:flex md:h-screen md:shrink-0 md:flex-col md:overflow-y-auto md:border-r md:border-b-0 ${collapsed ? 'md:w-24' : 'md:w-60'}`}
       >
         <div
           className={`flex items-center justify-between gap-2 px-4 py-2 ${collapsed ? 'md:flex-col md:px-2' : ''}`}
         >
-          <p className={`text-lg font-semibold text-accent ${collapsed ? 'md:sr-only' : ''}`}>
+          <p
+            className={`flex items-center gap-2 text-xl font-bold text-ink ${collapsed ? 'md:sr-only' : ''}`}
+          >
+            <span aria-hidden="true" className="h-7 w-1 rounded-full bg-accent" />
             {strings.app.name}
           </p>
           <button
@@ -164,8 +167,9 @@ export function AppShell() {
           </div>
         </div>
       </header>
-      <main className="min-w-0 flex-1 px-4 py-6 md:px-8">
-        <div className="mx-auto max-w-6xl">
+      <main className="min-w-0 flex-1 px-4 py-4 md:px-6">
+        {/* No maximum width: each screen lays its blocks out in the space there is. */}
+        <div>
           <SubjectUnavailableContext.Provider value={report}>
             <Outlet />
           </SubjectUnavailableContext.Provider>

@@ -1,3 +1,5 @@
+import { Breadcrumbs } from '../components/Breadcrumbs'
+import { PageHeader } from '../components/PageHeader'
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { Alert } from '../components/Alert'
@@ -85,21 +87,33 @@ function Loaded({ subjectId, documentId, data, reload }: LoadedProps) {
   const stale = save.error instanceof ApiError && save.error.topicReason === 'stale'
 
   return (
-    <div className="flex flex-col gap-5">
-      <Link className={STANDALONE_LINK} to={`/subjects/${subjectId}/documents`}>
-        {strings.materials.backToList}
-      </Link>
-      <header className="flex flex-col gap-1">
-        <h1 ref={heading} tabIndex={-1} className="text-2xl font-semibold">
-          {text.title}
-        </h1>
+    <div className="flex flex-col gap-4">
+      <PageHeader
+        title={text.title}
+        headingRef={heading}
+        crumbs={
+          <Breadcrumbs
+            subjectId={subjectId}
+            current={strings.nav.topics}
+            via={[
+              {
+                to: `/subjects/${subjectId}/documents`,
+                label: strings.nav.materials,
+                name: strings.materials.backToList,
+              },
+            ]}
+          />
+        }
+        actions={
+          <Link className={STANDALONE_LINK} to={`/subjects/${subjectId}/activity/topics`}>
+            {strings.topics.link}
+          </Link>
+        }
+      >
         <p className="break-words text-ink-muted">
           <bdi>{data.filename}</bdi>
         </p>
-        <Link className={STANDALONE_LINK} to={`/subjects/${subjectId}/activity/topics`}>
-          {strings.topics.link}
-        </Link>
-      </header>
+      </PageHeader>
       {data.source === 'bookmarks' ? (
         <p className="text-sm text-ink-muted">{text.fromBookmarks}</p>
       ) : null}

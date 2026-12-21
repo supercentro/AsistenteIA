@@ -37,12 +37,12 @@ export function BarTable({ caption, rowHeading, columns, rows }: BarTableProps) 
       <table className="w-full border-collapse text-left text-sm">
         <caption className="mb-2 text-left text-lg font-semibold">{caption}</caption>
         <thead>
-          <tr className="border-b border-line text-ink-muted">
-            <th scope="col" className="py-1 pr-4 font-normal">
+          <tr className="border-b border-line bg-head text-ink-muted">
+            <th scope="col" className="px-3 py-2 font-medium">
               {rowHeading}
             </th>
             {columns.map((column) => (
-              <th key={column.label} scope="col" className="py-1 pr-4 font-normal">
+              <th key={column.label} scope="col" className="px-3 py-2 font-medium">
                 {column.label}
               </th>
             ))}
@@ -51,13 +51,13 @@ export function BarTable({ caption, rowHeading, columns, rows }: BarTableProps) 
         <tbody>
           {rows.map((row) => (
             <tr key={row.key} className="border-b border-line">
-              <th scope="row" className="py-2 pr-4 font-normal whitespace-nowrap">
+              <th scope="row" className="px-3 py-2 font-normal whitespace-nowrap">
                 {row.label}
               </th>
               {columns.map((column, index) => {
                 const value = row.values[index] ?? null
                 return (
-                  <td key={column.label} className="py-2 pr-4">
+                  <td key={column.label} className="px-3 py-2">
                     <span className="block whitespace-nowrap tabular-nums">
                       {orUnknown(value, column.format ?? formatCount)}
                     </span>

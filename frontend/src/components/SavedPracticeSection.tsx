@@ -1,3 +1,4 @@
+import { PANEL } from '../lib/styles'
 import { useRemoveAllPractice } from '../hooks/usePracticeHistory'
 import { strings } from '../lib/strings.es'
 import { ConfirmPanel } from './ConfirmPanel'
@@ -12,7 +13,7 @@ const text = strings.practiceHistory
 export function SavedPracticeSection({ userId }: { userId: string }) {
   const removal = useRemoveAllPractice(userId)
   return (
-    <section aria-labelledby="saved-practice-heading" className="flex flex-col gap-3">
+    <section aria-labelledby="saved-practice-heading" className={`${PANEL} flex flex-col gap-3`}>
       <h2 id="saved-practice-heading" className="text-lg font-semibold">
         {text.title}
       </h2>

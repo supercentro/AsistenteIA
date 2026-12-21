@@ -13,6 +13,11 @@
   --color-ink: light-dark(#0f1c1e, #e8f0f0);
   --color-ink-muted: light-dark(#465a5d, #a9bbbd);
 
+  /* Table header bands and insets: one step away from the card they sit in. */
+  --color-head: light-dark(#eaf0f0, #203134);
+  /* The second series of a column chart. */
+  --color-chart-alt: light-dark(#b45309, #fbbf24);
+
   --color-accent: light-dark(#0f766e, #2dd4bf);
   --color-accent-hover: light-dark(#115e59, #5eead4);
   --color-accent-soft: light-dark(#e6f4f2, #12332f);

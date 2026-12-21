@@ -2,6 +2,18 @@
 export const FOCUS_RING =
   'focus:outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-accent'
 
+/** The surface every block of content sits on. */
+export const PANEL = 'min-w-0 rounded-card border border-line bg-surface p-4 shadow-xs'
+
+/** A grid of compact cards that takes as many columns as the width allows. */
+export const AUTO_GRID = 'grid grid-cols-[repeat(auto-fill,minmax(min(100%,11rem),1fr))] gap-3'
+
+/** A grid of cards with text and actions. */
+export const CARD_GRID = 'grid grid-cols-[repeat(auto-fill,minmax(min(100%,19rem),1fr))] gap-3'
+
+/** The header band of a data table. */
+export const TABLE_HEAD = 'bg-head text-ink-muted'
+
 /** A link inside running text. */
 export const TEXT_LINK = `rounded-control text-accent underline underline-offset-4 hover:text-accent-hover ${FOCUS_RING}`
 

@@ -373,7 +373,7 @@ export const SCREENS: readonly Screen[] = [
     await page
       .getByRole('button', { name: '¿Qué es la tercera forma normal?', exact: true })
       .click()
-    await page.getByText('Ver fragmento').first().waitFor()
+    await page.getByText('Material citado en la respuesta').first().waitFor()
   }),
   signedIn('student-practice-list', student, studentHandlers, `${BASE}/practice`),
   signedIn('student-practice-run', student, studentHandlers, `${BASE}/practice/${DOCUMENT}`),

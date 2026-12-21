@@ -61,6 +61,11 @@ const PAIRS: ReadonlyArray<readonly [string, string, number]> = [
   // Boundaries of controls and the focus ring.
   ['control-line', 'surface', 3],
   ['control-line', 'canvas', 3],
+  // Table header bands and the navigation surface.
+  ['ink', 'head', 4.5],
+  ['ink-muted', 'head', 4.5],
+  // The second series of a column chart.
+  ['chart-alt', 'surface', 3],
   // Graphical marks that carry information: bars on their track.
   ['accent', 'line', 3],
 ]

@@ -1,4 +1,6 @@
 import { Link, useParams } from 'react-router-dom'
+import { Breadcrumbs } from '../components/Breadcrumbs'
+import { PageHeader } from '../components/PageHeader'
 import { ActivityDashboard } from '../components/ActivityDashboard'
 import { useFocusOnMount } from '../hooks/useFocusOnMount'
 import { ErrorState } from '../components/ErrorState'
@@ -44,18 +46,19 @@ function ActivityContent({ subjectId }: { subjectId: string }) {
 function ActivityView({ subjectId, data }: { subjectId: string; data: ActivityResponse }) {
   const heading = useFocusOnMount<HTMLHeadingElement>()
   return (
-    <div className="flex flex-col gap-6">
-      <Link className={STANDALONE_LINK} to={`/subjects/${subjectId}`}>
-        {text.back}
-      </Link>
-      <h1 ref={heading} tabIndex={-1} className="text-2xl font-semibold">
-        {text.title}
-      </h1>
-      {teacherTopicsEnabled() ? (
-        <Link className={STANDALONE_LINK} to={`/subjects/${subjectId}/activity/topics`}>
-          {strings.topics.link}
-        </Link>
-      ) : null}
+    <div className="flex flex-col gap-4">
+      <PageHeader
+        title={text.title}
+        headingRef={heading}
+        crumbs={<Breadcrumbs subjectId={subjectId} current={strings.nav.activity} />}
+        actions={
+          teacherTopicsEnabled() ? (
+            <Link className={STANDALONE_LINK} to={`/subjects/${subjectId}/activity/topics`}>
+              {strings.topics.link}
+            </Link>
+          ) : null
+        }
+      />
       <ActivityDashboard data={data} />
     </div>
   )

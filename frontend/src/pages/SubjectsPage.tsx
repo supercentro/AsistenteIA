@@ -1,3 +1,4 @@
+import { Icon } from '../components/icons'
 import { Link } from 'react-router-dom'
 import { Card } from '../components/Card'
 import { CreateSubjectForm } from '../components/CreateSubjectForm'
@@ -15,7 +16,7 @@ import {
   studentPracticeEnabled,
 } from '../lib/features'
 import { strings } from '../lib/strings.es'
-import { buttonClasses, STANDALONE_LINK } from '../lib/styles'
+import { buttonClasses, CARD_GRID, STANDALONE_LINK } from '../lib/styles'
 
 /**
  * The subjects the API returns to the signed-in user. A teacher also gets the create form and a
@@ -50,12 +51,12 @@ export default function SubjectsPage() {
     )
   } else {
     content = (
-      <ul aria-label={strings.subjects.listLabel} className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <ul aria-label={strings.subjects.listLabel} className={CARD_GRID}>
         {subjects.data.map((subject) => (
           <Card
             as="li"
             key={subject.id}
-            className="flex min-w-0 flex-col items-start gap-2 [overflow-wrap:anywhere]"
+            className="flex min-w-0 flex-col gap-2 [overflow-wrap:anywhere]"
           >
             <h2 className="max-w-full break-words text-lg font-semibold">
               {isTeacher ? (
@@ -72,29 +73,35 @@ export default function SubjectsPage() {
               </p>
             ) : null}
             {isTeacher ? null : (
-              <p className="max-w-full">
+              <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line pt-3">
                 <Link
-                  className={`${buttonClasses('secondary')} max-w-full break-words [overflow-wrap:anywhere]!`}
+                  className={`${buttonClasses('secondary')} max-w-full gap-2 break-words [overflow-wrap:anywhere]!`}
                   to={`/subjects/${subject.id}/chat`}
+                  aria-label={strings.chat.openChat(subject.name)}
                 >
-                  {strings.chat.openChat(subject.name)}
+                  <Icon name="chat" />
+                  {strings.chat.openChatShort}
                 </Link>
-              </p>
+                {studentPracticeEnabled() ? (
+                  <Link
+                    className={STANDALONE_LINK}
+                    to={`/subjects/${subject.id}/practice`}
+                    aria-label={strings.studentPractice.link(subject.name)}
+                  >
+                    {strings.studentPractice.linkShort}
+                  </Link>
+                ) : null}
+                {practiceHistoryEnabled() ? (
+                  <Link
+                    className={STANDALONE_LINK}
+                    to={`/subjects/${subject.id}/practice-history`}
+                    aria-label={strings.practiceHistory.link(subject.name)}
+                  >
+                    {strings.practiceHistory.crumb}
+                  </Link>
+                ) : null}
+              </div>
             )}
-            {!isTeacher && studentPracticeEnabled() ? (
-              <p className="max-w-full">
-                <Link className={STANDALONE_LINK} to={`/subjects/${subject.id}/practice`}>
-                  {strings.studentPractice.link(subject.name)}
-                </Link>
-              </p>
-            ) : null}
-            {!isTeacher && practiceHistoryEnabled() ? (
-              <p className="max-w-full">
-                <Link className={STANDALONE_LINK} to={`/subjects/${subject.id}/practice-history`}>
-                  {strings.practiceHistory.link(subject.name)}
-                </Link>
-              </p>
-            ) : null}
           </Card>
         ))}
       </ul>
@@ -106,15 +113,23 @@ export default function SubjectsPage() {
       <PageHeader
         title={isTeacher ? strings.subjects.titleTeacher : strings.subjects.titleStudent}
       />
-      {isTeacher ? <CreateSubjectForm userId={userId} /> : null}
-      {!isTeacher && learningProgressEnabled() ? (
-        <p>
-          <Link className={STANDALONE_LINK} to="/practice-overview">
-            {strings.learningProgress.link}
-          </Link>
-        </p>
-      ) : null}
-      {content}
+      {isTeacher ? (
+        <div className="grid grid-cols-1 items-start gap-4 xl:grid-cols-[22rem_minmax(0,1fr)]">
+          <CreateSubjectForm userId={userId} />
+          <div className="min-w-0">{content}</div>
+        </div>
+      ) : (
+        <>
+          {learningProgressEnabled() ? (
+            <p>
+              <Link className={STANDALONE_LINK} to="/practice-overview">
+                {strings.learningProgress.link}
+              </Link>
+            </p>
+          ) : null}
+          {content}
+        </>
+      )}
       {isTeacher ? null : <HistorySection userId={userId} />}
     </div>
   )

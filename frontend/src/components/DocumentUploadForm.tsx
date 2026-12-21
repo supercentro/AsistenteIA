@@ -4,6 +4,8 @@ import { ApiError, messageFor } from '../lib/apiError'
 import { strings } from '../lib/strings.es'
 import { Alert } from './Alert'
 import { Button } from './Button'
+import { Icon } from './icons'
+import { buttonClasses, PANEL } from '../lib/styles'
 
 interface DocumentUploadFormProps {
   userId: string
@@ -40,6 +42,8 @@ export function DocumentUploadForm({
   // A dropped file waits here for the submit; choosing with the file control replaces it.
   const [dropped, setDropped] = useState<File | null>(null)
   const [tooMany, setTooMany] = useState(false)
+  // The name picked with the file control, shown beside the Spanish button that stands for it.
+  const [picked, setPicked] = useState<string | null>(null)
   const [dragging, setDragging] = useState(false)
   const areaRef = useRef<HTMLDivElement>(null)
 
@@ -79,6 +83,7 @@ export function DocumentUploadForm({
       onSettled: () => submitRef.current?.focus(),
       onSuccess: () => {
         setDropped(null)
+        setPicked(null)
         if (inputRef.current) {
           inputRef.current.value = ''
         }
@@ -106,6 +111,7 @@ export function DocumentUploadForm({
     }
     setMissingFile(false)
     setTooMany(files.length > 1)
+    setPicked(null)
     setDropped(files.length === 1 ? (files[0] ?? null) : null)
   }
 
@@ -115,7 +121,7 @@ export function DocumentUploadForm({
     error !== null && !(error instanceof ApiError && [401, 403, 404].includes(error.status ?? 0))
 
   return (
-    <section aria-labelledby={`${inputId}-heading`} className="flex flex-col gap-3">
+    <section aria-labelledby={`${inputId}-heading`} className={`${PANEL} flex flex-col gap-3`}>
       <h2 id={`${inputId}-heading`} className="text-lg font-semibold">
         {text.heading}
       </h2>
@@ -134,30 +140,53 @@ export function DocumentUploadForm({
           }}
           onDragLeave={() => setDragging(false)}
           onDrop={onDrop}
-          className={`flex flex-col gap-2 rounded-card border-2 border-dashed p-4 ${dragging ? 'border-accent bg-accent-soft' : 'border-control-line bg-surface'}`}
+          className={`flex flex-col gap-2 rounded-card border-2 border-dashed px-4 py-3 ${dragging ? 'border-accent bg-accent-soft' : 'border-control-line bg-canvas'}`}
         >
-          <label htmlFor={inputId} className="text-sm font-medium text-ink">
-            {text.fileLabel}
-          </label>
-          <input
-            id={inputId}
-            ref={inputRef}
-            type="file"
-            accept=".pdf,.txt,.md"
-            disabled={upload.isPending}
-            aria-describedby={[noticeId, missingFile ? errorId : null].filter(Boolean).join(' ')}
-            aria-invalid={missingFile ? true : undefined}
-            onChange={() => {
-              setDropped(null)
-              setTooMany(false)
-              setMissingFile(false)
-            }}
-            className="block w-full text-sm file:mr-3 file:min-h-11 file:rounded-control file:border file:border-control-line file:bg-surface file:px-4 file:py-2"
-          />
-          <p className="text-sm text-ink-muted">{text.dropHint}</p>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <span aria-hidden="true" className="text-accent [&>svg]:h-7 [&>svg]:w-7">
+              <Icon name="upload" />
+            </span>
+            <label
+              id={`${inputId}-label`}
+              htmlFor={inputId}
+              className="text-sm font-medium text-ink"
+            >
+              {text.fileLabel}
+            </label>
+            {/* The native control, transparent over a button with Spanish text. */}
+            <span className="relative inline-flex">
+              <input
+                id={inputId}
+                ref={inputRef}
+                type="file"
+                // The visible text of the button is part of the name.
+                aria-labelledby={`${inputId}-label ${inputId}-choose`}
+                accept=".pdf,.txt,.md"
+                disabled={upload.isPending}
+                aria-describedby={[noticeId, missingFile ? errorId : null]
+                  .filter(Boolean)
+                  .join(' ')}
+                aria-invalid={missingFile ? true : undefined}
+                onChange={(event) => {
+                  setPicked(event.target.files?.[0]?.name ?? null)
+                  setDropped(null)
+                  setTooMany(false)
+                  setMissingFile(false)
+                }}
+                className="peer absolute inset-0 z-10 w-full cursor-pointer opacity-0 disabled:cursor-not-allowed"
+              />
+              <span
+                id={`${inputId}-choose`}
+                className={`${buttonClasses('secondary')} peer-focus-visible:ring-2 peer-focus-visible:ring-accent peer-disabled:opacity-60`}
+              >
+                {text.choose}
+              </span>
+            </span>
+            <p className="text-sm text-ink-muted">{text.dropHint}</p>
+          </div>
           {/* Always present, so that the selection is announced when it appears. */}
           <p role="status" className="break-words text-sm font-medium empty:sr-only">
-            {dropped ? <bdi>{text.selected(dropped.name)}</bdi> : null}
+            {dropped || picked ? <bdi>{text.selected(dropped?.name ?? picked ?? '')}</bdi> : null}
           </p>
           {tooMany ? (
             <p role="alert" className="text-sm text-danger">
@@ -170,7 +199,7 @@ export function DocumentUploadForm({
             </p>
           ) : null}
         </div>
-        <div>
+        <div className="self-start">
           <Button ref={submitRef} type="submit" pending={upload.isPending}>
             {upload.isPending ? text.submitting : text.submit}
           </Button>

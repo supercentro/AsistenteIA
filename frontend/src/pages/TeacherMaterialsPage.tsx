@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useParams } from 'react-router-dom'
+import { Breadcrumbs } from '../components/Breadcrumbs'
 import { DocumentUploadForm } from '../components/DocumentUploadForm'
 import { DocumentsSection } from '../components/DocumentsSection'
 import { ErrorState } from '../components/ErrorState'
@@ -53,15 +54,11 @@ function MaterialsContent({ subjectId }: { subjectId: string }) {
   }
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-4">
       <PageHeader
         title={text.title}
-        back={{ to: `/subjects/${subjectId}`, label: text.backToSubject }}
-      >
-        <p className="max-w-full break-words text-ink-muted">
-          <bdi>{subject.data.name}</bdi>
-        </p>
-      </PageHeader>
+        crumbs={<Breadcrumbs subjectId={subjectId} current={text.title} />}
+      />
       <DocumentUploadForm
         userId={userId}
         subjectId={subjectId}

@@ -1,3 +1,6 @@
+import { Icon } from '../components/icons'
+import { Breadcrumbs } from '../components/Breadcrumbs'
+import { PageHeader } from '../components/PageHeader'
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { EnrollmentsSection } from '../components/EnrollmentsSection'
@@ -15,17 +18,9 @@ import {
 import { SubjectNotFound } from '../components/SubjectNotFound'
 import { strings } from '../lib/strings.es'
 import ForbiddenPage from './ForbiddenPage'
-import { STANDALONE_LINK } from '../lib/styles'
+import { CARD_GRID, PANEL, STANDALONE_LINK } from '../lib/styles'
 
 const text = strings.materials
-
-function BackLink() {
-  return (
-    <Link className={STANDALONE_LINK} to="/subjects">
-      {text.back}
-    </Link>
-  )
-}
 
 /** One page per subject: the key drops the state of the previous subject when the route changes. */
 export default function TeacherSubjectPage() {
@@ -64,40 +59,49 @@ function SubjectContent({ subjectId }: { subjectId: string }) {
     )
   }
 
+  const sections = [
+    { on: true, to: 'documents', label: text.open, icon: <Icon name="file" /> },
+    {
+      on: teacherActivityEnabled(),
+      to: 'activity',
+      label: strings.activity.link,
+      icon: <Icon name="pulse" />,
+    },
+    {
+      on: teacherSignalsEnabled(),
+      to: 'activity/signals',
+      label: strings.signals.link,
+      icon: <Icon name="info" />,
+    },
+    {
+      on: teacherRecommendationsEnabled(),
+      to: 'activity/recommendations',
+      label: strings.recommendations.link,
+      icon: <Icon name="layers" />,
+    },
+  ]
+    .filter((section) => section.on)
+    .map((section) => ({ ...section, to: `/subjects/${subjectId}/${section.to}` }))
+
   return (
-    <div className="flex flex-col gap-6">
-      <BackLink />
-      <header className="flex flex-col gap-1">
-        <h1 className="break-words text-2xl font-semibold">{subject.data.name}</h1>
+    <div className="flex flex-col gap-4">
+      <PageHeader title={subject.data.name} crumbs={<Breadcrumbs subjectId={subjectId} />}>
         {subject.data.description ? (
-          <p className="whitespace-pre-line break-words text-ink-muted">
+          <p className="max-w-[110ch] whitespace-pre-line break-words text-ink-muted">
             {subject.data.description}
           </p>
         ) : null}
-        <div className="flex flex-wrap gap-x-6">
-          <Link className={STANDALONE_LINK} to={`/subjects/${subjectId}/documents`}>
-            {text.open}
-          </Link>
-          {teacherActivityEnabled() ? (
-            <Link className={STANDALONE_LINK} to={`/subjects/${subjectId}/activity`}>
-              {strings.activity.link}
+      </PageHeader>
+      <div className={CARD_GRID}>
+        {sections.map((section) => (
+          <div key={section.to} className={`${PANEL} flex items-center gap-3 py-2`}>
+            <span className="text-accent">{section.icon}</span>
+            <Link className={STANDALONE_LINK} to={section.to}>
+              {section.label}
             </Link>
-          ) : null}
-          {teacherSignalsEnabled() ? (
-            <Link className={STANDALONE_LINK} to={`/subjects/${subjectId}/activity/signals`}>
-              {strings.signals.link}
-            </Link>
-          ) : null}
-          {teacherRecommendationsEnabled() ? (
-            <Link
-              className={STANDALONE_LINK}
-              to={`/subjects/${subjectId}/activity/recommendations`}
-            >
-              {strings.recommendations.link}
-            </Link>
-          ) : null}
-        </div>
-      </header>
+          </div>
+        ))}
+      </div>
       <EnrollmentsSection
         userId={userId}
         subjectId={subjectId}

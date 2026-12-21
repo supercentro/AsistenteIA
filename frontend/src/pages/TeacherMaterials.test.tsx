@@ -24,13 +24,13 @@ describe('materials screen', () => {
     teacher()
 
     expect(await title()).toBeVisible()
-    expect(within(screen.getByRole('main')).getByText(SUBJECT.name)).toBeVisible()
     expect(await screen.findByText('apuntes.pdf')).toBeVisible()
     expect(screen.getByLabelText(text.upload.fileLabel)).toBeVisible()
-    expect(screen.getByRole('link', { name: text.backToSubject })).toHaveAttribute(
-      'href',
-      SUBJECT_PAGE,
-    )
+    expect(
+      within(screen.getByRole('navigation', { name: strings.nav.breadcrumb })).getByRole('link', {
+        name: SUBJECT.name,
+      }),
+    ).toHaveAttribute('href', SUBJECT_PAGE)
     expect(screen.queryByText(strings.enrollments.heading)).not.toBeInTheDocument()
   })
 

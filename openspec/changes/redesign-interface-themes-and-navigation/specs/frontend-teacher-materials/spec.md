@@ -1,5 +1,18 @@
 # Spec Delta
 
+## ADDED Requirements
+
+### Requirement: Documents are listed compactly
+The documents SHALL be listed in the order received with their name, type, size, chunk count, status and actions, keeping list semantics. Where the list is wide enough it SHALL be laid out as a table with column headings; where it is not, each document SHALL be a stacked block with the same content. Each action SHALL name its document to assistive technology, and the visible text of an action SHALL be part of that name. The file control SHALL show Spanish text.
+
+#### Scenario: Actions of one document
+- **WHEN** the teacher moves through the list with the keyboard
+- **THEN** each link and the delete control say which document they act on, and deleting still asks for confirmation
+
+#### Scenario: Error of a failed document
+- **WHEN** a document is failed
+- **THEN** its explanation is shown with its row
+
 ## MODIFIED Requirements
 
 ### Requirement: A teacher opens the page of one of their subjects

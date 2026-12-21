@@ -1,5 +1,7 @@
+import { Breadcrumbs } from '../components/Breadcrumbs'
+import { PageHeader } from '../components/PageHeader'
 import { useState, type FormEvent } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
 import { Alert } from '../components/Alert'
 import { Button } from '../components/Button'
 import { ErrorState } from '../components/ErrorState'
@@ -15,7 +17,6 @@ import { SubjectNotFound } from '../components/SubjectNotFound'
 import { strings } from '../lib/strings.es'
 import type { PracticeQuestionList } from '../types/api'
 import ForbiddenPage from './ForbiddenPage'
-import { STANDALONE_LINK } from '../lib/styles'
 
 const text = strings.practice
 const COUNTS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
@@ -89,19 +90,29 @@ function Bank({ userId, subjectId, documentId, bank, reload }: BankProps) {
 
   return (
     <div className="flex flex-col gap-5">
-      <Link className={STANDALONE_LINK} to={`/subjects/${subjectId}/documents`}>
-        {strings.materials.backToList}
-      </Link>
-      <header className="flex flex-col gap-1">
-        <h1 ref={heading} tabIndex={-1} className="text-2xl font-semibold">
-          {text.title}
-        </h1>
+      <PageHeader
+        title={text.title}
+        headingRef={heading}
+        crumbs={
+          <Breadcrumbs
+            subjectId={subjectId}
+            current={text.title}
+            via={[
+              {
+                to: `/subjects/${subjectId}/documents`,
+                label: strings.nav.materials,
+                name: strings.materials.backToList,
+              },
+            ]}
+          />
+        }
+      >
         {filename ? (
           <p className="break-words text-ink-muted">
             <bdi>{filename}</bdi>
           </p>
         ) : null}
-      </header>
+      </PageHeader>
       <p className="rounded-control border border-warning-line bg-warning-soft p-3 text-sm text-warning-ink">
         {studentPracticeEnabled() ? text.noticeStudents : text.notice}
       </p>
