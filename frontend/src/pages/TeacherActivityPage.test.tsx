@@ -206,7 +206,8 @@ describe('TeacherActivityPage - one request and no comparison', () => {
     await screen.findByRole('heading', { level: 1, name: text.title })
 
     expect(screen.queryByRole('textbox')).toBeNull()
-    expect(screen.queryByRole('combobox')).toBeNull()
+    // The only selector of the screen is the theme of the frame.
+    expect(within(screen.getByRole('main')).queryByRole('combobox')).toBeNull()
     expect(screen.queryByLabelText(/fecha|desde|hasta|período/i)).toBeNull()
     expect(screen.queryByRole('button', { name: /exportar|descargar|comparar/i })).toBeNull()
     expect(screen.queryByText(/%\s*(más|menos)|respecto|anterior|variación/i)).toBeNull()
@@ -226,7 +227,8 @@ describe('TeacherActivityPage - one request and no comparison', () => {
     renderApp({ route: ACTIVITY_PAGE, session: { user: teacherUser } })
     expect((await screen.findByText(text.cards.enrolled)).nextSibling).toHaveTextContent('12')
 
-    await user.click(screen.getByRole('link', { name: text.back }))
+    const crumbs = screen.getByRole('navigation', { name: strings.nav.breadcrumb })
+    await user.click(within(crumbs).getByRole('link', { name: strings.nav.thisSubject }))
     await screen.findByRole('heading', { level: 1 })
     await user.click(await screen.findByRole('link', { name: text.link }))
 
@@ -341,7 +343,7 @@ describe('TeacherActivityPage - states', () => {
 })
 
 describe('TeacherActivityPage - placement and wording', () => {
-  it('links from the header of the subject page, outside the enrolments, and sends no activity request', async () => {
+  it('links from above the enrolments of the subject page, and sends no activity request', async () => {
     flagOn()
     const user = userEvent.setup()
     const state = serveSubject()
@@ -354,7 +356,7 @@ describe('TeacherActivityPage - placement and wording', () => {
       .getByRole('heading', { name: strings.enrollments.heading })
       .closest('section')!
     expect(enrolments.contains(link)).toBe(false)
-    expect(link.closest('header')).not.toBeNull()
+    expect(link.compareDocumentPosition(enrolments)).toBe(Node.DOCUMENT_POSITION_FOLLOWING)
     expect(state.enrollmentCalls).toBeGreaterThan(0)
     await user.click(link)
     await screen.findByRole('heading', { level: 1, name: text.title })

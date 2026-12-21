@@ -12,6 +12,7 @@ import { Button } from './Button'
 import { ConfirmPanel } from './ConfirmPanel'
 import { ErrorState } from './ErrorState'
 import { LoadingState } from './LoadingState'
+import { STANDALONE_LINK, PANEL } from '../lib/styles'
 
 const text = strings.account.consent
 
@@ -83,7 +84,7 @@ export function ConsentSection({ user }: { user: User }) {
           <p>
             {/* The session copy may not know of a withdrawal made elsewhere or never confirmed:
                 following the link is the person's own action, so hold them as the server does. */}
-            <Link className="text-sm underline" to="/consent" onClick={markConsentStale}>
+            <Link className={STANDALONE_LINK} to="/consent" onClick={markConsentStale}>
               {text.acceptAgain}
             </Link>
           </p>
@@ -93,7 +94,7 @@ export function ConsentSection({ user }: { user: User }) {
   }
 
   return (
-    <section aria-labelledby="consent-heading" className="flex flex-col gap-3">
+    <section aria-labelledby="consent-heading" className={`${PANEL} flex flex-col gap-3`}>
       <h2 id="consent-heading" ref={headingRef} tabIndex={-1} className="text-lg font-semibold">
         {text.heading}
       </h2>

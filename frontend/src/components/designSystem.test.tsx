@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { MemoryRouter } from 'react-router-dom'
+import { Link, MemoryRouter } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
 import { strings } from '../lib/strings.es'
 import { AuthLayout } from './AuthLayout'
@@ -81,10 +81,14 @@ describe('Card', () => {
 })
 
 describe('PageHeader', () => {
-  it('has one level-one heading, the way back and the description', () => {
+  it('has one level-one heading, the way there, its actions and the description', () => {
     render(
       <MemoryRouter>
-        <PageHeader title="Título" back={{ to: '/subjects', label: 'Volver' }}>
+        <PageHeader
+          title="Título"
+          crumbs={<Link to="/subjects">Volver</Link>}
+          actions={<button type="button">Acción</button>}
+        >
           <p>descripción</p>
         </PageHeader>
       </MemoryRouter>,
@@ -92,6 +96,7 @@ describe('PageHeader', () => {
 
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
     expect(screen.getByRole('link', { name: 'Volver' })).toHaveAttribute('href', '/subjects')
+    expect(screen.getByRole('button', { name: 'Acción' })).toBeInTheDocument()
     expect(screen.getByText('descripción')).toBeInTheDocument()
   })
 })

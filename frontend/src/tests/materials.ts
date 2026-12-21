@@ -5,6 +5,7 @@ import type { Document, Enrollment } from '../types/api'
 
 export const SUBJECT = subject()
 export const SUBJECT_PAGE = `/subjects/${SUBJECT.id}`
+export const MATERIALS_PAGE = `${SUBJECT_PAGE}/documents`
 
 /** Every `error_code` of the closed list in docs/api-spec.yml. */
 export const ERROR_CODES = [

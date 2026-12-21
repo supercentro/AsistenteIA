@@ -4,6 +4,7 @@ import { usePracticeRecommendations } from '../hooks/usePracticeRecommendations'
 import { strings } from '../lib/strings.es'
 import type { RecommendationItem } from '../types/api'
 import { LoadingState } from './LoadingState'
+import { STANDALONE_LINK } from '../lib/styles'
 
 const text = strings.practiceRecommendations
 
@@ -39,12 +40,12 @@ export function PracticeRecommendationsPanel({
   return (
     <section
       aria-labelledby={heading}
-      className="flex flex-col gap-3 rounded-md border border-slate-200 bg-white p-4"
+      className="flex flex-col gap-3 rounded-card border border-line bg-surface p-4"
     >
       <h2 id={heading} className="text-lg font-semibold">
         {text.title}
       </h2>
-      <p className="text-sm text-slate-600">{text.notice}</p>
+      <p className="text-sm text-ink-muted">{text.notice}</p>
       <Body query={query} subjectId={subjectId} />
     </section>
   )
@@ -62,7 +63,7 @@ function Body({
     return (
       <div role="alert" className="flex flex-col items-start gap-2">
         <p>{text.error}</p>
-        <button type="button" className="text-sm underline" onClick={() => void query.refetch()}>
+        <button type="button" className={STANDALONE_LINK} onClick={() => void query.refetch()}>
           {text.retry}
         </button>
       </div>
@@ -80,10 +81,10 @@ function Body({
             className="flex flex-col gap-1"
           >
             <p className="break-words [overflow-wrap:anywhere]">{sentence(item)}</p>
-            <p className="text-sm text-slate-600">{text.rule[item.kind]}</p>
-            {item.few ? <p className="text-sm text-slate-600">{text.few}</p> : null}
+            <p className="text-sm text-ink-muted">{text.rule[item.kind]}</p>
+            {item.few ? <p className="text-sm text-ink-muted">{text.few}</p> : null}
             <Link
-              className="self-start break-words text-sm underline [overflow-wrap:anywhere]"
+              className={`self-start ${STANDALONE_LINK}`}
               to={`/subjects/${subjectId}/practice/${item.document_id}`}
             >
               {text.practise(item.filename)}

@@ -1,4 +1,6 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { Breadcrumbs } from '../components/Breadcrumbs'
+import { FocusHeading } from '../components/FocusHeading'
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { Button } from '../components/Button'
 import { EmptyState } from '../components/EmptyState'
@@ -6,13 +8,13 @@ import { PracticeSourceList } from '../components/PracticeSourceList'
 import { PracticeSummaryPanel } from '../components/PracticeSummaryPanel'
 import { PracticeUnread } from '../components/PracticeUnread'
 import { SavePracticePanel } from '../components/SavePracticePanel'
-import { useFocusOnMount } from '../hooks/useFocusOnMount'
 import { useSession } from '../hooks/useSession'
 import { usePracticeDocuments, usePracticeQuestions } from '../hooks/useStudentPractice'
 import { practiceHistoryEnabled } from '../lib/features'
 import { summarizePractice } from '../lib/practiceSummary'
 import { strings } from '../lib/strings.es'
 import type { StudentPracticeQuestion } from '../types/api'
+import { CARD_GRID, PANEL, STANDALONE_LINK } from '../lib/styles'
 
 const text = strings.studentPractice
 
@@ -33,17 +35,13 @@ export default function StudentPracticePage() {
   )
 }
 
-function Heading({ title }: { title: string }) {
-  const heading = useFocusOnMount<HTMLHeadingElement>()
+function Heading({ title, crumbs }: { title: string; crumbs: ReactNode }) {
   return (
-    <>
-      <h1 ref={heading} tabIndex={-1} className="break-words text-2xl font-bold">
-        {title}
-      </h1>
-      <p className="text-sm text-slate-600">
+    <FocusHeading title={title} crumbs={crumbs}>
+      <p className="max-w-[110ch] text-sm text-ink-muted">
         {practiceHistoryEnabled() ? text.noticeSaving : text.notice}
       </p>
-    </>
+    </FocusHeading>
   )
 }
 
@@ -65,27 +63,27 @@ function Documents({ userId, subjectId }: Ids) {
   }
   return (
     <div className="flex flex-col gap-4">
-      <Heading title={text.title} />
+      <Heading
+        title={text.title}
+        crumbs={<Breadcrumbs subjectId={subjectId} current={strings.nav.practice} />}
+      />
       {query.data.items.length === 0 ? (
         <EmptyState message={text.empty} />
       ) : (
-        <ul aria-label={text.listLabel} className="flex flex-col gap-3">
+        <ul aria-label={text.listLabel} className={CARD_GRID}>
           {query.data.items.map((item) => (
-            <li key={item.document_id} className="rounded-md border border-slate-200 bg-white p-4">
+            <li key={item.document_id} className={PANEL}>
               <Link
-                className="break-words underline [overflow-wrap:anywhere]"
+                className={STANDALONE_LINK}
                 to={`/subjects/${subjectId}/practice/${item.document_id}`}
               >
                 {text.document(item.filename)}
               </Link>
-              <p className="text-sm text-slate-600">{text.count(item.question_count)}</p>
+              <p className="text-sm text-ink-muted">{text.count(item.question_count)}</p>
             </li>
           ))}
         </ul>
       )}
-      <Link className="text-sm underline" to="/subjects">
-        {text.backToSubjects}
-      </Link>
     </div>
   )
 }
@@ -103,16 +101,28 @@ function Run({ userId, subjectId, documentId }: Ids & { documentId: string }) {
   }
   return (
     <div className="flex flex-col gap-4">
-      <Heading title={text.runTitle(query.data.filename)} />
+      <Heading
+        title={text.runTitle(query.data.filename)}
+        crumbs={
+          <Breadcrumbs
+            subjectId={subjectId}
+            current={query.data.filename}
+            via={[
+              {
+                to: `/subjects/${subjectId}/practice`,
+                label: text.documentsCrumb,
+                name: text.back,
+              },
+            ]}
+          />
+        }
+      />
       <Practice
         questions={query.data.items}
         userId={userId}
         subjectId={subjectId}
         documentId={documentId}
       />
-      <Link className="text-sm underline" to={`/subjects/${subjectId}/practice`}>
-        {text.back}
-      </Link>
     </div>
   )
 }
@@ -173,7 +183,7 @@ function Practice({
 
   return (
     <>
-      <section className="flex flex-col gap-3 rounded-md border border-slate-200 bg-white p-4">
+      <section className={`${PANEL} flex flex-col gap-3`}>
         <h2 ref={heading} tabIndex={-1} className="font-semibold">
           {text.heading(position + 1, questions.length)}
         </h2>
@@ -181,11 +191,11 @@ function Practice({
           <fieldset disabled={checked || saved || saving} className="flex min-w-0 flex-col gap-2">
             <legend className="mb-2 break-words [overflow-wrap:anywhere]">{question.text}</legend>
             {question.options.map((option, index) => (
-              <label key={`${question.id}-${index}`} className="flex items-start gap-2">
+              <label key={`${question.id}-${index}`} className="flex min-h-11 items-center gap-2">
                 <input
                   type="radio"
                   name={question.id}
-                  className="mt-1"
+                  className="shrink-0"
                   checked={chosen === index}
                   onChange={() => setChosen(index)}
                 />

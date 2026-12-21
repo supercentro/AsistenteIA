@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { strings } from '../lib/strings.es'
 import { expectNoSeriousA11yViolations } from '../tests/a11y'
 import { studentUser, teacherUser } from '../tests/api'
-import { SUBJECT_PAGE, pdf, serveSubject } from '../tests/materials'
+import { MATERIALS_PAGE, pdf, serveSubject } from '../tests/materials'
 import { PRACTICE_PAGE, question, serveBank } from '../tests/practice'
 import { renderApp } from '../tests/utils'
 
@@ -53,7 +53,7 @@ describe('PracticeQuestionsPage', () => {
     expect(await screen.findByText(text.notice)).toBeVisible()
     expect(screen.getByText(text.empty)).toBeVisible()
     await user.selectOptions(screen.getByLabelText(text.count), '3')
-    await user.selectOptions(screen.getByLabelText(text.topic), 'topic-1')
+    await user.selectOptions(within(screen.getByRole('main')).getByLabelText(text.topic), 'topic-1')
     await user.click(screen.getByRole('button', { name: text.generate }))
 
     expect(await screen.findByText(text.generated(1, 2, 0))).toBeVisible()
@@ -268,7 +268,7 @@ describe('link from the material to its questions', () => {
   it('is offered for a ready document only', async () => {
     serveSubject(documents)
     vi.stubEnv('VITE_PRACTICE_QUESTIONS_ENABLED', 'true')
-    renderApp({ route: SUBJECT_PAGE, session: { user: teacherUser } })
+    renderApp({ route: MATERIALS_PAGE, session: { user: teacherUser } })
 
     expect(await screen.findByRole('link', { name: text.documentLink('listo.pdf') })).toBeVisible()
     expect(link('pendiente.pdf')).not.toBeInTheDocument()
@@ -277,7 +277,7 @@ describe('link from the material to its questions', () => {
   it('is absent while the switch is off', async () => {
     serveSubject(documents)
     vi.stubEnv('VITE_PRACTICE_QUESTIONS_ENABLED', 'TRUE')
-    renderApp({ route: SUBJECT_PAGE, session: { user: teacherUser } })
+    renderApp({ route: MATERIALS_PAGE, session: { user: teacherUser } })
 
     expect(await screen.findByText('listo.pdf')).toBeVisible()
     expect(link('listo.pdf')).not.toBeInTheDocument()

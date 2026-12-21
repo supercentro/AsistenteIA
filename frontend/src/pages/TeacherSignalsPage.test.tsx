@@ -5,7 +5,7 @@ import { strings } from '../lib/strings.es'
 import { expectNoSeriousA11yViolations } from '../tests/a11y'
 import { ACTIVITY_PAGE, serveActivity } from '../tests/activity'
 import { studentUser, teacherUser } from '../tests/api'
-import { SUBJECT_PAGE, serveSubject } from '../tests/materials'
+import { SUBJECT, SUBJECT_PAGE, serveSubject } from '../tests/materials'
 import { SIGNALS_PAGE, failSignals, serveSignals, signal, signals } from '../tests/signals'
 import { RANKING_PAGE, serveRanking } from '../tests/topics'
 import { renderApp } from '../tests/utils'
@@ -238,7 +238,11 @@ describe('Learning signals - switches, roles and entry point', () => {
     const heading = await screen.findByRole('heading', { level: 1, name: text.title })
     await waitFor(() => expect(heading).toHaveFocus())
     expect(state.calls).toBe(1)
-    expect(screen.getByRole('link', { name: text.back })).toHaveAttribute('href', SUBJECT_PAGE)
+    const crumbs = screen.getByRole('navigation', { name: strings.nav.breadcrumb })
+    expect(within(crumbs).getByRole('link', { name: SUBJECT.name })).toHaveAttribute(
+      'href',
+      SUBJECT_PAGE,
+    )
   })
 
   it.each([

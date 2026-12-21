@@ -1,3 +1,4 @@
+import { PANEL } from '../lib/styles'
 import { useRef, useState } from 'react'
 import { useDeleteAllPreferences } from '../hooks/useDeleteAllPreferences'
 import { ApiError, messageFor } from '../lib/apiError'
@@ -37,11 +38,11 @@ export function PreferencesSection({ userId }: { userId: string }) {
   const showError = error !== null && !(error instanceof ApiError && error.status === 401)
 
   return (
-    <section aria-labelledby="preferences-heading" className="flex flex-col gap-3">
+    <section aria-labelledby="preferences-heading" className={`${PANEL} flex flex-col gap-3`}>
       <h2 id="preferences-heading" className="text-lg font-semibold">
         {text.heading}
       </h2>
-      <p className="text-sm text-slate-700">{text.intro}</p>
+      <p className="text-sm text-ink">{text.intro}</p>
       {showError ? (
         <Alert variant="error">
           {outcomeUnknown(error)

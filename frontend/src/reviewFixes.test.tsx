@@ -64,12 +64,19 @@ describe('keyboard use', () => {
     await user.keyboard('{Enter}')
 
     await screen.findByRole('heading', { level: 1, name: strings.subjects.titleStudent })
-    await user.tab()
-    expect(screen.getByRole('link', { name: strings.nav.subjects })).toHaveFocus()
-    await user.tab()
-    expect(screen.getByRole('link', { name: strings.nav.account })).toHaveFocus()
-    await user.tab()
-    expect(screen.getByRole('button', { name: strings.nav.signOut })).toHaveFocus()
+    // Both frame controls exist here because jsdom applies no CSS: a browser shows one of them.
+    const frame = [
+      () => screen.getByRole('button', { name: strings.nav.menu }),
+      () => screen.getByRole('button', { name: strings.nav.collapse }),
+      () => screen.getByRole('link', { name: strings.nav.subjects }),
+      () => screen.getByRole('link', { name: strings.nav.account }),
+      () => screen.getByRole('combobox', { name: strings.theme.label }),
+      () => screen.getByRole('button', { name: strings.nav.signOut }),
+    ]
+    for (const control of frame) {
+      await user.tab()
+      expect(control()).toHaveFocus()
+    }
     await user.keyboard('{Enter}')
 
     expect(

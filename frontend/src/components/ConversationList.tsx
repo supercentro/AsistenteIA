@@ -9,6 +9,7 @@ import { Alert } from './Alert'
 import { Button } from './Button'
 import { ConfirmPanel } from './ConfirmPanel'
 import { EmptyState } from './EmptyState'
+import { Icon } from './icons'
 import { ErrorState } from './ErrorState'
 import { LoadingState } from './LoadingState'
 
@@ -86,22 +87,23 @@ export function ConversationList({
     content = <EmptyState message={text.empty} />
   } else {
     content = (
-      <ul aria-label={text.listLabel} className="flex flex-col gap-2">
+      <ul aria-label={text.listLabel} className="flex flex-col gap-1">
         {conversations.data.map((item) => {
           const preview = item.last_message_preview || text.untitled(item.created_at)
           return (
             <li
               key={item.id}
-              className="flex flex-col gap-2 rounded-card border border-line bg-surface p-3"
+              className="flex min-w-0 flex-wrap items-center gap-x-1 gap-y-2 [&>[role=group]]:min-w-0 [&>[role=group]]:basis-full"
             >
               <button
                 type="button"
                 aria-current={item.id === selectedId ? 'true' : undefined}
                 disabled={locked}
                 onClick={() => choose(item.id)}
-                className="min-h-11 break-words rounded-control px-2 text-left text-sm underline-offset-4 hover:underline focus:outline-hidden focus-visible:ring-2 focus-visible:ring-accent aria-[current=true]:bg-accent-soft aria-[current=true]:font-semibold"
+                className="flex min-h-11 min-w-0 flex-1 items-center gap-2 rounded-control px-2 text-left text-sm break-words underline-offset-4 hover:underline focus:outline-hidden focus-visible:ring-2 focus-visible:ring-accent aria-[current=true]:bg-accent-soft aria-[current=true]:font-semibold"
               >
-                {preview}
+                <Icon name="chat" />
+                <span className="line-clamp-2 min-w-0 [overflow-wrap:anywhere]">{preview}</span>
               </button>
               {removal.isError && removal.variables === item.id ? (
                 <Alert variant="error">
@@ -113,6 +115,7 @@ export function ConversationList({
               <ConfirmPanel
                 id={item.id}
                 triggerLabel={text.remove.action(preview)}
+                triggerIcon="remove"
                 question={text.remove.question(preview)}
                 body={text.remove.body}
                 confirmLabel={text.remove.confirm}
@@ -130,7 +133,10 @@ export function ConversationList({
   }
 
   return (
-    <section aria-labelledby="conversations-heading" className="flex min-w-0 flex-col gap-3">
+    <section
+      aria-labelledby="conversations-heading"
+      className="flex min-w-0 flex-col gap-3 md:self-start md:rounded-card md:border md:border-line md:bg-surface md:p-3"
+    >
       {collapsible ? (
         <Button
           ref={toggleRef}
@@ -147,17 +153,24 @@ export function ConversationList({
         id={panelId}
         className={`${collapsible && !expanded ? 'hidden focus-within:flex' : 'flex'} flex-col gap-3 md:flex`}
       >
-        <h2
-          id="conversations-heading"
-          ref={headingRef}
-          tabIndex={-1}
-          className="text-lg font-semibold focus:outline-hidden focus-visible:ring-2 focus-visible:ring-accent"
-        >
-          {text.heading}
-        </h2>
-        <div>
-          <Button variant="secondary" disabled={locked} onClick={() => choose(null)}>
-            {text.new}
+        <div className="flex items-center justify-between gap-2">
+          <h2
+            id="conversations-heading"
+            ref={headingRef}
+            tabIndex={-1}
+            className="text-base font-semibold focus:outline-hidden focus-visible:ring-2 focus-visible:ring-accent"
+          >
+            {text.heading}
+          </h2>
+          <Button
+            variant="secondary"
+            className="min-w-11 px-2!"
+            title={text.new}
+            disabled={locked}
+            onClick={() => choose(null)}
+          >
+            <Icon name="plus" />
+            <span className="sr-only">{text.new}</span>
           </Button>
         </div>
         {goneNotice ? <Alert variant="info">{text.gone}</Alert> : null}

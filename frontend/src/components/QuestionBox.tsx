@@ -8,6 +8,7 @@ import { strings } from '../lib/strings.es'
 import type { ChatResponse } from '../types/api'
 import { Alert } from './Alert'
 import { Button } from './Button'
+import { Icon } from './icons'
 import { TextAreaField } from './TextAreaField'
 
 interface QuestionBoxProps {
@@ -112,19 +113,26 @@ export function QuestionBox({
           {text.answering}
         </p>
       ) : null}
-      <TextAreaField
-        label={text.box.label}
-        error={errors.message?.message}
-        readOnly={ask.isPending}
-        aria-busy={ask.isPending}
-        {...register('message')}
-      />
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="text-xs text-ink-muted">{text.box.counter(length)}</span>
-        <Button type="submit" pending={ask.isPending}>
-          {ask.isPending ? text.box.sending : text.box.send}
+      <div className="flex items-end gap-2 rounded-card border border-control-line bg-surface p-2 focus-within:ring-2 focus-within:ring-accent">
+        <div className="min-w-0 flex-1">
+          <TextAreaField
+            label={text.box.label}
+            labelHidden
+            placeholder={text.box.placeholder}
+            rows={2}
+            error={errors.message?.message}
+            readOnly={ask.isPending}
+            aria-busy={ask.isPending}
+            className="resize-y border-0!"
+            {...register('message')}
+          />
+        </div>
+        <Button type="submit" pending={ask.isPending} className="h-11 min-w-11 px-3!">
+          <Icon name="send" />
+          <span className="sr-only">{ask.isPending ? text.box.sending : text.box.send}</span>
         </Button>
       </div>
+      <span className="text-right text-xs text-ink-muted">{text.box.counter(length)}</span>
     </form>
   )
 }

@@ -31,7 +31,7 @@ export function LeftOutDocuments({ data }: { data: TopicRankingResponse }) {
             {data.documents_without_topics.map((item) => (
               <li key={item.document_id} className="flex flex-col">
                 <bdi className="font-medium">{item.filename}</bdi>
-                <span className="text-slate-600">{material.reasons[item.reason]}</span>
+                <span className="text-ink-muted">{material.reasons[item.reason]}</span>
               </li>
             ))}
           </ul>

@@ -1,11 +1,20 @@
+import type { ReactNode } from 'react'
 import { useFocusOnMount } from '../hooks/useFocusOnMount'
+import { PageHeader } from './PageHeader'
 
-/** The page heading, focused once when it appears: mount it only when the page has its data. */
-export function FocusHeading({ title }: { title: string }) {
+interface FocusHeadingProps {
+  title: string
+  crumbs?: ReactNode
+  /** Short text under the title. */
+  children?: ReactNode
+}
+
+/** The page header, focused once when it appears: mount it only when the page has its data. */
+export function FocusHeading({ title, crumbs, children }: FocusHeadingProps) {
   const heading = useFocusOnMount<HTMLHeadingElement>()
   return (
-    <h1 ref={heading} tabIndex={-1} className="break-words text-2xl font-bold">
-      {title}
-    </h1>
+    <PageHeader title={title} headingRef={heading} crumbs={crumbs}>
+      {children}
+    </PageHeader>
   )
 }

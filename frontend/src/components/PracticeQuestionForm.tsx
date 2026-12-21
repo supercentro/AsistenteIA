@@ -45,7 +45,7 @@ export function PracticeQuestionForm({ question, saving, busy, onSave, onCancel 
 
   return (
     <form ref={form} onSubmit={submit} className="flex flex-col gap-3" noValidate>
-      <p className="text-sm text-slate-600">{text.editNotice}</p>
+      <p className="text-sm text-ink-muted">{text.editNotice}</p>
       <TextAreaField
         name="text"
         label={text.fieldText}

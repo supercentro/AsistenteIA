@@ -4,7 +4,7 @@ import { HttpResponse, delay, http } from 'msw'
 import { describe, expect, it } from 'vitest'
 import { strings } from '../lib/strings.es'
 import { API, documentItem, errorBody, errorResponse, teacherUser } from '../tests/api'
-import { SUBJECT, SUBJECT_PAGE, readMultipart, serveSubject } from '../tests/materials'
+import { SUBJECT, MATERIALS_PAGE, readMultipart, serveSubject } from '../tests/materials'
 import { server } from '../tests/server'
 import { renderApp } from '../tests/utils'
 
@@ -17,7 +17,7 @@ function uploadUrl() {
 async function openPage() {
   // The type filter of the file input is a hint, so the tests may also choose unsupported files.
   const user = userEvent.setup({ applyAccept: false })
-  renderApp({ route: SUBJECT_PAGE, session: { user: teacherUser } })
+  renderApp({ route: MATERIALS_PAGE, session: { user: teacherUser } })
   const input = (await screen.findByLabelText(text.upload.fileLabel)) as HTMLInputElement
   const submit = screen.getByRole('button', { name: text.upload.submit })
   return { user, input, submit }

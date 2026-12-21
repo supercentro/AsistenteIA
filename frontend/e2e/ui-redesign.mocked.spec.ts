@@ -1,3 +1,4 @@
+import { join } from 'node:path'
 import { expect, test, type Page } from '@playwright/test'
 import {
   errorBody,
@@ -8,9 +9,13 @@ import {
   teacher,
   unconsentedStudent,
 } from './support/mockApi.ts'
+import { admin, goInApp, signIn as signInAs, SCREENS } from './support/screens.ts'
+import { usage } from '../src/tests/usage.ts'
+import { openMenu } from './support/shell.ts'
 
-// Layout rules of the redesigned screens that jsdom cannot prove (change ui-minimalist-redesign).
-const WIDTHS = [320, 360, 768, 1280]
+// Layout rules of the screens that jsdom cannot prove (changes ui-minimalist-redesign and
+// redesign-interface-themes-and-navigation).
+const WIDTHS = [320, 360, 768, 1280, 1920, 2560]
 const LONG = 'Biologia' + 'muylarga'.repeat(12)
 const SUBJECT = subject({ name: LONG, description: LONG })
 const BASE = `/subjects/${SUBJECT.id}`
@@ -69,6 +74,8 @@ async function expectLayout(page: Page) {
       const name = (element: Element) =>
         `${element.tagName.toLowerCase()} "${(element.textContent ?? '').trim().slice(0, 40)}"`
       for (const element of Array.from(document.querySelectorAll('body *'))) {
+        // A table wider than its column is reached by scrolling its own region.
+        if (element.closest('.overflow-x-auto')) continue
         const box = element.getBoundingClientRect()
         if (box.width > 0 && (box.right > limit + 1 || box.left < -1)) {
           found.push(`outside: ${name(element)}`)
@@ -76,7 +83,7 @@ async function expectLayout(page: Page) {
       }
       // Links inside running text are excepted by the requirement.
       const targets = document.querySelectorAll(
-        'button, summary, textarea, input:not([type=radio]):not([type=checkbox]), nav a, a:not(p a), a.min-h-11, label:has(input[type=checkbox]), label:has(input[type=radio])',
+        'button, summary, textarea, select, input:not([type=radio]):not([type=checkbox]), nav a, a:not(p a), a.min-h-11, label:has(input[type=checkbox]), label:has(input[type=radio])',
       )
       for (const element of Array.from(targets)) {
         const box = element.getBoundingClientRect()
@@ -87,6 +94,13 @@ async function expectLayout(page: Page) {
       return found
     })
     expect(problems, `at ${width} px`).toEqual([])
+    // Signed-in screens use the width of large monitors: no fixed limit leaves it empty.
+    if (width >= 1920 && (await page.getByRole('navigation').count()) > 0) {
+      const used = await page.evaluate(
+        () => document.querySelector('main > *')?.getBoundingClientRect().width ?? 0,
+      )
+      expect(used, `content width at ${width} px`).toBeGreaterThan(width - 360)
+    }
   }
   await page.setViewportSize({ width: 1280, height: 800 })
 }
@@ -132,7 +146,8 @@ test('the subject list fits every reference width and has no primary action', as
 test('the chat fits every reference width with everything opened', async ({ page }) => {
   await openChat(page)
   await page.getByRole('button', { name: PREVIEW, exact: true }).click()
-  await page.getByText('Ver fragmento').click()
+  // A cited fragment is already open in the source panel.
+  await expect(page.getByText(LONG, { exact: true }).last()).toBeVisible()
   await page.getByText('Cómo prefiere que le expliquen').click()
   await expect(page.getByRole('button', { name: 'Guardar preferencias' })).toBeVisible()
   await expect(page.locator('button.bg-accent:visible')).toHaveCount(1)
@@ -250,4 +265,133 @@ test('a deletion that ends with the list collapsed leaves the focus on its headi
   answer()
 
   await expect(page.getByRole('heading', { name: 'Conversaciones' })).toBeFocused()
+})
+
+const AXE = join(process.cwd(), 'node_modules', 'axe-core', 'axe.min.js')
+
+/** Serious and critical violations, colour contrast included (a real browser renders it). */
+async function expectNoViolations(page: Page) {
+  await page.addScriptTag({ path: AXE })
+  const found = await page.evaluate(async () => {
+    const axe = (window as unknown as { axe: typeof import('axe-core') }).axe
+    const result = await axe.run(document)
+    return result.violations
+      .filter((item) => item.impact === 'serious' || item.impact === 'critical')
+      .map((item) => `${item.id}: ${item.nodes.map((node) => node.target.join(' ')).join(', ')}`)
+  })
+  expect(found).toEqual([])
+}
+
+const CANVAS = { light: 'rgb(244, 247, 247)', dark: 'rgb(15, 23, 24)' } as const
+const background = (page: Page) =>
+  page.evaluate(() => getComputedStyle(document.body).backgroundColor)
+
+for (const scheme of ['light', 'dark'] as const) {
+  for (const screen of SCREENS) {
+    test(`${screen.name} fits every width and passes the scan in ${scheme}`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: scheme })
+      await screen.open(page)
+      expect(await background(page)).toBe(CANVAS[scheme])
+      await expectNoViolations(page)
+      await expectLayout(page)
+    })
+  }
+
+  test(`the three theme options work on a ${scheme} system`, async ({ page }) => {
+    const other = scheme === 'light' ? 'dark' : 'light'
+    await page.emulateMedia({ colorScheme: scheme })
+    await mockApi(page, {})
+    await page.goto('/login')
+    const theme = page.getByRole('combobox', { name: 'Tema' })
+    await expect(theme).toHaveValue('system')
+    expect(await background(page)).toBe(CANVAS[scheme])
+
+    await theme.selectOption(other)
+    expect(await background(page)).toBe(CANVAS[other])
+    await page.reload()
+    await expect(theme).toHaveValue(other)
+    expect(await background(page)).toBe(CANVAS[other])
+
+    await theme.selectOption(scheme)
+    expect(await background(page)).toBe(CANVAS[scheme])
+
+    await theme.selectOption('system')
+    await page.emulateMedia({ colorScheme: other })
+    expect(await background(page)).toBe(CANVAS[other])
+  })
+}
+
+test('the narrow menu works with the keyboard and shows a long subject name', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 })
+  await openChat(page)
+  const menu = page.getByRole('button', { name: 'Menú' })
+  const subjects = page.getByRole('link', { name: 'Asignaturas', exact: true })
+  await expect(subjects).toBeHidden()
+
+  await menu.focus()
+  await page.keyboard.press('Enter')
+  await expect(menu).toHaveAttribute('aria-expanded', 'true')
+  await expect(page.getByRole('navigation', { name: LONG })).toBeVisible()
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  )
+  expect(overflow).toBeLessThanOrEqual(0)
+  await page.keyboard.press('Escape')
+  await expect(subjects).toBeHidden()
+  await expect(menu).toBeFocused()
+
+  await openMenu(page)
+  await subjects.focus()
+  await page.keyboard.press('Enter')
+  await expect(page.getByRole('heading', { level: 1, name: 'Mis asignaturas' })).toBeVisible()
+  await expect(subjects).toBeHidden()
+})
+
+test('the collapsed side bar keeps the name of every destination', async ({ page }) => {
+  await openChat(page)
+  const names = () =>
+    page
+      .getByRole('navigation')
+      .getByRole('link')
+      .evaluateAll((links) => links.map((link) => link.textContent))
+  const before = await names()
+
+  const collapse = page.getByRole('button', { name: 'Contraer navegación' })
+  await collapse.focus()
+  await page.keyboard.press('Enter')
+
+  await expect(page.getByRole('button', { name: 'Expandir navegación' })).toBeFocused()
+  expect(await names()).toEqual(before)
+  await expectLayout(page)
+})
+
+test('ninety days of columns scroll inside their panel, without squeezing or page scroll', async ({
+  page,
+}) => {
+  const data = usage()
+  const days = Array.from({ length: 90 }, (_, at) => ({
+    ...data.days[1]!,
+    day: new Date(Date.UTC(2026, 8, 12 + at)).toISOString().slice(0, 10),
+  }))
+  await mockApi(page, {
+    ...signInHandlers(admin),
+    'GET /admin/llm-usage': () => ({ status: 200, body: { ...data, days } }),
+  })
+  await signInAs(page, admin)
+  await goInApp(page, '/admin/usage')
+  const plot = page.getByRole('group', { name: 'Llamadas y fallos por día' })
+  await expect(plot).toBeVisible()
+  await expectLayout(page)
+
+  // It starts at the latest day, the labels do not overlap and the keyboard reaches it.
+  const state = await plot.evaluate((element) => ({
+    atEnd: element.scrollLeft + element.clientWidth >= element.scrollWidth - 1,
+    overlaps: Array.from(element.querySelectorAll('[data-plot] > div')).filter(
+      (column) => column.lastElementChild!.scrollWidth > column.clientWidth + 1,
+    ).length,
+  }))
+  expect(state).toEqual({ atEnd: true, overlaps: 0 })
+  await plot.focus()
+  await expect(plot).toBeFocused()
+  await expectNoViolations(page)
 })

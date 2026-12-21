@@ -1,3 +1,4 @@
+import { Breadcrumbs } from '../components/Breadcrumbs'
 import { Link, useParams } from 'react-router-dom'
 import { EvolutionChart } from '../components/EvolutionChart'
 import { EvolutionTable } from '../components/EvolutionTable'
@@ -6,9 +7,10 @@ import { PracticeUnread } from '../components/PracticeUnread'
 import { useEvolution } from '../hooks/useLearningProgress'
 import { useSession } from '../hooks/useSession'
 import { strings } from '../lib/strings.es'
+import { PANEL, STANDALONE_LINK } from '../lib/styles'
 
 const text = strings.learningProgress
-const CARD = 'rounded-md border border-slate-200 bg-white p-4'
+const CARD = PANEL
 
 /** Evolution and coverage of the student's own saved practice of one document. */
 export default function PracticeEvolutionPage() {
@@ -30,8 +32,23 @@ export default function PracticeEvolutionPage() {
 
   return (
     <div className="flex flex-col gap-4">
-      <FocusHeading title={text.evolution.title(filename)} />
-      <p className="text-sm text-slate-600">{text.notice}</p>
+      <FocusHeading
+        title={text.evolution.title(filename)}
+        crumbs={
+          <Breadcrumbs
+            subjectId={subjectId}
+            current={filename}
+            via={[
+              {
+                to: `/subjects/${subjectId}/practice-history`,
+                label: strings.practiceHistory.crumb,
+              },
+            ]}
+          />
+        }
+      >
+        <p className="max-w-[110ch] text-sm text-ink-muted">{text.notice}</p>
+      </FocusHeading>
       <section className={`flex flex-col gap-2 ${CARD}`}>
         <p>
           {coverage.published === 0
@@ -39,7 +56,7 @@ export default function PracticeEvolutionPage() {
             : text.evolution.coverage(coverage.answered, coverage.published)}
         </p>
         {coverage.published === 0 ? null : (
-          <p className="text-sm text-slate-600">{text.evolution.coverageNote}</p>
+          <p className="text-sm text-ink-muted">{text.evolution.coverageNote}</p>
         )}
       </section>
       {points.length === 0 ? (
@@ -50,11 +67,14 @@ export default function PracticeEvolutionPage() {
           <p className="font-medium">
             {change === null ? text.evolution.tooFew : text.evolution.change(change)}
           </p>
-          <p className="text-sm text-slate-600">{text.evolution.stored}</p>
+          <p className="text-sm text-ink-muted">{text.evolution.stored}</p>
           <EvolutionTable points={points} />
         </section>
       )}
-      <Link className="self-start text-sm underline" to={`/subjects/${subjectId}/practice-history`}>
+      <Link
+        className={`self-start ${STANDALONE_LINK}`}
+        to={`/subjects/${subjectId}/practice-history`}
+      >
         {text.evolution.history}
       </Link>
     </div>

@@ -107,13 +107,13 @@ export function TopicEditor({
 
   return (
     <form noValidate onSubmit={submit} className="flex flex-col gap-4">
-      <p className="text-sm text-slate-600">{text.pagesHelp(lastPage)}</p>
-      {rows.length === 0 ? <p className="text-slate-600">{text.empty}</p> : null}
+      <p className="text-sm text-ink-muted">{text.pagesHelp(lastPage)}</p>
+      {rows.length === 0 ? <p className="text-ink-muted">{text.empty}</p> : null}
       <ul className="flex flex-col gap-3">
         {rows.map((row, index) => (
           <li
             key={row.key}
-            className="flex flex-col gap-2 rounded-md border border-slate-200 bg-white p-3 sm:flex-row sm:items-end"
+            className="flex flex-col gap-2 rounded-control border border-line bg-surface p-3 sm:flex-row sm:items-end"
           >
             <div className="min-w-0 flex-1">
               <FormField
@@ -168,12 +168,12 @@ export function TopicEditor({
           role="group"
           aria-labelledby="topics-warning"
           tabIndex={-1}
-          className="flex flex-col gap-2 rounded-md border border-amber-400 bg-amber-50 p-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
+          className="flex flex-col gap-2 rounded-control border border-warning-line bg-warning-soft p-3 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-accent"
         >
-          <p id="topics-warning" className="font-medium text-amber-900">
+          <p id="topics-warning" className="font-medium text-warning-ink">
             {text.warning.question}
           </p>
-          <p className="text-sm text-amber-900">{text.warning.body(formatDay(nextMonday()))}</p>
+          <p className="text-sm text-warning-ink">{text.warning.body(formatDay(nextMonday()))}</p>
           <div className="flex flex-wrap gap-2">
             <Button
               pending={saving}

@@ -1,5 +1,7 @@
+import { Breadcrumbs } from '../components/Breadcrumbs'
+import { PageHeader } from '../components/PageHeader'
 import { useState, type FormEvent } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
 import { Alert } from '../components/Alert'
 import { Button } from '../components/Button'
 import { ErrorState } from '../components/ErrorState'
@@ -11,6 +13,7 @@ import { usePracticeActions, usePracticeBank } from '../hooks/usePractice'
 import { useSession } from '../hooks/useSession'
 import { ApiError, messageFor } from '../lib/apiError'
 import { studentPracticeEnabled } from '../lib/features'
+import { SubjectNotFound } from '../components/SubjectNotFound'
 import { strings } from '../lib/strings.es'
 import type { PracticeQuestionList } from '../types/api'
 import ForbiddenPage from './ForbiddenPage'
@@ -45,17 +48,7 @@ function Content({ subjectId, documentId }: Ids) {
   const error = query.error instanceof ApiError ? query.error : null
 
   if (error?.status === 403) return <ForbiddenPage />
-  if (error?.status === 404) {
-    return (
-      <section className="flex flex-col items-start gap-3">
-        <h1 className="text-2xl font-bold">{strings.materials.notFound.title}</h1>
-        <p className="text-slate-600">{strings.materials.notFound.body}</p>
-        <Link className="text-sm text-slate-900 underline" to="/subjects">
-          {strings.materials.back}
-        </Link>
-      </section>
-    )
-  }
+  if (error?.status === 404) return <SubjectNotFound />
   if (query.isPending || error?.status === 401) return <LoadingState label={text.loading} />
   if (query.data === undefined) {
     return (
@@ -97,27 +90,37 @@ function Bank({ userId, subjectId, documentId, bank, reload }: BankProps) {
 
   return (
     <div className="flex flex-col gap-5">
-      <Link className="text-sm text-slate-900 underline" to={`/subjects/${subjectId}`}>
-        {text.back}
-      </Link>
-      <header className="flex flex-col gap-1">
-        <h1 ref={heading} tabIndex={-1} className="text-2xl font-bold">
-          {text.title}
-        </h1>
+      <PageHeader
+        title={text.title}
+        headingRef={heading}
+        crumbs={
+          <Breadcrumbs
+            subjectId={subjectId}
+            current={text.title}
+            via={[
+              {
+                to: `/subjects/${subjectId}/documents`,
+                label: strings.nav.materials,
+                name: strings.materials.backToList,
+              },
+            ]}
+          />
+        }
+      >
         {filename ? (
-          <p className="break-words text-slate-600">
+          <p className="break-words text-ink-muted">
             <bdi>{filename}</bdi>
           </p>
         ) : null}
-      </header>
-      <p className="rounded-md border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
+      </PageHeader>
+      <p className="rounded-control border border-warning-line bg-warning-soft p-3 text-sm text-warning-ink">
         {studentPracticeEnabled() ? text.noticeStudents : text.notice}
       </p>
       <form onSubmit={submit} className="flex flex-wrap items-end gap-3">
         <label className="flex flex-col gap-1 text-sm font-medium">
           {text.count}
           <select
-            className="min-h-11 rounded-md border border-slate-300 bg-white px-3"
+            className="min-h-11 rounded-control border border-control-line bg-surface px-3"
             value={count}
             onChange={(event) => setCount(Number(event.target.value))}
           >
@@ -132,7 +135,7 @@ function Bank({ userId, subjectId, documentId, bank, reload }: BankProps) {
           <label className="flex min-w-0 flex-col gap-1 text-sm font-medium">
             {text.topic}
             <select
-              className="min-h-11 max-w-full rounded-md border border-slate-300 bg-white px-3"
+              className="min-h-11 max-w-full rounded-control border border-control-line bg-surface px-3"
               value={topic}
               onChange={(event) => setTopic(event.target.value)}
             >
@@ -149,7 +152,7 @@ function Bank({ userId, subjectId, documentId, bank, reload }: BankProps) {
           {generate.isPending ? text.generating : text.generate}
         </Button>
       </form>
-      <p role="status" className="text-sm font-medium text-slate-900">
+      <p role="status" className="text-sm font-medium text-ink">
         {generate.data
           ? text.generated(
               generate.data.items.length,
@@ -174,7 +177,7 @@ function Bank({ userId, subjectId, documentId, bank, reload }: BankProps) {
         </div>
       ) : null}
       {bank.items.length === 0 ? (
-        <p className="rounded-md border border-slate-300 bg-white p-4">{text.empty}</p>
+        <p className="rounded-card border border-line bg-surface p-4">{text.empty}</p>
       ) : (
         <ul aria-label={text.listLabel} className="flex flex-col gap-4">
           {bank.items.map((question, index) => (

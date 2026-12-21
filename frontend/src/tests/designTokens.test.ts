@@ -1,14 +1,22 @@
-import { readFileSync } from 'node:fs'
+import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 const SRC = join(process.cwd(), 'src')
 const read = (file: string) => readFileSync(join(SRC, file), 'utf8')
 
-function token(name: string): string {
-  const match = new RegExp(`--color-${name}:\\s*(#[0-9a-f]{6});`, 'i').exec(read('index.css'))
-  if (!match?.[1]) throw new Error(`missing token --color-${name}`)
-  return match[1]
+const THEMES = ['light', 'dark'] as const
+type Theme = (typeof THEMES)[number]
+
+/** Each colour token is declared once, with the value of both themes. */
+function token(name: string, theme: Theme): string {
+  const match = new RegExp(
+    `--color-${name}:\\s*light-dark\\(\\s*(#[0-9a-f]{6}),\\s*(#[0-9a-f]{6})\\s*\\);`,
+    'i',
+  ).exec(read('index.css'))
+  const value = match?.[theme === 'light' ? 1 : 2]
+  if (!value) throw new Error(`missing token --color-${name}`)
+  return value
 }
 
 function luminance(hex: string): number {
@@ -37,58 +45,60 @@ const PAIRS: ReadonlyArray<readonly [string, string, number]> = [
   ['accent', 'accent-soft', 4.5],
   ['on-accent', 'accent', 4.5],
   ['on-accent', 'accent-hover', 4.5],
-  ['on-accent', 'danger', 4.5],
-  ['on-accent', 'danger-hover', 4.5],
+  ['on-danger', 'danger', 4.5],
+  ['on-danger', 'danger-hover', 4.5],
   ['danger', 'surface', 4.5],
+  ['danger', 'canvas', 4.5],
   ['danger-ink', 'danger-soft', 4.5],
   ['success-ink', 'success-soft', 4.5],
   ['info-ink', 'info-soft', 4.5],
+  ['success-ink', 'surface', 4.5],
+  ['danger-ink', 'surface', 4.5],
+  ['warning-ink', 'warning-soft', 4.5],
+  // A border that marks a budget state (the text says it too).
+  ['warning-line', 'surface', 3],
+  ['danger', 'surface', 3],
   // Boundaries of controls and the focus ring.
   ['control-line', 'surface', 3],
   ['control-line', 'canvas', 3],
+  // Table header bands and the navigation surface.
+  ['ink', 'head', 4.5],
+  ['ink-muted', 'head', 4.5],
+  // The second series of a column chart.
+  ['chart-alt', 'surface', 3],
+  // Graphical marks that carry information: bars on their track.
+  ['accent', 'line', 3],
 ]
 
 describe('design tokens', () => {
-  it('uses the accent approved by the owner', () => {
-    expect(token('accent')).toBe('#4338ca')
+  it('uses the turquoise accent approved by the owner', () => {
+    expect([token('accent', 'light'), token('accent', 'dark')]).toEqual(['#0f766e', '#2dd4bf'])
   })
 
-  it.each(PAIRS)('%s on %s reaches %s:1', (foreground, background, minimum) => {
-    expect(contrast(token(foreground), token(background))).toBeGreaterThanOrEqual(minimum)
+  it('follows the system unless the root forces one theme', () => {
+    const css = read('index.css')
+    expect(css).toMatch(/:root\s*\{[^}]*color-scheme:\s*light dark;/)
+    expect(css).toMatch(/:root\[data-theme='light'\]\s*\{[^}]*color-scheme:\s*light;/)
+    expect(css).toMatch(/:root\[data-theme='dark'\]\s*\{[^}]*color-scheme:\s*dark;/)
+  })
+
+  describe.each(THEMES)('%s theme', (theme) => {
+    it.each(PAIRS)('%s on %s reaches %s:1', (foreground, background, minimum) => {
+      expect(contrast(token(foreground, theme), token(background, theme))).toBeGreaterThanOrEqual(
+        minimum,
+      )
+    })
   })
 })
 
-/** The redesigned screens and base components (KAN-4 extends this list). */
+/** Every component and page, and the shared class lists. */
 const REDESIGNED: readonly string[] = [
-  'components/Alert.tsx',
-  'components/AuthLayout.tsx',
-  'components/Button.tsx',
-  'components/Card.tsx',
-  'components/ConfirmPanel.tsx',
-  'components/EmptyState.tsx',
-  'components/ErrorState.tsx',
-  'components/FormField.tsx',
-  'components/LoadingState.tsx',
-  'components/PageHeader.tsx',
-  'components/TextAreaField.tsx',
+  ...['components', 'pages'].flatMap((directory) =>
+    readdirSync(join(SRC, directory))
+      .filter((name) => name.endsWith('.tsx') && !name.endsWith('.test.tsx'))
+      .map((name) => `${directory}/${name}`),
+  ),
   'lib/styles.ts',
-  'components/AppShell.tsx',
-  'components/ChatThread.tsx',
-  'components/ChatUnavailable.tsx',
-  'components/ConversationList.tsx',
-  'components/CreateSubjectForm.tsx',
-  'components/HistorySection.tsx',
-  'components/MessageBubble.tsx',
-  'components/PolicyView.tsx',
-  'components/PreferencesPanel.tsx',
-  'components/QuestionBox.tsx',
-  'components/SourcesBlock.tsx',
-  'pages/ChatPage.tsx',
-  'pages/ConsentPage.tsx',
-  'pages/LoginPage.tsx',
-  'pages/PrivacyPage.tsx',
-  'pages/RegisterPage.tsx',
-  'pages/SubjectsPage.tsx',
 ]
 
 const PALETTE =

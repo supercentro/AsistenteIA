@@ -1,41 +1,73 @@
 @import 'tailwindcss';
 
 /*
- * Design tokens (change ui-minimalist-redesign), named by role. Contrast of the pairs that are used
- * together is checked by src/tests/designTokens.test.ts; see docs/frontend-standards.md.
+ * Design tokens, named by role, each with the value of the light and of the dark theme (change
+ * redesign-interface-themes-and-navigation). Contrast of the pairs that are used together is
+ * checked in both themes by src/tests/designTokens.test.ts; see docs/frontend-standards.md.
  */
 @theme {
-  --color-canvas: #f8fafc;
-  --color-surface: #ffffff;
-  --color-line: #e2e8f0;
-  --color-control-line: #64748b;
-  --color-ink: #0f172a;
-  --color-ink-muted: #475569;
+  --color-canvas: light-dark(#f4f7f7, #0f1718);
+  --color-surface: light-dark(#ffffff, #172224);
+  --color-line: light-dark(#e2e8e8, #2b3a3d);
+  --color-control-line: light-dark(#5f7376, #7d9396);
+  --color-ink: light-dark(#0f1c1e, #e8f0f0);
+  --color-ink-muted: light-dark(#465a5d, #a9bbbd);
 
-  --color-accent: #4338ca;
-  --color-accent-hover: #3730a3;
-  --color-accent-soft: #eef2ff;
-  --color-on-accent: #ffffff;
+  /* Table header bands and insets: one step away from the card they sit in. */
+  --color-head: light-dark(#eaf0f0, #203134);
+  /* The second series of a column chart. */
+  --color-chart-alt: light-dark(#b45309, #fbbf24);
 
-  --color-danger: #b91c1c;
-  --color-danger-hover: #991b1b;
-  --color-danger-soft: #fef2f2;
-  --color-danger-ink: #7f1d1d;
-  --color-danger-line: #fca5a5;
+  --color-accent: light-dark(#0f766e, #2dd4bf);
+  --color-accent-hover: light-dark(#115e59, #5eead4);
+  --color-accent-soft: light-dark(#e6f4f2, #12332f);
+  --color-on-accent: light-dark(#ffffff, #04302b);
 
-  --color-success-soft: #f0fdf4;
-  --color-success-ink: #14532d;
-  --color-success-line: #86efac;
+  --color-danger: light-dark(#b91c1c, #fca5a5);
+  --color-danger-hover: light-dark(#991b1b, #fecaca);
+  --color-on-danger: light-dark(#ffffff, #450a0a);
+  --color-danger-soft: light-dark(#fef2f2, #3a1719);
+  --color-danger-ink: light-dark(#7f1d1d, #fecaca);
+  --color-danger-line: light-dark(#fca5a5, #7f1d1d);
 
-  --color-info-soft: #f0f9ff;
-  --color-info-ink: #0c4a6e;
-  --color-info-line: #7dd3fc;
+  --color-success-soft: light-dark(#f0fdf4, #10281b);
+  --color-success-ink: light-dark(#14532d, #bbf7d0);
+  --color-success-line: light-dark(#86efac, #1f6b3d);
+
+  --color-warning-soft: light-dark(#fffbeb, #2b1d06);
+  --color-warning-ink: light-dark(#78350f, #fde68a);
+  --color-warning-line: light-dark(#b45309, #d97706);
+
+  --color-info-soft: light-dark(#f0f9ff, #0f2733);
+  --color-info-ink: light-dark(#0c4a6e, #bae6fd);
+  --color-info-line: light-dark(#7dd3fc, #1c5a7a);
 
   --radius-control: 0.375rem;
   --radius-card: 0.75rem;
 }
 
+/* The system decides until the user chooses a theme (lib/theme.ts). */
+:root {
+  color-scheme: light dark;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
 body {
   background-color: var(--color-canvas);
   color: var(--color-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+  }
 }

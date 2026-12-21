@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { strings } from '../lib/strings.es'
 import { Card } from './Card'
+import { ThemeSelect } from './ThemeSelect'
 
 interface AuthLayoutProps {
   title: string
@@ -16,6 +17,7 @@ export function AuthLayout({ title, children }: AuthLayoutProps) {
         <h1 className="text-2xl font-semibold">{title}</h1>
         {children}
       </Card>
+      <ThemeSelect className="self-center" />
     </main>
   )
 }

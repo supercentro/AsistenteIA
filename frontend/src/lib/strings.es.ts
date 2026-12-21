@@ -87,6 +87,12 @@ export const strings = {
     body: 'La cuenta no tiene acceso a esta sección.',
     backHome: 'Volver al inicio',
   },
+  theme: {
+    label: 'Tema',
+    system: 'Sistema',
+    light: 'Claro',
+    dark: 'Oscuro',
+  },
   nav: {
     label: 'Navegación principal',
     subjects: 'Asignaturas',
@@ -94,6 +100,21 @@ export const strings = {
     usage: 'Consumo del modelo',
     signOut: 'Cerrar sesión',
     signedInAs: (name: string) => `Sesión de ${name}`,
+    menu: 'Menú',
+    collapse: 'Contraer navegación',
+    expand: 'Expandir navegación',
+    overview: 'Progreso general',
+    thisSubject: 'Esta asignatura',
+    breadcrumb: 'Ruta de navegación',
+    chat: 'Chat',
+    practice: 'Practicar',
+    history: 'Historial',
+    subjectHome: 'Ficha',
+    materials: 'Materiales',
+    activity: 'Actividad',
+    topics: 'Temas',
+    signals: 'Señales',
+    suggestions: 'Sugerencias',
   },
   auth: {
     login: {
@@ -389,6 +410,11 @@ export const strings = {
     },
   },
   materials: {
+    title: 'Materiales',
+    open: 'Ver materiales',
+    crumbSubjects: 'Asignaturas',
+    backToSubject: 'Volver a la asignatura',
+    backToList: 'Volver a los materiales',
     back: 'Volver a las asignaturas',
     loading: 'Cargando asignatura…',
     notFound: {
@@ -396,6 +422,7 @@ export const strings = {
       body: 'La asignatura no existe o la cuenta no tiene acceso a ella.',
     },
     documents: {
+      columns: ['Nombre', 'Tipo', 'Tamaño', 'Fragmentos', 'Estado', 'Acciones'],
       heading: 'Documentos',
       loading: 'Cargando documentos…',
       empty:
@@ -448,6 +475,10 @@ export const strings = {
       generic: 'El documento no se pudo procesar.',
     },
     upload: {
+      choose: 'Elegir archivo',
+      dropHint: 'O arrastre un archivo aquí.',
+      selected: (name: string) => `Archivo seleccionado: ${name}`,
+      oneAtATime: 'Se sube un archivo por vez. No se seleccionó ninguno.',
       heading: 'Subir material',
       fileLabel: 'Archivo',
       notice:
@@ -466,6 +497,7 @@ export const strings = {
       },
     },
     remove: {
+      short: 'Eliminar',
       action: (name: string) => `Eliminar ${name}`,
       confirmQuestion: (name: string) => `¿Eliminar «${name}»?`,
       confirmBody:
@@ -495,6 +527,7 @@ export const strings = {
       alreadyEnrolled: 'Ese estudiante ya está inscrito en la asignatura.',
     },
     remove: {
+      short: 'Quitar',
       action: (email: string) => `Quitar a ${email}`,
       question: (email: string) => `¿Quitar a ${email} de la asignatura?`,
       body: 'El estudiante dejará de ver la asignatura y sus conversaciones en ella. No se borra nada: si se lo vuelve a inscribir, las recupera.',
@@ -515,8 +548,10 @@ export const strings = {
       'Versión de prueba: las preguntas y los fragmentos del material se envían a Gemini (Google) para generar la respuesta. Use solo datos ficticios. Mencione el tema en cada pregunta: el asistente no usa la conversación anterior para buscar en el material.',
     policyLink: 'Política de privacidad (borrador)',
     openChat: (name: string) => `Preguntar sobre ${name}`,
+    openChatShort: 'Preguntar',
     box: {
       label: 'Pregunta',
+      placeholder: 'Escriba su pregunta',
       send: 'Enviar',
       sending: 'Enviando…',
       required: 'Escriba una pregunta.',
@@ -536,6 +571,10 @@ export const strings = {
       marker: (rank: number) => `[${rank}]`,
       page: (page: number) => `página ${page}`,
       snippet: 'Ver fragmento',
+      panel: 'Fuentes de la respuesta',
+      of: (number: number) => `Respuesta ${number} de la conversación`,
+      show: (number: number) => `Ver fuentes de la respuesta ${number}`,
+      none: 'Ninguna respuesta de esta conversación tiene fuentes para mostrar.',
       note: 'Fragmentos del material asociados a esta respuesta. Compruebe la información en el documento original.',
     },
     conversations: {
@@ -618,6 +657,7 @@ export const strings = {
   },
   topics: {
     link: 'Ver temas más consultados',
+    shortLink: 'Temas',
     documentLink: (name: string) => `Temas de ${name}`,
     ranking: {
       title: 'Temas más consultados',
@@ -800,6 +840,8 @@ export const strings = {
   studentPractice: {
     title: 'Practicar',
     link: (name: string) => `Practicar con preguntas de ${name}`,
+    linkShort: 'Practicar',
+    documentsCrumb: 'Documentos',
     notice:
       'Preguntas generadas con inteligencia artificial y revisadas por su docente. Pueden contener errores: contraste con el material. Es una práctica sin calificación y sus respuestas no se guardan.',
     noticeSaving:
@@ -928,6 +970,7 @@ export const strings = {
   practiceHistory: {
     title: 'Práctica guardada',
     link: (name: string) => `Práctica guardada de ${name}`,
+    crumb: 'Práctica guardada',
     notice: 'Solo la ve usted. Son resultados de práctica, sin calificación.',
     loading: 'Cargando la práctica guardada…',
     empty: 'Todavía no guardó ninguna práctica de esta asignatura.',
@@ -1001,6 +1044,7 @@ export const strings = {
       one: (at: string) => `Borrar el intento del ${dateTime(at)}`,
       subject: 'Borrar la práctica guardada de esta asignatura',
       all: 'Borrar toda mi práctica guardada',
+      oneShort: 'Borrar el intento',
       oneQuestion: '¿Borrar este intento?',
       subjectQuestion: '¿Borrar todos los intentos de esta asignatura?',
       allQuestion: '¿Borrar toda la práctica guardada, de todas las asignaturas?',
@@ -1015,6 +1059,7 @@ export const strings = {
   },
   practice: {
     title: 'Preguntas de práctica',
+    shortLink: 'Preguntas',
     documentLink: (name: string) => `Preguntas de práctica de ${name}`,
     back: 'Volver a la asignatura',
     loading: 'Cargando preguntas…',

@@ -43,7 +43,8 @@ test('a teacher signs in and sees the create form and a link per subject, with n
   await expect(
     page.getByRole('heading', { level: 1, name: 'Asignaturas a mi cargo' }),
   ).toBeVisible()
-  await expect(page.getByRole('button')).toHaveCount(2)
+  // Besides the frame, the only control of the screen is the create form.
+  await expect(page.getByRole('main').getByRole('button')).toHaveCount(1)
   await expect(page.getByRole('button', { name: 'Cerrar sesión' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Crear asignatura' })).toBeVisible()
   await expect(page.getByRole('link', { name: 'Algebra' })).toBeVisible()

@@ -1,11 +1,11 @@
+import { Icon } from '../components/icons'
+import { Breadcrumbs } from '../components/Breadcrumbs'
+import { PageHeader } from '../components/PageHeader'
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { DocumentUploadForm } from '../components/DocumentUploadForm'
-import { DocumentsSection } from '../components/DocumentsSection'
 import { EnrollmentsSection } from '../components/EnrollmentsSection'
 import { ErrorState } from '../components/ErrorState'
 import { LoadingState } from '../components/LoadingState'
-import { useDocuments } from '../hooks/useDocuments'
 import { useEnrollments } from '../hooks/useEnrollments'
 import { useSession } from '../hooks/useSession'
 import { useSubject } from '../hooks/useSubject'
@@ -15,29 +15,12 @@ import {
   teacherRecommendationsEnabled,
   teacherSignalsEnabled,
 } from '../lib/features'
+import { SubjectNotFound } from '../components/SubjectNotFound'
 import { strings } from '../lib/strings.es'
 import ForbiddenPage from './ForbiddenPage'
+import { CARD_GRID, PANEL, STANDALONE_LINK } from '../lib/styles'
 
 const text = strings.materials
-
-function BackLink() {
-  return (
-    <Link className="text-sm text-slate-900 underline" to="/subjects">
-      {text.back}
-    </Link>
-  )
-}
-
-/** The subject does not exist for this account: the same view whether it exists or not. */
-function SubjectNotFound() {
-  return (
-    <section className="flex flex-col items-start gap-3">
-      <h1 className="text-2xl font-bold">{text.notFound.title}</h1>
-      <p className="text-slate-600">{text.notFound.body}</p>
-      <BackLink />
-    </section>
-  )
-}
 
 /** One page per subject: the key drops the state of the previous subject when the route changes. */
 export default function TeacherSubjectPage() {
@@ -45,22 +28,21 @@ export default function TeacherSubjectPage() {
   return <SubjectContent key={subjectId} subjectId={subjectId} />
 }
 
-/** A teacher's page for one subject: its upload form, its documents and its enrolled students. */
+/** A teacher's page for one subject: its links and its enrolled students. */
 function SubjectContent({ subjectId }: { subjectId: string }) {
   const { user } = useSession()
   const userId = user?.id ?? ''
   const subject = useSubject(userId, subjectId)
-  const documents = useDocuments(userId, subjectId)
   const enrollments = useEnrollments(userId, subjectId)
-  const [unavailable, setUnavailable] = useState<403 | 404 | null>(null)
+  const [unavailable, setUnavailable] = useState<403 | null>(null)
 
-  const statuses = [subject.error, documents.error, enrollments.error]
+  const statuses = [subject.error, enrollments.error]
     .filter((error): error is ApiError => error instanceof ApiError)
     .map((error) => error.status)
   if (unavailable === 403 || statuses.includes(403)) {
     return <ForbiddenPage />
   }
-  if (unavailable === 404 || statuses.includes(404) || statuses.includes(422)) {
+  if (statuses.includes(404) || statuses.includes(422)) {
     return <SubjectNotFound />
   }
 
@@ -77,44 +59,49 @@ function SubjectContent({ subjectId }: { subjectId: string }) {
     )
   }
 
+  const sections = [
+    { on: true, to: 'documents', label: text.open, icon: <Icon name="file" /> },
+    {
+      on: teacherActivityEnabled(),
+      to: 'activity',
+      label: strings.activity.link,
+      icon: <Icon name="pulse" />,
+    },
+    {
+      on: teacherSignalsEnabled(),
+      to: 'activity/signals',
+      label: strings.signals.link,
+      icon: <Icon name="info" />,
+    },
+    {
+      on: teacherRecommendationsEnabled(),
+      to: 'activity/recommendations',
+      label: strings.recommendations.link,
+      icon: <Icon name="layers" />,
+    },
+  ]
+    .filter((section) => section.on)
+    .map((section) => ({ ...section, to: `/subjects/${subjectId}/${section.to}` }))
+
   return (
-    <div className="flex flex-col gap-6">
-      <BackLink />
-      <header className="flex flex-col gap-1">
-        <h1 className="break-words text-2xl font-bold">{subject.data.name}</h1>
+    <div className="flex flex-col gap-4">
+      <PageHeader title={subject.data.name} crumbs={<Breadcrumbs subjectId={subjectId} />}>
         {subject.data.description ? (
-          <p className="whitespace-pre-line break-words text-slate-600">
+          <p className="max-w-[110ch] whitespace-pre-line break-words text-ink-muted">
             {subject.data.description}
           </p>
         ) : null}
-        {teacherActivityEnabled() ? (
-          <Link className="text-sm text-slate-900 underline" to={`/subjects/${subjectId}/activity`}>
-            {strings.activity.link}
-          </Link>
-        ) : null}
-        {teacherSignalsEnabled() ? (
-          <Link
-            className="text-sm text-slate-900 underline"
-            to={`/subjects/${subjectId}/activity/signals`}
-          >
-            {strings.signals.link}
-          </Link>
-        ) : null}
-        {teacherRecommendationsEnabled() ? (
-          <Link
-            className="text-sm text-slate-900 underline"
-            to={`/subjects/${subjectId}/activity/recommendations`}
-          >
-            {strings.recommendations.link}
-          </Link>
-        ) : null}
-      </header>
-      <DocumentUploadForm
-        userId={userId}
-        subjectId={subjectId}
-        onSubjectUnavailable={setUnavailable}
-      />
-      <DocumentsSection userId={userId} subjectId={subjectId} documents={documents} />
+      </PageHeader>
+      <div className={CARD_GRID}>
+        {sections.map((section) => (
+          <div key={section.to} className={`${PANEL} flex items-center gap-3 py-2`}>
+            <span className="text-accent">{section.icon}</span>
+            <Link className={STANDALONE_LINK} to={section.to}>
+              {section.label}
+            </Link>
+          </div>
+        ))}
+      </div>
       <EnrollmentsSection
         userId={userId}
         subjectId={subjectId}

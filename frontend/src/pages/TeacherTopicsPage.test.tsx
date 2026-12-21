@@ -4,7 +4,7 @@ import { strings } from '../lib/strings.es'
 import { expectNoSeriousA11yViolations } from '../tests/a11y'
 import { ACTIVITY_PAGE, serveActivity } from '../tests/activity'
 import { studentUser, teacherUser, documentItem } from '../tests/api'
-import { SUBJECT_PAGE, serveSubject } from '../tests/materials'
+import { MATERIALS_PAGE, serveSubject } from '../tests/materials'
 import {
   DOCUMENT_ID,
   EDITOR_PAGE,
@@ -206,7 +206,7 @@ describe('Topic pages - switches, roles and links', () => {
         content_type: 'text/markdown',
       }),
     ])
-    renderApp({ route: SUBJECT_PAGE, session: owner })
+    renderApp({ route: MATERIALS_PAGE, session: owner })
 
     expect(
       await screen.findByRole('link', { name: strings.topics.documentLink('listo.pdf') }),
@@ -220,7 +220,7 @@ describe('Topic pages - switches, roles and links', () => {
   it('shows no topic link while the switch is off', async () => {
     vi.stubEnv('VITE_TEACHER_ACTIVITY_ENABLED', 'true')
     serveSubject([documentItem({ id: DOCUMENT_ID, filename: 'listo.pdf', status: 'ready' })])
-    renderApp({ route: SUBJECT_PAGE, session: owner })
+    renderApp({ route: MATERIALS_PAGE, session: owner })
 
     await screen.findByText('listo.pdf')
     expect(

@@ -23,19 +23,19 @@ export function useAskQuestion(userId: string, subjectId: string) {
       chatService.ask({ subjectId, conversationId, message }),
     onSuccess: (response, variables) => {
       const messagesKey = ['messages', userId, response.conversation_id]
-      const now = new Date().toISOString()
+      // No time until the server returns the message: this device's clock is not the record.
       const asked: Message = {
         id: `local-${response.message_id}`,
         role: 'user',
         content: variables.message,
-        created_at: now,
+        created_at: '',
         sources: [],
       }
       const answered: Message = {
         id: response.message_id,
         role: 'assistant',
         content: response.answer,
-        created_at: now,
+        created_at: '',
         sources: response.sources,
         attribution: response.attribution ?? null,
       }

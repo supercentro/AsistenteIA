@@ -20,10 +20,10 @@ export function TopicRanking({ topics }: TopicRankingProps) {
               <bdi>{topic.title}</bdi>
             </span>
             <span className="flex items-center gap-3">
-              <span className="block h-3 flex-1 rounded bg-slate-200">
+              <span className="block h-3 flex-1 rounded bg-line">
                 <span
                   data-bar
-                  className="block h-3 rounded bg-slate-700"
+                  className="block h-3 rounded bg-accent"
                   style={{ width: barWidth(topic.answers, maximum) }}
                 />
               </span>
@@ -35,7 +35,7 @@ export function TopicRanking({ topics }: TopicRankingProps) {
       <table className="w-full table-fixed border-collapse text-left text-sm">
         <caption className="mb-2 text-left text-lg font-semibold">{text.caption}</caption>
         <thead>
-          <tr className="border-b border-slate-300 text-slate-600">
+          <tr className="border-b border-line text-ink-muted">
             <th scope="col" className="py-1 pr-2 font-normal [overflow-wrap:anywhere]">
               {text.topic}
             </th>
@@ -49,20 +49,20 @@ export function TopicRanking({ topics }: TopicRankingProps) {
         </thead>
         <tbody>
           {topics.map((topic) => (
-            <tr key={topic.topic_id} className="border-b border-slate-200 align-top">
+            <tr key={topic.topic_id} className="border-b border-line align-top">
               <th scope="row" className="py-2 pr-2 font-medium [overflow-wrap:anywhere]">
                 <bdi>{topic.title}</bdi>
               </th>
               <td className="py-2 pr-2 [overflow-wrap:anywhere]">
                 <bdi>{topic.filename}</bdi>
-                <span className="block text-slate-600">
+                <span className="block text-ink-muted">
                   {text.pages(topic.start_page, topic.end_page)}
                 </span>
-                <span className="block text-slate-600">
+                <span className="block text-ink-muted">
                   {text.since(formatDay(topic.counted_since))}
                 </span>
                 {topic.also_in.length > 0 ? (
-                  <span className="block text-slate-600">
+                  <span className="block text-ink-muted">
                     <span>{text.alsoIn}</span> <bdi>{topic.also_in.join(', ')}</bdi>
                   </span>
                 ) : null}

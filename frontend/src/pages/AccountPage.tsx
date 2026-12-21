@@ -1,3 +1,4 @@
+import { PageHeader } from '../components/PageHeader'
 import { ConsentSection } from '../components/ConsentSection'
 import { DeleteAccountSection } from '../components/DeleteAccountSection'
 import { HistorySection } from '../components/HistorySection'
@@ -20,15 +21,15 @@ export default function AccountPage() {
   }
 
   return (
-    <div className="flex flex-col gap-6">
-      <h1 ref={heading} tabIndex={-1} className="text-2xl font-bold">
-        {strings.account.title}
-      </h1>
-      <ConsentSection user={user} />
-      {user.role === 'student' ? <HistorySection userId={user.id} /> : null}
-      {user.role === 'student' ? <PreferencesSection userId={user.id} /> : null}
-      {user.role === 'student' ? <SavedPracticeSection userId={user.id} /> : null}
-      <DeleteAccountSection user={user} />
+    <div className="flex flex-col gap-4">
+      <PageHeader title={strings.account.title} headingRef={heading} />
+      <div className="grid grid-cols-1 items-start gap-4 xl:grid-cols-2">
+        <ConsentSection user={user} />
+        {user.role === 'student' ? <HistorySection userId={user.id} /> : null}
+        {user.role === 'student' ? <PreferencesSection userId={user.id} /> : null}
+        {user.role === 'student' ? <SavedPracticeSection userId={user.id} /> : null}
+        <DeleteAccountSection user={user} />
+      </div>
     </div>
   )
 }

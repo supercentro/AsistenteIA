@@ -117,13 +117,17 @@ describe('SubjectsPage - content', () => {
     renderApp({ route: '/subjects', session: { user: studentUser } })
 
     await screen.findByText('Algebra')
-    const buttons = screen.getAllByRole('button').map((button) => button.textContent)
-    expect(buttons).toEqual([strings.nav.signOut, strings.chat.history.action])
+    const buttons = within(screen.getByRole('main'))
+      .getAllByRole('button')
+      .map((button) => button.textContent)
+    expect(buttons).toEqual([strings.chat.history.action])
     expect(screen.getAllByRole('link').map((link) => link.textContent)).toEqual([
       strings.nav.subjects,
       strings.nav.account,
-      strings.chat.openChat('Algebra'),
+      strings.chat.openChatShort,
     ])
+    // The short visible label keeps the subject in the accessible name.
+    expect(screen.getByRole('link', { name: strings.chat.openChat('Algebra') })).toBeVisible()
     expect(screen.queryByRole('textbox')).not.toBeInTheDocument()
   })
 
@@ -142,8 +146,10 @@ describe('SubjectsPage - content', () => {
     renderApp({ route: '/subjects', session: { user: teacherUser } })
 
     await screen.findByText('Algebra')
-    const buttons = screen.getAllByRole('button').map((button) => button.textContent)
-    expect(buttons).toEqual([strings.nav.signOut, strings.subjects.create.submit])
+    const buttons = within(screen.getByRole('main'))
+      .getAllByRole('button')
+      .map((button) => button.textContent)
+    expect(buttons).toEqual([strings.subjects.create.submit])
     const links = screen.getAllByRole('link')
     expect(links.map((link) => link.textContent)).toEqual([
       strings.nav.subjects,

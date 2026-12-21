@@ -5,7 +5,13 @@ import { describe, expect, it } from 'vitest'
 import { strings } from '../lib/strings.es'
 import { expectNoSeriousA11yViolations } from '../tests/a11y'
 import { API, documentItem, errorResponse, studentUser, subject, teacherUser } from '../tests/api'
-import { SUBJECT, SUBJECT_PAGE, serveSubject, noEnrollments } from '../tests/materials'
+import {
+  MATERIALS_PAGE,
+  SUBJECT,
+  SUBJECT_PAGE,
+  serveSubject,
+  noEnrollments,
+} from '../tests/materials'
 import { server } from '../tests/server'
 import { renderApp } from '../tests/utils'
 
@@ -34,10 +40,9 @@ describe('TeacherSubjectPage - the owner opens the page', () => {
         ]),
       ),
     )
-    renderApp({ route: SUBJECT_PAGE, session: { user: teacherUser } })
+    renderApp({ route: MATERIALS_PAGE, session: { user: teacherUser } })
 
-    expect(await screen.findByRole('heading', { level: 1, name: 'Algebra lineal' })).toBeVisible()
-    expect(screen.getByText('Unidad 1')).toBeVisible()
+    expect(await screen.findByRole('heading', { level: 1, name: text.title })).toBeVisible()
     const rows = await screen.findAllByRole('listitem')
     expect(rows).toHaveLength(2)
     expect(within(rows[0]!).getByText('segundo.pdf')).toBeVisible()
@@ -47,6 +52,24 @@ describe('TeacherSubjectPage - the owner opens the page', () => {
     expect(within(rows[0]!).getByText(text.status.ready)).toBeVisible()
     expect(within(rows[1]!).getByText('primero.md')).toBeVisible()
     expect(within(rows[1]!).getByText(text.status.pending)).toBeVisible()
+    expect(
+      within(screen.getByRole('navigation', { name: strings.nav.breadcrumb })).getByRole('link', {
+        name: 'Algebra lineal',
+      }),
+    ).toHaveAttribute('href', SUBJECT_PAGE)
+  })
+
+  it('shows the name, the description and the way back on the subject page', async () => {
+    server.use(
+      noEnrollments(),
+      http.get(`${API}/subjects/${SUBJECT.id}`, () =>
+        HttpResponse.json(subject({ name: 'Algebra lineal', description: 'Unidad 1' })),
+      ),
+    )
+    renderApp({ route: SUBJECT_PAGE, session: { user: teacherUser } })
+
+    expect(await screen.findByRole('heading', { level: 1, name: 'Algebra lineal' })).toBeVisible()
+    expect(screen.getByText('Unidad 1')).toBeVisible()
     expect(screen.getByRole('link', { name: text.back })).toHaveAttribute('href', '/subjects')
   })
 
@@ -60,9 +83,10 @@ describe('TeacherSubjectPage - the owner opens the page', () => {
         HttpResponse.json([documentItem({ filename: TRICKY_NAME })]),
       ),
     )
-    renderApp({ route: SUBJECT_PAGE, session: { user: teacherUser } })
+    renderApp({ route: MATERIALS_PAGE, session: { user: teacherUser } })
 
-    expect(await screen.findByRole('heading', { level: 1, name: '<i>Algebra</i>' })).toBeVisible()
+    expect(await screen.findByRole('heading', { level: 1, name: text.title })).toBeVisible()
+    expect(within(screen.getByRole('main')).getByText('<i>Algebra</i>')).toBeVisible()
     const row = await screen.findByRole('listitem')
     expect(row.querySelector('img')).toBeNull()
     expect(document.querySelector('main i')).toBeNull()
@@ -78,7 +102,7 @@ describe('TeacherSubjectPage - the owner opens the page', () => {
         return HttpResponse.json([])
       }),
     )
-    renderApp({ route: SUBJECT_PAGE, session: { user: teacherUser } })
+    renderApp({ route: MATERIALS_PAGE, session: { user: teacherUser } })
 
     expect(await screen.findByText(text.documents.loading)).toBeVisible()
     expect(await screen.findByText(text.documents.empty)).toBeVisible()
@@ -97,7 +121,7 @@ describe('TeacherSubjectPage - the owner opens the page', () => {
           : HttpResponse.json([documentItem()])
       }),
     )
-    renderApp({ route: SUBJECT_PAGE, session: { user: teacherUser } })
+    renderApp({ route: MATERIALS_PAGE, session: { user: teacherUser } })
 
     expect(await screen.findByText(strings.errors.byStatus.server)).toBeVisible()
     expect(screen.queryByText('server side text')).not.toBeInTheDocument()
@@ -112,7 +136,7 @@ describe('TeacherSubjectPage - the owner opens the page', () => {
       documentItem({ id: 'b', status: 'pending', chunks_count: 0 }),
       documentItem({ id: 'c', status: 'failed', error_code: 'CORRUPT_FILE', chunks_count: 0 }),
     ])
-    const { container } = renderApp({ route: SUBJECT_PAGE, session: { user: teacherUser } })
+    const { container } = renderApp({ route: MATERIALS_PAGE, session: { user: teacherUser } })
     await screen.findAllByRole('listitem')
 
     await expectNoSeriousA11yViolations(container)
@@ -139,7 +163,7 @@ describe('TeacherSubjectPage - who may open it', () => {
       http.get(`${API}/subjects/${SUBJECT.id}`, () => HttpResponse.json(SUBJECT)),
       http.get(`${API}/subjects/${SUBJECT.id}/documents`, () => errorResponse(404, 'NOT_FOUND')),
     )
-    renderApp({ route: SUBJECT_PAGE, session: { user: teacherUser } })
+    renderApp({ route: MATERIALS_PAGE, session: { user: teacherUser } })
 
     expect(await screen.findByRole('heading', { name: text.notFound.title })).toBeVisible()
   })

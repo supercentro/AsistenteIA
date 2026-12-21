@@ -1,4 +1,6 @@
-import { useState } from 'react'
+import { Breadcrumbs } from '../components/Breadcrumbs'
+import { FocusHeading } from '../components/FocusHeading'
+import { useState, type ReactNode } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { Button } from '../components/Button'
 import { ConfirmPanel } from '../components/ConfirmPanel'
@@ -8,7 +10,6 @@ import { PracticeProgressPanel } from '../components/PracticeProgressPanel'
 import { PracticeRecommendationsPanel } from '../components/PracticeRecommendationsPanel'
 import { PracticeUnread } from '../components/PracticeUnread'
 import { RemovalFeedback } from '../components/RemovalFeedback'
-import { useFocusOnMount } from '../hooks/useFocusOnMount'
 import {
   useAttempt,
   useAttempts,
@@ -21,9 +22,10 @@ import { compareAttempts } from '../lib/practiceComparison'
 import { strings } from '../lib/strings.es'
 import { HISTORY_PAGE_SIZE } from '../services/practiceHistoryService'
 import type { AttemptDetail, AttemptSummary } from '../types/api'
+import { CARD_GRID, PANEL, STANDALONE_LINK } from '../lib/styles'
 
 const text = strings.practiceHistory
-const CARD = 'rounded-md border border-slate-200 bg-white p-4'
+const CARD = PANEL
 
 export default function PracticeHistoryPage() {
   const { subjectId = '', attemptId } = useParams()
@@ -35,17 +37,20 @@ export default function PracticeHistoryPage() {
   return <Attempt key={attemptId} userId={userId} subjectId={subjectId} attemptId={attemptId} />
 }
 
-function Title({ title }: { title: string }) {
-  const heading = useFocusOnMount<HTMLHeadingElement>()
+function Title({ title, crumbs }: { title: string; crumbs: ReactNode }) {
   return (
-    <>
-      <h1 ref={heading} tabIndex={-1} className="break-words text-2xl font-bold">
-        {title}
-      </h1>
-      <p className="text-sm text-slate-600">{text.notice}</p>
-    </>
+    <FocusHeading title={title} crumbs={crumbs}>
+      <p className="max-w-[110ch] text-sm text-ink-muted">{text.notice}</p>
+    </FocusHeading>
   )
 }
+
+/** The documents to practise, the level both history screens hang from. */
+const documentsLevel = (subjectId: string) => ({
+  to: `/subjects/${subjectId}/practice`,
+  label: strings.studentPractice.documentsCrumb,
+  name: strings.studentPractice.back,
+})
 
 interface Ids {
   userId: string
@@ -98,7 +103,16 @@ function History({ userId, subjectId }: Ids) {
 
   return (
     <div className="flex flex-col gap-4">
-      <Title title={text.title} />
+      <Title
+        title={text.title}
+        crumbs={
+          <Breadcrumbs
+            subjectId={subjectId}
+            current={text.crumb}
+            via={[documentsLevel(subjectId)]}
+          />
+        }
+      />
       <RemovalFeedback error={removal.error} done={removal.isSuccess} />
       {adaptiveRecommendationsEnabled() ? (
         <PracticeRecommendationsPanel userId={userId} subjectId={subjectId} />
@@ -109,15 +123,15 @@ function History({ userId, subjectId }: Ids) {
         <>
           <PracticeProgressPanel progress={progress.data} subjectId={subjectId} />
           <h2 className="text-lg font-semibold">{text.listTitle}</h2>
-          <p className="text-sm text-slate-600">{text.compare.hint}</p>
-          <ul aria-label={text.listLabel} className="flex flex-col gap-3">
+          <p className="text-sm text-ink-muted">{text.compare.hint}</p>
+          <ul aria-label={text.listLabel} className={CARD_GRID}>
             {items.map((attempt) => (
               <li key={attempt.id} className={`flex flex-col gap-2 ${CARD}`}>
                 <p className="break-words font-medium [overflow-wrap:anywhere]">
                   {text.attempt(attempt.filename, attempt.created_at)}
                 </p>
                 <p>{text.result(attempt.correct, attempt.answered, attempt.percent)}</p>
-                <label className="flex items-center gap-2 text-sm">
+                <label className="flex min-h-11 items-center gap-2 text-sm">
                   <input
                     type="checkbox"
                     checked={picked.some((item) => item.id === attempt.id)}
@@ -127,7 +141,7 @@ function History({ userId, subjectId }: Ids) {
                   {text.compare.select(attempt.created_at)}
                 </label>
                 <Link
-                  className="self-start text-sm underline"
+                  className={`self-start ${STANDALONE_LINK}`}
                   to={`/subjects/${subjectId}/practice-history/${attempt.id}`}
                 >
                   {text.open(attempt.created_at)}
@@ -136,6 +150,7 @@ function History({ userId, subjectId }: Ids) {
                   {...confirm}
                   id={`attempt-${attempt.id}`}
                   triggerLabel={text.remove.one(attempt.created_at)}
+                  triggerText={text.remove.oneShort}
                   question={text.remove.oneQuestion}
                   pending={
                     removal.isPending &&
@@ -190,9 +205,6 @@ function History({ userId, subjectId }: Ids) {
           />
         </>
       )}
-      <Link className="text-sm underline" to={`/subjects/${subjectId}/practice`}>
-        {strings.studentPractice.back}
-      </Link>
     </div>
   )
 }
@@ -255,7 +267,23 @@ function Attempt({ userId, subjectId, attemptId }: Ids & { attemptId: string }) 
   const attempt = query.data
   return (
     <div className="flex flex-col gap-4">
-      <Title title={text.attempt(attempt.filename, attempt.created_at)} />
+      <Title
+        title={text.attempt(attempt.filename, attempt.created_at)}
+        crumbs={
+          <Breadcrumbs
+            subjectId={subjectId}
+            current={attempt.filename}
+            via={[
+              documentsLevel(subjectId),
+              {
+                to: `/subjects/${subjectId}/practice-history`,
+                label: text.crumb,
+                name: text.detail.back,
+              },
+            ]}
+          />
+        }
+      />
       <p className="font-medium">
         {text.result(attempt.correct, attempt.answered, attempt.percent)}
       </p>
@@ -287,14 +315,11 @@ function Attempt({ userId, subjectId, attemptId }: Ids & { attemptId: string }) 
                 </p>
               </>
             ) : (
-              <p className="text-sm text-slate-600">{text.detail.changed}</p>
+              <p className="text-sm text-ink-muted">{text.detail.changed}</p>
             )}
           </li>
         ))}
       </ol>
-      <Link className="text-sm underline" to={`/subjects/${subjectId}/practice-history`}>
-        {text.detail.back}
-      </Link>
     </div>
   )
 }

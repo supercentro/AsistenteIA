@@ -1,3 +1,4 @@
+import { PANEL } from '../lib/styles'
 import { useState } from 'react'
 import { useDeleteHistory } from '../hooks/useDeleteHistory'
 import { ApiError, messageFor } from '../lib/apiError'
@@ -30,7 +31,7 @@ export function HistorySection({ userId }: HistorySectionProps) {
   const showError = error !== null && !(error instanceof ApiError && error.status === 401)
 
   return (
-    <section aria-labelledby="history-heading" className="flex flex-col gap-3">
+    <section aria-labelledby="history-heading" className={`${PANEL} flex flex-col gap-3`}>
       <h2 id="history-heading" className="text-lg font-semibold">
         {text.heading}
       </h2>

@@ -6,17 +6,22 @@ interface TextAreaFieldProps extends TextareaHTMLAttributes<HTMLTextAreaElement>
   name: string
   label: string
   error?: string
+  /** The label is only for assistive technology: the placeholder shows what to write. */
+  labelHidden?: boolean
 }
 
 /** Same wiring as `FormField` (label, error linked with `aria-describedby`) for multi-line text. */
 export const TextAreaField = forwardRef<HTMLTextAreaElement, TextAreaFieldProps>(
-  function TextAreaField({ name, label, error, className = '', ...rest }, ref) {
+  function TextAreaField(
+    { name, label, error, labelHidden = false, className = '', ...rest },
+    ref,
+  ) {
     const id = useId()
     const errorId = `${id}-error`
 
     return (
-      <div className="flex flex-col gap-1">
-        <label htmlFor={id} className="text-sm font-medium text-ink">
+      <div className="flex min-w-0 flex-col gap-1">
+        <label htmlFor={id} className={labelHidden ? 'sr-only' : 'text-sm font-medium text-ink'}>
           {label}
         </label>
         <textarea
