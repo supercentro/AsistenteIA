@@ -842,4 +842,4 @@ Sources: `openspec/changes/archive/2026-10-27-project-scaffold/` and `.../2026-1
 - **What happened:** the judge pins the SHA-256 of the golden set over the files as checked out. It was approved on Windows (CRLF); CI checks out LF, so two unit tests failed on the first run of CI, after every local gate had passed in containers that mounted the Windows working copy.
 - **Preventive measure:** when a hash of repository files is compared with a recorded value, fix the line endings of those files in `.gitattributes`, and run the tests on a clone with `core.autocrlf=false` before publishing.
 - **Status:** applied to `backend/tests/evaluation/golden_set*/**`; the clone check is a manual practice.
-- **Evidence:** PR #159, backend job (2 failed); `openspec/changes/rag-evaluation-framework/reports/2026-12-21-tdd-and-mutation-evidence.md`.
+- **Evidence:** PR #159, backend job (2 failed); `openspec/changes/archive/2026-12-23-rag-evaluation-framework/reports/2026-12-21-tdd-and-mutation-evidence.md`.
