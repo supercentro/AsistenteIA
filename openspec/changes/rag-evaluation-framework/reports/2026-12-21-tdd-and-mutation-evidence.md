@@ -32,3 +32,11 @@ Run in the test container, `--network none`.
   2 failed, 20 passed (`endpoint` compared as compatible, no label in the full report).
 - Deviation: the test of a missing or unreadable references file (task 1.2) was added after the loader and
   passed at once. Mutation: without `OSError` in the loader's `except`, 1 failed; restored.
+
+## CI of PR #159: golden set digest and line endings (2026-12-23)
+- Red, in CI and on a local clone with `core.autocrlf=false`: `pytest tests/unit/test_judge_preflight.py
+  tests/unit/test_judge_references.py`, 2 failed, 25 passed (digest `88c122a4...` against the approved `568aef76...`).
+- Cause: the digest is taken over the bytes of the checkout; the approved value is that of a CRLF working copy.
+- Fix: `.gitattributes` sets `eol=crlf` for `backend/tests/evaluation/golden_set*/**`. No content, code or
+  recorded digest changes. Pinning v0.2 alone made one other test fail (v0.3 must hold the same corpus bytes).
+- Green on the same clone, whole unit suite: 3205 passed, 11 skipped, 23 deselected, 1 xfailed.
