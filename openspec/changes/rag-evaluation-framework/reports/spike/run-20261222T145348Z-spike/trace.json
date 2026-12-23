@@ -1,0 +1,400 @@
+[
+ {
+  "run": "pass-1",
+  "case_id": "ans-ia03",
+  "metric": "faithfulness",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "Un modelo puede funcionar correctamente con los datos de práctica pero fallar con datos nuevos debido al sobreajuste o overfitting.",
+     "El sobreajuste ocurre cuando el modelo memoriza el ruido del conjunto de entrenamiento en lugar de aprender los patrones generales.",
+     "La memorización del ruido impide que el modelo generalice adecuadamente.",
+     "El sobreajuste se puede detectar cuando el error en el conjunto de entrenamiento es muy bajo.",
+     "El sobreajuste se puede detectar cuando el error en los datos de prueba es alto.",
+     "Se recomienda utilizar técnicas de regularización para evitar el sobreajuste.",
+     "Se recomienda proporcionar más datos al modelo para evitar el sobreajuste."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "Un modelo puede funcionar correctamente con los datos de práctica pero fallar con datos nuevos debido al sobreajuste o overfitting.",
+      "reason": "El texto indica que el sobreajuste ocurre cuando un modelo memoriza el ruido y deja de generalizar, lo que implica que falla con datos nuevos (prueba) aunque funcione bien en entrenamiento.",
+      "verdict": 1
+     },
+     {
+      "statement": "El sobreajuste ocurre cuando el modelo memoriza el ruido del conjunto de entrenamiento en lugar de aprender los patrones generales.",
+      "reason": "El texto afirma explícitamente que hay sobreajuste cuando un modelo memoriza el ruido del conjunto de entrenamiento y deja de generalizar.",
+      "verdict": 1
+     },
+     {
+      "statement": "La memorización del ruido impide que el modelo generalice adecuadamente.",
+      "reason": "El texto menciona que al memorizar el ruido, el modelo deja de generalizar.",
+      "verdict": 1
+     },
+     {
+      "statement": "El sobreajuste se puede detectar cuando el error en el conjunto de entrenamiento es muy bajo.",
+      "reason": "El texto indica que el sobreajuste se detecta porque el error en entrenamiento es muy bajo.",
+      "verdict": 1
+     },
+     {
+      "statement": "El sobreajuste se puede detectar cuando el error en los datos de prueba es alto.",
+      "reason": "El texto indica que el sobreajuste se detecta porque el error en datos de prueba es alto.",
+      "verdict": 1
+     },
+     {
+      "statement": "Se recomienda utilizar técnicas de regularización para evitar el sobreajuste.",
+      "reason": "El texto menciona explícitamente que la regularización ayuda a evitar el sobreajuste.",
+      "verdict": 1
+     },
+     {
+      "statement": "Se recomienda proporcionar más datos al modelo para evitar el sobreajuste.",
+      "reason": "El texto menciona explícitamente que más datos ayudan a evitar el sobreajuste.",
+      "verdict": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "run": "pass-1",
+  "case_id": "ans-ia03",
+  "metric": "answer_relevancy",
+  "score": 0.3634022083736966,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "question": "¿Qué es el sobreajuste (overfitting) y cómo se puede evitar?",
+    "noncommittal": 0
+   }
+  ]
+ },
+ {
+  "run": "pass-1",
+  "case_id": "ans-ia03",
+  "metric": "factual_correctness",
+  "failure": "InstructorRetryException: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 503,
+    "error": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "Un modelo puede funcionar correctamente con sus datos de práctica pero fallar con datos nuevos debido al sobreajuste (overfitting).",
+     "El sobreajuste ocurre cuando el modelo memoriza el ruido del conjunto de entrenamiento en lugar de aprender los patrones generales.",
+     "El sobreajuste impide que el modelo generalice adecuadamente.",
+     "El sobreajuste se puede detectar cuando el error en el conjunto de entrenamiento es muy bajo y el error en los datos de prueba es alto.",
+     "Para evitar el sobreajuste se recomienda utilizar técnicas de regularización.",
+     "Para evitar el sobreajuste se recomienda proporcionar más datos al modelo."
+    ]
+   }
+  ]
+ },
+ {
+  "run": "pass-1",
+  "case_id": "ans-ia04",
+  "metric": "faithfulness",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "La validación cruzada se utiliza para estimar el rendimiento de forma fiable mediante el reparto de datos en varios bloques.",
+     "La validación cruzada consiste en dividir los datos en k partes.",
+     "En cada ronda de la validación cruzada, el modelo se entrena con k-1 partes de los datos.",
+     "En cada ronda de la validación cruzada, el modelo se evalúa con la parte restante de los datos.",
+     "El promedio de los resultados obtenidos en las rondas de validación cruzada proporciona una estimación del rendimiento más estable que una única partición de los datos."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "La validación cruzada se utiliza para estimar el rendimiento de forma fiable mediante el reparto de datos en varios bloques.",
+      "reason": "El texto indica que promediar los resultados de la validación cruzada da una estimación más estable del rendimiento que una única partición, lo cual es consistente con estimar el rendimiento de forma fiable mediante el reparto de datos en varios bloques.",
+      "verdict": 1
+     },
+     {
+      "statement": "La validación cruzada consiste en dividir los datos en k partes.",
+      "reason": "El texto afirma explícitamente que la validación cruzada divide los datos en k partes.",
+      "verdict": 1
+     },
+     {
+      "statement": "En cada ronda de la validación cruzada, el modelo se entrena con k-1 partes de los datos.",
+      "reason": "El texto menciona que en cada ronda se entrena con k menos una de ellas (k-1).",
+      "verdict": 1
+     },
+     {
+      "statement": "En cada ronda de la validación cruzada, el modelo se evalúa con la parte restante de los datos.",
+      "reason": "El texto menciona que en cada ronda se evalúa con la restante.",
+      "verdict": 1
+     },
+     {
+      "statement": "El promedio de los resultados obtenidos en las rondas de validación cruzada proporciona una estimación del rendimiento más estable que una única partición de los datos.",
+      "reason": "El texto afirma literalmente que promediar los resultados da una estimación más estable del rendimiento que una única partición.",
+      "verdict": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "run": "pass-1",
+  "case_id": "ans-ia04",
+  "metric": "answer_relevancy",
+  "score": 0.8830446485682598,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "question": "¿Qué método se utiliza para estimar el rendimiento de un modelo de forma fiable mediante el reparto de datos en varios bloques?",
+    "noncommittal": 0
+   }
+  ]
+ },
+ {
+  "run": "pass-1",
+  "case_id": "ans-ia04",
+  "metric": "factual_correctness",
+  "failure": "InstructorRetryException: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+  "requests": [
+   {
+    "status": 503,
+    "error": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+   }
+  ],
+  "outputs": []
+ },
+ {
+  "run": "pass-1",
+  "case_id": "ans-bd03",
+  "metric": "faithfulness",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "Cuando se utiliza el borrado en cascada, al eliminar la fila principal se eliminan también las filas que dependen de la fila principal."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "Cuando se utiliza el borrado en cascada, al eliminar la fila principal se eliminan también las filas que dependen de la fila principal.",
+      "reason": "El texto indica explícitamente que con borrado en cascada, al eliminar la fila principal se eliminan también las filas que dependen de ella.",
+      "verdict": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "run": "pass-1",
+  "case_id": "ans-bd03",
+  "metric": "answer_relevancy",
+  "score": 0.5433766150407185,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "question": "¿Qué sucede cuando se utiliza el borrado en cascada al eliminar una fila principal?",
+    "noncommittal": 0
+   }
+  ]
+ },
+ {
+  "run": "pass-1",
+  "case_id": "ans-bd03",
+  "metric": "factual_correctness",
+  "score": 0.5,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "El borrado en cascada es una funcionalidad que elimina filas dependientes al eliminar la fila principal.",
+     "La información sobre el borrado en cascada proviene de la fuente [3]."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "El borrado en cascada es una funcionalidad que elimina filas dependientes al eliminar la fila principal.",
+      "reason": "El contexto explica explícitamente que con el borrado en cascada, al eliminar la fila principal se eliminan también las filas que dependen de ella.",
+      "verdict": 1
+     },
+     {
+      "statement": "La información sobre el borrado en cascada proviene de la fuente [3].",
+      "reason": "El contexto no menciona ninguna fuente ni referencia numerada.",
+      "verdict": 0
+     }
+    ]
+   },
+   {
+    "claims": [
+     "Con borrado en cascada, al eliminar la fila principal se eliminan también las filas que dependen de ella.",
+     "La clave foránea garantiza la integridad referencial."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "Con borrado en cascada, al eliminar la fila principal se eliminan también las filas que dependen de ella.",
+      "reason": "El contexto establece explícitamente que cuando se utiliza el borrado en cascada, al eliminar la fila principal se eliminan también las filas que dependen de ella.",
+      "verdict": 1
+     },
+     {
+      "statement": "La clave foránea garantiza la integridad referencial.",
+      "reason": "Aunque es un concepto relacionado con las bases de datos, el contexto proporcionado no menciona nada sobre claves foráneas ni integridad referencial.",
+      "verdict": 0
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "run": "pass-1",
+  "case_id": "ans-bd04",
+  "metric": "faithfulness",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "El proceso de normalización se utiliza para evitar la redundancia de información.",
+     "La normalización consiste en descomponer las tablas siguiendo criterios específicos denominados formas normales.",
+     "La primera forma normal asegura que cada celda guarde un valor atómico.",
+     "La segunda forma normal elimina las dependencias parciales de la clave.",
+     "La tercera forma normal elimina las dependencias entre atributos que no forman parte de la clave."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "El proceso de normalización se utiliza para evitar la redundancia de información.",
+      "reason": "El texto indica explícitamente que la normalización reduce la redundancia descomponiendo las tablas.",
+      "verdict": 1
+     },
+     {
+      "statement": "La normalización consiste en descomponer las tablas siguiendo criterios específicos denominados formas normales.",
+      "reason": "El texto menciona que la normalización reduce la redundancia descomponiendo las tablas y luego describe las formas normales.",
+      "verdict": 1
+     },
+     {
+      "statement": "La primera forma normal asegura que cada celda guarde un valor atómico.",
+      "reason": "El texto afirma explícitamente que en primera forma normal cada celda guarda un valor atómico.",
+      "verdict": 1
+     },
+     {
+      "statement": "La segunda forma normal elimina las dependencias parciales de la clave.",
+      "reason": "El texto afirma explícitamente que en segunda forma normal no hay dependencias parciales de la clave.",
+      "verdict": 1
+     },
+     {
+      "statement": "La tercera forma normal elimina las dependencias entre atributos que no forman parte de la clave.",
+      "reason": "El texto afirma explícitamente que en tercera forma normal no hay dependencias entre atributos que no son clave.",
+      "verdict": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "run": "pass-1",
+  "case_id": "ans-bd04",
+  "metric": "answer_relevancy",
+  "failure": "InstructorRetryException: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+  "requests": [
+   {
+    "status": 503,
+    "error": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+   }
+  ],
+  "outputs": []
+ },
+ {
+  "run": "pass-1",
+  "case_id": "ans-bd04",
+  "metric": "factual_correctness",
+  "failure": "InstructorRetryException: ",
+  "requests": [
+   {
+    "error": "ReadTimeout"
+   }
+  ],
+  "outputs": []
+ }
+]

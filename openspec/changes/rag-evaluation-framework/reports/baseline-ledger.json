@@ -1,0 +1,15 @@
+{
+  "authorised_total": 200,
+  "spent": 160,
+  "explanation": "Real judge requests of the RAGAS baseline of change rag-evaluation-framework. Only the owner edits authorised_total; 0 means nothing is authorised. Each run needs a different total.",
+  "entries": [
+    {
+      "date": "2026-12-22",
+      "mode": "judge",
+      "revision": "de8f60a-wt-1a10ec1efa",
+      "calls": 160,
+      "authorised_total": 200,
+      "note": "full; gemini-3.1-flash-lite"
+    }
+  ]
+}

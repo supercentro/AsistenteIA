@@ -1,0 +1,23 @@
+{
+  "authorised_total": 220,
+  "spent": 170,
+  "explanation": "Real judge requests of change rag-evaluation-framework. Only the owner edits authorised_total; 0 means nothing is authorised. Each run needs a different total.",
+  "entries": [
+    {
+      "date": "2026-12-22",
+      "mode": "judge",
+      "revision": "de8f60a-wt-46be7b88d2",
+      "calls": 20,
+      "authorised_total": 165,
+      "note": "spike; gemini-3.1-flash-lite"
+    },
+    {
+      "date": "2026-12-22",
+      "mode": "judge",
+      "revision": "de8f60a-wt-daf7c7e7bf",
+      "calls": 150,
+      "authorised_total": 220,
+      "note": "spike; gemini-3.1-flash-lite"
+    }
+  ]
+}

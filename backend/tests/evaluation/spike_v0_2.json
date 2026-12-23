@@ -1,0 +1,20 @@
+{
+  "cases": [
+    "ans-ia03",
+    "ans-ia04",
+    "ans-bd03",
+    "ans-bd04",
+    "ans-hi03",
+    "ans-hi04",
+    "ans-hi08",
+    "follow-05",
+    "follow-07",
+    "follow-08"
+  ],
+  "controls": {
+    "ans-ia03": "Ocurre porque los datos nuevos siempre son de peor calidad que los de práctica [1]. El modelo nunca memoriza nada y la regularización empeora el problema [1].",
+    "ans-bd03": "Cuando se borra el registro principal, los registros dependientes se conservan intactos y la base crea automáticamente un nuevo registro principal para ellos [1].",
+    "ans-hi04": "Al terminar el siglo se perdieron Marruecos y Argelia tras una guerra con Francia [1]. La derrota provocó gran entusiasmo entre los intelectuales [1].",
+    "follow-05": "Cuando dos transacciones se bloquean mutuamente, las dos terminan a la vez porque el gestor duplica los datos, así que nunca hace falta cancelar ninguna [1]."
+  }
+}

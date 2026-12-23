@@ -1,0 +1,30 @@
+# Isolated scoring environment of change `rag-evaluation-framework` (design D2). Its lock is separate
+# from the product's on purpose: nothing here is installed in the product images or in its virtualenv.
+[project]
+name = "asistenteia-rag-judge"
+version = "0.1.0"
+description = "Judge-scored RAG quality (experimental, fictitious data only)"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "ragas==0.4.4",
+    # ragas 0.4.x imports a module that langchain-community 0.4 removed
+    "langchain-community>=0.3,<0.4",
+    "instructor[google-genai]",
+    "google-genai",
+    "sentence-transformers==6.2.0",
+    "torch==2.15.0",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.3"]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
