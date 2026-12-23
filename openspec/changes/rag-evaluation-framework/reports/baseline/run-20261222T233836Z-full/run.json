@@ -1,0 +1,10 @@
+{
+ "input_sha256": "8ceaa5d79e211ae8f881fc9b40cd549702784ec9c1e3a2d3ad6db8afcb390577",
+ "plan": "null",
+ "judge_model": "gemini-3.1-flash-lite",
+ "tool": "ragas",
+ "tool_version": "0.4.4",
+ "metric_settings": "{\"abstentions\": \"apart\", \"answer_relevancy_strictness\": 1, \"citation_markers\": \"removed for relevancy and coverage\", \"embeddings\": \"paraphrase-multilingual-MiniLM-L12-v2\", \"follow_up_relevancy\": \"approved standalone question\", \"max_output_tokens\": 4096, \"reference_coverage_mode\": \"claims of the reference found in the answer\", \"safety_filters\": \"off\", \"source_footer\": \"removed\", \"temperature\": 0.01, \"top_p\": 0.1}",
+ "revision": "de8f60a-wt-1a10ec1efa",
+ "endpoint": "provider"
+}

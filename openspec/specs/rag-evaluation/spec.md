@@ -1,7 +1,7 @@
 # rag-evaluation Specification
 
 ## Purpose
-Defines the offline, repeatable measurement of retrieval, refusal and source attribution of the chat pipeline on a versioned fictitious golden set, through the production code path and without any change of product behaviour. The real model is called only on explicit request, bounded by a persistent ledger and never from CI. The answers baseline with the real model was never completed (two partial runs, see TD-067), so only retrieval and refusal are measured.
+Defines the offline, repeatable measurement of retrieval, refusal and source attribution of the chat pipeline on a versioned fictitious golden set, through the production code path and without any change of product behaviour. The real model is called only on explicit request, bounded by a persistent ledger and never from CI. The first two attempts of an answers baseline with the real model (2026-11-23) were partial (TD-067); the runs of 2026-12-05 of change `student-preferences-real-model-evaluation` completed 45 answers each.
 
 ## Requirements
 

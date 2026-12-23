@@ -1,0 +1,34 @@
+{
+  "rows": [
+    {
+      "case_id": "ans-bd07",
+      "faithfulness": 1.0,
+      "human_supported": true,
+      "agrees": true
+    },
+    {
+      "case_id": "ans-bd10",
+      "faithfulness": 1.0,
+      "human_supported": true,
+      "agrees": true
+    },
+    {
+      "case_id": "ans-ia02",
+      "faithfulness": 1.0,
+      "human_supported": true,
+      "agrees": true
+    },
+    {
+      "case_id": "follow-03",
+      "faithfulness": 1.0,
+      "human_supported": true,
+      "agrees": true
+    }
+  ],
+  "negatives": 0,
+  "limits": [
+    "The owner's 49 decisions are identical to earlier AI proposals, so they are not an independent measurement.",
+    "A label judges one cited block against its statements; faithfulness judges the whole answer against every retrieved block.",
+    "The labels cover no answer labelled as not supported: the contrast cannot show whether the judge detects unfaithful answers."
+  ]
+}

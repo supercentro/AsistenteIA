@@ -1,0 +1,188 @@
+"""`python score.py full|spike`: scores a scoring input in the isolated environment.
+
+A real run needs `--allow-real-judge`, a ledger and `GOOGLE_API_KEY`. With `--stub-url` (loopback
+only) a dummy key is used and nothing is spent.
+"""
+
+import argparse
+import asyncio
+import json
+import os
+import shutil
+import sys
+from datetime import UTC, datetime
+from pathlib import Path
+
+from ragas_judge import RagasJudge
+
+from tests.evaluation.judge.authorize import authorize, settle
+from tests.evaluation.judge.gate import RETRY_WAIT_SECONDS, RequestGate
+from tests.evaluation.judge.inputs import load_input
+from tests.evaluation.judge.preflight import check_provenance, preflight
+from tests.evaluation.judge.references import load_references
+from tests.evaluation.judge.report import write_report
+from tests.evaluation.judge.resume import (
+    endpoint_of,
+    fingerprint,
+    load_earlier,
+    scores_of,
+    write_manifest,
+)
+from tests.evaluation.judge.scoring import (
+    COVERAGE_NOTE,
+    INDICATIVE,
+    SCORING_SETTINGS,
+    run_scoring,
+)
+from tests.evaluation.judge.spike import load_plan, run_spike
+from tests.evaluation.safety import HarnessRefusedError, scrub
+
+REFERENCES = Path(__file__).resolve().parents[1] / "tests/evaluation/references/v0.2.json"
+EVALUATION = {
+    "provider": "real judge (provider API)",
+    "stand-in": "simulated judge (local stand-in): these are not results",
+}
+
+
+def _parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="python score.py", description=__doc__)
+    parser.add_argument("mode", choices=["full", "spike"])
+    parser.add_argument("--input", type=Path, required=True)
+    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--plan", type=Path, help="spike plan (required for spike)")
+    parser.add_argument("--model", default="gemini-3.1-flash-lite")
+    parser.add_argument("--max-requests", type=int, required=True)
+    parser.add_argument("--allow-real-judge", action="store_true")
+    parser.add_argument("--ledger", type=Path)
+    parser.add_argument("--stub-url")
+    parser.add_argument("--pause-seconds", type=float, default=6.0)
+    parser.add_argument("--retry-wait-seconds", type=float, default=RETRY_WAIT_SECONDS)
+    parser.add_argument("--resume", type=Path, help="run directory whose scores are reused")
+    parser.add_argument("--revision", default="unknown")
+    return parser
+
+
+def main() -> int:
+    args = _parser().parse_args()
+    stub = args.stub_url is not None
+    key = "stub-key-not-a-secret" if stub else os.environ.get("GOOGLE_API_KEY", "")
+    date = datetime.now(UTC).date().isoformat()
+    try:
+        endpoint = endpoint_of(stand_in=stub, revision=args.revision)
+        data = load_input(args.input)
+        plan = load_plan(args.plan) if args.mode == "spike" else None
+        if not key:
+            raise HarnessRefusedError("GOOGLE_API_KEY is required")
+        if not stub:
+            body = json.loads(REFERENCES.read_text(encoding="utf-8"))
+            check_provenance(data, load_references(REFERENCES, set(body["references"])))
+        gate = RequestGate(
+            args.max_requests,
+            pause_seconds=0.0 if stub else args.pause_seconds,
+            retry_wait_seconds=0.0 if stub else args.retry_wait_seconds,
+        )
+        # Built before the reservation: a setup failure must not spend an authorisation.
+        judge = RagasJudge(model=args.model, api_key=key, gate=gate, stub_url=args.stub_url)
+        made_by = fingerprint(
+            input_bytes=args.input.read_bytes(),
+            plan=plan,
+            judge_model=judge.model,
+            tool=judge.tool,
+            tool_version=judge.tool_version,
+            metric_settings={**judge.metric_settings, **SCORING_SETTINGS},
+            revision=args.revision,
+            endpoint=endpoint,
+        )
+        reused = load_earlier(args.resume, made_by) if args.resume else []
+        earlier = scores_of(reused)
+        planned = preflight(data, plan, args.max_requests, done=earlier)
+        print(f"{planned} judge requests planned (cap {args.max_requests})", flush=True)
+        if args.resume:
+            unusable = sum(value is None for value in earlier.values())
+            print(
+                f"{len(earlier) - unusable} scores and {unusable} unusable results reused from "
+                f"{args.resume.name}",
+                flush=True,
+            )
+        # One new directory per run, written before the reservation: nothing is overwritten and a
+        # run that could not save its results never starts. A refused one leaves no directory.
+        out = args.out / f"run-{datetime.now(UTC):%Y%m%dT%H%M%SZ}-{args.mode}"
+        try:
+            out.mkdir(parents=True)
+            judge.trace.extend(reused)
+            judge.trace_path = out / "trace.json"
+            judge.save_trace()
+            write_manifest(out, made_by)
+        except OSError:
+            raise HarnessRefusedError("the output directory cannot be written") from None
+        try:
+            authorize(
+                base_url=args.stub_url,
+                allow_real_judge=args.allow_real_judge,
+                ledger=args.ledger,
+                max_requests=args.max_requests,
+                date=date,
+                revision=args.revision,
+                note=f"{args.mode}; {args.model}",
+            )
+        except Exception:
+            shutil.rmtree(out, ignore_errors=True)  # created above: only this run's files
+            raise
+        try:
+            if plan:
+                result = asyncio.run(
+                    run_spike(
+                        data,
+                        plan,
+                        judge,
+                        gate,
+                        date=date,
+                        revision=args.revision,
+                        earlier=earlier,
+                    )
+                )
+                path = out / f"{date}-rag-quality-spike-ragas.json"
+                label = {"evaluation": EVALUATION[endpoint], "endpoint": endpoint}
+                body = {**label, "note": INDICATIVE, "coverage": COVERAGE_NOTE, **result}
+                path.write_text(
+                    scrub(json.dumps(body, indent=2, ensure_ascii=False), [key]), encoding="utf-8"
+                )
+                print(json.dumps(result["gates"], indent=2))
+                print(f"requests: {result['requests']}\nreport: {path}")
+                scored = sum(result["gates"]["G4"]["scored"].values())
+            else:
+                report = asyncio.run(
+                    run_scoring(
+                        data, judge, gate, date=date, revision=args.revision, earlier=earlier
+                    )
+                )
+                report.header["evaluation"] = EVALUATION[endpoint]
+                report.header["endpoint"] = endpoint
+                markdown, structured = write_report(report, out, [key])
+                print(f"requests: {report.requests}\nreport: {markdown}\nreport: {structured}")
+                scored = sum(a["scored"] for a in report.aggregates.values())
+        finally:
+            judge.save_trace()
+            problems = {
+                f"{r.get('status', '')} {r.get('error', r.get('finish_reason', ''))}"[:160].strip()
+                for entry in judge.trace
+                if "reused_from" not in entry
+                for r in entry.get("requests", [])
+                if "error" in r or r.get("finish_reason") not in (None, "STOP")
+            }
+            for problem in sorted(problems)[:5]:
+                print(scrub(f"provider problem: {problem}", [key]), file=sys.stderr)
+            if not stub and args.ledger is not None:
+                settle(args.ledger, reserved=args.max_requests, requests=gate.requests)
+        return 0 if gate.closed is None and scored else 1
+    except HarnessRefusedError as refusal:
+        print(scrub(f"refused: {refusal}", [key]), file=sys.stderr)
+        return 2
+    except Exception as failure:  # noqa: BLE001 - never let a traceback carry a secret
+        text = scrub(str(failure), [key])[:200]
+        print(f"unexpected failure ({type(failure).__name__}): {text}", file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

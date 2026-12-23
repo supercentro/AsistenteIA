@@ -15,7 +15,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from tests.evaluation.guards import HarnessRefusedError
+from tests.evaluation.safety import HarnessRefusedError
 
 
 class BudgetExhaustedError(HarnessRefusedError):

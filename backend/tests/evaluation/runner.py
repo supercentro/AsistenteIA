@@ -9,6 +9,7 @@ isolated test database, asks, and removes everything it created (also when it fa
 import asyncio
 import os
 import sys
+import time
 import uuid
 from collections.abc import Awaitable, Callable, Sequence
 from dataclasses import dataclass, field, replace
@@ -47,6 +48,7 @@ from tests.evaluation.guards import (
     plan_model_calls,
 )
 from tests.evaluation.metrics import Retrieved, cut, isolation_violations, retrieval_rows
+from tests.evaluation.performance import CaseTiming, performance
 from tests.evaluation.report import AnswerRecord, Header, Report, ReviewItem
 from tests.sql_support import (
     insert_chunk,
@@ -104,6 +106,8 @@ class _CountingLLM:
         self._pause = pause_seconds
         self._sleep = sleep
         self.calls = 0
+        # Figures of the last call that answered; None after a failed one.
+        self.last: CaseTiming | None = None
 
     async def generate(
         self,
@@ -117,9 +121,21 @@ class _CountingLLM:
         if self.calls > 0 and self._pause > 0:
             await self._sleep(self._pause)
         self.calls += 1
-        return await self._inner.generate(
+        self.last = None
+        started = time.perf_counter()
+        answer = await self._inner.generate(
             system_prompt, user_messages, response_schema=response_schema
         )
+        elapsed = (time.perf_counter() - started) * 1000
+        report = getattr(self._inner, "report", None)
+        self.last = CaseTiming(
+            case_id="",
+            generation_ms=round(elapsed, 1),
+            input_tokens=getattr(report, "input_tokens", None),
+            output_tokens=getattr(report, "output_tokens", None),
+            reasoning_tokens=getattr(report, "reasoning_tokens", None),
+        )
+        return answer
 
 
 def describe_preference(forced: tuple[tuple[str, str], ...]) -> str:
@@ -430,6 +446,7 @@ def _measure(
                     f"{source.filename} (it can never be matched after chunking)"
                 )
     outcomes: dict[str, Retrieved] = {}
+    timings: dict[str, CaseTiming] = {}
     default_contexts: dict[str, RetrievedContext | None] = {}
     for case in golden.cases:
         wide_context = prepare(case, wide)
@@ -438,8 +455,12 @@ def _measure(
             if wide_context is None
             else Retrieved(tuple(wide_context.chunks))
         )
+        started = time.perf_counter()
         default_context = prepare(case, default)
+        elapsed = (time.perf_counter() - started) * 1000
         default_contexts[case.id] = default_context
+        if default_context is not None:  # a denied case retrieves nothing
+            timings[case.id] = CaseTiming(case.id, retrieval_ms=round(elapsed, 1))
         if default_context is not None and wide_context is not None:
             derived = [
                 c.chunk_id
@@ -518,6 +539,10 @@ def _measure(
                     continue
                 finally:
                     service._db.close()  # noqa: SLF001 - the session was opened for this call only
+                if counting.last is not None:
+                    timings[case.id] = replace(
+                        counting.last, case_id=case.id, retrieval_ms=timings[case.id].retrieval_ms
+                    )
                 result = classify_answer(case, answer, context.chunks)
                 results.append(result)
                 answers.append(answer_record(case, answer, result, context.chunks))
@@ -556,4 +581,5 @@ def _measure(
         stale_cases=[r.case_id for r in results if r.stale_markers],
         notes=notes,
         answers=answers,
+        performance=performance(list(timings.values())),
     )

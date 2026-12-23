@@ -89,6 +89,7 @@ Sources: `openspec/changes/archive/2026-10-27-project-scaffold/` and `.../2026-1
 | L89 | Asking for "the official workflow" does not invoke its commands: name them | prompts.md (personal-data-erasure, subjects-and-enrollments) | pending (manual practice) |
 | L90 | A summary table or index copied from its entries drifts from them: 16 of 87 rows of this table were missing | lessons-learned (review of 2026-12-20) | pending (manual practice) |
 | L91 | Archiving moves a change's folder, so evidence paths written before it stop resolving | lessons-learned and technical-debt (review of 2026-12-20) | pending (manual practice) |
+| L92 | A fingerprint over the bytes of a checkout differs between Windows and CI | CI of PR #159 (rag-evaluation-framework) | applied to the golden sets (`.gitattributes`) |
 
 ## Lessons
 
@@ -835,3 +836,10 @@ Sources: `openspec/changes/archive/2026-10-27-project-scaffold/` and `.../2026-1
 - **Preventive measure:** write the path the evidence will have after archive (`openspec/changes/archive/<date>-<name>/...`) when the archive date is known, and check every cited path at archive time.
 - **Status:** pending (manual practice); the existing paths are not corrected by this entry.
 - **Evidence:** existence check of every `openspec/changes/...` path cited in the two documents (2026-12-20); the archived folders exist.
+
+### L92. A fingerprint over the bytes of a checkout differs between Windows and CI
+
+- **What happened:** the judge pins the SHA-256 of the golden set over the files as checked out. It was approved on Windows (CRLF); CI checks out LF, so two unit tests failed on the first run of CI, after every local gate had passed in containers that mounted the Windows working copy.
+- **Preventive measure:** when a hash of repository files is compared with a recorded value, fix the line endings of those files in `.gitattributes`, and run the tests on a clone with `core.autocrlf=false` before publishing.
+- **Status:** applied to `backend/tests/evaluation/golden_set*/**`; the clone check is a manual practice.
+- **Evidence:** PR #159, backend job (2 failed); `openspec/changes/rag-evaluation-framework/reports/2026-12-21-tdd-and-mutation-evidence.md`.

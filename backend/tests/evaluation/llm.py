@@ -11,6 +11,7 @@ from typing import Any
 
 from app.core.config import Settings
 from app.services.llm_service import GeminiLLMService, _status_code
+from app.services.llm_usage import CallReport
 
 
 class RecordingModel:
@@ -36,6 +37,17 @@ class HarnessGeminiService(GeminiLLMService):
     def __init__(self, model: RecordingModel, timeout_seconds: int) -> None:
         super().__init__(model=model, timeout_seconds=timeout_seconds)
         self.recorder = model
+
+    async def generate(
+        self,
+        system_prompt: str,
+        user_messages: list[dict[str, str]],
+        *,
+        response_schema: dict[str, Any] | None = None,
+    ) -> str:
+        # A new report per call: the production wrapper fills it with the provider's usage.
+        self.report = CallReport()
+        return await super().generate(system_prompt, user_messages, response_schema=response_schema)
 
 
 def build_gemini_service(settings: Settings) -> HarnessGeminiService:

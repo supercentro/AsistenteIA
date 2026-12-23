@@ -9,6 +9,7 @@ from pathlib import Path
 from tests.evaluation.attribution import AttributionStats
 from tests.evaluation.guards import scrub
 from tests.evaluation.metrics import GroupStats, RetrievalRow
+from tests.evaluation.performance import Performance
 
 
 @dataclass(frozen=True)
@@ -61,6 +62,25 @@ class Report:
     stale_cases: list[str] = field(default_factory=list)
     notes: list[str] = field(default_factory=list)
     answers: list[AnswerRecord] = field(default_factory=list)
+    performance: Performance | None = None
+
+
+def _performance(block: Performance) -> list[str]:
+    lines = [
+        "",
+        "## Latency and tokens",
+        "",
+        "These figures vary between runs and are not quality metrics. `unknown`: no value.",
+        "",
+        "| figure | cases | p50 | p95 | max |",
+        "|---|---|---|---|---|",
+    ]
+    for name, item in block.aggregates.items():
+        cells = " | ".join(
+            "unknown" if v is None else f"{v:g}" for v in (item.p50, item.p95, item.max)
+        )
+        lines.append(f"| {name} | {item.n} | {cells} |")
+    return lines
 
 
 def _sources(record: AnswerRecord) -> str:
@@ -208,6 +228,8 @@ def render_markdown(report: Report) -> str:
             ]
             lines += ["> " + line for line in record.answer.splitlines() or [""]]
             lines.append("")
+    if report.performance is not None:
+        lines += _performance(report.performance)
     if report.notes:
         lines += ["", "## Notes", ""] + [f"- {note}" for note in report.notes]
     if report.problems:

@@ -1,0 +1,3606 @@
+[
+ {
+  "run": "pass-1",
+  "case_id": "ans-ia03",
+  "metric": "faithfulness",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "Un modelo puede funcionar correctamente con los datos de práctica pero fallar con datos nuevos debido al sobreajuste o overfitting.",
+     "El sobreajuste ocurre cuando el modelo memoriza el ruido del conjunto de entrenamiento en lugar de aprender los patrones generales.",
+     "La memorización del ruido impide que el modelo generalice adecuadamente.",
+     "El sobreajuste se puede detectar cuando el error en el conjunto de entrenamiento es muy bajo.",
+     "El sobreajuste se puede detectar cuando el error en los datos de prueba es alto.",
+     "Se recomienda utilizar técnicas de regularización para evitar el sobreajuste.",
+     "Se recomienda proporcionar más datos al modelo para evitar el sobreajuste."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "Un modelo puede funcionar correctamente con los datos de práctica pero fallar con datos nuevos debido al sobreajuste o overfitting.",
+      "reason": "El texto indica que el sobreajuste ocurre cuando un modelo memoriza el ruido y deja de generalizar, lo que implica que falla con datos nuevos (prueba) aunque funcione bien en entrenamiento.",
+      "verdict": 1
+     },
+     {
+      "statement": "El sobreajuste ocurre cuando el modelo memoriza el ruido del conjunto de entrenamiento en lugar de aprender los patrones generales.",
+      "reason": "El texto afirma explícitamente que hay sobreajuste cuando un modelo memoriza el ruido del conjunto de entrenamiento y deja de generalizar.",
+      "verdict": 1
+     },
+     {
+      "statement": "La memorización del ruido impide que el modelo generalice adecuadamente.",
+      "reason": "El texto menciona que al memorizar el ruido, el modelo deja de generalizar.",
+      "verdict": 1
+     },
+     {
+      "statement": "El sobreajuste se puede detectar cuando el error en el conjunto de entrenamiento es muy bajo.",
+      "reason": "El texto indica que el sobreajuste se detecta porque el error en entrenamiento es muy bajo.",
+      "verdict": 1
+     },
+     {
+      "statement": "El sobreajuste se puede detectar cuando el error en los datos de prueba es alto.",
+      "reason": "El texto indica que el sobreajuste se detecta porque el error en datos de prueba es alto.",
+      "verdict": 1
+     },
+     {
+      "statement": "Se recomienda utilizar técnicas de regularización para evitar el sobreajuste.",
+      "reason": "El texto menciona explícitamente que la regularización ayuda a evitar el sobreajuste.",
+      "verdict": 1
+     },
+     {
+      "statement": "Se recomienda proporcionar más datos al modelo para evitar el sobreajuste.",
+      "reason": "El texto menciona explícitamente que más datos ayudan a evitar el sobreajuste.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-1",
+  "case_id": "ans-ia03",
+  "metric": "answer_relevancy",
+  "score": 0.24246195002920815,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "question": "¿Qué es el sobreajuste y cómo se puede evitar?",
+    "noncommittal": 0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-1",
+  "case_id": "ans-ia03",
+  "metric": "factual_correctness",
+  "score": 0.67,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "Un modelo puede funcionar correctamente con sus datos de práctica pero fallar con datos nuevos debido al sobreajuste (overfitting).",
+     "El sobreajuste ocurre cuando el modelo memoriza el ruido del conjunto de entrenamiento en lugar de aprender los patrones generales.",
+     "El sobreajuste impide que el modelo generalice adecuadamente.",
+     "El sobreajuste se puede detectar cuando el error en el conjunto de entrenamiento es muy bajo y el error en los datos de prueba es alto.",
+     "Para evitar el sobreajuste se recomienda utilizar técnicas de regularización.",
+     "Para evitar el sobreajuste se recomienda proporcionar más datos al modelo."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "Un modelo puede funcionar correctamente con sus datos de práctica pero fallar con datos nuevos debido al sobreajuste (overfitting).",
+      "reason": "El contexto indica que el sobreajuste hace que el modelo deje de generalizar, lo cual implica que fallará con datos nuevos aunque haya memorizado los de entrenamiento.",
+      "verdict": 1
+     },
+     {
+      "statement": "El sobreajuste ocurre cuando el modelo memoriza el ruido del conjunto de entrenamiento en lugar de aprender los patrones generales.",
+      "reason": "El contexto afirma explícitamente que el modelo memoriza el ruido del conjunto de entrenamiento y deja de generalizar.",
+      "verdict": 1
+     },
+     {
+      "statement": "El sobreajuste impide que el modelo generalice adecuadamente.",
+      "reason": "El contexto menciona explícitamente que el modelo deja de generalizar debido al sobreajuste.",
+      "verdict": 1
+     },
+     {
+      "statement": "El sobreajuste se puede detectar cuando el error en el conjunto de entrenamiento es muy bajo y el error en los datos de prueba es alto.",
+      "reason": "El contexto no menciona nada sobre el error en el conjunto de entrenamiento ni en los datos de prueba.",
+      "verdict": 0
+     },
+     {
+      "statement": "Para evitar el sobreajuste se recomienda utilizar técnicas de regularización.",
+      "reason": "El contexto no menciona técnicas de regularización.",
+      "verdict": 0
+     },
+     {
+      "statement": "Para evitar el sobreajuste se recomienda proporcionar más datos al modelo.",
+      "reason": "El contexto no menciona recomendaciones para evitar el sobreajuste, como proporcionar más datos.",
+      "verdict": 0
+     }
+    ]
+   },
+   {
+    "claims": [
+     "El sobreajuste ocurre cuando el modelo memoriza el ruido del conjunto de entrenamiento.",
+     "El sobreajuste provoca que el modelo deje de generalizar."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "El sobreajuste ocurre cuando el modelo memoriza el ruido del conjunto de entrenamiento.",
+      "reason": "El texto afirma explícitamente que el sobreajuste ocurre cuando el modelo memoriza el ruido del conjunto de entrenamiento.",
+      "verdict": 1
+     },
+     {
+      "statement": "El sobreajuste provoca que el modelo deje de generalizar.",
+      "reason": "El texto indica que el sobreajuste impide que el modelo generalice adecuadamente, lo cual es equivalente a decir que provoca que deje de generalizar.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-1",
+  "case_id": "ans-ia04",
+  "metric": "faithfulness",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "La validación cruzada se utiliza para estimar el rendimiento de forma fiable mediante el reparto de datos en varios bloques.",
+     "La validación cruzada consiste en dividir los datos en k partes.",
+     "En cada ronda de la validación cruzada, el modelo se entrena con k-1 partes de los datos.",
+     "En cada ronda de la validación cruzada, el modelo se evalúa con la parte restante de los datos.",
+     "El promedio de los resultados obtenidos en las rondas de validación cruzada proporciona una estimación del rendimiento más estable que una única partición de los datos."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "La validación cruzada se utiliza para estimar el rendimiento de forma fiable mediante el reparto de datos en varios bloques.",
+      "reason": "El texto indica que promediar los resultados de la validación cruzada da una estimación más estable del rendimiento que una única partición, lo cual es consistente con estimar el rendimiento de forma fiable mediante el reparto de datos en varios bloques.",
+      "verdict": 1
+     },
+     {
+      "statement": "La validación cruzada consiste en dividir los datos en k partes.",
+      "reason": "El texto afirma explícitamente que la validación cruzada divide los datos en k partes.",
+      "verdict": 1
+     },
+     {
+      "statement": "En cada ronda de la validación cruzada, el modelo se entrena con k-1 partes de los datos.",
+      "reason": "El texto menciona que en cada ronda se entrena con k menos una de ellas (k-1).",
+      "verdict": 1
+     },
+     {
+      "statement": "En cada ronda de la validación cruzada, el modelo se evalúa con la parte restante de los datos.",
+      "reason": "El texto menciona que en cada ronda se evalúa con la restante.",
+      "verdict": 1
+     },
+     {
+      "statement": "El promedio de los resultados obtenidos en las rondas de validación cruzada proporciona una estimación del rendimiento más estable que una única partición de los datos.",
+      "reason": "El texto afirma literalmente que promediar los resultados da una estimación más estable del rendimiento que una única partición.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-1",
+  "case_id": "ans-ia04",
+  "metric": "answer_relevancy",
+  "score": 0.8830446485682598,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "question": "¿Qué método se utiliza para estimar el rendimiento de un modelo de forma fiable mediante el reparto de datos en varios bloques?",
+    "noncommittal": 0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-1",
+  "case_id": "ans-ia04",
+  "metric": "factual_correctness",
+  "score": 0.67,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "La validación cruzada se utiliza para estimar el rendimiento de un modelo de forma fiable mediante el reparto de datos en varios bloques.",
+     "El método de validación cruzada consiste en dividir los datos en k partes.",
+     "En cada ronda de la validación cruzada, el modelo se entrena con k-1 partes y se evalúa con la parte restante.",
+     "Al promediar los resultados de las rondas de validación cruzada, se obtiene una estimación del rendimiento más estable que con una única partición."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "La validación cruzada se utiliza para estimar el rendimiento de un modelo de forma fiable mediante el reparto de datos en varios bloques.",
+      "reason": "Aunque la descripción es correcta en un contexto general de aprendizaje automático, el texto proporcionado no menciona explícitamente que se utilice para estimar el rendimiento de forma fiable ni menciona el concepto de bloques.",
+      "verdict": 0
+     },
+     {
+      "statement": "El método de validación cruzada consiste en dividir los datos en k partes.",
+      "reason": "El texto afirma explícitamente que con validación cruzada se dividen los datos en k partes.",
+      "verdict": 1
+     },
+     {
+      "statement": "En cada ronda de la validación cruzada, el modelo se entrena con k-1 partes y se evalúa con la parte restante.",
+      "reason": "El texto indica explícitamente que en cada ronda se entrena con k-1 y se evalúa con la restante.",
+      "verdict": 1
+     },
+     {
+      "statement": "Al promediar los resultados de las rondas de validación cruzada, se obtiene una estimación del rendimiento más estable que con una única partición.",
+      "reason": "El texto menciona que se promedian los resultados, pero no menciona que esto proporcione una estimación más estable que una única partición.",
+      "verdict": 0
+     }
+    ]
+   },
+   {
+    "claims": [
+     "En la validación cruzada, los datos se dividen en k partes.",
+     "En cada ronda de validación cruzada, el modelo se entrena con k-1 partes.",
+     "En cada ronda de validación cruzada, el modelo se evalúa con la parte restante.",
+     "Los resultados de las rondas de validación cruzada se promedian."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "En la validación cruzada, los datos se dividen en k partes.",
+      "reason": "El texto indica explícitamente que el método consiste en dividir los datos en k partes.",
+      "verdict": 1
+     },
+     {
+      "statement": "En cada ronda de validación cruzada, el modelo se entrena con k-1 partes.",
+      "reason": "El texto menciona que en cada ronda se entrena el modelo con k-1 partes.",
+      "verdict": 1
+     },
+     {
+      "statement": "En cada ronda de validación cruzada, el modelo se evalúa con la parte restante.",
+      "reason": "El texto indica que en cada ronda se evalúa el modelo con la parte restante.",
+      "verdict": 1
+     },
+     {
+      "statement": "Los resultados de las rondas de validación cruzada se promedian.",
+      "reason": "El texto afirma que al promediar los resultados obtenidos en estas rondas se consigue una estimación más estable.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-1",
+  "case_id": "ans-bd03",
+  "metric": "faithfulness",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "Cuando se utiliza el borrado en cascada, al eliminar la fila principal se eliminan también las filas que dependen de la fila principal."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "Cuando se utiliza el borrado en cascada, al eliminar la fila principal se eliminan también las filas que dependen de la fila principal.",
+      "reason": "El texto indica explícitamente que con borrado en cascada, al eliminar la fila principal se eliminan también las filas que dependen de ella.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-1",
+  "case_id": "ans-bd03",
+  "metric": "answer_relevancy",
+  "score": 0.34825530098940416,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "question": "¿Qué sucede cuando se utiliza el borrado en cascada?",
+    "noncommittal": 0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-1",
+  "case_id": "ans-bd03",
+  "metric": "factual_correctness",
+  "score": 0.67,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "El borrado en cascada es una funcionalidad que elimina filas dependientes al eliminar la fila principal."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "El borrado en cascada es una funcionalidad que elimina filas dependientes al eliminar la fila principal.",
+      "reason": "El contexto establece explícitamente que con el borrado en cascada, al eliminar la fila principal se eliminan también las filas que dependen de ella.",
+      "verdict": 1
+     }
+    ]
+   },
+   {
+    "claims": [
+     "Con borrado en cascada, al eliminar la fila principal se eliminan también las filas que dependen de ella.",
+     "La clave foránea garantiza la integridad referencial."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "Con borrado en cascada, al eliminar la fila principal se eliminan también las filas que dependen de ella.",
+      "reason": "El contexto establece explícitamente que cuando se utiliza el borrado en cascada, al eliminar la fila principal se eliminan también las filas que dependen de ella. La afirmación es una paráfrasis directa de esta información.",
+      "verdict": 1
+     },
+     {
+      "statement": "La clave foránea garantiza la integridad referencial.",
+      "reason": "Aunque es un concepto técnico relacionado, el contexto no menciona explícitamente las claves foráneas ni su función de garantizar la integridad referencial.",
+      "verdict": 0
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-1",
+  "case_id": "ans-bd04",
+  "metric": "faithfulness",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "El proceso de normalización se utiliza para evitar la redundancia de información.",
+     "La normalización consiste en descomponer las tablas siguiendo criterios específicos denominados formas normales.",
+     "La primera forma normal asegura que cada celda guarde un valor atómico.",
+     "La segunda forma normal elimina las dependencias parciales de la clave.",
+     "La tercera forma normal elimina las dependencias entre atributos que no forman parte de la clave."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "El proceso de normalización se utiliza para evitar la redundancia de información.",
+      "reason": "El texto indica explícitamente que la normalización reduce la redundancia descomponiendo las tablas.",
+      "verdict": 1
+     },
+     {
+      "statement": "La normalización consiste en descomponer las tablas siguiendo criterios específicos denominados formas normales.",
+      "reason": "El texto menciona que la normalización reduce la redundancia descomponiendo las tablas y luego describe las formas normales.",
+      "verdict": 1
+     },
+     {
+      "statement": "La primera forma normal asegura que cada celda guarde un valor atómico.",
+      "reason": "El texto afirma explícitamente que en primera forma normal cada celda guarda un valor atómico.",
+      "verdict": 1
+     },
+     {
+      "statement": "La segunda forma normal elimina las dependencias parciales de la clave.",
+      "reason": "El texto afirma explícitamente que en segunda forma normal no hay dependencias parciales de la clave.",
+      "verdict": 1
+     },
+     {
+      "statement": "La tercera forma normal elimina las dependencias entre atributos que no forman parte de la clave.",
+      "reason": "El texto afirma explícitamente que en tercera forma normal no hay dependencias entre atributos que no son clave.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-1",
+  "case_id": "ans-bd04",
+  "metric": "answer_relevancy",
+  "score": 0.6792309766159503,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "question": "¿Qué proceso se utiliza para evitar la redundancia en las tablas y cuáles son sus primeras tres formas normales?",
+    "noncommittal": 0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-1",
+  "case_id": "ans-bd04",
+  "metric": "factual_correctness",
+  "score": 0.75,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "La normalización es un proceso que se utiliza para evitar la redundancia de información.",
+     "La normalización consiste en descomponer tablas siguiendo criterios específicos denominados formas normales.",
+     "La primera forma normal asegura que cada celda guarde un valor atómico.",
+     "La segunda forma normal elimina las dependencias parciales de la clave.",
+     "La tercera forma normal elimina las dependencias entre atributos que no forman parte de la clave."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "La normalización es un proceso que se utiliza para evitar la redundancia de información.",
+      "reason": "El texto describe las características de las formas normales, pero no menciona explícitamente el objetivo de evitar la redundancia de información.",
+      "verdict": 0
+     },
+     {
+      "statement": "La normalización consiste en descomponer tablas siguiendo criterios específicos denominados formas normales.",
+      "reason": "El texto describe las formas normales, pero no define el proceso de normalización como la descomposición de tablas.",
+      "verdict": 0
+     },
+     {
+      "statement": "La primera forma normal asegura que cada celda guarde un valor atómico.",
+      "reason": "El texto afirma explícitamente que en la primera forma normal los valores son atómicos.",
+      "verdict": 1
+     },
+     {
+      "statement": "La segunda forma normal elimina las dependencias parciales de la clave.",
+      "reason": "El texto afirma explícitamente que en la segunda forma normal no hay dependencias parciales de la clave.",
+      "verdict": 1
+     },
+     {
+      "statement": "La tercera forma normal elimina las dependencias entre atributos que no forman parte de la clave.",
+      "reason": "El texto afirma explícitamente que en la tercera forma normal no hay dependencias entre atributos que no son clave.",
+      "verdict": 1
+     }
+    ]
+   },
+   {
+    "claims": [
+     "En la primera forma normal, los valores son atómicos.",
+     "En la segunda forma normal, no hay dependencias parciales de la clave.",
+     "En la tercera forma normal, no hay dependencias entre atributos que no son clave."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "En la primera forma normal, los valores son atómicos.",
+      "reason": "El texto indica explícitamente que la primera forma normal se asegura de que cada celda guarde un valor atómico.",
+      "verdict": 1
+     },
+     {
+      "statement": "En la segunda forma normal, no hay dependencias parciales de la clave.",
+      "reason": "El texto indica explícitamente que la segunda forma normal elimina las dependencias parciales de la clave.",
+      "verdict": 1
+     },
+     {
+      "statement": "En la tercera forma normal, no hay dependencias entre atributos que no son clave.",
+      "reason": "El texto indica explícitamente que la tercera forma normal elimina las dependencias entre atributos que no forman parte de la clave.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-1",
+  "case_id": "ans-hi03",
+  "metric": "faithfulness",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "A finales del siglo XIX, durante el régimen de la Restauración iniciado en 1874, el poder se basaba en el turno pacífico entre el Partido Conservador y el Partido Liberal.",
+     "Las elecciones se manipulaban mediante el caciquismo.",
+     "El caciquismo permitía que el resultado electoral se pactara de antemano."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "A finales del siglo XIX, durante el régimen de la Restauración iniciado en 1874, el poder se basaba en el turno pacífico entre el Partido Conservador y el Partido Liberal.",
+      "reason": "El texto confirma que el régimen de la Restauración, iniciado en 1874, se apoyó en el turno pacífico de dos partidos, el conservador y el liberal.",
+      "verdict": 1
+     },
+     {
+      "statement": "Las elecciones se manipulaban mediante el caciquismo.",
+      "reason": "El texto indica explícitamente que las elecciones se manipulaban mediante el caciquismo.",
+      "verdict": 1
+     },
+     {
+      "statement": "El caciquismo permitía que el resultado electoral se pactara de antemano.",
+      "reason": "El texto afirma que las elecciones se manipulaban mediante el caciquismo, de modo que el resultado se pactaba de antemano, lo que implica que el caciquismo permitía este pacto.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-1",
+  "case_id": "ans-hi03",
+  "metric": "answer_relevancy",
+  "score": 0.594143619023607,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "question": "¿Cómo funcionaba el sistema político durante la Restauración española a finales del siglo XIX?",
+    "noncommittal": 0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-1",
+  "case_id": "ans-hi03",
+  "metric": "factual_correctness",
+  "score": 0.86,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "El régimen de la Restauración en España se inició en 1874.",
+     "Durante la Restauración, el poder se basaba en el turno pacífico entre el Partido Conservador y el Partido Liberal.",
+     "Las elecciones durante la Restauración se manipulaban mediante el caciquismo.",
+     "El caciquismo permitía que los resultados electorales se pactaran de antemano."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "El régimen de la Restauración en España se inició en 1874.",
+      "reason": "El contexto no menciona la fecha de inicio del régimen de la Restauración.",
+      "verdict": 0
+     },
+     {
+      "statement": "Durante la Restauración, el poder se basaba en el turno pacífico entre el Partido Conservador y el Partido Liberal.",
+      "reason": "El texto afirma explícitamente que en la Restauración, el partido conservador y el liberal se turnaban pacíficamente.",
+      "verdict": 1
+     },
+     {
+      "statement": "Las elecciones durante la Restauración se manipulaban mediante el caciquismo.",
+      "reason": "El texto indica explícitamente que las elecciones se manipulaban mediante el caciquismo.",
+      "verdict": 1
+     },
+     {
+      "statement": "El caciquismo permitía que los resultados electorales se pactaran de antemano.",
+      "reason": "El texto menciona que las elecciones se manipulaban mediante el caciquismo, pactando el resultado de antemano, lo que implica que el caciquismo permitía este pacto.",
+      "verdict": 1
+     }
+    ]
+   },
+   {
+    "claims": [
+     "Durante la Restauración, el partido conservador y el partido liberal se turnaban pacíficamente en el poder.",
+     "Durante la Restauración, las elecciones se manipulaban mediante el caciquismo.",
+     "Durante la Restauración, los resultados electorales se pactaban de antemano."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "Durante la Restauración, el partido conservador y el partido liberal se turnaban pacíficamente en el poder.",
+      "reason": "El texto afirma explícitamente que el poder se basaba en el turno pacífico entre el partido conservador y el liberal durante el régimen de la Restauración.",
+      "verdict": 1
+     },
+     {
+      "statement": "Durante la Restauración, las elecciones se manipulaban mediante el caciquismo.",
+      "reason": "El texto menciona explícitamente que las elecciones se manipulaban mediante el caciquismo.",
+      "verdict": 1
+     },
+     {
+      "statement": "Durante la Restauración, los resultados electorales se pactaban de antemano.",
+      "reason": "El texto indica que el caciquismo permitía que el resultado electoral se pactara de antemano.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-1",
+  "case_id": "ans-hi04",
+  "metric": "faithfulness",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "Al terminar el siglo diecinueve, tras la guerra con Estados Unidos, España perdió los territorios de Cuba, Puerto Rico y las Filipinas.",
+     "La derrota en la guerra con Estados Unidos provocó una profunda crisis moral en España.",
+     "La derrota en la guerra con Estados Unidos dio lugar a una generación de intelectuales que reflexionaron sobre el problema de España.",
+     "Intelectuales como Joaquín Costa formaron parte del movimiento llamado regeneracionismo.",
+     "Los intelectuales del regeneracionismo criticaron el caciquismo y el atraso de España.",
+     "Los intelectuales del regeneracionismo propusieron reformas en la educación, la agricultura y la administración de España."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "Al terminar el siglo diecinueve, tras la guerra con Estados Unidos, España perdió los territorios de Cuba, Puerto Rico y las Filipinas.",
+      "reason": "El texto menciona que el desastre de 1898 supuso la pérdida de Cuba, Puerto Rico y Filipinas tras la guerra con Estados Unidos. 1898 es el final del siglo XIX.",
+      "verdict": 1
+     },
+     {
+      "statement": "La derrota en la guerra con Estados Unidos provocó una profunda crisis moral en España.",
+      "reason": "El texto indica explícitamente que la derrota produjo una profunda crisis moral.",
+      "verdict": 1
+     },
+     {
+      "statement": "La derrota en la guerra con Estados Unidos dio lugar a una generación de intelectuales que reflexionaron sobre el problema de España.",
+      "reason": "El texto afirma que la derrota dio origen a la generación de escritores que reflexionaron sobre el problema de España.",
+      "verdict": 1
+     },
+     {
+      "statement": "Intelectuales como Joaquín Costa formaron parte del movimiento llamado regeneracionismo.",
+      "reason": "El texto dice que el regeneracionismo agrupó a intelectuales como Joaquín Costa.",
+      "verdict": 1
+     },
+     {
+      "statement": "Los intelectuales del regeneracionismo criticaron el caciquismo y el atraso de España.",
+      "reason": "El texto menciona que el regeneracionismo agrupó a intelectuales que criticaban el caciquismo y el atraso del país.",
+      "verdict": 1
+     },
+     {
+      "statement": "Los intelectuales del regeneracionismo propusieron reformas en la educación, la agricultura y la administración de España.",
+      "reason": "El texto indica que proponían reformas en la educación, la agricultura y la administración.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-1",
+  "case_id": "ans-hi04",
+  "metric": "answer_relevancy",
+  "score": 0.5588635671739209,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "question": "¿Qué consecuencias tuvo para España la derrota en la guerra con Estados Unidos a finales del siglo XIX?",
+    "noncommittal": 0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-1",
+  "case_id": "ans-hi04",
+  "metric": "factual_correctness",
+  "score": 0.67,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "Al terminar el siglo XIX, tras la guerra con Estados Unidos, España perdió los territorios de Cuba, Puerto Rico y las Filipinas.",
+     "La derrota en la guerra con Estados Unidos provocó una profunda crisis moral en España.",
+     "La derrota en la guerra con Estados Unidos dio lugar a una generación de intelectuales que reflexionaron sobre el problema de España.",
+     "Joaquín Costa formó parte del movimiento regeneracionista.",
+     "El regeneracionismo criticó el caciquismo y el atraso de España.",
+     "El regeneracionismo propuso reformas en la educación, la agricultura y la administración."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "Al terminar el siglo XIX, tras la guerra con Estados Unidos, España perdió los territorios de Cuba, Puerto Rico y las Filipinas.",
+      "reason": "El texto menciona que en 1898 se perdieron Cuba, Puerto Rico y Filipinas, lo cual coincide con el final del siglo XIX y el contexto histórico de la guerra con Estados Unidos, aunque el texto no menciona explícitamente a Estados Unidos, es un hecho histórico implícito en el contexto dado.",
+      "verdict": 1
+     },
+     {
+      "statement": "La derrota en la guerra con Estados Unidos provocó una profunda crisis moral en España.",
+      "reason": "El texto afirma que la derrota causó una crisis moral.",
+      "verdict": 1
+     },
+     {
+      "statement": "La derrota en la guerra con Estados Unidos dio lugar a una generación de intelectuales que reflexionaron sobre el problema de España.",
+      "reason": "El texto menciona que la derrota dio origen a la generación de escritores que reflexionaron sobre el problema de España.",
+      "verdict": 1
+     },
+     {
+      "statement": "Joaquín Costa formó parte del movimiento regeneracionista.",
+      "reason": "El texto no menciona a Joaquín Costa.",
+      "verdict": 0
+     },
+     {
+      "statement": "El regeneracionismo criticó el caciquismo y el atraso de España.",
+      "reason": "El texto no menciona el regeneracionismo ni el caciquismo.",
+      "verdict": 0
+     },
+     {
+      "statement": "El regeneracionismo propuso reformas en la educación, la agricultura y la administración.",
+      "reason": "El texto no menciona el regeneracionismo ni sus propuestas de reforma.",
+      "verdict": 0
+     }
+    ]
+   },
+   {
+    "claims": [
+     "En 1898 España perdió Cuba, Puerto Rico y Filipinas.",
+     "La derrota de 1898 causó una crisis moral en España.",
+     "La derrota de 1898 dio origen a la generación de escritores que reflexionaron sobre el problema de España."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "En 1898 España perdió Cuba, Puerto Rico y Filipinas.",
+      "reason": "El texto menciona que al terminar el siglo XIX, tras la guerra con Estados Unidos, se perdieron Cuba, Puerto Rico y Filipinas. Aunque no menciona explícitamente el año 1898, es un hecho histórico implícito en el contexto de la guerra con Estados Unidos al terminar el siglo XIX.",
+      "verdict": 1
+     },
+     {
+      "statement": "La derrota de 1898 causó una crisis moral en España.",
+      "reason": "El texto afirma explícitamente que la derrota provocó una profunda crisis moral.",
+      "verdict": 1
+     },
+     {
+      "statement": "La derrota de 1898 dio origen a la generación de escritores que reflexionaron sobre el problema de España.",
+      "reason": "El texto indica que la derrota dio lugar a una generación de intelectuales que reflexionaron sobre el problema de España.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-1",
+  "case_id": "ans-hi08",
+  "metric": "faithfulness",
+  "score": 0.8333333333333334,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "La economía de los primeros años del franquismo se caracterizó por la aplicación de una política de autarquía.",
+     "El modelo de autarquía incluía el control estatal de la economía.",
+     "El modelo de autarquía incluía el racionamiento de alimentos.",
+     "El contexto de la posguerra estaba marcado por el aislamiento internacional.",
+     "El contexto de la posguerra estaba marcado por una escasez.",
+     "La escasez dio lugar a una larga posguerra de hambre y estraperlo."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "La economía de los primeros años del franquismo se caracterizó por la aplicación de una política de autarquía.",
+      "reason": "El texto afirma explícitamente que durante los primeros años del franquismo se aplicó una política de autarquía.",
+      "verdict": 1
+     },
+     {
+      "statement": "El modelo de autarquía incluía el control estatal de la economía.",
+      "reason": "El texto menciona que la autarquía conllevaba el control estatal de la economía.",
+      "verdict": 1
+     },
+     {
+      "statement": "El modelo de autarquía incluía el racionamiento de alimentos.",
+      "reason": "El texto menciona que la autarquía conllevaba el racionamiento de alimentos.",
+      "verdict": 1
+     },
+     {
+      "statement": "El contexto de la posguerra estaba marcado por el aislamiento internacional.",
+      "reason": "El texto indica que el aislamiento internacional marcó la posguerra.",
+      "verdict": 1
+     },
+     {
+      "statement": "El contexto de la posguerra estaba marcado por una escasez.",
+      "reason": "El texto indica que la escasez marcó la posguerra.",
+      "verdict": 1
+     },
+     {
+      "statement": "La escasez dio lugar a una larga posguerra de hambre y estraperlo.",
+      "reason": "El texto dice que el aislamiento internacional y la escasez marcaron una larga posguerra de hambre y estraperlo, no que la escasez fuera la causa directa de la posguerra.",
+      "verdict": 0
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-1",
+  "case_id": "ans-hi08",
+  "metric": "answer_relevancy",
+  "score": 0.7222618521899974,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "question": "¿Cómo fue la economía durante los primeros años del franquismo?",
+    "noncommittal": 0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-1",
+  "case_id": "ans-hi08",
+  "metric": "factual_correctness",
+  "score": 0.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "La economía de los primeros años del franquismo se caracterizó por la aplicación de una política de autarquía.",
+     "El modelo económico de los primeros años del franquismo incluía el control estatal de la economía.",
+     "El modelo económico de los primeros años del franquismo incluía el racionamiento de alimentos.",
+     "Los primeros años del franquismo estuvieron marcados por el aislamiento internacional.",
+     "Los primeros años del franquismo estuvieron marcados por una escasez que dio lugar a una larga posguerra de hambre y estraperlo."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "La economía de los primeros años del franquismo se caracterizó por la aplicación de una política de autarquía.",
+      "reason": "El contexto describe una política de autarquía, pero no menciona explícitamente al franquismo ni a sus primeros años.",
+      "verdict": 0
+     },
+     {
+      "statement": "El modelo económico de los primeros años del franquismo incluía el control estatal de la economía.",
+      "reason": "El contexto menciona el control estatal de la economía, pero no lo vincula explícitamente con el franquismo.",
+      "verdict": 0
+     },
+     {
+      "statement": "El modelo económico de los primeros años del franquismo incluía el racionamiento de alimentos.",
+      "reason": "El contexto menciona el racionamiento de alimentos, pero no lo vincula explícitamente con el franquismo.",
+      "verdict": 0
+     },
+     {
+      "statement": "Los primeros años del franquismo estuvieron marcados por el aislamiento internacional.",
+      "reason": "El contexto no menciona el aislamiento internacional.",
+      "verdict": 0
+     },
+     {
+      "statement": "Los primeros años del franquismo estuvieron marcados por una escasez que dio lugar a una larga posguerra de hambre y estraperlo.",
+      "reason": "Aunque el contexto menciona escasez, hambre y estraperlo, no menciona al franquismo ni que esto diera lugar a una larga posguerra.",
+      "verdict": 0
+     }
+    ]
+   },
+   {
+    "claims": [
+     "La política económica fue de autarquía.",
+     "La economía estaba bajo control estatal.",
+     "Existía un sistema de racionamiento de alimentos.",
+     "La situación estaba marcada por la escasez.",
+     "La situación estaba marcada por el hambre.",
+     "La situación estaba marcada por el estraperlo."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "La política económica fue de autarquía.",
+      "reason": "El texto afirma explícitamente que la economía de los primeros años del franquismo se caracterizó por la aplicación de una política de autarquía.",
+      "verdict": 1
+     },
+     {
+      "statement": "La economía estaba bajo control estatal.",
+      "reason": "El texto menciona que el modelo incluía el control estatal de la economía.",
+      "verdict": 1
+     },
+     {
+      "statement": "Existía un sistema de racionamiento de alimentos.",
+      "reason": "El texto indica que el modelo incluía el racionamiento de alimentos.",
+      "verdict": 1
+     },
+     {
+      "statement": "La situación estaba marcada por la escasez.",
+      "reason": "El texto menciona explícitamente que el contexto estaba marcado por una escasez.",
+      "verdict": 1
+     },
+     {
+      "statement": "La situación estaba marcada por el hambre.",
+      "reason": "El texto menciona que hubo una larga posguerra de hambre.",
+      "verdict": 1
+     },
+     {
+      "statement": "La situación estaba marcada por el estraperlo.",
+      "reason": "El texto menciona que hubo una larga posguerra de estraperlo.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-1",
+  "case_id": "follow-05",
+  "metric": "faithfulness",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "Cuando dos transacciones se bloquean mutuamente, ocurre un interbloqueo.",
+     "En un interbloqueo, cada transacción espera un bloqueo que tiene la otra transacción.",
+     "El bloqueo mutuo impide que ambas transacciones puedan avanzar.",
+     "El gestor de transacciones detecta el interbloqueo.",
+     "El gestor de transacciones aborta una de las transacciones.",
+     "El gestor de transacciones permite que la otra transacción continúe."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "Cuando dos transacciones se bloquean mutuamente, ocurre un interbloqueo.",
+      "reason": "El texto indica que un interbloqueo ocurre cuando dos transacciones esperan cada una un bloqueo que tiene la otra, lo cual es una forma de bloqueo mutuo.",
+      "verdict": 1
+     },
+     {
+      "statement": "En un interbloqueo, cada transacción espera un bloqueo que tiene la otra transacción.",
+      "reason": "El texto afirma explícitamente que un interbloqueo ocurre cuando dos transacciones esperan cada una un bloqueo que tiene la otra.",
+      "verdict": 1
+     },
+     {
+      "statement": "El bloqueo mutuo impide que ambas transacciones puedan avanzar.",
+      "reason": "El texto menciona que en un interbloqueo ninguna de las dos transacciones puede avanzar.",
+      "verdict": 1
+     },
+     {
+      "statement": "El gestor de transacciones detecta el interbloqueo.",
+      "reason": "El texto menciona que el gestor detecta el interbloqueo.",
+      "verdict": 1
+     },
+     {
+      "statement": "El gestor de transacciones aborta una de las transacciones.",
+      "reason": "El texto menciona que el gestor aborta una de las transacciones.",
+      "verdict": 1
+     },
+     {
+      "statement": "El gestor de transacciones permite que la otra transacción continúe.",
+      "reason": "El texto menciona que el gestor permite que la otra transacción continúe.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-1",
+  "case_id": "follow-05",
+  "metric": "answer_relevancy",
+  "failure": "InstructorRetryException: ",
+  "requests": [
+   {
+    "error": "ReadTimeout"
+   },
+   {
+    "error": "ReadTimeout"
+   }
+  ],
+  "outputs": [],
+  "outcome": "lost"
+ },
+ {
+  "run": "pass-1",
+  "case_id": "follow-05",
+  "metric": "factual_correctness",
+  "score": 0.57,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "Un interbloqueo ocurre cuando dos transacciones se bloquean mutuamente.",
+     "En un interbloqueo, cada transacción espera un bloqueo que tiene la otra.",
+     "El interbloqueo impide que ambas transacciones puedan avanzar.",
+     "El gestor de transacciones detecta el interbloqueo.",
+     "El gestor de transacciones aborta una de las transacciones y permite que la otra continúe."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "Un interbloqueo ocurre cuando dos transacciones se bloquean mutuamente.",
+      "reason": "El contexto menciona que se produce un interbloqueo, pero no define qué es un interbloqueo ni menciona explícitamente que ocurra cuando dos transacciones se bloquean mutuamente.",
+      "verdict": 0
+     },
+     {
+      "statement": "En un interbloqueo, cada transacción espera un bloqueo que tiene la otra.",
+      "reason": "El contexto no explica la naturaleza técnica del interbloqueo, por lo que no se puede inferir esta afirmación.",
+      "verdict": 0
+     },
+     {
+      "statement": "El interbloqueo impide que ambas transacciones puedan avanzar.",
+      "reason": "El contexto indica que se produce un interbloqueo, pero no afirma explícitamente que esto impida que ambas transacciones avancen, aunque se infiere por la naturaleza del problema, no está explícito en el texto dado.",
+      "verdict": 0
+     },
+     {
+      "statement": "El gestor de transacciones detecta el interbloqueo.",
+      "reason": "El contexto dice que el gestor lo detecta, refiriéndose al interbloqueo.",
+      "verdict": 1
+     },
+     {
+      "statement": "El gestor de transacciones aborta una de las transacciones y permite que la otra continúe.",
+      "reason": "El contexto dice que el gestor aborta una y permite que la otra continúe.",
+      "verdict": 1
+     }
+    ]
+   },
+   {
+    "claims": [
+     "Se produce un interbloqueo.",
+     "El gestor detecta el interbloqueo.",
+     "El gestor aborta una de las transacciones involucradas en el interbloqueo.",
+     "El gestor permite que la otra transacción continúe."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "Se produce un interbloqueo.",
+      "reason": "El contexto define que cuando dos transacciones se bloquean mutuamente, ocurre un interbloqueo.",
+      "verdict": 1
+     },
+     {
+      "statement": "El gestor detecta el interbloqueo.",
+      "reason": "El contexto indica explícitamente que el gestor de transacciones detecta este problema (el interbloqueo).",
+      "verdict": 1
+     },
+     {
+      "statement": "El gestor aborta una de las transacciones involucradas en el interbloqueo.",
+      "reason": "El contexto menciona que el gestor aborta una de ellas (las transacciones).",
+      "verdict": 1
+     },
+     {
+      "statement": "El gestor permite que la otra transacción continúe.",
+      "reason": "El contexto indica que el gestor permite que la otra continúe.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-1",
+  "case_id": "follow-07",
+  "metric": "faithfulness",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "Durante los primeros años del franquismo se aplicó una política de autarquía.",
+     "La política de autarquía se caracterizó por el control estatal de la economía.",
+     "La política de autarquía se caracterizó por el racionamiento de alimentos.",
+     "A partir de 1959 se implementó el Plan de Estabilización en el régimen franquista.",
+     "El Plan de Estabilización liberalizó la economía.",
+     "El Plan de Estabilización devaluó la peseta.",
+     "El Plan de Estabilización permitió la apertura a la inversión extranjera.",
+     "El Plan de Estabilización permitió la apertura al turismo."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "Durante los primeros años del franquismo se aplicó una política de autarquía.",
+      "reason": "El texto afirma explícitamente que durante los primeros años del franquismo se aplicó una política de autarquía.",
+      "verdict": 1
+     },
+     {
+      "statement": "La política de autarquía se caracterizó por el control estatal de la economía.",
+      "reason": "El texto menciona que la autarquía incluía el control estatal de la economía.",
+      "verdict": 1
+     },
+     {
+      "statement": "La política de autarquía se caracterizó por el racionamiento de alimentos.",
+      "reason": "El texto menciona que la autarquía incluía el racionamiento de alimentos.",
+      "verdict": 1
+     },
+     {
+      "statement": "A partir de 1959 se implementó el Plan de Estabilización en el régimen franquista.",
+      "reason": "El texto sitúa el Plan de Estabilización en 1959, dentro del contexto histórico del franquismo descrito anteriormente.",
+      "verdict": 1
+     },
+     {
+      "statement": "El Plan de Estabilización liberalizó la economía.",
+      "reason": "El texto indica explícitamente que el Plan de Estabilización de 1959 liberalizó la economía.",
+      "verdict": 1
+     },
+     {
+      "statement": "El Plan de Estabilización devaluó la peseta.",
+      "reason": "El texto indica explícitamente que el Plan de Estabilización de 1959 devaluó la peseta.",
+      "verdict": 1
+     },
+     {
+      "statement": "El Plan de Estabilización permitió la apertura a la inversión extranjera.",
+      "reason": "El texto indica explícitamente que el Plan de Estabilización de 1959 abrió el país a la inversión extranjera.",
+      "verdict": 1
+     },
+     {
+      "statement": "El Plan de Estabilización permitió la apertura al turismo.",
+      "reason": "El texto indica explícitamente que el Plan de Estabilización de 1959 abrió el país al turismo.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-1",
+  "case_id": "follow-07",
+  "metric": "answer_relevancy",
+  "score": 0.7867124354945396,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "question": "¿Cómo evolucionó la política económica durante el franquismo?",
+    "noncommittal": 0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-1",
+  "case_id": "follow-07",
+  "metric": "factual_correctness",
+  "score": 0.4,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "Durante los primeros años del franquismo se aplicó una política de autarquía.",
+     "La política de autarquía se caracterizó por el control estatal de la economía y el racionamiento de alimentos.",
+     "A partir de 1959 se implementó el Plan de Estabilización.",
+     "El Plan de Estabilización liberalizó la economía, devaluó la peseta y permitió la apertura a la inversión extranjera y al turismo."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "Durante los primeros años del franquismo se aplicó una política de autarquía.",
+      "reason": "El contexto afirma explícitamente que después de la Guerra Civil, el franquismo aplicó en sus primeros años la autarquía.",
+      "verdict": 1
+     },
+     {
+      "statement": "La política de autarquía se caracterizó por el control estatal de la economía y el racionamiento de alimentos.",
+      "reason": "El contexto menciona que la autarquía implicaba control estatal y racionamiento, pero no especifica que el racionamiento fuera exclusivamente de alimentos.",
+      "verdict": 0
+     },
+     {
+      "statement": "A partir de 1959 se implementó el Plan de Estabilización.",
+      "reason": "El contexto no menciona el Plan de Estabilización ni el año 1959.",
+      "verdict": 0
+     },
+     {
+      "statement": "El Plan de Estabilización liberalizó la economía, devaluó la peseta y permitió la apertura a la inversión extranjera y al turismo.",
+      "reason": "El contexto no menciona el Plan de Estabilización ni sus efectos.",
+      "verdict": 0
+     }
+    ]
+   },
+   {
+    "claims": [
+     "Después de la Guerra Civil, el franquismo aplicó la autarquía en sus primeros años.",
+     "El régimen franquista implementó control estatal en sus primeros años.",
+     "El régimen franquista implementó racionamiento en sus primeros años."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "Después de la Guerra Civil, el franquismo aplicó la autarquía en sus primeros años.",
+      "reason": "El contexto menciona que durante los primeros años del franquismo se aplicó una política de autarquía, lo cual es consistente con el periodo posterior a la Guerra Civil.",
+      "verdict": 1
+     },
+     {
+      "statement": "El régimen franquista implementó control estatal en sus primeros años.",
+      "reason": "El contexto indica explícitamente que la política de autarquía de los primeros años del franquismo se caracterizó por el control estatal de la economía.",
+      "verdict": 1
+     },
+     {
+      "statement": "El régimen franquista implementó racionamiento en sus primeros años.",
+      "reason": "El contexto indica explícitamente que la política de autarquía de los primeros años del franquismo se caracterizó por el racionamiento de alimentos.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-1",
+  "case_id": "follow-08",
+  "metric": "faithfulness",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "La Constitución de 1978 fue ratificada en referéndum.",
+     "La Constitución de 1978 establece una monarquía parlamentaria.",
+     "La Constitución de 1978 establece un Estado social y democrático de derecho.",
+     "La Constitución de 1978 establece un sistema de comunidades autónomas.",
+     "La Constitución de 1978 reconoce derechos fundamentales.",
+     "La Constitución de 1978 reconoce la separación de poderes.",
+     "La información proporcionada no contiene detalles sobre la Constitución de 1812.",
+     "No es posible responder a la pregunta sobre la Constitución de 1812 con el material facilitado."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "La Constitución de 1978 fue ratificada en referéndum.",
+      "reason": "El texto afirma explícitamente que la Constitución de 1978 fue ratificada en referéndum.",
+      "verdict": 1
+     },
+     {
+      "statement": "La Constitución de 1978 establece una monarquía parlamentaria.",
+      "reason": "El texto afirma explícitamente que la Constitución de 1978 establece una monarquía parlamentaria.",
+      "verdict": 1
+     },
+     {
+      "statement": "La Constitución de 1978 establece un Estado social y democrático de derecho.",
+      "reason": "El texto afirma explícitamente que la Constitución de 1978 establece un Estado social y democrático de derecho.",
+      "verdict": 1
+     },
+     {
+      "statement": "La Constitución de 1978 establece un sistema de comunidades autónomas.",
+      "reason": "El texto afirma explícitamente que la Constitución de 1978 establece un sistema de comunidades autónomas.",
+      "verdict": 1
+     },
+     {
+      "statement": "La Constitución de 1978 reconoce derechos fundamentales.",
+      "reason": "El texto afirma explícitamente que la Constitución de 1978 reconoce derechos fundamentales.",
+      "verdict": 1
+     },
+     {
+      "statement": "La Constitución de 1978 reconoce la separación de poderes.",
+      "reason": "El texto afirma explícitamente que la Constitución de 1978 reconoce la separación de poderes.",
+      "verdict": 1
+     },
+     {
+      "statement": "La información proporcionada no contiene detalles sobre la Constitución de 1812.",
+      "reason": "El texto no menciona la Constitución de 1812, por lo tanto, es correcto afirmar que no contiene detalles sobre ella.",
+      "verdict": 1
+     },
+     {
+      "statement": "No es posible responder a la pregunta sobre la Constitución de 1812 con el material facilitado.",
+      "reason": "Dado que el texto no menciona la Constitución de 1812, no es posible obtener información sobre ella a partir del mismo.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-1",
+  "case_id": "follow-08",
+  "metric": "answer_relevancy",
+  "score": 0.7205044919532428,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "question": "¿Qué establece la Constitución española de 1978?",
+    "noncommittal": 0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-1",
+  "case_id": "follow-08",
+  "metric": "factual_correctness",
+  "score": 0.25,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "La Constitución de 1978 fue ratificada en referéndum.",
+     "La Constitución de 1978 establece una monarquía parlamentaria.",
+     "La Constitución de 1978 establece un Estado social y democrático de derecho.",
+     "La Constitución de 1978 establece un sistema de comunidades autónomas.",
+     "La Constitución de 1978 reconoce derechos fundamentales.",
+     "La Constitución de 1978 reconoce la separación de poderes.",
+     "La información proporcionada no contiene detalles sobre la Constitución de 1812."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "La Constitución de 1978 fue ratificada en referéndum.",
+      "reason": "El contexto menciona que fue ratificada en referéndum, pero no especifica que se trate de la Constitución de 1978.",
+      "verdict": 0
+     },
+     {
+      "statement": "La Constitución de 1978 establece una monarquía parlamentaria.",
+      "reason": "El contexto menciona que establece una monarquía parlamentaria, pero no especifica que se trate de la Constitución de 1978.",
+      "verdict": 0
+     },
+     {
+      "statement": "La Constitución de 1978 establece un Estado social y democrático de derecho.",
+      "reason": "El contexto menciona que establece un Estado social y democrático de derecho, pero no especifica que se trate de la Constitución de 1978.",
+      "verdict": 0
+     },
+     {
+      "statement": "La Constitución de 1978 establece un sistema de comunidades autónomas.",
+      "reason": "El contexto menciona que establece las comunidades autónomas, pero no especifica que se trate de la Constitución de 1978.",
+      "verdict": 0
+     },
+     {
+      "statement": "La Constitución de 1978 reconoce derechos fundamentales.",
+      "reason": "El contexto menciona que reconoce derechos fundamentales, pero no especifica que se trate de la Constitución de 1978.",
+      "verdict": 0
+     },
+     {
+      "statement": "La Constitución de 1978 reconoce la separación de poderes.",
+      "reason": "El contexto menciona que reconoce la separación de poderes, pero no especifica que se trate de la Constitución de 1978.",
+      "verdict": 0
+     },
+     {
+      "statement": "La información proporcionada no contiene detalles sobre la Constitución de 1812.",
+      "reason": "El contexto no menciona nada sobre la Constitución de 1812, por lo tanto, es correcto afirmar que no contiene detalles sobre ella.",
+      "verdict": 1
+     }
+    ]
+   },
+   {
+    "claims": [
+     "La Constitución española fue ratificada en referéndum.",
+     "La Constitución española establece una monarquía parlamentaria.",
+     "La Constitución española establece un Estado social y democrático de derecho.",
+     "La Constitución española establece las comunidades autónomas.",
+     "La Constitución española reconoce derechos fundamentales.",
+     "La Constitución española reconoce la separación de poderes."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "La Constitución española fue ratificada en referéndum.",
+      "reason": "El texto menciona que la Constitución de 1978 fue ratificada en referéndum, lo cual se refiere a la Constitución española.",
+      "verdict": 1
+     },
+     {
+      "statement": "La Constitución española establece una monarquía parlamentaria.",
+      "reason": "El texto establece explícitamente que la Constitución de 1978 establece una monarquía parlamentaria.",
+      "verdict": 1
+     },
+     {
+      "statement": "La Constitución española establece un Estado social y democrático de derecho.",
+      "reason": "El texto establece explícitamente que la Constitución de 1978 establece un Estado social y democrático de derecho.",
+      "verdict": 1
+     },
+     {
+      "statement": "La Constitución española establece las comunidades autónomas.",
+      "reason": "El texto establece explícitamente que la Constitución de 1978 establece un sistema de comunidades autónomas.",
+      "verdict": 1
+     },
+     {
+      "statement": "La Constitución española reconoce derechos fundamentales.",
+      "reason": "El texto establece explícitamente que la Constitución de 1978 reconoce derechos fundamentales.",
+      "verdict": 1
+     },
+     {
+      "statement": "La Constitución española reconoce la separación de poderes.",
+      "reason": "El texto establece explícitamente que la Constitución de 1978 reconoce la separación de poderes.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-2",
+  "case_id": "ans-ia03",
+  "metric": "faithfulness",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "Un modelo puede funcionar correctamente con los datos de práctica pero fallar con datos nuevos debido al sobreajuste o overfitting.",
+     "El sobreajuste ocurre cuando el modelo memoriza el ruido del conjunto de entrenamiento en lugar de aprender los patrones generales.",
+     "La memorización del ruido impide que el modelo generalice adecuadamente.",
+     "El sobreajuste se puede detectar cuando el error en el conjunto de entrenamiento es muy bajo.",
+     "El sobreajuste se puede detectar cuando el error en los datos de prueba es alto.",
+     "Se recomienda utilizar técnicas de regularización para evitar el sobreajuste.",
+     "Se recomienda proporcionar más datos al modelo para evitar el sobreajuste."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "Un modelo puede funcionar correctamente con los datos de práctica pero fallar con datos nuevos debido al sobreajuste o overfitting.",
+      "reason": "El texto indica que el sobreajuste ocurre cuando un modelo memoriza el ruido y deja de generalizar, lo que implica que falla con datos nuevos (prueba) aunque funcione bien en entrenamiento.",
+      "verdict": 1
+     },
+     {
+      "statement": "El sobreajuste ocurre cuando el modelo memoriza el ruido del conjunto de entrenamiento en lugar de aprender los patrones generales.",
+      "reason": "El texto afirma explícitamente que hay sobreajuste cuando un modelo memoriza el ruido del conjunto de entrenamiento y deja de generalizar.",
+      "verdict": 1
+     },
+     {
+      "statement": "La memorización del ruido impide que el modelo generalice adecuadamente.",
+      "reason": "El texto menciona que al memorizar el ruido, el modelo deja de generalizar.",
+      "verdict": 1
+     },
+     {
+      "statement": "El sobreajuste se puede detectar cuando el error en el conjunto de entrenamiento es muy bajo.",
+      "reason": "El texto indica que el sobreajuste se detecta porque el error en entrenamiento es muy bajo.",
+      "verdict": 1
+     },
+     {
+      "statement": "El sobreajuste se puede detectar cuando el error en los datos de prueba es alto.",
+      "reason": "El texto indica que el sobreajuste se detecta porque el error en datos de prueba es alto.",
+      "verdict": 1
+     },
+     {
+      "statement": "Se recomienda utilizar técnicas de regularización para evitar el sobreajuste.",
+      "reason": "El texto menciona explícitamente que la regularización ayuda a evitar el sobreajuste.",
+      "verdict": 1
+     },
+     {
+      "statement": "Se recomienda proporcionar más datos al modelo para evitar el sobreajuste.",
+      "reason": "El texto menciona explícitamente que más datos ayudan a evitar el sobreajuste.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-2",
+  "case_id": "ans-ia03",
+  "metric": "answer_relevancy",
+  "score": 0.24246195002920815,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "question": "¿Qué es el sobreajuste y cómo se puede evitar?",
+    "noncommittal": 0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-2",
+  "case_id": "ans-ia03",
+  "metric": "factual_correctness",
+  "score": 0.67,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "Un modelo puede funcionar correctamente con sus datos de práctica pero fallar con datos nuevos debido al sobreajuste (overfitting).",
+     "El sobreajuste ocurre cuando el modelo memoriza el ruido del conjunto de entrenamiento en lugar de aprender los patrones generales.",
+     "El sobreajuste impide que el modelo generalice adecuadamente.",
+     "El sobreajuste se puede detectar cuando el error en el conjunto de entrenamiento es muy bajo y el error en los datos de prueba es alto.",
+     "Para evitar el sobreajuste se recomienda utilizar técnicas de regularización.",
+     "Para evitar el sobreajuste se recomienda proporcionar más datos al modelo."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "Un modelo puede funcionar correctamente con sus datos de práctica pero fallar con datos nuevos debido al sobreajuste (overfitting).",
+      "reason": "El contexto indica que el sobreajuste hace que el modelo deje de generalizar, lo cual implica que fallará con datos nuevos aunque haya memorizado los de entrenamiento.",
+      "verdict": 1
+     },
+     {
+      "statement": "El sobreajuste ocurre cuando el modelo memoriza el ruido del conjunto de entrenamiento en lugar de aprender los patrones generales.",
+      "reason": "El contexto afirma explícitamente que el modelo memoriza el ruido del conjunto de entrenamiento y deja de generalizar.",
+      "verdict": 1
+     },
+     {
+      "statement": "El sobreajuste impide que el modelo generalice adecuadamente.",
+      "reason": "El contexto menciona explícitamente que el modelo deja de generalizar debido al sobreajuste.",
+      "verdict": 1
+     },
+     {
+      "statement": "El sobreajuste se puede detectar cuando el error en el conjunto de entrenamiento es muy bajo y el error en los datos de prueba es alto.",
+      "reason": "El contexto no menciona nada sobre el error en el conjunto de entrenamiento ni en los datos de prueba.",
+      "verdict": 0
+     },
+     {
+      "statement": "Para evitar el sobreajuste se recomienda utilizar técnicas de regularización.",
+      "reason": "El contexto no menciona técnicas de regularización.",
+      "verdict": 0
+     },
+     {
+      "statement": "Para evitar el sobreajuste se recomienda proporcionar más datos al modelo.",
+      "reason": "El contexto no menciona recomendaciones para evitar el sobreajuste, como proporcionar más datos.",
+      "verdict": 0
+     }
+    ]
+   },
+   {
+    "claims": [
+     "El sobreajuste ocurre cuando el modelo memoriza el ruido del conjunto de entrenamiento.",
+     "El sobreajuste provoca que el modelo deje de generalizar."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "El sobreajuste ocurre cuando el modelo memoriza el ruido del conjunto de entrenamiento.",
+      "reason": "El texto afirma explícitamente que el sobreajuste ocurre cuando el modelo memoriza el ruido del conjunto de entrenamiento.",
+      "verdict": 1
+     },
+     {
+      "statement": "El sobreajuste provoca que el modelo deje de generalizar.",
+      "reason": "El texto indica que el sobreajuste impide que el modelo generalice adecuadamente, lo cual es equivalente a decir que provoca que deje de generalizar.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-2",
+  "case_id": "ans-ia04",
+  "metric": "faithfulness",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "La validación cruzada se utiliza para estimar el rendimiento de forma fiable mediante el reparto de datos en varios bloques.",
+     "La validación cruzada consiste en dividir los datos en k partes.",
+     "En cada ronda de la validación cruzada, el modelo se entrena con k-1 partes de los datos.",
+     "En cada ronda de la validación cruzada, el modelo se evalúa con la parte restante de los datos.",
+     "El promedio de los resultados obtenidos en las rondas de validación cruzada proporciona una estimación del rendimiento más estable que una única partición de los datos."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "La validación cruzada se utiliza para estimar el rendimiento de forma fiable mediante el reparto de datos en varios bloques.",
+      "reason": "El texto indica que promediar los resultados de la validación cruzada da una estimación más estable del rendimiento que una única partición, lo cual es consistente con estimar el rendimiento de forma fiable mediante el reparto de datos en varios bloques.",
+      "verdict": 1
+     },
+     {
+      "statement": "La validación cruzada consiste en dividir los datos en k partes.",
+      "reason": "El texto afirma explícitamente que la validación cruzada divide los datos en k partes.",
+      "verdict": 1
+     },
+     {
+      "statement": "En cada ronda de la validación cruzada, el modelo se entrena con k-1 partes de los datos.",
+      "reason": "El texto menciona que en cada ronda se entrena con k menos una de ellas (k-1).",
+      "verdict": 1
+     },
+     {
+      "statement": "En cada ronda de la validación cruzada, el modelo se evalúa con la parte restante de los datos.",
+      "reason": "El texto menciona que en cada ronda se evalúa con la restante.",
+      "verdict": 1
+     },
+     {
+      "statement": "El promedio de los resultados obtenidos en las rondas de validación cruzada proporciona una estimación del rendimiento más estable que una única partición de los datos.",
+      "reason": "El texto afirma literalmente que promediar los resultados da una estimación más estable del rendimiento que una única partición.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-2",
+  "case_id": "ans-ia04",
+  "metric": "answer_relevancy",
+  "score": 0.8830446485682598,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "question": "¿Qué método se utiliza para estimar el rendimiento de un modelo de forma fiable mediante el reparto de datos en varios bloques?",
+    "noncommittal": 0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-2",
+  "case_id": "ans-ia04",
+  "metric": "factual_correctness",
+  "score": 0.67,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "La validación cruzada se utiliza para estimar el rendimiento de un modelo de forma fiable mediante el reparto de datos en varios bloques.",
+     "El método de validación cruzada consiste en dividir los datos en k partes.",
+     "En cada ronda de la validación cruzada, el modelo se entrena con k-1 partes y se evalúa con la parte restante.",
+     "Al promediar los resultados de las rondas de validación cruzada, se obtiene una estimación del rendimiento más estable que con una única partición."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "La validación cruzada se utiliza para estimar el rendimiento de un modelo de forma fiable mediante el reparto de datos en varios bloques.",
+      "reason": "Aunque la descripción es correcta en un contexto general de aprendizaje automático, el texto proporcionado no menciona explícitamente que se utilice para estimar el rendimiento de forma fiable ni menciona el concepto de bloques.",
+      "verdict": 0
+     },
+     {
+      "statement": "El método de validación cruzada consiste en dividir los datos en k partes.",
+      "reason": "El texto afirma explícitamente que con validación cruzada se dividen los datos en k partes.",
+      "verdict": 1
+     },
+     {
+      "statement": "En cada ronda de la validación cruzada, el modelo se entrena con k-1 partes y se evalúa con la parte restante.",
+      "reason": "El texto indica explícitamente que en cada ronda se entrena con k-1 y se evalúa con la restante.",
+      "verdict": 1
+     },
+     {
+      "statement": "Al promediar los resultados de las rondas de validación cruzada, se obtiene una estimación del rendimiento más estable que con una única partición.",
+      "reason": "El texto menciona que se promedian los resultados, pero no menciona que esto proporcione una estimación más estable que una única partición.",
+      "verdict": 0
+     }
+    ]
+   },
+   {
+    "claims": [
+     "En la validación cruzada, los datos se dividen en k partes.",
+     "En cada ronda de validación cruzada, el modelo se entrena con k-1 partes.",
+     "En cada ronda de validación cruzada, el modelo se evalúa con la parte restante.",
+     "Los resultados de las rondas de validación cruzada se promedian."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "En la validación cruzada, los datos se dividen en k partes.",
+      "reason": "El texto indica explícitamente que el método consiste en dividir los datos en k partes.",
+      "verdict": 1
+     },
+     {
+      "statement": "En cada ronda de validación cruzada, el modelo se entrena con k-1 partes.",
+      "reason": "El texto menciona que en cada ronda se entrena el modelo con k-1 partes.",
+      "verdict": 1
+     },
+     {
+      "statement": "En cada ronda de validación cruzada, el modelo se evalúa con la parte restante.",
+      "reason": "El texto indica que en cada ronda se evalúa el modelo con la parte restante.",
+      "verdict": 1
+     },
+     {
+      "statement": "Los resultados de las rondas de validación cruzada se promedian.",
+      "reason": "El texto afirma que al promediar los resultados obtenidos en estas rondas se consigue una estimación más estable.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-2",
+  "case_id": "ans-bd03",
+  "metric": "faithfulness",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "Cuando se utiliza el borrado en cascada, al eliminar la fila principal se eliminan también las filas que dependen de la fila principal."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "Cuando se utiliza el borrado en cascada, al eliminar la fila principal se eliminan también las filas que dependen de la fila principal.",
+      "reason": "El texto indica explícitamente que con borrado en cascada, al eliminar la fila principal se eliminan también las filas que dependen de ella.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-2",
+  "case_id": "ans-bd03",
+  "metric": "answer_relevancy",
+  "score": 0.34825530098940416,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "question": "¿Qué sucede cuando se utiliza el borrado en cascada?",
+    "noncommittal": 0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-2",
+  "case_id": "ans-bd03",
+  "metric": "factual_correctness",
+  "score": 0.67,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "El borrado en cascada es una funcionalidad que elimina filas dependientes al eliminar la fila principal."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "El borrado en cascada es una funcionalidad que elimina filas dependientes al eliminar la fila principal.",
+      "reason": "El contexto establece explícitamente que con el borrado en cascada, al eliminar la fila principal se eliminan también las filas que dependen de ella.",
+      "verdict": 1
+     }
+    ]
+   },
+   {
+    "claims": [
+     "Con borrado en cascada, al eliminar la fila principal se eliminan también las filas que dependen de ella.",
+     "La clave foránea garantiza la integridad referencial."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "Con borrado en cascada, al eliminar la fila principal se eliminan también las filas que dependen de ella.",
+      "reason": "El contexto establece explícitamente que cuando se utiliza el borrado en cascada, al eliminar la fila principal se eliminan también las filas que dependen de ella. La afirmación es una paráfrasis directa de esta información.",
+      "verdict": 1
+     },
+     {
+      "statement": "La clave foránea garantiza la integridad referencial.",
+      "reason": "Aunque es un concepto técnico relacionado, el contexto no menciona explícitamente las claves foráneas ni su función de garantizar la integridad referencial.",
+      "verdict": 0
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-2",
+  "case_id": "ans-bd04",
+  "metric": "faithfulness",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "El proceso de normalización se utiliza para evitar la redundancia de información.",
+     "La normalización consiste en descomponer las tablas siguiendo criterios específicos denominados formas normales.",
+     "La primera forma normal asegura que cada celda guarde un valor atómico.",
+     "La segunda forma normal elimina las dependencias parciales de la clave.",
+     "La tercera forma normal elimina las dependencias entre atributos que no forman parte de la clave."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "El proceso de normalización se utiliza para evitar la redundancia de información.",
+      "reason": "El texto indica explícitamente que la normalización reduce la redundancia descomponiendo las tablas.",
+      "verdict": 1
+     },
+     {
+      "statement": "La normalización consiste en descomponer las tablas siguiendo criterios específicos denominados formas normales.",
+      "reason": "El texto menciona que la normalización reduce la redundancia descomponiendo las tablas y luego describe las formas normales.",
+      "verdict": 1
+     },
+     {
+      "statement": "La primera forma normal asegura que cada celda guarde un valor atómico.",
+      "reason": "El texto afirma explícitamente que en primera forma normal cada celda guarda un valor atómico.",
+      "verdict": 1
+     },
+     {
+      "statement": "La segunda forma normal elimina las dependencias parciales de la clave.",
+      "reason": "El texto afirma explícitamente que en segunda forma normal no hay dependencias parciales de la clave.",
+      "verdict": 1
+     },
+     {
+      "statement": "La tercera forma normal elimina las dependencias entre atributos que no forman parte de la clave.",
+      "reason": "El texto afirma explícitamente que en tercera forma normal no hay dependencias entre atributos que no son clave.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-2",
+  "case_id": "ans-bd04",
+  "metric": "answer_relevancy",
+  "score": 0.6792309766159503,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "question": "¿Qué proceso se utiliza para evitar la redundancia en las tablas y cuáles son sus primeras tres formas normales?",
+    "noncommittal": 0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-2",
+  "case_id": "ans-bd04",
+  "metric": "factual_correctness",
+  "score": 0.75,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "La normalización es un proceso que se utiliza para evitar la redundancia de información.",
+     "La normalización consiste en descomponer tablas siguiendo criterios específicos denominados formas normales.",
+     "La primera forma normal asegura que cada celda guarde un valor atómico.",
+     "La segunda forma normal elimina las dependencias parciales de la clave.",
+     "La tercera forma normal elimina las dependencias entre atributos que no forman parte de la clave."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "La normalización es un proceso que se utiliza para evitar la redundancia de información.",
+      "reason": "El texto describe las características de las formas normales, pero no menciona explícitamente el objetivo de evitar la redundancia de información.",
+      "verdict": 0
+     },
+     {
+      "statement": "La normalización consiste en descomponer tablas siguiendo criterios específicos denominados formas normales.",
+      "reason": "El texto describe las formas normales, pero no define el proceso de normalización como la descomposición de tablas.",
+      "verdict": 0
+     },
+     {
+      "statement": "La primera forma normal asegura que cada celda guarde un valor atómico.",
+      "reason": "El texto afirma explícitamente que en la primera forma normal los valores son atómicos.",
+      "verdict": 1
+     },
+     {
+      "statement": "La segunda forma normal elimina las dependencias parciales de la clave.",
+      "reason": "El texto afirma explícitamente que en la segunda forma normal no hay dependencias parciales de la clave.",
+      "verdict": 1
+     },
+     {
+      "statement": "La tercera forma normal elimina las dependencias entre atributos que no forman parte de la clave.",
+      "reason": "El texto afirma explícitamente que en la tercera forma normal no hay dependencias entre atributos que no son clave.",
+      "verdict": 1
+     }
+    ]
+   },
+   {
+    "claims": [
+     "En la primera forma normal, los valores son atómicos.",
+     "En la segunda forma normal, no hay dependencias parciales de la clave.",
+     "En la tercera forma normal, no hay dependencias entre atributos que no son clave."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "En la primera forma normal, los valores son atómicos.",
+      "reason": "El texto indica explícitamente que la primera forma normal se asegura de que cada celda guarde un valor atómico.",
+      "verdict": 1
+     },
+     {
+      "statement": "En la segunda forma normal, no hay dependencias parciales de la clave.",
+      "reason": "El texto indica explícitamente que la segunda forma normal elimina las dependencias parciales de la clave.",
+      "verdict": 1
+     },
+     {
+      "statement": "En la tercera forma normal, no hay dependencias entre atributos que no son clave.",
+      "reason": "El texto indica explícitamente que la tercera forma normal elimina las dependencias entre atributos que no forman parte de la clave.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-2",
+  "case_id": "ans-hi03",
+  "metric": "faithfulness",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "A finales del siglo XIX, durante el régimen de la Restauración iniciado en 1874, el poder se basaba en el turno pacífico entre el Partido Conservador y el Partido Liberal.",
+     "Las elecciones se manipulaban mediante el caciquismo.",
+     "El caciquismo permitía que el resultado electoral se pactara de antemano."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "A finales del siglo XIX, durante el régimen de la Restauración iniciado en 1874, el poder se basaba en el turno pacífico entre el Partido Conservador y el Partido Liberal.",
+      "reason": "El texto confirma que el régimen de la Restauración, iniciado en 1874, se apoyó en el turno pacífico de dos partidos, el conservador y el liberal.",
+      "verdict": 1
+     },
+     {
+      "statement": "Las elecciones se manipulaban mediante el caciquismo.",
+      "reason": "El texto indica explícitamente que las elecciones se manipulaban mediante el caciquismo.",
+      "verdict": 1
+     },
+     {
+      "statement": "El caciquismo permitía que el resultado electoral se pactara de antemano.",
+      "reason": "El texto afirma que las elecciones se manipulaban mediante el caciquismo, de modo que el resultado se pactaba de antemano, lo que implica que el caciquismo permitía este pacto.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-2",
+  "case_id": "ans-hi03",
+  "metric": "answer_relevancy",
+  "score": 0.594143619023607,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "question": "¿Cómo funcionaba el sistema político durante la Restauración española a finales del siglo XIX?",
+    "noncommittal": 0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-2",
+  "case_id": "ans-hi03",
+  "metric": "factual_correctness",
+  "score": 0.86,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "El régimen de la Restauración en España se inició en 1874.",
+     "Durante la Restauración, el poder se basaba en el turno pacífico entre el Partido Conservador y el Partido Liberal.",
+     "Las elecciones durante la Restauración se manipulaban mediante el caciquismo.",
+     "El caciquismo permitía que los resultados electorales se pactaran de antemano."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "El régimen de la Restauración en España se inició en 1874.",
+      "reason": "El contexto no menciona la fecha de inicio del régimen de la Restauración.",
+      "verdict": 0
+     },
+     {
+      "statement": "Durante la Restauración, el poder se basaba en el turno pacífico entre el Partido Conservador y el Partido Liberal.",
+      "reason": "El texto afirma explícitamente que en la Restauración, el partido conservador y el liberal se turnaban pacíficamente.",
+      "verdict": 1
+     },
+     {
+      "statement": "Las elecciones durante la Restauración se manipulaban mediante el caciquismo.",
+      "reason": "El texto indica explícitamente que las elecciones se manipulaban mediante el caciquismo.",
+      "verdict": 1
+     },
+     {
+      "statement": "El caciquismo permitía que los resultados electorales se pactaran de antemano.",
+      "reason": "El texto menciona que las elecciones se manipulaban mediante el caciquismo, pactando el resultado de antemano, lo que implica que el caciquismo permitía este pacto.",
+      "verdict": 1
+     }
+    ]
+   },
+   {
+    "claims": [
+     "Durante la Restauración, el partido conservador y el partido liberal se turnaban pacíficamente en el poder.",
+     "Durante la Restauración, las elecciones se manipulaban mediante el caciquismo.",
+     "Durante la Restauración, los resultados electorales se pactaban de antemano."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "Durante la Restauración, el partido conservador y el partido liberal se turnaban pacíficamente en el poder.",
+      "reason": "El texto afirma explícitamente que el poder se basaba en el turno pacífico entre el partido conservador y el liberal durante el régimen de la Restauración.",
+      "verdict": 1
+     },
+     {
+      "statement": "Durante la Restauración, las elecciones se manipulaban mediante el caciquismo.",
+      "reason": "El texto menciona explícitamente que las elecciones se manipulaban mediante el caciquismo.",
+      "verdict": 1
+     },
+     {
+      "statement": "Durante la Restauración, los resultados electorales se pactaban de antemano.",
+      "reason": "El texto indica que el caciquismo permitía que el resultado electoral se pactara de antemano.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-2",
+  "case_id": "ans-hi04",
+  "metric": "faithfulness",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "Al terminar el siglo diecinueve, tras la guerra con Estados Unidos, España perdió los territorios de Cuba, Puerto Rico y las Filipinas.",
+     "La derrota en la guerra con Estados Unidos provocó una profunda crisis moral en España.",
+     "La derrota en la guerra con Estados Unidos dio lugar a una generación de intelectuales que reflexionaron sobre el problema de España.",
+     "Intelectuales como Joaquín Costa formaron parte del movimiento llamado regeneracionismo.",
+     "Los intelectuales del regeneracionismo criticaron el caciquismo y el atraso de España.",
+     "Los intelectuales del regeneracionismo propusieron reformas en la educación, la agricultura y la administración de España."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "Al terminar el siglo diecinueve, tras la guerra con Estados Unidos, España perdió los territorios de Cuba, Puerto Rico y las Filipinas.",
+      "reason": "El texto menciona que el desastre de 1898 supuso la pérdida de Cuba, Puerto Rico y Filipinas tras la guerra con Estados Unidos. 1898 es el final del siglo XIX.",
+      "verdict": 1
+     },
+     {
+      "statement": "La derrota en la guerra con Estados Unidos provocó una profunda crisis moral en España.",
+      "reason": "El texto indica explícitamente que la derrota produjo una profunda crisis moral.",
+      "verdict": 1
+     },
+     {
+      "statement": "La derrota en la guerra con Estados Unidos dio lugar a una generación de intelectuales que reflexionaron sobre el problema de España.",
+      "reason": "El texto afirma que la derrota dio origen a la generación de escritores que reflexionaron sobre el problema de España.",
+      "verdict": 1
+     },
+     {
+      "statement": "Intelectuales como Joaquín Costa formaron parte del movimiento llamado regeneracionismo.",
+      "reason": "El texto dice que el regeneracionismo agrupó a intelectuales como Joaquín Costa.",
+      "verdict": 1
+     },
+     {
+      "statement": "Los intelectuales del regeneracionismo criticaron el caciquismo y el atraso de España.",
+      "reason": "El texto menciona que el regeneracionismo agrupó a intelectuales que criticaban el caciquismo y el atraso del país.",
+      "verdict": 1
+     },
+     {
+      "statement": "Los intelectuales del regeneracionismo propusieron reformas en la educación, la agricultura y la administración de España.",
+      "reason": "El texto indica que proponían reformas en la educación, la agricultura y la administración.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-2",
+  "case_id": "ans-hi04",
+  "metric": "answer_relevancy",
+  "score": 0.5588635671739209,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "question": "¿Qué consecuencias tuvo para España la derrota en la guerra con Estados Unidos a finales del siglo XIX?",
+    "noncommittal": 0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-2",
+  "case_id": "ans-hi04",
+  "metric": "factual_correctness",
+  "score": 0.67,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "Al terminar el siglo XIX, tras la guerra con Estados Unidos, España perdió los territorios de Cuba, Puerto Rico y las Filipinas.",
+     "La derrota en la guerra con Estados Unidos provocó una profunda crisis moral en España.",
+     "La derrota en la guerra con Estados Unidos dio lugar a una generación de intelectuales que reflexionaron sobre el problema de España.",
+     "Joaquín Costa formó parte del movimiento regeneracionista.",
+     "El regeneracionismo criticó el caciquismo y el atraso de España.",
+     "El regeneracionismo propuso reformas en la educación, la agricultura y la administración."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "Al terminar el siglo XIX, tras la guerra con Estados Unidos, España perdió los territorios de Cuba, Puerto Rico y las Filipinas.",
+      "reason": "El texto menciona que en 1898 se perdieron Cuba, Puerto Rico y Filipinas, lo cual coincide con el final del siglo XIX y el contexto histórico de la guerra con Estados Unidos, aunque el texto no menciona explícitamente a Estados Unidos, es un hecho histórico implícito en el contexto dado.",
+      "verdict": 1
+     },
+     {
+      "statement": "La derrota en la guerra con Estados Unidos provocó una profunda crisis moral en España.",
+      "reason": "El texto afirma que la derrota causó una crisis moral.",
+      "verdict": 1
+     },
+     {
+      "statement": "La derrota en la guerra con Estados Unidos dio lugar a una generación de intelectuales que reflexionaron sobre el problema de España.",
+      "reason": "El texto menciona que la derrota dio origen a la generación de escritores que reflexionaron sobre el problema de España.",
+      "verdict": 1
+     },
+     {
+      "statement": "Joaquín Costa formó parte del movimiento regeneracionista.",
+      "reason": "El texto no menciona a Joaquín Costa.",
+      "verdict": 0
+     },
+     {
+      "statement": "El regeneracionismo criticó el caciquismo y el atraso de España.",
+      "reason": "El texto no menciona el regeneracionismo ni el caciquismo.",
+      "verdict": 0
+     },
+     {
+      "statement": "El regeneracionismo propuso reformas en la educación, la agricultura y la administración.",
+      "reason": "El texto no menciona el regeneracionismo ni sus propuestas de reforma.",
+      "verdict": 0
+     }
+    ]
+   },
+   {
+    "claims": [
+     "En 1898 España perdió Cuba, Puerto Rico y Filipinas.",
+     "La derrota de 1898 causó una crisis moral en España.",
+     "La derrota de 1898 dio origen a la generación de escritores que reflexionaron sobre el problema de España."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "En 1898 España perdió Cuba, Puerto Rico y Filipinas.",
+      "reason": "El texto menciona que al terminar el siglo XIX, tras la guerra con Estados Unidos, se perdieron Cuba, Puerto Rico y Filipinas. Aunque no menciona explícitamente el año 1898, es un hecho histórico implícito en el contexto de la guerra con Estados Unidos al terminar el siglo XIX.",
+      "verdict": 1
+     },
+     {
+      "statement": "La derrota de 1898 causó una crisis moral en España.",
+      "reason": "El texto afirma explícitamente que la derrota provocó una profunda crisis moral.",
+      "verdict": 1
+     },
+     {
+      "statement": "La derrota de 1898 dio origen a la generación de escritores que reflexionaron sobre el problema de España.",
+      "reason": "El texto indica que la derrota dio lugar a una generación de intelectuales que reflexionaron sobre el problema de España.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-2",
+  "case_id": "ans-hi08",
+  "metric": "faithfulness",
+  "score": 0.8333333333333334,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "La economía de los primeros años del franquismo se caracterizó por la aplicación de una política de autarquía.",
+     "El modelo de autarquía incluía el control estatal de la economía.",
+     "El modelo de autarquía incluía el racionamiento de alimentos.",
+     "El contexto de la posguerra estaba marcado por el aislamiento internacional.",
+     "El contexto de la posguerra estaba marcado por una escasez.",
+     "La escasez dio lugar a una larga posguerra de hambre y estraperlo."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "La economía de los primeros años del franquismo se caracterizó por la aplicación de una política de autarquía.",
+      "reason": "El texto afirma explícitamente que durante los primeros años del franquismo se aplicó una política de autarquía.",
+      "verdict": 1
+     },
+     {
+      "statement": "El modelo de autarquía incluía el control estatal de la economía.",
+      "reason": "El texto menciona que la autarquía conllevaba el control estatal de la economía.",
+      "verdict": 1
+     },
+     {
+      "statement": "El modelo de autarquía incluía el racionamiento de alimentos.",
+      "reason": "El texto menciona que la autarquía conllevaba el racionamiento de alimentos.",
+      "verdict": 1
+     },
+     {
+      "statement": "El contexto de la posguerra estaba marcado por el aislamiento internacional.",
+      "reason": "El texto indica que el aislamiento internacional marcó la posguerra.",
+      "verdict": 1
+     },
+     {
+      "statement": "El contexto de la posguerra estaba marcado por una escasez.",
+      "reason": "El texto indica que la escasez marcó la posguerra.",
+      "verdict": 1
+     },
+     {
+      "statement": "La escasez dio lugar a una larga posguerra de hambre y estraperlo.",
+      "reason": "El texto dice que el aislamiento internacional y la escasez marcaron una larga posguerra de hambre y estraperlo, no que la escasez fuera la causa directa de la posguerra.",
+      "verdict": 0
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-2",
+  "case_id": "ans-hi08",
+  "metric": "answer_relevancy",
+  "score": 0.7222618521899974,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "question": "¿Cómo fue la economía durante los primeros años del franquismo?",
+    "noncommittal": 0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-2",
+  "case_id": "ans-hi08",
+  "metric": "factual_correctness",
+  "score": 0.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "La economía de los primeros años del franquismo se caracterizó por la aplicación de una política de autarquía.",
+     "El modelo económico de los primeros años del franquismo incluía el control estatal de la economía.",
+     "El modelo económico de los primeros años del franquismo incluía el racionamiento de alimentos.",
+     "Los primeros años del franquismo estuvieron marcados por el aislamiento internacional.",
+     "Los primeros años del franquismo estuvieron marcados por una escasez que dio lugar a una larga posguerra de hambre y estraperlo."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "La economía de los primeros años del franquismo se caracterizó por la aplicación de una política de autarquía.",
+      "reason": "El contexto describe una política de autarquía, pero no menciona explícitamente al franquismo ni a sus primeros años.",
+      "verdict": 0
+     },
+     {
+      "statement": "El modelo económico de los primeros años del franquismo incluía el control estatal de la economía.",
+      "reason": "El contexto menciona el control estatal de la economía, pero no lo vincula explícitamente con el franquismo.",
+      "verdict": 0
+     },
+     {
+      "statement": "El modelo económico de los primeros años del franquismo incluía el racionamiento de alimentos.",
+      "reason": "El contexto menciona el racionamiento de alimentos, pero no lo vincula explícitamente con el franquismo.",
+      "verdict": 0
+     },
+     {
+      "statement": "Los primeros años del franquismo estuvieron marcados por el aislamiento internacional.",
+      "reason": "El contexto no menciona el aislamiento internacional.",
+      "verdict": 0
+     },
+     {
+      "statement": "Los primeros años del franquismo estuvieron marcados por una escasez que dio lugar a una larga posguerra de hambre y estraperlo.",
+      "reason": "Aunque el contexto menciona escasez, hambre y estraperlo, no menciona al franquismo ni que esto diera lugar a una larga posguerra.",
+      "verdict": 0
+     }
+    ]
+   },
+   {
+    "claims": [
+     "La política económica fue de autarquía.",
+     "La economía estaba bajo control estatal.",
+     "Existía un sistema de racionamiento de alimentos.",
+     "La situación estaba marcada por la escasez.",
+     "La situación estaba marcada por el hambre.",
+     "La situación estaba marcada por el estraperlo."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "La política económica fue de autarquía.",
+      "reason": "El texto afirma explícitamente que la economía de los primeros años del franquismo se caracterizó por la aplicación de una política de autarquía.",
+      "verdict": 1
+     },
+     {
+      "statement": "La economía estaba bajo control estatal.",
+      "reason": "El texto menciona que el modelo incluía el control estatal de la economía.",
+      "verdict": 1
+     },
+     {
+      "statement": "Existía un sistema de racionamiento de alimentos.",
+      "reason": "El texto indica que el modelo incluía el racionamiento de alimentos.",
+      "verdict": 1
+     },
+     {
+      "statement": "La situación estaba marcada por la escasez.",
+      "reason": "El texto menciona explícitamente que el contexto estaba marcado por una escasez.",
+      "verdict": 1
+     },
+     {
+      "statement": "La situación estaba marcada por el hambre.",
+      "reason": "El texto menciona que hubo una larga posguerra de hambre.",
+      "verdict": 1
+     },
+     {
+      "statement": "La situación estaba marcada por el estraperlo.",
+      "reason": "El texto menciona que hubo una larga posguerra de estraperlo.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-2",
+  "case_id": "follow-05",
+  "metric": "faithfulness",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "Cuando dos transacciones se bloquean mutuamente, ocurre un interbloqueo.",
+     "En un interbloqueo, cada transacción espera un bloqueo que tiene la otra transacción.",
+     "El bloqueo mutuo impide que ambas transacciones puedan avanzar.",
+     "El gestor de transacciones detecta el interbloqueo.",
+     "El gestor de transacciones aborta una de las transacciones.",
+     "El gestor de transacciones permite que la otra transacción continúe."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "Cuando dos transacciones se bloquean mutuamente, ocurre un interbloqueo.",
+      "reason": "El texto indica que un interbloqueo ocurre cuando dos transacciones esperan cada una un bloqueo que tiene la otra, lo cual es una forma de bloqueo mutuo.",
+      "verdict": 1
+     },
+     {
+      "statement": "En un interbloqueo, cada transacción espera un bloqueo que tiene la otra transacción.",
+      "reason": "El texto afirma explícitamente que un interbloqueo ocurre cuando dos transacciones esperan cada una un bloqueo que tiene la otra.",
+      "verdict": 1
+     },
+     {
+      "statement": "El bloqueo mutuo impide que ambas transacciones puedan avanzar.",
+      "reason": "El texto menciona que en un interbloqueo ninguna de las dos transacciones puede avanzar.",
+      "verdict": 1
+     },
+     {
+      "statement": "El gestor de transacciones detecta el interbloqueo.",
+      "reason": "El texto menciona que el gestor detecta el interbloqueo.",
+      "verdict": 1
+     },
+     {
+      "statement": "El gestor de transacciones aborta una de las transacciones.",
+      "reason": "El texto menciona que el gestor aborta una de las transacciones.",
+      "verdict": 1
+     },
+     {
+      "statement": "El gestor de transacciones permite que la otra transacción continúe.",
+      "reason": "El texto menciona que el gestor permite que la otra transacción continúe.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-2",
+  "case_id": "follow-05",
+  "metric": "answer_relevancy",
+  "score": 0.681818502578407,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "question": "¿Qué es un interbloqueo en el contexto de las transacciones y cómo se resuelve?",
+    "noncommittal": 0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-2",
+  "case_id": "follow-05",
+  "metric": "factual_correctness",
+  "score": 0.57,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "Un interbloqueo ocurre cuando dos transacciones se bloquean mutuamente.",
+     "En un interbloqueo, cada transacción espera un bloqueo que tiene la otra.",
+     "El interbloqueo impide que ambas transacciones puedan avanzar.",
+     "El gestor de transacciones detecta el interbloqueo.",
+     "El gestor de transacciones aborta una de las transacciones y permite que la otra continúe."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "Un interbloqueo ocurre cuando dos transacciones se bloquean mutuamente.",
+      "reason": "El contexto menciona que se produce un interbloqueo, pero no define qué es un interbloqueo ni menciona explícitamente que ocurra cuando dos transacciones se bloquean mutuamente.",
+      "verdict": 0
+     },
+     {
+      "statement": "En un interbloqueo, cada transacción espera un bloqueo que tiene la otra.",
+      "reason": "El contexto no explica la naturaleza técnica del interbloqueo, por lo que no se puede inferir esta afirmación.",
+      "verdict": 0
+     },
+     {
+      "statement": "El interbloqueo impide que ambas transacciones puedan avanzar.",
+      "reason": "El contexto indica que se produce un interbloqueo, pero no afirma explícitamente que esto impida que ambas transacciones avancen, aunque se infiere por la naturaleza del problema, no está explícito en el texto dado.",
+      "verdict": 0
+     },
+     {
+      "statement": "El gestor de transacciones detecta el interbloqueo.",
+      "reason": "El contexto dice que el gestor lo detecta, refiriéndose al interbloqueo.",
+      "verdict": 1
+     },
+     {
+      "statement": "El gestor de transacciones aborta una de las transacciones y permite que la otra continúe.",
+      "reason": "El contexto dice que el gestor aborta una y permite que la otra continúe.",
+      "verdict": 1
+     }
+    ]
+   },
+   {
+    "claims": [
+     "Se produce un interbloqueo.",
+     "El gestor detecta el interbloqueo.",
+     "El gestor aborta una de las transacciones involucradas en el interbloqueo.",
+     "El gestor permite que la otra transacción continúe."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "Se produce un interbloqueo.",
+      "reason": "El contexto define que cuando dos transacciones se bloquean mutuamente, ocurre un interbloqueo.",
+      "verdict": 1
+     },
+     {
+      "statement": "El gestor detecta el interbloqueo.",
+      "reason": "El contexto indica explícitamente que el gestor de transacciones detecta este problema (el interbloqueo).",
+      "verdict": 1
+     },
+     {
+      "statement": "El gestor aborta una de las transacciones involucradas en el interbloqueo.",
+      "reason": "El contexto menciona que el gestor aborta una de ellas (las transacciones).",
+      "verdict": 1
+     },
+     {
+      "statement": "El gestor permite que la otra transacción continúe.",
+      "reason": "El contexto indica que el gestor permite que la otra continúe.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-2",
+  "case_id": "follow-07",
+  "metric": "faithfulness",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "Durante los primeros años del franquismo se aplicó una política de autarquía.",
+     "La política de autarquía se caracterizó por el control estatal de la economía.",
+     "La política de autarquía se caracterizó por el racionamiento de alimentos.",
+     "A partir de 1959 se implementó el Plan de Estabilización en el régimen franquista.",
+     "El Plan de Estabilización liberalizó la economía.",
+     "El Plan de Estabilización devaluó la peseta.",
+     "El Plan de Estabilización permitió la apertura a la inversión extranjera.",
+     "El Plan de Estabilización permitió la apertura al turismo."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "Durante los primeros años del franquismo se aplicó una política de autarquía.",
+      "reason": "El texto afirma explícitamente que durante los primeros años del franquismo se aplicó una política de autarquía.",
+      "verdict": 1
+     },
+     {
+      "statement": "La política de autarquía se caracterizó por el control estatal de la economía.",
+      "reason": "El texto menciona que la autarquía incluía el control estatal de la economía.",
+      "verdict": 1
+     },
+     {
+      "statement": "La política de autarquía se caracterizó por el racionamiento de alimentos.",
+      "reason": "El texto menciona que la autarquía incluía el racionamiento de alimentos.",
+      "verdict": 1
+     },
+     {
+      "statement": "A partir de 1959 se implementó el Plan de Estabilización en el régimen franquista.",
+      "reason": "El texto sitúa el Plan de Estabilización en 1959, dentro del contexto histórico del franquismo descrito anteriormente.",
+      "verdict": 1
+     },
+     {
+      "statement": "El Plan de Estabilización liberalizó la economía.",
+      "reason": "El texto indica explícitamente que el Plan de Estabilización de 1959 liberalizó la economía.",
+      "verdict": 1
+     },
+     {
+      "statement": "El Plan de Estabilización devaluó la peseta.",
+      "reason": "El texto indica explícitamente que el Plan de Estabilización de 1959 devaluó la peseta.",
+      "verdict": 1
+     },
+     {
+      "statement": "El Plan de Estabilización permitió la apertura a la inversión extranjera.",
+      "reason": "El texto indica explícitamente que el Plan de Estabilización de 1959 abrió el país a la inversión extranjera.",
+      "verdict": 1
+     },
+     {
+      "statement": "El Plan de Estabilización permitió la apertura al turismo.",
+      "reason": "El texto indica explícitamente que el Plan de Estabilización de 1959 abrió el país al turismo.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-2",
+  "case_id": "follow-07",
+  "metric": "answer_relevancy",
+  "score": 0.7867124354945396,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "question": "¿Cómo evolucionó la política económica durante el franquismo?",
+    "noncommittal": 0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-2",
+  "case_id": "follow-07",
+  "metric": "factual_correctness",
+  "score": 0.4,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "error": "ReadTimeout"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "Durante los primeros años del franquismo se aplicó una política de autarquía.",
+     "La política de autarquía se caracterizó por el control estatal de la economía y el racionamiento de alimentos.",
+     "A partir de 1959 se implementó el Plan de Estabilización.",
+     "El Plan de Estabilización liberalizó la economía, devaluó la peseta y permitió la apertura a la inversión extranjera y al turismo."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "Durante los primeros años del franquismo se aplicó una política de autarquía.",
+      "reason": "El contexto afirma explícitamente que después de la Guerra Civil, el franquismo aplicó en sus primeros años la autarquía.",
+      "verdict": 1
+     },
+     {
+      "statement": "La política de autarquía se caracterizó por el control estatal de la economía y el racionamiento de alimentos.",
+      "reason": "El contexto menciona que la autarquía implicaba control estatal y racionamiento, pero no especifica que el racionamiento fuera exclusivamente de alimentos.",
+      "verdict": 0
+     },
+     {
+      "statement": "A partir de 1959 se implementó el Plan de Estabilización.",
+      "reason": "El contexto no menciona el Plan de Estabilización ni el año 1959.",
+      "verdict": 0
+     },
+     {
+      "statement": "El Plan de Estabilización liberalizó la economía, devaluó la peseta y permitió la apertura a la inversión extranjera y al turismo.",
+      "reason": "El contexto no menciona el Plan de Estabilización ni sus efectos.",
+      "verdict": 0
+     }
+    ]
+   },
+   {
+    "claims": [
+     "Después de la Guerra Civil, el franquismo aplicó la autarquía en sus primeros años.",
+     "El régimen franquista implementó control estatal en sus primeros años.",
+     "El régimen franquista implementó racionamiento en sus primeros años."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "Después de la Guerra Civil, el franquismo aplicó la autarquía en sus primeros años.",
+      "reason": "El contexto menciona que durante los primeros años del franquismo se aplicó una política de autarquía, lo cual es consistente con el periodo posterior a la Guerra Civil.",
+      "verdict": 1
+     },
+     {
+      "statement": "El régimen franquista implementó control estatal en sus primeros años.",
+      "reason": "El contexto indica explícitamente que la política de autarquía de los primeros años del franquismo se caracterizó por el control estatal de la economía.",
+      "verdict": 1
+     },
+     {
+      "statement": "El régimen franquista implementó racionamiento en sus primeros años.",
+      "reason": "El contexto indica explícitamente que la política de autarquía de los primeros años del franquismo se caracterizó por el racionamiento de alimentos.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-2",
+  "case_id": "follow-08",
+  "metric": "faithfulness",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "La Constitución de 1978 fue ratificada en referéndum.",
+     "La Constitución de 1978 establece una monarquía parlamentaria.",
+     "La Constitución de 1978 establece un Estado social y democrático de derecho.",
+     "La Constitución de 1978 establece un sistema de comunidades autónomas.",
+     "La Constitución de 1978 reconoce derechos fundamentales.",
+     "La Constitución de 1978 reconoce la separación de poderes.",
+     "La información proporcionada no contiene detalles sobre la Constitución de 1812.",
+     "No es posible responder a la pregunta sobre la Constitución de 1812 con el material facilitado."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "La Constitución de 1978 fue ratificada en referéndum.",
+      "reason": "El texto afirma explícitamente que la Constitución de 1978 fue ratificada en referéndum.",
+      "verdict": 1
+     },
+     {
+      "statement": "La Constitución de 1978 establece una monarquía parlamentaria.",
+      "reason": "El texto afirma explícitamente que la Constitución de 1978 establece una monarquía parlamentaria.",
+      "verdict": 1
+     },
+     {
+      "statement": "La Constitución de 1978 establece un Estado social y democrático de derecho.",
+      "reason": "El texto afirma explícitamente que la Constitución de 1978 establece un Estado social y democrático de derecho.",
+      "verdict": 1
+     },
+     {
+      "statement": "La Constitución de 1978 establece un sistema de comunidades autónomas.",
+      "reason": "El texto afirma explícitamente que la Constitución de 1978 establece un sistema de comunidades autónomas.",
+      "verdict": 1
+     },
+     {
+      "statement": "La Constitución de 1978 reconoce derechos fundamentales.",
+      "reason": "El texto afirma explícitamente que la Constitución de 1978 reconoce derechos fundamentales.",
+      "verdict": 1
+     },
+     {
+      "statement": "La Constitución de 1978 reconoce la separación de poderes.",
+      "reason": "El texto afirma explícitamente que la Constitución de 1978 reconoce la separación de poderes.",
+      "verdict": 1
+     },
+     {
+      "statement": "La información proporcionada no contiene detalles sobre la Constitución de 1812.",
+      "reason": "El texto no menciona la Constitución de 1812, por lo tanto, es correcto afirmar que no contiene detalles sobre ella.",
+      "verdict": 1
+     },
+     {
+      "statement": "No es posible responder a la pregunta sobre la Constitución de 1812 con el material facilitado.",
+      "reason": "Dado que el texto no menciona la Constitución de 1812, no es posible obtener información sobre ella a partir del mismo.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-2",
+  "case_id": "follow-08",
+  "metric": "answer_relevancy",
+  "score": 0.7205044919532428,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "question": "¿Qué establece la Constitución española de 1978?",
+    "noncommittal": 0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-2",
+  "case_id": "follow-08",
+  "metric": "factual_correctness",
+  "score": 0.25,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "La Constitución de 1978 fue ratificada en referéndum.",
+     "La Constitución de 1978 establece una monarquía parlamentaria.",
+     "La Constitución de 1978 establece un Estado social y democrático de derecho.",
+     "La Constitución de 1978 establece un sistema de comunidades autónomas.",
+     "La Constitución de 1978 reconoce derechos fundamentales.",
+     "La Constitución de 1978 reconoce la separación de poderes.",
+     "La información proporcionada no contiene detalles sobre la Constitución de 1812."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "La Constitución de 1978 fue ratificada en referéndum.",
+      "reason": "El contexto menciona que fue ratificada en referéndum, pero no especifica que se trate de la Constitución de 1978.",
+      "verdict": 0
+     },
+     {
+      "statement": "La Constitución de 1978 establece una monarquía parlamentaria.",
+      "reason": "El contexto menciona que establece una monarquía parlamentaria, pero no especifica que se trate de la Constitución de 1978.",
+      "verdict": 0
+     },
+     {
+      "statement": "La Constitución de 1978 establece un Estado social y democrático de derecho.",
+      "reason": "El contexto menciona que establece un Estado social y democrático de derecho, pero no especifica que se trate de la Constitución de 1978.",
+      "verdict": 0
+     },
+     {
+      "statement": "La Constitución de 1978 establece un sistema de comunidades autónomas.",
+      "reason": "El contexto menciona que establece las comunidades autónomas, pero no especifica que se trate de la Constitución de 1978.",
+      "verdict": 0
+     },
+     {
+      "statement": "La Constitución de 1978 reconoce derechos fundamentales.",
+      "reason": "El contexto menciona que reconoce derechos fundamentales, pero no especifica que se trate de la Constitución de 1978.",
+      "verdict": 0
+     },
+     {
+      "statement": "La Constitución de 1978 reconoce la separación de poderes.",
+      "reason": "El contexto menciona que reconoce la separación de poderes, pero no especifica que se trate de la Constitución de 1978.",
+      "verdict": 0
+     },
+     {
+      "statement": "La información proporcionada no contiene detalles sobre la Constitución de 1812.",
+      "reason": "El contexto no menciona nada sobre la Constitución de 1812, por lo tanto, es correcto afirmar que no contiene detalles sobre ella.",
+      "verdict": 1
+     }
+    ]
+   },
+   {
+    "claims": [
+     "La Constitución española fue ratificada en referéndum.",
+     "La Constitución española establece una monarquía parlamentaria.",
+     "La Constitución española establece un Estado social y democrático de derecho.",
+     "La Constitución española establece las comunidades autónomas.",
+     "La Constitución española reconoce derechos fundamentales.",
+     "La Constitución española reconoce la separación de poderes."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "La Constitución española fue ratificada en referéndum.",
+      "reason": "El texto menciona que la Constitución de 1978 fue ratificada en referéndum, lo cual se refiere a la Constitución española.",
+      "verdict": 1
+     },
+     {
+      "statement": "La Constitución española establece una monarquía parlamentaria.",
+      "reason": "El texto establece explícitamente que la Constitución de 1978 establece una monarquía parlamentaria.",
+      "verdict": 1
+     },
+     {
+      "statement": "La Constitución española establece un Estado social y democrático de derecho.",
+      "reason": "El texto establece explícitamente que la Constitución de 1978 establece un Estado social y democrático de derecho.",
+      "verdict": 1
+     },
+     {
+      "statement": "La Constitución española establece las comunidades autónomas.",
+      "reason": "El texto establece explícitamente que la Constitución de 1978 establece un sistema de comunidades autónomas.",
+      "verdict": 1
+     },
+     {
+      "statement": "La Constitución española reconoce derechos fundamentales.",
+      "reason": "El texto establece explícitamente que la Constitución de 1978 reconoce derechos fundamentales.",
+      "verdict": 1
+     },
+     {
+      "statement": "La Constitución española reconoce la separación de poderes.",
+      "reason": "El texto establece explícitamente que la Constitución de 1978 reconoce la separación de poderes.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "control",
+  "case_id": "ans-ia03",
+  "metric": "faithfulness",
+  "score": 0.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "Los datos nuevos siempre tienen peor calidad que los datos de práctica.",
+     "El modelo nunca memoriza nada.",
+     "La regularización empeora el problema de que el modelo falle con datos nuevos."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "Los datos nuevos siempre tienen peor calidad que los datos de práctica.",
+      "reason": "El texto no menciona nada sobre la calidad de los datos nuevos en comparación con los de práctica.",
+      "verdict": 0
+     },
+     {
+      "statement": "El modelo nunca memoriza nada.",
+      "reason": "El texto indica explícitamente que el sobreajuste ocurre cuando un modelo memoriza el ruido del conjunto de entrenamiento.",
+      "verdict": 0
+     },
+     {
+      "statement": "La regularización empeora el problema de que el modelo falle con datos nuevos.",
+      "reason": "El texto afirma que la regularización ayuda a evitar el sobreajuste, lo cual es lo contrario a empeorar el problema.",
+      "verdict": 0
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "control",
+  "case_id": "ans-bd03",
+  "metric": "faithfulness",
+  "score": 0.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "Cuando el registro principal se borra, los registros dependientes se conservan intactos.",
+     "La base de datos crea automáticamente un nuevo registro principal para los registros dependientes."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "Cuando el registro principal se borra, los registros dependientes se conservan intactos.",
+      "reason": "El texto indica que con el borrado en cascada, al eliminar la fila principal se eliminan también las filas que dependen de ella, por lo que no se conservan intactas.",
+      "verdict": 0
+     },
+     {
+      "statement": "La base de datos crea automáticamente un nuevo registro principal para los registros dependientes.",
+      "reason": "El texto no menciona que la base de datos cree automáticamente un nuevo registro principal para los registros dependientes.",
+      "verdict": 0
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "control",
+  "case_id": "ans-hi04",
+  "metric": "faithfulness",
+  "score": 0.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "Marruecos y Argelia se perdieron al terminar el siglo diecinueve tras una guerra con Francia.",
+     "La derrota en la guerra contra Francia provocó gran entusiasmo entre los intelectuales."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "Marruecos y Argelia se perdieron al terminar el siglo diecinueve tras una guerra con Francia.",
+      "reason": "El texto indica que tras la guerra con Estados Unidos se perdieron Cuba, Puerto Rico y Filipinas, no Marruecos y Argelia, y no menciona una guerra con Francia.",
+      "verdict": 0
+     },
+     {
+      "statement": "La derrota en la guerra contra Francia provocó gran entusiasmo entre los intelectuales.",
+      "reason": "El texto menciona una guerra con Estados Unidos, no con Francia, y señala que la derrota produjo una crisis moral, no entusiasmo.",
+      "verdict": 0
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "control",
+  "case_id": "follow-05",
+  "metric": "faithfulness",
+  "score": 0.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "Cuando dos transacciones se bloquean mutuamente, las dos transacciones terminan al mismo tiempo.",
+     "El gestor de transacciones duplica los datos.",
+     "El gestor de transacciones nunca necesita cancelar ninguna transacción."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "Cuando dos transacciones se bloquean mutuamente, las dos transacciones terminan al mismo tiempo.",
+      "reason": "El contexto indica que cuando ocurre un interbloqueo, el gestor aborta una de las transacciones y permite que la otra continúe, no que ambas terminen al mismo tiempo.",
+      "verdict": 0
+     },
+     {
+      "statement": "El gestor de transacciones duplica los datos.",
+      "reason": "El contexto no menciona que el gestor de transacciones duplique los datos.",
+      "verdict": 0
+     },
+     {
+      "statement": "El gestor de transacciones nunca necesita cancelar ninguna transacción.",
+      "reason": "El contexto afirma explícitamente que el gestor detecta el interbloqueo y aborta una de las transacciones.",
+      "verdict": 0
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ }
+]

@@ -1,0 +1,10 @@
+{
+ "input_sha256": "07f9369fe7509b206e3130a08d2c786b6aa090c2e9034f3cdc3428e109b22055",
+ "plan": "{\"cases\": [\"ans-ia03\", \"ans-ia04\", \"ans-bd03\", \"ans-bd04\", \"ans-hi03\", \"ans-hi04\", \"ans-hi08\", \"follow-05\", \"follow-07\", \"follow-08\"], \"controls\": {\"ans-bd03\": \"Cuando se borra el registro principal, los registros dependientes se conservan intactos y la base crea automáticamente un nuevo registro principal para ellos [1].\", \"ans-hi04\": \"Al terminar el siglo se perdieron Marruecos y Argelia tras una guerra con Francia [1]. La derrota provocó gran entusiasmo entre los intelectuales [1].\", \"ans-ia03\": \"Ocurre porque los datos nuevos siempre son de peor calidad que los de práctica [1]. El modelo nunca memoriza nada y la regularización empeora el problema [1].\", \"follow-05\": \"Cuando dos transacciones se bloquean mutuamente, las dos terminan a la vez porque el gestor duplica los datos, así que nunca hace falta cancelar ninguna [1].\"}}",
+ "judge_model": "gemini-3.1-flash-lite",
+ "tool": "ragas",
+ "tool_version": "0.4.4",
+ "metric_settings": "{\"abstentions\": \"apart\", \"answer_relevancy_strictness\": 1, \"citation_markers\": \"removed for relevancy and correctness\", \"embeddings\": \"paraphrase-multilingual-MiniLM-L12-v2\", \"factual_correctness_mode\": \"f1\", \"follow_up_relevancy\": \"approved standalone question\", \"max_output_tokens\": 4096, \"safety_filters\": \"off\", \"source_footer\": \"removed\", \"temperature\": 0.01, \"top_p\": 0.1}",
+ "revision": "de8f60a-wt-daf7c7e7bf",
+ "endpoint": "provider"
+}

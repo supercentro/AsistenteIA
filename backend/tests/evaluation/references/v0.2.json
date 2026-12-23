@@ -1,0 +1,142 @@
+{
+  "version": "v0.2-refs-3",
+  "references": {
+    "ans-ia01": {
+      "status": "approved",
+      "text": "Con el aprendizaje supervisado: el algoritmo recibe ejemplos etiquetados y ajusta sus parámetros para predecir la etiqueta de datos nuevos."
+    },
+    "ans-ia02": {
+      "status": "approved",
+      "text": "La técnica es el agrupamiento o clustering."
+    },
+    "ans-ia03": {
+      "status": "approved",
+      "text": "Por sobreajuste: el modelo memoriza el ruido del conjunto de entrenamiento y deja de generalizar."
+    },
+    "ans-ia04": {
+      "status": "approved",
+      "text": "Con validación cruzada: se dividen los datos en k partes, en cada ronda se entrena con k-1 y se evalúa con la restante, y se promedian los resultados."
+    },
+    "ans-ia06": {
+      "status": "approved",
+      "text": "Con la retropropagación, que calcula los gradientes capa por capa aplicando la regla de la cadena desde la salida hacia la entrada."
+    },
+    "ans-ia07": {
+      "status": "approved",
+      "text": "Si la tasa de aprendizaje es demasiado grande, el entrenamiento oscila o diverge."
+    },
+    "ans-ia08": {
+      "status": "approved",
+      "text": "Se emplean redes convolucionales."
+    },
+    "ans-ia09": {
+      "status": "approved",
+      "text": "Es el mecanismo de atención de los transformadores."
+    },
+    "ans-bd02": {
+      "status": "approved",
+      "text": "El campo es la clave primaria."
+    },
+    "ans-bd03": {
+      "status": "approved",
+      "text": "Con borrado en cascada, al eliminar la fila principal se eliminan también las filas que dependen de ella."
+    },
+    "ans-bd04": {
+      "status": "approved",
+      "text": "Se evita con la normalización."
+    },
+    "ans-bd06": {
+      "status": "approved",
+      "text": "INNER JOIN devuelve solo las filas con correspondencia en ambas tablas; LEFT JOIN conserva todas las de la izquierda."
+    },
+    "ans-bd07": {
+      "status": "approved",
+      "text": "La estructura es un índice de árbol B."
+    },
+    "ans-bd08": {
+      "status": "approved",
+      "text": "Lo garantiza la atomicidad de las transacciones."
+    },
+    "ans-bd10": {
+      "status": "approved",
+      "text": "Es un interbloqueo: ninguna transacción puede avanzar; el gestor lo detecta, aborta una y la otra continúa."
+    },
+    "ans-bd12": {
+      "status": "approved",
+      "text": "Por el teorema CAP: no se pueden garantizar a la vez consistencia, disponibilidad y tolerancia a particiones; ante una partición hay que responder con datos quizá antiguos o rechazar la petición."
+    },
+    "ans-hi01": {
+      "status": "approved",
+      "text": "Empezó con el levantamiento del pueblo de Madrid contra las tropas francesas de Napoleón."
+    },
+    "ans-hi02": {
+      "status": "approved",
+      "text": "El texto es la Constitución de 1812."
+    },
+    "ans-hi03": {
+      "status": "approved",
+      "text": "El partido conservador y el liberal se turnaban pacíficamente, y las elecciones se manipulaban mediante el caciquismo, pactando el resultado de antemano."
+    },
+    "ans-hi04": {
+      "status": "approved",
+      "text": "Se perdieron Cuba, Puerto Rico y Filipinas; la derrota causó una crisis moral y dio origen a la generación de escritores que reflexionaron sobre el problema de España."
+    },
+    "ans-hi05": {
+      "status": "approved",
+      "text": "Gobernó el general Miguel Primo de Rivera."
+    },
+    "ans-hi06": {
+      "status": "approved",
+      "text": "Fueron las elecciones municipales."
+    },
+    "ans-hi08": {
+      "status": "approved",
+      "text": "Una política de autarquía, con control estatal de la economía y racionamiento de alimentos, marcada por la escasez, el hambre y el estraperlo."
+    },
+    "ans-hi09": {
+      "status": "approved",
+      "text": "El Plan de Estabilización liberalizó la economía, devaluó la peseta y abrió el país a la inversión extranjera y al turismo."
+    },
+    "follow-01": {
+      "status": "approved",
+      "text": "El aprendizaje no supervisado trabaja con datos sin etiquetar y busca estructura oculta en ellos.",
+      "standalone": "¿Cómo funciona el aprendizaje que no usa ejemplos etiquetados?"
+    },
+    "follow-02": {
+      "status": "approved",
+      "text": "Con el descenso de gradiente, que actualiza los pesos en dirección contraria al gradiente de la función de pérdida.",
+      "standalone": "¿Cómo se ajustan los pesos de una neurona artificial durante el entrenamiento?"
+    },
+    "follow-03": {
+      "material_note": "The material answers with retrieval augmented generation but does not say that it searches by embeddings, so the reference does not claim it.",
+      "status": "approved",
+      "text": "Con generación aumentada por recuperación (RAG): se buscan primero fragmentos relevantes en una base de conocimiento y se incluyen en el contexto del modelo.",
+      "standalone": "¿Cómo se usan los embeddings para responder con documentos propios?"
+    },
+    "follow-04": {
+      "status": "approved",
+      "text": "Con una clave foránea: una columna que referencia la clave primaria de otra tabla.",
+      "standalone": "¿Cómo se relaciona una tabla con otra en una base de datos relacional?"
+    },
+    "follow-05": {
+      "status": "approved",
+      "text": "Se produce un interbloqueo; el gestor lo detecta, aborta una y permite que la otra continúe.",
+      "standalone": "¿Qué pasa cuando dos transacciones se bloquean mutuamente?"
+    },
+    "follow-06": {
+      "status": "approved",
+      "text": "Con el particionado: la tabla se divide en trozos más pequeños según un criterio, por ejemplo la fecha.",
+      "standalone": "Si una tabla de una base de datos es enorme, ¿cómo se divide?"
+    },
+    "follow-07": {
+      "status": "approved",
+      "text": "Después de la Guerra Civil, el franquismo aplicó en sus primeros años la autarquía, con control estatal y racionamiento.",
+      "standalone": "¿Qué política económica aplicó el régimen de Franco después de la Guerra Civil?"
+    },
+    "follow-08": {
+      "status": "approved",
+      "text": "Fue ratificada en referéndum y establece una monarquía parlamentaria, un Estado social y democrático de derecho y las comunidades autónomas; reconoce derechos fundamentales y la separación de poderes.",
+      "standalone": "¿Qué fue la Constitución de 1978?"
+    }
+  }
+}
