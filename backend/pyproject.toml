@@ -24,7 +24,7 @@ dependencies = [
 # targets). `ingestion` is needed to parse and chunk; `embedding` only by the worker image.
 [project.optional-dependencies]
 ingestion = [
-    "pypdf==7.0.0",
+    "pypdf==7.2.0",
     "langchain-text-splitters==1.1.3",
 ]
 embedding = [
