@@ -4678,3 +4678,553 @@ Entregá las evidencias, el estado del CI y la recomendación GO/NO-GO para el m
 - **Abiertas:** TD-033, TD-062 y TD-067. El conjunto `v0.2-draft` lo escribió un solo autor y el dueño no lo revisó.
 - **Investigación pausada:** `AsistenteIA-rag-eval` guarda una copia ampliada de este cambio con el mismo nombre (15 commits locales sin empujar); hay que renombrarla antes de integrarla alguna vez. `AsistenteIA-rrq-wt` pertenece a otro cambio (`rag-retrieval-quality`). Ninguno de los dos se tocó.
 - **Sin seguimiento abierto:** por decisión del dueño no se abrió un cambio nuevo para el baseline; una corrida futura necesita su decisión, un `authorised_total` nuevo y que el proveedor esté disponible.
+
+## 31. Framework de evaluación del RAG con RAGAS (`rag-evaluation-framework`, KAN-5)
+
+**Herramientas y modelos:** Claude Code con `claude-sonnet-5-6` (planificación, implementación y cierre), OpenSpec + SpecBoot, RAGAS 0.4.4 con `gemini-3.1-flash-lite` como juez. Historia de Jira `KAN-5`.
+
+### 31.1 Prompts y aprobaciones del usuario
+
+**Prompt 1 (2026-12-21 22:33 UTC; mensaje textual):**
+
+```
+/enrich-us kan-5
+```
+
+**Prompt 2 (2026-12-21 22:43 UTC; mensaje textual):**
+
+```
+Apruebo el alcance enriquecido de KAN-5, con las fases 1 a 4.
+La integración con CI/CD queda para una historia posterior.
+
+Tomá RAGAS como primera opción y DeepEval como alternativa,
+sin incorporar ambos si no existe un beneficio justificado.
+
+Reutilizá el harness existente, el golden dataset v0.2 y las
+respuestas históricas de Gemini. Prepará las respuestas de
+referencia para mi validación.
+
+Continuá con /opsx:propose siguiendo el workflow oficial
+OpenSpec + SpecBoot.
+
+Mantené las dependencias de evaluación aisladas del producto.
+No modifiques el workflow, estándares, skills ni hooks.
+
+Incluí en la planificación el presupuesto estimado de llamadas
+para el spike y la evaluación de la línea base, diferenciando
+las llamadas del generador y del juez.
+
+No autorizo todavía instalaciones, implementación ni nuevas
+llamadas a Gemini.
+
+Presentame los artefactos para aprobación.
+```
+
+**Prompt 3 (2026-12-21 22:48 UTC; mensaje textual):**
+
+```
+/opsx:apply rag-evaluation-framework
+
+Autorizo la implementación y la instalación de las dependencias
+necesarias exclusivamente en el entorno aislado de evaluación.
+
+Aprobar Gemini como juez experimental, documentando sus limitaciones.
+
+Verificá el aislamiento del harness, incluida la dependencia
+de budget.py y guards.py respecto de app, y la correspondencia
+de los fragmentos reconstruidos con las respuestas históricas.
+
+Avanzá con todos los trabajos y validaciones que no requieran
+llamadas reales al proveedor, respetando OpenSpec + SpecBoot.
+
+No modifiques el stack 5173, el comportamiento del RAG ni el
+workflow instalado.
+
+No autorizo todavía llamadas a Gemini, commit, push ni merge.
+
+Cuando esté preparado el spike, presentame la recomendación
+GO/NO-GO y su presupuesto de ejecución.
+```
+
+**Prompt 4 (2026-12-22 03:09 UTC; mensaje textual):**
+
+```
+Primero lanzá la revisión adversarial con un subagente, sin llamar a Gemini.
+```
+
+**Prompt 5 (2026-12-22 03:29 UTC; mensaje textual):**
+
+```
+Sí, aplicá las tres recomendaciones y lanzá la segunda revisión, sin Gemini.
+```
+
+**Prompt 6 (2026-12-22 14:17 UTC; mensaje textual):**
+
+```
+Sí, redactá las 8 preguntas independientes y corregí los hallazgos, sin Gemini.
+```
+
+**Prompt 7 (2026-12-22 14:35 UTC; mensaje textual):**
+
+```
+Registrá mi aprobación de las 10 referencias y las 3 preguntas
+independientes del spike y prepará la exportación definitiva.
+
+Completá la revisión independiente focalizada en el hallazgo mayor
+y evaluá si TD-118 compromete la validez de las puntuaciones.
+
+Respetá OpenSpec + SpecBoot y reutilizá las evidencias existentes.
+
+Presentame el GO/NO-GO definitivo para ejecutar el spike,
+con el presupuesto actualizado.
+
+Todavía no realices llamadas a Gemini.
+```
+
+**Prompt 8 (2026-12-22 14:53 UTC; mensaje textual):**
+
+```
+Autorizo el spike de RAGAS con un máximo de 165 llamadas reales
+a Gemini como juez, incluyendo cualquier intento fallido.
+
+Autorizo establecer authorised_total en 165 exclusivamente
+para esta ejecución y utilizar GOOGLE_API_KEY del .env existente,
+sin exponerla, registrarla ni modificarla.
+
+Acepto las limitaciones de TD-118 únicamente para el spike
+experimental, manteniendo la deuda técnica abierta.
+
+Continuá conforme a OpenSpec + SpecBoot y los controles aprobados.
+
+No autorizo llamadas adicionales al generador, ejecución de la
+línea base, commit, push ni merge.
+
+Entregá las métricas obtenidas, consumo real, resultados de G1
+a G6 y recomendación GO/NO-GO para adoptar RAGAS.
+```
+
+**Prompt 9 (2026-12-22 15:55 UTC; mensaje textual):**
+
+```
+Sí, actualizá OpenSpec e implementá ambos cambios, sin llamar a Gemini.
+```
+
+**Prompt 10 (2026-12-22 16:24 UTC; mensaje textual):**
+
+```
+Sí, lanzá la revisión adversarial focalizada en estos cambios, sin Gemini.
+```
+
+**Prompt 11 (2026-12-22 17:29 UTC; mensaje textual):**
+
+```
+Sí, aplicá las correcciones en OpenSpec y código, sin Gemini.
+
+Respetá el workflow OpenSpec + SpecBoot y reutilizá las evidencias
+existentes.
+
+Realizá una revisión adversarial focalizada para confirmar el
+cierre de los tres hallazgos mayores.
+
+No amplíes el alcance de KAN-5.
+
+Presentame el GO/NO-GO actualizado para ejecutar el spike.
+```
+
+**Prompt 12 (2026-12-22 19:02 UTC; mensaje textual):**
+
+```
+Autorizo una nueva ejecución del spike con un máximo de
+200 llamadas reales a Gemini, incluidos los intentos fallidos,
+siempre que la cuota disponible lo permita.
+
+Autorizo establecer authorised_total en 220, considerando
+las 20 llamadas previamente consumidas.
+
+Utilizá GOOGLE_API_KEY del .env existente sin exponerla
+ni modificarla.
+
+Respetá OpenSpec + SpecBoot y los controles de reintentos,
+reanudación, presupuesto y trazabilidad ya validados.
+
+Identificá explícitamente el informe como evaluación real.
+
+No autorizo la línea base, nuevas llamadas al generador,
+commit, push ni merge.
+
+Presentame los resultados de G1 a G6, consumo efectivo
+y recomendación definitiva GO/NO-GO para adoptar RAGAS.
+```
+
+**Prompt 13 (2026-12-22 20:01 UTC; mensaje textual):**
+
+```
+Continuá con KAN-5 y completá la preparación de la línea base
+de RAGAS según las decisiones aprobadas.
+
+El siguiente desarrollo será una evaluación comparativa de
+DeepEval sobre los mismos casos, priorizando exactitud y
+pruebas de regresión.
+
+Posteriormente construiremos un dashboard independiente
+compatible con ambos frameworks, utilizando sus resultados
+de evaluación y sin afectar el entorno 5173.
+
+Mantené estos desarrollos como historias independientes,
+respetando OpenSpec + SpecBoot.
+
+Por ahora, concentráte exclusivamente en KAN-5.
+No autorizo nuevas llamadas a Gemini hasta revisar
+las referencias y el presupuesto.
+```
+
+**Prompt 14 (2026-12-22 20:15 UTC; mensaje textual):**
+
+```
+Elijo explícitamente la opción 1, denominada
+«Cobertura de la respuesta de referencia», no exactitud.
+
+Recortá los datos que las preguntas no solicitan y ajustá
+las preguntas independientes sin alterar su intención original.
+En follow-03 verificá especialmente la referencia a embeddings.
+
+Presentame las referencias pendientes y las previamente
+aprobadas que hayan cambiado para mi validación.
+
+Continuá con los ajustes correspondientes conforme a
+OpenSpec + SpecBoot, sin ampliar el alcance de KAN-5.
+
+Mantené TD-118 abierta. Todavía no autorizo llamadas a Gemini,
+commit, push ni merge.
+```
+
+**Prompt 15 (2026-12-22 22:05 UTC; mensaje textual):**
+
+```
+Apruebo las referencias y preguntas independientes presentadas,
+con los ajustes de ans-bd04 y el tratamiento de follow-03
+como caso de cobertura parcial del material.
+
+Continuá con /opsx:apply rag-evaluation-framework, respetando
+el workflow oficial OpenSpec + SpecBoot.
+
+Completá la revisión adversarial focalizada y los controles
+pendientes, reutilizando las evidencias existentes.
+
+Presentame el GO/NO-GO definitivo y el presupuesto actualizado
+para ejecutar la línea base.
+
+Sin nuevas llamadas a Gemini, commit, push ni merge
+hasta mi autorización.
+```
+
+**Prompt 16 (2026-12-22 23:33 UTC; mensaje textual):**
+
+```
+Autorizo ejecutar la línea base con un máximo de 200 llamadas
+reales a Gemini como juez, incluidos los intentos fallidos.
+
+Establecé authorised_total en 200 en baseline-ledger.json.
+Utilizá GOOGLE_API_KEY del .env existente sin exponerla
+ni modificarla, sujeto a verificar la cuota disponible.
+
+Antes de ejecutar, confirmá que ans-bd04 sea autosuficiente
+respecto de lo que pregunta y los documentos fuente.
+
+Continuá con /opsx:apply rag-evaluation-framework y completá
+las tareas 6.3 y 6.5 conforme a OpenSpec + SpecBoot.
+
+Mantené TD-118 abierta y la tarea opcional 6.4 postergada.
+
+Entregá los resultados, métricas, consumo, limitaciones
+y recomendación GO/NO-GO para cerrar KAN-5.
+
+No autorizo commit, push, merge ni archive todavía.
+```
+
+**Prompt 17 (2026-12-22 23:37 UTC; mensaje textual):**
+
+```
+Confirmé en Google AI Studio que el proyecto TrabajoFinal
+dispone de un límite de 500 peticiones diarias y 15 por minuto.
+
+El consumo observado es de aproximadamente 173 peticiones,
+por lo que existe margen para las 200 autorizadas.
+
+Confirmá que corresponde al proyecto de la clave utilizada
+y ejecutá la línea base conforme a OpenSpec + SpecBoot,
+respetando los límites y controles previamente aprobados.
+
+Presentame los resultados y el GO/NO-GO para cerrar KAN-5.
+
+Sin commit, push, merge ni archive todavía.
+```
+
+**Prompt 18 (2026-12-23 19:00 UTC; mensaje textual):**
+
+```
+autorizado
+```
+
+**Prompt 19 (2026-12-23 20:26 UTC; mensaje textual):**
+
+```
+autorizado
+```
+
+**Prompt 20 (2026-12-23 20:27 UTC; mensaje textual):**
+
+```
+Autorizo el archive de rag-evaluation-framework cuando CI de main esté en verde
+```
+
+**Prompt 21 (2026-12-23 20:27 UTC; mensaje textual):**
+
+```
+Autorizo commit, push y el PR del archive, sin fusionarlo
+```
+
+**Prompt 22 (2026-12-23 21:02 UTC; mensaje textual):**
+
+```
+Autorizo fusionar el PR #161 cuando CI esté en verde 
+
+Después del merge, verificá el CI de main, actualizá la carpeta
+principal mediante fast-forward, cerrá KAN-5 en Jira y retirá
+el worktree conforme al estándar del proyecto.
+
+Mantené TD-118 abierta y la tarea 6.4 como postergada.
+
+Prepará el texto para prompts.md sin modificarlo todavía.
+
+Entregá el informe final de cierre conforme a OpenSpec + SpecBoot.
+```
+
+### 31.2 Cómo se usó el flujo y los subagentes
+
+- `enrich-us` sobre KAN-5, `/opsx:propose`, `/opsx:apply` por grupos con pruebas primero, `/opsx:update` al cambiar el alcance y `/opsx:archive`.
+- Cinco revisiones adversariales con subagentes independientes: FAIL (1 bloqueante, 7 mayores), FAIL (1 mayor), PASS WITH GAPS, FAIL (3 mayores) y PASS WITH GAPS. Los seis hallazgos menores de la última se corrigieron sin una nueva revisión.
+- Entorno aislado `backend/evaluation/` con su propio lock; sin cambios en `backend/app`, `frontend`, compose ni el stack 5173.
+- Cada ejecución con el juez real tuvo autorización propia, tope de pedidos y registro persistente.
+
+### 31.3 Correcciones, desviaciones y decisiones del dueño
+
+1. **Exactitud:** la corrección factual de RAGAS puntuó 0,0 una respuesta que dice lo mismo que su referencia; el dueño la reemplazó por «cobertura de la respuesta de referencia», que no es exactitud.
+2. **Referencias:** el dueño aprobó las 32, con el recorte de `ans-bd04` y `follow-03` como cobertura parcial del material.
+3. **Errores del juez:** en la línea base, `ans-bd02` puntuó 0 pese a decir lo mismo que la referencia y la librería añadió una afirmación en `ans-bd03`; la cobertura no sirve como umbral.
+4. **CI:** el primer CI del PR #159 falló en 2 pruebas porque el hash del golden set dependía de los finales de línea; se fijó CRLF en `.gitattributes` (lección L92).
+5. **Tarea 6.4:** pospuesta por el dueño; se archivó sin marcar (39 de 40 tareas).
+
+### 31.4 Resultados de validación
+
+- Línea base del 2026-12-22: 96 de 96 puntuaciones, 160 de 200 pedidos autorizados, sin reintentos ni fallos, 0 pedidos al generador. Medias de 28 casos respondidos: fidelidad 0,98, relevancia 0,62 (informativa), cobertura 0,94.
+- Pruebas unitarias: 3205 aprobadas, 11 omitidas en el contenedor (sus archivos, 81 aprobadas en el host); integración local: 1868 aprobadas.
+- PR #159 (implementación) y PR #161 (archive), con CI en verde.
+
+### 31.5 Riesgos residuales
+
+- **Exactitud sin medir**; la comparación con DeepEval queda para otra historia.
+- **Sin cifras reales de latencia ni de tokens del generador** (tarea 6.4).
+- **TD-118 abierta:** el juez es el mismo modelo que genera, un solo autor escribió casos y referencias, material ficticio y pocos casos.
+- El contraste con etiquetas humanas cubre 4 respuestas, ninguna no respaldada: no prueba que el juez detecte infidelidades.
+- CI no ejecuta el entorno aislado; su integración con CI/CD queda para otra historia.
+
+## 32. Evaluación complementaria de la exactitud con DeepEval (`deepeval-answer-correctness`, KAN-6)
+
+**Herramientas:** Claude Code (modelo `claude-sonnet-5-6`, según la transcripción), OpenSpec y SpecBoot, Jira (KAN-6), DeepEval 4.3.7, Gemini `gemini-3.1-flash-lite` como juez (el mismo modelo que generó las respuestas), un subagente independiente `claude-sonnet-5-6` como etiquetador, revisión adversarial por subagente, revisión automática de Codex en el PR, GitHub CLI y CI de GitHub Actions.
+
+Los bloques de 32.1 son el texto de los mensajes del usuario, copiado de la transcripción por un programa; se quitaron las etiquetas de pegado y los espacios al final de línea, y los comandos se muestran como se escribieron. Las horas son UTC.
+
+### 32.1 Prompts y aprobaciones del usuario
+
+**Prompt 1 (línea 9, 2026-12-23 22:07 UTC; enriquecer la historia):**
+
+```
+/enrich-us kan-6
+```
+
+**Prompt 2 (línea 294, 2026-12-23 22:21 UTC; aprobación del alcance y propuesta):**
+
+```
+Apruebo el alcance enriquecido de KAN-6.
+
+Utilizá inicialmente Gemini 3.1 Flash Lite como juez para
+facilitar la comparación con RAGAS, documentando el sesgo
+de utilizar el mismo modelo generador.
+
+Continuá con /opsx:propose deepeval-answer-correctness
+```
+
+**Prompt 3 (línea 512, 2026-12-23 22:36 UTC; inicio de la implementación):**
+
+```
+/opsx:apply deepeval-answer-correctness aprobado, Presentame los controles negativos, el etiquetado humano
+pendiente y el presupuesto actualizado.
+```
+
+**Prompt 4 (línea 582, 2026-12-23 22:39 UTC; aprobación de controles e instalación aislada):**
+
+```
+Apruebo los controles y umbrales experimentales.
+
+Autorizo instalar DeepEval en su entorno aislado y continuar
+con las tareas y verificaciones que no requieran Gemini real,
+conforme a OpenSpec + SpecBoot.
+
+Mientras avanzás, completaré el etiquetado humano.
+
+No autorizo llamadas reales, commit, push ni merge.
+```
+
+**Prompt 5 (línea 1356, 2026-12-23 23:58 UTC; corrección de controles):**
+
+```
+sí, reescribí los tres controles y presentámelos para aprobarlos
+```
+
+**Prompt 6 (línea 1399, 2026-12-24 00:02 UTC; aprobación de los controles corregidos):**
+
+```
+Apruebo los tres controles corregidos y mantengo el umbral
+experimental E6 sin cambios.
+
+Actualizá el plan de controles y registrá mi aprobación
+conforme a OpenSpec + SpecBoot.
+
+Documentá la simplificación adicional de ans-bd02 y confirmá
+que no altera el criterio de evaluación.
+
+Confirmá también la compatibilidad de los cambios compartidos
+con RAGAS.
+
+Sin llamadas a Gemini todavía.
+```
+
+**Prompt 7 (línea 1496, 2026-12-24 00:10 UTC; registro del etiquetado):**
+
+```
+Completé el etiquetado; validalo y registralo, sin llamadas a Gemini todavía
+```
+
+**Prompt 8 (línea 1566, 2026-12-24 00:17 UTC; registro del etiquetado):**
+
+```
+Guardé las etiquetas en labelling-sheet.md; validalas y registralas, sin llamadas a Gemini
+```
+
+**Prompt 9 (línea 1610, 2026-12-24 00:22 UTC; etiquetado asistido por IA):**
+
+```
+No voy a realizar el etiquetado manual.
+
+Delegá el etiquetado de las 32 respuestas a un subagente
+independiente, sin acceso a las puntuaciones de RAGAS ni DeepEval.
+
+Debe evaluar las preguntas, respuestas, referencias y fuentes,
+asignando correct, partial o incorrect con una breve justificación.
+
+Registrá las etiquetas como evaluación asistida por IA,
+no como validación humana.
+
+Actualizá los artefactos correspondientes mediante /opsx:update
+para reflejar esta decisión y sus limitaciones.
+
+Acepto este enfoque exclusivamente para la evaluación experimental.
+
+Continuá conforme a OpenSpec + SpecBoot y presentame el GO/NO-GO
+para ejecutar DeepEval, sin llamadas a Gemini todavía.
+```
+
+**Prompt 10 (línea 1847, 2026-12-24 00:40 UTC; autorización de la prueba real):**
+
+```
+autorizo,
+
+Continuá conforme a OpenSpec + SpecBoot, utilizando las etiquetas
+asistidas por IA y los controles negativos aprobados.
+
+Diferenciá errores de recuperación, abstenciones y errores
+de generación en los resultados.
+
+Presentame las métricas, el cumplimiento de los criterios
+de aceptación, el contraste con RAGAS, el consumo efectivo
+y la recomendación GO/NO-GO para adoptar DeepEval.
+```
+
+**Prompt 11 (línea 1945, 2026-12-24 01:46 UTC; autorización de lectura de la clave y ejecución):**
+
+```
+Autorizo leer exclusivamente GOOGLE_API_KEY de backend/.env
+de la carpeta principal, sin exponerla, modificarla ni copiarla.
+
+Verificá la cuota disponible y ejecutá la evaluación real
+de DeepEval con el máximo de 200 solicitudes ya autorizado.
+
+Respetá OpenSpec + SpecBoot y los criterios aprobados.
+
+Presentame los resultados y la recomendación GO/NO-GO
+para adoptar DeepEval.
+
+Sin commit, push, merge ni archive todavía.
+```
+
+**Prompt 12 (línea 2249, 2026-12-24 02:28 UTC; aceptación del GO limitado):**
+
+```
+Acepto el GO limitado; prepará el commit y el PR a main.
+```
+
+**Prompt 13 (línea 2457, 2026-12-24 03:11 UTC; corrección del comentario de Codex):**
+
+```
+si corregilo
+```
+
+**Prompt 14 (línea 2602, 2026-12-24 11:47 UTC; merge y archivo):**
+
+```
+fusioná el PR #162 y archivá el cambio
+```
+
+**Prompt 15 (línea 2714, 2026-12-24 11:49 UTC; cierre):**
+
+```
+fusioná el PR #163 cuando pase la CI.
+
+Verificá el CI posterior al merge, actualizá main local mediante
+fast-forward, cerrá KAN-6 en Jira y retirá el worktree conforme
+a OpenSpec + SpecBoot.
+
+Mantené TD-118 y TD-119 abiertas.
+
+Prepará el borrador para prompts.md sin modificarlo todavía.
+
+Entregá el informe final de cierre.
+```
+
+### 32.2 Cómo se usó el flujo
+
+- **Definición y propuesta:** historia enriquecida en Jira, alcance aprobado, `/opsx:propose`.
+- **Implementación:** tests primero, entorno aislado para DeepEval, juez simulado hasta la autorización; controles negativos aprobados por el usuario antes de puntuar.
+- **Prueba real:** una corrida autorizada, 91 de 200 solicitudes; regla de origen de los errores fijada antes de ver puntuaciones.
+- **Cierre:** PR #162, corrección del comentario de Codex, PR #163 (archive con sincronización de `rag-quality-scoring`), KAN-6 en Done y worktree retirado.
+
+### 32.3 Ajustes humanos, correcciones y desviaciones
+
+1. **Tres controles reescritos** a pedido del usuario y aprobados de nuevo.
+2. **Etiquetado:** el plan pedía etiquetas humanas; el usuario decidió no hacerlas y delegarlas a un subagente sin acceso a las puntuaciones. Es una evaluación asistida por IA, **no una validación humana**, aceptada solo para este experimento. El criterio de KAN-6 sobre desacuerdos con etiquetas humanas quedó cumplido únicamente en esa forma.
+3. **Revisión adversarial:** la primera pasada dio FAIL con 3 hallazgos mayores; corregidos, la segunda dio PASS WITH GAPS. Los ajustes posteriores no se volvieron a revisar.
+4. **Codex en el PR #162:** el plan de una corrida reanudada contaba una clasificación de más; corregido con test primero.
+
+### 32.4 Resultados
+
+- Criterios E1 a E6 cumplidos: 32 de 32 casos puntuados dos veces, diferencia media 0,00, 12 de 12 controles detectados.
+- **GO limitado**, aceptado por el usuario: complemento manual y sin conexión a CI, solo para respuestas contestadas.
+- Verificación final: 3274 tests unitarios y 1868 de integración; CI de `main` correcta tras el merge (`f0249e6`).
+
+### 32.5 Riesgos residuales
+
+- Las abstenciones se puntuaron de forma incoherente (1,0; 1,0; 0,2; 0,0): esa puntuación no se usa.
+- 27 de 28 respuestas contestadas obtuvieron 1,0: la detección se apoya en los controles construidos.
+- Juez igual al generador; 32 casos ficticios de un solo autor; umbrales experimentales.
+- **Abiertas:** TD-118 y TD-119.
