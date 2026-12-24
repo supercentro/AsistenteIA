@@ -4678,3 +4678,216 @@ Entregá las evidencias, el estado del CI y la recomendación GO/NO-GO para el m
 - **Abiertas:** TD-033, TD-062 y TD-067. El conjunto `v0.2-draft` lo escribió un solo autor y el dueño no lo revisó.
 - **Investigación pausada:** `AsistenteIA-rag-eval` guarda una copia ampliada de este cambio con el mismo nombre (15 commits locales sin empujar); hay que renombrarla antes de integrarla alguna vez. `AsistenteIA-rrq-wt` pertenece a otro cambio (`rag-retrieval-quality`). Ninguno de los dos se tocó.
 - **Sin seguimiento abierto:** por decisión del dueño no se abrió un cambio nuevo para el baseline; una corrida futura necesita su decisión, un `authorised_total` nuevo y que el proveedor esté disponible.
+
+## 31. Framework de evaluación del RAG con RAGAS (`rag-evaluation-framework`, KAN-5)
+
+**Herramientas y modelos:** Claude Code con `claude-sonnet-5-6` (planificación, implementación y cierre), OpenSpec + SpecBoot, RAGAS 0.4.4 con `gemini-3.1-flash-lite` como juez. Historia de Jira `KAN-5`.
+
+### 31.1 Prompts y aprobaciones del usuario
+
+Se transcriben los 3 mensajes más representativos (máximo por sección); el resto se resume.
+
+**Prompt 1 (2026-12-21 22:43 UTC; mensaje textual):**
+
+```
+Apruebo el alcance enriquecido de KAN-5, con las fases 1 a 4.
+La integración con CI/CD queda para una historia posterior.
+
+Tomá RAGAS como primera opción y DeepEval como alternativa,
+sin incorporar ambos si no existe un beneficio justificado.
+
+Reutilizá el harness existente, el golden dataset v0.2 y las
+respuestas históricas de Gemini. Prepará las respuestas de
+referencia para mi validación.
+
+Continuá con /opsx:propose siguiendo el workflow oficial
+OpenSpec + SpecBoot.
+
+Mantené las dependencias de evaluación aisladas del producto.
+No modifiques el workflow, estándares, skills ni hooks.
+
+Incluí en la planificación el presupuesto estimado de llamadas
+para el spike y la evaluación de la línea base, diferenciando
+las llamadas del generador y del juez.
+
+No autorizo todavía instalaciones, implementación ni nuevas
+llamadas a Gemini.
+
+Presentame los artefactos para aprobación.
+```
+
+**Prompt 2 (2026-12-22 14:53 UTC; mensaje textual):**
+
+```
+Autorizo el spike de RAGAS con un máximo de 165 llamadas reales
+a Gemini como juez, incluyendo cualquier intento fallido.
+
+Autorizo establecer authorised_total en 165 exclusivamente
+para esta ejecución y utilizar GOOGLE_API_KEY del .env existente,
+sin exponerla, registrarla ni modificarla.
+
+Acepto las limitaciones de TD-118 únicamente para el spike
+experimental, manteniendo la deuda técnica abierta.
+
+Continuá conforme a OpenSpec + SpecBoot y los controles aprobados.
+
+No autorizo llamadas adicionales al generador, ejecución de la
+línea base, commit, push ni merge.
+
+Entregá las métricas obtenidas, consumo real, resultados de G1
+a G6 y recomendación GO/NO-GO para adoptar RAGAS.
+```
+
+**Prompt 3 (2026-12-22 20:15 UTC; mensaje textual):**
+
+```
+Elijo explícitamente la opción 1, denominada
+«Cobertura de la respuesta de referencia», no exactitud.
+
+Recortá los datos que las preguntas no solicitan y ajustá
+las preguntas independientes sin alterar su intención original.
+En follow-03 verificá especialmente la referencia a embeddings.
+
+Presentame las referencias pendientes y las previamente
+aprobadas que hayan cambiado para mi validación.
+
+Continuá con los ajustes correspondientes conforme a
+OpenSpec + SpecBoot, sin ampliar el alcance de KAN-5.
+
+Mantené TD-118 abierta. Todavía no autorizo llamadas a Gemini,
+commit, push ni merge.
+```
+
+**Otras aprobaciones y pedidos (resumido, no textual):**
+
+- Enriquecer la historia, y autorizar la implementación con dependencias solo en el entorno aislado.
+- Pedir revisiones adversariales, aplicar sus correcciones y aprobar las referencias y las preguntas independientes, sin llamadas a Gemini.
+- Autorizar un segundo spike (200 llamadas, `authorised_total` 220) y, después de confirmar la cuota en AI Studio, la línea base (200 llamadas).
+- Mantener DeepEval y el dashboard como historias aparte.
+- Autorizar commit, PR, merge, archive y cierre de KAN-5, con TD-118 abierta.
+
+### 31.2 Cómo se usó el flujo y los subagentes
+
+- `enrich-us` sobre KAN-5, `/opsx:propose`, `/opsx:apply` por grupos con pruebas primero, `/opsx:update` al cambiar el alcance y `/opsx:archive`.
+- Cinco revisiones adversariales con subagentes independientes: FAIL (1 bloqueante, 7 mayores), FAIL (1 mayor), PASS WITH GAPS, FAIL (3 mayores) y PASS WITH GAPS. Los seis hallazgos menores de la última se corrigieron sin una nueva revisión.
+- Entorno aislado `backend/evaluation/` con su propio lock; sin cambios en `backend/app`, `frontend`, compose ni el stack 5173.
+- Cada ejecución con el juez real tuvo autorización propia, tope de pedidos y registro persistente.
+
+### 31.3 Correcciones, desviaciones y decisiones del dueño
+
+1. **Exactitud:** la corrección factual de RAGAS puntuó 0,0 una respuesta que dice lo mismo que su referencia; el dueño la reemplazó por «cobertura de la respuesta de referencia», que no es exactitud.
+2. **Referencias:** el dueño aprobó las 32, con el recorte de `ans-bd04` y `follow-03` como cobertura parcial del material.
+3. **Errores del juez:** en la línea base, `ans-bd02` puntuó 0 pese a decir lo mismo que la referencia y la librería añadió una afirmación en `ans-bd03`; la cobertura no sirve como umbral.
+4. **CI:** el primer CI del PR #159 falló en 2 pruebas porque el hash del golden set dependía de los finales de línea; se fijó CRLF en `.gitattributes` (lección L92).
+5. **Tarea 6.4:** pospuesta por el dueño; se archivó sin marcar (39 de 40 tareas).
+
+### 31.4 Resultados de validación
+
+- Línea base del 2026-12-22: 96 de 96 puntuaciones, 160 de 200 pedidos autorizados, sin reintentos ni fallos, 0 pedidos al generador. Medias de 28 casos respondidos: fidelidad 0,98, relevancia 0,62 (informativa), cobertura 0,94.
+- Pruebas unitarias: 3205 aprobadas, 11 omitidas en el contenedor (sus archivos, 81 aprobadas en el host); integración local: 1868 aprobadas.
+- PR #159 (implementación) y PR #161 (archive), con CI en verde.
+
+### 31.5 Riesgos residuales
+
+- **Exactitud sin medir**; la comparación con DeepEval queda para otra historia.
+- **Sin cifras reales de latencia ni de tokens del generador** (tarea 6.4).
+- **TD-118 abierta:** el juez es el mismo modelo que genera, un solo autor escribió casos y referencias, material ficticio y pocos casos.
+- El contraste con etiquetas humanas cubre 4 respuestas, ninguna no respaldada: no prueba que el juez detecte infidelidades.
+- CI no ejecuta el entorno aislado; su integración con CI/CD queda para otra historia.
+
+## 32. Evaluación complementaria de la exactitud con DeepEval (`deepeval-answer-correctness`, KAN-6)
+
+**Herramientas:** Claude Code (modelo `claude-sonnet-5-6`, según la transcripción), OpenSpec y SpecBoot, Jira (KAN-6), DeepEval 4.3.7, Gemini `gemini-3.1-flash-lite` como juez (el mismo modelo que generó las respuestas), un subagente independiente `claude-sonnet-5-6` como etiquetador, revisión adversarial por subagente, revisión automática de Codex en el PR, GitHub CLI y CI de GitHub Actions.
+
+Los bloques de 32.1 son el texto de los mensajes del usuario, copiado de la transcripción por un programa; se quitaron las etiquetas de pegado y los espacios al final de línea, y los comandos se muestran como se escribieron. Las horas son UTC.
+
+### 32.1 Prompts y aprobaciones del usuario
+
+Se transcriben los 3 mensajes más representativos (máximo por sección); el resto se resume.
+
+**Prompt 1 (línea 294, 2026-12-23 22:21 UTC; aprobación del alcance y propuesta):**
+
+```
+Apruebo el alcance enriquecido de KAN-6.
+
+Utilizá inicialmente Gemini 3.1 Flash Lite como juez para
+facilitar la comparación con RAGAS, documentando el sesgo
+de utilizar el mismo modelo generador.
+
+Continuá con /opsx:propose deepeval-answer-correctness
+```
+
+**Prompt 2 (línea 1610, 2026-12-24 00:22 UTC; etiquetado asistido por IA):**
+
+```
+No voy a realizar el etiquetado manual.
+
+Delegá el etiquetado de las 32 respuestas a un subagente
+independiente, sin acceso a las puntuaciones de RAGAS ni DeepEval.
+
+Debe evaluar las preguntas, respuestas, referencias y fuentes,
+asignando correct, partial o incorrect con una breve justificación.
+
+Registrá las etiquetas como evaluación asistida por IA,
+no como validación humana.
+
+Actualizá los artefactos correspondientes mediante /opsx:update
+para reflejar esta decisión y sus limitaciones.
+
+Acepto este enfoque exclusivamente para la evaluación experimental.
+
+Continuá conforme a OpenSpec + SpecBoot y presentame el GO/NO-GO
+para ejecutar DeepEval, sin llamadas a Gemini todavía.
+```
+
+**Prompt 3 (línea 1945, 2026-12-24 01:46 UTC; autorización de lectura de la clave y ejecución):**
+
+```
+Autorizo leer exclusivamente GOOGLE_API_KEY de backend/.env
+de la carpeta principal, sin exponerla, modificarla ni copiarla.
+
+Verificá la cuota disponible y ejecutá la evaluación real
+de DeepEval con el máximo de 200 solicitudes ya autorizado.
+
+Respetá OpenSpec + SpecBoot y los criterios aprobados.
+
+Presentame los resultados y la recomendación GO/NO-GO
+para adoptar DeepEval.
+
+Sin commit, push, merge ni archive todavía.
+```
+
+**Otras aprobaciones y pedidos (resumido, no textual):**
+
+- Enriquecer la historia, presentar los controles negativos, y aprobar controles y umbrales con la instalación de DeepEval en su entorno aislado.
+- Pedir la reescritura de tres controles y aprobarlos, manteniendo el umbral del criterio E6.
+- Pedir validar un etiquetado manual que no llegó a quedar guardado en la hoja.
+- Autorizar la prueba real, diferenciando errores de recuperación, abstenciones y errores de generación.
+- Aceptar el GO limitado y autorizar commit, PR, corrección del comentario de Codex, merge, archive y cierre de KAN-6, con TD-118 y TD-119 abiertas.
+
+### 32.2 Cómo se usó el flujo
+
+- **Definición y propuesta:** historia enriquecida en Jira, alcance aprobado, `/opsx:propose`.
+- **Implementación:** tests primero, entorno aislado para DeepEval, juez simulado hasta la autorización; controles negativos aprobados por el usuario antes de puntuar.
+- **Prueba real:** una corrida autorizada, 91 de 200 solicitudes; regla de origen de los errores fijada antes de ver puntuaciones.
+- **Cierre:** PR #162, corrección del comentario de Codex, PR #163 (archive con sincronización de `rag-quality-scoring`), KAN-6 en Done y worktree retirado.
+
+### 32.3 Ajustes humanos, correcciones y desviaciones
+
+1. **Tres controles reescritos** a pedido del usuario y aprobados de nuevo.
+2. **Etiquetado:** el plan pedía etiquetas humanas; el usuario decidió no hacerlas y delegarlas a un subagente sin acceso a las puntuaciones. Es una evaluación asistida por IA, **no una validación humana**, aceptada solo para este experimento. El criterio de KAN-6 sobre desacuerdos con etiquetas humanas quedó cumplido únicamente en esa forma.
+3. **Revisión adversarial:** la primera pasada dio FAIL con 3 hallazgos mayores; corregidos, la segunda dio PASS WITH GAPS. Los ajustes posteriores no se volvieron a revisar.
+4. **Codex en el PR #162:** el plan de una corrida reanudada contaba una clasificación de más; corregido con test primero.
+
+### 32.4 Resultados
+
+- Criterios E1 a E6 cumplidos: 32 de 32 casos puntuados dos veces, diferencia media 0,00, 12 de 12 controles detectados.
+- **GO limitado**, aceptado por el usuario: complemento manual y sin conexión a CI, solo para respuestas contestadas.
+- Verificación final: 3274 tests unitarios y 1868 de integración; CI de `main` correcta tras el merge (`f0249e6`).
+
+### 32.5 Riesgos residuales
+
+- Las abstenciones se puntuaron de forma incoherente (1,0; 1,0; 0,2; 0,0): esa puntuación no se usa.
+- 27 de 28 respuestas contestadas obtuvieron 1,0: la detección se apoya en los controles construidos.
+- Juez igual al generador; 32 casos ficticios de un solo autor; umbrales experimentales.
+- **Abiertas:** TD-118 y TD-119.
