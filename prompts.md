@@ -340,8 +340,6 @@ Claims sub, iat, exp, iss y aud.
 Releer el rol desde PostgreSQL en cada petición autenticada.
 ```
 
-**Prompt 2 — resumido, no textual:** el usuario aprobó los artefactos OpenSpec (proposal, tres specs, diseño D1–D14, tareas) y pidió empezar `/opsx:apply` exclusivamente para `auth-and-roles`, con TDD, pruebas unitarias e integración, lint, tipos, auditorías y una revisión adversarial obligatoria sobre autenticación, roles, secretos, consentimiento y rate limiting, sin commits, push ni PR sin su aprobación.
-
 **Prompt 3 — tras la primera revisión (fragmentos textuales):**
 
 ```
@@ -361,7 +359,10 @@ Verificar si el skill de SpecBoot ya se ejecutó. Si no existe evidencia, ejecut
 Autorizo el squash merge del PR #2.
 ```
 
-**Prompt de la IA al subagente revisor (resumido, no textual):** se le entregó el alcance del PR #2, las rutas de los artefactos OpenSpec y las áreas de foco (autenticación, JWT, autorización, rate limiting, CLI, consentimiento, secretos y logs, migración y contratos), con reglas estrictas de solo lectura (sin editar archivos, sin git que cambie estado, sin tocar la base de desarrollo) y un formato de informe con ataques probados, hallazgos con severidad y evidencia, y veredicto.
+**Otros pedidos y aprobaciones (resumido, no textual; los prompts elegidos conservan su número original):**
+
+- Prompt 2: se aprobaron los artefactos OpenSpec (proposal, tres specs, diseño D1–D14 y tareas) y se pidió `/opsx:apply` solo para `auth-and-roles`, con TDD, pruebas unitarias y de integración, lint, tipos, auditorías y una revisión adversarial obligatoria sobre autenticación, roles, secretos, consentimiento y rate limiting, sin commit, push ni PR sin aprobación.
+- Instrucciones de la IA al subagente revisor: alcance del PR #2, rutas de los artefactos y áreas de foco (autenticación, JWT, autorización, rate limiting, CLI, consentimiento, secretos y logs, migración y contratos); solo lectura (sin editar archivos, sin git que cambie estado y sin tocar la base de desarrollo); informe con ataques probados, hallazgos con severidad y evidencia, y veredicto.
 
 ### 10.2 Decisiones técnicas principales
 - Argon2id (10–128 caracteres, verificación contra un hash falso cuando el email no existe), JWT HS256 con validación estricta de firma, algoritmo, emisor, audiencia exacta, `sub` canónico y expiración; el rol se relee de PostgreSQL en cada petición y nunca se emite ni se confía en un claim de rol.
@@ -432,16 +433,9 @@ Del primer ajuste surgieron `APP_ENV`, la regla de CORS en producción y el guar
 
 ### 11.3 Revisión y cierre
 
-**Prompt 4 (fragmentos textuales):**
+**Otros pedidos y aprobaciones (resumido, no textual; los prompts elegidos conservan su número original):**
 
-```
-Realizá una revisión completa del diff contra `main`, incluyendo seguridad, dependencias,
-configuración, migraciones y archivos no versionados.
-Registrá en el informe final la desviación del proceso TDD detectada en `/health`, sin modificar
-código innecesariamente.
-Incorporar un timeout de conexión PostgreSQL de 5 segundos, configurable si corresponde, con su
-prueba automatizada.
-```
+- Prompt 4: revisión completa del diff contra `main` (seguridad, dependencias, configuración, migraciones y archivos no versionados); registrar en el informe final la desviación de TDD detectada en `/health` sin modificar código innecesariamente; añadir un timeout de conexión PostgreSQL de 5 segundos, configurable si corresponde, con su prueba automatizada.
 
 ### 11.4 Correcciones y hallazgos de la IA durante la implementación
 - La plantilla de Vite traía React 19, TypeScript 7 y oxlint; se fijaron React 18, TypeScript 5.9 y ESLint/typescript-eslint según los estándares. ESLint quedó en la versión 9 porque la 10 choca con `eslint-plugin-jsx-a11y`.
@@ -480,22 +474,7 @@ D1: devolver 404 para asignaturas de otros docentes; 403 para roles incorrectos.
 D8: mantener listados sin paginacion durante el MVP y registrar TD-016 como deuda tecnica.
 ```
 
-**Prompt 2 — condiciones sobre los artefactos (fragmentos textuales):**
-
-```
-Mantener nombres de asignaturas sensibles a mayusculas, segun el modelo aprobado.
-Aceptar como riesgo residual del MVP que la inscripcion por email permite distinguir estudiantes registrados.
-```
-
 **Prompt 3 — resumido, no textual:** el usuario aprobó los ajustes B1–B10 derivados de `docs/lessons-learned.md` (evidencia TDD, revisión independiente, pruebas con entradas extremas y protección de logs, trazabilidad entre especificaciones y contrato), y que la corrección de la ruta de los informes de OpenSpec se publicara en un PR aparte antes de implementar.
-
-**Prompt 4 — autorización de implementación (fragmento textual, más resumen):**
-
-```
-Apruebo iniciar la implementacion de `subjects-and-enrollments` mediante el workflow oficial de OpenSpec y los estandares del proyecto.
-```
-
-*(Resumido, no textual:)* pidió TDD con evidencia de las pruebas fallidas, pruebas negativas y de concurrencia, protección de datos sensibles en errores y logs, revisión independiente, actualización del PR #5, y detenerse antes de pedir el merge.
 
 **Prompt 5 — revisión final del PR #5 (fragmento textual, más resumen):**
 
@@ -505,14 +484,12 @@ Apruebo realizar una última corrección antes del merge.
 
 *(Resumido, no textual:)* resolver F6 pasando `teacher_id` al repositorio con una restricción de titularidad en el SQL, mantener TD-018 abierto sin tocar el validador compartido, investigar la ausencia de `maxLength` del email en el OpenAPI generado y repetir una revisión independiente focalizada.
 
-**Prompt 6 — cierre (fragmentos textuales):**
+**Otros pedidos y aprobaciones (resumido, no textual; los prompts elegidos conservan su número original):**
 
-```
-Autorizo el cierre de la feature 3.
-Autorizo finalizar la publicación del archivado y preparar la actualización de prompts.md.
-```
-
-**Prompt de la IA a los subagentes revisores (resumido, no textual):** alcance del diff, fuentes a leer, áreas a atacar (aislamiento entre docentes y estudiantes, 404 idénticos, entradas extremas, concurrencia, migración, fugas en logs), prohibición de editar el repositorio y de tocar la base de desarrollo, y formato del informe con severidades y veredicto.
+- Prompt 2: mantener los nombres de asignaturas sensibles a mayúsculas, según el modelo aprobado, y aceptar como riesgo residual del MVP que la inscripción por email permite distinguir estudiantes registrados.
+- Prompt 4: se aprobó implementar mediante el workflow oficial de OpenSpec y los estándares del proyecto, con evidencia de las pruebas fallidas, pruebas negativas y de concurrencia, protección de datos sensibles en errores y logs, revisión independiente y actualización del PR #5, deteniéndose antes de pedir el merge.
+- Prompt 6: se autorizó cerrar la feature 3, terminar de publicar el archivado y preparar la actualización de `prompts.md`.
+- Instrucciones de la IA a los subagentes revisores: alcance del diff, fuentes y áreas a atacar (aislamiento entre docentes y estudiantes, 404 idénticos, entradas extremas, concurrencia, migración y fugas en logs); prohibido editar el repositorio y tocar la base de desarrollo; informe con severidades y veredicto.
 
 ### 12.2 Decisiones técnicas principales
 - Repositorios con alcance por actor: ninguna lectura ni borrado sin el usuario autenticado; el rol se comprueba antes que la titularidad (403 antes que 404) y una asignatura ajena responde el mismo 404 que una inexistente.
@@ -561,8 +538,6 @@ Autorizo finalizar la publicación del archivado y preparar la actualización de
 
 ### 13.1 Prompts y decisiones del usuario
 
-**Prompt 1 — análisis previo (resumido, no textual):** el usuario pidió un análisis de solo lectura de la feature 4 (alcance, dependencias, decisiones por aprobar, riesgos, arquitectura frontend). El alcance no estaba escrito en ningún artefacto del repositorio, así que la IA lo propuso y el usuario lo aprobó.
-
 **Prompt 2 — aprobación de diseño, decisiones D1–D9 (fragmentos textuales):**
 
 ```
@@ -578,14 +553,6 @@ Registrar TD-019 diferenciando la pérdida de sesión al recargar del riesgo de 
 Corregir los campos `required` únicamente cuando la evidencia confirme que son obligatorios.
 ```
 
-**Prompt 4 — autorización de implementación (fragmento textual, más resumen):**
-
-```
-Realizar modificaciones temporales de JWT exclusivamente en un entorno aislado de pruebas.
-```
-
-*(Resumido, no textual:)* autorizó publicar la planificación en un PR sin merge e implementar con TDD, pruebas contra backend real (autenticación, CORS, `Authorization`, 401, expiración), revisión adversarial independiente y `update-docs`.
-
 **Prompt 5 — aprobación con condición (fragmentos textuales):**
 
 ```
@@ -593,7 +560,11 @@ Apruebo la implementación de `frontend-foundation`, condicionada a resolver TD-
 Autorizo finalizar la feature 4 mediante squash merge y archivado OpenSpec.
 ```
 
-**Prompt de la IA a los subagentes revisores (resumido, no textual):** alcance del diff, fuentes a leer, áreas a atacar (exposición del token, ciclo de vida de la sesión, redirecciones abiertas, mensajes de error, entradas extremas, aislamiento de caché entre usuarios, CI, y para la segunda revisión la política CORS antes y después), prohibición de editar el repositorio y de tocar la base de desarrollo, y formato del informe con severidades y veredicto.
+**Otros pedidos y aprobaciones (resumido, no textual; los prompts elegidos conservan su número original):**
+
+- Prompt 1: análisis de solo lectura de la feature 4 (alcance, dependencias, decisiones por aprobar, riesgos y arquitectura frontend). El alcance no estaba escrito en ningún artefacto, así que lo propuso la IA y se aprobó.
+- Prompt 4: se autorizó publicar la planificación en un PR sin merge e implementar con TDD, pruebas contra backend real (autenticación, CORS, `Authorization`, 401 y expiración), revisión adversarial independiente y `update-docs`; las modificaciones temporales de JWT, solo en un entorno de pruebas aislado.
+- Instrucciones de la IA a los subagentes revisores: alcance del diff, fuentes y áreas a atacar (exposición del token, ciclo de vida de la sesión, redirecciones abiertas, mensajes de error, entradas extremas, aislamiento de caché entre usuarios, CI y, en la segunda revisión, la política CORS antes y después); prohibido editar el repositorio y tocar la base de desarrollo; informe con severidades y veredicto.
 
 ### 13.2 Decisiones técnicas principales
 - Sesión solo en memoria (un único almacén en `lib/session.ts`), sin `localStorage`, `sessionStorage`, cookies ni URL; expira por temporizador y por comprobación del reloj antes de cada petición; un 401 en una petición protegida la cierra una sola vez.
@@ -634,33 +605,12 @@ Autorizo finalizar la feature 4 mediante squash merge y archivado OpenSpec.
 
 ### 14.1 Prompts y decisiones del usuario
 
-**Prompt 1 — análisis previo (A1, fragmento textual):**
-
-```
-Quiero comenzar el análisis de la feature 5 del proyecto AsistenteIA, manteniendo OpenSpec como fuente de verdad y aplicando los estándares y lecciones aprendidas del proyecto.
-```
-
 **Prompt 2 — aprobación de diseño, decisiones D1–D9 (A2, fragmentos textuales):**
 
 ```
 No implementar ingesta, extracción, chunking, generación de embeddings, endpoints de documentos ni chat/RAG.
 D1: usar FK compuesta para impedir inconsistencias entre documento, chunk y asignatura. Incorporar la restricción UNIQUE necesaria.
 ```
-
-**Prompt 3 — aprobación condicionada, D1–D11 (A3, fragmentos textuales):**
-
-```
-Mantener `vector(384)` y el aislamiento por actor dentro de SQL.
-Mantener búsqueda exacta como referencia funcional del MVP.
-```
-
-**Prompt 4 — planificación y spike de compatibilidad (A4, fragmento textual, más resumen):**
-
-```
-Utilizar contenedor PostgreSQL y entorno Python completamente desechables y aislados.
-```
-
-*(Resumido, no textual:)* autorizó publicar la planificación en un PR sin merge y ejecutar únicamente el grupo 1 (spike).
 
 **Prompt 5 — resolución de las incidencias I1–I4 y grupo 2 (A5, fragmento textual, más resumen):**
 
@@ -669,44 +619,6 @@ Prohibir el registro de `exc.orig` y SQL con parámetros que puedan revelar embe
 ```
 
 *(Resumido, no textual:)* decidió mantener `alembic check` y ampliar los tests de migración con consultas al catálogo (I1), y pidió definir los límites numéricos de los embeddings únicamente con evidencia reproducible de un experimento aislado (I3).
-
-**Prompts 6 y 7 — grupos 3 y 4 (A6 y A7, resumidos, no textuales):** autorizaciones de un grupo por vez (migración 0004 y modelos; fixtures deterministas), con "detenerse y pedir aprobación" antes del grupo siguiente.
-
-**Prompt 8 — grupo 5, `find_similar` (A8, fragmento textual):**
-
-```
-Si HNSW reduce recall o entrega resultados incompletos, detenerse y presentar evidencia y alternativas.
-```
-
-**Prompt 9 — grupo 6, regresión (A9, fragmentos textuales):**
-
-```
-Registrar como deuda técnica que HNSW no se utiliza en el plan actual.
-Dejar su evaluación de rendimiento y estrategia de indexación para el cambio 12.
-```
-
-**Prompts 10 y 11 — grupos 7 y 8, seguridad de la base de datos (A10 y A11, fragmentos textuales):**
-
-```
-La migración 0004 de la base de desarrollo queda reservada para la tarea 8.1 y no está autorizada en este grupo.
-No ejecutar downgrade destructivo sobre la base de desarrollo.
-```
-
-**Prompts 12 y 13 — grupos 9 y 10 (A12 y A13, fragmento textual, más resumen):**
-
-```
-No considerar `/tmp` del contenedor como almacenamiento duradero.
-```
-
-*(Resumido, no textual:)* autorizó documentar en la guía de desarrollo cómo usar un archivo de Compose temporal cuando los puertos 8000 y 5173 están ocupados por otro proyecto, sin cambiar los puertos por defecto.
-
-**Prompt 14 — grupo 11, revisión adversarial (A14, resumido, no textual):** exigió una revisión independiente por un subagente de contexto limpio y solo lectura, TDD para toda corrección funcional y solo un relevamiento (sin ejecutar) de las tareas pendientes del grupo 0.
-
-**Prompt 15 — espera (A15, fragmento textual):**
-
-```
-Esperar el informe del revisor
-```
 
 **Prompt 16 — resolución de la revisión (A16, fragmentos textuales):**
 
@@ -717,33 +629,14 @@ No registrar secretos en documentos.
 
 *(Resumido, no textual:)* corregir F5, F7 y F8 con TDD y revisión independiente focalizada, aceptar F6 como TD-027 y presentar el texto de F9 sin cambiar el enum, y ejecutar el grupo 0 con evidencia.
 
-**Prompt 17 — F9, F12 y N3 (A17, fragmentos textuales):**
+**Otros pedidos y aprobaciones (resumido, no textual; los prompts elegidos conservan su número original):**
 
-```
-No modificar la migración 0004 ni crear una 0005.
-Si no se puede garantizar almacenamiento persistente, detenerse y reportarlo.
-No reescribir el historial Git.
-```
-
-**Prompt 18 — verificación final (A18, fragmento textual; el mensaje llegó cortado):**
-
-```
-No comenzar la feature 6.
-```
-
-**Prompt 19 — aprobación final (A19, fragmento textual):**
-
-```
-Ejecutar squash merge sin borrar ramas.
-```
-
-**Prompt 20 — publicación del archivado y de esta sección (A20, fragmento textual):**
-
-```
-No inventar prompts ni reconstruir conversaciones.
-```
-
-**Prompts de la IA al subagente revisor (resumidos, no textuales):** alcance del diff y de la base de datos, fuentes a leer, áreas a atacar (aislamiento, autorización en SQL, vectores extremos, fugas de errores y de logs, concurrencia, reversibilidad de la migración, planes con EXPLAIN), prohibición de editar el repositorio y de tocar la base de desarrollo, y un formato de informe con clasificación de bloqueantes, mayores, menores y riesgos aceptables.
+- Numeración: en el registro textual citado arriba, el prompt N es la entrada AN (A1 a A20).
+- Prompts 1, 3 y 4: análisis de la feature 5 con OpenSpec como fuente de verdad; aprobación condicionada de D1–D11 (mantener `vector(384)`, el aislamiento por actor dentro del SQL y la búsqueda exacta como referencia funcional del MVP); planificación en un PR sin merge y ejecución solo del grupo 1 (spike), con PostgreSQL y entorno Python desechables y aislados.
+- Prompts 6 a 13: un grupo autorizado por vez, deteniéndose antes del siguiente. Detenerse si HNSW reducía el recall o entregaba resultados incompletos; registrar como deuda que HNSW no se usa y dejar su evaluación para el cambio 12; no aplicar la migración 0004 a la base de desarrollo fuera de la tarea 8.1 ni ejecutar un downgrade destructivo; no tratar `/tmp` del contenedor como almacenamiento duradero; documentar un Compose temporal para cuando los puertos 8000 y 5173 estén ocupados, sin cambiar los puertos por defecto.
+- Prompts 14 y 15: revisión independiente por un subagente de contexto limpio y solo lectura, TDD para toda corrección funcional, solo un relevamiento (sin ejecutar) de las tareas pendientes del grupo 0, y espera del informe.
+- Prompts 17 a 20: sobre los hallazgos F9, F12 y N3, no modificar la migración 0004 ni crear una 0005; detenerse si no se podía garantizar almacenamiento persistente; no reescribir el historial de Git; no comenzar la feature 6; squash merge sin borrar ramas; publicar el archivado y esta sección sin inventar prompts ni reconstruir conversaciones.
+- Instrucciones de la IA al subagente revisor: alcance del diff y de la base de datos, fuentes y áreas a atacar (aislamiento, autorización en SQL, vectores extremos, fugas de errores y de logs, concurrencia, reversibilidad de la migración y planes con EXPLAIN); prohibido editar el repositorio y tocar la base de desarrollo; informe con bloqueantes, mayores, menores y riesgos aceptables.
 
 ### 14.2 Decisiones técnicas principales
 - Tablas `documents` y `document_chunks` con clave foránea compuesta `(document_id, subject_id)` hacia `documents(id, subject_id)` (D1), CHECK de contenido no vacío y de la norma del embedding, y índices B-tree más un índice HNSW coseno (`m=16`, `ef_construction=64`).
@@ -786,15 +679,9 @@ No inventar prompts ni reconstruir conversaciones.
 - Skills `adversarial-review` y `update-docs`.
 - **Tres subagentes** de Claude Code, de contexto limpio y solo lectura, como revisores adversariales independientes del grupo 16 (informes `2026-11-11-independent-review.md` sobre el HEAD `172288a`, y las secciones 6 y 9.3 de `2026-11-11-second-review-and-corrections.md` sobre `a9a489d` y sobre el cierre de S-01). La IA les dio el alcance, las áreas a atacar y las restricciones; ninguna de sus conclusiones. No se afirma aquí el uso de otros subagentes: los informes archivados no lo documentan.
 
-**Formato de esta sección:** los bloques marcados *(fragmento textual)* son frases literales de mensajes del usuario, comprobadas por una búsqueda exacta contra la transcripción de la sesión (`~/.claude/projects/<proyecto>/37b9475e-8000-414a-a563-2a3020e73979.jsonl`, fuera del repositorio) y citadas con el número de línea y la fecha; los marcados *(resumido, no textual)* son resúmenes de la IA. Los mensajes completos de las etapas iniciales (exploración, decisiones, spike y grupos 0 y 3) están en `openspec/changes/archive/2026-11-11-document-ingestion/reports/2026-11-09-user-prompts-verbatim.md`; los de los grupos 4 a 17 y de las revisiones solo existen en la transcripción, y de ellos se citan únicamente los fragmentos que siguen. No se reconstruyó ninguna conversación ni se completó ningún mensaje. En la mayoría de los pasos el usuario autorizó un solo grupo, la IA informó y se detuvo a esperar la aprobación siguiente; la lista de prompts es una selección, no el registro completo.
+**Formato de esta sección:** los bloques marcados *(fragmento textual)* son frases literales de mensajes del usuario, comprobadas por una búsqueda exacta contra la transcripción de la sesión (`~/.claude/projects/<proyecto>/37b9475e-8000-414a-a563-2a3020e73979.jsonl`, fuera del repositorio) y citadas con el número de línea y la fecha; los marcados *(resumido, no textual)* son resúmenes de la IA. Los mensajes completos de las etapas iniciales (exploración, decisiones, spike y grupos 0 y 3) están en `openspec/changes/archive/2026-11-11-document-ingestion/reports/2026-11-09-user-prompts-verbatim.md`; los de los grupos 4 a 17 y de las revisiones solo existen en la transcripción, y de ellos se citan únicamente fragmentos de los tres prompts elegidos como representativos. No se reconstruyó ninguna conversación ni se completó ningún mensaje. En la mayoría de los pasos el usuario autorizó un solo grupo, la IA informó y se detuvo a esperar la aprobación siguiente; la lista de prompts es una selección, no el registro completo.
 
 ### 15.1 Prompts y decisiones del usuario
-
-**Prompt 1 — exploración inicial (transcripción, línea 14166, 2026-11-08; fragmento textual):**
-
-```
-Autorizo iniciar exclusivamente la exploración de la Feature 6 del proyecto AsistenteIA.
-```
 
 **Prompt 2 — aprobación de la exploración, decisiones D1–D10 (transcripción, línea 14371, 2026-11-08; fragmento textual):**
 
@@ -803,23 +690,10 @@ D1: Diseñar un worker separado del proceso HTTP y una cola persistente en Postg
 D4: Utilizar el modelo real en ejecución local. Permitir Embedder falso únicamente en tests y entornos explícitamente controlados; nunca como fallback silencioso.
 ```
 
-**Prompt 3 — aprobación del spike (transcripción, línea 15651, 2026-11-09; fragmento textual):**
-
-```
-Modelo: `paraphrase-multilingual-MiniLM-L12-v2`, revisión fija y ejecución sin red.
-Chunking: mantener 100 tokens con solape 20.
-```
-
 **Prompt 4 — endurecimiento de secretos del worker (transcripción, línea 24097, 2026-11-10; fragmento textual):**
 
 ```
 Investigar por qué el servicio worker recibe JWT_SECRET y las demás variables del backend.
-```
-
-**Prompt 5 — correcciones de la revisión adversarial (transcripción, línea 25006, 2026-11-11; fragmento textual):**
-
-```
-Autorizo exclusivamente la tarea 16.2, con correcciones acotadas de R-01, R-02 y R-06, actualización de deuda técnica y segunda revisión independiente.
 ```
 
 **Prompt 6 — S-01: corregir, no aceptar como deuda (transcripción, línea 25958, 2026-11-11; fragmento textual):**
@@ -828,32 +702,14 @@ Autorizo exclusivamente la tarea 16.2, con correcciones acotadas de R-01, R-02 y
 Resolver el caso de un carácter visible seguido de aproximadamente 2.000.000 de caracteres invisibles que genera un solo chunk y consume unos 33 segundos.
 ```
 
-**Prompt 7 — aceptación provisional del riesgo residual (transcripción, línea 26501, 2026-11-11; fragmento textual):**
+**Otros pedidos y aprobaciones (resumido, no textual; los prompts elegidos conservan su número original):**
 
-```
-Acepto provisionalmente el riesgo residual de aproximadamente 44 segundos registrado en TD-034, exclusivamente para el MVP controlado.
-No incorporar un timeout arbitrario de chunking.
-```
-
-**Prompt 8 — T-01 (transcripción, línea 27177, 2026-11-11; fragmento textual):**
-
-```
-Elijo la opción A: aceptar T-01 como riesgo residual exclusivamente para el MVP controlado, sujeto a verificar y documentar su alcance.
-```
-
-**Prompt 9 — Dependabot #1 (transcripción, línea 27696, 2026-11-11; fragmento textual):**
-
-```
-Apruebo probar la alternativa B para Dependabot #1 (TD-036): override de minimatch a 11.0.8, limitado a la cadena transitiva afectada.
-```
-
-**Prompt 10 — test intermitente en CI tras el archivado (transcripción, línea 28298, 2026-11-12; fragmento textual):**
-
-```
-Autorizo exclusivamente investigar y corregir la intermitencia del test test_no_transaction_lock_orld_runs, detectada durante el CI posterior al archive.
-```
-
-**Prompts de la IA a los subagentes revisores (resumidos, no textuales):** alcance del diff y de la base de datos; fuentes a leer (OpenSpec, `backend/app`, migración 0005, Docker, CI, deuda técnica); áreas a atacar (autorización, subida y límites, PDF hostil, cola y concurrencia, recuperación del worker, fugas de secretos y de logs, reversibilidad de la migración); prohibición de editar el repositorio y de tocar la base de desarrollo; recursos desechables propios; y un formato de informe con hallazgos clasificados por severidad y veredicto. La segunda y la tercera revisión recibieron además la lista de correcciones a verificar.
+- Prompt 1: autorizar exclusivamente la exploración de la feature 6.
+- Prompt 3: modelo `paraphrase-multilingual-MiniLM-L12-v2`, revisión fija y sin red; chunking de 100 tokens con solape 20.
+- Prompt 5: solo la tarea 16.2 (correcciones acotadas de R-01, R-02 y R-06), actualización de la deuda técnica y segunda revisión independiente.
+- Prompts 7 y 8: aceptación provisional del riesgo residual de unos 44 s (TD-034), solo para el MVP controlado y sin un timeout arbitrario de chunking; T-01 aceptado como riesgo residual (opción A), solo para el MVP controlado y sujeto a verificar y documentar su alcance.
+- Prompts 9 y 10: probar para Dependabot #1 (TD-036) un override de `minimatch` 11.0.8 limitado a la cadena transitiva afectada; investigar y corregir solo la intermitencia del test `test_no_transaction_lock_orld_runs`, detectada en el CI posterior al archive.
+- Instrucciones de la IA a los subagentes revisores: alcance del diff y de la base de datos; OpenSpec, `backend/app`, migración 0005, Docker, CI y deuda técnica; áreas a atacar (autorización, subida y límites, PDF hostil, cola y concurrencia, recuperación del worker, fugas de secretos y de logs, reversibilidad); prohibido editar el repositorio y tocar la base de desarrollo; recursos desechables propios; informe por severidad y veredicto. La segunda y la tercera revisión recibieron además la lista de correcciones a verificar.
 
 ### 15.2 Decisiones técnicas principales
 - **Arquitectura (D1–D10):** worker separado (`python -m app.worker`) y cola persistente en PostgreSQL (`ingestion_jobs`: lease de 120 s con renovación, fencing por token de reclamo, hasta 3 intentos, deadline de 600 s, `FOR UPDATE SKIP LOCKED`); el documento y el trabajo se confirman con un `commit()` explícito antes de responder `202` (L24); catálogo cerrado de 12 códigos de fallo; los bytes subidos viven en `ingestion_jobs.payload` solo hasta que el documento es terminal (TD-029, L22).
@@ -1120,7 +976,7 @@ mergeá el PR 41
 
 **Herramientas:** Claude Code (modelo `claude-sonnet-5-5`, según la transcripción), OpenSpec 1.15.0 y SpecBoot; Docker (bases PostgreSQL con pgvector desechables), Playwright (suite y MCP), GitHub CLI y CI de GitHub Actions; revisión adversarial con subagentes independientes de contexto limpio y de solo lectura. No se usó Gemini ni datos reales.
 
-Los bloques de código de 19.1 son el texto íntegro de cada mensaje del usuario, copiado de la transcripción de la sesión por un programa (se indica la línea y la hora UTC) y comprobado contra ella; la tabla de aprobaciones cita fragmentos literales de esos mismos mensajes, también comprobados. Los mensajes del sistema y los informes de los subagentes no se presentan como palabras del usuario. Todo lo demás de la sección son resúmenes escritos después, no transcripciones. Los mensajes del usuario sobre otros cambios de la misma sesión (Features 3, 4, 5 y 7) no se incluyen.
+Los bloques de código de 19.1 son el texto íntegro de los tres prompts elegidos como representativos entre los mensajes del usuario, copiado de la transcripción de la sesión por un programa (se indica la línea y la hora UTC) y comprobado contra ella; la tabla de aprobaciones cita fragmentos literales de mensajes del usuario, incluidos algunos que aquí solo se resumen, también comprobados. Los mensajes del sistema y los informes de los subagentes no se presentan como palabras del usuario. Todo lo demás de la sección son resúmenes escritos después, no transcripciones. Los mensajes del usuario sobre otros cambios de la misma sesión (Features 3, 4, 5 y 7) no se incluyen.
 
 ### 19.1 Prompts y aprobaciones del usuario
 
@@ -1153,37 +1009,6 @@ Aplicá los procedimientos y controles del workflow oficial instalado.
 **Resultado esperado:** propuesta OpenSpec validada, alternativas evaluadas, riesgos identificados y decisiones puntuales que requieran mi aprobación antes de implementar, con recomendación GO/NO-GO.
 ```
 
-**Prompt 2 — decisiones de la planificación y evaluación de E3, E4 y E9, sin implementar lo condicionado (transcripción, línea 139481, 2026-11-30 23:35 UTC; mensaje textual):**
-
-```
-Continuá con `personal-data-erasure` mediante el workflow oficial OpenSpec + SpecBoot de AsistenteIA.
-
-**Objetivo:** preparar la implementación segura del retiro de consentimiento y eliminación de cuenta, respetando el contrato y las restricciones actuales.
-
-**Decisiones aprobadas:**
-- Apruebo E1, E2, E5, E6, E7, E8, E10 y E11 según las recomendaciones documentadas, exclusivamente para desarrollo con datos ficticios.
-- Autorizo la migración 0010 y las modificaciones necesarias del contrato dentro del alcance E1.
-- Mantener un único cambio OpenSpec con dos PR secuenciales: retiro de consentimiento y eliminación de cuenta.
-- No modificar las reglas de métricas ni cerrar sus riesgos de privacidad.
-
-**Decisiones condicionadas:**
-- E3: antes de implementar el permiso de eliminación, realizar una revisión independiente de seguridad y justificar el alcance mínimo de privilegios, la protección contra borrado de cuentas ajenas y la atomicidad.
-- E4: evaluar la protección frente a tokens robados y presentar una recomendación sobre reautenticación, sin cambiar todavía el contrato.
-- E9: verificar que retirar los permisos CLI no provoque regresiones en operaciones existentes.
-
-**Autorizaciones y límites:**
-- Podés completar la planificación y las revisiones necesarias para resolver E3, E4 y E9.
-- No iniciar la implementación de las decisiones condicionadas hasta mi aprobación.
-- No modificar bases persistentes, infraestructura, secretos, skills ni estándares.
-- No utilizar Gemini ni modificar Feature 5 o RAG.
-- No realizar commit, push, PR, merge, despliegue ni archive.
-- No activar funcionalidades con estudiantes reales.
-
-Aplicá los controles del workflow oficial, sin crear procedimientos paralelos.
-
-**Resultado esperado:** informe breve con alternativas y evidencias para E3, E4 y E9, riesgos residuales y recomendación GO/NO-GO para autorizar la implementación completa.
-```
-
 **Prompt 3 — decisiones B2, E3, E4 y E9 e implementación del primer incremento (transcripción, línea 140012, 2026-12-01 01:24 UTC; mensaje textual):**
 
 ```
@@ -1206,115 +1031,6 @@ Antes de implementar, completá la revisión independiente de las correcciones d
 Delegá la implementación, pruebas, seguridad y revisión adversarial al workflow oficial instalado.
 
 **Resultado esperado:** primer incremento implementado y validado, con evidencias, hallazgos y recomendación GO/NO-GO para autorizar commit y apertura del primer PR.
-```
-
-**Prompt 4 — completar la validación del primer incremento (transcripción, línea 141756, 2026-12-02 00:43 UTC; mensaje textual):**
-
-```
-Continuá con el primer incremento de `personal-data-erasure` utilizando el workflow oficial OpenSpec + SpecBoot.
-
-**Objetivo:** completar la validación del retiro de consentimiento y determinar si está listo para commit y PR.
-
-**Decisiones aprobadas:**
-- Autorizo completar las verificaciones pendientes, incluidas las pruebas completas, mutación, pruebas contra servidor real, recorrido de navegador y nueva revisión adversarial.
-- Autorizo liberar recursos de memoria utilizados exclusivamente por procesos y entornos descartables de esta feature, sin afectar servicios ni contenedores existentes del usuario.
-- Apruebo provisionalmente los textos del retiro de consentimiento, sujetos a coherencia con el comportamiento real y a los ajustes menores necesarios.
-- Para el segundo incremento, apruebo como criterio inicial un máximo de cinco intentos de contraseña por minuto, con su correspondiente validación de seguridad.
-
-**Autorizaciones y límites:**
-- Podés investigar, corregir y repetir los controles afectados dentro del alcance del primer incremento.
-- Priorizá ejecutar las verificaciones de forma secuencial y con consumo de memoria controlado.
-- No omitir ni flexibilizar controles obligatorios por limitaciones de recursos.
-- Si no es posible completar una verificación, registrala como BLOQUEADA.
-- No modificar bases persistentes, infraestructura, secretos, skills ni estándares generales.
-- No tocar los contenedores del usuario, la carpeta principal, Feature 5 ni los experimentos RAG.
-- No implementar todavía la eliminación de cuenta.
-- No utilizar Gemini ni datos reales.
-- No realizar commit, push, PR, merge, despliegue ni archive.
-
-Aplicá los procedimientos y controles definidos por OpenSpec + SpecBoot, reutilizando las evidencias existentes.
-
-**Resultado esperado:** informe breve con verificaciones PASS/FAIL/SKIPPED/BLOQUEADO, resultados de la revisión adversarial, riesgos pendientes y recomendación GO/NO-GO para autorizar el primer PR.
-```
-
-**Prompt 5 — textos finales del retiro, commit, push y PR 1 (transcripción, línea 142522, 2026-12-02 13:15 UTC; mensaje textual):**
-
-```
-Continuá con el primer incremento de `personal-data-erasure` mediante el workflow oficial OpenSpec + SpecBoot.
-
-**Decisiones aprobadas:**
-- Apruebo los textos finales del retiro de consentimiento.
-- Autorizo commit, push de la rama correspondiente y apertura del PR 1 hacia `main`.
-- Antes de publicar, completá la revisión independiente pendiente del reporte de evidencias (tarea 7.2) y resolvé cualquier hallazgo bloqueante o mayor.
-- Confirmá que `mypy --strict` se ejecute satisfactoriamente en CI. Si falla, investigá y corregí dentro del alcance autorizado.
-- Reutilizá las verificaciones existentes sin repetir controles suficientemente validados.
-
-**Límites:**
-- Solo retiro de consentimiento; no implementar todavía el borrado de cuenta.
-- No modificar bases persistentes, contenedores del usuario, infraestructura, secretos, skills ni estándares.
-- No modificar Feature 5, RAG ni la carpeta principal.
-- No utilizar Gemini ni datos reales.
-- No realizar merge, despliegue ni archive.
-- Mantener abiertos TD-084 y TD-072 y los demás riesgos no resueltos.
-
-Las decisiones sobre actualizar `backend-standards.md`, `readme.md` y el tratamiento específico de errores 503 quedan pendientes; no ampliar el alcance sin autorización.
-
-**Resultado esperado:** PR 1 abierto con URL, commits, resultados de CI, revisión independiente, hallazgos y recomendación GO/NO-GO para merge.
-```
-
-**Prompt 6 — cierre de evidencias del PR 43 (tarea 7.3 y tratamiento de los 503) (transcripción, línea 142704, 2026-12-02 13:33 UTC; mensaje textual):**
-
-```
-Continuá con el PR #43 de `personal-data-erasure` utilizando OpenSpec + SpecBoot.
-
-**Objetivo:** completar el cierre de evidencias del primer incremento y dejar el PR listo para decidir su merge.
-
-**Decisiones aprobadas:**
-- Registrar los resultados comprobables del CI en los artefactos correspondientes y completar la tarea 7.3.
-- Mantener el tratamiento conservador de los errores 503 como resultado desconocido, sin asumir que el retiro falló.
-- Reutilizar la evidencia existente y aplicar únicamente las verificaciones requeridas por el workflow oficial.
-
-**Autorizaciones:**
-- Modificaciones documentales mínimas dentro del PR #43.
-- Commit y push de esas modificaciones a la misma rama.
-- Corregir hallazgos que surjan dentro del alcance autorizado.
-
-**Límites:**
-- No realizar merge todavía.
-- No ejecutar migraciones en bases persistentes ni actualizar entornos existentes.
-- No implementar el borrado de cuenta (PR 2).
-- No modificar infraestructura, secretos, skills ni estándares generales.
-- No utilizar Gemini.
-- Mantener abiertos TD-084 y TD-072.
-- No modificar la carpeta principal ni los experimentos RAG.
-
-Confirmá el resultado del CI posterior al push y entregá una recomendación GO/NO-GO para merge, distinguiendo claramente merge de despliegue y migración.
-```
-
-**Prompt 7 — merge del PR 43 (transcripción, línea 142762, 2026-12-02 13:58 UTC; mensaje textual):**
-
-```
-Continuá con `personal-data-erasure` mediante el workflow oficial OpenSpec + SpecBoot.
-
-**Objetivo:** completar el merge del PR #43, correspondiente al primer incremento de retiro de consentimiento.
-
-**Autorizaciones:**
-- Autorizo explícitamente el merge del PR #43 hacia `main`.
-- Confirmá previamente que el PR continúa fusionable, con todos los controles obligatorios aprobados y sin nuevos hallazgos bloqueantes.
-- Ejecutá el merge según las convenciones del repositorio.
-- Verificá el resultado y el CI de `main`.
-
-**Límites:**
-- No ejecutar la migración 0010 sobre bases persistentes.
-- No desplegar ni actualizar los entornos existentes.
-- No modificar la carpeta principal ni sus archivos sin seguimiento.
-- No implementar todavía el borrado de cuenta (PR 2).
-- No realizar archive de `personal-data-erasure`.
-- No modificar infraestructura, secretos, skills ni estándares.
-- No utilizar Gemini ni datos reales.
-- Mantener abiertos TD-084 y TD-072.
-
-**Resultado esperado:** SHA del merge, estado del CI en `main`, confirmación de que los entornos persistentes permanecen intactos y recomendación GO/NO-GO para comenzar el segundo incremento.
 ```
 
 **Prompt 8 — implementación del segundo incremento (eliminación de cuenta) (transcripción, línea 142830, 2026-12-02 14:18 UTC; mensaje textual):**
@@ -1347,211 +1063,17 @@ Reutilizá las evidencias existentes del PR #43 y evitá repetir controles sufic
 **Resultado esperado:** eliminación de cuenta implementada y validada, revisión adversarial independiente, riesgos residuales identificados y recomendación GO/NO-GO para autorizar commit y apertura del PR 2.
 ```
 
-**Prompt 9 — mensaje breve durante la implementación (transcripción, línea 142962, 2026-12-02 14:22 UTC; mensaje textual):**
+**Otros pedidos y aprobaciones (resumido, no textual; los prompts elegidos conservan su número original):**
 
-```
-podes probar de nuevo
-```
+- Prompt 2: aprobadas E1, E2, E5, E6, E7, E8, E10 y E11 solo para desarrollo con datos ficticios; autorizadas la migración 0010 y los cambios de contrato dentro de E1; un único cambio con dos PR secuenciales; sin modificar las reglas de métricas ni cerrar sus riesgos de privacidad. E3, E4 y E9 quedaron condicionadas (revisión de seguridad independiente del privilegio de borrado, protección frente a tokens robados y ausencia de regresiones en la CLI).
+- Prompts 4 y 5 (primer incremento): completar pruebas, mutación, servidor real, navegador y nueva revisión adversarial, en secuencia, sin omitir controles y registrando como BLOQUEADA la verificación que no pudiera hacerse; liberar memoria solo de entornos descartables propios; textos del retiro aprobados provisionalmente y luego de forma final; máximo de cinco intentos de contraseña por minuto como criterio inicial del segundo incremento; commit, push y PR 1 tras la revisión pendiente de la tarea 7.2, con `mypy --strict` confirmado en CI. Quedaron pendientes los cambios en `backend-standards.md`, `readme.md` y el tratamiento de los 503.
+- Prompts 6 y 7: registrar el CI y cerrar la tarea 7.3 en el PR #43; tratar un 503 como resultado desconocido, sin asumir que el retiro falló; merge del PR #43 sin aplicar la migración 0010 a bases persistentes ni desplegar.
+- Prompts 9 a 11: «podes probar de nuevo» (ver 19.3, punto 8); publicar el PR 2, con textos, commit, push y apertura ya aprobados, tras la revisión pendiente; merge squash del PR #44 con CI aprobado, conservando la rama y sin migraciones persistentes.
+- Prompts 12 y 13: marcar la tarea 8.11 con `mypy --strict` y el CI de `main` como respaldo; reconciliar E7 con `privacy-consent-ui`; PR documental y merge squash del PR #45, sin `/opsx:sync` ni archive todavía.
+- Prompts 14 a 17: ajustes mínimos en `docs/backend-standards.md` y `readme.md`; revisar el requisito eliminado de `conversation-history`; registrar la intermitencia de `open_fds_in` sin corregirla; commit, push y PR documental; merge squash del PR #46 y, después, sincronización y archive, deteniéndose ante cualquier diferencia funcional con la simulación; aprobar ese resultado y publicar el archive en un PR, registrando el uso de IA sin inventar citas ni presentar resúmenes como transcripciones.
+- Límites repetidos: sin Gemini ni datos reales, sin modificar bases persistentes, infraestructura, secretos ni skills; TD-072, TD-084 (a–e), TD-085 y TD-086 abiertas; `privacy-consent-ui` intacto, con sus tres tareas pendientes.
 
-**Prompt 10 — publicación del PR 2 (transcripción, línea 144820, 2026-12-02 16:24 UTC; mensaje textual):**
-
-```
-Continuá con el segundo incremento de `personal-data-erasure` mediante el workflow oficial OpenSpec + SpecBoot.
-
-Las decisiones sobre textos finales, commit, push y apertura del PR 2 **ya están aprobadas**. No las vuelvas a solicitar.
-
-**Objetivo:** completar la publicación de `feature/personal-data-erasure-deletion` hacia `main`.
-
-Antes de publicar, completá la revisión independiente pendiente del reporte actualizado y corregí cualquier hallazgo bloqueante o mayor dentro del alcance aprobado.
-
-Autorizo:
-- Commit y push de la rama del segundo incremento.
-- Apertura del PR 2.
-- Verificaciones obligatorias y correcciones proporcionales.
-- Confirmación de `mypy --strict` en CI.
-
-**Límites:**
-- No realizar merge, despliegue ni archive.
-- No modificar bases persistentes, infraestructura, secretos, skills ni estándares.
-- No modificar la carpeta principal, Feature 5 ni RAG.
-- No utilizar Gemini ni datos reales.
-- Mantener abiertos TD-085, TD-084 y TD-072.
-
-Reutilizá las evidencias existentes y evitá repetir trabajo suficientemente validado.
-
-**Resultado esperado:** PR abierto con URL, commits, resultados de CI, revisión adversarial y recomendación GO/NO-GO para merge.
-```
-
-**Prompt 11 — merge del PR 44 (transcripción, línea 145074, 2026-12-02 16:55 UTC; mensaje textual):**
-
-```
-Continuá con `personal-data-erasure` utilizando el workflow oficial OpenSpec + SpecBoot.
-
-**Objetivo:** completar el merge del PR #44 de eliminación de cuenta.
-
-**Autorizaciones:**
-- Autorizo explícitamente el merge squash del PR #44 hacia `main`.
-- Antes del merge, verificá que siga fusionable, que el CI obligatorio esté aprobado y que no existan nuevos hallazgos bloqueantes.
-- Verificá el resultado del merge y el CI posterior de `main`.
-- Conservá la rama original.
-
-**Límites:**
-- No ejecutar migraciones sobre bases persistentes ni modificar privilegios de los entornos existentes.
-- No realizar despliegues ni actualizar la carpeta principal.
-- No modificar infraestructura, secretos, skills ni estándares.
-- No utilizar Gemini ni datos reales.
-- No realizar todavía el archive de `personal-data-erasure`.
-- No cerrar TD-085, TD-084 ni TD-072 sin evidencia suficiente.
-
-Entregá el SHA del merge, estado del CI de `main`, riesgos abiertos y recomendación GO/NO-GO para el cierre documental del cambio OpenSpec.
-```
-
-**Prompt 12 — cierre documental tras los PR 43 y 44 (transcripción, línea 145201, 2026-12-02 17:55 UTC; mensaje textual):**
-
-```
-Continuá con el cierre documental de `personal-data-erasure` utilizando el workflow oficial OpenSpec + SpecBoot.
-
-**Objetivo:** completar las evidencias y tareas pendientes después de los merges de los PR #43 y #44.
-
-**Decisiones aprobadas:**
-- Marcar la tarea 8.11 como completada, respaldándola con el resultado verificable de `mypy --strict` y el CI de `main`.
-- Reconciliar los ítems de E7 con `privacy-consent-ui`, respetando las decisiones y especificaciones existentes.
-- Mantener abiertas TD-085, TD-084 y TD-072.
-- Reutilizar las evidencias y verificaciones anteriores.
-
-**Autorizaciones:**
-- Realizar los cambios documentales estrictamente necesarios.
-- Crear una rama desde `origin/main` actualizado, utilizando un entorno aislado.
-- Realizar commit, push y abrir un PR documental hacia `main`.
-- Ejecutar los controles aplicables del workflow oficial.
-
-**Límites:**
-- No modificar código productivo, bases persistentes, infraestructura, secretos, skills ni estándares.
-- No actualizar la carpeta principal ni sus contenedores.
-- No utilizar Gemini.
-- No realizar merge, despliegue ni archive.
-- No ejecutar todavía `/opsx:sync` ni ampliar el alcance a otros cambios OpenSpec.
-
-**Resultado esperado:** PR documental abierto, tareas reconciliadas, validación OpenSpec, CI y recomendación GO/NO-GO para merge.
-```
-
-**Prompt 13 — merge del PR 45 (transcripción, línea 145394, 2026-12-02 18:09 UTC; mensaje textual):**
-
-```
-Continuá con el cierre de `personal-data-erasure` mediante OpenSpec + SpecBoot.
-
-**Objetivo:** fusionar el PR #45 y verificar que el cierre documental quede integrado correctamente en `main`.
-
-**Autorizaciones:**
-- Autorizo explícitamente el merge squash del PR #45.
-- Confirmá previamente que continúa fusionable, con CI obligatorio aprobado y sin hallazgos bloqueantes.
-- Verificá el merge y el CI posterior de `main`.
-- Conservá la rama original.
-
-**Límites:**
-- No ejecutar todavía `/opsx:sync` ni archive.
-- No modificar `privacy-consent-ui`.
-- No modificar `docs/backend-standards.md` ni `readme.md` en esta operación.
-- No modificar código productivo, bases persistentes, infraestructura, secretos ni skills.
-- No actualizar la carpeta principal ni sus contenedores.
-- No realizar despliegues ni utilizar Gemini.
-- Mantener abiertas TD-085, TD-084 y TD-072.
-
-**Resultado esperado:** SHA del merge, estado del CI de `main`, confirmación del cierre documental y recomendación GO/NO-GO para sincronización y archive.
-```
-
-**Prompt 14 — preparar la sincronización de specs y alinear documentos (transcripción, línea 145541, 2026-12-02 18:41 UTC; mensaje textual):**
-
-```
-Continuá con el cierre de `personal-data-erasure` utilizando el workflow oficial OpenSpec + SpecBoot.
-
-**Objetivo:** preparar la sincronización de especificaciones y resolver las divergencias documentales pendientes antes del archive.
-
-**Decisiones aprobadas:**
-- Autorizar ajustes mínimos en `docs/backend-standards.md` y `readme.md` para reflejar el comportamiento ya implementado de retiro de consentimiento y eliminación de cuenta.
-- Revisar los deltas de `personal-data-erasure` frente a las specs principales y preparar su sincronización mediante el workflow oficial.
-- Prestar especial atención a la requirement eliminada de `conversation-history`, verificando que su eliminación sea correcta y no suprima obligaciones vigentes.
-- Mantener abiertas TD-085, TD-084 y TD-072.
-- Registrar el hallazgo intermitente de `open_fds_in` para tratamiento independiente, sin corregirlo dentro de este cambio.
-
-**Autorizaciones y límites:**
-- Autorizo modificaciones documentales y de especificaciones estrictamente necesarias para esta etapa.
-- No autorizar cambios funcionales, de seguridad ni de arquitectura.
-- No modificar `privacy-consent-ui` ni otros cambios OpenSpec.
-- No modificar bases persistentes, infraestructura, secretos, skills ni estándares técnicos ajenos a la corrección documental aprobada.
-- No actualizar la carpeta principal ni sus contenedores.
-- No utilizar Gemini.
-- No realizar commit, push, PR, merge, despliegue ni archive todavía.
-- Si la sincronización detecta conflictos funcionales o decisiones nuevas, solicitá aprobación antes de resolverlos.
-
-Ejecutá los controles aplicables del workflow oficial y reutilizá las evidencias existentes.
-
-**Resultado esperado:** documentación alineada, diferencias entre specs revisadas, validaciones ejecutadas y recomendación GO/NO-GO para autorizar la publicación del cierre y su posterior archive.
-```
-
-**Prompt 15 — autorización de commit, push y PR documental (transcripción, línea 145757, 2026-12-02 18:46 UTC; mensaje textual):**
-
-```
-Autorizo commit, push y PR documental del cierre
-```
-
-**Prompt 16 — merge del PR 46, sincronización y archive local (transcripción, línea 145919, 2026-12-02 19:17 UTC; mensaje textual):**
-
-```
-Continuá con el cierre de `personal-data-erasure` utilizando el workflow oficial OpenSpec + SpecBoot.
-
-**Objetivo:** completar el merge del PR #46 y, después de verificar su integración, sincronizar y archivar exclusivamente `personal-data-erasure`.
-
-**Decisiones aprobadas:**
-- Autorizo explícitamente el merge squash del PR #46 hacia `main`, sujeto a CI obligatorio aprobado y ausencia de hallazgos bloqueantes.
-- Una vez confirmado el merge y el CI de `main`, autorizo la sincronización y el archive de `personal-data-erasure` conforme al workflow oficial.
-- Verificá que las especificaciones sincronizadas respeten las obligaciones existentes y que el resultado sea consistente con la simulación documentada.
-- Mantené abiertas TD-085, TD-084 (a–e), TD-072 y TD-086.
-
-**Límites:**
-- No modificar ni archivar `privacy-consent-ui` u otros cambios OpenSpec.
-- No modificar código productivo, bases persistentes, infraestructura, secretos ni skills.
-- No corregir TD-086 dentro de este alcance.
-- No actualizar la carpeta principal ni sus contenedores.
-- No ejecutar migraciones persistentes ni despliegues.
-- No utilizar Gemini ni datos reales.
-- Para los artefactos del archive, autorizo modificaciones y validaciones locales, pero no nuevos commits, push ni PR sin una autorización posterior.
-
-**Resultado esperado:** SHA del merge, estado del CI de `main`, resultado de la sincronización, validación del archive y riesgos pendientes. Si aparece una diferencia funcional respecto de la simulación, detené el archive y solicitá aprobación.
-```
-
-**Prompt 17 — publicar el archive y registrar el uso de IA en este archivo (transcripción, línea 146028, 2026-12-02 19:32 UTC; mensaje textual):**
-
-```
-Continuá con el cierre de `personal-data-erasure` utilizando el workflow oficial OpenSpec + SpecBoot.
-
-**Objetivo:** publicar el archive ya preparado y validado en la rama `chore/archive-personal-data-erasure`.
-
-**Decisiones aprobadas:**
-- Apruebo la sincronización y el archive local realizados, según las evidencias reportadas.
-- Autorizo registrar en `prompts.md` el uso relevante de IA durante el desarrollo, con prompts y aprobaciones textuales verificables, revisiones adversariales, desviaciones y resultados. No inventar citas ni presentar resúmenes como transcripciones.
-- Mantener abiertas TD-085, TD-084 (a–e), TD-072 y TD-086.
-- Conservar intacto `privacy-consent-ui` y sus tres tareas pendientes.
-
-**Autorizaciones:**
-- Completar la documentación estrictamente necesaria para el archive.
-- Realizar commit y push exclusivamente de la rama del archive.
-- Abrir un PR hacia `main`.
-- Ejecutar los controles aplicables del workflow oficial, reutilizando las evidencias existentes.
-- Corregir autónomamente hallazgos dentro del alcance documental autorizado.
-
-**Límites:**
-- No modificar código productivo, bases persistentes, infraestructura, secretos, skills ni estándares.
-- No modificar otros cambios OpenSpec ni corregir TD-086.
-- No actualizar la carpeta principal ni sus contenedores.
-- No utilizar Gemini ni datos reales.
-- No realizar merge, despliegue ni migraciones persistentes.
-- No activar funcionalidades con estudiantes reales.
-
-**Resultado esperado:** PR abierto con URL, commits, validación OpenSpec, CI, revisión de coherencia documental y recomendación GO/NO-GO para merge.
-```
-
-**Aprobaciones textuales (fragmentos de los mensajes anteriores):**
+**Aprobaciones textuales (fragmentos de mensajes del usuario):**
 
 | Transcripción, línea | UTC | Fragmento literal |
 |---|---|---|
@@ -1611,7 +1133,7 @@ Continuá con el cierre de `personal-data-erasure` utilizando el workflow oficia
 
 **Herramientas:** Claude Code (modelo `claude-sonnet-5-5`, según la transcripción), OpenSpec 1.15.0 y SpecBoot; Docker (bases PostgreSQL con pgvector desechables), Playwright (suite y MCP), GitHub CLI y CI de GitHub Actions; revisión adversarial con subagentes independientes de contexto limpio y de solo lectura; revisión automática de Codex en el PR #50 (comentario del conector de GitHub). No se usó Gemini ni datos reales; el modelo fue siempre el simulado.
 
-Los bloques de código de 20.1 son el texto íntegro de cada mensaje del usuario sobre este cambio, copiado de la transcripción de la sesión por un programa (se indica la línea y la hora UTC) y comprobado contra ella; la tabla de aprobaciones cita fragmentos literales de esos mismos mensajes, también comprobados por programa. Los mensajes del sistema, las notificaciones automáticas y los informes de los subagentes no se presentan como palabras del usuario. Todo lo demás de la sección son resúmenes escritos después, no transcripciones. Se omiten los mensajes del usuario sobre otros cambios de la misma sesión.
+Los bloques de código de 20.1 son el texto íntegro de los tres prompts elegidos como representativos entre los mensajes del usuario sobre este cambio, copiado de la transcripción de la sesión por un programa (se indica la línea y la hora UTC) y comprobado contra ella; la tabla de aprobaciones cita fragmentos literales de mensajes del usuario, incluidos algunos que aquí solo se resumen, también comprobados por programa. Los mensajes del sistema, las notificaciones automáticas y los informes de los subagentes no se presentan como palabras del usuario. Todo lo demás de la sección son resúmenes escritos después, no transcripciones. Se omiten los mensajes del usuario sobre otros cambios de la misma sesión.
 
 ### 20.1 Prompts y aprobaciones del usuario
 
@@ -1712,274 +1234,17 @@ Continuá con `student-learning-profile` mediante el workflow oficial OpenSpec +
 **Resultado esperado:** artefactos corregidos, hallazgos M1–M4 resueltos o documentados, decisiones pendientes identificadas y recomendación GO/NO-GO para implementar Feature 5.
 ```
 
-**Prompt 4 — autorización de commit, push y PR de la planificación (transcripción, línea 147275, 2026-12-02 22:39 UTC; mensaje textual):**
-
-```
-Autorizo commit, push y PR de planificación de Feature 5
-```
-
-**Prompt 5 — merge del PR #48 (planificación) (transcripción, línea 147389, 2026-12-02 22:43 UTC; mensaje textual):**
-
-```
-Continuá con `student-learning-profile` mediante OpenSpec + SpecBoot.
-
-Autorizo explícitamente el **merge squash del PR #48 hacia `main`**, exclusivamente para incorporar la planificación de Feature 5.
-
-Antes del merge:
-- Confirmá que el PR continúa fusionable.
-- Verificá que el CI obligatorio haya finalizado satisfactoriamente.
-- Confirmá que no existan hallazgos bloqueantes nuevos.
-
-Ejecutá el merge conforme al workflow oficial y verificá el CI posterior de `main`.
-
-**Límites:** no implementar Feature 5, ejecutar migraciones, modificar bases persistentes, desplegar, archivar ni alterar otros cambios OpenSpec. Conservá las decisiones Q pendientes.
-
-Entregá el SHA del merge, resultado del CI y recomendación GO/NO-GO para comenzar la implementación.
-```
-
-**Prompt 6 — implementación del backend (PR 1) (transcripción, línea 147477, 2026-12-02 22:59 UTC; mensaje textual):**
-
-```
-Continuá con `student-learning-profile` utilizando el workflow oficial OpenSpec + SpecBoot de AsistenteIA.
-
-**Objetivo:** implementar el primer incremento backend de Feature 5 conforme a la planificación integrada en `main` mediante el PR #48.
-
-**Decisiones aprobadas:**
-- Autorizo implementar el backend, sus pruebas y la documentación técnica correspondiente.
-- Trabajar desde `origin/main` actualizado, en una rama y worktree aislados.
-- Implementar únicamente preferencias explícitas, opcionales y por estudiante/asignatura, sin inferencias ni memoria generada por IA.
-- Mantener `STUDENT_PREFERENCES_ENABLED` apagado por defecto.
-- Utilizar exclusivamente datos ficticios y bases desechables para probar la migración 0011.
-- Preservar el comportamiento actual del chat y del RAG cuando no existan preferencias.
-- Aplicar las decisiones y controles ya establecidos en los artefactos OpenSpec.
-
-**Decisiones pendientes:**
-- Utilizar provisionalmente las opciones y frases previstas en Q2 y Q9, sin considerarlas aprobadas para merge.
-- Presentar Q12–Q14 con recomendaciones concretas antes de solicitar el merge del primer incremento.
-- No modificar todavía `docs/base-standards.md` §8 ni `openspec/config.yaml` sin aprobación específica. Informar los ajustes mínimos necesarios.
-
-**Autorizaciones y límites:**
-- Autorizo implementación, pruebas, corrección de hallazgos y revisión adversarial independiente conforme al workflow oficial.
-- No modificar bases persistentes, infraestructura, secretos, skills ni estándares.
-- No utilizar Gemini ni datos reales.
-- No modificar el frontend fuera de lo estrictamente necesario para mantener contratos y compatibilidad.
-- No alterar otros cambios OpenSpec ni los experimentos RAG.
-- No realizar commit, push, PR, merge, despliegue ni archive.
-- No actualizar la carpeta principal ni eliminar worktrees.
-
-**Resultado esperado:** backend implementado, verificaciones y revisión adversarial completadas, riesgos pendientes y recomendación GO/NO-GO para autorizar la publicación del PR 1.
-```
-
-**Prompt 7 — cierre y publicación del PR 1 (transcripción, línea 149774, 2026-12-03 10:53 UTC; mensaje textual):**
-
-```
-Continuá con `student-learning-profile` mediante el workflow oficial OpenSpec + SpecBoot.
-
-**Objetivo:** preparar y publicar el PR 1 de backend de Feature 5.
-
-**Decisiones aprobadas:**
-- Q2: aprobar las cuatro opciones cerradas de preferencias del diseño.
-- Q9: aprobar las frases propuestas, ajustando cualquier conflicto con las citas `[n]` y preservando las reglas de respuesta fundamentada exclusivamente en el contexto recuperado.
-- Q12: aprobar el orden de migración y privilegios como condición para un despliegue futuro.
-- Q13: conservar abierta la deuda de restauración de preferencias; no habilitar uso real.
-- Q14: no incorporar rate limiting adicional en este incremento.
-- Autorizar los ajustes mínimos en `docs/base-standards.md` §8, `openspec/config.yaml`, `docs/backend-standards.md` y `docs/roadmap.md` para documentar R-D1, R-D7 y R-D10, exclusivamente dentro del alcance experimental aprobado.
-
-**Autorizaciones:**
-- Completar los ajustes necesarios del backend, planificación, pruebas y documentación.
-- Evaluar el riesgo de concurrencia F2 y corregir regresiones verificadas dentro del alcance.
-- Ejecutar la revisión incremental y los controles correspondientes mediante OpenSpec + SpecBoot.
-- Realizar commit, push exclusivamente de `feature/student-learning-profile` y abrir el PR 1 hacia `main`.
-
-**Límites:**
-- No realizar merge, despliegue ni archive.
-- No ejecutar migraciones ni modificar privilegios en bases persistentes.
-- No modificar infraestructura, secretos, skills ni funcionalidades ajenas.
-- No utilizar Gemini ni datos reales.
-- No alterar el RAG existente, salvo la incorporación de preferencias expresamente aprobada.
-- Mantener el interruptor desactivado por defecto.
-- No modificar la carpeta principal ni los experimentos RAG pendientes.
-
-**Resultado esperado:** PR 1 abierto con URL, commits, resultados de CI —incluido `mypy --strict`—, hallazgos pendientes y recomendación GO/NO-GO para merge.
-```
-
-**Prompt 8 — merge del PR #49 (backend) (transcripción, línea 150273, 2026-12-03 21:45 UTC; mensaje textual):**
-
-```
-Continuá con `student-learning-profile` utilizando el workflow oficial OpenSpec + SpecBoot.
-
-**Objetivo:** fusionar el PR #49, correspondiente al primer incremento backend de Feature 5.
-
-**Autorización:**
-- Autorizo explícitamente el merge squash del PR #49 hacia `main`.
-- Antes del merge, confirmá que continúa fusionable, con CI obligatorio aprobado y sin nuevos hallazgos bloqueantes.
-- Ejecutá el merge según las convenciones del repositorio.
-- Verificá el resultado y el CI posterior de `main`.
-- Conservá la rama original.
-
-**Límites:**
-- No implementar todavía el frontend.
-- No ejecutar migración 0011 ni modificar privilegios en bases persistentes.
-- No desplegar, activar funcionalidades ni utilizar datos reales.
-- No modificar la carpeta principal, otros cambios OpenSpec, RAG, infraestructura, secretos ni skills.
-- No utilizar Gemini.
-- No realizar archive.
-- Mantener abiertas las decisiones Q8, Q7 y Q11 y los riesgos técnicos documentados.
-
-**Resultado esperado:** SHA del merge, estado del CI de `main`, confirmación de que los entornos existentes permanecen intactos y recomendación GO/NO-GO para implementar el frontend.
-```
-
-**Prompt 9 — implementación del frontend (PR 2) (transcripción, línea 150469, 2026-12-03 22:14 UTC; mensaje textual):**
-
-```
-Continuá con `student-learning-profile` mediante el workflow oficial OpenSpec + SpecBoot.
-
-**Objetivo:** implementar el PR 2 de frontend, utilizando el backend integrado en `main` mediante el PR #49.
-
-**Decisiones aprobadas:**
-- Q11: mantener visible y disponible la acción «Borrar todas mis preferencias» incluso con el interruptor de frontend apagado.
-- Las opciones para consultar y editar preferencias estarán disponibles únicamente cuando la funcionalidad esté habilitada.
-- Conservar el comportamiento actual cuando no existan preferencias.
-- Mantener Q7 y Q8 pendientes, sin asumir autorizaciones adicionales.
-
-**Autorizaciones:**
-- Crear una rama y worktree aislados desde `origin/main` actualizado.
-- Implementar frontend, pruebas y documentación estrictamente correspondientes al incremento.
-- Ejecutar controles y revisión adversarial independiente según OpenSpec + SpecBoot.
-- Investigar y corregir regresiones verificadas dentro del alcance autorizado.
-
-**Límites:**
-- No modificar contratos ni arquitectura aprobados sin autorización.
-- No ejecutar migraciones ni modificar bases persistentes o privilegios.
-- No desplegar ni activar funcionalidades con estudiantes reales.
-- No utilizar Gemini ni datos reales.
-- No modificar infraestructura, secretos, skills ni estándares.
-- No tocar la carpeta principal, sus contenedores ni otros cambios OpenSpec.
-- No realizar commit, push, PR, merge ni archive.
-
-**Resultado esperado:** frontend implementado, pruebas y revisión adversarial, hallazgos, riesgos pendientes y recomendación GO/NO-GO para publicar el PR 2.
-```
-
-**Prompt 10 — cierre de hallazgos y publicación del PR 2 (transcripción, línea 151580, 2026-12-03 22:56 UTC; mensaje textual):**
-
-```
-Continuá con `student-learning-profile` mediante el workflow oficial OpenSpec + SpecBoot.
-
-**Objetivo:** cerrar los hallazgos de revisión y publicar el PR 2 de frontend, sin realizar merge.
-
-**Decisiones aprobadas:**
-- Autorizar exclusivamente la incorporación de `VITE_STUDENT_PREFERENCES_ENABLED` en `docs/frontend-standards.md`, conservando los estándares existentes.
-- Autorizar la actualización de `docs/roadmap.md` para reflejar el estado real de Feature 5.
-- Aprobar funcionalmente los textos en español y los avisos sobre preferencias, siempre que sean coherentes con el comportamiento implementado.
-- Mantener visible «Borrar todas mis preferencias» en «Mi cuenta», incluso con el interruptor apagado, aclarando su propósito.
-- Mantener Q7, Q8, TD-087 y los riesgos existentes abiertos, sin habilitar uso real.
-
-**Autorizaciones:**
-- Completar los ajustes estrictamente necesarios de documentación, interfaz y pruebas.
-- Validar los cambios y resolver el Major pendiente mediante el workflow oficial.
-- Realizar revisión incremental proporcional a las modificaciones.
-- Ejecutar commit, push exclusivamente de `feature/student-learning-profile-ui` y abrir el PR 2 hacia `main`.
-
-**Límites:**
-- No realizar merge, despliegue ni archive.
-- No ejecutar migraciones ni modificar bases persistentes o privilegios.
-- No modificar backend, RAG, infraestructura, secretos, skills ni funcionalidades ajenas.
-- No utilizar Gemini ni datos reales.
-- No modificar la carpeta principal ni sus contenedores.
-- Mantener los interruptores desactivados por defecto.
-
-**Resultado esperado:** PR 2 abierto con URL, commits, controles de CI, estado de los hallazgos adversariales y recomendación GO/NO-GO para merge.
-```
-
-**Prompt 11 — cierre del PR #50: descripción, revisión incremental y merge (transcripción, línea 151899, 2026-12-04 13:55 UTC; mensaje textual):**
-
-```
-Continuá con `student-learning-profile` utilizando el workflow oficial OpenSpec + SpecBoot.
-
-Objetivo: completar el cierre del PR #50 de frontend.
-
-Autorizo:
-- Actualizar la descripción del PR para reflejar las 16/16 mutaciones, si la evidencia confirma ese resultado.
-- Realizar la revisión incremental correspondiente al commit `c708b63`.
-- Ejecutar el merge squash del PR #50 hacia `main` si continúa fusionable, con CI obligatorio aprobado y sin hallazgos bloqueantes.
-- Verificar el CI posterior de `main`.
-
-Límites:
-- No ejecutar migraciones persistentes, despliegues ni activar funcionalidades.
-- No modificar otros cambios OpenSpec ni realizar archive.
-- No utilizar Gemini ni datos reales.
-- Mantener Q7, Q8, TD-087 y los riesgos de privacidad abiertos.
-- No tocar la carpeta principal ni sus contenedores.
-
-Entregá SHA del merge, resultado del CI, riesgos residuales y recomendación GO/NO-GO para el siguiente hito.
-```
-
-**Prompt 12 — evaluación del cierre técnico y documental (transcripción, línea 152098, 2026-12-04 23:19 UTC; mensaje textual):**
-
-```
-Continuá con `student-learning-profile` utilizando el workflow oficial OpenSpec + SpecBoot.
-
-**Objetivo:** evaluar y preparar el cierre técnico y documental de Feature 5, cuyos PR #49 y #50 ya están integrados en `main`.
-
-**Autorizaciones:**
-- Revisar el estado de tareas, especificaciones, evidencias y documentación.
-- Evaluar Q7 y Q8 en la medida técnicamente posible utilizando datos ficticios y modelos simulados.
-- Diferenciar claramente la validación técnica de la evaluación pendiente con un modelo real.
-- Registrar la intermitencia recurrente de Vitest como deuda técnica.
-- Identificar pendientes de documentación, incluyendo `prompts.md`, sin modificarlo todavía.
-- Realizar las validaciones y revisiones de solo lectura correspondientes al workflow oficial.
-
-**Límites:**
-- No ejecutar migraciones persistentes, despliegues ni activar funcionalidades.
-- No utilizar Gemini ni datos reales.
-- No modificar código, arquitectura, contratos, estándares ni skills.
-- No modificar otros cambios OpenSpec.
-- No realizar commit, push, PR, merge, sincronización ni archive.
-- No tocar la carpeta principal ni sus contenedores.
-- Mantener abiertas las deudas y decisiones que carezcan de evidencia suficiente.
-
-**Resultado esperado:** informe de cierre con tareas completadas y pendientes, resultados verificables, evaluación de Q7/Q8, riesgos residuales y recomendación GO/NO-GO para sincronizar y archivar Feature 5.
-
-Si el archive requiere aceptar riesgos o modificar decisiones previamente aprobadas, presentá las alternativas para autorización.
-```
-
-**Prompt 13 — cierre documental, división de la tarea 3.4, sincronización y archive local (transcripción, línea 152379, 2026-12-04 23:25 UTC; mensaje textual):**
-
-```
-Continuá con `student-learning-profile` utilizando el workflow oficial OpenSpec + SpecBoot.
-
-**Objetivo:** completar el cierre documental, separar la evaluación pendiente con modelo real y sincronizar y archivar Feature 5.
-
-**Decisiones aprobadas:**
-- Aplicar la opción 2: dividir la tarea 3.4 y marcar como completada únicamente la evaluación offline verificada.
-- Registrar la evaluación con modelo real como trabajo pendiente en un cambio OpenSpec independiente, sin implementarlo.
-- Mantener Q8 y TD-087(d) abiertas, bloqueando cualquier uso fuera de desarrollo.
-- Corregir D1 y D3 para reflejar las decisiones y entregas efectivamente realizadas.
-- Autorizar D2: actualizar `prompts.md` con los prompts, aprobaciones y resultados verificables de Feature 5, diferenciando citas literales de resúmenes.
-- Autorizar D4: documentar en `docs/lessons-learned.md` las lecciones efectivamente respaldadas por evidencias.
-- Incorporar TD-088 como deuda abierta, sin afirmar una causa no verificada.
-
-**Autorizaciones:**
-- Actualizar exclusivamente los artefactos y documentos necesarios para este cierre.
-- Ejecutar las verificaciones y revisiones correspondientes al workflow oficial.
-- Preparar y ejecutar localmente la sincronización y el archive de `student-learning-profile`, verificando que las specs principales preserven los contratos aprobados.
-- Crear únicamente los artefactos de planificación del cambio independiente para la evaluación con modelo real.
-
-**Límites:**
-- No ejecutar la evaluación con un modelo real ni utilizar Gemini.
-- No modificar código productivo, bases persistentes, infraestructura, secretos, skills ni estándares.
-- No ejecutar migraciones ni despliegues.
-- No modificar ni archivar otros cambios OpenSpec existentes.
-- No utilizar datos reales ni habilitar funcionalidades para estudiantes reales.
-- No realizar commit, push, PR ni merge sin una autorización posterior.
-- No tocar la carpeta principal ni sus contenedores.
-
-**Resultado esperado:** informe con el cierre documental, resultado de la sincronización y archive local, validaciones OpenSpec, estado del nuevo cambio pendiente, riesgos residuales y recomendación GO/NO-GO para publicar el archive.
-
-Si el workflow identifica obligaciones adicionales o diferencias funcionales respecto de las specs aprobadas, detené el archive e informá antes de continuar.
-```
-
-**Aprobaciones y límites (fragmentos literales de los mensajes anteriores):**
+**Otros pedidos y aprobaciones (resumido, no textual; los prompts elegidos conservan su número original):**
+
+- Prompts 4 y 5: commit, push y PR de la planificación; merge squash del PR #48 solo para incorporarla, con PR fusionable y CI aprobado, conservando pendientes las decisiones Q.
+- Prompt 6 (backend): rama y worktree aislados desde `origin/main`; solo preferencias explícitas, sin inferencias; `STUDENT_PREFERENCES_ENABLED` apagado; migración 0011 solo en bases desechables con datos ficticios; chat y RAG sin cambios cuando no hay preferencias; Q2 y Q9 provisionales, sin aprobación para merge; Q12–Q14 por presentar; sin tocar `docs/base-standards.md` §8 ni `openspec/config.yaml` sin aprobación; sin commit ni PR.
+- Prompts 7 y 8: aprobadas Q2 y Q9 (ajustando conflictos con las citas `[n]`), Q12 y Q14, y Q13 abierta sin habilitar uso real; autorizados los ajustes mínimos de gobierno para R-D1, R-D7 y R-D10, evaluar el riesgo de concurrencia F2, commit, push y PR 1; después, merge squash del PR #49, sin frontend todavía y con Q7, Q8 y Q11 abiertas.
+- Prompts 9 y 10 (frontend): Q11 mantiene visible «Borrar todas mis preferencias» con el interruptor apagado; las opciones de edición, solo con la función habilitada; primero sin publicar y luego, autorizada `VITE_STUDENT_PREFERENCES_ENABLED` en `docs/frontend-standards.md`, la actualización del roadmap y los textos en español, commit, push y PR 2 sin merge, con Q7, Q8 y TD-087 abiertas.
+- Prompts 11 y 12: actualizar la descripción del PR #50 (16/16 mutaciones) si la evidencia lo confirmaba, revisar `c708b63`, merge squash y CI de `main`; evaluar el cierre separando la validación simulada de la del modelo real, registrar la intermitencia de Vitest y listar pendientes de documentación, sin sincronizar ni archivar.
+- Prompt 13: dividir la tarea 3.4 (opción 2) y marcar solo la evaluación offline; la evaluación con modelo real, como cambio aparte; Q8 y TD-087(d) abiertas, bloqueando todo uso fuera de desarrollo; corregir D1 y D3; actualizar `prompts.md` (D2) y `docs/lessons-learned.md` (D4); TD-088 sin afirmar una causa; sincronizar y archivar en local, deteniéndose ante diferencias funcionales, sin commit ni PR.
+- Límites repetidos: sin Gemini ni datos reales, sin migraciones ni cambios en bases persistentes, sin despliegue, sin tocar la carpeta principal ni sus contenedores, sin modificar infraestructura, secretos ni skills.
+
+**Aprobaciones y límites (fragmentos literales de mensajes del usuario):**
 
 | Línea | Hora UTC | Fragmento |
 |---|---|---|
@@ -2031,35 +1296,9 @@ Si el workflow identifica obligaciones adicionales o diferencias funcionales res
 
 **Herramientas:** Claude Code (modelo `claude-sonnet-5-5`, según la transcripción), OpenSpec 1.15.0 y SpecBoot; Docker (bases PostgreSQL con pgvector desechables y la imagen de pruebas con el modelo de embeddings local); GitHub CLI y CI de GitHub Actions; revisión adversarial con subagentes independientes de contexto limpio y de solo lectura; revisión automática de Codex en los PR #54 y #55 (comentarios del conector de GitHub). **Sí se usó Gemini** (`gemini-3.1-flash-lite`, capa gratuita), solo en las seis corridas de la etapa B, con preguntas y documentos ficticios y estudiantes sintéticos, 270 solicitudes en total contadas en el libro de registro propio del cambio; nunca datos reales y nunca en el CI. La extensión de Chrome no estaba conectada, así que el agente no pudo leer Google AI Studio: el cupo lo confirmó el propietario por escrito antes de cada corrida.
 
-Los bloques de código de 21.1 son el texto íntegro de cada mensaje del usuario sobre este cambio, copiado de la transcripción de la sesión por un programa (se indica la línea y la hora UTC) y comprobado contra ella; solo se quitó la etiqueta de pegado que envuelve a algunos mensajes. Un mensaje repetido idéntico no se copia otra vez. La tabla de aprobaciones cita fragmentos literales de esos mismos mensajes, también comprobados por programa. Los mensajes del sistema, las notificaciones automáticas, los resúmenes de contexto y los informes de los subagentes no se presentan como palabras del usuario. Todo lo demás de la sección son resúmenes escritos después, no transcripciones. Se omiten los mensajes del usuario sobre otros cambios de la misma sesión y las respuestas del asistente.
+Los bloques de código de 21.1 son el texto íntegro de los tres prompts elegidos como representativos entre los mensajes del usuario sobre este cambio, copiado de la transcripción de la sesión por un programa (se indica la línea y la hora UTC) y comprobado contra ella; solo se quitó la etiqueta de pegado que envuelve a algunos mensajes. La tabla de aprobaciones cita fragmentos literales de mensajes del usuario, incluidos algunos que aquí solo se resumen, también comprobados por programa. Los mensajes del sistema, las notificaciones automáticas, los resúmenes de contexto y los informes de los subagentes no se presentan como palabras del usuario. Todo lo demás de la sección son resúmenes escritos después, no transcripciones. Se omiten los mensajes del usuario sobre otros cambios de la misma sesión y las respuestas del asistente.
 
 ### 21.1 Prompts y aprobaciones del usuario
-
-**Prompt 1 (transcripción, línea 153010, 2026-12-05 00:22 UTC; mensaje textual):**
-
-```
-Continuá con la planificación de `student-preferences-real-model-evaluation`, utilizando el workflow oficial OpenSpec + SpecBoot instalado en el proyecto.
-
-Contexto: Feature 5 está fusionada y archivada, con CI de main en verde. La evaluación con modelo real permanece sin iniciar (0/13 tareas).
-
-Objetivo: analizar las decisiones pendientes E1–E5 y presentar una propuesta técnica fundamentada para mi aprobación.
-
-Para cada decisión, identificá las alternativas, recomendá una opción y justificá su impacto en calidad, costos, reproducibilidad y riesgos.
-
-Respetá las especificaciones y decisiones existentes, reutilizando las evidencias disponibles y evitando ampliar el alcance.
-
-Autorizaciones y límites:
-- Solo lectura y análisis técnico.
-- No ejecutar llamadas a modelos reales ni consumir presupuesto.
-- No modificar código, documentación, contratos ni infraestructura.
-- No aplicar migraciones ni modificar bases persistentes.
-- No habilitar funcionalidades para estudiantes reales.
-- No ejecutar commit, push, PR, merge ni despliegue.
-
-Entregá una tabla breve con E1–E5, alternativas, recomendación y riesgos. Identificá las decisiones que requieren mi aprobación y proponé el siguiente paso conforme al workflow oficial.
-
-Detenete antes de cualquier implementación o ejecución real.
-```
 
 **Prompt 2 (transcripción, línea 153090, 2026-12-05 00:27 UTC; mensaje textual):**
 
@@ -2093,177 +1332,6 @@ Al finalizar, entregá un informe breve con decisiones registradas, implementaci
 Detenete antes de cualquier consumo de Gemini.
 ```
 
-**Prompt 3 (transcripción, línea 154190, 2026-12-05 01:21 UTC; mensaje textual):**
-
-```
-Continuá con el cierre de la etapa A offline de `student-preferences-real-model-evaluation`, utilizando el workflow oficial OpenSpec + SpecBoot instalado en el proyecto.
-
-Objetivo: completar los controles pendientes, validar las correcciones de la revisión adversarial y determinar si la etapa offline está lista para su cierre.
-
-Autorizo reanudar las verificaciones pendientes de forma secuencial y con consumo controlado de memoria, evitando procesos paralelos que comprometan la estabilidad del entorno.
-
-Respetá los procedimientos y criterios de calidad del workflow oficial. Reutilizá las evidencias válidas, completá únicamente los controles faltantes y repetí los afectados por las correcciones.
-
-Si algún control falla, investigá, corregí dentro del alcance autorizado y repetí las verificaciones necesarias. No omitas ni flexibilices controles para obtener un resultado favorable.
-
-Autorizaciones y límites:
-- Permitidas las correcciones incrementales, pruebas offline y actualización de evidencias y tareas correspondientes.
-- No ejecutar Gemini ni consumir solicitudes reales.
-- Mantener el ledger en authorised_total 0 y spent 0.
-- No modificar infraestructura persistente, secretos, skills ni estándares.
-- No afectar los contenedores existentes ni el trabajo ajeno al cambio.
-- No ejecutar commit, push, PR, merge, despliegue ni archive.
-
-Si persisten los problemas de memoria, documentá el bloqueo sin forzar el entorno.
-
-Entregá el informe final de la etapa A cuando terminen las verificaciones, indicando resultados, hallazgos, evidencias, riesgos residuales y recomendación GO/NO-GO para solicitar autorización de la primera corrida con Gemini.
-
-No ejecutes ninguna corrida real sin mi autorización explícita.
-```
-
-**Prompt 4 (transcripción, línea 154469, 2026-12-05 01:46 UTC; mensaje textual):**
-
-```
-Continuá con el informe final de la etapa A
-```
-
-**Prompt 5 (transcripción, línea 154561, 2026-12-05 01:51 UTC; mensaje textual):**
-
-```
-Continuá con `student-preferences-real-model-evaluation`, utilizando el workflow oficial OpenSpec + SpecBoot instalado en el proyecto.
-
-Objetivo: preparar y abrir el PR correspondiente a la etapa A offline, reutilizando las evidencias y controles satisfactorios ya obtenidos.
-
-Apruebo:
-- El cierre técnico de la etapa A, sujeto a los controles del workflow.
-- Crear los commits necesarios, hacer push exclusivamente a la rama de esta feature y abrir el PR hacia main.
-- El orden planificado de la etapa B: baseline, step_by_step, las demás preferencias individuales y baseline repetido.
-
-Respetá el workflow oficial, incluyendo sus controles de calidad, seguridad y revisión adversarial. Priorizá verificaciones incrementales y no repitas controles suficientemente validados salvo que el workflow lo exija.
-
-Límites:
-- No ejecutar Gemini ni consumir solicitudes reales.
-- Mantener el ledger en authorised_total 0 y spent 0.
-- No modificar infraestructura, secretos, bases persistentes ni entornos ajenos.
-- No ampliar el alcance ni cerrar deudas técnicas pendientes.
-- No ejecutar merge, despliegue ni archive.
-- No iniciar las corridas de la etapa B.
-
-Verificá el estado del repositorio y protegé cualquier trabajo preexistente antes de realizar operaciones Git.
-
-Entregá un informe breve con commits, URL del PR, estado del CI, revisión adversarial, riesgos pendientes y recomendación GO/NO-GO para autorizar el merge.
-
-Detenete antes del merge y solicitá mi aprobación explícita.
-```
-
-**Prompt 6 (transcripción, línea 154646, 2026-12-05 02:01 UTC; mensaje textual):**
-
-```
-Continuá con el seguimiento y cierre de revisión del PR #52 de `student-preferences-real-model-evaluation`, utilizando el workflow oficial OpenSpec + SpecBoot instalado en el proyecto.
-
-Objetivo: confirmar el resultado del CI y determinar si la etapa A offline está lista para merge hacia main.
-
-Verificá los controles obligatorios del PR y reutilizá las evidencias existentes, incluyendo pruebas, revisión adversarial y validaciones OpenSpec.
-
-Si algún control falla, investigá y corregí únicamente dentro del alcance autorizado, repitiendo las verificaciones afectadas según el workflow oficial.
-
-Autorizaciones y límites:
-- Autorizado el seguimiento del CI y las correcciones incrementales necesarias dentro del alcance de la etapa A.
-- Permitidos commit y push a la rama de la feature para correcciones justificadas.
-- No ejecutar Gemini ni consumir solicitudes reales.
-- Mantener el ledger en authorised_total 0 y spent 0.
-- No modificar infraestructura, bases persistentes, secretos ni entornos ajenos.
-- No iniciar la etapa B ni ampliar el alcance.
-- No ejecutar merge, despliegue ni archive.
-
-Cuando finalice el CI, entregá un informe breve con resultados, hallazgos, evidencias, riesgos residuales y recomendación GO/NO-GO para el merge.
-
-Si corresponde GO, detenete y solicitá mi autorización explícita antes de fusionar el PR.
-```
-
-**Prompt 7 (transcripción, línea 154758, 2026-12-05 02:11 UTC; mensaje textual):**
-
-```
-Autorizo ejecutar el **merge squash del PR #52 hacia main**, utilizando el workflow oficial OpenSpec + SpecBoot instalado en el proyecto.
-
-Objetivo: integrar la etapa A offline de `student-preferences-real-model-evaluation` y verificar su correcta incorporación a main.
-
-Decisiones aprobadas:
-- Ejecutar el merge squash si se mantienen las condiciones GO verificadas.
-- Verificar el CI posterior en main y los controles exigidos por el workflow oficial.
-- Registrar la nueva intermitencia de Playwright como TD-089 en un cambio documental separado, sin modificar ni bloquear el PR #52.
-
-Autorizaciones y límites:
-- Permitidos merge squash, sincronización y verificación de main.
-- El registro de TD-089 queda autorizado únicamente como documentación, sin corregir ni refactorizar el test.
-- No ejecutar Gemini ni consumir solicitudes reales.
-- Mantener el ledger en authorised_total 0 y spent 0.
-- No iniciar la etapa B ni cerrar las decisiones y deudas pendientes.
-- No modificar infraestructura, bases persistentes, secretos ni entornos ajenos.
-- No ejecutar despliegue ni archive.
-- Cualquier push documental adicional o apertura de otro PR requiere autorización independiente.
-
-Si aparece una regresión o un bloqueo que requiera acciones fuera de estas autorizaciones, detenete y solicitá aprobación.
-
-Entregá un informe breve con el commit de merge, resultado del CI de main, estado del seguimiento TD-089, riesgos residuales y recomendación GO/NO-GO para el siguiente hito.
-```
-
-**Prompt 8 (transcripción, línea 154829, 2026-12-05 02:49 UTC; mensaje textual):**
-
-```
-Continuá con el seguimiento documental TD-089, utilizando el workflow oficial OpenSpec + SpecBoot instalado en el proyecto.
-
-Contexto: el PR #52 fue fusionado en main mediante 6f75129, con CI posterior satisfactorio. TD-089 ya está preparada en el commit local df6bf1f de la rama docs/td-089-playwright-topics-flake.
-
-Objetivo: publicar el registro documental de TD-089 para su revisión e integración posterior.
-
-Autorizaciones:
-- Autorizo push exclusivamente de la rama docs/td-089-playwright-topics-flake.
-- Autorizo abrir el PR documental correspondiente hacia main.
-- Permitidas únicamente las correcciones necesarias para cumplir los controles obligatorios del workflow.
-
-Límites:
-- Mantener TD-089 abierta; no intentar resolver la intermitencia.
-- No modificar código, pruebas, infraestructura, bases persistentes ni secretos.
-- No ejecutar Gemini ni consumir solicitudes reales.
-- Mantener el ledger de evaluación en authorised_total 0 y spent 0.
-- No iniciar la etapa B.
-- No ejecutar merge, despliegue ni archive.
-- Proteger el trabajo existente y los entornos ajenos.
-
-Aplicá los controles oficiales de OpenSpec + SpecBoot, reutilizando las evidencias disponibles.
-
-Entregá un informe breve con la URL del PR, commit publicado, CI, hallazgos y recomendación GO/NO-GO para merge.
-
-Detenete antes del merge y solicitá autorización explícita.
-```
-
-**Prompt 9 (transcripción, línea 154902, 2026-12-05 03:04 UTC; mensaje textual):**
-
-```
-Autorizo ejecutar el **merge squash del PR #53 hacia main**, utilizando el workflow oficial OpenSpec + SpecBoot instalado en el proyecto.
-
-Objetivo: integrar el registro documental de TD-089 y verificar su incorporación correcta a main.
-
-Autorizaciones:
-- Ejecutar el merge squash si se mantienen las condiciones GO verificadas.
-- Verificar el commit resultante y el CI posterior de main.
-- Sincronizar el repositorio según los procedimientos oficiales.
-- Reutilizar las evidencias existentes y ejecutar los controles adicionales que exija el workflow.
-
-Límites:
-- Mantener TD-089 abierta, sin intentar corregir la intermitencia.
-- No modificar código, pruebas, infraestructura, bases persistentes, secretos ni estándares.
-- No ejecutar Gemini ni consumir solicitudes reales.
-- Mantener el ledger en authorised_total 0 y spent 0.
-- No iniciar la etapa B ni ejecutar despliegue o archive.
-- No ampliar el alcance ni realizar otras operaciones Git no autorizadas.
-
-Si aparecen bloqueos o regresiones, informá los hallazgos y solicitá autorización antes de realizar acciones fuera del alcance.
-
-Entregá un informe breve con commit de merge, resultado del CI de main, estado de TD-089, riesgos residuales y recomendación GO/NO-GO para el siguiente hito.
-```
-
 **Prompt 10 (transcripción, línea 154955, 2026-12-05 03:35 UTC; mensaje textual):**
 
 ```
@@ -2293,18 +1361,6 @@ Entregá un informe breve con modelo utilizado, solicitudes autorizadas y consum
 Detenete al finalizar el baseline y solicitá autorización explícita antes de continuar.
 ```
 
-**Prompt 11 (transcripción, línea 155014, 2026-12-05 03:39 UTC; mensaje textual):**
-
-```
-Confirmo cupo y clave; ejecutá el baseline
-```
-
-**Prompt 12 (transcripción, línea 155078, 2026-12-05 03:44 UTC; mensaje textual):**
-
-```
-Continuá con el informe del baseline
-```
-
 **Prompt 13 (transcripción, línea 155169, 2026-12-05 03:55 UTC; mensaje textual):**
 
 ```
@@ -2331,558 +1387,24 @@ Entregá un informe breve con resultados, hallazgos, riesgos residuales y las co
 Detenete antes de ejecutar `step_by_step` y solicitá autorización explícita.
 ```
 
-**Prompt 14 (transcripción, línea 155253, 2026-12-05 03:58 UTC; mensaje textual):**
-
-```
-Continuá con la etapa B de `student-preferences-real-model-evaluation`, utilizando el workflow oficial OpenSpec + SpecBoot instalado en el proyecto.
-
-**Autorizo exclusivamente la segunda corrida real con Gemini**, utilizando `explanation_style=step_by_step`.
-
-Decisiones aprobadas:
-- Establecer `authorised_total=100` en el ledger propio del cambio, conservando íntegramente el consumo histórico de 45 solicitudes.
-- Autorizar un máximo de 50 solicitudes nuevas para esta corrida.
-- Mantener el modelo, golden set, digest y configuración experimental del baseline.
-- Conservar sin cambios el criterio E2 y la métrica agregada de fuentes sin respaldo.
-- Comparar los resultados con el baseline utilizando el comparador validado.
-
-Antes de ejecutar, verificá el cupo vigente y disponible en AI Studio. Si no podés confirmarlo de manera confiable, detenete y solicitá la información necesaria. No infieras disponibilidad únicamente por la ausencia de errores anteriores.
-
-Autorizaciones y límites:
-- Permitida únicamente la corrida `step_by_step`, su comparación y el registro de evidencias.
-- No ejecutar otras preferencias ni repetir corridas sin autorización.
-- No modificar código, criterios de evaluación ni resultados originales.
-- No corregir TD-062 ni cerrar deudas técnicas.
-- No modificar infraestructura, bases persistentes, secretos ni entornos ajenos.
-- No ejecutar commit, push, PR, merge, despliegue ni archive.
-
-Aplicá los controles oficiales de OpenSpec + SpecBoot y preservá la integridad del ledger.
-
-Entregá un informe breve con solicitudes consumidas, métricas comparativas, hallazgos, incidencias, riesgos residuales y recomendación GO/NO-GO para la siguiente corrida.
-
-Detenete al finalizar y solicitá autorización explícita antes de continuar.
-```
-
-**Prompt 15 (transcripción, línea 155280, 2026-12-05 04:02 UTC; mensaje textual):**
-
-```
-Continuá con la etapa B de `student-preferences-real-model-evaluation`, utilizando el workflow oficial OpenSpec + SpecBoot.
-
-Confirmo mediante Google AI Studio, proyecto TrabajoFinal, los límites de Gemini 3.1 Flash Lite:
-- RPM: 15.
-- TPM: 250.000.
-- RPD: 500.
-- Uso máximo observado en los últimos 7 días: 45 RPD.
-
-**Autorizo exclusivamente la corrida `explanation_style=step_by_step`.**
-
-Decisiones:
-- Actualizar el ledger propio a `authorised_total=100`, conservando las 45 solicitudes históricas.
-- Máximo de 50 solicitudes nuevas.
-- Reutilizar la misma API Key y el mecanismo seguro del baseline.
-- Mantener el modelo, golden set, digest y configuración experimental.
-- Conservar el criterio E2 sin cambios.
-- Realizar la comparación descriptiva contra el baseline, dejando pendiente el veredicto formal hasta disponer del baseline repetido.
-
-Respetá los controles del workflow oficial y detené la ejecución ante problemas de cuota, consumo inesperado o incumplimiento de los límites.
-
-No ejecutar otras corridas, modificar código, cerrar deudas técnicas ni realizar commit, push, merge, despliegue o archive.
-
-Entregá el informe con solicitudes consumidas, métricas comparativas, incidencias y recomendación GO/NO-GO para el siguiente hito.
-
-Detenete al finalizar sin iniciar otra corrida.
-```
-
-**Prompt 16 (transcripción, línea 155462, 2026-12-05 13:29 UTC; mensaje textual):**
-
-```
-Continuá con la etapa B de `student-preferences-real-model-evaluation`, utilizando el workflow oficial OpenSpec + SpecBoot instalado en el proyecto.
-
-**Autorizo exclusivamente la tercera corrida real con Gemini: `answer_length=brief`.**
-
-Decisiones aprobadas:
-- Actualizar el ledger propio a `authorised_total=150`, conservando las 90 solicitudes históricas.
-- Autorizar un máximo de 50 solicitudes nuevas para esta corrida.
-- Mantener el modelo `gemini-3.1-flash-lite`, golden set v0.2-draft, digest y configuración experimental de las corridas anteriores.
-- Conservar el criterio E2 y las métricas aprobadas, sin modificaciones.
-- Registrar los intentos fallidos y su consumo conforme al comportamiento validado del arnés.
-
-Antes de ejecutar, confirmar que el cupo vigente y disponible del proveedor permite completar la corrida. Si no existe evidencia suficiente, detenerse y solicitar mi confirmación.
-
-Autorizaciones y límites:
-- Permitida únicamente la corrida `answer_length=brief`, la comparación descriptiva y el registro de evidencias.
-- No repetir corridas anteriores ni ejecutar otras preferencias.
-- No modificar código, criterios de evaluación ni resultados originales.
-- No corregir TD-062 ni las observaciones de idioma detectadas en `step_by_step`.
-- No modificar infraestructura, bases persistentes, secretos, skills ni estándares.
-- No ejecutar commit, push, PR, merge, despliegue ni archive.
-
-Respetá el workflow oficial OpenSpec + SpecBoot y reutilizá las evidencias existentes.
-
-Entregá un informe breve con solicitudes consumidas, métricas comparativas, errores, estado del ledger, hallazgos y recomendación GO/NO-GO para la siguiente corrida.
-
-Detenete al finalizar, sin iniciar otra corrida.
-```
-
-**Prompt 17 (transcripción, línea 155769, 2026-12-05 13:50 UTC; mensaje textual):**
-
-```
-Continuá con la etapa B de `student-preferences-real-model-evaluation`, utilizando el workflow oficial OpenSpec + SpecBoot instalado en el proyecto.
-
-**Autorizo exclusivamente la cuarta corrida real con Gemini: `answer_length=detailed`.**
-
-Decisiones aprobadas:
-- Actualizar el ledger propio a `authorised_total=200`, conservando las 135 solicitudes históricas.
-- Autorizar un máximo de 50 solicitudes nuevas para esta única corrida.
-- Mantener `gemini-3.1-flash-lite`, golden set v0.2-draft, digest, embedder y configuración experimental aprobados.
-- Conservar el criterio E2 y la métrica agregada de fuentes sin respaldo, sin cambios.
-- Registrar cualquier fallo del proveedor y contabilizar todos los intentos según los controles existentes.
-
-Antes de ejecutar, verificar que el cupo vigente y disponible del proyecto TrabajoFinal permite completar la corrida. Si no puede confirmarse de forma confiable, detenerse y solicitar mi confirmación. No inferir disponibilidad únicamente del consumo registrado en el ledger.
-
-Autorizaciones y límites:
-- Permitida únicamente la corrida `answer_length=detailed`, su comparación descriptiva y el registro de evidencias.
-- No repetir corridas anteriores ni ejecutar otras preferencias.
-- No modificar código, criterios de evaluación ni resultados originales.
-- No corregir TD-062 ni las observaciones de idioma de `step_by_step`.
-- No modificar infraestructura, bases persistentes, secretos, skills ni estándares.
-- No ejecutar commit, push, PR, merge, despliegue ni archive.
-
-Respetá el workflow oficial OpenSpec + SpecBoot y reutilizá las evidencias existentes.
-
-Entregá un informe breve con solicitudes consumidas, métricas comparativas, incidencias, estado del ledger, riesgos y recomendación GO/NO-GO para la siguiente corrida.
-
-Detenete al finalizar sin iniciar otra corrida.
-```
-
-**Prompt 18 (transcripción, línea 155786, 2026-12-05 14:25 UTC; mensaje textual):**
-
-```
-Continuá con la etapa B de `student-preferences-real-model-evaluation`, utilizando el workflow oficial OpenSpec + SpecBoot instalado en el proyecto.
-
-**Autorizo exclusivamente la cuarta corrida real `answer_length=detailed`.**
-
-Confirmación del propietario:
-- Proyecto: TrabajoFinal.
-- Modelo: gemini-3.1-flash-lite.
-- AI Studio muestra 138 solicitudes durante el período de 1 día.
-- Últimos límites confirmados: 15 RPM, 250.000 TPM y 500 RPD.
-- Margen estimado: 362 solicitudes.
-- La lectura puede tener hasta 15 minutos de retraso.
-
-Decisiones:
-- Actualizar el ledger propio a `authorised_total=200`, conservando las 135 solicitudes históricas.
-- Autorizar un máximo de 50 solicitudes nuevas.
-- Mantener modelo, golden set, digest, embedder y configuración experimental anteriores.
-- Documentar la diferencia de 3 solicitudes entre AI Studio y el ledger, sin modificar consumos históricos.
-- Mantener intactos el criterio E2 y las métricas aprobadas.
-
-Antes de ejecutar, comprobar que no existan evidencias de cambios en los límites o condiciones que impidan respetar el presupuesto. Ante un bloqueo, detenerse sin intentar eludirlo.
-
-Respetá los controles oficiales OpenSpec + SpecBoot.
-
-Límites:
-- Ejecutar únicamente `answer_length=detailed`.
-- No repetir corridas anteriores ni iniciar otras preferencias.
-- No modificar código, resultados originales, infraestructura, bases persistentes, secretos ni estándares.
-- No ejecutar commit, push, PR, merge, despliegue ni archive.
-
-Entregá un informe breve con consumo, métricas comparativas, incidencias, estado del ledger y recomendación GO/NO-GO.
-
-Detenete al finalizar y solicitá autorización para la siguiente corrida.
-```
-
-**Prompt 19 (transcripción, línea 155890, 2026-12-05 14:39 UTC; mensaje textual):**
-
-```
-Continuá con la etapa B de `student-preferences-real-model-evaluation`, utilizando el workflow oficial OpenSpec + SpecBoot instalado en el proyecto.
-
-**Autorizo exclusivamente la quinta corrida real con Gemini: `explanation_style=with_examples`.**
-
-Decisiones aprobadas:
-- Actualizar el ledger propio a `authorised_total=250`, conservando las 180 solicitudes históricas.
-- Autorizar un máximo de 50 solicitudes nuevas para esta única corrida.
-- Mantener el modelo `gemini-3.1-flash-lite`, golden set v0.2-draft, digest, embedder y configuración experimental anteriores.
-- Conservar sin cambios el criterio E2 y la métrica agregada de fuentes sin respaldo.
-- Registrar descriptivamente las subcategorías de fuentes sin respaldo, sin modificar el cálculo del veredicto.
-- Preservar íntegramente los resultados y evidencias de las cuatro corridas anteriores.
-
-Antes de ejecutar, verificar con la información vigente de AI Studio que el proyecto TrabajoFinal dispone de cupo suficiente. Si no puede confirmarse de forma confiable, detenerse y solicitar mi confirmación.
-
-Autorizaciones y límites:
-- Ejecutar únicamente `explanation_style=with_examples`, su comparación descriptiva y el registro de evidencias.
-- No repetir corridas anteriores ni iniciar el baseline repetido.
-- No modificar código, contratos, criterios de evaluación ni resultados originales.
-- No corregir TD-062 ni las observaciones de idioma o extensión detectadas.
-- No modificar infraestructura, bases persistentes, secretos, skills ni estándares.
-- No ejecutar commit, push, PR, merge, despliegue ni archive.
-
-Aplicá los controles oficiales OpenSpec + SpecBoot, reutilizando las evidencias existentes.
-
-Entregá un informe breve con solicitudes consumidas, métricas comparativas, fuentes sin respaldo, incidencias, estado del ledger y recomendación GO/NO-GO para el siguiente hito.
-
-Detenete al finalizar sin iniciar otra corrida.
-```
-
-**Prompt 20 (transcripción, línea 155924, 2026-12-05 14:46 UTC; mensaje textual):**
-
-```
-Continuá con la etapa B de `student-preferences-real-model-evaluation`, utilizando el workflow oficial OpenSpec + SpecBoot instalado en el proyecto.
-
-**Confirmo el cupo y autorizo ejecutar exclusivamente la quinta corrida real: `explanation_style=with_examples`.**
-
-Datos confirmados por el propietario en Google AI Studio:
-- Proyecto: TrabajoFinal.
-- Modelo: gemini-3.1-flash-lite.
-- Solicitudes utilizadas hoy: 190.
-- Límites vigentes: 15 RPM, 250.000 TPM y 500 RPD.
-
-Decisiones aprobadas:
-- Actualizar el ledger propio a `authorised_total=250`, conservando las 180 solicitudes históricas.
-- Autorizar un máximo de 50 solicitudes nuevas para esta corrida.
-- Mantener el modelo, golden set, digest, embedder y configuración experimental anteriores.
-- Mantener E2 y la métrica agregada de fuentes sin respaldo sin modificaciones.
-- Documentar descriptivamente las subcategorías de fuentes sin respaldo.
-- Registrar la diferencia entre el consumo de AI Studio y el ledger, sin alterar registros históricos.
-
-Respetá los procedimientos y controles oficiales OpenSpec + SpecBoot, reutilizando las evidencias existentes.
-
-Límites:
-- No ejecutar otras preferencias ni repetir corridas.
-- No iniciar el baseline repetido.
-- No modificar código, criterios, resultados originales ni deudas técnicas.
-- No modificar infraestructura, bases persistentes, secretos, skills ni estándares.
-- No ejecutar commit, push, PR, merge, despliegue ni archive.
-
-Ante errores de cuota, consumo inesperado o incumplimiento de los límites, detené la ejecución conforme al workflow.
-
-Entregá un informe breve con consumo, métricas comparativas, hallazgos, incidencias, estado del ledger y recomendación GO/NO-GO para el siguiente hito.
-
-Detenete al finalizar y solicitá autorización explícita antes de continuar.
-```
-
-**Prompt 21 (transcripción, línea 156035, 2026-12-05 14:59 UTC; mensaje textual):**
-
-```
-Continuá con la etapa B de `student-preferences-real-model-evaluation`, utilizando el workflow oficial OpenSpec + SpecBoot instalado en el proyecto.
-
-**Autorizo exclusivamente la sexta corrida real con Gemini: baseline repetido, sin preferencias forzadas.**
-
-Decisiones aprobadas:
-- Actualizar el ledger propio a `authorised_total=270`, conservando íntegramente las 225 solicitudes históricas.
-- Autorizar como máximo 45 solicitudes adicionales, sin reintentos que excedan ese presupuesto.
-- Mantener el modelo `gemini-3.1-flash-lite`, golden set v0.2-draft, digest, embedder y configuración experimental de las corridas anteriores.
-- Conservar el criterio E2 y la métrica agregada de fuentes sin respaldo sin modificaciones.
-
-Antes de ejecutar, verificar nuevamente el cupo disponible del proyecto TrabajoFinal en AI Studio. Si no puede confirmarse de forma confiable, detenerse y solicitar mi lectura actual.
-
-Verificar también que el arnés permita completar la corrida respetando el saldo de 45 solicitudes. Si exige una reserva superior, detenerse sin modificar los límites aprobados.
-
-Autorizaciones y límites:
-- Ejecutar únicamente el baseline repetido y registrar sus evidencias.
-- Una vez finalizado, aplicar el comparador validado para evaluar las cuatro preferencias frente a los dos baselines.
-- Distinguir PASS, FAIL y NO CONCLUYENTE conforme al criterio E2 aprobado.
-- Analizar descriptivamente las fuentes sin respaldo, sin modificar el criterio del veredicto.
-- No modificar código, especificaciones, criterios, resultados originales ni deudas técnicas.
-- No modificar infraestructura, bases persistentes, secretos, skills ni estándares.
-- No ejecutar otras corridas, commit, push, PR, merge, despliegue ni archive.
-
-Respetá los procedimientos y controles oficiales OpenSpec + SpecBoot, reutilizando las evidencias existentes.
-
-Entregá un informe final de la etapa B con consumo acumulado, métricas comparativas, variabilidad observada, resultados por preferencia, hallazgos y riesgos residuales.
-
-Incluí una recomendación GO/NO-GO para el cierre de la evaluación.
-
-Detenete al finalizar sin iniciar nuevas acciones.
-```
-
-**Prompt 22 (transcripción, línea 156072, 2026-12-05 15:01 UTC; mensaje textual, idéntico al del Prompt 21 (línea 156035); no se repite):**
-
-**Prompt 23 (transcripción, línea 156097, 2026-12-05 15:04 UTC; mensaje textual):**
-
-```
-Continuá con la etapa B de `student-preferences-real-model-evaluation`, utilizando el workflow oficial OpenSpec + SpecBoot instalado en el proyecto.
-
-**Confirmo el cupo y mantengo autorizada exclusivamente la sexta corrida real: baseline repetido, sin preferencias forzadas.**
-
-Datos de Google AI Studio:
-- Proyecto: TrabajoFinal.
-- Modelo: gemini-3.1-flash-lite.
-- Período mostrado: 1 día (UTC-8).
-- Solicitudes registradas: 228.
-- Últimos límites confirmados: 15 RPM, 250.000 TPM y 500 RPD.
-- Cupo restante estimado: 272 solicitudes.
-
-Decisiones aprobadas:
-- Actualizar exclusivamente el ledger propio a `authorised_total=270`, conservando las 225 solicitudes históricas.
-- Ejecutar una sola corrida baseline, con un máximo estricto de 45 solicitudes adicionales.
-- Mantener el mismo modelo, golden set, digest, embedder y configuración experimental.
-- Conservar intactos el criterio E2, las métricas aprobadas y las evidencias anteriores.
-- Registrar la diferencia entre AI Studio y el ledger sin alterar consumos históricos.
-- Comparar las cuatro preferencias contra los dos baselines mediante el comparador validado.
-
-Antes de ejecutar, verificá que el arnés permita completar la corrida dentro del saldo autorizado. Si requiere una reserva superior o aparecen condiciones incompatibles con el presupuesto, detenete sin ampliar límites.
-
-Respetá el workflow oficial OpenSpec + SpecBoot y reutilizá las evidencias existentes.
-
-Autorizaciones y límites:
-- Permitida únicamente la sexta corrida, su análisis comparativo y la documentación de resultados.
-- No repetir otras corridas ni consumir solicitudes adicionales.
-- No modificar código, criterios, contratos, resultados originales ni deudas técnicas.
-- No modificar infraestructura, bases persistentes, secretos, skills ni estándares.
-- No ejecutar commit, push, PR, merge, despliegue ni archive.
-
-Entregá el informe final de la etapa B con consumo acumulado, resultados PASS/FAIL/NO CONCLUYENTE por preferencia, variabilidad observada, hallazgos y riesgos residuales.
-
-Detenete al finalizar y solicitá autorización antes de cualquier acción posterior.
-```
-
-**Prompt 24 (transcripción, línea 156198, 2026-12-05 15:15 UTC; mensaje textual):**
-
-```
-prueba de nuevo
-```
-
-**Prompt 25 (transcripción, línea 156216, 2026-12-05 15:16 UTC; mensaje textual):**
-
-```
-Continuá con el cierre documental de la etapa B de `student-preferences-real-model-evaluation`, utilizando el workflow oficial OpenSpec + SpecBoot instalado en el proyecto.
-
-**Autorizo realizar commit, push y abrir un PR hacia main con las evidencias de la etapa B.**
-
-Objetivo: integrar de forma trazable los resultados de las seis corridas reales y el informe final, sin alterar los resultados experimentales.
-
-Decisiones aprobadas:
-- Conservar los veredictos E2 originales: FAIL para `step_by_step` y `detailed`; NO CONCLUYENTE para `brief` y `with_examples`.
-- Mantener el ledger con `authorised_total=270` y `spent=270`, preservando sus seis entradas.
-- Documentar los riesgos y hallazgos existentes, incluyendo TD-062, variabilidad de los baselines, diferencias con AI Studio y observaciones de idioma.
-- Mantener las deudas técnicas y decisiones pendientes abiertas.
-
-Respetá los procedimientos, controles y revisiones del workflow oficial OpenSpec + SpecBoot, reutilizando las evidencias existentes y evitando repetir trabajo suficientemente validado.
-
-Autorizaciones y límites:
-- Permitidos ajustes estrictamente documentales necesarios para preparar el PR.
-- Autorizados commit, push exclusivamente a la rama correspondiente y apertura del PR.
-- No modificar código, contratos, criterios E2 ni evidencias originales.
-- No ejecutar nuevas llamadas a Gemini ni ampliar presupuesto.
-- No corregir TD-062 ni modificar las preferencias.
-- No modificar infraestructura, bases persistentes, secretos, skills ni estándares.
-- No ejecutar merge, despliegue ni archive.
-- No habilitar funcionalidades para estudiantes reales.
-
-Verificá que las evidencias y los logs no contengan credenciales ni datos sensibles antes de publicarlos.
-
-Si algún control falla, investigá y corregí únicamente dentro del alcance autorizado, sin alterar resultados experimentales.
-
-Entregá un informe breve con commits, URL del PR, CI, revisión adversarial, riesgos residuales y recomendación GO/NO-GO para merge.
-
-Detenete antes del merge y solicitá mi autorización explícita.
-```
-
-**Prompt 26 (transcripción, línea 156301, 2026-12-05 15:18 UTC; mensaje textual):**
-
-```
-Continuá con la revisión
-```
-
-**Prompt 27 (transcripción, línea 156463, 2026-12-05 15:43 UTC; mensaje textual):**
-
-```
-Continuá con la revisión final del PR #54 de `student-preferences-real-model-evaluation`, utilizando el workflow oficial OpenSpec + SpecBoot instalado en el proyecto.
-
-Objetivo: confirmar que el PR permanece listo para merge squash hacia main.
-
-La revisión de GitHub confirmó CI satisfactorio, ledger consistente, resultados E2 trazables y tareas 5.1–5.2 correctamente pendientes.
-
-Verificá únicamente si aparecieron nuevos commits, controles fallidos o hallazgos que modifiquen la recomendación GO. Reutilizá las evidencias existentes y no repitas verificaciones suficientemente validadas.
-
-Mantené abiertos los hallazgos y decisiones pendientes. La referencia temporal a evidencias sin commit puede tratarse en el cierre documental posterior, sin modificar este PR por ese motivo.
-
-Autorizaciones y límites:
-- Solo lectura.
-- No modificar código, documentación, métricas ni resultados.
-- No ejecutar nuevas llamadas a Gemini.
-- No ejecutar commit, push, merge, despliegue ni archive.
-- No habilitar preferencias para estudiantes reales.
-
-Entregá una recomendación final GO/NO-GO para merge y detenete antes de ejecutarlo, solicitando mi autorización explícita.
-```
-
-**Prompt 28 (transcripción, línea 156494, 2026-12-05 15:44 UTC; mensaje textual):**
-
-```
-Autorizo el merge squash del PR #54 hacia main
-```
-
-**Prompt 29 (transcripción, línea 156533, 2026-12-05 15:50 UTC; mensaje textual):**
-
-```
-Sí, confirmá el CI de main
-```
-
-**Prompt 30 (transcripción, línea 156563, 2026-12-05 15:53 UTC; mensaje textual):**
-
-```
-Continuá con el cierre documental de `student-preferences-real-model-evaluation`, utilizando el workflow oficial OpenSpec + SpecBoot instalado en el proyecto.
-
-Contexto: etapa B fusionada en main mediante 58459b7, con CI satisfactorio y seis corridas documentadas.
-
-Objetivo: completar la tarea 5.1 y ejecutar los controles finales correspondientes a 5.2.
-
-Decisiones aprobadas:
-- Mantener sin cambios el criterio E2 y los veredictos originales.
-- Documentar descriptivamente las subcategorías de fuentes sin respaldo, sin reinterpretar resultados.
-- Mantener TD-062 abierta y recomendar su análisis antes de futuras evaluaciones.
-- Registrar la observación de idioma de step_by_step como mejora pendiente, sin modificar su implementación.
-- Mantener explícitamente bloqueada la habilitación para estudiantes reales.
-
-Autorizaciones y límites:
-- Permitidas las actualizaciones documentales estrictamente necesarias en docs/technical-debt.md, docs/roadmap.md y artefactos OpenSpec relacionados.
-- Ejecutar los controles obligatorios y revisiones del workflow oficial, reutilizando las evidencias existentes.
-- No modificar código, especificaciones funcionales, criterios E2 ni resultados experimentales.
-- No ejecutar Gemini ni consumir solicitudes adicionales.
-- No modificar infraestructura, bases persistentes, secretos, skills ni estándares.
-- No ejecutar commit, push, PR, merge, despliegue ni archive.
-
-Si una verificación falla, corregí dentro del alcance autorizado y repetí los controles afectados.
-
-Entregá un informe breve con documentación actualizada, controles realizados, riesgos residuales y recomendación GO/NO-GO para preparar el PR de cierre documental.
-
-Detenete antes de cualquier operación Git que requiera autorización adicional.
-```
-
-**Prompt 31 (transcripción, línea 156656, 2026-12-05 15:57 UTC; mensaje textual):**
-
-```
-Continuá con el cierre documental de `student-preferences-real-model-evaluation`, utilizando el workflow oficial OpenSpec + SpecBoot instalado en el proyecto.
-
-Objetivo: publicar para revisión los cambios documentales de las tareas 5.1 y 5.2.
-
-**Autorizo commit, push y apertura de PR hacia main**, exclusivamente desde la rama `docs/student-preferences-stage-b-close`.
-
-Respetá los procedimientos y controles oficiales del proyecto, reutilizando las evidencias existentes y aplicando verificaciones proporcionales al alcance documental.
-
-Decisiones aprobadas:
-- Mantener los resultados E2 originales sin reinterpretaciones.
-- Conservar abiertas TD-062, TD-087 y las demás deudas y decisiones pendientes.
-- Mantener explícitamente bloqueada la habilitación de preferencias para estudiantes reales.
-- Excluir `prompts.md` de este PR.
-
-Autorizaciones y límites:
-- Permitidos únicamente los ajustes documentales necesarios para cumplir los controles del workflow.
-- Autorizados commit, push de la rama indicada y apertura del PR.
-- No modificar código, especificaciones funcionales, criterios E2 ni evidencias experimentales originales.
-- No ejecutar Gemini ni consumir solicitudes adicionales.
-- No modificar infraestructura, bases persistentes, secretos, skills ni estándares.
-- No ejecutar merge, despliegue ni archive.
-
-Si algún control falla, corregí dentro del alcance autorizado y repetí las verificaciones afectadas.
-
-Entregá un informe breve con commit, URL del PR, estado del CI, hallazgos, riesgos residuales y recomendación GO/NO-GO para merge.
-
-Detenete antes del merge y solicitá mi autorización explícita.
-```
-
-**Prompt 32 (transcripción, línea 156782, 2026-12-05 16:32 UTC; mensaje textual):**
-
-```
-Continuá con la revisión final del PR #55, utilizando el workflow oficial OpenSpec + SpecBoot instalado en el proyecto.
-
-Objetivo: confirmar el cierre del hallazgo P1 de Codex y determinar si el PR está listo para merge.
-
-Contexto:
-- Commit actual: 5cd0e44.
-- CI backend, frontend y privileges: satisfactorio.
-- El hallazgo P1 fue corregido, pero Codex solo revisó el commit anterior 8ff8431.
-
-Autorizaciones:
-- Solicitar una nueva revisión de Codex sobre el commit actual mediante el mecanismo existente.
-- Analizar sus resultados y verificar el cumplimiento de los controles obligatorios del workflow.
-- Reutilizar las evidencias satisfactorias del CI.
-
-Límites:
-- No modificar código, documentación ni estándares sin nueva autorización.
-- No flexibilizar controles obligatorios.
-- No ejecutar Gemini ni consumir solicitudes adicionales.
-- No ejecutar commit, push, merge, despliegue ni archive.
-- Mantener abiertas las deudas técnicas y decisiones pendientes.
-
-Si Codex confirma la corrección, gestionar el hilo anterior conforme al procedimiento oficial, dejando trazabilidad de la resolución.
-
-Si aparecen nuevos hallazgos, informar su impacto y recomendar las acciones necesarias sin ampliar el alcance.
-
-Entregá un informe breve con el resultado de Codex, estado del hallazgo P1, controles y recomendación GO/NO-GO para el merge squash del PR #55.
-
-Detenete antes del merge y solicitá mi autorización explícita.
-```
-
-**Prompt 33 (transcripción, línea 156846, 2026-12-05 16:38 UTC; mensaje textual):**
-
-```
-Autorizo ejecutar el **merge squash del PR #55 hacia main**, utilizando el workflow oficial OpenSpec + SpecBoot instalado en el proyecto.
-
-Objetivo: integrar el cierre documental de `student-preferences-real-model-evaluation` y verificar su incorporación correcta a main.
-
-Contexto:
-- Commit revisado: 5cd0e44.
-- CI backend, frontend y privileges satisfactorio.
-- Segunda revisión de Codex sin hallazgos.
-- Hallazgo P1 anterior corregido y cerrado con trazabilidad.
-
-Autorizaciones:
-- Ejecutar el merge squash si se mantienen las condiciones GO verificadas.
-- Sincronizar y verificar main.
-- Confirmar el commit resultante y el CI posterior.
-- Aplicar los controles obligatorios del workflow oficial, reutilizando evidencias existentes.
-
-Límites:
-- No modificar código, documentación, criterios E2 ni resultados experimentales.
-- No ejecutar Gemini ni consumir solicitudes adicionales.
-- No cerrar TD-062, TD-087, Q8 ni otras deudas pendientes.
-- No habilitar preferencias para estudiantes reales.
-- No modificar infraestructura, bases persistentes, secretos, skills ni estándares.
-- No ejecutar despliegue ni archive.
-- No iniciar nuevas features ni operaciones Git fuera del alcance autorizado.
-
-Si aparece un bloqueo, una regresión o una condición que invalide el GO, detenerse e informar.
-
-Entregá un informe breve con el commit de merge, resultados del CI de main, estado de las deudas y recomendación GO/NO-GO para el siguiente hito.
-```
-
-**Prompt 34 (transcripción, línea 156917, 2026-12-05 16:54 UTC; mensaje textual):**
-
-```
-Continuá con el cierre de `student-preferences-real-model-evaluation`, utilizando el workflow oficial OpenSpec + SpecBoot instalado en el proyecto.
-
-Contexto: el PR #55 está fusionado en main mediante 0a9bc02, con CI satisfactorio. Las seis corridas y sus resultados están documentados; todas las tareas OpenSpec están completas.
-
-Decisiones aprobadas:
-- Priorizar el análisis de TD-062 antes de iniciar nuevas evaluaciones reales.
-- Mantener sin cambios los criterios E2 y los veredictos experimentales.
-- Dejar para un cambio independiente la posible división de la métrica de fuentes sin respaldo.
-- Registrar como mejora pendiente la revisión del idioma de step_by_step, sin modificar todavía Q9.
-- Mantener abiertas Q8, TD-062, TD-087 y las demás deudas pendientes.
-- Autorizar el registro de los prompts utilizados en prompts.md, distinguiendo textos literales de resúmenes y sin inventar contenido.
-
-Objetivo: completar el cierre documental y preparar el archive de OpenSpec.
-
-Autorizaciones y límites:
-- Permitidas las actualizaciones estrictamente documentales necesarias para el cierre.
-- Autorizado ejecutar el procedimiento de archive conforme al workflow oficial, preservando las evidencias y los riesgos abiertos.
-- No modificar código, contratos, criterios E2 ni resultados experimentales.
-- No ejecutar Gemini ni consumir solicitudes adicionales.
-- No iniciar la implementación de TD-062 ni nuevas features.
-- No modificar infraestructura, bases persistentes, secretos, skills ni estándares.
-- No ejecutar commit, push, PR, merge ni despliegue sin autorización independiente.
-
-Aplicá los controles obligatorios de OpenSpec + SpecBoot y reutilizá las evidencias existentes.
-
-Entregá un informe breve con documentación actualizada, validaciones, estado del archive, riesgos residuales y recomendación GO/NO-GO para publicar el cierre en main.
-
-Detenete antes de cualquier operación Git no autorizada.
-```
-
-
-**Aprobaciones y límites (fragmentos literales de los mensajes anteriores, comprobados por programa):**
+**Otros pedidos y aprobaciones (resumido, no textual; los prompts elegidos conservan su número original):**
+
+- Prompt 1: análisis de solo lectura de las decisiones E1–E5 (alternativas, recomendación y riesgos), sin modelo real.
+- Prompts 3 a 6 (etapa A, sin Gemini): completar los controles en secuencia sin flexibilizarlos, con el libro de registro en `authorised_total` 0 y `spent` 0; informe final; commits, push y PR; orden aprobado para la etapa B (baseline, `step_by_step`, demás preferencias y baseline repetido); seguimiento del CI del PR #52.
+- Antes de publicar la documentación de TD-089, ya estaba preparada en el commit local `df6bf1f`.
+- Prompts 7 a 9: merge squash del PR #52; la intermitencia de Playwright se registra como TD-089 en un cambio documental aparte, sin corregirla (push de `docs/td-089-playwright-topics-flake`, PR y merge squash del PR #53).
+- Prompts 11 y 12: cupo y clave confirmados para ejecutar el baseline, y su informe.
+- Prompts 14 y 15 (corrida 2, `step_by_step`): `authorised_total` 100 y máximo de 50 solicitudes nuevas; no inferir disponibilidad de la ausencia de errores anteriores; lectura de AI Studio del proyecto TrabajoFinal (15 RPM, 250.000 TPM, 500 RPD y máximo de 45 RPD observado); misma clave y mecanismo seguro; veredicto formal pendiente del baseline repetido.
+- Prompt 16 (corrida 3, `answer_length=brief`): `authorised_total` 150 y máximo de 50 nuevas; registrar los intentos fallidos; no corregir TD-062 ni las observaciones de idioma.
+- Prompts 17 y 18 (corrida 4, `answer_length=detailed`): `authorised_total` 200; lectura de 138 solicitudes en AI Studio, con hasta 15 minutos de retraso y un margen estimado de 362; documentar la diferencia de 3 con el libro de registro sin alterar consumos.
+- Prompts 19 y 20 (corrida 5, `explanation_style=with_examples`): `authorised_total` 250; lectura de 190 solicitudes; subcategorías de fuentes sin respaldo solo descriptivas, sin cambiar E2.
+- Prompts 21 a 23 (corrida 6, baseline repetido; el 22 es idéntico al 21): `authorised_total` 270 y máximo estricto de 45; detenerse si el arnés exigía una reserva mayor; lectura de 228 solicitudes y 272 restantes; comparar las cuatro preferencias con los dos baselines como PASS, FAIL o NO CONCLUYENTE.
+- Prompts 24 a 29: «prueba de nuevo»; commit, push y PR de la etapa B sin alterar resultados (FAIL para `step_by_step` y `detailed`, no concluyente para `brief` y `with_examples`; libro de registro en 270/270), verificando que no hubiera credenciales; revisión de solo lectura del PR #54, merge squash y confirmación del CI de `main`.
+- Prompts 30 a 33 (cierre): tareas 5.1 y 5.2 en documentación; TD-062 abierta, a analizar antes de nuevas evaluaciones; idioma de `step_by_step` como mejora pendiente; estudiantes reales bloqueados; commit, push y PR desde `docs/student-preferences-stage-b-close`, sin `prompts.md`; nueva revisión de Codex sobre `5cd0e44` (la anterior solo cubría `8ff8431`) y merge squash del PR #55.
+- Prompt 34: priorizar TD-062, mantener E2 y los veredictos, dejar la división de la métrica de fuentes sin respaldo para un cambio aparte, no modificar Q9 todavía, mantener abiertas Q8, TD-062 y TD-087, registrar los prompts en `prompts.md` sin inventar contenido y preparar el archive, sin operaciones Git no autorizadas.
+- Límites repetidos: sin Gemini fuera de las corridas autorizadas, sin tocar infraestructura, bases persistentes, secretos, skills ni estándares, sin despliegue ni estudiantes reales, y cada push, PR o merge con autorización propia.
+
+**Aprobaciones y límites (fragmentos literales de mensajes del usuario, comprobados por programa):**
 
 | Línea | Hora UTC | Fragmento |
 |---|---|---|
@@ -2948,7 +1470,7 @@ Detenete antes de cualquier operación Git no autorizada.
 
 **Herramientas:** Claude Code (modelo `claude-sonnet-5-5`, según la transcripción), OpenSpec 1.15.0 y SpecBoot; Docker (bases PostgreSQL con pgvector desechables, con los datos en memoria, y la imagen de pruebas local); GitHub CLI y CI de GitHub Actions (`backend`, `frontend`, `privileges` y CodeQL); Playwright MCP para la comprobación manual en navegador; el skill `dataviz` para los gráficos del dashboard; revisión adversarial con subagentes independientes de contexto limpio y de solo lectura (tipo `general-purpose`); revisión automática de Codex en los PR #75 a #80. No se usó Gemini ni datos reales en ninguna parte de este trabajo: el modelo fue un sustituto local y el cliente del proveedor se probó contra un servidor HTTP falso dentro de un contenedor sin red.
 
-Los bloques de código de 22.1 son el texto íntegro de cada mensaje del usuario sobre estos tres cambios, copiado de la transcripción de la sesión por un programa (se indica la línea y la hora UTC) y comprobado contra ella; solo se quitó la etiqueta de pegado que envuelve a algunos mensajes. Un mensaje repetido idéntico no se copia otra vez. La tabla de aprobaciones cita fragmentos literales de esos mensajes. Los resultados de 22.3 y 22.4 salen de los informes archivados de cada cambio (`openspec/changes/archive/2026-12-10-llm-usage-metering/reports/`, `.../2026-12-11-admin-role/reports/` y `.../2026-12-11-llm-usage-dashboard/reports/`), de `docs/lessons-learned.md` y de `docs/technical-debt.md`; no se añadió ningún resultado que esos documentos no contengan.
+Los bloques de código de 22.1 son el texto íntegro de los tres prompts elegidos como representativos entre los mensajes del usuario sobre estos tres cambios, copiado de la transcripción de la sesión por un programa (se indica la línea y la hora UTC) y comprobado contra ella; solo se quitó la etiqueta de pegado que envuelve a algunos mensajes. La tabla de aprobaciones cita fragmentos literales de mensajes del usuario, incluidos algunos que aquí solo se resumen. Los resultados de 22.3 y 22.4 salen de los informes archivados de cada cambio (`openspec/changes/archive/2026-12-10-llm-usage-metering/reports/`, `.../2026-12-11-admin-role/reports/` y `.../2026-12-11-llm-usage-dashboard/reports/`), de `docs/lessons-learned.md` y de `docs/technical-debt.md`; no se añadió ningún resultado que esos documentos no contengan.
 
 ### 22.1 Prompts y aprobaciones del usuario
 
@@ -2983,39 +1505,6 @@ Límites:
 Entregá propuesta, alternativas, decisiones pendientes, riesgos y recomendación GO/NO-GO para autorizar posteriormente la implementación.
 ```
 
-**Prompt 2 (transcripción, línea 8997, 2026-12-10 18:00 UTC; mensaje textual):**
-
-```
-Continuá con `llm-usage-metering`, utilizando el workflow oficial OpenSpec + SpecBoot instalado en AsistenteIA.
-
-Objetivo: implementar medición de llamadas LLM, intentos, tokens, latencia, errores y costos estimados, preservando privacidad y comportamiento actual del chat.
-
-Apruebo M1–M5, M7 y M8 según las recomendaciones, con estas condiciones:
-- Una fila por llamada lógica y reintentos contabilizados sin modificar su comportamiento.
-- Sin prompts, respuestas ni identificadores directos de estudiantes.
-- Tokens ausentes como desconocidos; costos únicamente estimados.
-- Fallos de medición no bloqueantes.
-- Retención propuesta de 90 días y alertas mediante CLI, sin bloqueo automático del chat.
-- Funcionalidad desactivada por defecto.
-
-Antes de implementar, identificá y resolvé documentalmente M6 según los criterios aprobados; si requiere una nueva decisión del propietario, solicitá autorización.
-
-Autorizo implementar el alcance planificado, incluida una nueva tabla, su migración y permisos mínimos, exclusivamente en código y entornos descartables de desarrollo y pruebas.
-
-No ejecutar migraciones sobre bases persistentes ni modificar infraestructura real. No incorporar funcionalidades ajenas al objetivo.
-
-Respetá los procedimientos y controles oficiales OpenSpec + SpecBoot, reutilizando evidencias existentes.
-
-Límites:
-- No utilizar Gemini, datos reales ni servicios pagos.
-- No modificar contratos API, skills, hooks ni estándares.
-- No modificar configuraciones de producción ni activar la funcionalidad.
-- Preservar worktrees, ledger y archivos locales.
-- No ejecutar commit, push, PR, merge, archive ni despliegue.
-
-Entregá resultados, evidencias, riesgos residuales y recomendación GO/NO-GO para publicar la implementación.
-```
-
 **Prompt 3 (transcripción, línea 9771, 2026-12-10 19:54 UTC; mensaje textual):**
 
 ```
@@ -3040,461 +1529,6 @@ Preservá worktrees, ledger, archivos locales, skills, hooks y estándares.
 No ejecutar commit, push, PR, merge, archive ni despliegue todavía.
 
 Entregá una propuesta breve con la separación de etapas, arquitectura mínima del dashboard, decisiones que necesitan autorización y recomendación GO/NO-GO para publicar la etapa A.
-```
-
-**Prompt 4 (transcripción, línea 10066, 2026-12-10 20:01 UTC; mensaje textual):**
-
-```
-Continuá con `llm-usage-metering` — etapa A, utilizando el workflow oficial OpenSpec + SpecBoot.
-
-Objetivo: publicar mediante PR la implementación de medición LLM ya desarrollada, manteniendo la funcionalidad desactivada por defecto y sin incorporar todavía el dashboard administrativo.
-
-Autorizo:
-- Completar los controles finales aplicables sobre la versión vigente, incluyendo integración y privileges, reutilizando las evidencias anteriores cuando corresponda.
-- Corregir exclusivamente defectos dentro del alcance aprobado que impidan superar los controles.
-- Agregar a la guía de desarrollo una advertencia sobre la ejecución automática de migraciones y el riesgo de aplicar 0010–0012 sobre una base existente.
-- Realizar commit, push y abrir un PR exclusivamente para la etapa A.
-
-Mantener la etapa B (`llm-usage-dashboard`) únicamente como planificación local, sin implementar roles, endpoints ni pantallas.
-
-Límites:
-- No iniciar, reparar ni modificar mi stack local, sus contenedores o bases persistentes.
-- No ejecutar migraciones sobre bases persistentes ni modificar datos existentes.
-- No activar la medición por defecto.
-- No utilizar Gemini, datos reales ni servicios pagos.
-- No modificar contratos API, skills, hooks ni estándares.
-- Preservar todos los worktrees, el ledger y los archivos locales.
-- No modificar GitHub Settings.
-- No ejecutar merge, archive ni despliegue.
-
-Si el workflow requiere acciones fuera de estas autorizaciones, detenete e informá.
-
-Entregá un informe breve con resultados, PR, evidencias de CI, riesgos residuales y recomendación GO/NO-GO para el merge.
-```
-
-**Prompt 5 (transcripción, línea 10246, 2026-12-10 20:54 UTC; mensaje textual):**
-
-```
-Continuá con `llm-usage-metering`, utilizando el workflow oficial OpenSpec + SpecBoot.
-
-Autorizo exclusivamente el squash merge del PR #75 hacia main.
-
-Antes del merge:
-- Confirmá que el HEAD siga siendo a89ff07, que el PR esté MERGEABLE y CLEAN y que los checks obligatorios y CodeQL continúen satisfactorios.
-- Verificá que el alcance corresponda únicamente a la etapa A aprobada.
-
-Ejecutá el merge con protección contra cambios inesperados del HEAD.
-
-Después:
-- Confirmá el commit resultante y el CI de main.
-- Verificá que la medición permanezca desactivada por defecto.
-- Confirmá que las protecciones de GitHub siguen activas.
-- Informá cualquier regresión y los riesgos residuales.
-
-Límites:
-- No actualizar, iniciar ni modificar el stack local del propietario.
-- No ejecutar migraciones sobre bases persistentes ni modificar datos existentes.
-- No activar la medición.
-- No implementar ni publicar la etapa B del dashboard admin.
-- No modificar skills, hooks, estándares ni GitHub Settings.
-- Preservar worktrees, ledger y archivos locales.
-- No ejecutar otros merges, archive ni despliegue.
-
-Entregá un informe breve con el commit de merge, estado del CI y recomendación GO/NO-GO para el cierre documental de la etapa A.
-```
-
-**Prompt 6 (transcripción, línea 10341, 2026-12-10 21:38 UTC; mensaje textual):**
-
-```
-Continuá con el cierre documental de `llm-usage-metering` — etapa A, utilizando el workflow oficial OpenSpec + SpecBoot.
-
-Contexto: el PR #75 está integrado en main mediante 2672b95, con CI satisfactorio y la medición desactivada por defecto.
-
-Autorizo:
-- Actualizar las referencias documentales desactualizadas sobre el estado de publicación.
-- Completar las tareas del cambio que cuenten con evidencia verificable.
-- Archivar `llm-usage-metering` y sincronizar su spec mediante el workflow oficial.
-- Crear una rama independiente desde main, realizar commit, push y abrir un PR exclusivamente documental.
-
-Reutilizá las evidencias existentes y respetá los controles obligatorios de OpenSpec + SpecBoot.
-
-Límites:
-- No modificar código, tests, migraciones, dependencias, workflows ni GitHub Settings.
-- No activar la medición ni ejecutar migraciones sobre bases persistentes.
-- No iniciar, reconstruir ni modificar el stack local.
-- No implementar ni publicar todavía `llm-usage-dashboard`.
-- No modificar skills, hooks ni estándares.
-- Preservar worktrees, ledger y archivos locales.
-- No ejecutar merge ni despliegue.
-
-Si el archive exige acciones fuera de este alcance, informá antes de intervenir.
-
-Entregá el PR, las verificaciones, los riesgos residuales y una recomendación GO/NO-GO para su merge.
-```
-
-**Prompt 7 (transcripción, línea 10464, 2026-12-10 22:30 UTC; mensaje textual):**
-
-```
-Continuá con el cierre documental de `llm-usage-metering`, utilizando el workflow oficial OpenSpec + SpecBoot.
-
-Autorizo exclusivamente el squash merge del PR #76 hacia main.
-
-Antes del merge, verificá que el HEAD continúe siendo a95c60e, que el PR siga MERGEABLE y CLEAN y que los controles obligatorios y CodeQL estén satisfactorios. Confirmá que el alcance permanezca exclusivamente documental.
-
-Ejecutá el merge con protección contra cambios inesperados del HEAD.
-
-Después, verificá el commit resultante, el CI de main, el archive y la spec sincronizada. Confirmá que la medición continúe desactivada por defecto y que las protecciones de GitHub permanezcan activas.
-
-Límites:
-- No ejecutar otros merges, archives ni despliegue.
-- No actualizar ni iniciar el stack local.
-- No aplicar migraciones sobre bases persistentes ni activar la medición.
-- No implementar ni publicar todavía `llm-usage-dashboard`.
-- No modificar GitHub Settings, skills, hooks ni estándares.
-- Preservar worktrees, ledger y archivos locales.
-
-Entregá un informe breve con resultados, riesgos residuales y recomendación para continuar con la etapa B.
-```
-
-**Prompt 8 (transcripción, línea 10521, 2026-12-10 22:46 UTC; mensaje textual):**
-
-```
-Continuá con `llm-usage-dashboard` en AsistenteIA, utilizando el workflow oficial OpenSpec + SpecBoot.
-
-Contexto: la etapa A (`llm-usage-metering`) está integrada y archivada en main mediante 2564827.
-
-Apruebo las decisiones B1–B7 documentadas para la etapa B.
-
-Objetivo: planificar la implementación del dashboard de observabilidad de consumo LLM, accesible exclusivamente mediante el nuevo rol admin, en dos entregas independientes:
-
-1. Rol admin, creación por CLI, autenticación, migración y restricciones de acceso.
-2. Endpoint agregado de métricas y dashboard con indicadores, gráficos, filtros y presupuesto.
-
-Autorizo exclusivamente actualizar y completar los artefactos de planificación OpenSpec, incluyendo la separación en dos PR, sus dependencias, criterios de aceptación y controles de seguridad.
-
-Autorizo actualizar `base-standards.md §8` únicamente para registrar el alcance funcional aprobado de esta etapa, sin modificar otros estándares.
-
-Condiciones:
-- No crear administradores mediante registro público.
-- No conceder al rol admin acceso a materias, documentos ni conversaciones.
-- Reutilizar autenticación y permisos existentes, aplicando mínimo privilegio.
-- Mantener la funcionalidad desactivada por defecto.
-- Usar exclusivamente datos ficticios y entornos descartables.
-- No utilizar Gemini ni servicios pagos.
-- No actualizar el stack local ni ejecutar migraciones sobre bases persistentes.
-
-Respetá los procedimientos y controles oficiales OpenSpec + SpecBoot y reutilizá las evidencias existentes.
-
-No implementar código, migraciones, endpoints ni pantallas todavía. No modificar skills ni hooks. Preservá worktrees, ledger y archivos locales.
-
-No ejecutar commit, push, PR, merge, archive ni despliegue.
-
-Entregá la planificación actualizada, los riesgos de seguridad, los criterios de aceptación y una recomendación GO/NO-GO para implementar el primer PR.
-```
-
-**Prompt 9 (transcripción, línea 10680, 2026-12-10 22:50 UTC; mensaje textual):**
-
-```
-Continuá con `admin-role` — PR 1 de la etapa B, utilizando el workflow oficial OpenSpec + SpecBoot.
-
-Apruebo B1–B8 según la planificación presentada.
-
-Para B8, autorizo al administrador únicamente las operaciones sobre su propia cuenta: perfil, consentimiento y eliminación, respetando los controles actuales. No debe acceder a recursos académicos ni información de otros usuarios.
-
-Objetivo: implementar el rol admin, creación exclusiva por CLI, migración 0013, restricciones de autorización y pantalla inicial vacía, sin incorporar todavía el dashboard de consumo.
-
-Autorizo:
-- Implementar código, migración y pruebas exclusivamente dentro de este alcance.
-- Actualizar las referencias al modelo de roles en readme.md, openspec/config.yaml y backend-standards.md, sin modificar otros estándares ni ampliar el alcance.
-- Ejecutar los controles oficiales OpenSpec + SpecBoot, incluyendo revisión adversarial y verificaciones de permisos, reutilizando evidencias existentes.
-
-Condiciones:
-- Denegación por defecto de acceso administrativo a recursos académicos.
-- Sin creación o escalamiento a admin mediante API.
-- Mantener el comportamiento existente de docentes y estudiantes.
-- Usar únicamente datos ficticios y bases descartables.
-- Conservar el dashboard desactivado y fuera de este PR.
-- Registrar el riesgo de autenticación sin MFA como pendiente de evaluación antes de habilitar administradores en producción; no considerarlo aceptado para despliegue.
-
-Límites:
-- No iniciar, modificar ni reconstruir mi stack local.
-- No aplicar migraciones a bases persistentes.
-- No utilizar Gemini ni servicios pagos.
-- No modificar skills, hooks ni configuraciones de GitHub.
-- Preservar worktrees, ledger y archivos locales.
-- No realizar commit, push, PR, merge, archive ni despliegue.
-
-Entregá un informe con resultados, evidencias, hallazgos y recomendación GO/NO-GO para publicar el PR 1.
-```
-
-**Prompt 10 (transcripción, línea 11524, 2026-12-11 05:22 UTC; mensaje textual):**
-
-```
-Continuá con `admin-role` (PR 1 del dashboard), utilizando el workflow oficial OpenSpec + SpecBoot.
-
-Objetivo: completar los controles finales de la implementación actual y determinar si está lista para publicar.
-
-Autorizo:
-- Repetir las verificaciones pendientes sobre la versión definitiva.
-- Investigar y corregir exclusivamente fallas atribuibles a `admin-role`, repitiendo los controles afectados.
-- Administrar los recursos de los entornos de prueba descartables para evitar nuevos problemas de memoria.
-
-Priorizá una ejecución secuencial y controlada, sin omitir ni flexibilizar verificaciones obligatorias. Reutilizá las evidencias anteriores que sigan siendo válidas.
-
-Límites:
-- No modificar, iniciar ni reconstruir mi stack local ni sus bases persistentes.
-- No eliminar procesos o contenedores ajenos a las pruebas autorizadas.
-- No utilizar Gemini ni servicios pagos.
-- No implementar el dashboard ni incorporar su planificación al alcance del PR 1.
-- No modificar skills, hooks ni estándares.
-- Preservar worktrees, ledger y archivos locales.
-- No ejecutar commit, push, PR, merge, archive ni despliegue.
-
-Si persiste una limitación de recursos, identificá el control afectado y dejalo explícitamente como BLOQUEADO, sin presentarlo como PASS.
-
-Entregá un informe breve con los resultados finales, evidencia de las correcciones, riesgos residuales y recomendación GO/NO-GO para publicar el PR 1.
-```
-
-**Prompt 11 (transcripción, línea 11880, 2026-12-11 05:51 UTC; mensaje textual):**
-
-```
-Continuá con `admin-role` mediante el workflow oficial OpenSpec + SpecBoot.
-
-Objetivo: preparar y publicar el PR 1 de la etapa B, utilizando la implementación ya validada.
-
-Autorizo:
-- Registrar las dos lecciones aprendidas identificadas, conforme a base-standards.md §9.8.
-- Corregir exclusivamente la descripción del rol admin en base-standards.md §8: el rol no tiene interruptor y permanece sin uso hasta crear una cuenta admin.
-- Completar la tarea documental pendiente con evidencia verificable.
-- Realizar commit, push y abrir el PR correspondiente a `admin-role`.
-
-Mantené fuera del PR toda la planificación de `llm-usage-dashboard` y cualquier cambio ajeno al rol admin.
-
-Respetá los controles oficiales OpenSpec + SpecBoot, reutilizando las evidencias existentes. Repetí únicamente las verificaciones afectadas por los cambios finales o las que el workflow exija.
-
-Límites:
-- No modificar código funcional, migraciones, contratos API ni permisos.
-- No modificar skills, hooks ni otros estándares.
-- No iniciar ni actualizar mi stack local ni ejecutar migraciones sobre bases persistentes.
-- No crear administradores en producción.
-- No utilizar Gemini ni servicios pagos.
-- Preservar los worktrees, ledger y archivos locales.
-- No ejecutar merge, archive ni despliegue.
-
-Entregá PR, estado de CI y revisión, riesgos residuales y recomendación GO/NO-GO para el merge.
-```
-
-**Prompt 12 (transcripción, línea 12108, 2026-12-11 06:08 UTC; mensaje textual):**
-
-```
-Continuá con `admin-role` utilizando el workflow oficial OpenSpec + SpecBoot.
-
-Autorizo exclusivamente el squash merge del PR #77 hacia main, con protección de HEAD.
-
-Antes del merge:
-- Confirmá que HEAD continúe siendo `fdae8fb`, que el PR permanezca MERGEABLE y CLEAN y que los controles obligatorios sigan satisfactorios.
-- Confirmá que el alcance corresponda únicamente a `admin-role`, sin incorporar la planificación de `llm-usage-dashboard`.
-- Si cambió HEAD o apareció algún bloqueo, detenete e informá.
-
-Después del merge:
-- Verificá el commit resultante, el CI de main y las protecciones existentes.
-- Confirmá que no se haya activado ninguna funcionalidad ni modificado el entorno local.
-- Entregá recomendación GO/NO-GO para el cierre documental.
-
-Límites:
-- No ejecutar otros merges, commit, push ni PR adicionales.
-- No realizar archive ni sincronización de specs todavía.
-- No actualizar, iniciar ni reconstruir el stack local.
-- No ejecutar migraciones sobre bases persistentes ni crear administradores.
-- No habilitar el dashboard ni modificar permisos adicionales.
-- No modificar GitHub Settings, skills, hooks ni estándares.
-- Preservar worktrees, ledger y archivos locales.
-- No ejecutar despliegue.
-
-Mantené abiertos los riesgos TD-097 y los relacionados con recuperación administrativa.
-```
-
-**Prompt 13 (transcripción, línea 12222, 2026-12-11 06:43 UTC; mensaje textual):**
-
-```
-Continuá con el cierre documental de `admin-role` mediante el workflow oficial OpenSpec + SpecBoot.
-
-Contexto: PR #77 mergeado en main mediante 590ef9f, con CI satisfactoria.
-
-Autorizo:
-- Archivar `admin-role` y sincronizar sus specs.
-- Actualizar los textos pendientes de `role-based-access` y `frontend-account-privacy` para reflejar correctamente el rol admin y sus restricciones.
-- Corregir las referencias a evidencias de L71 y L72.
-- Realizar commit, push y abrir un PR exclusivamente documental desde main.
-
-Reutilizá las evidencias existentes y ejecutá los controles que exija el workflow oficial, sin repetir innecesariamente verificaciones ya válidas.
-
-Límites:
-- No modificar código funcional, migraciones, permisos ni contratos API.
-- No incluir la planificación de `llm-usage-dashboard`.
-- No modificar skills, hooks ni estándares ajenos al cierre.
-- No iniciar, reconstruir ni modificar el stack local o bases persistentes.
-- No crear administradores ni activar la medición.
-- No utilizar Gemini ni servicios pagos.
-- Preservar worktrees, ledger y archivos locales.
-- No ejecutar merge ni despliegue.
-
-Entregá el PR, sus verificaciones, riesgos residuales y recomendación GO/NO-GO para el merge.
-```
-
-**Prompt 14 (transcripción, línea 12465, 2026-12-11 13:36 UTC; mensaje textual):**
-
-```
-Continuá con el cierre documental de `admin-role`, utilizando el workflow oficial OpenSpec + SpecBoot.
-
-Autorizo exclusivamente el squash merge del PR #78 hacia main, protegido contra cambios de HEAD.
-
-Antes del merge, confirmá que HEAD siga siendo `55b8e3c`, que el PR permanezca MERGEABLE/CLEAN y que sus controles obligatorios estén satisfactorios.
-
-Confirmá también que el alcance sea exclusivamente documental y no incluya cambios del dashboard.
-
-Después del merge, verificá el commit resultante, el CI de main, las specs sincronizadas y las protecciones existentes.
-
-Límites:
-- No ejecutar otros commits, merges, archives ni PR.
-- No modificar `prompts.md` todavía.
-- No implementar aún `llm-usage-dashboard`.
-- No actualizar ni iniciar mi stack local.
-- No ejecutar migraciones sobre bases persistentes ni crear administradores.
-- No modificar GitHub Settings, skills, hooks ni estándares.
-- Preservar worktrees, ledger y archivos locales.
-- No desplegar.
-
-Entregá un informe breve y una recomendación GO/NO-GO para comenzar la implementación del PR 2 del dashboard.
-```
-
-**Prompt 15 (transcripción, línea 12646, 2026-12-11 14:06 UTC; mensaje textual):**
-
-```
-Continuá con `llm-usage-dashboard` — PR 2, utilizando el workflow oficial OpenSpec + SpecBoot.
-
-Contexto: `admin-role` está mergeado y archivado en main (`d525c4f`), con CI satisfactorio.
-
-Apruebo el ajuste de planificación para incorporar un enlace a `/admin/usage` en la navegación del administrador, visible exclusivamente para `admin` cuando el dashboard esté habilitado. Actualizá los artefactos OpenSpec y `frontend-app-shell` necesarios.
-
-Autorizo implementar el dashboard conforme a B1–B7 y la planificación aprobada, en una rama nueva desde main.
-
-Objetivo: disponer de observabilidad del consumo LLM con indicadores, gráficos, filtros temporales, costos estimados y estado del presupuesto, reutilizando la medición de la etapa A.
-
-Condiciones:
-- Acceso exclusivo mediante rol `admin`, validado en backend y frontend.
-- Aplicar mínimo privilegio en la lectura de métricas, sin ampliar permisos de modificación o borrado.
-- No exponer registros individuales, contenido sensible ni identificadores de usuarios.
-- Mantener el dashboard desactivado por defecto; habilitarlo únicamente en pruebas aisladas con datos ficticios.
-- Preservar las garantías de privacidad y evaluar el riesgo TD-095.
-- Reutilizar los componentes y contratos existentes, evitando ampliar el alcance.
-
-Ejecutá los controles oficiales OpenSpec + SpecBoot, incluyendo las verificaciones de seguridad y privilegios aplicables.
-
-Límites:
-- Podés utilizar Docker para entornos descartables, pero no iniciar, modificar ni reconstruir los contenedores o bases persistentes del propietario. Si no se puede garantizar el aislamiento, informá el bloqueo.
-- No utilizar Gemini ni servicios pagos.
-- No crear administradores en producción.
-- No modificar skills, hooks ni estándares ajenos al cambio.
-- Preservar worktrees, ledger y archivos locales.
-- No ejecutar commit, push, PR, merge, archive ni despliegue.
-
-Entregá un informe breve con implementación, evidencias, hallazgos, riesgos residuales y recomendación GO/NO-GO para publicar el PR 2.
-```
-
-**Prompt 16 (transcripción, línea 13309, 2026-12-11 14:40 UTC; mensaje textual):**
-
-```
-Continuá con `llm-usage-dashboard` utilizando el workflow oficial OpenSpec + SpecBoot.
-
-Docker Desktop ya está abierto.
-
-Objetivo: completar las verificaciones pendientes del backend sobre la implementación actual y determinar si el PR 2 está listo para publicación.
-
-Autorizo:
-- Utilizar Docker exclusivamente con contenedores, redes y bases de datos descartables y aislados.
-- Ejecutar pytest, mypy, pruebas de integración, privileges y verificaciones reales de API y navegador que correspondan.
-- Investigar y corregir los defectos detectados dentro del alcance aprobado, repitiendo los controles afectados.
-- Completar la revisión adversarial independiente y actualizar las evidencias.
-
-Condiciones:
-- Antes de ejecutar pruebas, verificar que Docker esté disponible y que los recursos utilizados pertenezcan exclusivamente al entorno descartable.
-- No iniciar, detener, reiniciar ni modificar los contenedores, volúmenes o bases persistentes del propietario.
-- No modificar políticas de reinicio ni configuraciones de Docker Desktop.
-- Si no puede garantizarse el aislamiento, informar el bloqueo sin intervenir el stack existente.
-- Evaluar TD-095 y TD-098, sin aceptar riesgos nuevos por cuenta propia.
-- Mantener el dashboard desactivado por defecto.
-
-Respetá OpenSpec + SpecBoot y reutilizá las evidencias válidas, sin omitir controles obligatorios.
-
-No utilizar Gemini ni servicios pagos. No modificar skills, hooks ni estándares. Preservar worktrees, ledger y archivos locales.
-
-No ejecutar commit, push, PR, merge, archive ni despliegue.
-
-Entregá resultados, hallazgos, riesgos residuales y recomendación GO/NO-GO para publicar el PR 2.
-```
-
-**Prompt 17 (transcripción, línea 14050, 2026-12-11 15:34 UTC; mensaje textual):**
-
-```
-Continuá con `llm-usage-dashboard` utilizando el workflow oficial OpenSpec + SpecBoot.
-
-Objetivo: completar la validación de la versión definitiva para determinar si el PR 2 puede publicarse.
-
-Autorizo:
-- Ejecutar secuencialmente los controles pendientes de integración, privileges y frontend.
-- Reutilizar las evidencias anteriores que continúen siendo válidas.
-- Investigar y corregir exclusivamente defectos detectados dentro del alcance aprobado, repitiendo los controles afectados.
-- Utilizar únicamente contenedores y bases descartables, controlando el consumo de memoria.
-
-Decisiones:
-- TD-095: aceptación provisional del riesgo residual exclusivamente para desarrollo y publicación del PR con datos ficticios. No autoriza producción ni cierre de la deuda.
-- TD-098: revisar la coherencia entre especificación y comportamiento; proponer el ajuste mínimo necesario sin introducir nuevas restricciones funcionales sin autorización.
-- TD-097: permanece abierto y bloquea administradores en producción.
-
-Límites:
-- No detener ni modificar contenedores, procesos o bases persistentes del propietario.
-- No omitir ni flexibilizar controles obligatorios.
-- No utilizar Gemini ni servicios pagos.
-- No modificar skills, hooks ni estándares.
-- Preservar worktrees, ledger y archivos locales.
-- No ejecutar commit, push, PR, merge, archive ni despliegue.
-
-Si vuelve a faltar memoria, informar qué control quedó bloqueado sin presentarlo como PASS.
-
-Entregá resultados, evidencias, riesgos y recomendación GO/NO-GO para publicar el PR 2.
-```
-
-**Prompt 18 (transcripción, línea 14198, 2026-12-11 16:00 UTC; mensaje textual):**
-
-```
-Continuá con `llm-usage-dashboard` utilizando el workflow oficial OpenSpec + SpecBoot.
-
-Objetivo: publicar mediante PR la implementación del dashboard administrativo ya validada localmente.
-
-Autorizo:
-- Ajustar exclusivamente la redacción de TD-098 en la especificación y propuesta, diferenciando registros almacenados de métricas agregadas, sin modificar el comportamiento funcional.
-- Conservar TD-098 abierto hasta decidir su tratamiento para datos reales.
-- Completar los artefactos y evidencias documentales correspondientes.
-- Realizar commit, push de `feature/llm-usage-dashboard` y abrir un PR hacia main.
-
-Reutilizá las evidencias existentes y ejecutá los controles obligatorios del workflow oficial que correspondan a los cambios finales.
-
-Decisiones:
-- TD-095: aceptación provisional exclusivamente para desarrollo y publicación del PR con datos ficticios.
-- TD-097: permanece abierto y bloquea administradores en producción.
-- TD-098: permanece abierto; no introducir agrupamiento mínimo sin nueva autorización.
-- El dashboard continúa desactivado por defecto.
-
-Límites:
-- No modificar código funcional, migraciones, permisos ni contratos API fuera del alcance ya implementado.
-- No iniciar ni modificar mi stack local o bases persistentes.
-- No utilizar Gemini ni servicios pagos.
-- No modificar skills, hooks ni estándares.
-- Preservar worktrees, ledger y archivos locales.
-- No ejecutar merge, archive ni despliegue.
-
-Entregá el PR, estado de CI, resultados de revisión, riesgos residuales y recomendación GO/NO-GO para el merge.
 ```
 
 **Prompt 19 (transcripción, línea 14383, 2026-12-11 16:58 UTC; mensaje textual):**
@@ -3531,115 +1565,20 @@ Límites:
 Entregá resultados de CI, revisión, riesgos residuales y recomendación GO/NO-GO para merge.
 ```
 
-**Prompt 20 (transcripción, línea 14906, 2026-12-11 18:22 UTC; mensaje textual):**
+**Otros pedidos y aprobaciones (resumido, no textual; los prompts elegidos conservan su número original):**
 
-```
-Continuá con `llm-usage-dashboard` utilizando el workflow oficial OpenSpec + SpecBoot.
-
-Autorizo exclusivamente el squash merge del PR #79 hacia main, protegido contra cambios del HEAD `958f772`.
-
-Decisiones de riesgo:
-- TD-095: aceptado únicamente para integrar el código en main con datos ficticios. No autoriza aplicar nuevos permisos en bases persistentes ni habilitar el dashboard en producción.
-- TD-099: aceptado para merge bajo la configuración prevista de retención de 90 días. Mantener abierto; no aceptar como válido un estado presupuestario que dependa de datos purgados.
-- TD-097 y TD-098: permanecen abiertos y bloquean el uso administrativo con datos reales en producción.
-
-Antes del merge, verificá que HEAD permanezca en `958f772`, que el PR sea MERGEABLE/CLEAN y que los controles obligatorios y CodeQL estén satisfactorios.
-
-Confirmá que las correcciones P2 estén incluidas y que no existan nuevos hallazgos bloqueantes.
-
-Después del merge, verificá el commit resultante, el CI de main, las protecciones y que el dashboard permanezca desactivado por defecto.
-
-Límites:
-- No ejecutar otros merges, commits, archives ni despliegues.
-- No iniciar, actualizar ni reconstruir mi stack local.
-- No ejecutar migraciones ni modificar permisos en bases persistentes.
-- No crear administradores ni activar la medición o el dashboard en producción.
-- No modificar GitHub Settings, skills, hooks ni estándares.
-- Preservar worktrees, ledger y archivos locales.
-- No utilizar Gemini ni servicios pagos.
-
-Entregá un informe breve con resultados, riesgos abiertos y recomendación GO/NO-GO para el cierre documental del PR 2.
-```
-
-**Prompt 21 (transcripción, línea 15001, 2026-12-11 18:50 UTC; mensaje textual):**
-
-```
-Continuá con el cierre documental de `llm-usage-dashboard`, utilizando el workflow oficial OpenSpec + SpecBoot.
-
-Contexto: PR #79 integrado en main, con CI satisfactorio según el informe anterior.
-
-Objetivo: completar el archive del cambio, sincronizar las especificaciones y publicar un PR exclusivamente documental.
-
-Autorizo:
-- Archivar `llm-usage-dashboard` y sincronizar sus specs.
-- Actualizar las referencias documentales y evidencias afectadas por el archive.
-- Registrar TD-095 y TD-099 conservando estrictamente las aceptaciones limitadas aprobadas para el merge.
-- Mantener TD-097 y TD-098 abiertos, sin aceptar sus riesgos para producción.
-- Crear una rama o worktree independiente desde main y realizar commit, push y apertura de un PR exclusivamente documental.
-
-Aplicá los procedimientos y controles oficiales OpenSpec + SpecBoot, reutilizando las evidencias existentes.
-
-Límites:
-- No modificar código funcional, migraciones, permisos ni contratos API.
-- No modificar `prompts.md` sin autorización adicional.
-- No implementar nuevas funcionalidades ni cerrar deudas técnicas pendientes.
-- No iniciar, actualizar ni reconstruir mi stack local.
-- No ejecutar migraciones ni modificar bases persistentes.
-- No crear administradores ni activar la medición o el dashboard.
-- No modificar skills, hooks, estándares ni GitHub Settings.
-- Preservar worktrees, ledger y archivos locales.
-- No ejecutar merge ni despliegue.
-
-Entregá el PR, verificaciones, riesgos residuales y recomendación GO/NO-GO para su merge.
-```
-
-**Prompt 22 (transcripción, línea 15254, 2026-12-11 19:16 UTC; mensaje textual):**
-
-```
-Continuá con el cierre documental de `llm-usage-dashboard`, utilizando el workflow oficial OpenSpec + SpecBoot.
-
-Autorizo exclusivamente el squash merge del PR #80 hacia main.
-
-Antes del merge, verificá que HEAD continúe siendo `d0772af`, que el PR permanezca MERGEABLE/CLEAN y que los controles obligatorios y CodeQL sigan satisfactorios.
-
-Confirmá que el alcance sea únicamente documental y que las specs sincronizadas preserven los requisitos aprobados.
-
-Ejecutá el merge protegido contra cambios de HEAD.
-
-Después, verificá el commit resultante, el CI de main, el archive, las specs sincronizadas y las protecciones de GitHub.
-
-Límites:
-- No ejecutar otros merges, commits, archives ni despliegues.
-- No modificar el stack local ni bases persistentes.
-- No ejecutar migraciones ni modificar permisos.
-- No crear administradores ni activar la medición o el dashboard.
-- No modificar `prompts.md`, skills, hooks, estándares ni GitHub Settings.
-- Preservar worktrees, ledger y archivos locales.
-- Mantener TD-095, TD-097, TD-098 y TD-099 abiertos, con sus aceptaciones limitadas.
-
-Entregá un informe breve con el commit resultante, estado de CI y recomendación para el siguiente hito.
-```
-
-**Prompt 23 (transcripción, línea 15306, 2026-12-11 19:32 UTC; mensaje textual):**
-
-```
-Continuá con el cierre de la etapa de observabilidad LLM en AsistenteIA, utilizando el workflow oficial OpenSpec + SpecBoot.
-
-Autorizo actualizar `prompts.md` para documentar el uso de IA en `llm-usage-metering`, `admin-role` y `llm-usage-dashboard`.
-
-Objetivo: registrar de forma trazable cómo se utilizó Claude Code y Codex durante la planificación, implementación, validación y revisión, incluyendo las decisiones relevantes, correcciones y evidencias disponibles.
-
-Respetá la estructura y las convenciones existentes de `prompts.md`. Reutilizá los informes y artefactos ya documentados, sin inventar interacciones ni resultados.
-
-Límites:
-- Modificar únicamente `prompts.md`.
-- No modificar código, especificaciones, estándares ni deudas técnicas.
-- No actualizar el stack ni ejecutar migraciones.
-- No cerrar TD-095, TD-097, TD-098 ni TD-099.
-- No ejecutar commit, push, PR, merge, archive ni despliegue.
-
-Entregá un resumen de lo registrado y el diff para revisión.
-```
+- Prompt 2 (implementación de la medición): aprobadas M1–M5, M7 y M8 con una fila por llamada lógica, reintentos contados sin cambiar su comportamiento, sin prompts, respuestas ni identificadores de estudiantes, tokens ausentes como desconocidos, costos solo estimados, fallos no bloqueantes, retención de 90 días, alertas por CLI sin bloquear el chat y función apagada; M6 a resolver en documentación; tabla nueva, migración y permisos mínimos solo en entornos desechables.
+- Prompts 4 y 5: controles finales, advertencia en la guía de desarrollo sobre la ejecución automática de las migraciones 0010–0012, commit, push y PR solo de la etapa A; merge squash del PR #75 con el HEAD en `a89ff07`.
+- Prompts 6 y 7: archive de `llm-usage-metering`, sincronización de su spec y PR documental; merge squash del PR #76 con el HEAD en `a95c60e`.
+- Prompt 8 (planificación de la etapa B): aprobadas B1–B7, en dos PR; el administrador no se crea por registro público ni accede a materias, documentos o conversaciones; autorizado actualizar solo `docs/base-standards.md` §8.
+- Prompt 9 (`admin-role`): aprobadas B1–B8, con B8 limitado a la cuenta propia (perfil, consentimiento y eliminación); creación solo por CLI, migración 0013 y pantalla vacía; referencias al modelo de roles en `readme.md`, `openspec/config.yaml` y `backend-standards.md`; la falta de MFA queda como riesgo por evaluar antes de administradores en producción, no aceptado.
+- Prompts 10 y 11: controles finales en secuencia, marcando como BLOQUEADO lo que no pudiera ejecutarse; registrar dos lecciones, corregir en `base-standards.md` §8 que el rol no tiene interruptor, commit, push y PR sin la planificación del dashboard.
+- Prompts 12 a 14: merge squash del PR #77 (HEAD `fdae8fb`), con TD-097 y los riesgos de recuperación administrativa abiertos; archive de `admin-role`, actualización de `role-based-access` y `frontend-account-privacy`, referencias de L71 y L72 y merge squash del PR #78 (HEAD `55b8e3c`).
+- Prompt 15 (dashboard): aprobado el enlace a `/admin/usage`, solo para `admin` y con el dashboard habilitado; implementación conforme a B1–B7 en una rama nueva, con mínimo privilegio, sin registros individuales ni identificadores, apagado por defecto y evaluando TD-095; sin commit ni PR.
+- Prompts 16 a 18: verificaciones con Docker en entornos descartables; TD-095 aceptado provisionalmente solo para desarrollo y publicar el PR con datos ficticios; TD-097 abierto, bloqueando administradores en producción; redacción de TD-098 ajustada (registros guardados frente a agregados), abierta y sin agrupamiento mínimo sin nueva autorización; commit, push de `feature/llm-usage-dashboard` y PR.
+- Prompt 20: merge squash del PR #79 (HEAD `958f772`), con TD-095 aceptado solo para integrar con datos ficticios y TD-099 solo para el merge con retención de 90 días, sin dar por válido un estado presupuestario que dependa de datos purgados; TD-097 y TD-098 bloquean el uso con datos reales.
+- Prompts 21 a 23: archive de `llm-usage-dashboard` y PR documental; merge squash del PR #80 (HEAD `d0772af`), con TD-095, TD-097, TD-098 y TD-099 abiertas; actualizar solo `prompts.md` para documentar los tres cambios, sin inventar interacciones ni resultados.
+- Condiciones repetidas: antes de cada merge, HEAD sin cambios, PR `MERGEABLE`/`CLEAN` y controles obligatorios y CodeQL en verde; sin Gemini, datos reales ni servicios pagos; sin tocar el stack local ni bases persistentes, ni modificar skills o hooks; preservar worktrees, libro de registro y archivos locales; sin despliegue.
 
 **Aprobaciones separadas (fragmentos literales):**
 
@@ -3949,7 +1888,7 @@ Entregá los resultados, evidencias, riesgos y recomendación GO/NO-GO para prep
 
 **Herramientas:** Claude Code (modelo `claude-sonnet-5-5`, según la transcripción), OpenSpec y SpecBoot; Docker (bases PostgreSQL con pgvector, API e interfaz desechables, solo con datos ficticios); Playwright (biblioteca, en un contenedor); GitHub CLI y CI de GitHub Actions (`backend`, `frontend`, `privileges` y CodeQL). No hubo llamadas a Gemini.
 
-Los bloques de 25.1 son el texto de los mensajes del usuario, copiado de la transcripción por un programa; solo se quitó la etiqueta de pegado. La tabla cita cada mensaje completo o su comienzo literal. Los resultados salen de los informes del cambio archivado y de `docs/technical-debt.md`.
+Los bloques de 25.1 son el texto de los tres prompts elegidos como representativos, copiado de la transcripción por un programa; solo se quitó la etiqueta de pegado. La tabla cita cada mensaje completo o su comienzo literal. Los resultados salen de los informes del cambio archivado y de `docs/technical-debt.md`.
 
 ### 25.1 Prompts y aprobaciones del usuario
 
@@ -3976,16 +1915,6 @@ Mantené Gemini como proveedor, sin nuevas llamadas reales, las funcionalidades 
 Autorizo únicamente la planificación, sin implementación, commit, PR ni modificaciones de bases persistentes.
 
 Presentá las decisiones funcionales y arquitectónicas, modelo de datos, criterios de aceptación y riesgos para su aprobación.
-```
-
-**Prompt 2 (transcripción, línea 40787, 2026-12-15 02:50 UTC; mensaje textual):**
-
-```
-Antes de avanzar con `practice-assessment`, verificá el estado de `student-practice-questions` en main y en mi entorno local.
-
-Confirmá si está integrada, archivada y con sus especificaciones sincronizadas. Indicá las rutas exactas de los artefactos y cualquier discrepancia encontrada.
-
-Realizá únicamente una revisión de solo lectura, sin modificaciones.
 ```
 
 **Prompt 3 (transcripción, línea 40850, 2026-12-15 02:55 UTC; mensaje textual):**
@@ -4025,6 +1954,10 @@ No autorizo llamadas a Gemini, modificaciones de bases persistentes, cambios de 
 
 Entregá los resultados del CI, revisión adversarial y recomendación GO/NO-GO para el merge.
 ```
+
+**Otros pedidos y aprobaciones (resumido, no textual; los prompts elegidos conservan su número original):**
+
+- Prompt 2: revisión de solo lectura del estado de `student-practice-questions` en `main` y en el entorno local (integración, archive, specs sincronizadas, rutas de los artefactos y discrepancias).
 
 | Línea | Fecha y hora (UTC) | Mensaje |
 | --- | --- | --- |
@@ -4066,39 +1999,9 @@ Entregá los resultados del CI, revisión adversarial y recomendación GO/NO-GO 
 
 **Herramientas:** Claude Code (modelo `claude-sonnet-5-5`, según la transcripción), OpenSpec y SpecBoot; Docker (bases PostgreSQL con pgvector, API, worker y servidor web desechables, solo con datos ficticios); Playwright (Test con API simulada y, como biblioteca, contra un backend real descartable); GitHub CLI y CI de GitHub Actions (`backend`, `frontend`, `privileges` y CodeQL); un subagente de solo lectura para la revisión adversarial. No hubo llamadas a Gemini.
 
-Los bloques de 26.1 son el texto de los mensajes del usuario, copiado de la transcripción por un programa; solo se quitó la etiqueta de pegado. La tabla cita cada mensaje corto completo. Los resultados salen de los informes del cambio archivado y de `docs/technical-debt.md`.
+Los bloques de 26.1 son el texto de los tres prompts elegidos como representativos, copiado de la transcripción por un programa; solo se quitó la etiqueta de pegado. La tabla cita cada mensaje corto completo. Los resultados salen de los informes del cambio archivado y de `docs/technical-debt.md`.
 
 ### 26.1 Prompts y aprobaciones del usuario
-
-**Prompt 1 (transcripción, línea 44223, 2026-12-15 20:46 UTC; mensaje textual):**
-
-```
-| Feature | Estado |
-|---|---|
-| `practice-question-bank` | ✅ Cerrada |
-| `student-practice-questions` | ✅ Cerrada |
-| `practice-assessment` | ✅ Cerrada |
-| **`student-learning-progress`** | **➡️ Próxima** |
-| `adaptive-learning-recommendations` | Pendiente |
-```
-
-**Prompt 2 (transcripción, línea 44306, 2026-12-15 20:47 UTC; mensaje textual):**
-
-```
-Continuá con la siguiente feature del roadmap de AsistenteIA: `student-learning-progress`, utilizando el workflow oficial OpenSpec + SpecBoot instalado en el proyecto.
-
-Analizá el estado actual de main, el roadmap, las especificaciones vigentes y las capacidades implementadas en `practice-question-bank`, `student-practice-questions` y `practice-assessment`.
-
-El objetivo es planificar el seguimiento y la visualización del progreso académico del estudiante, reutilizando las capacidades existentes y estableciendo las bases para la futura feature `adaptive-learning-recommendations`, sin implementarla ni anticipar su alcance.
-
-Respetá los estándares, controles, skills y lecciones aprendidas del proyecto.
-
-Mantené Gemini como modelo actual, las funcionalidades experimentales desactivadas y las deudas técnicas abiertas sin modificaciones.
-
-Autorizo exclusivamente el análisis y la planificación de la feature, incluyendo la generación y validación de los artefactos OpenSpec correspondientes. No autorizo implementación, migraciones, modificaciones del entorno local, merge ni despliegue.
-
-Entregá el alcance funcional, propuesta técnica, decisiones que requieren aprobación, dependencias, riesgos y recomendación GO/NO-GO para iniciar la implementación.
-```
 
 **Prompt 3 (transcripción, línea 44704, 2026-12-15 20:54 UTC; mensaje textual):**
 
@@ -4116,40 +2019,6 @@ No autorizo merge, implementación, modificaciones del entorno local principal, 
 Mantené Gemini como modelo actual y preservá las restricciones asociadas a TD-104, TD-106 y R-D10. La aprobación de la nueva versión de privacidad no constituye una aprobación legal.
 
 Entregá un informe breve con las decisiones formalizadas, validaciones, estado del CI, hallazgos y recomendación GO/NO-GO para fusionar el PR.
-```
-
-**Prompt 4 (transcripción, línea 44891, 2026-12-15 21:15 UTC; mensaje textual):**
-
-```
-Autorizo fusionar el PR #121 mediante merge commit, previa confirmación del CI final satisfactorio y conforme al workflow oficial OpenSpec + SpecBoot.
-
-Verificá el estado de main después de la fusión y dejá el worktree AsistenteIA-slp-wt preparado y sincronizado para la posterior implementación.
-
-Mantené Gemini como proveedor, los interruptores desactivados y las deudas técnicas abiertas.
-
-No autorizo todavía la implementación, archive de OpenSpec, modificaciones del entorno local principal ni eliminación del worktree.
-
-Entregá un informe breve del resultado y la recomendación GO/NO-GO para iniciar la implementación.
-```
-
-**Prompt 5 (transcripción, línea 44957, 2026-12-15 21:26 UTC; mensaje textual):**
-
-```
-Autorizo la implementación de `student-learning-progress` en el worktree independiente `AsistenteIA-slp-wt`, previa confirmación del resultado satisfactorio del CI de main.
-
-Continuá utilizando el workflow oficial OpenSpec + SpecBoot, respetando las decisiones D1–D10 aprobadas, las especificaciones y los estándares del proyecto.
-
-Resolvé las tareas pendientes conforme al workflow, incluyendo el texto de privacidad 2026-12-v2, que deberá quedar disponible para mi revisión y aprobación definitiva, y la medición de rendimiento del peor caso.
-
-Reutilizá las evidencias existentes y trabajá autónomamente dentro del alcance aprobado, corrigiendo los hallazgos y repitiendo los controles afectados cuando corresponda.
-
-Autorizo implementación, pruebas, documentación, commit, push y apertura del PR.
-
-No autorizo merge, archive, despliegue, sincronización del entorno local principal, cambios en infraestructura persistente ni modificación de skills o estándares ajenos al alcance.
-
-Mantené Gemini como proveedor, los interruptores desactivados y TD-104, TD-106 y R-D10 abiertas.
-
-Entregá un informe final con tareas completadas, evidencias, resultados del CI, revisión adversarial, riesgos residuales y recomendación GO/NO-GO para fusionar el PR.
 ```
 
 **Prompt 6 (transcripción, línea 47334, 2026-12-16 00:14 UTC; mensaje textual):**
@@ -4185,6 +2054,13 @@ Mantené TD-104, TD-106, TD-110 y R-D10 abiertas, Gemini como proveedor, los int
 
 Entregá el informe final y la recomendación GO/NO-GO para fusionar el PR de cierre.
 ```
+
+**Otros pedidos y aprobaciones (resumido, no textual; los prompts elegidos conservan su número original):**
+
+- Prompts 1 y 2: la tabla de estado de las features, con `student-learning-progress` como la siguiente, y su análisis y planificación OpenSpec sin implementar, sin anticipar `adaptive-learning-recommendations`.
+- Prompt 4: merge commit del PR #121 con el CI final en verde, dejando `AsistenteIA-slp-wt` sincronizado, sin implementar ni archivar.
+- Prompt 5: implementación en `AsistenteIA-slp-wt` conforme a D1–D10, con el texto de privacidad `2026-12-v2` disponible para aprobación y la medición del peor caso; commit, push y PR, sin merge ni archive; interruptores apagados y TD-104, TD-106 y R-D10 abiertas.
+- Límites repetidos: Gemini como proveedor, sin cambios en el entorno local principal y la aprobación del texto de privacidad como funcional, no como dictamen legal.
 
 | Línea | Fecha y hora (UTC) | Mensaje |
 | --- | --- | --- |
@@ -4231,7 +2107,7 @@ El mensaje de la línea 47334 se titula como complemento de la autorización de 
 
 **Herramientas:** Claude Code (modelo `claude-sonnet-5-5`, también en los subagentes, según la transcripción), OpenSpec y SpecBoot; Jira (lectura de KAN-1); Docker (base PostgreSQL con pgvector, API y worker desechables, con modelo y vectorizador simulados y datos ficticios); Playwright (Test con API simulada y MCP contra el backend desechable); GitHub CLI, CI de GitHub Actions (`backend`, `frontend`, `privileges` y CodeQL) y la revisión automática de Codex en los PR; dos subagentes de solo lectura para las revisiones adversariales. No hubo llamadas a Gemini.
 
-Los bloques de 27.1 y la tabla son el texto de los mensajes del usuario, copiado de la transcripción por un programa; solo se quitaron las etiquetas de pegado y de comando. Los resultados salen de los informes del cambio archivado y de `docs/technical-debt.md`.
+Los bloques de 27.1 (los tres prompts elegidos como representativos) y la tabla son texto de mensajes del usuario, copiado de la transcripción por un programa; solo se quitaron las etiquetas de pegado y de comando. Los resultados salen de los informes del cambio archivado y de `docs/technical-debt.md`.
 
 ### 27.1 Prompts y aprobaciones del usuario
 
@@ -4253,19 +2129,9 @@ Sí, hacé esos arreglos utilizando /opsx:update y /opsx:apply según correspond
 Actualizá mi stack local para ver el rediseño en el 5173, preservando los datos, volúmenes, credenciales y configuraciones existentes.
 ```
 
-**Prompt 4 (transcripción, línea 1999, 2026-12-16 20:22 UTC; mensaje textual):**
+**Otros pedidos y aprobaciones (resumido, no textual; los prompts elegidos conservan su número original):**
 
-```
-Verificá que la carpeta principal de AsistenteIA esté actualizada respecto de origin/main y que contenga:
-
-openspec/changes/archive/2026-12-16-ui-minimalist-redesign/
-
-Comprobá que todos los artefactos, informes, evidencias TDD, scripts y capturas before/after estén presentes tanto en local como en remoto y que no queden archivos exclusivos del worktree.
-
-Confirmá también si el worktree puede eliminarse sin pérdida de información.
-
-Solo lectura. No actualices ramas, no elimines archivos ni modifiques el entorno.
-```
+- Prompt 4: comprobación de solo lectura de que la carpeta principal estaba al día con `origin/main`, de que el cambio archivado tenía en local y en remoto todos sus artefactos, informes, evidencias, scripts y capturas, y de si el worktree podía eliminarse sin pérdida.
 
 | Línea | Fecha y hora (UTC) | Mensaje |
 | --- | --- | --- |
@@ -4317,33 +2183,9 @@ Además, ante la pregunta de si las pantallas de práctica entraban en KAN-1, el
 
 **Herramientas:** Claude Code (modelo `claude-sonnet-5-5` en las dos sesiones, según las transcripciones), OpenSpec y SpecBoot; Docker (contenedores desechables con PostgreSQL y pgvector, API real con modelo simulado y datos ficticios); Playwright; GitHub CLI y CI de GitHub Actions (`backend`, `frontend`, `privileges` y CodeQL); subagentes de solo lectura para las revisiones adversariales (uno en la implementación y tres en el cierre). La función no usa ningún modelo ni llama a Gemini.
 
-Los bloques de 28.1 son el texto de los mensajes del usuario, copiado de las transcripciones por un programa; solo se quitaron las etiquetas de pegado y los espacios al final de línea. La planificación y la implementación fueron en una sesión y el cierre en otra; las horas son UTC. Los resultados salen de los informes del cambio archivado y de `docs/technical-debt.md`.
+Los bloques de 28.1 son el texto de los tres prompts elegidos como representativos, copiado de las transcripciones por un programa; solo se quitaron las etiquetas de pegado y los espacios al final de línea. La planificación y la implementación fueron en una sesión y el cierre en otra; las horas son UTC. Los resultados salen de los informes del cambio archivado y de `docs/technical-debt.md`.
 
 ### 28.1 Prompts y aprobaciones del usuario
-
-**Prompt 1 (sesión de implementación, línea 48645, 2026-12-16 14:01 UTC; mensaje textual):**
-
-```
-Continuá con `adaptive-learning-recommendations`, utilizando el workflow oficial OpenSpec + SpecBoot, desde un nuevo worktree independiente basado en origin/main actualizado.
-
-Analizá el roadmap, las especificaciones vigentes y las capacidades existentes, especialmente student-learning-progress.
-
-El objetivo es proporcionar recomendaciones personalizadas de aprendizaje basadas en el rendimiento, progreso y dificultades del estudiante.
-
-Evaluá alternativas determinísticas, basadas en IA generativa e híbridas. Priorizá la reutilización de capacidades existentes, la explicabilidad de las recomendaciones y la simplicidad arquitectónica.
-
-Evaluá especialmente las restricciones de privacidad, R-D10 y el impacto de TD-104, TD-106 y TD-110.
-
-Respetá los estándares, skills, controles y lecciones aprendidas del proyecto, sin modificar el workflow instalado.
-
-Autorizo exclusivamente el análisis, planificación, generación y validación de los artefactos OpenSpec.
-
-No autorizo implementación, commit, push, merge, cambios de infraestructura ni modificaciones del entorno local principal.
-
-Mantené Gemini como proveedor, los interruptores apagados, los demás worktrees intactos y las deudas técnicas abiertas.
-
-Entregá el alcance funcional, propuesta técnica, alternativas evaluadas, decisiones que requieren aprobación, dependencias, riesgos y recomendación GO/NO-GO para implementar.
-```
 
 **Prompt 2 (sesión de implementación, línea 48921, 2026-12-16 14:32 UTC; mensaje textual):**
 
@@ -4361,22 +2203,6 @@ Mantené las deudas técnicas abiertas, R-D10 vigente, Gemini como proveedor de 
 No autorizo implementación, merge, archive, cambios de infraestructura ni modificaciones del entorno local principal.
 
 Entregá el resultado de las validaciones, estado del CI, hallazgos y recomendación GO/NO-GO para fusionar el PR de planificación.
-```
-
-**Prompt 3 (sesión de implementación, línea 49025, 2026-12-16 14:51 UTC; mensaje textual):**
-
-```
-Autorizo fusionar el PR #125 mediante merge commit, siguiendo el workflow oficial OpenSpec + SpecBoot.
-
-Confirmá el CI de main posterior al merge y dejá el worktree AsistenteIA-alr-wt sincronizado y preparado para la implementación.
-
-Presentame la redacción exacta propuesta de la política de privacidad 2026-12-v3 para su aprobación funcional.
-
-Mantené Gemini como proveedor de las funcionalidades existentes, los interruptores apagados y las deudas técnicas abiertas.
-
-No autorizo todavía la implementación, archive, eliminación del worktree ni actualización del entorno local principal.
-
-Entregá un informe breve con el resultado del merge, el texto de privacidad propuesto y la recomendación GO/NO-GO para implementar.
 ```
 
 **Prompt 4 (sesión de implementación, línea 49110, 2026-12-16 15:08 UTC; mensaje textual):**
@@ -4399,59 +2225,6 @@ Mantené Gemini como proveedor de las funcionalidades existentes, los interrupto
 Entregá un informe final con tareas completadas, evidencias, rendimiento, revisión adversarial, resultados del CI, riesgos residuales y recomendación GO/NO-GO para fusionar el PR.
 ```
 
-**Prompt 5 (sesión de implementación, línea 50977, 2026-12-16 17:36 UTC; mensaje textual):**
-
-```
-Autorizo fusionar el PR #126 mediante merge commit, condicionado al cumplimiento de los controles obligatorios del workflow oficial OpenSpec + SpecBoot.
-
-Acepto los riesgos residuales de TD-111 exclusivamente para el merge, no para producción.
-
-Respecto de la desviación TDD y la línea base local inválida, verificá que el workflow permita su aceptación con las evidencias existentes. No flexibilices controles obligatorios ni declares como ejecutadas verificaciones omitidas. Si existe un bloqueo normativo, informalo antes de fusionar.
-
-Confirmá el CI de main posterior al merge.
-
-Mantené Gemini como proveedor de las funcionalidades existentes, los interruptores apagados, las deudas técnicas abiertas y R-D10 vigente.
-
-No autorizo archive, eliminación del worktree, activación de funcionalidades ni actualización del entorno local principal.
-
-Entregá un informe breve con el resultado y la recomendación GO/NO-GO para el archive.
-```
-
-**Prompt 6 (sesión de cierre, línea 2716, 2026-12-16 22:32 UTC; mensaje textual):**
-
-```
-Revisá el estado de adaptive-learning-recommendations
-utilizando el workflow oficial OpenSpec + SpecBoot.
-
-Analizá las tareas pendientes, las evidencias existentes
-y las condiciones necesarias para completar su archive.
-
-Diferenciá los bloqueos de cierre de las condiciones
-pendientes de activación funcional.
-
-Entregá una recomendación GO/NO-GO y las decisiones
-que requieren mi aprobación.
-
-Solo lectura. No archives, actives funcionalidades,
-detengas contenedores ni elimines worktrees.
-```
-
-**Prompt 7 (sesión de cierre, línea 2870, 2026-12-16 22:38 UTC; mensaje textual):**
-
-```
-Aprobado. Continuá con el cierre de adaptive-learning-recommendations utilizando el workflow oficial OpenSpec + SpecBoot y las recomendaciones presentadas.
-
-Autorizo las correcciones documentales del cambio, la separación de las tareas de activación mediante /opsx:update, la verificación pendiente en un entorno desechable y la revisión independiente focalizada del arreglo del hallazgo mayor.
-
-Antes de modificar base-standards.md u openspec/config.yaml, mostrame el diff propuesto. No autorizo cambios en las reglas ni procedimientos del workflow.
-
-Completá el registro de evidencias, prompts.md, sincronización y archive conforme al workflow oficial.
-
-Autorizo commit, push y apertura del PR de cierre.
-
-No hagas merge, no actives funcionalidades, no modifiques el stack existente ni elimines contenedores o worktrees.
-```
-
 **Prompt 8 (sesión de cierre, línea 3110, 2026-12-16 22:49 UTC; mensaje textual):**
 
 ```
@@ -4472,41 +2245,15 @@ No hagas merge, archive ni activación. No modifiques el stack existente.
 Entregá los resultados, evidencias y recomendación GO/NO-GO.
 ```
 
-**Prompt 9 (sesión de cierre, línea 3667, 2026-12-16 23:51 UTC; mensaje textual):**
+**Otros pedidos y aprobaciones (resumido, no textual; los prompts elegidos conservan su número original):**
 
-```
-Aprobado. Continuá con las verificaciones pendientes de adaptive-learning-recommendations utilizando el workflow oficial OpenSpec + SpecBoot.
-
-Completá la medición de rendimiento, la verificación contra el servidor real y el cierre de la revisión adversarial, cuando existan recursos suficientes.
-
-Registrá las evidencias y la deuda técnica identificada.
-
-Autorizo commit y push al PR #130.
-
-Mantené intactos base-standards.md, openspec/config.yaml, skills, hooks, estándares y procedimientos del workflow. Si detectás alguna inconsistencia documental en ellos, informala sin modificar los archivos.
-
-No reduzcas los controles de calidad, no modifiques el stack existente ni ejecutes merge, archive o activación.
-
-Entregá los resultados y la recomendación GO/NO-GO para el cierre.
-```
-
-**Prompt 10 (sesión de cierre, línea 3884, 2026-12-17 00:48 UTC; mensaje textual):**
-
-```
-Aprobado. Completá el cierre de adaptive-learning-recommendations utilizando el workflow oficial OpenSpec + SpecBoot.
-
-Autorizo incorporar las dos lecciones en lessons-learned.md, registrar prompts.md, sincronizar las especificaciones y ejecutar /opsx:archive.
-
-Realizá commit, push y dejá el PR #130 listo para revisión.
-
-Mantené intactos base-standards.md, openspec/config.yaml, skills, hooks y demás estándares del workflow.
-
-No hagas merge, no actives funcionalidades, no modifiques el stack ni elimines worktrees.
-
-Entregá el resultado del cierre y el estado final del CI.
-```
-
-El Prompt 9 se envió dos veces con el mismo texto.
+- Prompt 1: análisis y planificación desde un worktree nuevo, comparando alternativas determinísticas, con IA generativa e híbridas, con atención a la privacidad, R-D10, TD-104, TD-106 y TD-110; sin implementar.
+- Prompt 3: merge commit del PR #125, CI de `main`, `AsistenteIA-alr-wt` sincronizado y la redacción de la política `2026-12-v3` presentada para aprobación, sin implementar todavía.
+- Prompt 5: merge commit del PR #126 condicionado a los controles obligatorios; riesgos de TD-111 aceptados solo para el merge, no para producción; la desviación de TDD y la línea base local inválida, solo aceptables si el workflow lo permitía.
+- Prompts 6 y 7: revisión de solo lectura del cierre, separando bloqueos de cierre y condiciones de activación; después, correcciones documentales, tareas de activación separadas con `/opsx:update`, verificación en entorno desechable, revisión focalizada del arreglo, registro de evidencias y de `prompts.md`, sincronización, archive y PR de cierre, mostrando antes el diff de `base-standards.md` o `openspec/config.yaml` y sin cambiar reglas del workflow; sin merge ni activación, ni tocar el stack, contenedores o worktrees.
+- Prompt 9 (enviado dos veces con el mismo texto): medición de rendimiento, verificación contra servidor real, cierre de la revisión adversarial y commit y push al PR #130, informando las inconsistencias en estándares sin modificarlos.
+- Prompt 10: incorporar las dos lecciones, registrar `prompts.md`, sincronizar, `/opsx:archive` y dejar el PR #130 listo para revisión, sin merge ni activación.
+- Límites repetidos: Gemini como proveedor de las funciones existentes, interruptores apagados, deudas técnicas y R-D10 abiertas, demás worktrees intactos y sin actualizar el entorno local principal.
 
 **Decisiones del usuario (resumidas, no textuales):** decisiones D1 a D10 con las opciones recomendadas (reglas fijas en el servidor, sin IA generativa ni persistencia nueva, quinto interruptor); redacción de la política `2026-12-v3`; riesgos de TD-111 aceptados solo para el merge, no para producción; en el cierre, contar solo las respuestas a preguntas publicadas (opción A), dejar la activación fuera del cambio y no modificar `base-standards.md` ni `openspec/config.yaml`.
 
