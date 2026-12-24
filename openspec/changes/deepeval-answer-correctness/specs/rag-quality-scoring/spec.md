@@ -49,6 +49,10 @@ remove the score.
 - **WHEN** the classification fails, is cut by the cap or returns a type outside the list
 - **THEN** the case keeps its score and reads `not_classified` with the reason
 
+#### Scenario: Resumed run with an unusable earlier result
+- **WHEN** a resumed run carries an unusable correctness result of an earlier run
+- **THEN** its plan counts no classification request for that case
+
 ### Requirement: The correctness trial decides the adoption
 The trial SHALL score every case twice and each control once. The controls SHALL be at least four contradictions, four
 unsupported additions and four omissions of answered cases, approved by the owner before the run. It SHALL pass only

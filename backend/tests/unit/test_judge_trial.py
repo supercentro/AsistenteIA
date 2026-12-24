@@ -175,6 +175,14 @@ class Scattered(Judge):
         return 2.0 if self.label == "pass-2" and case.case_id in IDS[12:30:6] else value
 
 
+def test_a_resume_plans_no_classification_for_an_unusable_earlier_result() -> None:
+    done = {(label, IDS[0], "correctness") for label in ("pass-1", "pass-2", "control")}
+    scores: dict[tuple[str, str, str], float | None] = dict.fromkeys(done)
+    assert planned_requests(thirty_two(), PLAN, done=done, scores=scores) == 144 - 6
+    low = dict.fromkeys(done, 0.0)  # scored, not yet classified: the classification stays planned
+    assert planned_requests(thirty_two(), PLAN, done=done, scores=low) == 144 - 3
+
+
 def test_stability_with_too_few_pairs_is_not_measured() -> None:
     result = run(Scattered())
     assert result["gates"]["E4"]["passed"] is False

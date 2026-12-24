@@ -38,9 +38,12 @@ def _requests(
 ) -> int:
     if case.reference is None:
         return 0
-    earlier = scores.get((label, case.case_id, METRIC))
+    key = (label, case.case_id, METRIC)
+    earlier = scores.get(key)
+    unusable = key in done and earlier is None  # carried forward, never classified
     correct = earlier is not None and earlier >= ERROR_BELOW
-    wanted = [METRIC] if correct or is_abstention(case.answer) else [METRIC, ERROR_METRIC]
+    skipped = unusable or correct or is_abstention(case.answer)
+    wanted = [METRIC] if skipped else [METRIC, ERROR_METRIC]
     return sum((label, case.case_id, metric) not in done for metric in wanted)
 
 

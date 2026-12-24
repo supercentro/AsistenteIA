@@ -44,6 +44,8 @@ For every group with code: write the tests first and record the failing run in `
 - [x] 6.3 With the owner's authorisation and cap, run the trial once; keep report, trace and ledger in `reports/`
 - [x] 6.4 Write the decision report: gates, disagreements with labels, contrast with RAGAS per case, consumption, limits, recommendation; separate retrieval errors, abstentions and generation errors; export the results file
 
+- [x] 6.5 Review comment on PR #162: a resume plans no classification for an unusable earlier result; test first (failed with 141 planned requests instead of 138), then the fix
+
 ## 7. Review and Update Existing Unit Tests (MANDATORY)
 
 - [x] 7.1 Review the existing `test_judge_*` and `test_evaluation_*` tests against the refactor; no assertion weakened
