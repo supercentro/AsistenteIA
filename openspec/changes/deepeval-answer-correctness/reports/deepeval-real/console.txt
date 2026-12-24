@@ -1,0 +1,33 @@
+Warning: DeepEval is configured for read only environment. Test runs will not be
+written to disk.
+at most 144 judge requests, retries apart (cap 200)
+{
+  "E4": {
+    "passed": true,
+    "scored_in_both": 32
+  },
+  "E5": {
+    "passed": true,
+    "mean_absolute_difference": 0.0
+  },
+  "E6": {
+    "passed": true,
+    "control_drop": {
+      "ans-ia07": 1.0,
+      "ans-bd03": 1.0,
+      "ans-hi06": 0.5,
+      "ans-bd02": 1.0,
+      "ans-ia08": 0.6,
+      "ans-ia09": 0.5,
+      "ans-hi02": 0.5,
+      "ans-bd07": 0.4,
+      "ans-bd06": 0.5,
+      "ans-hi03": 0.5,
+      "ans-hi09": 0.2,
+      "follow-05": 0.4
+    }
+  }
+}
+requests: 91
+report: /out/run-20261224T014705Z-trial/2026-12-24-rag-quality-trial-deepeval.json
+provider problem: ReadTimeout

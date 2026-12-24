@@ -3,7 +3,7 @@
 import math
 from collections.abc import Mapping
 from dataclasses import dataclass, field, replace
-from typing import Any, Protocol
+from typing import Any, Protocol, cast
 
 from tests.evaluation.judge.answers import (
     is_abstention,
@@ -22,9 +22,13 @@ SCORING_SETTINGS = {
     "abstentions": "apart",
     "citation_markers": "removed for relevancy and coverage",
 }
+ERROR_TYPES = ("contradiction", "unsupported_addition", "omission")
+ERROR_METRIC = "error_types"  # the trace entry of a classification, never a score
 # (run label, case id, metric) of an outcome the run being resumed already got: a score, or None
 # for an unusable result. Both are final; anything else is asked again.
 Earlier = Mapping[tuple[str, str, str], float | None]
+# (run label, case id) of a classification already asked: an empty list was unusable.
+EarlierTypes = Mapping[tuple[str, str], list[str]]
 UNUSABLE_EARLIER = "unusable result in an earlier run"
 COVERAGE_NOTE = (
     "reference_coverage is reference answer coverage (Cobertura de la respuesta de referencia): "
@@ -34,6 +38,24 @@ COVERAGE_NOTE = (
 INDICATIVE = (
     "Judged figures are indicative: a model judges, with known limits (self-preference when the "
     "judge is the generator model, few cases, one author of cases and references)."
+)
+
+
+@dataclass(frozen=True)
+class Profile:
+    """What an engine measures and how the harness treats the answer for it."""
+
+    metrics: tuple[str, ...]
+    needs_reference: frozenset[str]
+    without_markers: frozenset[str]
+    settings: Mapping[str, Any]
+    note: str
+    typed: str | None = None  # the metric whose low scores are given error types
+    error_below: float = 0.0
+
+
+RAGAS = Profile(
+    METRICS, frozenset(NEEDS_REFERENCE), frozenset(WITHOUT_MARKERS), SCORING_SETTINGS, COVERAGE_NOTE
 )
 
 
@@ -51,6 +73,12 @@ class Judge(Protocol):
 
     def settled(self, outcome: str) -> None:
         """What the last metric asked ended as: scored, unusable, lost or not_sent."""
+
+
+class Classifier(Judge, Protocol):
+    """A judge that also types the errors of a low answer, in one request."""
+
+    async def classify(self, case: ScoringCase) -> list[str]: ...
 
 
 class FakeJudge:
@@ -109,6 +137,8 @@ class ScoringReport:
     requests: int
     judge_tokens: dict[str, int]
     abstentions: dict[str, dict[str, Any]] = field(default_factory=dict)
+    errors: dict[str, dict[str, Any]] = field(default_factory=dict)  # by case id
+    note: str = COVERAGE_NOTE
 
 
 def _average(cases: list[CaseScores], metric: str) -> dict[str, Any]:
@@ -121,15 +151,15 @@ def _average(cases: list[CaseScores], metric: str) -> dict[str, Any]:
 
 
 async def _one(
-    judge: Judge, gate: RequestGate, metric: str, case: ScoringCase
+    judge: Judge, gate: RequestGate, metric: str, case: ScoringCase, profile: Profile
 ) -> tuple[float | None, str]:
-    if metric in NEEDS_REFERENCE and case.reference is None:
+    if metric in profile.needs_reference and case.reference is None:
         return None, "no approved reference"
     if metric == "answer_relevancy" and case.history and case.standalone is None:
         return None, "no approved standalone question"
     if gate.closed is not None:
         return None, gate.closed
-    failed, refused = gate.failed_calls, gate.refused
+    failed, refused = gate.provider_failures, gate.refused
     error_kind = ""
     value = math.nan
     try:
@@ -143,7 +173,7 @@ async def _one(
         gate.judged(ok=True)
         return float(value), ""
     # Whose fault it was decides whether a resumed run may ask again (design D7).
-    if gate.failed_calls > failed:
+    if gate.provider_failures > failed:
         judge.settled("lost")
     elif gate.refused > refused:
         judge.settled("not_sent")
@@ -153,6 +183,28 @@ async def _one(
     return None, gate.closed or error_kind
 
 
+async def _types(judge: Classifier, gate: RequestGate, case: ScoringCase) -> tuple[list[str], str]:
+    """The error types of one answer, or the reason why there are none. The score is not touched."""
+    if gate.closed is not None:
+        return [], gate.closed
+    failed, refused = gate.provider_failures, gate.refused
+    try:
+        types = await judge.classify(case)
+        reason = "" if types and set(types) <= set(ERROR_TYPES) else "unusable result"
+    except Exception as error:  # noqa: BLE001 - only the type is kept: text can echo input
+        types, reason = [], type(error).__name__
+    if not reason:
+        judge.settled("scored")
+        return list(types), ""
+    if gate.provider_failures > failed:
+        judge.settled("lost")
+    elif gate.refused > refused:
+        judge.settled("not_sent")
+    else:
+        judge.settled("unusable")
+    return [], gate.closed or reason
+
+
 async def run_scoring(
     data: ScoringInput,
     judge: Judge,
@@ -160,9 +212,13 @@ async def run_scoring(
     *,
     date: str,
     revision: str,
-    metrics: tuple[str, ...] = METRICS,
+    profile: Profile = RAGAS,
+    metrics: tuple[str, ...] | None = None,
     earlier: Earlier | None = None,
+    earlier_types: EarlierTypes | None = None,
 ) -> ScoringReport:
+    metrics = metrics or profile.metrics
+    errors: dict[str, dict[str, Any]] = {}
     cases: list[CaseScores] = []
     reused = carried = 0
     for case in data.cases:
@@ -182,16 +238,31 @@ async def run_scoring(
                 else:
                     reused += 1
                 continue
-            failed = gate.failed_calls
-            sent = unmarked if metric in WITHOUT_MARKERS else judged
-            value, reason = await _one(judge, gate, metric, sent)
+            failed = gate.provider_failures
+            sent = unmarked if metric in profile.without_markers else judged
+            value, reason = await _one(judge, gate, metric, sent, profile)
             scores[metric] = value
             if value is None:
                 missing[metric] = reason
-                if gate.failed_calls > failed:
+                if gate.provider_failures > failed:
                     lost.append(metric)
-        spent = gate.requests - before
         abstention = is_abstention(judged.answer)
+        if profile.typed in scores and case.reference is not None:
+            score = scores[profile.typed]
+            types, reason = [], ""
+            if abstention:
+                types = ["wrong_abstention"]
+            elif score is not None and score < profile.error_below:
+                asked = (judge.label, case.case_id)
+                if earlier_types is not None and asked in earlier_types:
+                    types = earlier_types[asked]
+                    reason = "" if types else UNUSABLE_EARLIER
+                else:
+                    sent = unmarked if profile.typed in profile.without_markers else judged
+                    types, reason = await _types(cast(Classifier, judge), gate, sent)
+            if types or reason:
+                errors[case.case_id] = {"types": types, "not_classified": reason}
+        spent = gate.requests - before
         cases.append(CaseScores(case.case_id, case.kind, scores, missing, spent, abstention, lost))
     answered = [c for c in cases if not c.abstention]
     abstained = [c for c in cases if c.abstention]
@@ -209,7 +280,7 @@ async def run_scoring(
         "judge_model": judge.model,
         "tool": judge.tool,
         "tool_version": judge.tool_version,
-        "metric_settings": {**judge.metric_settings, **SCORING_SETTINGS},
+        "metric_settings": {**judge.metric_settings, **profile.settings},
         "reused_scores": reused,
         "reused_unusable": carried,
         "date": date,
@@ -232,4 +303,6 @@ async def run_scoring(
         requests=gate.requests,
         judge_tokens=dict(judge.tokens),
         abstentions={metric: _average(abstained, metric) for metric in metrics},
+        errors=errors,
+        note=profile.note,
     )

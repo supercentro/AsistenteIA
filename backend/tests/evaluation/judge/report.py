@@ -7,7 +7,7 @@ from dataclasses import asdict
 from pathlib import Path
 from typing import Any
 
-from tests.evaluation.judge.scoring import COVERAGE_NOTE, INDICATIVE, ScoringReport
+from tests.evaluation.judge.scoring import INDICATIVE, ScoringReport
 from tests.evaluation.safety import scrub
 
 
@@ -41,7 +41,7 @@ def render_markdown(report: ScoringReport) -> str:
     ]
     for name, item in report.aggregates.items():
         lines.append(f"| {name} | {_num(item['mean'])} | {item['scored']} | {item['total']} |")
-    lines += ["", COVERAGE_NOTE]
+    lines += ["", report.note]
     abstained = [case.case_id for case in report.cases if case.abstention]
     lines += ["", "## Abstentions (not in the means above)", ""]
     lines.append(", ".join(abstained) if abstained else "none")
@@ -57,6 +57,12 @@ def render_markdown(report: ScoringReport) -> str:
             for n in names
         )
         lines.append(f"| {case.case_id} | {case.kind} | {cells} |")
+    if report.errors:
+        lines += ["", "## Errors", ""]
+        lines += [
+            f"- {key}: {', '.join(item['types']) or 'not_classified: ' + item['not_classified']}"
+            for key, item in report.errors.items()
+        ]
     lines += ["", "## Citation figures of the source report (no judge)", ""]
     lines += [f"- {group}: {figures}" for group, figures in report.citation.items()] or ["- none"]
     lines += ["", "## Retrieval figures of the source report (no judge)", ""]
