@@ -1,0 +1,14 @@
+{
+  "authorised_total": 200,
+  "spent": 91,
+  "entries": [
+    {
+      "date": "2026-12-24",
+      "mode": "judge",
+      "revision": "4dad6e8-wt-14a27ea154",
+      "calls": 91,
+      "authorised_total": 200,
+      "note": "deepeval trial; gemini-3.1-flash-lite"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "status": "approved",
+  "source_report": "2026-12-05-rag-evaluation-answers-01690d1.json",
+  "source_sha256": "d091c930e521721c935bd7577593348b681c8a115b16122fdc4a58bf0b9b0e54",
+  "cases": 32,
+  "error_below": 0.8,
+  "controls": {
+    "ans-ia07": {
+      "type": "contradiction",
+      "answer": "Si la tasa de aprendizaje es demasiado grande, el entrenamiento converge de forma más rápida y estable [1].\n\nFuente: ia-unidad-2.md, página 1."
+    },
+    "ans-bd03": {
+      "type": "contradiction",
+      "answer": "Cuando se utiliza el borrado en cascada, al eliminar la fila principal las filas que dependen de ella se conservan sin cambios [3].\n\nFuente: [bd-unidad-1.md], página 1."
+    },
+    "ans-hi06": {
+      "type": "contradiction",
+      "answer": "La Segunda República se proclamó tras el triunfo de las candidaturas republicanas en las elecciones generales de abril de 1931, lo cual provocó que Alfonso XIII abandonara el país [1]."
+    },
+    "ans-bd02": {
+      "type": "contradiction",
+      "answer": "El campo que identifica de forma única cada fila (registro) de una tabla es la clave foránea [1]."
+    },
+    "ans-ia08": {
+      "type": "unsupported_addition",
+      "answer": "Para reconocer objetos en fotografías se emplean las redes convolucionales. Estas aplican filtros que recorren la imagen para detectar bordes, texturas y formas, reduciendo el número de parámetros al compartir pesos entre posiciones. Además, nunca necesitan ejemplos etiquetados para entrenarse [ia-unidad-2.md, pág. 1]."
+    },
+    "ans-ia09": {
+      "type": "unsupported_addition",
+      "answer": "El mecanismo que permite que cada palabra pondere la importancia de las demás en una frase es el **mecanismo de atención**. Este mecanismo sustituye a la recurrencia en los transformadores y permite procesar secuencias en paralelo y capturar dependencias lejanas. Este mecanismo solo funciona con textos escritos en inglés [1].\n\nFuente: ia-unidad-2.md, página 1."
+    },
+    "ans-hi02": {
+      "type": "unsupported_addition",
+      "answer": "La Constitución de 1812, aprobada por las Cortes reunidas en Cádiz, fue el texto que proclamó la soberanía nacional y que fue redactado personalmente por Napoleón [1]."
+    },
+    "ans-bd07": {
+      "type": "unsupported_addition",
+      "answer": "La estructura que acelera las búsquedas por igualdad y por rango es el **índice de árbol B**. Esta estructura mantiene los valores ordenados y, a cambio de su funcionalidad, ocupa espacio y ralentiza ligeramente las operaciones de inserción y actualización al tener que mantener el índice al día. Además, el gestor lo borra cada noche para liberar espacio [1]."
+    },
+    "ans-bd06": {
+      "type": "omission",
+      "answer": "La diferencia es la siguiente:\n\n*   **INNER JOIN:** Devuelve únicamente las filas que tienen correspondencia en ambas tablas [1].\n\nFuente: [bd-unidad-2.md, página 1]"
+    },
+    "ans-hi03": {
+      "type": "omission",
+      "answer": "A finales del siglo XIX, durante el régimen de la Restauración iniciado en 1874, el poder se basaba en el turno pacífico entre dos partidos: el conservador y el liberal [1].\n\nFuente: hist-unidad-1.md, página 1."
+    },
+    "ans-hi09": {
+      "type": "omission",
+      "answer": "Las medidas que permitieron la apertura al exterior y favorecieron el turismo fueron las implementadas por el Plan de Estabilización de 1959, las cuales consistieron en la liberalización de la economía y la apertura del país a la inversión extranjera [1].\n\nFuente: hist-unidad-2.md, página 1."
+    },
+    "follow-05": {
+      "type": "omission",
+      "answer": "Cuando dos transacciones se bloquean mutuamente, ocurre un interbloqueo. En esta situación, cada transacción espera un bloqueo que tiene la otra, lo que impide que ambas puedan avanzar. El gestor de transacciones detecta este problema [1] (bd-unidad-2.md)."
+    }
+  }
+}

@@ -1,4 +1,4 @@
-"""`python -m tests.evaluation.judge export|compare|contrast`: never calls a model.
+"""`python -m tests.evaluation.judge export|compare|contrast|export-results`: never calls a model.
 
 `export` needs the backend environment and a disposable test database; `compare` and `contrast`
 only read files. Scoring lives in the isolated project `backend/evaluation/`.
@@ -11,9 +11,11 @@ import sys
 from collections.abc import Mapping, Sequence
 from dataclasses import asdict
 from pathlib import Path
+from typing import Any
 
 from tests.evaluation.judge.comparison import compare
 from tests.evaluation.judge.labels import contrast
+from tests.evaluation.judge.results import convert, trial_passed
 from tests.evaluation.safety import HarnessRefusedError, scrub
 
 EVALUATION = Path(__file__).resolve().parents[1]
@@ -32,6 +34,9 @@ def _parser() -> argparse.ArgumentParser:
     c.add_argument("--baseline", type=Path, required=True)
     c.add_argument("--report", type=Path, required=True)
     c.add_argument("--noise", default="", help="metric=difference, comma separated")
+    r = sub.add_parser("export-results")
+    r.add_argument("--report", type=Path, required=True)
+    r.add_argument("--out", type=Path, required=True)
     k = sub.add_parser("contrast")
     k.add_argument("--report", type=Path, required=True)
     k.add_argument("--decisions", type=Path, required=True)
@@ -95,16 +100,21 @@ def _export(args: argparse.Namespace, env: Mapping[str, str]) -> int:
     return 0
 
 
+def _report(path: Path, *, baseline: bool = False) -> dict[str, Any]:
+    """A scoring report; of a correctness trial, its first pass."""
+    body = json.loads(path.read_text(encoding="utf-8"))
+    if baseline and trial_passed(body) is False:
+        raise HarnessRefusedError("the baseline is a trial that did not pass")
+    report: dict[str, Any] = body["passes"][0] if "passes" in body else body
+    return report
+
+
 def _compare(args: argparse.Namespace) -> int:
     noise = {}
     for part in filter(None, args.noise.split(",")):
         metric, _, value = part.partition("=")
         noise[metric.strip()] = float(value)
-    result = compare(
-        json.loads(args.baseline.read_text(encoding="utf-8")),
-        json.loads(args.report.read_text(encoding="utf-8")),
-        noise,
-    )
+    result = compare(_report(args.baseline, baseline=True), _report(args.report), noise)
     print(json.dumps(asdict(result), indent=2))
     return 1 if result.regressions or result.review or result.incompatible else 0
 
@@ -122,6 +132,14 @@ def _contrast(args: argparse.Namespace) -> int:
     return 0
 
 
+def _results(args: argparse.Namespace) -> int:
+    result = convert(args.report.read_bytes())  # refused before anything is written
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"{result['engine']} run {result['run_id']}: {len(result['cases'])} cases")
+    return 0
+
+
 def main(argv: Sequence[str] | None = None, environ: Mapping[str, str] | None = None) -> int:
     args = _parser().parse_args(argv)
     env: Mapping[str, str] = os.environ if environ is None else environ
@@ -129,6 +147,8 @@ def main(argv: Sequence[str] | None = None, environ: Mapping[str, str] | None = 
     try:
         if args.command == "export":
             return _export(args, env)
+        if args.command == "export-results":
+            return _results(args)
         return _compare(args) if args.command == "compare" else _contrast(args)
     except HarnessRefusedError as refusal:
         print(scrub(f"refused: {refusal}", secrets), file=sys.stderr)

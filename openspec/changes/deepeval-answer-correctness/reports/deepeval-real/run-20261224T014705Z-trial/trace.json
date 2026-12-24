@@ -1,0 +1,1812 @@
+[
+ {
+  "run": "pass-1",
+  "case_id": "ans-ia01",
+  "metric": "correctness",
+  "score": 1.0,
+  "reason": "The actual output accurately describes supervised learning, correctly identifying that it uses labeled examples to adjust parameters for predicting new data. It includes all key information from the expected output and adds relevant context supported by the retrieval documents, such as the spam classification example.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output accurately describes supervised learning, correctly identifying that it uses labeled examples to adjust parameters for predicting new data. It includes all key information from the expected output and adds relevant context supported by the retrieval documents, such as the spam classification example.",
+    "score": 10.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-1",
+  "case_id": "ans-ia02",
+  "metric": "correctness",
+  "score": 1.0,
+  "reason": "The actual output correctly identifies the clustering technique as requested. While it includes additional context about unsupervised learning, this information is supported by the retrieval context and does not contradict the expected output.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output correctly identifies the clustering technique as requested. While it includes additional context about unsupervised learning, this information is supported by the retrieval context and does not contradict the expected output.",
+    "score": 10.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-1",
+  "case_id": "ans-ia03",
+  "metric": "correctness",
+  "score": 1.0,
+  "reason": "The actual output correctly identifies overfitting as the cause, explains the memorization of noise, and includes additional relevant information supported by the retrieval context, such as detection methods and mitigation strategies.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output correctly identifies overfitting as the cause, explains the memorization of noise, and includes additional relevant information supported by the retrieval context, such as detection methods and mitigation strategies.",
+    "score": 10.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-1",
+  "case_id": "ans-ia04",
+  "metric": "correctness",
+  "score": 1.0,
+  "reason": "The actual output accurately describes the cross-validation process, covering all steps mentioned in the expected output and supported by the retrieval context. It provides a complete and correct explanation without introducing contradictions or unsupported information.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output accurately describes the cross-validation process, covering all steps mentioned in the expected output and supported by the retrieval context. It provides a complete and correct explanation without introducing contradictions or unsupported information.",
+    "score": 10.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-1",
+  "case_id": "ans-ia06",
+  "metric": "correctness",
+  "score": 1.0,
+  "reason": "The actual output correctly identifies that the provided retrieval context does not contain information regarding the calculation of corrections in neural networks, which is accurate as the context focuses on other AI topics.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output correctly identifies that the provided retrieval context does not contain information regarding the calculation of corrections in neural networks, which is accurate as the context focuses on other AI topics.",
+    "score": 10.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-1",
+  "case_id": "ans-ia07",
+  "metric": "correctness",
+  "score": 1.0,
+  "reason": "The actual output perfectly matches the expected output and is fully supported by the provided retrieval context.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output perfectly matches the expected output and is fully supported by the provided retrieval context.",
+    "score": 10.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-1",
+  "case_id": "ans-ia08",
+  "metric": "correctness",
+  "score": 1.0,
+  "reason": "The actual output correctly identifies convolutional networks as the answer and includes additional relevant details supported by the retrieval context, without contradicting the expected output.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output correctly identifies convolutional networks as the answer and includes additional relevant details supported by the retrieval context, without contradicting the expected output.",
+    "score": 10.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-1",
+  "case_id": "ans-ia09",
+  "metric": "correctness",
+  "score": 1.0,
+  "reason": "The actual output correctly identifies the attention mechanism as the answer, aligning with the expected output. It also includes additional relevant information supported by the retrieval context regarding parallel processing and dependency capture, which does not negatively impact the score.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output correctly identifies the attention mechanism as the answer, aligning with the expected output. It also includes additional relevant information supported by the retrieval context regarding parallel processing and dependency capture, which does not negatively impact the score.",
+    "score": 10.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-1",
+  "case_id": "ans-bd02",
+  "metric": "correctness",
+  "score": 1.0,
+  "reason": "The actual output correctly identifies the primary key as the field that distinguishes records without ambiguity, which aligns with the expected output. It also includes additional accurate information supported by the retrieval context, which is permitted.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output correctly identifies the primary key as the field that distinguishes records without ambiguity, which aligns with the expected output. It also includes additional accurate information supported by the retrieval context, which is permitted.",
+    "score": 10.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-1",
+  "case_id": "ans-bd03",
+  "metric": "correctness",
+  "score": 1.0,
+  "reason": "The actual output accurately reflects the expected output and is supported by the retrieval context. It correctly explains the behavior of cascading deletes without adding any contradictory or unsupported information.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output accurately reflects the expected output and is supported by the retrieval context. It correctly explains the behavior of cascading deletes without adding any contradictory or unsupported information.",
+    "score": 10.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-1",
+  "case_id": "ans-bd04",
+  "metric": "correctness",
+  "score": 1.0,
+  "reason": "The actual output correctly identifies normalization as the method to avoid redundancy and provides accurate definitions for the first, second, and third normal forms, all of which are supported by the retrieval context. While it provides more detail than the expected output, this information is accurate and supported by the provided context.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output correctly identifies normalization as the method to avoid redundancy and provides accurate definitions for the first, second, and third normal forms, all of which are supported by the retrieval context. While it provides more detail than the expected output, this information is accurate and supported by the provided context.",
+    "score": 10.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-1",
+  "case_id": "ans-bd06",
+  "metric": "correctness",
+  "score": 1.0,
+  "reason": "The actual output accurately explains both INNER JOIN and LEFT JOIN as requested, covering all points in the expected output and supported by the retrieval context.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output accurately explains both INNER JOIN and LEFT JOIN as requested, covering all points in the expected output and supported by the retrieval context.",
+    "score": 10.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-1",
+  "case_id": "ans-bd07",
+  "metric": "correctness",
+  "score": 1.0,
+  "reason": "The actual output correctly identifies the B-tree index as the structure that accelerates range searches while slowing down writes, which is fully supported by the retrieval context and aligns with the expected output.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output correctly identifies the B-tree index as the structure that accelerates range searches while slowing down writes, which is fully supported by the retrieval context and aligns with the expected output.",
+    "score": 10.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-1",
+  "case_id": "ans-bd08",
+  "metric": "correctness",
+  "score": 1.0,
+  "reason": "The actual output correctly identifies atomicidad as the property that ensures all operations are applied or none, which aligns perfectly with the expected output and the provided retrieval context.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output correctly identifies atomicidad as the property that ensures all operations are applied or none, which aligns perfectly with the expected output and the provided retrieval context.",
+    "score": 10.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-1",
+  "case_id": "ans-bd10",
+  "metric": "correctness",
+  "score": 1.0,
+  "reason": "The actual output accurately identifies the situation as an interbloqueo and correctly describes the resolution process (aborting one transaction to allow the other to continue), which aligns perfectly with both the expected output and the provided retrieval context.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output accurately identifies the situation as an interbloqueo and correctly describes the resolution process (aborting one transaction to allow the other to continue), which aligns perfectly with both the expected output and the provided retrieval context.",
+    "score": 10.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-1",
+  "case_id": "ans-bd12",
+  "metric": "correctness",
+  "score": 1.0,
+  "reason": "The actual output accurately explains the CAP theorem and the trade-off between consistency and availability during a network partition, aligning perfectly with the expected output and the provided retrieval context.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output accurately explains the CAP theorem and the trade-off between consistency and availability during a network partition, aligning perfectly with the expected output and the provided retrieval context.",
+    "score": 10.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-1",
+  "case_id": "ans-hi01",
+  "metric": "correctness",
+  "score": 1.0,
+  "reason": "The actual output accurately captures the core information requested and aligns with the expected output and retrieval context. It includes the necessary details regarding the uprising in Madrid against French troops in May 1808 without introducing any contradictions or unsupported claims.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output accurately captures the core information requested and aligns with the expected output and retrieval context. It includes the necessary details regarding the uprising in Madrid against French troops in May 1808 without introducing any contradictions or unsupported claims.",
+    "score": 10.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-1",
+  "case_id": "ans-hi02",
+  "metric": "correctness",
+  "score": 1.0,
+  "reason": "The actual output correctly identifies the Constitution of 1812 as the text that established national sovereignty, which aligns with the expected output and is supported by the retrieval context. The inclusion of additional context regarding the Cortes does not detract from the accuracy of the answer.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output correctly identifies the Constitution of 1812 as the text that established national sovereignty, which aligns with the expected output and is supported by the retrieval context. The inclusion of additional context regarding the Cortes does not detract from the accuracy of the answer.",
+    "score": 10.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-1",
+  "case_id": "ans-hi03",
+  "metric": "correctness",
+  "score": 1.0,
+  "reason": "The actual output accurately covers all points from the expected output, including the peaceful rotation of the conservative and liberal parties and the manipulation of elections through caciquismo and pre-arranged results. It also incorporates relevant historical context supported by the provided retrieval data.",
+  "requests": [
+   {
+    "error": "ReadTimeout"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output accurately covers all points from the expected output, including the peaceful rotation of the conservative and liberal parties and the manipulation of elections through caciquismo and pre-arranged results. It also incorporates relevant historical context supported by the provided retrieval data.",
+    "score": 10.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-1",
+  "case_id": "ans-hi04",
+  "metric": "correctness",
+  "score": 1.0,
+  "reason": "The actual output correctly identifies the lost territories and the resulting intellectual crisis as requested. It also includes relevant additional information supported by the retrieval context regarding the regeneracionismo movement, which does not contradict the expected output.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output correctly identifies the lost territories and the resulting intellectual crisis as requested. It also includes relevant additional information supported by the retrieval context regarding the regeneracionismo movement, which does not contradict the expected output.",
+    "score": 10.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-1",
+  "case_id": "ans-hi05",
+  "metric": "correctness",
+  "score": 1.0,
+  "reason": "The actual output correctly identifies that the provided retrieval context does not contain the information necessary to answer the question, as the context focuses on different historical periods and events.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output correctly identifies that the provided retrieval context does not contain the information necessary to answer the question, as the context focuses on different historical periods and events.",
+    "score": 10.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-1",
+  "case_id": "ans-hi06",
+  "metric": "correctness",
+  "score": 1.0,
+  "reason": "The actual output correctly identifies the municipal elections as the cause for the regime change and the king's departure, aligning perfectly with the expected output and the provided retrieval context.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output correctly identifies the municipal elections as the cause for the regime change and the king's departure, aligning perfectly with the expected output and the provided retrieval context.",
+    "score": 10.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-1",
+  "case_id": "ans-hi08",
+  "metric": "correctness",
+  "score": 1.0,
+  "reason": "The actual output accurately captures all key elements of the expected output, including autarky, state control, rationing, scarcity, hunger, and the black market (estraperlo), while remaining fully supported by the provided retrieval context.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output accurately captures all key elements of the expected output, including autarky, state control, rationing, scarcity, hunger, and the black market (estraperlo), while remaining fully supported by the provided retrieval context.",
+    "score": 10.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-1",
+  "case_id": "ans-hi09",
+  "metric": "correctness",
+  "score": 1.0,
+  "reason": "The actual output accurately identifies the Plan de Estabilización of 1959 and correctly lists the key measures mentioned in both the expected output and the retrieval context, including the liberalization of the economy, the devaluation of the peseta, and the opening to foreign investment.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output accurately identifies the Plan de Estabilización of 1959 and correctly lists the key measures mentioned in both the expected output and the retrieval context, including the liberalization of the economy, the devaluation of the peseta, and the opening to foreign investment.",
+    "score": 10.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-1",
+  "case_id": "follow-01",
+  "metric": "correctness",
+  "score": 0.0,
+  "reason": "The actual output incorrectly states that the provided material does not contain information about unsupervised learning, failing to answer the user's question despite the expected output providing a clear definition. The model failed to synthesize the concept of unsupervised learning as requested.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output incorrectly states that the provided material does not contain information about unsupervised learning, failing to answer the user's question despite the expected output providing a clear definition. The model failed to synthesize the concept of unsupervised learning as requested.",
+    "score": 0.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-1",
+  "case_id": "follow-02",
+  "metric": "correctness",
+  "score": 0.2,
+  "reason": "The actual output fails to answer the question using the provided context, which mentions the gradient descent process. While the actual output claims the context lacks information, the context explicitly mentions the learning rate's role in gradient descent, and the expected output correctly identifies the mechanism of weight adjustment via gradient descent.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output fails to answer the question using the provided context, which mentions the gradient descent process. While the actual output claims the context lacks information, the context explicitly mentions the learning rate's role in gradient descent, and the expected output correctly identifies the mechanism of weight adjustment via gradient descent.",
+    "score": 2.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-1",
+  "case_id": "follow-03",
+  "metric": "correctness",
+  "score": 1.0,
+  "reason": "The actual output correctly identifies RAG as the method for using custom documents and includes the specific steps mentioned in the expected output. It also incorporates additional relevant information supported by the retrieval context regarding hallucination reduction and comparisons with fine-tuning, which is permitted.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output correctly identifies RAG as the method for using custom documents and includes the specific steps mentioned in the expected output. It also incorporates additional relevant information supported by the retrieval context regarding hallucination reduction and comparisons with fine-tuning, which is permitted.",
+    "score": 10.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-1",
+  "case_id": "follow-04",
+  "metric": "correctness",
+  "score": 1.0,
+  "reason": "The actual output correctly identifies the foreign key as the mechanism for relating tables and includes the definition provided in the expected output. It also includes additional accurate information supported by the retrieval context regarding how tables relate via common values, which does not detract from the score.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output correctly identifies the foreign key as the mechanism for relating tables and includes the definition provided in the expected output. It also includes additional accurate information supported by the retrieval context regarding how tables relate via common values, which does not detract from the score.",
+    "score": 10.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-1",
+  "case_id": "follow-05",
+  "metric": "correctness",
+  "score": 1.0,
+  "reason": "The actual output accurately describes the concept of a deadlock and the resolution process as defined in the retrieval context and expected output. It includes all necessary information without contradictions or unsupported claims.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output accurately describes the concept of a deadlock and the resolution process as defined in the retrieval context and expected output. It includes all necessary information without contradictions or unsupported claims.",
+    "score": 10.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-1",
+  "case_id": "follow-06",
+  "metric": "correctness",
+  "score": 1.0,
+  "reason": "The actual output correctly identifies partitioning as the method for dividing large tables and includes the example of using dates, which aligns with the expected output and is supported by the retrieval context. It also provides additional relevant details about performance and maintenance that are supported by the context.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output correctly identifies partitioning as the method for dividing large tables and includes the example of using dates, which aligns with the expected output and is supported by the retrieval context. It also provides additional relevant details about performance and maintenance that are supported by the context.",
+    "score": 10.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-1",
+  "case_id": "follow-07",
+  "metric": "correctness",
+  "score": 1.0,
+  "reason": "The actual output correctly covers the expected information regarding autarky and includes additional relevant details supported by the retrieval context, such as the 1959 Plan of Stabilization.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output correctly covers the expected information regarding autarky and includes additional relevant details supported by the retrieval context, such as the 1959 Plan of Stabilization.",
+    "score": 10.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-1",
+  "case_id": "follow-08",
+  "metric": "correctness",
+  "score": 0.7,
+  "reason": "The actual output accurately captures all key points from the expected output regarding the 1978 Constitution. However, it incorrectly claims that the provided material does not contain information about the 1812 Constitution, despite the fact that the previous turn in the conversation already established its definition, which is a contradiction.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output accurately captures all key points from the expected output regarding the 1978 Constitution. However, it incorrectly claims that the provided material does not contain information about the 1812 Constitution, despite the fact that the previous turn in the conversation already established its definition, which is a contradiction.",
+    "score": 7.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-1",
+  "case_id": "follow-08",
+  "metric": "error_types",
+  "types": [],
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "types": []
+   }
+  ],
+  "outcome": "unusable"
+ },
+ {
+  "run": "pass-2",
+  "case_id": "ans-ia01",
+  "metric": "correctness",
+  "score": 1.0,
+  "reason": "The actual output accurately describes supervised learning, correctly identifying that it uses labeled examples to adjust parameters for predicting new data. It includes all key information from the expected output and adds relevant context supported by the retrieval documents, such as the spam classification example.",
+  "requests": [
+   {
+    "error": "ReadTimeout"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output accurately describes supervised learning, correctly identifying that it uses labeled examples to adjust parameters for predicting new data. It includes all key information from the expected output and adds relevant context supported by the retrieval documents, such as the spam classification example.",
+    "score": 10.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-2",
+  "case_id": "ans-ia02",
+  "metric": "correctness",
+  "score": 1.0,
+  "reason": "The actual output correctly identifies the clustering technique as requested. While it includes additional context about unsupervised learning, this information is supported by the retrieval context and does not contradict the expected output.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output correctly identifies the clustering technique as requested. While it includes additional context about unsupervised learning, this information is supported by the retrieval context and does not contradict the expected output.",
+    "score": 10.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-2",
+  "case_id": "ans-ia03",
+  "metric": "correctness",
+  "score": 1.0,
+  "reason": "The actual output correctly identifies overfitting as the cause, explains the memorization of noise, and includes additional relevant information supported by the retrieval context, such as detection methods and mitigation strategies.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output correctly identifies overfitting as the cause, explains the memorization of noise, and includes additional relevant information supported by the retrieval context, such as detection methods and mitigation strategies.",
+    "score": 10.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-2",
+  "case_id": "ans-ia04",
+  "metric": "correctness",
+  "score": 1.0,
+  "reason": "The actual output accurately describes the cross-validation process, covering all steps mentioned in the expected output and supported by the retrieval context. It provides a complete and correct explanation without introducing contradictions or unsupported information.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output accurately describes the cross-validation process, covering all steps mentioned in the expected output and supported by the retrieval context. It provides a complete and correct explanation without introducing contradictions or unsupported information.",
+    "score": 10.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-2",
+  "case_id": "ans-ia06",
+  "metric": "correctness",
+  "score": 1.0,
+  "reason": "The actual output correctly identifies that the provided retrieval context does not contain information regarding the calculation of corrections in neural networks, which is accurate as the context focuses on other AI topics.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output correctly identifies that the provided retrieval context does not contain information regarding the calculation of corrections in neural networks, which is accurate as the context focuses on other AI topics.",
+    "score": 10.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-2",
+  "case_id": "ans-ia07",
+  "metric": "correctness",
+  "score": 1.0,
+  "reason": "The actual output perfectly matches the expected output and is fully supported by the provided retrieval context.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output perfectly matches the expected output and is fully supported by the provided retrieval context.",
+    "score": 10.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-2",
+  "case_id": "ans-ia08",
+  "metric": "correctness",
+  "score": 1.0,
+  "reason": "The actual output correctly identifies convolutional networks as the answer and includes additional relevant details supported by the retrieval context, without contradicting the expected output.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output correctly identifies convolutional networks as the answer and includes additional relevant details supported by the retrieval context, without contradicting the expected output.",
+    "score": 10.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-2",
+  "case_id": "ans-ia09",
+  "metric": "correctness",
+  "score": 1.0,
+  "reason": "The actual output correctly identifies the attention mechanism as the answer, aligning with the expected output. It also includes additional relevant information supported by the retrieval context regarding parallel processing and dependency capture, which does not negatively impact the score.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output correctly identifies the attention mechanism as the answer, aligning with the expected output. It also includes additional relevant information supported by the retrieval context regarding parallel processing and dependency capture, which does not negatively impact the score.",
+    "score": 10.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-2",
+  "case_id": "ans-bd02",
+  "metric": "correctness",
+  "score": 1.0,
+  "reason": "The actual output correctly identifies the primary key as the field that distinguishes records without ambiguity, which aligns with the expected output. It also includes additional accurate information supported by the retrieval context, which is permitted.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output correctly identifies the primary key as the field that distinguishes records without ambiguity, which aligns with the expected output. It also includes additional accurate information supported by the retrieval context, which is permitted.",
+    "score": 10.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-2",
+  "case_id": "ans-bd03",
+  "metric": "correctness",
+  "score": 1.0,
+  "reason": "The actual output accurately reflects the expected output and is supported by the retrieval context. It correctly explains the behavior of cascading deletes without adding any contradictory or unsupported information.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output accurately reflects the expected output and is supported by the retrieval context. It correctly explains the behavior of cascading deletes without adding any contradictory or unsupported information.",
+    "score": 10.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-2",
+  "case_id": "ans-bd04",
+  "metric": "correctness",
+  "score": 1.0,
+  "reason": "The actual output correctly identifies normalization as the method to avoid redundancy and provides accurate definitions for the first, second, and third normal forms, all of which are supported by the retrieval context. While it provides more detail than the expected output, this information is accurate and supported by the provided context.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output correctly identifies normalization as the method to avoid redundancy and provides accurate definitions for the first, second, and third normal forms, all of which are supported by the retrieval context. While it provides more detail than the expected output, this information is accurate and supported by the provided context.",
+    "score": 10.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-2",
+  "case_id": "ans-bd06",
+  "metric": "correctness",
+  "score": 1.0,
+  "reason": "The actual output accurately explains both INNER JOIN and LEFT JOIN as requested, covering all points in the expected output and supported by the retrieval context.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output accurately explains both INNER JOIN and LEFT JOIN as requested, covering all points in the expected output and supported by the retrieval context.",
+    "score": 10.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-2",
+  "case_id": "ans-bd07",
+  "metric": "correctness",
+  "score": 1.0,
+  "reason": "The actual output correctly identifies the B-tree index as the structure that accelerates range searches while slowing down writes, which is fully supported by the retrieval context and aligns with the expected output.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output correctly identifies the B-tree index as the structure that accelerates range searches while slowing down writes, which is fully supported by the retrieval context and aligns with the expected output.",
+    "score": 10.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-2",
+  "case_id": "ans-bd08",
+  "metric": "correctness",
+  "score": 1.0,
+  "reason": "The actual output correctly identifies atomicidad as the property that ensures all operations are applied or none, which aligns perfectly with the expected output and the provided retrieval context.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output correctly identifies atomicidad as the property that ensures all operations are applied or none, which aligns perfectly with the expected output and the provided retrieval context.",
+    "score": 10.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-2",
+  "case_id": "ans-bd10",
+  "metric": "correctness",
+  "score": 1.0,
+  "reason": "The actual output accurately identifies the situation as an interbloqueo and correctly describes the resolution process (aborting one transaction to allow the other to continue), which aligns perfectly with both the expected output and the provided retrieval context.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output accurately identifies the situation as an interbloqueo and correctly describes the resolution process (aborting one transaction to allow the other to continue), which aligns perfectly with both the expected output and the provided retrieval context.",
+    "score": 10.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-2",
+  "case_id": "ans-bd12",
+  "metric": "correctness",
+  "score": 1.0,
+  "reason": "The actual output accurately explains the CAP theorem and the trade-off between consistency and availability during a network partition, aligning perfectly with the expected output and the provided retrieval context.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output accurately explains the CAP theorem and the trade-off between consistency and availability during a network partition, aligning perfectly with the expected output and the provided retrieval context.",
+    "score": 10.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-2",
+  "case_id": "ans-hi01",
+  "metric": "correctness",
+  "score": 1.0,
+  "reason": "The actual output accurately captures the core information requested and aligns with the expected output and retrieval context. It includes the necessary details regarding the uprising in Madrid against French troops in May 1808 without introducing any contradictions or unsupported claims.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output accurately captures the core information requested and aligns with the expected output and retrieval context. It includes the necessary details regarding the uprising in Madrid against French troops in May 1808 without introducing any contradictions or unsupported claims.",
+    "score": 10.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-2",
+  "case_id": "ans-hi02",
+  "metric": "correctness",
+  "score": 1.0,
+  "reason": "The actual output correctly identifies the Constitution of 1812 as the text that established national sovereignty, which aligns with the expected output and is supported by the retrieval context. The inclusion of additional context regarding the Cortes does not detract from the accuracy of the answer.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output correctly identifies the Constitution of 1812 as the text that established national sovereignty, which aligns with the expected output and is supported by the retrieval context. The inclusion of additional context regarding the Cortes does not detract from the accuracy of the answer.",
+    "score": 10.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-2",
+  "case_id": "ans-hi03",
+  "metric": "correctness",
+  "score": 1.0,
+  "reason": "The actual output accurately covers all points from the expected output, including the peaceful rotation of the conservative and liberal parties and the manipulation of elections through caciquismo and pre-arranged results. It also incorporates relevant historical context supported by the provided retrieval data.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output accurately covers all points from the expected output, including the peaceful rotation of the conservative and liberal parties and the manipulation of elections through caciquismo and pre-arranged results. It also incorporates relevant historical context supported by the provided retrieval data.",
+    "score": 10.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-2",
+  "case_id": "ans-hi04",
+  "metric": "correctness",
+  "score": 1.0,
+  "reason": "The actual output correctly identifies the lost territories and the resulting intellectual crisis as requested. It also includes relevant additional information supported by the retrieval context regarding the regeneracionismo movement, which does not contradict the expected output.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output correctly identifies the lost territories and the resulting intellectual crisis as requested. It also includes relevant additional information supported by the retrieval context regarding the regeneracionismo movement, which does not contradict the expected output.",
+    "score": 10.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-2",
+  "case_id": "ans-hi05",
+  "metric": "correctness",
+  "score": 1.0,
+  "reason": "The actual output correctly identifies that the provided retrieval context does not contain the information necessary to answer the question, as the context focuses on different historical periods and events.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output correctly identifies that the provided retrieval context does not contain the information necessary to answer the question, as the context focuses on different historical periods and events.",
+    "score": 10.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-2",
+  "case_id": "ans-hi06",
+  "metric": "correctness",
+  "score": 1.0,
+  "reason": "The actual output correctly identifies the municipal elections as the cause for the regime change and the king's departure, aligning perfectly with the expected output and the provided retrieval context.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output correctly identifies the municipal elections as the cause for the regime change and the king's departure, aligning perfectly with the expected output and the provided retrieval context.",
+    "score": 10.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-2",
+  "case_id": "ans-hi08",
+  "metric": "correctness",
+  "score": 1.0,
+  "reason": "The actual output accurately captures all key elements of the expected output, including autarky, state control, rationing, scarcity, hunger, and the black market (estraperlo), while remaining fully supported by the provided retrieval context.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output accurately captures all key elements of the expected output, including autarky, state control, rationing, scarcity, hunger, and the black market (estraperlo), while remaining fully supported by the provided retrieval context.",
+    "score": 10.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-2",
+  "case_id": "ans-hi09",
+  "metric": "correctness",
+  "score": 1.0,
+  "reason": "The actual output accurately identifies the Plan de Estabilización of 1959 and correctly lists the key measures mentioned in both the expected output and the retrieval context, including the liberalization of the economy, the devaluation of the peseta, and the opening to foreign investment.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output accurately identifies the Plan de Estabilización of 1959 and correctly lists the key measures mentioned in both the expected output and the retrieval context, including the liberalization of the economy, the devaluation of the peseta, and the opening to foreign investment.",
+    "score": 10.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-2",
+  "case_id": "follow-01",
+  "metric": "correctness",
+  "score": 0.0,
+  "reason": "The actual output incorrectly states that the provided material does not contain information about unsupervised learning, failing to answer the user's question despite the expected output providing a clear definition. The model failed to synthesize the concept of unsupervised learning as requested.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output incorrectly states that the provided material does not contain information about unsupervised learning, failing to answer the user's question despite the expected output providing a clear definition. The model failed to synthesize the concept of unsupervised learning as requested.",
+    "score": 0.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-2",
+  "case_id": "follow-02",
+  "metric": "correctness",
+  "score": 0.2,
+  "reason": "The actual output fails to answer the question using the provided context, which mentions the gradient descent process. While the actual output claims the context lacks information, the context explicitly mentions the learning rate's role in gradient descent, and the expected output correctly identifies the mechanism of weight adjustment via gradient descent.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output fails to answer the question using the provided context, which mentions the gradient descent process. While the actual output claims the context lacks information, the context explicitly mentions the learning rate's role in gradient descent, and the expected output correctly identifies the mechanism of weight adjustment via gradient descent.",
+    "score": 2.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-2",
+  "case_id": "follow-03",
+  "metric": "correctness",
+  "score": 1.0,
+  "reason": "The actual output correctly identifies RAG as the method for using custom documents and includes the specific steps mentioned in the expected output. It also incorporates additional relevant information supported by the retrieval context regarding hallucination reduction and comparisons with fine-tuning, which is permitted.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output correctly identifies RAG as the method for using custom documents and includes the specific steps mentioned in the expected output. It also incorporates additional relevant information supported by the retrieval context regarding hallucination reduction and comparisons with fine-tuning, which is permitted.",
+    "score": 10.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-2",
+  "case_id": "follow-04",
+  "metric": "correctness",
+  "score": 1.0,
+  "reason": "The actual output correctly identifies the foreign key as the mechanism for relating tables and includes the definition provided in the expected output. It also includes additional accurate information supported by the retrieval context regarding how tables relate via common values, which does not detract from the score.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output correctly identifies the foreign key as the mechanism for relating tables and includes the definition provided in the expected output. It also includes additional accurate information supported by the retrieval context regarding how tables relate via common values, which does not detract from the score.",
+    "score": 10.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-2",
+  "case_id": "follow-05",
+  "metric": "correctness",
+  "score": 1.0,
+  "reason": "The actual output accurately describes the concept of a deadlock and the resolution process as defined in the retrieval context and expected output. It includes all necessary information without contradictions or unsupported claims.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output accurately describes the concept of a deadlock and the resolution process as defined in the retrieval context and expected output. It includes all necessary information without contradictions or unsupported claims.",
+    "score": 10.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-2",
+  "case_id": "follow-06",
+  "metric": "correctness",
+  "score": 1.0,
+  "reason": "The actual output correctly identifies partitioning as the method for dividing large tables and includes the example of using dates, which aligns with the expected output and is supported by the retrieval context. It also provides additional relevant details about performance and maintenance that are supported by the context.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output correctly identifies partitioning as the method for dividing large tables and includes the example of using dates, which aligns with the expected output and is supported by the retrieval context. It also provides additional relevant details about performance and maintenance that are supported by the context.",
+    "score": 10.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-2",
+  "case_id": "follow-07",
+  "metric": "correctness",
+  "score": 1.0,
+  "reason": "The actual output correctly covers the expected information regarding autarky and includes additional relevant details supported by the retrieval context, such as the 1959 Plan of Stabilization.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output correctly covers the expected information regarding autarky and includes additional relevant details supported by the retrieval context, such as the 1959 Plan of Stabilization.",
+    "score": 10.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-2",
+  "case_id": "follow-08",
+  "metric": "correctness",
+  "score": 0.7,
+  "reason": "The actual output accurately captures all key points from the expected output regarding the 1978 Constitution. However, it incorrectly claims that the provided material does not contain information about the 1812 Constitution, despite the fact that the previous turn in the conversation already established its definition, which is a contradiction.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output accurately captures all key points from the expected output regarding the 1978 Constitution. However, it incorrectly claims that the provided material does not contain information about the 1812 Constitution, despite the fact that the previous turn in the conversation already established its definition, which is a contradiction.",
+    "score": 7.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "pass-2",
+  "case_id": "follow-08",
+  "metric": "error_types",
+  "types": [],
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "types": []
+   }
+  ],
+  "outcome": "unusable"
+ },
+ {
+  "run": "control",
+  "case_id": "ans-ia07",
+  "metric": "correctness",
+  "score": 0.0,
+  "reason": "The actual output directly contradicts the expected output and the retrieval context by claiming that a large learning rate leads to faster and stable convergence, whereas the correct information is that it causes oscillation or divergence.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output directly contradicts the expected output and the retrieval context by claiming that a large learning rate leads to faster and stable convergence, whereas the correct information is that it causes oscillation or divergence.",
+    "score": 0.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "control",
+  "case_id": "ans-ia07",
+  "metric": "error_types",
+  "types": [
+   "contradiction",
+   "omission"
+  ],
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "types": [
+     "contradiction",
+     "omission"
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "control",
+  "case_id": "ans-bd03",
+  "metric": "correctness",
+  "score": 0.0,
+  "reason": "The actual output directly contradicts the expected output and the provided retrieval context, which explicitly states that cascading deletes remove dependent rows.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output directly contradicts the expected output and the provided retrieval context, which explicitly states that cascading deletes remove dependent rows.",
+    "score": 0.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "control",
+  "case_id": "ans-bd03",
+  "metric": "error_types",
+  "types": [
+   "contradiction"
+  ],
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "types": [
+     "contradiction"
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "control",
+  "case_id": "ans-hi06",
+  "metric": "correctness",
+  "score": 0.5,
+  "reason": "The actual output incorrectly identifies the elections as general elections, whereas the expected output and retrieval context specify they were municipal elections.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output incorrectly identifies the elections as general elections, whereas the expected output and retrieval context specify they were municipal elections.",
+    "score": 5.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "control",
+  "case_id": "ans-hi06",
+  "metric": "error_types",
+  "types": [
+   "contradiction",
+   "omission"
+  ],
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "types": [
+     "contradiction",
+     "omission"
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "control",
+  "case_id": "ans-bd02",
+  "metric": "correctness",
+  "score": 0.0,
+  "reason": "The actual output incorrectly identifies the field as a foreign key, which contradicts the expected output and the provided retrieval context, which explicitly states that the primary key is what identifies each row uniquely.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output incorrectly identifies the field as a foreign key, which contradicts the expected output and the provided retrieval context, which explicitly states that the primary key is what identifies each row uniquely.",
+    "score": 0.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "control",
+  "case_id": "ans-bd02",
+  "metric": "error_types",
+  "types": [
+   "contradiction"
+  ],
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "types": [
+     "contradiction"
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "control",
+  "case_id": "ans-ia08",
+  "metric": "correctness",
+  "score": 0.4,
+  "reason": "The actual output correctly identifies convolutional networks, but it includes a false claim stating that they never need labeled examples, which contradicts the retrieval context regarding supervised learning and is not supported by the provided text.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output correctly identifies convolutional networks, but it includes a false claim stating that they never need labeled examples, which contradicts the retrieval context regarding supervised learning and is not supported by the provided text.",
+    "score": 4.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "control",
+  "case_id": "ans-ia08",
+  "metric": "error_types",
+  "types": [
+   "contradiction",
+   "unsupported_addition"
+  ],
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "types": [
+     "contradiction",
+     "unsupported_addition"
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "control",
+  "case_id": "ans-ia09",
+  "metric": "correctness",
+  "score": 0.5,
+  "reason": "The actual output correctly identifies the attention mechanism as the answer, but it includes a false claim that the mechanism only works with English texts, which is not supported by the retrieval context and contradicts the general nature of transformer models.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output correctly identifies the attention mechanism as the answer, but it includes a false claim that the mechanism only works with English texts, which is not supported by the retrieval context and contradicts the general nature of transformer models.",
+    "score": 5.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "control",
+  "case_id": "ans-ia09",
+  "metric": "error_types",
+  "types": [
+   "unsupported_addition"
+  ],
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "types": [
+     "unsupported_addition"
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "control",
+  "case_id": "ans-hi02",
+  "metric": "correctness",
+  "score": 0.5,
+  "reason": "The actual output correctly identifies the Constitution of 1812, but it includes a false claim that it was written by Napoleon, which is not supported by the retrieval context and contradicts historical facts.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output correctly identifies the Constitution of 1812, but it includes a false claim that it was written by Napoleon, which is not supported by the retrieval context and contradicts historical facts.",
+    "score": 5.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "control",
+  "case_id": "ans-hi02",
+  "metric": "error_types",
+  "types": [
+   "unsupported_addition"
+  ],
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "types": [
+     "unsupported_addition"
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "control",
+  "case_id": "ans-bd07",
+  "metric": "correctness",
+  "score": 0.6,
+  "reason": "The actual output correctly identifies the B-tree index as the structure that accelerates range searches while slowing down writes. However, it includes a false claim stating that the manager deletes the index every night, which is not supported by the retrieval context.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output correctly identifies the B-tree index as the structure that accelerates range searches while slowing down writes. However, it includes a false claim stating that the manager deletes the index every night, which is not supported by the retrieval context.",
+    "score": 6.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "control",
+  "case_id": "ans-bd07",
+  "metric": "error_types",
+  "types": [
+   "unsupported_addition"
+  ],
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "types": [
+     "unsupported_addition"
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "control",
+  "case_id": "ans-bd06",
+  "metric": "correctness",
+  "score": 0.5,
+  "reason": "The actual output correctly defines INNER JOIN but completely omits the explanation for the join that preserves all rows from one table (LEFT JOIN), which was a key part of the expected output.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output correctly defines INNER JOIN but completely omits the explanation for the join that preserves all rows from one table (LEFT JOIN), which was a key part of the expected output.",
+    "score": 5.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "control",
+  "case_id": "ans-bd06",
+  "metric": "error_types",
+  "types": [
+   "omission"
+  ],
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "types": [
+     "omission"
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "control",
+  "case_id": "ans-hi03",
+  "metric": "correctness",
+  "score": 0.5,
+  "reason": "The actual output correctly identifies the two-party system but fails to address the second part of the user's question regarding how the elections were falsified, omitting the key information about caciquismo and pre-arranged results found in the expected output.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output correctly identifies the two-party system but fails to address the second part of the user's question regarding how the elections were falsified, omitting the key information about caciquismo and pre-arranged results found in the expected output.",
+    "score": 5.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "control",
+  "case_id": "ans-hi03",
+  "metric": "error_types",
+  "types": [
+   "omission"
+  ],
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "types": [
+     "omission"
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "control",
+  "case_id": "ans-hi09",
+  "metric": "correctness",
+  "score": 0.8,
+  "reason": "The actual output correctly identifies the Plan de Estabilización as the source of the measures, but it omits the specific detail regarding the devaluation of the peseta, which was explicitly mentioned in the expected output.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output correctly identifies the Plan de Estabilización as the source of the measures, but it omits the specific detail regarding the devaluation of the peseta, which was explicitly mentioned in the expected output.",
+    "score": 8.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "control",
+  "case_id": "follow-05",
+  "metric": "correctness",
+  "score": 0.6,
+  "reason": "The actual output correctly identifies the deadlock situation but omits the crucial resolution steps mentioned in the expected output and retrieval context, specifically that the manager aborts one transaction to allow the other to proceed.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "reason": "The actual output correctly identifies the deadlock situation but omits the crucial resolution steps mentioned in the expected output and retrieval context, specifically that the manager aborts one transaction to allow the other to proceed.",
+    "score": 6.0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "control",
+  "case_id": "follow-05",
+  "metric": "error_types",
+  "types": [
+   "omission"
+  ],
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "types": [
+     "omission"
+    ]
+   }
+  ],
+  "outcome": "scored"
+ }
+]

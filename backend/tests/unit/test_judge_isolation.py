@@ -23,6 +23,9 @@ MODULES = [
     "tests.evaluation.judge.preflight",
     "tests.evaluation.judge.answers",
     "tests.evaluation.judge.resume",
+    "tests.evaluation.judge.correctness",
+    "tests.evaluation.judge.trial",
+    "tests.evaluation.judge.results",
 ]
 BLOCKED = ("app", "sqlalchemy", "pydantic", "ragas", "langchain", "google", "httpx")
 

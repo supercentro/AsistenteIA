@@ -1,0 +1,16 @@
+# Isolated scoring environment of change `deepeval-answer-correctness` (design D1). Its lock is
+# separate from the product's and from the RAGAS one: nothing here is installed anywhere else.
+[project]
+name = "asistenteia-rag-judge-deepeval"
+version = "0.1.0"
+description = "Judged correctness of stored answers with DeepEval (experimental, fictitious data only)"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "deepeval==4.3.7",
+    # the versions of the RAGAS lock: the shared transport is an `httpx` one
+    "google-genai==3.12.0",
+    "httpx==0.29.0",
+]
+
+[tool.uv]
+package = false

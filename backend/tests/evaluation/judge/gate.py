@@ -39,6 +39,7 @@ class RequestGate:
         self.closed: str | None = None
         self.interrupted = False  # closed by the cap or by failed requests, not by the answers
         self.failed_calls = 0  # lost to a transient failure, retry included
+        self.rejected = 0  # answered with an error status that is not sent again
         self.refused = 0  # requests never sent because the gate was closed
         self._retry_wait = retry_wait_seconds
         self._unusable = 0
@@ -91,10 +92,17 @@ class RequestGate:
     def record(self, *, ok: bool, transient: bool = True) -> None:
         if not ok and transient:
             self.failed_calls += 1
+        elif not ok:
+            self.rejected += 1
         self._failures = 0 if ok else self._failures + 1
         if self._failures >= MAX_FAILURES_IN_A_ROW and self.closed is None:
             self.closed = f"stopped after {MAX_FAILURES_IN_A_ROW} failed calls in a row"
             self.interrupted = True
+
+    @property
+    def provider_failures(self) -> int:
+        """Calls that got no answer to judge: none of them is a result of the judge."""
+        return self.failed_calls + self.rejected
 
     def judged(self, *, ok: bool) -> None:
         """The outcome of one metric: a usable score or not."""

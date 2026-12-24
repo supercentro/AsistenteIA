@@ -8,6 +8,7 @@ from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
 
+from tests.evaluation.judge.scoring import ERROR_METRIC, ERROR_TYPES
 from tests.evaluation.safety import HarnessRefusedError
 
 MANIFEST, TRACE = "run.json", "trace.json"
@@ -69,6 +70,19 @@ def _usable(entry: Mapping[str, Any]) -> bool:
     )
 
 
+def _typed(entry: Mapping[str, Any]) -> bool:
+    types = entry.get("types")
+    return isinstance(types, list) and bool(types) and all(t in ERROR_TYPES for t in types)
+
+
+def _final(entry: Mapping[str, Any]) -> bool:
+    if entry.get("outcome") == "unusable":
+        return True
+    if entry.get("outcome") != "scored":
+        return False
+    return _typed(entry) if entry.get("metric") == ERROR_METRIC else _usable(entry)
+
+
 def load_earlier(directory: Path, made_by: Mapping[str, str]) -> list[dict[str, Any]]:
     """The final entries of the earlier trace, marked with the run that paid for them."""
     try:
@@ -78,11 +92,7 @@ def load_earlier(directory: Path, made_by: Mapping[str, str]) -> list[dict[str, 
         entries = [
             {"reused_from": directory.name, **entry}
             for entry in trace
-            if {"run", "case_id", "metric"} <= set(entry)
-            and (
-                entry.get("outcome") == "unusable"
-                or (entry.get("outcome") == "scored" and _usable(entry))
-            )
+            if {"run", "case_id", "metric"} <= set(entry) and _final(entry)
         ]
         readable = isinstance(trace, list) and all(isinstance(e, dict) for e in trace)
     except (OSError, ValueError, TypeError, AttributeError):
@@ -100,4 +110,13 @@ def scores_of(entries: list[dict[str, Any]]) -> dict[tuple[str, str, str], float
             float(e["score"]) if e["outcome"] == "scored" else None
         )
         for e in entries
+        if e["metric"] != ERROR_METRIC
+    }
+
+
+def types_of(entries: list[dict[str, Any]]) -> dict[tuple[str, str], list[str]]:
+    return {
+        (e["run"], e["case_id"]): list(e["types"]) if e["outcome"] == "scored" else []
+        for e in entries
+        if e["metric"] == ERROR_METRIC
     }
