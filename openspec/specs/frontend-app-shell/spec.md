@@ -21,7 +21,7 @@ A signed-in user SHALL see a layout with the application name, a navigation that
 #### Scenario: Administrator items
 - **WHEN** an `admin` is signed in
 - **THEN** the subject list and the account page are not offered
-- **AND** the usage screen is offered only while its setting is on
+- **AND** the usage screen and the quality screen are each offered only while their own setting is on, under the heading «Administración»
 
 #### Scenario: Student navigation
 - **WHEN** a student is on the subject list, outside any subject
@@ -57,11 +57,15 @@ A signed-in user SHALL see a layout with the application name, a navigation that
 
 #### Scenario: Administrator with the usage dashboard on
 - **WHEN** an administrator is signed in and the interface setting is on
-- **THEN** the navigation offers the usage screen and sign-out only
+- **THEN** the navigation offers the usage screen, the quality screen if its setting is also on, and sign-out, and no other destination
 
 #### Scenario: Usage link for another role or with the setting off
 - **WHEN** a student or a teacher is signed in, or the interface setting is off
 - **THEN** no link to the usage screen is shown
+
+#### Scenario: Quality link for another role or with the setting off
+- **WHEN** a student or a teacher is signed in, or the quality setting of the interface is off
+- **THEN** no link to the quality screen is shown, and an administrator opening its route sees the not-found view
 
 ### Requirement: Read-only subject list
 The interface SHALL show the subjects returned by `GET /subjects` to students and teachers in the order received, with name and description, plus the role-specific entry points described in the scenarios below (capabilities `frontend-student-chat` and `frontend-teacher-materials`). It SHALL NOT offer control to edit or delete a subject from the list.
