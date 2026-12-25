@@ -253,6 +253,9 @@ def main(argv: Sequence[str] | None = None, environ: Mapping[str, str] | None = 
                 else None,
                 model_name=settings.chat_llm_model if args.llm == "gemini" else "fake",
                 forced_preference=_forced(args.force_preference),
+                embedding_model="fake"
+                if args.embedder == "fake"
+                else settings.embedding_model_path.name,
             ),
             announce=lambda message: print(message, flush=True),
         )

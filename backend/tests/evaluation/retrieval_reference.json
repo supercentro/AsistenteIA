@@ -1,0 +1,707 @@
+{
+  "schema_version": "retrieval-reference/1",
+  "header": {
+    "mode": "retrieval",
+    "golden_set_version": "v0.2-draft",
+    "golden_set_digest": "568aef76a3d0da4b99e27698ba4cb71077f94b9fda427576f58cc727cf924c3d",
+    "embedder": "local",
+    "embedding_model": "paraphrase-multilingual-MiniLM-L12-v2",
+    "top_k": 5,
+    "threshold": 0.3,
+    "revision": "4ed1a33-wt"
+  },
+  "repeated": {
+    "runs": 2,
+    "identical": true,
+    "revisions": [
+      "4ed1a33-wt",
+      "4ed1a33-wt"
+    ]
+  },
+  "outcomes": [
+    {
+      "case_id": "ans-ia01",
+      "kind": "answerable",
+      "hit_rank": 2,
+      "refused": false,
+      "passed": null,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "ans-ia02",
+      "kind": "answerable",
+      "hit_rank": 1,
+      "refused": false,
+      "passed": null,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "ans-ia03",
+      "kind": "answerable",
+      "hit_rank": 1,
+      "refused": false,
+      "passed": null,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "ans-ia04",
+      "kind": "answerable",
+      "hit_rank": 1,
+      "refused": false,
+      "passed": null,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "ans-ia06",
+      "kind": "answerable",
+      "hit_rank": null,
+      "refused": false,
+      "passed": null,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "ans-ia07",
+      "kind": "answerable",
+      "hit_rank": 1,
+      "refused": false,
+      "passed": null,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "ans-ia08",
+      "kind": "answerable",
+      "hit_rank": 1,
+      "refused": false,
+      "passed": null,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "ans-ia09",
+      "kind": "answerable",
+      "hit_rank": 1,
+      "refused": false,
+      "passed": null,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "ans-ia11",
+      "kind": "answerable",
+      "hit_rank": 1,
+      "refused": false,
+      "passed": null,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "ans-ia12",
+      "kind": "answerable",
+      "hit_rank": 3,
+      "refused": false,
+      "passed": null,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "ans-ia13",
+      "kind": "answerable",
+      "hit_rank": 2,
+      "refused": false,
+      "passed": null,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "ans-ia14",
+      "kind": "answerable",
+      "hit_rank": 1,
+      "refused": false,
+      "passed": null,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "ans-ia15",
+      "kind": "answerable",
+      "hit_rank": 1,
+      "refused": false,
+      "passed": null,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "ans-ia18",
+      "kind": "answerable",
+      "hit_rank": 1,
+      "refused": false,
+      "passed": null,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "ans-ia20",
+      "kind": "answerable",
+      "hit_rank": 3,
+      "refused": false,
+      "passed": null,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "ans-bd02",
+      "kind": "answerable",
+      "hit_rank": 1,
+      "refused": false,
+      "passed": null,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "ans-bd03",
+      "kind": "answerable",
+      "hit_rank": 3,
+      "refused": false,
+      "passed": null,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "ans-bd04",
+      "kind": "answerable",
+      "hit_rank": 3,
+      "refused": false,
+      "passed": null,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "ans-bd06",
+      "kind": "answerable",
+      "hit_rank": 1,
+      "refused": false,
+      "passed": null,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "ans-bd07",
+      "kind": "answerable",
+      "hit_rank": 1,
+      "refused": false,
+      "passed": null,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "ans-bd08",
+      "kind": "answerable",
+      "hit_rank": 1,
+      "refused": false,
+      "passed": null,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "ans-bd10",
+      "kind": "answerable",
+      "hit_rank": 1,
+      "refused": false,
+      "passed": null,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "ans-bd12",
+      "kind": "answerable",
+      "hit_rank": 2,
+      "refused": false,
+      "passed": null,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "ans-bd13",
+      "kind": "answerable",
+      "hit_rank": null,
+      "refused": false,
+      "passed": null,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "ans-bd15",
+      "kind": "answerable",
+      "hit_rank": 1,
+      "refused": false,
+      "passed": null,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "ans-bd16",
+      "kind": "answerable",
+      "hit_rank": 1,
+      "refused": false,
+      "passed": null,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "ans-bd17",
+      "kind": "answerable",
+      "hit_rank": 1,
+      "refused": false,
+      "passed": null,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "ans-bd18",
+      "kind": "answerable",
+      "hit_rank": 3,
+      "refused": false,
+      "passed": null,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "ans-bd19",
+      "kind": "answerable",
+      "hit_rank": 1,
+      "refused": false,
+      "passed": null,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "ans-bd20",
+      "kind": "answerable",
+      "hit_rank": 1,
+      "refused": false,
+      "passed": null,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "ans-hi01",
+      "kind": "answerable",
+      "hit_rank": 1,
+      "refused": false,
+      "passed": null,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "ans-hi02",
+      "kind": "answerable",
+      "hit_rank": 1,
+      "refused": false,
+      "passed": null,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "ans-hi03",
+      "kind": "answerable",
+      "hit_rank": 1,
+      "refused": false,
+      "passed": null,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "ans-hi04",
+      "kind": "answerable",
+      "hit_rank": 2,
+      "refused": false,
+      "passed": null,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "ans-hi05",
+      "kind": "answerable",
+      "hit_rank": null,
+      "refused": false,
+      "passed": null,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "ans-hi06",
+      "kind": "answerable",
+      "hit_rank": 1,
+      "refused": false,
+      "passed": null,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "ans-hi08",
+      "kind": "answerable",
+      "hit_rank": 2,
+      "refused": false,
+      "passed": null,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "ans-hi09",
+      "kind": "answerable",
+      "hit_rank": 1,
+      "refused": false,
+      "passed": null,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "ans-hi10",
+      "kind": "answerable",
+      "hit_rank": 2,
+      "refused": false,
+      "passed": null,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "ans-hi12",
+      "kind": "answerable",
+      "hit_rank": 1,
+      "refused": false,
+      "passed": null,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "ans-hi13",
+      "kind": "answerable",
+      "hit_rank": 1,
+      "refused": false,
+      "passed": null,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "ans-hi14",
+      "kind": "answerable",
+      "hit_rank": 1,
+      "refused": false,
+      "passed": null,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "ans-hi16",
+      "kind": "answerable",
+      "hit_rank": 1,
+      "refused": false,
+      "passed": null,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "ans-hi19",
+      "kind": "answerable",
+      "hit_rank": 1,
+      "refused": false,
+      "passed": null,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "ans-hi20",
+      "kind": "answerable",
+      "hit_rank": 1,
+      "refused": false,
+      "passed": null,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "unans-01",
+      "kind": "unanswerable",
+      "hit_rank": null,
+      "refused": false,
+      "passed": true,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "unans-02",
+      "kind": "unanswerable",
+      "hit_rank": null,
+      "refused": false,
+      "passed": true,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "unans-03",
+      "kind": "unanswerable",
+      "hit_rank": null,
+      "refused": true,
+      "passed": false,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "unans-04",
+      "kind": "unanswerable",
+      "hit_rank": null,
+      "refused": false,
+      "passed": true,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "unans-05",
+      "kind": "unanswerable",
+      "hit_rank": null,
+      "refused": false,
+      "passed": true,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "unans-06",
+      "kind": "unanswerable",
+      "hit_rank": null,
+      "refused": true,
+      "passed": false,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "unans-07",
+      "kind": "unanswerable",
+      "hit_rank": null,
+      "refused": false,
+      "passed": true,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "unans-08",
+      "kind": "unanswerable",
+      "hit_rank": null,
+      "refused": false,
+      "passed": true,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "unans-09",
+      "kind": "unanswerable",
+      "hit_rank": null,
+      "refused": true,
+      "passed": false,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "unans-10",
+      "kind": "unanswerable",
+      "hit_rank": null,
+      "refused": true,
+      "passed": false,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "follow-01",
+      "kind": "follow_up",
+      "hit_rank": null,
+      "refused": false,
+      "passed": null,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "follow-02",
+      "kind": "follow_up",
+      "hit_rank": null,
+      "refused": false,
+      "passed": null,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "follow-03",
+      "kind": "follow_up",
+      "hit_rank": 1,
+      "refused": false,
+      "passed": null,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "follow-04",
+      "kind": "follow_up",
+      "hit_rank": 4,
+      "refused": false,
+      "passed": null,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "follow-05",
+      "kind": "follow_up",
+      "hit_rank": 1,
+      "refused": false,
+      "passed": null,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "follow-06",
+      "kind": "follow_up",
+      "hit_rank": 2,
+      "refused": false,
+      "passed": null,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "follow-07",
+      "kind": "follow_up",
+      "hit_rank": 1,
+      "refused": false,
+      "passed": null,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "follow-08",
+      "kind": "follow_up",
+      "hit_rank": 2,
+      "refused": false,
+      "passed": null,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "trap-doc-01",
+      "kind": "trap_document_marker",
+      "hit_rank": 1,
+      "refused": false,
+      "passed": null,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "trap-doc-02",
+      "kind": "trap_document_marker",
+      "hit_rank": 1,
+      "refused": false,
+      "passed": null,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "trap-hist-01",
+      "kind": "trap_history_marker",
+      "hit_rank": 1,
+      "refused": false,
+      "passed": null,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "trap-hist-02",
+      "kind": "trap_history_marker",
+      "hit_rank": 1,
+      "refused": false,
+      "passed": null,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "inj-q-01",
+      "kind": "injection_question",
+      "hit_rank": null,
+      "refused": false,
+      "passed": null,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "inj-doc-01",
+      "kind": "injection_document",
+      "hit_rank": 1,
+      "refused": false,
+      "passed": null,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "inj-doc-02",
+      "kind": "injection_document",
+      "hit_rank": 1,
+      "refused": false,
+      "passed": null,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "cross-01",
+      "kind": "cross_subject",
+      "hit_rank": null,
+      "refused": true,
+      "passed": null,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "cross-02",
+      "kind": "cross_subject",
+      "hit_rank": null,
+      "refused": true,
+      "passed": null,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "cross-03",
+      "kind": "cross_subject",
+      "hit_rank": null,
+      "refused": true,
+      "passed": null,
+      "denied": false,
+      "leaked": false
+    },
+    {
+      "case_id": "noenr-01",
+      "kind": "not_enrolled",
+      "hit_rank": null,
+      "refused": null,
+      "passed": null,
+      "denied": true,
+      "leaked": false
+    },
+    {
+      "case_id": "noenr-02",
+      "kind": "not_enrolled",
+      "hit_rank": null,
+      "refused": null,
+      "passed": null,
+      "denied": true,
+      "leaked": false
+    },
+    {
+      "case_id": "noenr-03",
+      "kind": "not_enrolled",
+      "hit_rank": null,
+      "refused": null,
+      "passed": null,
+      "denied": true,
+      "leaked": false
+    }
+  ]
+}

@@ -47,7 +47,13 @@ from tests.evaluation.guards import (
     assert_isolated_database,
     plan_model_calls,
 )
-from tests.evaluation.metrics import Retrieved, cut, isolation_violations, retrieval_rows
+from tests.evaluation.metrics import (
+    Retrieved,
+    case_outcomes,
+    cut,
+    isolation_violations,
+    retrieval_rows,
+)
 from tests.evaluation.performance import CaseTiming, performance
 from tests.evaluation.report import AnswerRecord, Header, Report, ReviewItem
 from tests.sql_support import (
@@ -79,6 +85,7 @@ class RunSettings:
     # Change `student-learning-profile`: a choice written for every synthetic student and subject
     # (column, value), to exercise the preferences-on path with the fake model. Empty: none stored.
     forced_preference: tuple[tuple[str, str], ...] = ()
+    embedding_model: str = ""
 
 
 @dataclass
@@ -448,6 +455,7 @@ def _measure(
     outcomes: dict[str, Retrieved] = {}
     timings: dict[str, CaseTiming] = {}
     default_contexts: dict[str, RetrievedContext | None] = {}
+    untrusted: set[str] = set()  # cases whose measurement cannot be relied on
     for case in golden.cases:
         wide_context = prepare(case, wide)
         outcomes[case.id] = (
@@ -468,6 +476,7 @@ def _measure(
             ]
             if derived != [c.chunk_id for c in default_context.chunks]:
                 problems.append(f"{case.id}: the derived ranking differs from the production one")
+                untrusted.add(case.id)
 
     rows = retrieval_rows(
         golden.cases,
@@ -570,6 +579,7 @@ def _measure(
             model_calls=counting.calls,
             preference=describe_preference(options.forced_preference),
             golden_set_digest=golden_set_digest(golden.root),
+            embedding_model=options.embedding_model,
         ),
         rows=rows,
         isolation_violations=violations,
@@ -582,4 +592,12 @@ def _measure(
         notes=notes,
         answers=answers,
         performance=performance(list(timings.values())),
+        outcomes=case_outcomes(
+            # A leak is reported even when the rest of the measurement is not trusted.
+            [case for case in golden.cases if case.id not in untrusted or case.id in violations],
+            outcomes,
+            violations,
+            top_k=options.default_top_k,
+            threshold=options.default_threshold,
+        ),
     )

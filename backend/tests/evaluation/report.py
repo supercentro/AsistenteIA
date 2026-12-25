@@ -8,7 +8,7 @@ from pathlib import Path
 
 from tests.evaluation.attribution import AttributionStats
 from tests.evaluation.guards import scrub
-from tests.evaluation.metrics import GroupStats, RetrievalRow
+from tests.evaluation.metrics import CaseOutcome, GroupStats, RetrievalRow
 from tests.evaluation.performance import Performance
 
 
@@ -26,6 +26,7 @@ class Header:
     model_calls: int
     preference: str = "none"
     golden_set_digest: str = ""
+    embedding_model: str = ""
 
 
 @dataclass(frozen=True)
@@ -63,6 +64,7 @@ class Report:
     notes: list[str] = field(default_factory=list)
     answers: list[AnswerRecord] = field(default_factory=list)
     performance: Performance | None = None
+    outcomes: list[CaseOutcome] = field(default_factory=list)
 
 
 def _performance(block: Performance) -> list[str]:

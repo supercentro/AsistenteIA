@@ -16,6 +16,7 @@ import pytest
 from app.rag.embedder import FakeEmbedder
 from app.services import rag_service as rag_module
 from app.services.llm_service import FakeLLMService
+from tests.evaluation import runner as runner_module
 from tests.evaluation.cases import load_golden_set
 from tests.evaluation.guards import CallCapExceededError
 from tests.evaluation.runner import RunSettings, run_evaluation
@@ -748,3 +749,42 @@ def test_a_second_run_under_the_same_authorisation_makes_no_call(
     assert after["spent"] == spent_after_first
     assert after["authorised_total"] == 80
     assert len(after["entries"]) == 1
+
+
+def test_the_report_keeps_the_retrieval_outcome_of_every_case(
+    clean_db: str, golden_dir: Path
+) -> None:
+    report = run(clean_db, golden_dir, mode="retrieval", embedding_model="fake")
+
+    outcomes = {item.case_id: item for item in report.outcomes}
+    assert set(outcomes) == {"a1", "a2", "u1", "f1", "x1", "n1", "n2"}
+    assert outcomes["a1"].kind == "answerable"
+    assert (outcomes["a1"].hit_rank, outcomes["a1"].refused) == (1, False)
+    assert outcomes["a1"].passed is None and not outcomes["a1"].leaked
+    assert outcomes["u1"].hit_rank is None
+    assert outcomes["u1"].passed is (not outcomes["u1"].refused)
+    assert outcomes["n1"].denied and outcomes["n1"].refused is None
+    assert not outcomes["x1"].denied and not outcomes["x1"].leaked
+    assert report.header.embedding_model == "fake"
+
+
+def test_a_case_whose_derived_ranking_differs_has_no_outcome(
+    clean_db: str, golden_dir: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(runner_module, "cut", lambda chunks, top_k, threshold: [])
+
+    report = run(clean_db, golden_dir, mode="retrieval")
+
+    assert "a1" not in {item.case_id for item in report.outcomes}
+    assert any("derived ranking differs" in problem for problem in report.problems)
+
+
+def test_a_leak_is_kept_when_the_measurement_of_its_case_is_not_trusted(
+    clean_db: str, golden_dir: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(runner_module, "cut", lambda chunks, top_k, threshold: [])
+    monkeypatch.setattr(runner_module, "isolation_violations", lambda *args: ["a1"])
+
+    report = run(clean_db, golden_dir, mode="retrieval")
+
+    assert [item.leaked for item in report.outcomes if item.case_id == "a1"] == [True]
