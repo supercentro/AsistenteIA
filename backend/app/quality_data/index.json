@@ -1,0 +1,21 @@
+{
+  "runs": [
+    {
+      "file": "ragas-baseline.json",
+      "baseline": true,
+      "presentation": { "retries": 0 }
+    },
+    {
+      "file": "deepeval-trial.json",
+      "baseline": true,
+      "presentation": {
+        "retries": 2,
+        "not_classified": ["follow-08"],
+        "decision": "go_limited",
+        "controls": { "detected": 12, "total": 12 },
+        "label_agreement": { "agreed": 29, "total": 32, "labels_origin": "ai_assisted" }
+      }
+    }
+  ],
+  "noise": {}
+}

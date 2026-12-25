@@ -14,6 +14,8 @@ const PATHS = {
   suggestions: 'M9 18h6m-5 3h4M12 3a6 6 0 0 0-3 11v1h6v-1a6 6 0 0 0-3-11Z',
   usage: 'M4 18a8 8 0 1 1 16 0M12 18l4-5',
   signOut: 'M10 4H4v16h6m4-4 4-4-4-4m4 4H9',
+  check: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm-4 9 3 3 5-6',
+  compare: 'M4 8h15l-4-4m5 12H5l4 4',
   menu: 'M4 6h16M4 12h16M4 18h16',
   send: 'M4 4l17 8-17 8 3-8-3-8Zm3 8h14',
   plus: 'M12 5v14M5 12h14',

@@ -231,3 +231,13 @@ class SearchUnavailableError(AppError):
 
     def __init__(self) -> None:
         super().__init__("The search service is temporarily unavailable")
+
+
+class SameRunComparisonError(AppError):
+    """A quality run compared with itself says nothing."""
+
+    status_code = 422
+    code = "VALIDATION_ERROR"
+
+    def __init__(self) -> None:
+        super().__init__("Choose two different runs to compare")

@@ -365,3 +365,39 @@ def test_the_application_publishes_the_practice_contract(spec: Spec, schema_name
     )
 
     assert found == []
+
+
+QUALITY_PATHS = [
+    "/admin/rag-quality/runs",
+    "/admin/rag-quality/runs/{run_id}",
+    "/admin/rag-quality/comparison",
+]
+
+
+@pytest.mark.parametrize(
+    "schema_name", ["RunList", "RunSummary", "RunDetail", "CaseResult", "RunComparison"]
+)
+def test_the_application_publishes_the_quality_contract(spec: Spec, schema_name: str) -> None:
+    """Change `ai-quality-dashboard`."""
+    app = create_app(build_settings("postgresql+psycopg://user:pw@localhost:5432/contract_test"))
+
+    found = contract_differences(
+        spec, app.openapi(), QUALITY_PATHS, server_prefix(spec), schema_name=schema_name
+    )
+
+    assert found == []
+
+
+def test_no_choice_of_the_contract_admits_a_value_twice(spec: Spec) -> None:
+    """An integer is also a number, so `oneOf` over both refuses every integer."""
+
+    def ambiguous(node: Any) -> list[list[str]]:
+        if isinstance(node, list):
+            return [found for item in node for found in ambiguous(item)]
+        if not isinstance(node, dict):
+            return []
+        types = [choice.get("type") for choice in node.get("oneOf", [])]
+        own = [types] if {"integer", "number"} <= set(types) else []
+        return own + [found for value in node.values() for found in ambiguous(value)]
+
+    assert ambiguous(dict(spec)) == []

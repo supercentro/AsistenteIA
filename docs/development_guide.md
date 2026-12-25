@@ -511,6 +511,19 @@ Change `llm-usage-dashboard`, **off by default**, for an account with the role `
 
 Rows appear only while `LLM_USAGE_METERING_ENABLED=true`; with it off the screen says so and no limit is shown as respected. Leave the optional variables commented rather than empty: an empty or invalid number stops the API even with the dashboard off. The screen shows a limit as respected only when the recorded calls suffice to check it: one call of today without attempt count, or one call of the month without price or without tokens that have a price above zero (usual after a timeout or a provider error), makes the state "cannot be checked" unless the known consumption already passes the limit. The report command keeps comparing the known figures as a lower bound, so its exit code can differ. A month with metering switched on partway, or with rows already purged, is also a lower bound that the screen does not detect. No administrator is to be enabled in production before TD-097 is evaluated. To roll back, switch both settings off; reverting the code and running `db-grants` also removes the read grant.
 
+### AI quality screen
+
+Change `ai-quality-dashboard`, **off by default**, for an account with the role `admin` (screen `/admin/quality`, operations `GET /api/v1/admin/rag-quality/runs`, `/runs/{run_id}` and `/comparison`). It reads the result files in `backend/app/quality_data/`: no database table, no migration, no model call and no way to run an evaluation. Switch on with `AI_QUALITY_DASHBOARD_ENABLED=true` in `backend/.env` and `VITE_AI_QUALITY_DASHBOARD_ENABLED=true` in `frontend/.env`.
+
+To add an evaluation run, in a reviewed pull request. Runs of one engine are compared, and share a history, only when engine version, judge model, golden set, references, metric settings and endpoint are equal; otherwise the screen shows them as separate series.
+
+1. Copy its `quality-results/1` file, unchanged, into `backend/app/quality_data/` (plain lowercase name ending in `.json`, at most 2 MB). The file must come from the fictitious golden set and hold no text of a case.
+2. Add it to `index.json` with `baseline` and, only when the evidence of the run states them, `presentation` (`decision`, `retries`, `controls`, `label_agreement`). `noise` declares per metric the difference below which a case is not listed for review.
+3. If cases could not have their errors classified, list them in `presentation.not_classified`; otherwise the screen reads «Ninguno» for them. Update the footer text of the screen (`strings.quality.summary.footer`), which names the two shipped evaluations.
+4. Run `tests/unit/test_quality_data.py`, `test_rag_quality_repository.py` and `test_rag_quality_service.py`, and add the archived source of the run to `SOURCES` and `TRACES`, a test that derives each of its `presentation` values and their names to `DERIVED`: the suite fails for a run or a value missing there, for a declared `noise` and for a second baseline of an engine. `test_the_manifest_lists_exactly_the_two_archived_runs` names the shipped set and is updated with it. Mark `baseline` on one run per engine.
+
+A file that cannot be read is left out, counted on screen and logged by position and error type only.
+
 ## Practice questions
 
 Change `practice-question-bank`, **off by default**, for a teacher: questions generated from one ready document (or one of its topics), reviewed and published by the teacher. Students see them only with the second switch of the next section. **Fictitious data only**: with `LLM_BACKEND=gemini`, fragments of the material are sent to the provider. To try it in a disposable environment:
@@ -584,6 +597,7 @@ Change `experimental-activation-verification` (stage A, fictitious data only). T
 | 10 | Adaptive recommendations | `ADAPTIVE_RECOMMENDATIONS_ENABLED` | `VITE_ADAPTIVE_RECOMMENDATIONS_ENABLED` | 6, 7, 8, 9 |
 | 11 | Usage metering | `LLM_USAGE_METERING_ENABLED` | none | |
 | 12 | Usage dashboard | `LLM_USAGE_DASHBOARD_ENABLED` | `VITE_LLM_USAGE_DASHBOARD_ENABLED` | an `admin` account with MFA; it shows rows only if 11 is on |
+| 13 | AI quality screen | `AI_QUALITY_DASHBOARD_ENABLED` | `VITE_AI_QUALITY_DASHBOARD_ENABLED` | an `admin` account with MFA |
 
 A route whose switch is off answers `404` to its authorised role; a student gets `403` and an anonymous caller `401` on the teacher routes whatever the switch. Deleting one's own data (preferences, saved practice) keeps working with the switches off.
 

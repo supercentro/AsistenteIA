@@ -1,6 +1,7 @@
 import type { IconName } from '../components/icons'
 import type { UserRole } from '../types/api'
 import {
+  aiQualityDashboardEnabled,
   learningProgressEnabled,
   llmUsageDashboardEnabled,
   practiceHistoryEnabled,
@@ -27,9 +28,14 @@ export interface Destination {
 export function mainDestinations(role: UserRole | undefined): Destination[] {
   const text = strings.nav
   if (role === 'admin') {
-    return llmUsageDashboardEnabled()
-      ? [{ to: '/admin/usage', label: text.usage, icon: 'usage' }]
-      : []
+    return [
+      ...(llmUsageDashboardEnabled()
+        ? [{ to: '/admin/usage', label: text.usage, icon: 'usage' } as const]
+        : []),
+      ...(aiQualityDashboardEnabled()
+        ? [{ to: '/admin/quality', label: text.quality, icon: 'activity' } as const]
+        : []),
+    ]
   }
   return [
     { to: '/subjects', label: text.subjects, icon: 'subjects', end: true },

@@ -88,6 +88,9 @@ ROUTES: dict[tuple[str, str], frozenset[UserRole]] = {
     ("GET", "/conversations/{conversation_id}/messages"): STUDENT,
     ("DELETE", "/conversations/{conversation_id}"): STUDENT,
     ("GET", "/admin/llm-usage"): ADMIN,
+    ("GET", "/admin/rag-quality/runs"): ADMIN,
+    ("GET", "/admin/rag-quality/runs/{run_id}"): ADMIN,
+    ("GET", "/admin/rag-quality/comparison"): ADMIN,
 }
 GUARDED = sorted(key for key, roles in ROUTES.items() if roles)
 SWITCHES = (
@@ -96,6 +99,7 @@ SWITCHES = (
     "teacher_signals_enabled",
     "student_preferences_enabled",
     "llm_usage_dashboard_enabled",
+    "ai_quality_dashboard_enabled",
     "practice_questions_enabled",
     "student_practice_enabled",
     "practice_history_enabled",
@@ -119,6 +123,7 @@ def call(client: TestClient, method: str, path: str, token: str | None, subject:
         conversation_id=uuid.uuid4(),
         question_id=uuid.uuid4(),
         attempt_id=uuid.uuid4(),
+        run_id="0" * 16,
     )
     headers = bearer(token) if token else {}
     body: dict[str, Any] | None = {} if method in {"POST", "PUT"} else None

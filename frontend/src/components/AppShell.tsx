@@ -126,6 +126,13 @@ export function AppShell() {
         >
           {main.length > 0 ? (
             <nav aria-label={strings.nav.label}>
+              {role === 'admin' ? (
+                <p
+                  className={`px-3 pb-1 text-xs font-semibold tracking-wide text-ink-muted uppercase ${collapsed ? 'md:sr-only' : ''}`}
+                >
+                  {strings.nav.administration}
+                </p>
+              ) : null}
               <NavList items={main} collapsed={collapsed} onChoose={close} />
             </nav>
           ) : null}

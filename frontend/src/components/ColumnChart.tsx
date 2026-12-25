@@ -9,6 +9,10 @@ export interface ColumnChartProps {
   rows: readonly { key: string; label: string; values: readonly (number | null)[] }[]
   /** Read in place of a value that was withheld or is not known. */
   unknown: string
+  /** How a value is written; a count by default. */
+  format?: (value: number) => string
+  /** The top of the scale; the largest value by default. */
+  scale?: number
 }
 
 const TONES = { accent: 'bg-accent', alt: 'bg-chart-alt' } as const
@@ -44,8 +48,16 @@ function useScrollingPlot(periods: number) {
  * Columns drawn for the eye only: the table with the same values is what assistive technology reads
  * (and what a narrow screen shows). A missing value has no column, never a zero.
  */
-export function ColumnChart({ title, series, rows, unknown }: ColumnChartProps) {
-  const maximum = Math.max(0, ...rows.flatMap((row) => row.values.map((value) => value ?? 0)))
+export function ColumnChart({
+  title,
+  series,
+  rows,
+  unknown,
+  format = formatCount,
+  scale,
+}: ColumnChartProps) {
+  const maximum =
+    scale ?? Math.max(0, ...rows.flatMap((row) => row.values.map((value) => value ?? 0)))
   const { box, overflows } = useScrollingPlot(rows.length)
   return (
     <div className="flex min-w-0 flex-col gap-3">
@@ -93,9 +105,7 @@ export function ColumnChart({ title, series, rows, unknown }: ColumnChartProps) 
                       key={entry.label}
                       className="flex h-full max-w-16 min-w-0 flex-1 flex-col items-center justify-end gap-1"
                     >
-                      <span className="text-xs font-semibold tabular-nums">
-                        {formatCount(value)}
-                      </span>
+                      <span className="text-xs font-semibold tabular-nums">{format(value)}</span>
                       <span
                         data-column
                         className={`block w-full rounded-t ${TONES[entry.tone]}`}

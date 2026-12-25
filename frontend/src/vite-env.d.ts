@@ -16,6 +16,7 @@ interface ImportMetaEnv {
   readonly VITE_PRACTICE_HISTORY_ENABLED?: string
   readonly VITE_LEARNING_PROGRESS_ENABLED?: string
   readonly VITE_ADAPTIVE_RECOMMENDATIONS_ENABLED?: string
+  readonly VITE_AI_QUALITY_DASHBOARD_ENABLED?: string
 }
 
 interface ImportMeta {

@@ -92,3 +92,11 @@ export function adaptiveRecommendationsEnabled(): boolean {
     learningProgressEnabled() && import.meta.env.VITE_ADAPTIVE_RECOMMENDATIONS_ENABLED === 'true'
   )
 }
+
+/**
+ * Switch of the quality screen of an administrator (change `ai-quality-dashboard`). It only hides
+ * the screen and its link: the role and the backend `AI_QUALITY_DASHBOARD_ENABLED` decide.
+ */
+export function aiQualityDashboardEnabled(): boolean {
+  return import.meta.env.VITE_AI_QUALITY_DASHBOARD_ENABLED === 'true'
+}

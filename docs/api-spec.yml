@@ -1532,6 +1532,93 @@ paths:
         '500': { $ref: '#/components/responses/InternalError' }
         '503': { $ref: '#/components/responses/ServiceUnavailable' }
 
+  /admin/rag-quality/runs:
+    get:
+      tags: [Administration]
+      summary: Stored evaluation runs of the RAG for an administrator (disabled by default)
+      description: |
+        Judged evaluation results of the fictitious golden set that ship with the backend (change
+        `ai-quality-dashboard`): no model is called and nothing is written. Only an `admin`: a student or a
+        teacher gets 403 and an anonymous caller 401, whatever the settings are. Switched off unless
+        `AI_QUALITY_DASHBOARD_ENABLED` is `true` (default `false`): while off an administrator gets 404.
+        No text of a question, answer, reference or source is returned. Means are of the answered cases;
+        abstentions are counted apart. A value that was never recorded is `null`, never zero. A stored
+        result that cannot be read is left out and counted in `unreadable_count`.
+      parameters:
+        - name: engine
+          in: query
+          required: false
+          schema: { type: string, enum: [ragas, deepeval] }
+      responses:
+        '200':
+          description: Runs, newest first
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RunList' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/ValidationError' }
+        '500': { $ref: '#/components/responses/InternalError' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
+
+  /admin/rag-quality/runs/{run_id}:
+    get:
+      tags: [Administration]
+      summary: One evaluation run with its cases (administrator)
+      description: |
+        Same access rules as the list. The DeepEval score of an abstention is not returned
+        (`score: null`, `withheld: abstention`).
+      parameters:
+        - name: run_id
+          in: path
+          required: true
+          schema: { type: string, pattern: '^[0-9a-f]{16}$' }
+      responses:
+        '200':
+          description: The run
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RunDetail' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/ValidationError' }
+        '500': { $ref: '#/components/responses/InternalError' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
+
+  /admin/rag-quality/comparison:
+    get:
+      tags: [Administration]
+      summary: Comparison of two compatible evaluation runs (administrator)
+      description: |
+        Same access rules as the list. Runs are compared only when engine, engine version, judge model,
+        golden set digest, reference digest, metric settings and endpoint kind are equal; otherwise
+        `incompatible` names the fields and no difference is returned. `changes` lists cases to review: a
+        score that moved more than the declared noise of its metric (zero if none) or is no longer scored.
+        The same run twice is 422.
+      parameters:
+        - name: baseline
+          in: query
+          required: true
+          schema: { type: string, pattern: '^[0-9a-f]{16}$' }
+        - name: run
+          in: query
+          required: true
+          schema: { type: string, pattern: '^[0-9a-f]{16}$' }
+      responses:
+        '200':
+          description: Differences, or why there are none
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RunComparison' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/ValidationError' }
+        '500': { $ref: '#/components/responses/InternalError' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
+
 components:
   securitySchemes:
     bearerAuth:
@@ -1669,6 +1756,167 @@ components:
         days: { type: array, items: { $ref: '#/components/schemas/UsageDay' } }
         rows: { type: array, items: { $ref: '#/components/schemas/UsageModelDay' } }
         budget: { $ref: '#/components/schemas/UsageBudget' }
+    VersionedDigest:
+      type: object
+      required: [version, digest]
+      properties:
+        version: { type: string }
+        digest: { type: string }
+    JudgeTokens:
+      type: object
+      required: [input, output]
+      properties:
+        input: { type: integer }
+        output: { type: integer }
+    MetricAggregate:
+      type: object
+      required: [mean, scored, total]
+      properties:
+        mean: { type: number, nullable: true }
+        scored: { type: integer }
+        total: { type: integer }
+    Controls:
+      type: object
+      required: [detected, total]
+      properties:
+        detected: { type: integer }
+        total: { type: integer }
+    LabelAgreement:
+      type: object
+      required: [agreed, total, labels_origin]
+      properties:
+        agreed: { type: integer }
+        total: { type: integer }
+        labels_origin: { type: string, enum: [ai_assisted, human] }
+    RunSummary:
+      type: object
+      required: [run_id, date, revision, engine, engine_version, judge_model, generator_model, endpoint, trial_passed, golden_set, references, series, is_baseline, decision, requests, judge_tokens, retries, generation_latency_ms, controls, label_agreement, aggregates, case_count, answered_count, abstention_count, not_scored_count]
+      properties:
+        run_id: { type: string }
+        date: { type: string, format: date }
+        revision: { type: string }
+        engine: { type: string, enum: [ragas, deepeval] }
+        engine_version: { type: string }
+        judge_model: { type: string }
+        generator_model: { type: string }
+        endpoint: { type: string }
+        trial_passed: { type: boolean, nullable: true }
+        golden_set: { $ref: '#/components/schemas/VersionedDigest' }
+        references: { $ref: '#/components/schemas/VersionedDigest' }
+        series: { type: string, description: "Opaque. Two runs share it exactly when they are comparable" }
+        is_baseline: { type: boolean }
+        decision: { type: string, nullable: true, enum: [go_limited] }
+        requests: { type: integer, description: Requests to the judge, not to the generator }
+        judge_tokens: { $ref: '#/components/schemas/JudgeTokens' }
+        retries: { type: integer, nullable: true }
+        generation_latency_ms: { type: integer, nullable: true, description: Not recorded by the current format }
+        controls: { nullable: true, allOf: [{ $ref: '#/components/schemas/Controls' }] }
+        label_agreement: { nullable: true, allOf: [{ $ref: '#/components/schemas/LabelAgreement' }] }
+        aggregates:
+          type: object
+          additionalProperties: { $ref: '#/components/schemas/MetricAggregate' }
+        case_count: { type: integer }
+        answered_count: { type: integer }
+        abstention_count: { type: integer }
+        not_scored_count: { type: integer }
+    RunList:
+      type: object
+      required: [runs, unreadable_count]
+      properties:
+        runs: { type: array, items: { $ref: '#/components/schemas/RunSummary' } }
+        unreadable_count: { type: integer }
+    CaseMetric:
+      type: object
+      required: [metric, score, not_scored_reason, withheld]
+      properties:
+        metric: { type: string }
+        score: { type: number, nullable: true }
+        not_scored_reason: { type: string, nullable: true }
+        withheld: { type: string, nullable: true, enum: [abstention] }
+    CaseResult:
+      type: object
+      required: [case_id, kind, abstention, error_types, classification, metrics]
+      properties:
+        case_id: { type: string }
+        kind: { type: string }
+        abstention: { type: boolean }
+        error_types: { type: array, items: { type: string } }
+        classification:
+          type: string
+          enum: [recorded, not_classified, not_performed]
+          description: "An empty error_types means no error only when recorded."
+        metrics: { type: array, items: { $ref: '#/components/schemas/CaseMetric' } }
+    RunDetail:
+      type: object
+      required: [run_id, date, revision, engine, engine_version, judge_model, generator_model, endpoint, trial_passed, golden_set, references, series, is_baseline, decision, requests, judge_tokens, retries, generation_latency_ms, controls, label_agreement, aggregates, case_count, answered_count, abstention_count, not_scored_count, metric_settings, cases]
+      properties:
+        run_id: { type: string }
+        date: { type: string, format: date }
+        revision: { type: string }
+        engine: { type: string, enum: [ragas, deepeval] }
+        engine_version: { type: string }
+        judge_model: { type: string }
+        generator_model: { type: string }
+        endpoint: { type: string }
+        trial_passed: { type: boolean, nullable: true }
+        golden_set: { $ref: '#/components/schemas/VersionedDigest' }
+        references: { $ref: '#/components/schemas/VersionedDigest' }
+        series: { type: string, description: "Opaque. Two runs share it exactly when they are comparable" }
+        is_baseline: { type: boolean }
+        decision: { type: string, nullable: true, enum: [go_limited] }
+        requests: { type: integer, description: Requests to the judge, not to the generator }
+        judge_tokens: { $ref: '#/components/schemas/JudgeTokens' }
+        retries: { type: integer, nullable: true }
+        generation_latency_ms: { type: integer, nullable: true, description: Not recorded by the current format }
+        controls: { nullable: true, allOf: [{ $ref: '#/components/schemas/Controls' }] }
+        label_agreement: { nullable: true, allOf: [{ $ref: '#/components/schemas/LabelAgreement' }] }
+        aggregates:
+          type: object
+          additionalProperties: { $ref: '#/components/schemas/MetricAggregate' }
+        case_count: { type: integer }
+        answered_count: { type: integer }
+        abstention_count: { type: integer }
+        not_scored_count: { type: integer }
+        metric_settings:
+          type: object
+          additionalProperties:
+            anyOf:
+              - { type: string }
+              - { type: integer }
+              - { type: number }
+              - { type: boolean }
+              - { type: array, items: { type: string } }
+        cases: { type: array, items: { $ref: '#/components/schemas/CaseResult' } }
+    MetricComparison:
+      type: object
+      required: [metric, baseline_mean, run_mean, noise, baseline_scored, baseline_total, run_scored, run_total, same_cases]
+      properties:
+        metric: { type: string }
+        baseline_mean: { type: number, nullable: true }
+        run_mean: { type: number, nullable: true }
+        noise: { type: number }
+        baseline_scored: { type: integer }
+        baseline_total: { type: integer }
+        run_scored: { type: integer, nullable: true }
+        run_total: { type: integer, nullable: true }
+        same_cases: { type: boolean, description: "The answered cases with a score are the same on both sides" }
+    CaseChange:
+      type: object
+      required: [case_id, metric, before, after]
+      properties:
+        case_id: { type: string }
+        metric: { type: string }
+        before: { type: number }
+        after: { type: number, nullable: true }
+    RunComparison:
+      type: object
+      required: [baseline_run_id, run_id, incompatible, metrics, changes]
+      properties:
+        baseline_run_id: { type: string }
+        run_id: { type: string }
+        incompatible: { type: array, items: { type: string } }
+        metrics: { type: array, items: { $ref: '#/components/schemas/MetricComparison' } }
+        changes: { type: array, items: { $ref: '#/components/schemas/CaseChange' } }
     PreferencesUpdate:
       type: object
       additionalProperties: false

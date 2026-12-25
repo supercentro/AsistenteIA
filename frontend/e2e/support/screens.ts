@@ -1,5 +1,6 @@
 import type { Page } from '@playwright/test'
 import type { components } from '../../src/types/api.generated.ts'
+import { DEEPEVAL_ID, runDetail, runList } from '../../src/tests/quality.ts'
 import { usage } from '../../src/tests/usage.ts'
 import {
   mockApi,
@@ -291,6 +292,8 @@ const teacherHandlers: Handlers = {
 const adminHandlers: Handlers = {
   ...signInHandlers(admin),
   'GET /admin/llm-usage': ok(usage()),
+  'GET /admin/rag-quality/runs': ok(runList()),
+  [`GET /admin/rag-quality/runs/${DEEPEVAL_ID}`]: ok(runDetail()),
 }
 
 export interface Screen {
@@ -414,4 +417,7 @@ export const SCREENS: readonly Screen[] = [
   signedIn('teacher-recommendations', teacher, teacherHandlers, `${BASE}/activity/recommendations`),
   signedIn('admin-home', admin, adminHandlers, '/admin'),
   signedIn('admin-usage', admin, adminHandlers, '/admin/usage'),
+  signedIn('admin-quality', admin, adminHandlers, '/admin/quality'),
+  signedIn('admin-quality-runs', admin, adminHandlers, '/admin/quality?tab=runs'),
+  signedIn('admin-quality-cases', admin, adminHandlers, '/admin/quality?tab=cases'),
 ]

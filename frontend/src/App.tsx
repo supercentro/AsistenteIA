@@ -9,6 +9,7 @@ import { RequireConsent } from './components/RequireConsent'
 import { RequireRole } from './components/RequireRole'
 import { RoleHome } from './components/RoleHome'
 import {
+  aiQualityDashboardEnabled,
   llmUsageDashboardEnabled,
   learningProgressEnabled,
   practiceHistoryEnabled,
@@ -43,6 +44,7 @@ const ChatPage = lazy(() => import('./pages/ChatPage'))
 const AccountPage = lazy(() => import('./pages/AccountPage'))
 const AdminHomePage = lazy(() => import('./pages/AdminHomePage'))
 const AdminUsagePage = lazy(() => import('./pages/AdminUsagePage'))
+const AdminQualityPage = lazy(() => import('./pages/AdminQualityPage'))
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
 
 export default function App() {
@@ -110,6 +112,9 @@ export default function App() {
                   <Route path="/admin" element={<AdminHomePage />} />
                   {llmUsageDashboardEnabled() ? (
                     <Route path="/admin/usage" element={<AdminUsagePage />} />
+                  ) : null}
+                  {aiQualityDashboardEnabled() ? (
+                    <Route path="/admin/quality" element={<AdminQualityPage />} />
                   ) : null}
                 </Route>
                 <Route element={<RequireRole roles={['student']} />}>

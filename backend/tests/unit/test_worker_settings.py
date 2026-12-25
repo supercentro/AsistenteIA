@@ -60,6 +60,7 @@ API_ONLY = {
     "chat_rate_limit",
     "llm_usage_metering_enabled",
     "llm_usage_dashboard_enabled",
+    "ai_quality_dashboard_enabled",
     "llm_usage_retention_days",
     "llm_usage_daily_attempts_limit",
     "llm_usage_monthly_cost_limit_usd",
