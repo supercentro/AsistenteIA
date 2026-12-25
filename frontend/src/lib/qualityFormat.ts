@@ -61,6 +61,40 @@ export function referenceRun(runs: readonly QualityRun[], engine: Engine): Quali
   return own.find((run) => run.is_baseline) ?? own[0]
 }
 
+/** The status of a run, then what it must not be read without. */
+export function statusLabels(assessment: QualityRun['assessment']): string[] {
+  const states = strings.quality.assessment.status
+  const { status, calibrated, coverage_complete: complete } = assessment
+  const labels: string[] = [states[status]]
+  if (complete === false && status !== 'incomplete') labels.push(states.incomplete)
+  const compared = status !== 'not_comparable' && status !== 'no_reference'
+  if (!calibrated && compared && status !== 'uncalibrated') labels.push(states.uncalibrated)
+  return labels
+}
+
+/**
+ * The runs of an engine to read next to the one with the figures: the newest day of each series and
+ * every regression, so that no later run hides one. Runs come newest first.
+ */
+export function otherRuns(runs: readonly QualityRun[], shown: QualityRun): QualityRun[] {
+  const newest = new Map<string, string>()
+  return runs.filter((run) => {
+    if (run.engine !== shown.engine || run.run_id === shown.run_id || run.is_baseline) return false
+    if (!newest.has(run.series)) newest.set(run.series, run.date)
+    return run.assessment.status === 'regression' || newest.get(run.series) === run.date
+  })
+}
+
+/** What a chart point must carry, or nothing. */
+export function chartNote({ assessment }: QualityRun): string | undefined {
+  const notes = strings.quality.assessment.chart
+  const found = [
+    assessment.status === 'regression' ? notes.regression : null,
+    assessment.coverage_complete === false ? notes.incomplete : null,
+  ].filter(Boolean)
+  return found.length ? found.join(' · ') : undefined
+}
+
 export function hasComparableRuns(runs: readonly QualityRun[]): boolean {
   return ENGINES.some((engine) => runs.filter((run) => run.engine === engine).length > 1)
 }

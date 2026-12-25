@@ -5,11 +5,10 @@ comparison.py`), written again because the application never imports the tests.
 """
 
 import datetime
-import hashlib
-import json
 
 from app.core.errors import NotFoundError, SameRunComparisonError
 from app.repositories.rag_quality_repository import (
+    Calibrations,
     RagQualityRepository,
     StoredQuality,
     StoredRun,
@@ -25,11 +24,12 @@ from app.schemas.rag_quality import (
     RunDetail,
     RunList,
     RunSummary,
-    SettingValue,
     StoredCase,
     StoredMetric,
     StoredResult,
 )
+from app.services.rag_quality_assessment import assess, incompatible_fields
+from app.services.rag_quality_assessment import series as _series
 
 
 def _withheld(result: StoredResult, case: StoredCase) -> bool:
@@ -54,28 +54,6 @@ def _classification(run: StoredRun, case: StoredCase) -> Classification:
     return "recorded"
 
 
-def _producer_fields(result: StoredResult) -> dict[str, str | dict[str, SettingValue]]:
-    """What two runs must share to be compared."""
-    return {
-        "engine": result.engine,
-        "engine_version": result.engine_version,
-        "judge_model": result.judge_model,
-        "golden_set_digest": result.golden_set.digest,
-        "reference_digest": result.references.digest,
-        "metric_settings": result.metric_settings,
-        "endpoint": result.endpoint,
-    }
-
-
-def _canonical(value: object) -> str:
-    """One notion of "equal" for the series and the comparison: 1 and 1.0 differ."""
-    return json.dumps(value, sort_keys=True)
-
-
-def _series(result: StoredResult) -> str:
-    return hashlib.sha256(_canonical(_producer_fields(result)).encode("utf-8")).hexdigest()[:12]
-
-
 def _scored_cases(result: StoredResult, metric: str) -> set[str]:
     """The answered cases a mean of this metric is computed over."""
     return {
@@ -87,10 +65,11 @@ def _scored_cases(result: StoredResult, metric: str) -> set[str]:
     }
 
 
-def _summary(run: StoredRun) -> RunSummary:
+def _summary(run: StoredRun, stored: StoredQuality) -> RunSummary:
     result, facts = run.result, run.presentation
     abstentions = sum(1 for case in result.cases if case.abstention)
     return RunSummary(
+        assessment=assess(run, stored.runs, stored.calibrations),
         run_id=result.run_id,
         date=datetime.date.fromisoformat(result.date),
         revision=result.revision,
@@ -125,13 +104,13 @@ def _summary(run: StoredRun) -> RunSummary:
     )
 
 
-def _incompatible(base: StoredResult, new: StoredResult) -> list[str]:
-    after = _producer_fields(new)
-    before = _producer_fields(base)
-    return [name for name in before if _canonical(before[name]) != _canonical(after[name])]
+def _noise(calibrations: Calibrations, base: StoredResult, metric: str) -> float:
+    """The calibrated noise of a metric in the series of `base`, zero if none."""
+    found = calibrations.get((_series(base), metric))
+    return found.noise if found else 0.0
 
 
-def _changes(base: StoredResult, new: StoredResult, noise: dict[str, float]) -> list[CaseChange]:
+def _changes(base: StoredResult, new: StoredResult, calibrations: Calibrations) -> list[CaseChange]:
     after_of = {case.case_id: case for case in new.cases}
     changes: list[CaseChange] = []
     for case in base.cases:
@@ -145,7 +124,10 @@ def _changes(base: StoredResult, new: StoredResult, noise: dict[str, float]) -> 
             if metric.score is None:
                 continue
             after = scores.get(metric.metric)
-            if after is None or abs(after - metric.score) > noise.get(metric.metric, 0.0) + 1e-9:
+            if (
+                after is None
+                or abs(after - metric.score) > _noise(calibrations, base, metric.metric) + 1e-9
+            ):
                 changes.append(
                     CaseChange(
                         case_id=case.case_id,
@@ -164,16 +146,19 @@ class RagQualityService:
     def list_runs(self, engine: Engine | None = None) -> RunList:
         stored = self._repository.load()
         runs = [
-            _summary(run) for run in stored.runs if engine is None or run.result.engine == engine
+            _summary(run, stored)
+            for run in stored.runs
+            if engine is None or run.result.engine == engine
         ]
         runs.sort(key=lambda run: (run.date, run.run_id), reverse=True)
         return RunList(runs=runs, unreadable_count=stored.unreadable)
 
     def get_run(self, run_id: str) -> RunDetail:
-        run = self._find(self._repository.load(), run_id)
+        stored = self._repository.load()
+        run = self._find(stored, run_id)
         result = run.result
         return RunDetail(
-            **_summary(run).model_dump(),
+            **_summary(run, stored).model_dump(),
             metric_settings=result.metric_settings,
             cases=[
                 CaseResult(
@@ -194,7 +179,7 @@ class RagQualityService:
         stored = self._repository.load()
         base = self._find(stored, baseline_id).result
         new = self._find(stored, run_id).result
-        incompatible = _incompatible(base, new)
+        incompatible = incompatible_fields(base, new)
         metrics: list[MetricComparison] = []
         if not incompatible:
             for name, before in base.aggregates.items():
@@ -204,7 +189,7 @@ class RagQualityService:
                         metric=name,
                         baseline_mean=before.mean,
                         run_mean=after.mean if after else None,
-                        noise=stored.noise.get(name, 0.0),
+                        noise=_noise(stored.calibrations, base, name),
                         baseline_scored=before.scored,
                         baseline_total=before.total,
                         run_scored=after.scored if after else None,
@@ -217,7 +202,7 @@ class RagQualityService:
             run_id=run_id,
             incompatible=incompatible,
             metrics=metrics,
-            changes=[] if incompatible else _changes(base, new, stored.noise),
+            changes=[] if incompatible else _changes(base, new, stored.calibrations),
         )
 
     @staticmethod

@@ -43,6 +43,9 @@ def test_an_administrator_reads_the_stored_runs(api: TestClient, make_user: Make
 
     assert [run["run_id"] for run in listing["runs"]] == [DEEPEVAL, RAGAS]
     assert listing["unreadable_count"] == 0
+    assert [run["assessment"]["status"] for run in listing["runs"]] == ["reference"] * 2
+    assert not any(run["assessment"]["calibrated"] for run in listing["runs"])
+    assert detail["assessment"]["status"] == "reference"
     assert len(detail["cases"]) == 32
     withheld = [c for c in detail["cases"] if c["abstention"]]
     assert len(withheld) == 4

@@ -7,6 +7,9 @@ from typing import Any
 
 import pytest
 
+from app.schemas.rag_quality import StoredResult
+from app.services.rag_quality_assessment import series
+
 BACKEND = Path(__file__).resolve().parents[2]
 DATA = BACKEND / "app" / "quality_data"
 ARCHIVE = BACKEND.parent / "openspec" / "changes" / "archive"
@@ -52,16 +55,20 @@ DERIVED = {
 def test_every_hand_written_value_has_a_derivation() -> None:
     for name, entry in manifest().items():
         assert set(entry["presentation"]) <= DERIVED.get(name, set()), name
-    # A declared noise would need its measurement and a test of it.
-    assert load(DATA / "index.json")["noise"] == {}
+    # A calibration needs its measurement runs as archived evidence and a test that derives it.
+    assert load(DATA / "index.json")["calibrations"] == []
 
 
-def test_each_engine_has_one_baseline() -> None:
+def test_each_series_has_one_baseline() -> None:
     # The entries, not `manifest()`: by file name a repeated one would disappear.
     entries = load(DATA / "index.json")["runs"]
-    engines = [load(DATA / entry["file"])["engine"] for entry in entries if entry["baseline"]]
+    found = [
+        series(StoredResult.model_validate_json((DATA / entry["file"]).read_text(encoding="utf-8")))
+        for entry in entries
+        if entry["baseline"]
+    ]
 
-    assert sorted(engines) == sorted(set(engines))
+    assert len(found) == 2 and len(found) == len(set(found))
 
 
 def test_every_run_of_the_manifest_is_derived_from_archived_evidence() -> None:

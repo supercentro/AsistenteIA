@@ -8,6 +8,26 @@ export const LATER_ID = 'c'.repeat(16)
 
 const mean = (value: number) => ({ mean: value, scored: 28, total: 28 })
 
+/** The assessment of a reference run with nothing calibrated, as the shipped runs read. */
+export function assessment(changes: Partial<Schemas['Assessment']> = {}): Schemas['Assessment'] {
+  return {
+    status: 'reference',
+    reference_run_id: RAGAS_ID,
+    calibrated: false,
+    coverage_complete: null,
+    incompatible: [],
+    lost_answers: [],
+    gained_answers: [],
+    missing_cases: [],
+    lost_scores: [],
+    reference_missing_cases: [],
+    reference_unscored: [],
+    review_cases: [],
+    metrics: [],
+    ...changes,
+  }
+}
+
 export function qualityRun(changes: Partial<Schemas['RunSummary']> = {}): Schemas['RunSummary'] {
   return {
     run_id: RAGAS_ID,
@@ -39,6 +59,7 @@ export function qualityRun(changes: Partial<Schemas['RunSummary']> = {}): Schema
     answered_count: 28,
     abstention_count: 4,
     not_scored_count: 0,
+    assessment: assessment(),
     ...changes,
   }
 }
@@ -46,6 +67,7 @@ export function qualityRun(changes: Partial<Schemas['RunSummary']> = {}): Schema
 export function deepevalRun(changes: Partial<Schemas['RunSummary']> = {}): Schemas['RunSummary'] {
   return qualityRun({
     run_id: DEEPEVAL_ID,
+    assessment: assessment({ reference_run_id: DEEPEVAL_ID }),
     date: '2026-12-24',
     engine: 'deepeval',
     engine_version: '4.3.7',

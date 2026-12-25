@@ -5,6 +5,7 @@ import {
   formatWhole,
   hasComparableRuns,
   metricName,
+  otherRuns,
   referenceRun,
   runDay,
   runTag,
@@ -13,6 +14,7 @@ import { strings } from '../lib/strings.es'
 import { PANEL } from '../lib/styles'
 import type { QualityRun } from '../types/api'
 import { Icon, type IconName } from './icons'
+import { QualityStatus } from './QualityAssessment'
 import { QualityTable } from './QualityTable'
 
 const text = strings.quality
@@ -129,7 +131,16 @@ function Fact({ label, value, note }: { label: string; value: string; note: stri
   )
 }
 
-function EnginePanel({ run, tag }: { run: QualityRun; tag: string | null }) {
+function EnginePanel({
+  run,
+  others,
+  tag,
+}: {
+  run: QualityRun
+  /** Later or other runs of the engine, each with its own status. */
+  others: readonly QualityRun[]
+  tag: string | null
+}) {
   const id = `engine-${run.engine}`
   const chip = run.decision === 'go_limited' ? text.goLimited : run.is_baseline && text.baseline
   const metrics = Object.keys(run.aggregates).sort(
@@ -153,6 +164,15 @@ function EnginePanel({ run, tag }: { run: QualityRun; tag: string | null }) {
           {text.summary.engineLine(formatDay(run.date), run.answered_count)}
           {tag ? ` · ${tag}` : null}
         </p>
+        <p className="mt-1">
+          <QualityStatus run={run} />
+        </p>
+        {others.map((other) => (
+          <p key={other.run_id} className="mt-1 flex flex-wrap items-center gap-2 text-sm">
+            {text.assessment.latest(formatDay(other.date))}
+            <QualityStatus run={other} />
+          </p>
+        ))}
       </div>
       <dl className="flex flex-col gap-3">
         {metrics.map((metric, at) => (
@@ -211,7 +231,12 @@ export function QualitySummary({ runs }: { runs: readonly QualityRun[] }) {
       </div>
       <div className="grid gap-4 xl:grid-cols-2">
         {reference.map((run) => (
-          <EnginePanel key={run.run_id} run={run} tag={runTag(run, runs)} />
+          <EnginePanel
+            key={run.run_id}
+            run={run}
+            others={otherRuns(runs, run)}
+            tag={runTag(run, runs)}
+          />
         ))}
       </div>
       <div className={`${PANEL} flex items-center gap-4 px-5 py-3 text-sm`}>

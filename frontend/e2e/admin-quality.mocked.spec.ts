@@ -1,5 +1,14 @@
 import { expect, test, type Page } from '@playwright/test'
-import { DEEPEVAL_ID, runDetail, runList } from '../src/tests/quality.ts'
+import { join } from 'node:path'
+import {
+  assessment,
+  DEEPEVAL_ID,
+  deepevalRun,
+  LATER_ID,
+  qualityRun,
+  runDetail,
+  runList,
+} from '../src/tests/quality.ts'
 import { mockApi, signInHandlers, student, teacher, type Handlers } from './support/mockApi.ts'
 
 const admin = { ...teacher, name: 'Alex Admin', email: 'admin@example.com', role: 'admin' as const }
@@ -57,6 +66,93 @@ test('an administrator reads the quality results in both themes and at phone wid
   }
   await expect(page.getByRole('table', { name: 'Casos de la ejecución' })).toBeVisible()
   expect(new Set(reads)).toEqual(new Set(['GET']))
+})
+
+const AXE = join(process.cwd(), 'node_modules', 'axe-core', 'axe.min.js')
+
+async function expectNoViolations(page: Page) {
+  await page.addScriptTag({ path: AXE })
+  const found = await page.evaluate(async () => {
+    const axe = (window as unknown as { axe: typeof import('axe-core') }).axe
+    const result = await axe.run(document)
+    return result.violations
+      .filter((item) => item.impact === 'serious' || item.impact === 'critical')
+      .map((item) => `${item.id}: ${item.nodes.map((node) => node.target.join(' ')).join(', ')}`)
+  })
+  expect(found).toEqual([])
+}
+
+/** Synthetic later runs: one that lost an answer and one that only lacks cases. */
+const laterRuns = [
+  deepevalRun({
+    run_id: LATER_ID,
+    date: '2027-01-05',
+    is_baseline: false,
+    answered_count: 27,
+    assessment: assessment({
+      status: 'regression',
+      coverage_complete: true,
+      lost_answers: ['ans-lost'],
+    }),
+  }),
+  qualityRun({
+    run_id: 'd'.repeat(16),
+    date: '2027-01-06',
+    is_baseline: false,
+    case_count: 20,
+    answered_count: 18,
+    assessment: assessment({
+      status: 'incomplete',
+      coverage_complete: false,
+      missing_cases: ['ans-gone'],
+    }),
+  }),
+]
+
+test('the reference state, a regression and an incomplete run read in words', async ({ page }) => {
+  let list = runList()
+  await mockApi(page, {
+    ...signInHandlers(admin),
+    'GET /admin/rag-quality/runs': () => ({ status: 200, body: list }),
+  })
+  await signIn(page, admin.email)
+  await page.getByRole('navigation').getByRole('link', { name: 'Calidad de IA' }).click()
+
+  const ragas = page.getByRole('region', { name: 'RAGAS' })
+  await expect(ragas).toContainText('Referencia')
+  await expect(ragas).toContainText('Umbrales sin calibrar')
+  await expect(page.getByText('Sin regresión detectada')).toHaveCount(0)
+
+  list = runList([...laterRuns, deepevalRun(), qualityRun()])
+  await page.getByRole('tab', { name: 'Ejecuciones' }).click()
+  await page.reload()
+  await signIn(page, admin.email)
+  await page.getByRole('navigation').getByRole('link', { name: 'Calidad de IA' }).click()
+  await expect(page.getByRole('region', { name: 'DeepEval' })).toContainText('Regresión')
+  await expect(ragas).toContainText('Ejecución incompleta')
+  await page.getByRole('tab', { name: 'Ejecuciones' }).click()
+
+  const reasons = page.getByRole('region', { name: 'Evaluación frente a la referencia' })
+  await expect(reasons).toContainText('Respuestas perdidas: ans-lost')
+  await expect(reasons).toContainText('Casos ausentes: ans-gone')
+  await expect(
+    page.getByRole('table', { name: 'Histórico: Corrección experimental' }),
+  ).toContainText('Regresión')
+  // The history tables show every column without scrolling on a desktop window.
+  for (const table of await page.getByRole('group', { name: /^Histórico/ }).all()) {
+    expect(await table.evaluate((box) => box.scrollWidth <= box.clientWidth)).toBe(true)
+  }
+
+  for (const theme of ['dark', 'light']) {
+    await page.getByRole('banner').getByRole('combobox').selectOption(theme)
+    for (const width of [1280, 360]) {
+      await page.setViewportSize({ width, height: 900 })
+      expect(await noOverflow(page)).toBe(true)
+      await expectNoViolations(page)
+    }
+    await page.setViewportSize({ width: 1280, height: 900 })
+  }
+  await page.screenshot({ path: 'test-results/quality-assessment.png', fullPage: true })
 })
 
 for (const [role, user] of [

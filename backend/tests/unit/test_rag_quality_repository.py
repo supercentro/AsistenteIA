@@ -8,19 +8,19 @@ from typing import Any
 import pytest
 
 from app.repositories.rag_quality_repository import RagQualityRepository
-from tests.unit.quality_support import result, write
+from tests.unit.quality_support import calibration, result, write
 
 SECRET = "sentinel-text-of-a-file"
 
 
 def test_valid_results_are_read_with_their_manifest_facts(tmp_path: Path) -> None:
-    write(tmp_path, {"a.json": result()}, noise={"ragas.faithfulness": 0.1})
+    write(tmp_path, {"a.json": result()}, calibrations=[calibration(result(), noise=0.1)])
 
     stored = RagQualityRepository(tmp_path).load()
 
     assert [run.result.run_id for run in stored.runs] == ["a" * 16]
     assert stored.runs[0].baseline is True
-    assert stored.noise == {"ragas.faithfulness": 0.1}
+    assert [entry.noise for entry in stored.calibrations.values()] == [0.1]
     assert stored.unreadable == 0
 
 
@@ -76,7 +76,7 @@ def test_a_file_name_that_is_not_a_plain_result_is_never_opened(tmp_path: Path, 
     folder = tmp_path / "data"
     folder.mkdir()
     (tmp_path / "a.json").write_text(json.dumps(result()), encoding="utf-8")
-    manifest = {"runs": [{"file": name, "baseline": True, "presentation": {}}], "noise": {}}
+    manifest = {"runs": [{"file": name, "baseline": True, "presentation": {}}], "calibrations": []}
     (folder / "index.json").write_text(json.dumps(manifest), encoding="utf-8")
 
     stored = RagQualityRepository(folder).load()
@@ -99,3 +99,17 @@ def test_the_shipped_results_are_readable() -> None:
 
     assert stored.unreadable == 0
     assert sorted(run.result.engine for run in stored.runs) == ["deepeval", "ragas"]
+
+
+@pytest.mark.parametrize("repeated", ["case", "metric"])
+def test_a_run_with_a_repeated_case_or_metric_is_unreadable(tmp_path: Path, repeated: str) -> None:
+    body = result()
+    first = body["cases"][0]
+    if repeated == "case":
+        body["cases"].insert(0, {**first, "abstention": True})
+    else:
+        first["metrics"].insert(0, {**first["metrics"][0], "score": 0.0})
+
+    stored = RagQualityRepository(write(tmp_path, {"a.json": body})).load()
+
+    assert (stored.runs, stored.unreadable) == ([], 1)

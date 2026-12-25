@@ -6,7 +6,13 @@ import { FOCUS_RING } from '../lib/styles'
 export interface ColumnChartProps {
   title: string
   series: readonly { label: string; tone: 'accent' | 'alt' }[]
-  rows: readonly { key: string; label: string; values: readonly (number | null)[] }[]
+  /** `note`: what the point must not be read without, under its label. */
+  rows: readonly {
+    key: string
+    label: string
+    values: readonly (number | null)[]
+    note?: string | undefined
+  }[]
   /** Read in place of a value that was withheld or is not known. */
   unknown: string
   /** How a value is written; a count by default. */
@@ -119,6 +125,9 @@ export function ColumnChart({
               <span className="h-4 text-center text-xs whitespace-nowrap text-ink-muted">
                 {row.label}
               </span>
+              {row.note ? (
+                <span className="text-center text-xs font-semibold">{row.note}</span>
+              ) : null}
             </div>
           ))}
         </div>
