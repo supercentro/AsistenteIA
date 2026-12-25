@@ -850,4 +850,4 @@ Sources: `openspec/changes/archive/2026-10-27-project-scaffold/` and `.../2026-1
 - **What happened:** a chained command printed the unit result while its integration run was still alive. The next run started on the same database, and the two truncated each other's rows: 234 failures and 329 errors that disappeared when the suite ran alone (1908 passed).
 - **Preventive measure:** before starting a suite, confirm that no earlier run is still alive (the process or container list, not the printed output); one run per test database, or one database per run.
 - **Status:** manual practice.
-- **Evidence:** `openspec/changes/ai-quality-dashboard/reports/2026-12-24-step-N+1-unit-test-and-db-verification.md`.
+- **Evidence:** `openspec/changes/archive/2026-12-25-ai-quality-dashboard/reports/2026-12-24-step-N+1-unit-test-and-db-verification.md`.
