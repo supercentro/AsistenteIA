@@ -235,6 +235,15 @@ SCENARIOS = {
         f"{API}/subjects/{{subject_id}}/practice/{{document_id}}",
     ): "test_published_practice_is_read_under_the_app_role",
     ("GET", f"{API}/admin/llm-usage"): "test_the_usage_figures_are_read_under_the_app_role",
+    ("GET", f"{API}/admin/rag-quality/runs"): "test_quality_results_need_only_the_account_read",
+    (
+        "GET",
+        f"{API}/admin/rag-quality/runs/{{run_id}}",
+    ): "test_quality_results_need_only_the_account_read",
+    (
+        "GET",
+        f"{API}/admin/rag-quality/comparison",
+    ): "test_quality_results_need_only_the_account_read",
 }
 
 
@@ -893,6 +902,24 @@ def test_the_usage_figures_are_read_under_the_app_role(cluster: Cluster, own_dat
     assert response.status_code == 200, response.text
     assert response.json()["totals"]["calls"] == 1
     assert one(cluster, own_database, "SELECT count(*) FROM llm_usage_events") == 1
+
+
+def test_quality_results_need_only_the_account_read(cluster: Cluster, own_database: str) -> None:
+    """Change `ai-quality-dashboard`: the figures come from files; the role reads the account."""
+    admin = insert_user(cluster.admin(own_database), "quality.admin@example.com", UserRole.ADMIN)
+
+    with api(cluster, own_database, ai_quality_dashboard_enabled=True) as client:
+        headers = bearer(login_token(client, admin.email))
+        listing = client.get(f"{API}/admin/rag-quality/runs", headers=headers)
+        first, second = [run["run_id"] for run in listing.json()["runs"]]
+        detail = client.get(f"{API}/admin/rag-quality/runs/{first}", headers=headers)
+        compared = client.get(
+            f"{API}/admin/rag-quality/comparison",
+            params={"baseline": first, "run": second},
+            headers=headers,
+        )
+
+    assert [listing.status_code, detail.status_code, compared.status_code] == [200, 200, 200]
 
 
 def test_published_practice_is_read_under_the_app_role(cluster: Cluster, own_database: str) -> None:

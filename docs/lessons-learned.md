@@ -90,6 +90,7 @@ Sources: `openspec/changes/archive/2026-10-27-project-scaffold/` and `.../2026-1
 | L90 | A summary table or index copied from its entries drifts from them: 16 of 87 rows of this table were missing | lessons-learned (review of 2026-12-20) | pending (manual practice) |
 | L91 | Archiving moves a change's folder, so evidence paths written before it stop resolving | lessons-learned and technical-debt (review of 2026-12-20) | pending (manual practice) |
 | L92 | A fingerprint over the bytes of a checkout differs between Windows and CI | CI of PR #159 (rag-evaluation-framework) | applied to the golden sets (`.gitattributes`) |
+| L93 | A test run left alive in the background shared the test database with the next one and produced hundreds of false failures | ai-quality-dashboard (2026-12-24) | before starting a suite, check that no earlier run of it is still alive; one run per test database |
 
 ## Lessons
 
@@ -843,3 +844,10 @@ Sources: `openspec/changes/archive/2026-10-27-project-scaffold/` and `.../2026-1
 - **Preventive measure:** when a hash of repository files is compared with a recorded value, fix the line endings of those files in `.gitattributes`, and run the tests on a clone with `core.autocrlf=false` before publishing.
 - **Status:** applied to `backend/tests/evaluation/golden_set*/**`; the clone check is a manual practice.
 - **Evidence:** PR #159, backend job (2 failed); `openspec/changes/archive/2026-12-23-rag-evaluation-framework/reports/2026-12-21-tdd-and-mutation-evidence.md`.
+
+### L93. Two suites on one test database fail for no reason
+
+- **What happened:** a chained command printed the unit result while its integration run was still alive. The next run started on the same database, and the two truncated each other's rows: 234 failures and 329 errors that disappeared when the suite ran alone (1908 passed).
+- **Preventive measure:** before starting a suite, confirm that no earlier run is still alive (the process or container list, not the printed output); one run per test database, or one database per run.
+- **Status:** manual practice.
+- **Evidence:** `openspec/changes/ai-quality-dashboard/reports/2026-12-24-step-N+1-unit-test-and-db-verification.md`.

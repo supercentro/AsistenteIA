@@ -2954,6 +2954,159 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/admin/rag-quality/runs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Stored evaluation runs of the RAG for an administrator (disabled by default)
+         * @description Judged evaluation results of the fictitious golden set that ship with the backend (change
+         *     `ai-quality-dashboard`): no model is called and nothing is written. Only an `admin`: a student or a
+         *     teacher gets 403 and an anonymous caller 401, whatever the settings are. Switched off unless
+         *     `AI_QUALITY_DASHBOARD_ENABLED` is `true` (default `false`): while off an administrator gets 404.
+         *     No text of a question, answer, reference or source is returned. Means are of the answered cases;
+         *     abstentions are counted apart. A value that was never recorded is `null`, never zero. A stored
+         *     result that cannot be read is left out and counted in `unreadable_count`.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    engine?: "ragas" | "deepeval";
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Runs, newest first */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["RunList"];
+                    };
+                };
+                401: components["responses"]["Unauthorized"];
+                403: components["responses"]["Forbidden"];
+                404: components["responses"]["NotFound"];
+                422: components["responses"]["ValidationError"];
+                500: components["responses"]["InternalError"];
+                503: components["responses"]["ServiceUnavailable"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/rag-quality/runs/{run_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * One evaluation run with its cases (administrator)
+         * @description Same access rules as the list. The DeepEval score of an abstention is not returned
+         *     (`score: null`, `withheld: abstention`).
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    run_id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The run */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["RunDetail"];
+                    };
+                };
+                401: components["responses"]["Unauthorized"];
+                403: components["responses"]["Forbidden"];
+                404: components["responses"]["NotFound"];
+                422: components["responses"]["ValidationError"];
+                500: components["responses"]["InternalError"];
+                503: components["responses"]["ServiceUnavailable"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/rag-quality/comparison": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Comparison of two compatible evaluation runs (administrator)
+         * @description Same access rules as the list. Runs are compared only when engine, engine version, judge model,
+         *     golden set digest, reference digest, metric settings and endpoint kind are equal; otherwise
+         *     `incompatible` names the fields and no difference is returned. `changes` lists cases to review: a
+         *     score that moved more than the declared noise of its metric (zero if none) or is no longer scored.
+         *     The same run twice is 422.
+         */
+        get: {
+            parameters: {
+                query: {
+                    baseline: string;
+                    run: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Differences, or why there are none */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["RunComparison"];
+                    };
+                };
+                401: components["responses"]["Unauthorized"];
+                403: components["responses"]["Forbidden"];
+                404: components["responses"]["NotFound"];
+                422: components["responses"]["ValidationError"];
+                500: components["responses"]["InternalError"];
+                503: components["responses"]["ServiceUnavailable"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -3051,6 +3204,151 @@ export interface components {
             days: components["schemas"]["UsageDay"][];
             rows: components["schemas"]["UsageModelDay"][];
             budget: components["schemas"]["UsageBudget"];
+        };
+        VersionedDigest: {
+            version: string;
+            digest: string;
+        };
+        JudgeTokens: {
+            input: number;
+            output: number;
+        };
+        MetricAggregate: {
+            mean: number | null;
+            scored: number;
+            total: number;
+        };
+        Controls: {
+            detected: number;
+            total: number;
+        };
+        LabelAgreement: {
+            agreed: number;
+            total: number;
+            /** @enum {string} */
+            labels_origin: "ai_assisted" | "human";
+        };
+        RunSummary: {
+            run_id: string;
+            /** Format: date */
+            date: string;
+            revision: string;
+            /** @enum {string} */
+            engine: "ragas" | "deepeval";
+            engine_version: string;
+            judge_model: string;
+            generator_model: string;
+            endpoint: string;
+            trial_passed: boolean | null;
+            golden_set: components["schemas"]["VersionedDigest"];
+            references: components["schemas"]["VersionedDigest"];
+            /** @description Opaque. Two runs share it exactly when they are comparable */
+            series: string;
+            is_baseline: boolean;
+            /** @enum {string|null} */
+            decision: "go_limited" | null;
+            /** @description Requests to the judge */
+            requests: number;
+            judge_tokens: components["schemas"]["JudgeTokens"];
+            retries: number | null;
+            /** @description Not recorded by the current format */
+            generation_latency_ms: number | null;
+            controls: components["schemas"]["Controls"] | null;
+            label_agreement: components["schemas"]["LabelAgreement"] | null;
+            aggregates: {
+                [key: string]: components["schemas"]["MetricAggregate"];
+            };
+            case_count: number;
+            answered_count: number;
+            abstention_count: number;
+            not_scored_count: number;
+        };
+        RunList: {
+            runs: components["schemas"]["RunSummary"][];
+            unreadable_count: number;
+        };
+        CaseMetric: {
+            metric: string;
+            score: number | null;
+            not_scored_reason: string | null;
+            /** @enum {string|null} */
+            withheld: "abstention" | null;
+        };
+        CaseResult: {
+            case_id: string;
+            kind: string;
+            abstention: boolean;
+            error_types: string[];
+            /**
+             * @description An empty error_types means no error only when recorded.
+             * @enum {string}
+             */
+            classification: "recorded" | "not_classified" | "not_performed";
+            metrics: components["schemas"]["CaseMetric"][];
+        };
+        RunDetail: {
+            run_id: string;
+            /** Format: date */
+            date: string;
+            revision: string;
+            /** @enum {string} */
+            engine: "ragas" | "deepeval";
+            engine_version: string;
+            judge_model: string;
+            generator_model: string;
+            endpoint: string;
+            trial_passed: boolean | null;
+            golden_set: components["schemas"]["VersionedDigest"];
+            references: components["schemas"]["VersionedDigest"];
+            /** @description Opaque. Two runs share it exactly when they are comparable */
+            series: string;
+            is_baseline: boolean;
+            /** @enum {string|null} */
+            decision: "go_limited" | null;
+            /** @description Requests to the judge */
+            requests: number;
+            judge_tokens: components["schemas"]["JudgeTokens"];
+            retries: number | null;
+            /** @description Not recorded by the current format */
+            generation_latency_ms: number | null;
+            controls: components["schemas"]["Controls"] | null;
+            label_agreement: components["schemas"]["LabelAgreement"] | null;
+            aggregates: {
+                [key: string]: components["schemas"]["MetricAggregate"];
+            };
+            case_count: number;
+            answered_count: number;
+            abstention_count: number;
+            not_scored_count: number;
+            metric_settings: {
+                [key: string]: string | number | boolean | string[];
+            };
+            cases: components["schemas"]["CaseResult"][];
+        };
+        MetricComparison: {
+            metric: string;
+            baseline_mean: number | null;
+            run_mean: number | null;
+            noise: number;
+            baseline_scored: number;
+            baseline_total: number;
+            run_scored: number | null;
+            run_total: number | null;
+            /** @description The answered cases with a score are the same on both sides */
+            same_cases: boolean;
+        };
+        CaseChange: {
+            case_id: string;
+            metric: string;
+            before: number;
+            after: number | null;
+        };
+        RunComparison: {
+            baseline_run_id: string;
+            run_id: string;
+            incompatible: string[];
+            metrics: components["schemas"]["MetricComparison"][];
+            changes: components["schemas"]["CaseChange"][];
         };
         /** @description Both choices are optional and closed; nothing else is accepted (no free text, no identifier). */
         PreferencesUpdate: {

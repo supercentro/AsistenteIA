@@ -160,6 +160,8 @@ class Settings(WorkerSettings):
     # Change `llm-usage-dashboard`: the aggregated figures for an `admin`. Off: the route answers
     # 404 and the price list is not read. Set the other four as for the commands (`.env.cli`).
     llm_usage_dashboard_enabled: bool = False
+    # Change `ai-quality-dashboard`: the stored evaluation results for an `admin`. Off: 404.
+    ai_quality_dashboard_enabled: bool = False
     llm_usage_retention_days: int = Field(default=90, ge=1, le=3650)
     llm_usage_daily_attempts_limit: int | None = Field(default=None, ge=1)
     llm_usage_monthly_cost_limit_usd: float | None = Field(default=None, gt=0, allow_inf_nan=False)

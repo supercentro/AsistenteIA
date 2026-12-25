@@ -25,6 +25,7 @@ from app.repositories.enrollment_repository import EnrollmentRepository
 from app.repositories.llm_usage_repository import LLMUsageRepository
 from app.repositories.practice_attempt_repository import PracticeAttemptRepository
 from app.repositories.preference_repository import PreferenceRepository
+from app.repositories.rag_quality_repository import RagQualityRepository
 from app.repositories.signal_repository import SignalRepository
 from app.repositories.subject_repository import SubjectRepository
 from app.repositories.topic_repository import TopicRepository
@@ -39,6 +40,7 @@ from app.services.practice_assessment_service import PracticeAssessmentService
 from app.services.practice_progress_service import PracticeProgressService
 from app.services.practice_recommendation_service import PracticeRecommendationService
 from app.services.preference_service import PreferenceService
+from app.services.rag_quality_service import RagQualityService
 from app.services.signal_service import LearningSignalService
 from app.services.subject_service import SubjectService
 from app.services.topic_ranking_service import TopicRankingService
@@ -228,6 +230,19 @@ def get_usage_dashboard_service(db: DbSession, settings: AppSettings) -> UsageDa
         monthly_cost_limit_usd=settings.llm_usage_monthly_cost_limit_usd,
         recording=settings.llm_usage_metering_enabled,
     )
+
+
+def require_ai_quality_dashboard(
+    admin: Annotated[User, Depends(require_admin)], settings: AppSettings
+) -> User:
+    """The administrator of an installation that switched the quality results on; else a 404."""
+    if not settings.ai_quality_dashboard_enabled:
+        raise NotFoundError("Resource not found")
+    return admin
+
+
+def get_rag_quality_service() -> RagQualityService:
+    return RagQualityService(RagQualityRepository())
 
 
 def require_teacher_activity(
