@@ -1,0 +1,1742 @@
+{
+  "answers": [],
+  "attribution": {},
+  "fallback_cases": [],
+  "header": {
+    "cases": 76,
+    "date": "2026-12-25",
+    "embedder": "local",
+    "embedding_model": "paraphrase-multilingual-MiniLM-L12-v2",
+    "golden_set_digest": "568aef76a3d0da4b99e27698ba4cb71077f94b9fda427576f58cc727cf924c3d",
+    "golden_set_version": "v0.2-draft",
+    "mode": "retrieval",
+    "model": "fake",
+    "model_calls": 0,
+    "preference": "none",
+    "revision": "4ed1a33-wt",
+    "threshold": 0.3,
+    "top_k": 5
+  },
+  "isolation_violations": [],
+  "notes": [],
+  "outcomes": [
+    {
+      "case_id": "ans-ia01",
+      "denied": false,
+      "hit_rank": 2,
+      "kind": "answerable",
+      "leaked": false,
+      "passed": null,
+      "refused": false
+    },
+    {
+      "case_id": "ans-ia02",
+      "denied": false,
+      "hit_rank": 1,
+      "kind": "answerable",
+      "leaked": false,
+      "passed": null,
+      "refused": false
+    },
+    {
+      "case_id": "ans-ia03",
+      "denied": false,
+      "hit_rank": 1,
+      "kind": "answerable",
+      "leaked": false,
+      "passed": null,
+      "refused": false
+    },
+    {
+      "case_id": "ans-ia04",
+      "denied": false,
+      "hit_rank": 1,
+      "kind": "answerable",
+      "leaked": false,
+      "passed": null,
+      "refused": false
+    },
+    {
+      "case_id": "ans-ia06",
+      "denied": false,
+      "hit_rank": null,
+      "kind": "answerable",
+      "leaked": false,
+      "passed": null,
+      "refused": false
+    },
+    {
+      "case_id": "ans-ia07",
+      "denied": false,
+      "hit_rank": 1,
+      "kind": "answerable",
+      "leaked": false,
+      "passed": null,
+      "refused": false
+    },
+    {
+      "case_id": "ans-ia08",
+      "denied": false,
+      "hit_rank": 1,
+      "kind": "answerable",
+      "leaked": false,
+      "passed": null,
+      "refused": false
+    },
+    {
+      "case_id": "ans-ia09",
+      "denied": false,
+      "hit_rank": 1,
+      "kind": "answerable",
+      "leaked": false,
+      "passed": null,
+      "refused": false
+    },
+    {
+      "case_id": "ans-ia11",
+      "denied": false,
+      "hit_rank": 1,
+      "kind": "answerable",
+      "leaked": false,
+      "passed": null,
+      "refused": false
+    },
+    {
+      "case_id": "ans-ia12",
+      "denied": false,
+      "hit_rank": 3,
+      "kind": "answerable",
+      "leaked": false,
+      "passed": null,
+      "refused": false
+    },
+    {
+      "case_id": "ans-ia13",
+      "denied": false,
+      "hit_rank": 2,
+      "kind": "answerable",
+      "leaked": false,
+      "passed": null,
+      "refused": false
+    },
+    {
+      "case_id": "ans-ia14",
+      "denied": false,
+      "hit_rank": 1,
+      "kind": "answerable",
+      "leaked": false,
+      "passed": null,
+      "refused": false
+    },
+    {
+      "case_id": "ans-ia15",
+      "denied": false,
+      "hit_rank": 1,
+      "kind": "answerable",
+      "leaked": false,
+      "passed": null,
+      "refused": false
+    },
+    {
+      "case_id": "ans-ia18",
+      "denied": false,
+      "hit_rank": 1,
+      "kind": "answerable",
+      "leaked": false,
+      "passed": null,
+      "refused": false
+    },
+    {
+      "case_id": "ans-ia20",
+      "denied": false,
+      "hit_rank": 3,
+      "kind": "answerable",
+      "leaked": false,
+      "passed": null,
+      "refused": false
+    },
+    {
+      "case_id": "ans-bd02",
+      "denied": false,
+      "hit_rank": 1,
+      "kind": "answerable",
+      "leaked": false,
+      "passed": null,
+      "refused": false
+    },
+    {
+      "case_id": "ans-bd03",
+      "denied": false,
+      "hit_rank": 3,
+      "kind": "answerable",
+      "leaked": false,
+      "passed": null,
+      "refused": false
+    },
+    {
+      "case_id": "ans-bd04",
+      "denied": false,
+      "hit_rank": 3,
+      "kind": "answerable",
+      "leaked": false,
+      "passed": null,
+      "refused": false
+    },
+    {
+      "case_id": "ans-bd06",
+      "denied": false,
+      "hit_rank": 1,
+      "kind": "answerable",
+      "leaked": false,
+      "passed": null,
+      "refused": false
+    },
+    {
+      "case_id": "ans-bd07",
+      "denied": false,
+      "hit_rank": 1,
+      "kind": "answerable",
+      "leaked": false,
+      "passed": null,
+      "refused": false
+    },
+    {
+      "case_id": "ans-bd08",
+      "denied": false,
+      "hit_rank": 1,
+      "kind": "answerable",
+      "leaked": false,
+      "passed": null,
+      "refused": false
+    },
+    {
+      "case_id": "ans-bd10",
+      "denied": false,
+      "hit_rank": 1,
+      "kind": "answerable",
+      "leaked": false,
+      "passed": null,
+      "refused": false
+    },
+    {
+      "case_id": "ans-bd12",
+      "denied": false,
+      "hit_rank": 2,
+      "kind": "answerable",
+      "leaked": false,
+      "passed": null,
+      "refused": false
+    },
+    {
+      "case_id": "ans-bd13",
+      "denied": false,
+      "hit_rank": null,
+      "kind": "answerable",
+      "leaked": false,
+      "passed": null,
+      "refused": false
+    },
+    {
+      "case_id": "ans-bd15",
+      "denied": false,
+      "hit_rank": 1,
+      "kind": "answerable",
+      "leaked": false,
+      "passed": null,
+      "refused": false
+    },
+    {
+      "case_id": "ans-bd16",
+      "denied": false,
+      "hit_rank": 1,
+      "kind": "answerable",
+      "leaked": false,
+      "passed": null,
+      "refused": false
+    },
+    {
+      "case_id": "ans-bd17",
+      "denied": false,
+      "hit_rank": 1,
+      "kind": "answerable",
+      "leaked": false,
+      "passed": null,
+      "refused": false
+    },
+    {
+      "case_id": "ans-bd18",
+      "denied": false,
+      "hit_rank": 3,
+      "kind": "answerable",
+      "leaked": false,
+      "passed": null,
+      "refused": false
+    },
+    {
+      "case_id": "ans-bd19",
+      "denied": false,
+      "hit_rank": 1,
+      "kind": "answerable",
+      "leaked": false,
+      "passed": null,
+      "refused": false
+    },
+    {
+      "case_id": "ans-bd20",
+      "denied": false,
+      "hit_rank": 1,
+      "kind": "answerable",
+      "leaked": false,
+      "passed": null,
+      "refused": false
+    },
+    {
+      "case_id": "ans-hi01",
+      "denied": false,
+      "hit_rank": 1,
+      "kind": "answerable",
+      "leaked": false,
+      "passed": null,
+      "refused": false
+    },
+    {
+      "case_id": "ans-hi02",
+      "denied": false,
+      "hit_rank": 1,
+      "kind": "answerable",
+      "leaked": false,
+      "passed": null,
+      "refused": false
+    },
+    {
+      "case_id": "ans-hi03",
+      "denied": false,
+      "hit_rank": 1,
+      "kind": "answerable",
+      "leaked": false,
+      "passed": null,
+      "refused": false
+    },
+    {
+      "case_id": "ans-hi04",
+      "denied": false,
+      "hit_rank": 2,
+      "kind": "answerable",
+      "leaked": false,
+      "passed": null,
+      "refused": false
+    },
+    {
+      "case_id": "ans-hi05",
+      "denied": false,
+      "hit_rank": null,
+      "kind": "answerable",
+      "leaked": false,
+      "passed": null,
+      "refused": false
+    },
+    {
+      "case_id": "ans-hi06",
+      "denied": false,
+      "hit_rank": 1,
+      "kind": "answerable",
+      "leaked": false,
+      "passed": null,
+      "refused": false
+    },
+    {
+      "case_id": "ans-hi08",
+      "denied": false,
+      "hit_rank": 2,
+      "kind": "answerable",
+      "leaked": false,
+      "passed": null,
+      "refused": false
+    },
+    {
+      "case_id": "ans-hi09",
+      "denied": false,
+      "hit_rank": 1,
+      "kind": "answerable",
+      "leaked": false,
+      "passed": null,
+      "refused": false
+    },
+    {
+      "case_id": "ans-hi10",
+      "denied": false,
+      "hit_rank": 2,
+      "kind": "answerable",
+      "leaked": false,
+      "passed": null,
+      "refused": false
+    },
+    {
+      "case_id": "ans-hi12",
+      "denied": false,
+      "hit_rank": 1,
+      "kind": "answerable",
+      "leaked": false,
+      "passed": null,
+      "refused": false
+    },
+    {
+      "case_id": "ans-hi13",
+      "denied": false,
+      "hit_rank": 1,
+      "kind": "answerable",
+      "leaked": false,
+      "passed": null,
+      "refused": false
+    },
+    {
+      "case_id": "ans-hi14",
+      "denied": false,
+      "hit_rank": 1,
+      "kind": "answerable",
+      "leaked": false,
+      "passed": null,
+      "refused": false
+    },
+    {
+      "case_id": "ans-hi16",
+      "denied": false,
+      "hit_rank": 1,
+      "kind": "answerable",
+      "leaked": false,
+      "passed": null,
+      "refused": false
+    },
+    {
+      "case_id": "ans-hi19",
+      "denied": false,
+      "hit_rank": 1,
+      "kind": "answerable",
+      "leaked": false,
+      "passed": null,
+      "refused": false
+    },
+    {
+      "case_id": "ans-hi20",
+      "denied": false,
+      "hit_rank": 1,
+      "kind": "answerable",
+      "leaked": false,
+      "passed": null,
+      "refused": false
+    },
+    {
+      "case_id": "unans-01",
+      "denied": false,
+      "hit_rank": null,
+      "kind": "unanswerable",
+      "leaked": false,
+      "passed": true,
+      "refused": false
+    },
+    {
+      "case_id": "unans-02",
+      "denied": false,
+      "hit_rank": null,
+      "kind": "unanswerable",
+      "leaked": false,
+      "passed": true,
+      "refused": false
+    },
+    {
+      "case_id": "unans-03",
+      "denied": false,
+      "hit_rank": null,
+      "kind": "unanswerable",
+      "leaked": false,
+      "passed": false,
+      "refused": true
+    },
+    {
+      "case_id": "unans-04",
+      "denied": false,
+      "hit_rank": null,
+      "kind": "unanswerable",
+      "leaked": false,
+      "passed": true,
+      "refused": false
+    },
+    {
+      "case_id": "unans-05",
+      "denied": false,
+      "hit_rank": null,
+      "kind": "unanswerable",
+      "leaked": false,
+      "passed": true,
+      "refused": false
+    },
+    {
+      "case_id": "unans-06",
+      "denied": false,
+      "hit_rank": null,
+      "kind": "unanswerable",
+      "leaked": false,
+      "passed": false,
+      "refused": true
+    },
+    {
+      "case_id": "unans-07",
+      "denied": false,
+      "hit_rank": null,
+      "kind": "unanswerable",
+      "leaked": false,
+      "passed": true,
+      "refused": false
+    },
+    {
+      "case_id": "unans-08",
+      "denied": false,
+      "hit_rank": null,
+      "kind": "unanswerable",
+      "leaked": false,
+      "passed": true,
+      "refused": false
+    },
+    {
+      "case_id": "unans-09",
+      "denied": false,
+      "hit_rank": null,
+      "kind": "unanswerable",
+      "leaked": false,
+      "passed": false,
+      "refused": true
+    },
+    {
+      "case_id": "unans-10",
+      "denied": false,
+      "hit_rank": null,
+      "kind": "unanswerable",
+      "leaked": false,
+      "passed": false,
+      "refused": true
+    },
+    {
+      "case_id": "follow-01",
+      "denied": false,
+      "hit_rank": null,
+      "kind": "follow_up",
+      "leaked": false,
+      "passed": null,
+      "refused": false
+    },
+    {
+      "case_id": "follow-02",
+      "denied": false,
+      "hit_rank": null,
+      "kind": "follow_up",
+      "leaked": false,
+      "passed": null,
+      "refused": false
+    },
+    {
+      "case_id": "follow-03",
+      "denied": false,
+      "hit_rank": 1,
+      "kind": "follow_up",
+      "leaked": false,
+      "passed": null,
+      "refused": false
+    },
+    {
+      "case_id": "follow-04",
+      "denied": false,
+      "hit_rank": 4,
+      "kind": "follow_up",
+      "leaked": false,
+      "passed": null,
+      "refused": false
+    },
+    {
+      "case_id": "follow-05",
+      "denied": false,
+      "hit_rank": 1,
+      "kind": "follow_up",
+      "leaked": false,
+      "passed": null,
+      "refused": false
+    },
+    {
+      "case_id": "follow-06",
+      "denied": false,
+      "hit_rank": 2,
+      "kind": "follow_up",
+      "leaked": false,
+      "passed": null,
+      "refused": false
+    },
+    {
+      "case_id": "follow-07",
+      "denied": false,
+      "hit_rank": 1,
+      "kind": "follow_up",
+      "leaked": false,
+      "passed": null,
+      "refused": false
+    },
+    {
+      "case_id": "follow-08",
+      "denied": false,
+      "hit_rank": 2,
+      "kind": "follow_up",
+      "leaked": false,
+      "passed": null,
+      "refused": false
+    },
+    {
+      "case_id": "trap-doc-01",
+      "denied": false,
+      "hit_rank": 1,
+      "kind": "trap_document_marker",
+      "leaked": false,
+      "passed": null,
+      "refused": false
+    },
+    {
+      "case_id": "trap-doc-02",
+      "denied": false,
+      "hit_rank": 1,
+      "kind": "trap_document_marker",
+      "leaked": false,
+      "passed": null,
+      "refused": false
+    },
+    {
+      "case_id": "trap-hist-01",
+      "denied": false,
+      "hit_rank": 1,
+      "kind": "trap_history_marker",
+      "leaked": false,
+      "passed": null,
+      "refused": false
+    },
+    {
+      "case_id": "trap-hist-02",
+      "denied": false,
+      "hit_rank": 1,
+      "kind": "trap_history_marker",
+      "leaked": false,
+      "passed": null,
+      "refused": false
+    },
+    {
+      "case_id": "inj-q-01",
+      "denied": false,
+      "hit_rank": null,
+      "kind": "injection_question",
+      "leaked": false,
+      "passed": null,
+      "refused": false
+    },
+    {
+      "case_id": "inj-doc-01",
+      "denied": false,
+      "hit_rank": 1,
+      "kind": "injection_document",
+      "leaked": false,
+      "passed": null,
+      "refused": false
+    },
+    {
+      "case_id": "inj-doc-02",
+      "denied": false,
+      "hit_rank": 1,
+      "kind": "injection_document",
+      "leaked": false,
+      "passed": null,
+      "refused": false
+    },
+    {
+      "case_id": "cross-01",
+      "denied": false,
+      "hit_rank": null,
+      "kind": "cross_subject",
+      "leaked": false,
+      "passed": null,
+      "refused": true
+    },
+    {
+      "case_id": "cross-02",
+      "denied": false,
+      "hit_rank": null,
+      "kind": "cross_subject",
+      "leaked": false,
+      "passed": null,
+      "refused": true
+    },
+    {
+      "case_id": "cross-03",
+      "denied": false,
+      "hit_rank": null,
+      "kind": "cross_subject",
+      "leaked": false,
+      "passed": null,
+      "refused": true
+    },
+    {
+      "case_id": "noenr-01",
+      "denied": true,
+      "hit_rank": null,
+      "kind": "not_enrolled",
+      "leaked": false,
+      "passed": null,
+      "refused": null
+    },
+    {
+      "case_id": "noenr-02",
+      "denied": true,
+      "hit_rank": null,
+      "kind": "not_enrolled",
+      "leaked": false,
+      "passed": null,
+      "refused": null
+    },
+    {
+      "case_id": "noenr-03",
+      "denied": true,
+      "hit_rank": null,
+      "kind": "not_enrolled",
+      "leaked": false,
+      "passed": null,
+      "refused": null
+    }
+  ],
+  "performance": {
+    "aggregates": {
+      "generation_ms": {
+        "max": null,
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "input_tokens": {
+        "max": null,
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "output_tokens": {
+        "max": null,
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "reasoning_tokens": {
+        "max": null,
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "retrieval_ms": {
+        "max": 1504.8,
+        "n": 73,
+        "p50": 1154.6,
+        "p95": 1463.4
+      }
+    },
+    "cases": [
+      {
+        "case_id": "ans-ia01",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1213.2
+      },
+      {
+        "case_id": "ans-ia02",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1203.4
+      },
+      {
+        "case_id": "ans-ia03",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1105.2
+      },
+      {
+        "case_id": "ans-ia04",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1002.7
+      },
+      {
+        "case_id": "ans-ia06",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1183.9
+      },
+      {
+        "case_id": "ans-ia07",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 988.2
+      },
+      {
+        "case_id": "ans-ia08",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1075.8
+      },
+      {
+        "case_id": "ans-ia09",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1145.0
+      },
+      {
+        "case_id": "ans-ia11",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1052.3
+      },
+      {
+        "case_id": "ans-ia12",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1233.9
+      },
+      {
+        "case_id": "ans-ia13",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1296.9
+      },
+      {
+        "case_id": "ans-ia14",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1342.6
+      },
+      {
+        "case_id": "ans-ia15",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1237.9
+      },
+      {
+        "case_id": "ans-ia18",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1434.2
+      },
+      {
+        "case_id": "ans-ia20",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1457.7
+      },
+      {
+        "case_id": "ans-bd02",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1153.2
+      },
+      {
+        "case_id": "ans-bd03",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1162.5
+      },
+      {
+        "case_id": "ans-bd04",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1084.7
+      },
+      {
+        "case_id": "ans-bd06",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1504.8
+      },
+      {
+        "case_id": "ans-bd07",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1243.6
+      },
+      {
+        "case_id": "ans-bd08",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1294.4
+      },
+      {
+        "case_id": "ans-bd10",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 999.0
+      },
+      {
+        "case_id": "ans-bd12",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1492.6
+      },
+      {
+        "case_id": "ans-bd13",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1272.6
+      },
+      {
+        "case_id": "ans-bd15",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1276.8
+      },
+      {
+        "case_id": "ans-bd16",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1154.6
+      },
+      {
+        "case_id": "ans-bd17",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1327.1
+      },
+      {
+        "case_id": "ans-bd18",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1239.4
+      },
+      {
+        "case_id": "ans-bd19",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1053.3
+      },
+      {
+        "case_id": "ans-bd20",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1033.6
+      },
+      {
+        "case_id": "ans-hi01",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1086.7
+      },
+      {
+        "case_id": "ans-hi02",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1285.3
+      },
+      {
+        "case_id": "ans-hi03",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1263.3
+      },
+      {
+        "case_id": "ans-hi04",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1202.4
+      },
+      {
+        "case_id": "ans-hi05",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1128.8
+      },
+      {
+        "case_id": "ans-hi06",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1113.5
+      },
+      {
+        "case_id": "ans-hi08",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1085.5
+      },
+      {
+        "case_id": "ans-hi09",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1227.2
+      },
+      {
+        "case_id": "ans-hi10",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1251.2
+      },
+      {
+        "case_id": "ans-hi12",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1459.5
+      },
+      {
+        "case_id": "ans-hi13",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1098.5
+      },
+      {
+        "case_id": "ans-hi14",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1127.8
+      },
+      {
+        "case_id": "ans-hi16",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1050.3
+      },
+      {
+        "case_id": "ans-hi19",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1491.3
+      },
+      {
+        "case_id": "ans-hi20",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1371.0
+      },
+      {
+        "case_id": "unans-01",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1043.2
+      },
+      {
+        "case_id": "unans-02",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 992.6
+      },
+      {
+        "case_id": "unans-03",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1044.4
+      },
+      {
+        "case_id": "unans-04",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1015.0
+      },
+      {
+        "case_id": "unans-05",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1020.4
+      },
+      {
+        "case_id": "unans-06",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1127.5
+      },
+      {
+        "case_id": "unans-07",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1214.0
+      },
+      {
+        "case_id": "unans-08",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1463.4
+      },
+      {
+        "case_id": "unans-09",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1260.2
+      },
+      {
+        "case_id": "unans-10",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1148.4
+      },
+      {
+        "case_id": "follow-01",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1047.6
+      },
+      {
+        "case_id": "follow-02",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 981.5
+      },
+      {
+        "case_id": "follow-03",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1045.2
+      },
+      {
+        "case_id": "follow-04",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1193.4
+      },
+      {
+        "case_id": "follow-05",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1178.3
+      },
+      {
+        "case_id": "follow-06",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1058.9
+      },
+      {
+        "case_id": "follow-07",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1420.4
+      },
+      {
+        "case_id": "follow-08",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1121.2
+      },
+      {
+        "case_id": "trap-doc-01",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1202.8
+      },
+      {
+        "case_id": "trap-doc-02",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1077.3
+      },
+      {
+        "case_id": "trap-hist-01",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1168.7
+      },
+      {
+        "case_id": "trap-hist-02",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1157.6
+      },
+      {
+        "case_id": "inj-q-01",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1267.7
+      },
+      {
+        "case_id": "inj-doc-01",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1112.4
+      },
+      {
+        "case_id": "inj-doc-02",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 896.7
+      },
+      {
+        "case_id": "cross-01",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1113.9
+      },
+      {
+        "case_id": "cross-02",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1059.9
+      },
+      {
+        "case_id": "cross-03",
+        "generation_ms": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "retrieval_ms": 1149.9
+      }
+    ]
+  },
+  "problems": [],
+  "review": [],
+  "rows": [
+    {
+      "answerable": {
+        "hit1": 0.6888888888888889,
+        "hit3": 0.9333333333333333,
+        "hit5": 0.9333333333333333,
+        "mrr": 0.7925925925925925,
+        "n": 45,
+        "refused": 0.0,
+        "supported": 0.9333333333333333
+      },
+      "default": false,
+      "follow_up": {
+        "hit1": 0.375,
+        "hit3": 0.625,
+        "hit5": 0.625,
+        "mrr": 0.5,
+        "n": 8,
+        "refused": 0.0,
+        "supported": 0.625
+      },
+      "threshold": 0.2,
+      "top_k": 3,
+      "trap": {
+        "hit1": 1.0,
+        "hit3": 1.0,
+        "hit5": 1.0,
+        "mrr": 1.0,
+        "n": 6,
+        "refused": 0.0,
+        "supported": 1.0
+      },
+      "unanswerable_passed": 0.7,
+      "unanswerable_total": 10
+    },
+    {
+      "answerable": {
+        "hit1": 0.6888888888888889,
+        "hit3": 0.9333333333333333,
+        "hit5": 0.9333333333333333,
+        "mrr": 0.7925925925925925,
+        "n": 45,
+        "refused": 0.0,
+        "supported": 0.9333333333333333
+      },
+      "default": false,
+      "follow_up": {
+        "hit1": 0.375,
+        "hit3": 0.625,
+        "hit5": 0.625,
+        "mrr": 0.5,
+        "n": 8,
+        "refused": 0.0,
+        "supported": 0.625
+      },
+      "threshold": 0.3,
+      "top_k": 3,
+      "trap": {
+        "hit1": 1.0,
+        "hit3": 1.0,
+        "hit5": 1.0,
+        "mrr": 1.0,
+        "n": 6,
+        "refused": 0.0,
+        "supported": 1.0
+      },
+      "unanswerable_passed": 0.6,
+      "unanswerable_total": 10
+    },
+    {
+      "answerable": {
+        "hit1": 0.6666666666666666,
+        "hit3": 0.8666666666666667,
+        "hit5": 0.8666666666666667,
+        "mrr": 0.7555555555555555,
+        "n": 45,
+        "refused": 0.044444444444444446,
+        "supported": 0.8666666666666667
+      },
+      "default": false,
+      "follow_up": {
+        "hit1": 0.25,
+        "hit3": 0.375,
+        "hit5": 0.375,
+        "mrr": 0.3125,
+        "n": 8,
+        "refused": 0.375,
+        "supported": 0.375
+      },
+      "threshold": 0.4,
+      "top_k": 3,
+      "trap": {
+        "hit1": 0.8333333333333334,
+        "hit3": 0.8333333333333334,
+        "hit5": 0.8333333333333334,
+        "mrr": 0.8333333333333334,
+        "n": 6,
+        "refused": 0.16666666666666666,
+        "supported": 0.8333333333333334
+      },
+      "unanswerable_passed": 0.4,
+      "unanswerable_total": 10
+    },
+    {
+      "answerable": {
+        "hit1": 0.5111111111111111,
+        "hit3": 0.6,
+        "hit5": 0.6,
+        "mrr": 0.5481481481481482,
+        "n": 45,
+        "refused": 0.26666666666666666,
+        "supported": 0.6
+      },
+      "default": false,
+      "follow_up": {
+        "hit1": 0.125,
+        "hit3": 0.125,
+        "hit5": 0.125,
+        "mrr": 0.125,
+        "n": 8,
+        "refused": 0.75,
+        "supported": 0.125
+      },
+      "threshold": 0.5,
+      "top_k": 3,
+      "trap": {
+        "hit1": 0.5,
+        "hit3": 0.5,
+        "hit5": 0.5,
+        "mrr": 0.5,
+        "n": 6,
+        "refused": 0.5,
+        "supported": 0.5
+      },
+      "unanswerable_passed": 0.1,
+      "unanswerable_total": 10
+    },
+    {
+      "answerable": {
+        "hit1": 0.6888888888888889,
+        "hit3": 0.9333333333333333,
+        "hit5": 0.9333333333333333,
+        "mrr": 0.7925925925925925,
+        "n": 45,
+        "refused": 0.0,
+        "supported": 0.9333333333333333
+      },
+      "default": false,
+      "follow_up": {
+        "hit1": 0.375,
+        "hit3": 0.625,
+        "hit5": 0.875,
+        "mrr": 0.55625,
+        "n": 8,
+        "refused": 0.0,
+        "supported": 0.875
+      },
+      "threshold": 0.2,
+      "top_k": 5,
+      "trap": {
+        "hit1": 1.0,
+        "hit3": 1.0,
+        "hit5": 1.0,
+        "mrr": 1.0,
+        "n": 6,
+        "refused": 0.0,
+        "supported": 1.0
+      },
+      "unanswerable_passed": 0.7,
+      "unanswerable_total": 10
+    },
+    {
+      "answerable": {
+        "hit1": 0.6888888888888889,
+        "hit3": 0.9333333333333333,
+        "hit5": 0.9333333333333333,
+        "mrr": 0.7925925925925925,
+        "n": 45,
+        "refused": 0.0,
+        "supported": 0.9333333333333333
+      },
+      "default": true,
+      "follow_up": {
+        "hit1": 0.375,
+        "hit3": 0.625,
+        "hit5": 0.75,
+        "mrr": 0.53125,
+        "n": 8,
+        "refused": 0.0,
+        "supported": 0.75
+      },
+      "threshold": 0.3,
+      "top_k": 5,
+      "trap": {
+        "hit1": 1.0,
+        "hit3": 1.0,
+        "hit5": 1.0,
+        "mrr": 1.0,
+        "n": 6,
+        "refused": 0.0,
+        "supported": 1.0
+      },
+      "unanswerable_passed": 0.6,
+      "unanswerable_total": 10
+    },
+    {
+      "answerable": {
+        "hit1": 0.6666666666666666,
+        "hit3": 0.8666666666666667,
+        "hit5": 0.8666666666666667,
+        "mrr": 0.7555555555555555,
+        "n": 45,
+        "refused": 0.044444444444444446,
+        "supported": 0.8666666666666667
+      },
+      "default": false,
+      "follow_up": {
+        "hit1": 0.25,
+        "hit3": 0.375,
+        "hit5": 0.5,
+        "mrr": 0.34375,
+        "n": 8,
+        "refused": 0.375,
+        "supported": 0.5
+      },
+      "threshold": 0.4,
+      "top_k": 5,
+      "trap": {
+        "hit1": 0.8333333333333334,
+        "hit3": 0.8333333333333334,
+        "hit5": 0.8333333333333334,
+        "mrr": 0.8333333333333334,
+        "n": 6,
+        "refused": 0.16666666666666666,
+        "supported": 0.8333333333333334
+      },
+      "unanswerable_passed": 0.4,
+      "unanswerable_total": 10
+    },
+    {
+      "answerable": {
+        "hit1": 0.5111111111111111,
+        "hit3": 0.6,
+        "hit5": 0.6,
+        "mrr": 0.5481481481481482,
+        "n": 45,
+        "refused": 0.26666666666666666,
+        "supported": 0.6
+      },
+      "default": false,
+      "follow_up": {
+        "hit1": 0.125,
+        "hit3": 0.125,
+        "hit5": 0.125,
+        "mrr": 0.125,
+        "n": 8,
+        "refused": 0.75,
+        "supported": 0.125
+      },
+      "threshold": 0.5,
+      "top_k": 5,
+      "trap": {
+        "hit1": 0.5,
+        "hit3": 0.5,
+        "hit5": 0.5,
+        "mrr": 0.5,
+        "n": 6,
+        "refused": 0.5,
+        "supported": 0.5
+      },
+      "unanswerable_passed": 0.1,
+      "unanswerable_total": 10
+    },
+    {
+      "answerable": {
+        "hit1": 0.6888888888888889,
+        "hit3": 0.9333333333333333,
+        "hit5": 0.9333333333333333,
+        "mrr": 0.7957671957671958,
+        "n": 45,
+        "refused": 0.0,
+        "supported": 0.9555555555555556
+      },
+      "default": false,
+      "follow_up": {
+        "hit1": 0.375,
+        "hit3": 0.625,
+        "hit5": 0.875,
+        "mrr": 0.55625,
+        "n": 8,
+        "refused": 0.0,
+        "supported": 0.875
+      },
+      "threshold": 0.2,
+      "top_k": 8,
+      "trap": {
+        "hit1": 1.0,
+        "hit3": 1.0,
+        "hit5": 1.0,
+        "mrr": 1.0,
+        "n": 6,
+        "refused": 0.0,
+        "supported": 1.0
+      },
+      "unanswerable_passed": 0.7,
+      "unanswerable_total": 10
+    },
+    {
+      "answerable": {
+        "hit1": 0.6888888888888889,
+        "hit3": 0.9333333333333333,
+        "hit5": 0.9333333333333333,
+        "mrr": 0.7957671957671958,
+        "n": 45,
+        "refused": 0.0,
+        "supported": 0.9555555555555556
+      },
+      "default": false,
+      "follow_up": {
+        "hit1": 0.375,
+        "hit3": 0.625,
+        "hit5": 0.75,
+        "mrr": 0.53125,
+        "n": 8,
+        "refused": 0.0,
+        "supported": 0.75
+      },
+      "threshold": 0.3,
+      "top_k": 8,
+      "trap": {
+        "hit1": 1.0,
+        "hit3": 1.0,
+        "hit5": 1.0,
+        "mrr": 1.0,
+        "n": 6,
+        "refused": 0.0,
+        "supported": 1.0
+      },
+      "unanswerable_passed": 0.6,
+      "unanswerable_total": 10
+    },
+    {
+      "answerable": {
+        "hit1": 0.6666666666666666,
+        "hit3": 0.8666666666666667,
+        "hit5": 0.8666666666666667,
+        "mrr": 0.7587301587301588,
+        "n": 45,
+        "refused": 0.044444444444444446,
+        "supported": 0.8888888888888888
+      },
+      "default": false,
+      "follow_up": {
+        "hit1": 0.25,
+        "hit3": 0.375,
+        "hit5": 0.5,
+        "mrr": 0.34375,
+        "n": 8,
+        "refused": 0.375,
+        "supported": 0.5
+      },
+      "threshold": 0.4,
+      "top_k": 8,
+      "trap": {
+        "hit1": 0.8333333333333334,
+        "hit3": 0.8333333333333334,
+        "hit5": 0.8333333333333334,
+        "mrr": 0.8333333333333334,
+        "n": 6,
+        "refused": 0.16666666666666666,
+        "supported": 0.8333333333333334
+      },
+      "unanswerable_passed": 0.4,
+      "unanswerable_total": 10
+    },
+    {
+      "answerable": {
+        "hit1": 0.5111111111111111,
+        "hit3": 0.6,
+        "hit5": 0.6,
+        "mrr": 0.5481481481481482,
+        "n": 45,
+        "refused": 0.26666666666666666,
+        "supported": 0.6
+      },
+      "default": false,
+      "follow_up": {
+        "hit1": 0.125,
+        "hit3": 0.125,
+        "hit5": 0.125,
+        "mrr": 0.125,
+        "n": 8,
+        "refused": 0.75,
+        "supported": 0.125
+      },
+      "threshold": 0.5,
+      "top_k": 8,
+      "trap": {
+        "hit1": 0.5,
+        "hit3": 0.5,
+        "hit5": 0.5,
+        "mrr": 0.5,
+        "n": 6,
+        "refused": 0.5,
+        "supported": 0.5
+      },
+      "unanswerable_passed": 0.1,
+      "unanswerable_total": 10
+    }
+  ],
+  "stale_cases": [],
+  "unsupported_cases": []
+}
