@@ -2638,3 +2638,79 @@ Sin commit, push, merge ni archive todavía.
 - 27 de 28 respuestas contestadas obtuvieron 1,0: la detección se apoya en los controles construidos.
 - Juez igual al generador; 32 casos ficticios de un solo autor; umbrales experimentales.
 - **Abiertas:** TD-118 y TD-119.
+
+## 33. Pantalla de Calidad de IA para el administrador (`ai-quality-dashboard`, KAN-7)
+
+**Herramientas y modelos:** Claude Code con `claude-sonnet-5-6` (planificación, implementación, revisiones y cierre), OpenSpec + SpecBoot, Playwright. Historia de Jira `KAN-7`. Sin llamadas a Gemini.
+
+### 33.1 Prompts y aprobaciones del usuario
+
+Se transcriben los 3 mensajes más representativos (máximo por sección); el resto se resume.
+
+**Prompt 1 (2026-12-24 21:53 UTC; mensaje textual):**
+
+```
+Apruebo D1, D2 y D3 como recomendás.
+
+Incorporá los mockups adjuntos a KAN-7 como referencia visual principal. Respetá el diseño de KAN-2, los temas claro y oscuro y el alcance funcional aprobado.
+
+Continuá con /opsx:propose ai-quality-dashboard, siguiendo el workflow oficial OpenSpec + SpecBoot.
+
+Presentame los artefactos para su aprobación, sin implementar todavía.
+```
+
+**Prompt 2 (2026-12-24 22:15 UTC; mensaje textual):**
+
+```
+Apruebo los artefactos de OpenSpec y las seis diferencias respecto de los mockups.
+
+Continuá con /opsx:apply ai-quality-dashboard, siguiendo el workflow oficial OpenSpec + SpecBoot.
+
+Priorizá la fidelidad visual a los mockups, la consistencia con KAN-2 y la trazabilidad de los indicadores respecto de las evaluaciones originales.
+
+Mantené el dashboard de solo lectura, sin llamadas a Gemini y sin modificar los entornos existentes.
+
+Presentame las evidencias visuales en ambos temas y el informe de implementación para mi aprobación, sin commit, push, merge ni archive todavía.
+```
+
+**Prompt 3 (2026-12-25 13:54 UTC; mensaje textual):**
+
+```
+Apruebo el indicador de acuerdo con etiquetas de IA, incluyendo la aclaración sobre abstenciones.
+
+Resolvé TD-120 dentro del alcance de KAN-7 y revisá las desviaciones de testing conforme al workflow oficial OpenSpec + SpecBoot.
+
+Prepará una demo local aislada para que pueda validar manualmente las cuatro vistas del dashboard en ambos temas, utilizando los resultados archivados.
+
+No modifiques los entornos existentes ni realices llamadas a Gemini.
+
+Sin commit, push, merge ni archive hasta mi aprobación visual.
+```
+
+**Otras aprobaciones y pedidos (resumido, no textual):**
+
+- Enriquecer la historia KAN-7.
+- Aprobar visualmente las cuatro vistas y autorizar commit, push y PR.
+- Autorizar el merge, el archive en un PR aparte y el paso de KAN-7 a «Done».
+
+### 33.2 Cómo se usó el flujo
+
+- `enrich-us`, `/opsx:propose`, `/opsx:apply` con pruebas primero, `/opsx:update` para TD-120 y `/opsx:archive`.
+- Dos revisiones adversariales con subagentes de contexto limpio.
+
+### 33.3 Ajustes humanos, correcciones y desviaciones
+
+- El dueño aprobó las decisiones D1 a D3, las seis diferencias con los mockups y el indicador de acuerdo con etiquetas de IA.
+- La primera revisión falló por dos errores: «Ninguno» en casos cuyos errores no se habían clasificado y un error 500 ante una fecha imposible. Se corrigieron.
+- Se completó la separación de ejecuciones no comparables y la cobertura de las medias, el defecto pendiente de TD-120.
+- No se registró la primera corrida en rojo de las pruebas de la API ni se tomó una línea base de la base de datos en la primera ronda. Se compensó con mutaciones y con una línea base en la segunda.
+
+### 33.4 Resultados
+
+- PR #166 (implementación) y #167 (archive), fusionados con todos los checks del CI en verde.
+- Cuatro vistas en ambos temas, aprobadas visualmente por el dueño.
+
+### 33.5 Riesgos residuales
+
+- TD-120 abierta: reglas de comparación duplicadas, datos del manifiesto escritos a mano, una sola ejecución por motor y las limitaciones de TD-118 y TD-119.
+- Las correcciones a los menores de la segunda revisión no se volvieron a revisar.
