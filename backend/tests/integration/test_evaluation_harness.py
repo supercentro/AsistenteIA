@@ -18,6 +18,7 @@ from app.services import rag_service as rag_module
 from app.services.llm_service import FakeLLMService
 from tests.evaluation import runner as runner_module
 from tests.evaluation.cases import load_golden_set
+from tests.evaluation.checkpoint import Checkpoint
 from tests.evaluation.guards import CallCapExceededError
 from tests.evaluation.runner import RunSettings, run_evaluation
 from tests.integration.helpers import build_settings
@@ -132,12 +133,13 @@ def run(url: str, golden_dir: Path, **changes: Any) -> Any:
         "model_name": "fake",
     }
     options.update(changes)
+    llm = options.pop("llm", None) or FakeLLMService()
     return run_evaluation(
         url,
         build_settings(url, chat_top_k=5, chat_relevance_threshold=0.1),
         load_golden_set(golden_dir),
         FakeEmbedder(),
-        FakeLLMService(),
+        llm,
         RunSettings(**options),
     )
 
@@ -788,3 +790,54 @@ def test_a_leak_is_kept_when_the_measurement_of_its_case_is_not_trusted(
     report = run(clean_db, golden_dir, mode="retrieval")
 
     assert [item.leaked for item in report.outcomes if item.case_id == "a1"] == [True]
+
+
+# --- change `rag-evaluation-pipeline`: the answers of a cut run are never asked twice -------
+
+
+class _Failing(FakeLLMService):
+    """Answers the first `good` calls, then fails every one."""
+
+    def __init__(self, good: int) -> None:
+        super().__init__()
+        self.good = good
+
+    async def generate(self, *args: Any, **kwargs: Any) -> str:
+        if self.good <= 0:
+            raise TimeoutError("provider cut")
+        self.good -= 1
+        return await super().generate(*args, **kwargs)
+
+
+def _checkpoint(tmp_path: Path, revision: str = "test") -> Checkpoint:
+    return Checkpoint(tmp_path / "answers.json", {"revision": revision})
+
+
+def test_a_resumed_run_asks_only_the_missing_answers(
+    clean_db: str, golden_dir: Path, tmp_path: Path
+) -> None:
+    ledger = tmp_path / "ledger.json"
+    ledger.write_text('{"authorised_total": 2, "spent": 0, "entries": []}', encoding="utf-8")
+    cut = run(clean_db, golden_dir, llm=_Failing(good=1), checkpoint=_checkpoint(tmp_path))
+    assert (cut.failed_cases, len(cut.answers)) == (["f1"], 1)
+
+    resumed = run(clean_db, golden_dir, checkpoint=_checkpoint(tmp_path), ledger_path=ledger)
+
+    assert (resumed.header.model_calls, resumed.reused_cases, resumed.failed_cases) == (1, 1, [])
+    assert [record.case_id for record in resumed.answers] == ["a1", "f1"]
+    assert resumed.answers[0].answer == cut.answers[0].answer
+    assert json.loads(ledger.read_text(encoding="utf-8"))["spent"] == 1
+
+
+def test_a_complete_checkpoint_spends_nothing(
+    clean_db: str, golden_dir: Path, tmp_path: Path
+) -> None:
+    ledger = tmp_path / "ledger.json"
+    empty = '{"authorised_total": 0, "spent": 0, "entries": []}'
+    ledger.write_text(empty, encoding="utf-8")
+    run(clean_db, golden_dir, checkpoint=_checkpoint(tmp_path))
+
+    again = run(clean_db, golden_dir, checkpoint=_checkpoint(tmp_path), ledger_path=ledger)
+
+    assert (again.header.model_calls, again.reused_cases) == (0, 2)
+    assert ledger.read_text(encoding="utf-8") == empty

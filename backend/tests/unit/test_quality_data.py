@@ -9,6 +9,9 @@ import pytest
 
 from app.schemas.rag_quality import StoredResult
 from app.services.rag_quality_assessment import series
+from tests.evaluation.cases import golden_set_digest, load_golden_set
+from tests.evaluation.judge.calibration import verify_shipped
+from tests.evaluation.judge.export import JUDGED_KINDS
 
 BACKEND = Path(__file__).resolve().parents[2]
 DATA = BACKEND / "app" / "quality_data"
@@ -29,6 +32,8 @@ TRIAL = (
     / "run-20261224T014705Z-trial"
     / "2026-12-24-rag-quality-trial-deepeval.json"
 )
+
+GOLDEN_SET = Path(__file__).resolve().parents[1] / "evaluation" / "golden_set"
 
 
 def load(path: Path) -> Any:
@@ -52,11 +57,8 @@ DERIVED = {
 }
 
 
-def test_every_hand_written_value_has_a_derivation() -> None:
-    for name, entry in manifest().items():
-        assert set(entry["presentation"]) <= DERIVED.get(name, set()), name
-    # A calibration needs its measurement runs as archived evidence and a test that derives it.
-    assert load(DATA / "index.json")["calibrations"] == []
+def test_every_shipped_calibration_follows_from_its_shipped_runs() -> None:
+    assert verify_shipped() == []
 
 
 def test_each_series_has_one_baseline() -> None:
@@ -137,3 +139,12 @@ def test_failed_classifications_come_from_the_trial_report() -> None:
 
 def test_ragas_has_no_trial_facts() -> None:
     assert set(manifest()["ragas-baseline.json"]["presentation"]) == {"retries"}
+
+
+def test_the_expected_cases_are_those_of_the_golden_set_that_are_judged() -> None:
+    golden = load_golden_set(GOLDEN_SET)
+    judged = [c.id for c in golden.cases if c.model and c.kind in JUDGED_KINDS]
+
+    entries = load(DATA / "index.json")["golden_sets"]
+
+    assert entries == [{"digest": golden_set_digest(golden.root), "judged_case_ids": judged}]

@@ -26,6 +26,7 @@ from tests.evaluation.judge.gate import RETRY_WAIT_SECONDS, RequestGate
 from tests.evaluation.judge.inputs import load_input
 from tests.evaluation.judge.preflight import check_provenance
 from tests.evaluation.judge.references import load_references
+from tests.evaluation.judge.report import write_report
 from tests.evaluation.judge.resume import (
     endpoint_of,
     fingerprint,
@@ -34,7 +35,13 @@ from tests.evaluation.judge.resume import (
     types_of,
     write_manifest,
 )
-from tests.evaluation.judge.trial import preflight_trial, render_trial, run_trial
+from tests.evaluation.judge.scoring import run_scoring
+from tests.evaluation.judge.trial import (
+    preflight_regression,
+    preflight_trial,
+    render_trial,
+    run_trial,
+)
 from tests.evaluation.safety import HarnessRefusedError, scrub
 
 EVALUATION_DIR = Path(__file__).resolve().parents[1] / "tests/evaluation"
@@ -60,6 +67,11 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument("--retry-wait-seconds", type=float, default=RETRY_WAIT_SECONDS)
     parser.add_argument("--resume", type=Path, help="run directory whose scores are reused")
     parser.add_argument("--revision", default="unknown")
+    parser.add_argument(
+        "--regression",
+        action="store_true",
+        help="one pass over any answers of the golden set: no controls, labels or gates",
+    )
     return parser
 
 
@@ -71,14 +83,17 @@ def main() -> int:
     try:
         endpoint = endpoint_of(stand_in=stub, revision=args.revision)
         data = load_input(args.input)
-        plan = load_plan(PLAN)
+        plan = None if args.regression else load_plan(PLAN)
         ids = {case.case_id for case in data.cases}
         if not key:
             raise HarnessRefusedError("GOOGLE_API_KEY is required")
-        labels = load_labels(LABELS, ids) if not stub or LABELS.exists() else None
+        labels = (
+            load_labels(LABELS, ids) if plan is not None and (not stub or LABELS.exists()) else None
+        )
         if not stub:
             body = json.loads(REFERENCES.read_text(encoding="utf-8"))
             check_provenance(data, load_references(REFERENCES, set(body["references"])))
+        if not stub and plan is not None:
             same_input = (plan["source_report"], plan["source_sha256"], plan["cases"]) == (
                 data.source_report,
                 data.source_sha256,
@@ -112,9 +127,14 @@ def main() -> int:
         reused = load_earlier(args.resume, made_by) if args.resume else []
         earlier, earlier_types = scores_of(reused), types_of(reused)
         done = {*earlier, *((run, case, "error_types") for run, case in earlier_types)}
-        planned = preflight_trial(data, plan, args.max_requests, done=done, scores=earlier)
+        planned = (
+            preflight_regression(data, args.max_requests, done=done)
+            if plan is None
+            else preflight_trial(data, plan, args.max_requests, done=done, scores=earlier)
+        )
         print(f"at most {planned} judge requests, retries apart (cap {args.max_requests})")
-        out = args.out / f"run-{datetime.now(UTC):%Y%m%dT%H%M%SZ}-trial"
+        kind = "regression" if plan is None else "trial"
+        out = args.out / f"run-{datetime.now(UTC):%Y%m%dT%H%M%SZ}-{kind}"
         try:
             out.mkdir(parents=True)
             judge.trace.extend(reused)
@@ -131,12 +151,31 @@ def main() -> int:
                 max_requests=args.max_requests,
                 date=date,
                 revision=args.revision,
-                note=f"deepeval trial; {args.model}",
+                note=f"deepeval {kind}; {args.model}",
             )
         except Exception:
             shutil.rmtree(out, ignore_errors=True)  # created above: only this run's files
             raise
         try:
+            if plan is None:
+                report = asyncio.run(
+                    run_scoring(
+                        data,
+                        judge,
+                        gate,
+                        date=date,
+                        revision=args.revision,
+                        profile=CORRECTNESS,
+                        earlier=earlier,
+                        earlier_types=earlier_types,
+                    )
+                )
+                report.header["evaluation"] = EVALUATION[endpoint]
+                report.header["endpoint"] = endpoint
+                markdown, structured = write_report(report, out, [key])
+                print(f"requests: {report.requests}\nreport: {markdown}\nreport: {structured}")
+                scored = sum(a["scored"] for a in report.aggregates.values())
+                return 0 if gate.closed is None and scored else 1
             result = asyncio.run(
                 run_trial(
                     data,

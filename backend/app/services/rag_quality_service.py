@@ -69,7 +69,7 @@ def _summary(run: StoredRun, stored: StoredQuality) -> RunSummary:
     result, facts = run.result, run.presentation
     abstentions = sum(1 for case in result.cases if case.abstention)
     return RunSummary(
-        assessment=assess(run, stored.runs, stored.calibrations),
+        assessment=assess(run, stored.runs, stored.calibrations, stored.expected),
         run_id=result.run_id,
         date=datetime.date.fromisoformat(result.date),
         revision=result.revision,

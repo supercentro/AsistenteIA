@@ -25,7 +25,13 @@ from app.rag.embedder import Embedder, FakeEmbedder, build_embedder
 from app.services.llm_service import FakeLLMService, LLMService
 from tests.db_support import drop_everything
 from tests.evaluation.budget import load_ledger, require_budget
-from tests.evaluation.cases import GoldenSetError, load_golden_set, select_cases
+from tests.evaluation.cases import (
+    GoldenSetError,
+    golden_set_digest,
+    load_golden_set,
+    select_cases,
+)
+from tests.evaluation.checkpoint import Checkpoint
 from tests.evaluation.guards import (
     HarnessRefusedError,
     assert_isolated_database,
@@ -33,7 +39,7 @@ from tests.evaluation.guards import (
     require_real_model_permission,
     scrub,
 )
-from tests.evaluation.llm import HarnessGeminiService, build_gemini_service
+from tests.evaluation.llm import CutLLMService, HarnessGeminiService, build_gemini_service
 from tests.evaluation.report import write_report
 from tests.evaluation.runner import RunSettings, run_evaluation
 
@@ -82,6 +88,14 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--thresholds", default="0.2,0.3,0.4,0.5", help="comma separated values")
     parser.add_argument("--out", type=Path, default=Path("evaluation-reports"))
     parser.add_argument("--revision", default="unknown")
+    parser.add_argument(
+        "--fail-after", type=int, help="fake model only: every call after this many fails"
+    )
+    parser.add_argument(
+        "--checkpoint",
+        type=Path,
+        help="answers mode: keep each answer here and never ask it again",
+    )
     parser.add_argument(
         "--env-file", type=Path, action="append", default=[], help="file(s) with the URLs"
     )
@@ -204,6 +218,8 @@ def main(argv: Sequence[str] | None = None, environ: Mapping[str, str] | None = 
             raise HarnessRefusedError(
                 "--force-preference with the real model needs the answers mode"
             )
+        if args.fail_after is not None and args.llm != "fake":
+            raise HarnessRefusedError("--fail-after simulates a cut and needs the fake model")
         _forced(args.force_preference)  # a value outside the closed choices is refused first
         if args.llm == "gemini" and args.mode == "answers":
             if args.ledger is None:
@@ -226,6 +242,8 @@ def main(argv: Sequence[str] | None = None, environ: Mapping[str, str] | None = 
         settings = _settings(env, url, args)
         embedder: Embedder = FakeEmbedder() if args.embedder == "fake" else build_embedder(settings)
         llm: LLMService = FakeLLMService() if args.llm == "fake" else build_gemini_service(settings)
+        if args.fail_after is not None:
+            llm = CutLLMService(args.fail_after)
         created_schema = prepare_schema(url, create=args.create_schema)
         print(
             f"mode={args.mode} embedder={args.embedder} model="
@@ -239,6 +257,20 @@ def main(argv: Sequence[str] | None = None, environ: Mapping[str, str] | None = 
             embedder,
             llm,
             RunSettings(
+                checkpoint=Checkpoint(
+                    args.checkpoint,
+                    {
+                        "golden_set_digest": golden_set_digest(golden.root),
+                        "model": settings.chat_llm_model if args.llm == "gemini" else "fake",
+                        "embedder": args.embedder,
+                        "top_k": str(settings.chat_top_k),
+                        "threshold": str(settings.chat_relevance_threshold),
+                        "preference": args.force_preference or "",
+                        "revision": args.revision,
+                    },
+                )
+                if args.checkpoint and args.mode == "answers"
+                else None,
                 mode=args.mode,
                 top_ks=_ints(args.top_k),
                 thresholds=_floats(args.thresholds),

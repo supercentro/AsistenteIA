@@ -85,6 +85,25 @@ def preflight_trial(
     return planned
 
 
+def preflight_regression(
+    data: ScoringInput, max_requests: int, *, done: Collection[tuple[str, str, str]] = ()
+) -> int:
+    """The worst case of one pass, retries apart: a score and a classification per case."""
+    if max_requests > CEILING:
+        raise HarnessRefusedError(f"the cap exceeds the ceiling of {CEILING} requests")
+    planned = sum(
+        ("", case.case_id, metric) not in done
+        for case in data.cases
+        if case.reference is not None
+        for metric in (METRIC, ERROR_METRIC)
+    )
+    if not planned and not done:
+        raise HarnessRefusedError("no case has an approved reference: export again")
+    if planned > max_requests:
+        raise HarnessRefusedError(f"{planned} planned requests do not fit under the cap")
+    return planned
+
+
 async def run_trial(
     data: ScoringInput,
     plan: Mapping[str, Any],

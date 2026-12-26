@@ -44,3 +44,4 @@ blob-report/
 
 # Claude Code local-only settings
 .claude/settings.local.json
+backend/tests/evaluation/pipeline-ledger.json.lock

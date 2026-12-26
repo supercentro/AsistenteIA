@@ -202,6 +202,9 @@ async def _types(judge: Classifier, gate: RequestGate, case: ScoringCase) -> tup
         judge.settled("not_sent")
     else:
         judge.settled("unusable")
+        # Final, like an unusable score: a resume would not ask it again.
+        if not reason.startswith("unusable"):
+            reason = f"unusable result ({reason})"
     return [], gate.closed or reason
 
 

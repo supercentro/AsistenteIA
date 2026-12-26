@@ -3,6 +3,7 @@
 Synthetic results only: nothing here is a measured figure.
 """
 
+import json
 from pathlib import Path
 from typing import Any
 
@@ -274,3 +275,113 @@ def test_a_case_only_another_run_of_the_series_holds_counts_too(tmp_path: Path) 
     found = next(r.assessment for r in service.list_runs().runs if r.run_id == B)
 
     assert (found.status, found.reference_missing_cases) == ("incomplete", ["extra"])
+
+
+# --- change `rag-evaluation-pipeline` -----------------------------------------------------
+
+
+def absent(*pairs: tuple[str, str]) -> list[dict[str, str]]:
+    return [{"case_id": case_id, "reason": reason} for case_id, reason in pairs]
+
+
+def without(case_id: str) -> Cases:
+    return {name: value for name, value in REFERENCE.items() if name != case_id}
+
+
+def reasons(found: Assessment) -> dict[str, str]:
+    return {entry.case_id: entry.reason for entry in found.absent_reasons}
+
+
+def test_a_reference_answer_that_retrieves_nothing_is_lost(tmp_path: Path) -> None:
+    found = assess(tmp_path, without("one"), absent=absent(("one", "retrieved_nothing")))
+
+    assert found.status == "regression"
+    assert found.lost_answers == ["one"] and found.missing_cases == []
+    assert reasons(found) == {"one": "retrieved_nothing"}
+    assert found.coverage_complete is True
+
+
+@pytest.mark.parametrize("reason", ["answer_call_failed", "not_reproduced", "not_run"])
+def test_a_technical_absence_is_a_gap_with_its_reason(tmp_path: Path, reason: str) -> None:
+    found = assess(tmp_path, without("one"), absent=absent(("one", reason)))
+
+    assert found.status == "incomplete"
+    assert found.lost_answers == [] and found.missing_cases == ["one"]
+    assert reasons(found) == {"one": reason}
+
+
+def test_an_unrecorded_absence_has_no_reason(tmp_path: Path) -> None:
+    found = assess(tmp_path, without("one"))
+
+    assert found.missing_cases == ["one"] and found.absent_reasons == []
+
+
+def test_an_abstention_of_the_reference_that_retrieves_nothing_is_a_gap(tmp_path: Path) -> None:
+    found = assess(tmp_path, without("abs"), absent=absent(("abs", "retrieved_nothing")))
+
+    assert found.lost_answers == [] and found.missing_cases == ["abs"]
+
+
+def test_a_new_answer_is_for_review(tmp_path: Path) -> None:
+    found = assess(tmp_path, REFERENCE | {"abs": 0.1})
+
+    assert found.status == "review"
+    assert found.gained_answers == ["abs"] and found.review_cases == []
+
+
+@pytest.mark.parametrize(
+    ("held", "expected"),
+    [(["one", "two", "three", "abs", "four"], ["four"]), (None, [])],
+)
+def test_the_reference_is_checked_against_the_expected_cases(
+    tmp_path: Path, held: list[str] | None, expected: list[str]
+) -> None:
+    base = body(A, REFERENCE)
+    entries = [calibration(base, noise=0.05, threshold=0.1)]
+    runs = {"a.json": base, "b.json": body(B, REFERENCE)}
+    write(tmp_path, runs, calibrations=entries, expected=held)
+
+    found = RagQualityService(RagQualityRepository(tmp_path)).list_runs()
+    assessment = next(r.assessment for r in found.runs if r.run_id == B)
+
+    assert assessment.reference_missing_cases == expected
+    assert assessment.status == ("incomplete" if expected else "ok")
+
+
+def test_an_unknown_golden_set_is_never_ok(tmp_path: Path) -> None:
+    base = body(A, REFERENCE)
+    entries = [calibration(base, noise=0.05, threshold=0.1)]
+    write(tmp_path, {"a.json": base, "b.json": body(B, REFERENCE)}, calibrations=entries)
+    manifest = tmp_path / "index.json"
+    content = json.loads(manifest.read_text(encoding="utf-8"))
+    manifest.write_text(json.dumps(content | {"golden_sets": []}), encoding="utf-8")
+
+    found = RagQualityService(RagQualityRepository(tmp_path)).list_runs()
+
+    assert next(r.assessment.status for r in found.runs if r.run_id == B) == "incomplete"
+
+
+def test_a_calibration_of_two_runs_is_ignored(tmp_path: Path) -> None:
+    base = body(A, REFERENCE)
+    entry = calibration(base, run_ids=["1" * 16, "2" * 16])
+    write(tmp_path, {"a.json": base, "b.json": body(B, REFERENCE)}, calibrations=[entry])
+
+    found = RagQualityService(RagQualityRepository(tmp_path)).list_runs()
+
+    assert next(r.assessment.status for r in found.runs if r.run_id == B) == "uncalibrated"
+
+
+@pytest.mark.parametrize(
+    "wrong",
+    [
+        absent(("one", "retrieved_nothing")),  # the case is also in the run
+        absent(("four", "not_run"), ("four", "not_run")),
+        absent(("four", "because")),
+    ],
+)
+def test_a_contradictory_absence_record_is_not_served(
+    tmp_path: Path, wrong: list[dict[str, str]]
+) -> None:
+    write(tmp_path, {"a.json": body(A, REFERENCE, absent=wrong)})
+
+    assert RagQualityService(RagQualityRepository(tmp_path)).list_runs().unreadable_count == 1

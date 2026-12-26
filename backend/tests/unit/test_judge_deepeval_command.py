@@ -11,6 +11,7 @@ import pytest
 
 from tests.evaluation.judge.gate import RequestGate
 from tests.evaluation.judge.inputs import ScoringCase, write_input
+from tests.evaluation.judge.results import convert
 from tests.unit.correctness_support import IDS, PLAN, Judge, thirty_two
 
 SCRIPT = Path(__file__).resolve().parents[2] / "evaluation_deepeval" / "score.py"
@@ -191,4 +192,58 @@ def test_a_real_run_checks_the_provenance_of_the_input(
     )
     # The fixture input is not the committed golden set, and nothing is stubbed here.
     assert call(command, monkeypatch, tmp_path, *real_args(tmp_path)) == 2
+    assert ledger_of(tmp_path)["spent"] == 0
+
+
+# --- change `rag-evaluation-pipeline`: one pass over new answers, no controls, no labels ----
+
+
+def regression_report(tmp_path: Path) -> dict[str, Any]:
+    (run,) = (tmp_path / "out").glob("run-*")
+    (report,) = run.glob("*-rag-quality-*.json")
+    body: dict[str, Any] = json.loads(report.read_text(encoding="utf-8"))
+    return body
+
+
+def test_the_regression_mode_scores_each_case_once(
+    command: ModuleType, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    command.PLAN.unlink()  # neither the plan nor the labels are read
+
+    assert call(command, monkeypatch, tmp_path, "--regression", "--stub-url", STUB) == 0
+
+    body = regression_report(tmp_path)
+    assert body["header"]["endpoint"] == "stand-in" and "passes" not in body
+    assert body["requests"] == 32  # every case once, none scored low
+    assert body["header"]["metric_settings"]["error_below"] == 0.8
+    converted = convert((json.dumps(body)).encode("utf-8"))
+    assert (converted["engine"], converted["trial_passed"]) == ("fake", None)
+
+
+def test_a_real_regression_run_checks_provenance_and_uses_the_ledger(
+    command: ModuleType, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    args = real_args(tmp_path)
+    assert call(command, monkeypatch, tmp_path, "--regression", *args) == 2  # other golden set
+    assert ledger_of(tmp_path)["spent"] == 0
+
+    monkeypatch.setattr(command, "check_provenance", lambda *found: None)
+
+    assert call(command, monkeypatch, tmp_path, "--regression", *args) == 0
+    assert ledger_of(tmp_path)["spent"] == 32
+
+
+def test_a_regression_plan_above_the_cap_is_refused_before_the_authorisation(
+    command: ModuleType, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    approved(command, monkeypatch)
+    args = [*real_args(tmp_path), "--regression"]
+    write_input(thirty_two(), tmp_path / "input.json")
+    argv = [
+        "score.py", "--input", str(tmp_path / "input.json"), "--out", str(tmp_path / "out"),
+        "--max-requests", "40", *args,
+    ]  # fmt: skip
+    monkeypatch.setattr(sys, "argv", argv)
+
+    assert command.main() == 2  # 32 scores and up to 32 classifications
     assert ledger_of(tmp_path)["spent"] == 0

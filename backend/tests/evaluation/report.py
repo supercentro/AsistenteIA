@@ -62,6 +62,10 @@ class Report:
     problems: list[str] = field(default_factory=list)
     stale_cases: list[str] = field(default_factory=list)
     notes: list[str] = field(default_factory=list)
+    # Judged cases without an answer: nothing retrieved, or the call failed.
+    unsent_cases: list[str] = field(default_factory=list)
+    failed_cases: list[str] = field(default_factory=list)
+    reused_cases: int = 0  # answers taken from the checkpoint of a cut run
     answers: list[AnswerRecord] = field(default_factory=list)
     performance: Performance | None = None
     outcomes: list[CaseOutcome] = field(default_factory=list)

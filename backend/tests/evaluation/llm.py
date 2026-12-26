@@ -10,7 +10,7 @@ from collections import Counter
 from typing import Any
 
 from app.core.config import Settings
-from app.services.llm_service import GeminiLLMService, _status_code
+from app.services.llm_service import FakeLLMService, GeminiLLMService, _status_code
 from app.services.llm_usage import CallReport
 
 
@@ -66,3 +66,17 @@ def build_gemini_service(settings: Settings) -> HarnessGeminiService:
     # the client reports its own error, which the harness records by kind.
     deadline = settings.chat_llm_timeout_seconds + 5
     return HarnessGeminiService(RecordingModel(model), deadline)
+
+
+class CutLLMService(FakeLLMService):
+    """The fake model, then a provider that stops answering: how a cut run is rehearsed."""
+
+    def __init__(self, answered: int) -> None:
+        super().__init__()
+        self._left = answered
+
+    async def generate(self, *args: Any, **kwargs: Any) -> str:
+        if self._left <= 0:
+            raise TimeoutError("simulated provider cut")
+        self._left -= 1
+        return await super().generate(*args, **kwargs)

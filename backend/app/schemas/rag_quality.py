@@ -7,7 +7,7 @@ Unknown fields are refused, so a file that carried one would not be served.
 import datetime
 from typing import Annotated, Literal
 
-from pydantic import AfterValidator, BaseModel, ConfigDict, Field, field_validator
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field, field_validator, model_validator
 
 Engine = Literal["ragas", "deepeval"]
 RunId = Annotated[str, Field(pattern=r"^[0-9a-f]{16}$")]
@@ -67,6 +67,22 @@ class StoredCase(_Stored):
         return value
 
 
+# Why a judged case is not in a run. Only the first one is behaviour of the product.
+AbsenceReason = Literal["retrieved_nothing", "answer_call_failed", "not_reproduced", "not_run"]
+
+
+class AbsentCase(_Stored):
+    case_id: Name
+    reason: AbsenceReason
+
+
+class GoldenSetCases(_Stored):
+    """The cases a run of one golden set is expected to judge."""
+
+    digest: Name
+    judged_case_ids: Annotated[list[Name], Field(min_length=1, max_length=2000)]
+
+
 class StoredResult(_Stored):
     schema_version: Literal["quality-results/1"]
     run_id: RunId
@@ -85,6 +101,16 @@ class StoredResult(_Stored):
     judge_tokens: JudgeTokens
     cases: Annotated[list[StoredCase], Field(max_length=2000)]
     aggregates: dict[str, MetricAggregate]
+    absent: Annotated[list[AbsentCase], Field(max_length=2000)] = []
+    # Digest of everything that produced the run; earlier runs did not record it.
+    configuration: Annotated[str, Field(pattern=r"^[0-9a-f]{64}$")] | None = None
+
+    @model_validator(mode="after")
+    def _absent_once_and_not_present(self) -> "StoredResult":
+        names = [entry.case_id for entry in self.absent]
+        if len(set(names)) != len(names) or {case.case_id for case in self.cases} & set(names):
+            raise ValueError("an absence record contradicts the cases")
+        return self
 
     @field_validator("cases")
     @classmethod
@@ -128,8 +154,8 @@ class Calibration(_Stored):
     @field_validator("run_ids")
     @classmethod
     def _repeated(cls, value: list[str]) -> list[str]:
-        if len(set(value)) < 2:
-            raise ValueError("a calibration needs two distinct measurement runs")
+        if len(set(value)) < 3:
+            raise ValueError("a calibration needs three distinct measurement runs")
         return value
 
 
@@ -143,6 +169,7 @@ class Manifest(_Stored):
     # Each entry is validated on its own, so one bad entry does not hide the others.
     runs: list[object]
     calibrations: list[object]
+    golden_sets: list[object] = []  # without one, its series is never `ok`
 
 
 RegressionStatus = Literal[
@@ -193,6 +220,7 @@ class Assessment(BaseModel):
     lost_answers: list[str]
     gained_answers: list[str]
     missing_cases: list[str]
+    absent_reasons: list[AbsentCase]  # of lost and missing cases that record why
     lost_scores: list[CaseScoreGap]
     reference_missing_cases: list[str]  # held by another run of the series, not by the reference
     reference_unscored: list[CaseScoreGap]
