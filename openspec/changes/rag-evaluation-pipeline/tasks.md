@@ -44,7 +44,7 @@ No task of groups 0 to 7 calls Gemini or changes `.github/`. Tests come first in
 ## 7. Documentation
 
 - [x] 7.1 Step N+4: `docs/development_guide.md`, `docs/technical-debt.md` (TD-121 and the new limits)
-- [ ] 7.2 Final gates of base-standards §9, `openspec validate --strict`, Pull Request
+- [x] 7.2 Final gates of base-standards §9, `openspec validate --strict`, Pull Request
 
 ## 8. Real measurement (each step needs the owner's authorisation; blocked until then)
 
