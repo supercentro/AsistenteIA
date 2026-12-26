@@ -1,0 +1,39 @@
+# Proposal
+
+## Why
+
+Phase 1 decides whether a stored judged run got worse, but no new run can be produced without chaining several commands by hand, and nothing is calibrated, so no run can ever read `ok` (TD-121). Jira KAN-8, phase 2 of 2; decisions D1 to D5 approved by the owner on 2026-12-25.
+
+## What Changes
+
+- One operator command that chains the existing stages: retrieval check, answers, export, RAGAS, DeepEval, result files and assessment report.
+- A plan mode that sends nothing and states the worst-case cost and what it depends on.
+- One budget authorisation per run, reserved whole before the first request and shared by the three stages.
+- Resumption, the answers stage included: what was obtained is never asked again.
+- DeepEval in a one-pass regression mode (no second pass, no controls, no labels).
+- Calibration: a command that derives noise and mean threshold from at least three repeated runs; the entry is published by the owner in a pull request.
+- Each result file records why a judged case is absent. A case answered in the reference that now retrieves nothing is an observed regression.
+- The expected judged cases are recorded, so a short reference reads incomplete.
+- A newly answered case makes a calibrated run read `review`.
+
+Out of scope: running or uploading evaluations from the product, any provider call from CI or a test, changes to the CI workflow, real conversations or real data, a new golden set, another judge or generator model, changing a reference or publishing a result automatically, a gate that blocks merges, any database change.
+
+## Capabilities
+
+### New Capabilities
+- `rag-evaluation-pipeline`: orchestration, budget, resumption, isolation and calibration of a full evaluation run.
+
+### Modified Capabilities
+- `rag-regression-detection`: absent reasons, expected cases, new answers, calibration evidence.
+- `rag-quality-scoring`: one-pass regression mode of the judged correctness.
+- `ai-quality-dashboard`: the assessment shows why a reference answer was lost or a case is absent.
+
+## Impact
+
+- **Scope (base-standards §8):** inside it. Operator tooling over the fictitious golden set, and figures the `admin` role already reads. §8 does not change.
+- **Authorization and isolation:** no new operation, role or switch. The pipeline uses its own disposable database and network and never touches a running stack.
+- **Personal data:** none. Fictitious data only; result files hold figures and case identifiers.
+- **External services:** Gemini, only in a run the owner authorises in the ledger. No test, task or CI job of this change calls it. The content of the fictitious set is sent to the free tier, as today (TD-063).
+- **Contracts:** `docs/api-spec.yml` gains two fields of `assessment`; `quality-results/1` gains an optional `absent` list. `docs/data-model.md` does not change.
+- **Code:** `backend/tests/evaluation/` (pipeline, answers checkpoint, calibration), `backend/evaluation_deepeval/score.py`, `backend/app` (quality schemas, repository, assessment), the quality page. No new dependency.
+- **Technical debt:** addresses TD-121 (2), (4), (7), (8) and (9), measures (3), and narrows (1). (5) and (6) stay.
