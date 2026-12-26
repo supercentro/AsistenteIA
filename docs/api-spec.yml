@@ -1595,7 +1595,7 @@ paths:
         Same access rules as the list. Runs are compared only when engine, engine version, judge model,
         golden set digest, reference digest, metric settings and endpoint kind are equal; otherwise
         `incompatible` names the fields and no difference is returned. `changes` lists cases to review: a
-        score that moved more than the declared noise of its metric (zero if none) or is no longer scored.
+        score that moved more than the calibrated noise of its metric and series (zero if none) or is no longer scored.
         The same run twice is 422.
       parameters:
         - name: baseline
@@ -1790,7 +1790,7 @@ components:
         labels_origin: { type: string, enum: [ai_assisted, human] }
     RunSummary:
       type: object
-      required: [run_id, date, revision, engine, engine_version, judge_model, generator_model, endpoint, trial_passed, golden_set, references, series, is_baseline, decision, requests, judge_tokens, retries, generation_latency_ms, controls, label_agreement, aggregates, case_count, answered_count, abstention_count, not_scored_count]
+      required: [run_id, date, revision, engine, engine_version, judge_model, generator_model, endpoint, trial_passed, golden_set, references, series, is_baseline, decision, requests, judge_tokens, retries, generation_latency_ms, controls, label_agreement, aggregates, case_count, answered_count, abstention_count, not_scored_count, assessment]
       properties:
         run_id: { type: string }
         date: { type: string, format: date }
@@ -1819,6 +1819,7 @@ components:
         answered_count: { type: integer }
         abstention_count: { type: integer }
         not_scored_count: { type: integer }
+        assessment: { $ref: '#/components/schemas/Assessment' }
     RunList:
       type: object
       required: [runs, unreadable_count]
@@ -1848,7 +1849,7 @@ components:
         metrics: { type: array, items: { $ref: '#/components/schemas/CaseMetric' } }
     RunDetail:
       type: object
-      required: [run_id, date, revision, engine, engine_version, judge_model, generator_model, endpoint, trial_passed, golden_set, references, series, is_baseline, decision, requests, judge_tokens, retries, generation_latency_ms, controls, label_agreement, aggregates, case_count, answered_count, abstention_count, not_scored_count, metric_settings, cases]
+      required: [run_id, date, revision, engine, engine_version, judge_model, generator_model, endpoint, trial_passed, golden_set, references, series, is_baseline, decision, requests, judge_tokens, retries, generation_latency_ms, controls, label_agreement, aggregates, case_count, answered_count, abstention_count, not_scored_count, assessment, metric_settings, cases]
       properties:
         run_id: { type: string }
         date: { type: string, format: date }
@@ -1877,6 +1878,7 @@ components:
         answered_count: { type: integer }
         abstention_count: { type: integer }
         not_scored_count: { type: integer }
+        assessment: { $ref: '#/components/schemas/Assessment' }
         metric_settings:
           type: object
           additionalProperties:
@@ -1900,6 +1902,46 @@ components:
         run_scored: { type: integer, nullable: true }
         run_total: { type: integer, nullable: true }
         same_cases: { type: boolean, description: "The answered cases with a score are the same on both sides" }
+    Assessment:
+      type: object
+      description: >-
+        A run against the one reference run of its comparability series. Only what a run records is
+        observed: a case or score that is not there is a gap, never a loss. `ok` needs complete
+        coverage and calibrated thresholds.
+      required: [status, reference_run_id, calibrated, coverage_complete, incompatible, lost_answers, gained_answers, missing_cases, lost_scores, reference_missing_cases, reference_unscored, review_cases, metrics]
+      properties:
+        status:
+          type: string
+          enum: [reference, no_reference, not_comparable, regression, incomplete, uncalibrated, review, ok]
+        reference_run_id: { type: string, nullable: true }
+        calibrated: { type: boolean }
+        coverage_complete: { type: boolean, nullable: true, description: "Null when nothing was compared" }
+        incompatible: { type: array, items: { type: string } }
+        lost_answers: { type: array, items: { type: string }, description: "Answered in the reference, an abstention here" }
+        gained_answers: { type: array, items: { type: string } }
+        missing_cases: { type: array, items: { type: string }, description: "Reference cases the run does not hold" }
+        lost_scores: { type: array, items: { $ref: '#/components/schemas/CaseScoreGap' } }
+        reference_missing_cases: { type: array, items: { type: string }, description: "Held by another run of the series and not by the reference" }
+        reference_unscored: { type: array, items: { $ref: '#/components/schemas/CaseScoreGap' }, description: "Answered cases of the reference without a score" }
+        review_cases: { type: array, items: { $ref: '#/components/schemas/CaseChange' } }
+        metrics: { type: array, items: { $ref: '#/components/schemas/AssessedMetric' } }
+    CaseScoreGap:
+      type: object
+      required: [case_id, metric]
+      properties:
+        case_id: { type: string }
+        metric: { type: string }
+    AssessedMetric:
+      type: object
+      description: Both means are over the cases answered and scored in both runs.
+      required: [metric, paired_cases, reference_mean, run_mean, noise, threshold]
+      properties:
+        metric: { type: string }
+        paired_cases: { type: integer }
+        reference_mean: { type: number, nullable: true }
+        run_mean: { type: number, nullable: true }
+        noise: { type: number, nullable: true, description: "Null when not calibrated" }
+        threshold: { type: number, nullable: true, description: "Accepted drop of the mean" }
     CaseChange:
       type: object
       required: [case_id, metric, before, after]

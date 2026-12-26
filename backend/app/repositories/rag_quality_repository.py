@@ -8,7 +8,13 @@ import logging
 from dataclasses import dataclass
 from pathlib import Path
 
-from app.schemas.rag_quality import Manifest, ManifestRun, Presentation, StoredResult
+from app.schemas.rag_quality import (
+    Calibration,
+    Manifest,
+    ManifestRun,
+    Presentation,
+    StoredResult,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -26,10 +32,13 @@ class StoredRun:
     presentation: Presentation
 
 
+Calibrations = dict[tuple[str, str], Calibration]  # by (series, metric)
+
+
 @dataclass(frozen=True)
 class StoredQuality:
     runs: list[StoredRun]
-    noise: dict[str, float]
+    calibrations: Calibrations
     unreadable: int
 
 
@@ -42,7 +51,7 @@ class RagQualityRepository:
             manifest = Manifest.model_validate_json(self._read(MANIFEST))
         except _UNREADABLE as error:
             logger.warning("quality manifest unreadable (%s)", type(error).__name__)
-            return StoredQuality(runs=[], noise={}, unreadable=1)
+            return StoredQuality(runs=[], calibrations={}, unreadable=1)
 
         runs: dict[str, StoredRun] = {}
         unreadable = 0
@@ -56,7 +65,22 @@ class RagQualityRepository:
                 unreadable += 1
                 continue
             runs[run.result.run_id] = run
-        return StoredQuality(list(runs.values()), dict(manifest.noise), unreadable)
+        calibrations = self._calibrations(manifest.calibrations)
+        return StoredQuality(list(runs.values()), calibrations, unreadable)
+
+    def _calibrations(self, entries: list[object]) -> Calibrations:
+        """A bad or repeated entry is ignored: its series reads as uncalibrated, the safe side."""
+        found: dict[tuple[str, str], list[Calibration]] = {}
+        for position, raw in enumerate(entries):
+            try:
+                entry = Calibration.model_validate_json(json.dumps(raw))
+            except _UNREADABLE as error:
+                logger.warning(
+                    "quality calibration %d ignored (%s)", position, type(error).__name__
+                )
+                continue
+            found.setdefault((entry.series, entry.metric), []).append(entry)
+        return {key: values[0] for key, values in found.items() if len(values) == 1}
 
     def _run(self, raw: object) -> StoredRun:
         entry = ManifestRun.model_validate_json(json.dumps(raw))

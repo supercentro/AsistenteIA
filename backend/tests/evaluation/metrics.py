@@ -90,6 +90,53 @@ def _group(
     )
 
 
+@dataclass(frozen=True)
+class CaseOutcome:
+    """What one case retrieved at the configured (top-k, threshold), for the regression check."""
+
+    case_id: str
+    kind: str
+    hit_rank: int | None  # rank of the first accepted source; None: none reached or none expected
+    refused: bool | None  # no chunk was kept; None when access was denied
+    passed: bool | None  # unanswerable cases only: chunks passed the threshold
+    denied: bool
+    leaked: bool  # failed the isolation check
+
+
+def case_outcomes(
+    cases: Sequence[Case],
+    outcomes: Mapping[str, Retrieved],
+    violations: Iterable[str],
+    *,
+    top_k: int,
+    threshold: float,
+) -> list[CaseOutcome]:
+    """One outcome per case that was measured (a case without a retrieval has none)."""
+    failed = set(violations)
+    result: list[CaseOutcome] = []
+    for case in cases:
+        outcome = outcomes.get(case.id)
+        if outcome is None:
+            continue
+        kept = cut(outcome.chunks, top_k, threshold)
+        rank = next(
+            (i for i, c in enumerate(kept, start=1) if supports(c, case.expected.sources)), None
+        )
+        no_material = case.expected.type == "no_material"
+        result.append(
+            CaseOutcome(
+                case_id=case.id,
+                kind=case.kind,
+                hit_rank=rank,
+                refused=None if outcome.denied else not kept,
+                passed=bool(kept) if no_material and not outcome.denied else None,
+                denied=outcome.denied,
+                leaked=case.id in failed,
+            )
+        )
+    return result
+
+
 def retrieval_rows(
     cases: Sequence[Case],
     outcomes: Mapping[str, Retrieved],

@@ -1,8 +1,9 @@
-import { ENGINES, formatScore, metricName, runDay, seriesOf } from '../lib/qualityFormat'
+import { chartNote, ENGINES, formatScore, metricName, runDay, seriesOf } from '../lib/qualityFormat'
 import { strings } from '../lib/strings.es'
 import { PANEL } from '../lib/styles'
 import type { QualityRun } from '../types/api'
 import { ColumnChart } from './ColumnChart'
+import { QualityAssessmentList, QualityStatus } from './QualityAssessment'
 import { QualityTable } from './QualityTable'
 
 const text = strings.quality
@@ -29,6 +30,7 @@ function History({ title, metric, runs, all }: HistoryProps) {
             key: run.run_id,
             label: runDay(run, all),
             values: [run.aggregates[metric]?.mean ?? null],
+            note: chartNote(run),
           }))}
           unknown={text.notScored}
           format={format}
@@ -38,16 +40,26 @@ function History({ title, metric, runs, all }: HistoryProps) {
       <QualityTable
         caption={title}
         hideCaption="wide"
-        headings={[text.columns.date, text.runs.mean, text.runs.coverage]}
-        numeric={[1, 2]}
+        headings={[
+          text.columns.date,
+          text.assessment.column,
+          text.runs.mean,
+          text.runs.coverage,
+          text.assessment.answered,
+          text.assessment.missing,
+        ]}
+        numeric={[2, 3, 4, 5]}
         rows={oldestFirst.map((run) => {
           const figure = run.aggregates[metric]
           return {
             key: run.run_id,
             cells: [
               runDay(run, all),
+              <QualityStatus key="status" run={run} />,
               figure?.mean == null ? text.notScored : format(figure.mean),
               figure ? text.summary.scored(figure.scored, figure.total) : text.unavailable,
+              `${run.answered_count} / ${run.case_count}`,
+              run.assessment.missing_cases.length,
             ],
           }
         })}
@@ -64,6 +76,7 @@ export function QualityRuns({ runs }: { runs: readonly QualityRun[] }) {
   const headings = [
     text.columns.date,
     text.columns.engine,
+    text.assessment.column,
     ...(split ? [text.runs.series] : []),
     text.runs.version,
     text.runs.judge,
@@ -91,6 +104,7 @@ export function QualityRuns({ runs }: { runs: readonly QualityRun[] }) {
                 </span>
               ) : null}
             </span>,
+            <QualityStatus key="status" run={run} />,
             ...(split ? [seriesCell(run)] : []),
             run.engine_version,
             run.judge_model,
@@ -102,7 +116,9 @@ export function QualityRuns({ runs }: { runs: readonly QualityRun[] }) {
         }))}
       />
       {split ? <p className="text-sm text-ink-muted">{text.runs.seriesNote}</p> : null}
-      <div className="grid gap-4 xl:grid-cols-2">
+      <QualityAssessmentList runs={runs} />
+      {/* One column: two cut the status and the counts off a history table. */}
+      <div className="grid gap-4">
         {ENGINES.flatMap((engine) =>
           series[engine].flatMap((id, at) => {
             const own = runs.filter((run) => run.engine === engine && run.series === id)

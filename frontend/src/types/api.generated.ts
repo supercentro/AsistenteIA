@@ -3067,7 +3067,7 @@ export interface paths {
          * @description Same access rules as the list. Runs are compared only when engine, engine version, judge model,
          *     golden set digest, reference digest, metric settings and endpoint kind are equal; otherwise
          *     `incompatible` names the fields and no difference is returned. `changes` lists cases to review: a
-         *     score that moved more than the declared noise of its metric (zero if none) or is no longer scored.
+         *     score that moved more than the calibrated noise of its metric and series (zero if none) or is no longer scored.
          *     The same run twice is 422.
          */
         get: {
@@ -3262,6 +3262,7 @@ export interface components {
             answered_count: number;
             abstention_count: number;
             not_scored_count: number;
+            assessment: components["schemas"]["Assessment"];
         };
         RunList: {
             runs: components["schemas"]["RunSummary"][];
@@ -3320,6 +3321,7 @@ export interface components {
             answered_count: number;
             abstention_count: number;
             not_scored_count: number;
+            assessment: components["schemas"]["Assessment"];
             metric_settings: {
                 [key: string]: string | number | boolean | string[];
             };
@@ -3336,6 +3338,43 @@ export interface components {
             run_total: number | null;
             /** @description The answered cases with a score are the same on both sides */
             same_cases: boolean;
+        };
+        /** @description A run against the one reference run of its comparability series. Only what a run records is observed: a case or score that is not there is a gap, never a loss. `ok` needs complete coverage and calibrated thresholds. */
+        Assessment: {
+            /** @enum {string} */
+            status: "reference" | "no_reference" | "not_comparable" | "regression" | "incomplete" | "uncalibrated" | "review" | "ok";
+            reference_run_id: string | null;
+            calibrated: boolean;
+            /** @description Null when nothing was compared */
+            coverage_complete: boolean | null;
+            incompatible: string[];
+            /** @description Answered in the reference, an abstention here */
+            lost_answers: string[];
+            gained_answers: string[];
+            /** @description Reference cases the run does not hold */
+            missing_cases: string[];
+            lost_scores: components["schemas"]["CaseScoreGap"][];
+            /** @description Held by another run of the series and not by the reference */
+            reference_missing_cases: string[];
+            /** @description Answered cases of the reference without a score */
+            reference_unscored: components["schemas"]["CaseScoreGap"][];
+            review_cases: components["schemas"]["CaseChange"][];
+            metrics: components["schemas"]["AssessedMetric"][];
+        };
+        CaseScoreGap: {
+            case_id: string;
+            metric: string;
+        };
+        /** @description Both means are over the cases answered and scored in both runs. */
+        AssessedMetric: {
+            metric: string;
+            paired_cases: number;
+            reference_mean: number | null;
+            run_mean: number | null;
+            /** @description Null when not calibrated */
+            noise: number | null;
+            /** @description Accepted drop of the mean */
+            threshold: number | null;
         };
         CaseChange: {
             case_id: string;

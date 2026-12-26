@@ -9,9 +9,10 @@ import pytest
 from app.core.errors import NotFoundError, SameRunComparisonError
 from app.repositories.rag_quality_repository import RagQualityRepository
 from app.schemas.rag_quality import StoredResult
-from app.services.rag_quality_service import RagQualityService, _producer_fields
+from app.services.rag_quality_assessment import producer_fields
+from app.services.rag_quality_service import RagQualityService
 from tests.evaluation.judge.comparison import PRODUCER_FIELDS, compare
-from tests.unit.quality_support import result, write
+from tests.unit.quality_support import calibration, result, write
 
 A, B = "a" * 16, "b" * 16
 
@@ -19,7 +20,8 @@ A, B = "a" * 16, "b" * 16
 def service(
     folder: Path, *runs: dict[str, Any], noise: dict[str, float] | None = None
 ) -> RagQualityService:
-    write(folder, {f"{index}.json": run for index, run in enumerate(runs)}, noise=noise)
+    entries = [calibration(runs[0], metric, noise=value) for metric, value in (noise or {}).items()]
+    write(folder, {f"{index}.json": run for index, run in enumerate(runs)}, calibrations=entries)
     return RagQualityService(RagQualityRepository(folder))
 
 
@@ -44,6 +46,16 @@ def test_the_shipped_figures() -> None:
     assert round(ragas.aggregates["ragas.faithfulness"].mean or 0, 2) == 0.98
     assert round(deepeval.aggregates["deepeval.correctness"].mean or 0, 3) == 0.989
     assert deepeval.decision == "go_limited" and ragas.controls is None
+
+
+def test_the_shipped_runs_are_references_and_nothing_is_calibrated() -> None:
+    runs = RagQualityService(RagQualityRepository()).list_runs().runs
+
+    assert [(r.assessment.status, r.assessment.calibrated) for r in runs] == [
+        ("reference", False),
+        ("reference", False),
+    ]
+    assert [r.assessment.reference_run_id for r in runs] == [r.run_id for r in runs]
 
 
 def test_an_engine_filter_and_the_count_of_unscored(tmp_path: Path) -> None:
@@ -264,7 +276,7 @@ def test_a_metric_missing_from_the_new_run_has_no_coverage(tmp_path: Path) -> No
 def test_the_service_and_the_harness_name_the_same_producer_fields() -> None:
     """The harness calls the engine `tool`."""
     harness = {"tool": "engine", "tool_version": "engine_version"}
-    ours = _producer_fields(StoredResult.model_validate(result()))
+    ours = producer_fields(StoredResult.model_validate(result()))
 
     assert set(ours) == {harness.get(name, name) for name in PRODUCER_FIELDS}
 

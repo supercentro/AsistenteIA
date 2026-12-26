@@ -7,7 +7,7 @@ Unknown fields are refused, so a file that carried one would not be served.
 import datetime
 from typing import Annotated, Literal
 
-from pydantic import AfterValidator, BaseModel, ConfigDict, Field
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field, field_validator
 
 Engine = Literal["ragas", "deepeval"]
 RunId = Annotated[str, Field(pattern=r"^[0-9a-f]{16}$")]
@@ -59,6 +59,13 @@ class StoredCase(_Stored):
     error_types: list[Name]
     abstention: bool
 
+    @field_validator("metrics")
+    @classmethod
+    def _one_score_each(cls, value: list[StoredMetric]) -> list[StoredMetric]:
+        if len({entry.metric for entry in value}) != len(value):
+            raise ValueError("a metric is repeated")
+        return value
+
 
 class StoredResult(_Stored):
     schema_version: Literal["quality-results/1"]
@@ -78,6 +85,14 @@ class StoredResult(_Stored):
     judge_tokens: JudgeTokens
     cases: Annotated[list[StoredCase], Field(max_length=2000)]
     aggregates: dict[str, MetricAggregate]
+
+    @field_validator("cases")
+    @classmethod
+    def _one_entry_each(cls, value: list[StoredCase]) -> list[StoredCase]:
+        # The last copy would win and could hide a lost answer.
+        if len({case.case_id for case in value}) != len(value):
+            raise ValueError("a case is repeated")
+        return value
 
 
 class Controls(_Stored):
@@ -101,6 +116,23 @@ class Presentation(_Stored):
     label_agreement: LabelAgreement | None = None
 
 
+class Calibration(_Stored):
+    """The measured noise and accepted mean drop of one metric of one comparability series."""
+
+    series: Annotated[str, Field(pattern=r"^[0-9a-f]{12}$")]
+    metric: Name
+    noise: Score
+    mean_drop_threshold: Score
+    run_ids: list[RunId]  # the repeated measurements behind the figures
+
+    @field_validator("run_ids")
+    @classmethod
+    def _repeated(cls, value: list[str]) -> list[str]:
+        if len(set(value)) < 2:
+            raise ValueError("a calibration needs two distinct measurement runs")
+        return value
+
+
 class ManifestRun(_Stored):
     file: Annotated[str, Field(pattern=r"^[a-z0-9][a-z0-9_-]*\.json$")]
     baseline: bool
@@ -110,7 +142,62 @@ class ManifestRun(_Stored):
 class Manifest(_Stored):
     # Each entry is validated on its own, so one bad entry does not hide the others.
     runs: list[object]
-    noise: dict[str, Score]
+    calibrations: list[object]
+
+
+RegressionStatus = Literal[
+    "reference",
+    "no_reference",
+    "not_comparable",
+    "regression",
+    "incomplete",
+    "uncalibrated",
+    "review",
+    "ok",
+]
+
+
+class CaseChange(BaseModel):
+    """A case to review: it moved more than the noise, or it is no longer scored."""
+
+    case_id: str
+    metric: str
+    before: float
+    after: float | None
+
+
+class CaseScoreGap(BaseModel):
+    case_id: str
+    metric: str
+
+
+class AssessedMetric(BaseModel):
+    """Both means are over the cases answered and scored in both runs."""
+
+    metric: str
+    paired_cases: int
+    reference_mean: float | None
+    run_mean: float | None
+    noise: float | None  # None: not calibrated
+    threshold: float | None
+
+
+class Assessment(BaseModel):
+    """A run against the reference of its series; observed losses apart from gaps."""
+
+    status: RegressionStatus
+    reference_run_id: str | None
+    calibrated: bool
+    coverage_complete: bool | None  # None: nothing was compared
+    incompatible: list[str]
+    lost_answers: list[str]
+    gained_answers: list[str]
+    missing_cases: list[str]
+    lost_scores: list[CaseScoreGap]
+    reference_missing_cases: list[str]  # held by another run of the series, not by the reference
+    reference_unscored: list[CaseScoreGap]
+    review_cases: list[CaseChange]
+    metrics: list[AssessedMetric]
 
 
 class RunSummary(BaseModel):
@@ -139,6 +226,7 @@ class RunSummary(BaseModel):
     answered_count: int
     abstention_count: int
     not_scored_count: int
+    assessment: Assessment
 
 
 class RunList(BaseModel):
@@ -177,15 +265,6 @@ class MetricComparison(BaseModel):
     run_scored: int | None
     run_total: int | None
     same_cases: bool  # the answered cases with a score are the same on both sides
-
-
-class CaseChange(BaseModel):
-    """A case to review: it moved more than the declared noise, or it is no longer scored."""
-
-    case_id: str
-    metric: str
-    before: float
-    after: float | None
 
 
 class RunComparison(BaseModel):

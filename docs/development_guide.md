@@ -518,9 +518,9 @@ Change `ai-quality-dashboard`, **off by default**, for an account with the role 
 To add an evaluation run, in a reviewed pull request. Runs of one engine are compared, and share a history, only when engine version, judge model, golden set, references, metric settings and endpoint are equal; otherwise the screen shows them as separate series.
 
 1. Copy its `quality-results/1` file, unchanged, into `backend/app/quality_data/` (plain lowercase name ending in `.json`, at most 2 MB). The file must come from the fictitious golden set and hold no text of a case.
-2. Add it to `index.json` with `baseline` and, only when the evidence of the run states them, `presentation` (`decision`, `retries`, `controls`, `label_agreement`). `noise` declares per metric the difference below which a case is not listed for review.
+2. Add it to `index.json` with `baseline` and, only when the evidence of the run states them, `presentation` (`decision`, `retries`, `controls`, `label_agreement`). `baseline` marks the one reference run of its comparability series; with none, or two, the series has no reference. `calibrations` holds, per series and metric, `noise`, `mean_drop_threshold` and the `run_ids` of at least two measurement runs; it is empty, so no run can read as satisfactory. The first entry needs its measurement runs archived and a test that derives its figures (change `rag-regression-detection`).
 3. If cases could not have their errors classified, list them in `presentation.not_classified`; otherwise the screen reads «Ninguno» for them. Update the footer text of the screen (`strings.quality.summary.footer`), which names the two shipped evaluations.
-4. Run `tests/unit/test_quality_data.py`, `test_rag_quality_repository.py` and `test_rag_quality_service.py`, and add the archived source of the run to `SOURCES` and `TRACES`, a test that derives each of its `presentation` values and their names to `DERIVED`: the suite fails for a run or a value missing there, for a declared `noise` and for a second baseline of an engine. `test_the_manifest_lists_exactly_the_two_archived_runs` names the shipped set and is updated with it. Mark `baseline` on one run per engine.
+4. Run `tests/unit/test_quality_data.py`, `test_rag_quality_repository.py` and `test_rag_quality_service.py`, and add the archived source of the run to `SOURCES` and `TRACES`, a test that derives each of its `presentation` values and their names to `DERIVED`: the suite fails for a run or a value missing there, for a calibration entry and for a second baseline of a series. `test_the_manifest_lists_exactly_the_two_archived_runs` names the shipped set and is updated with it. Mark `baseline` on one run per series.
 
 A file that cannot be read is left out, counted on screen and logged by position and error type only.
 
@@ -674,6 +674,27 @@ docker compose run --rm --no-deps -e PYTHONPATH=/app:/extra -e PYTHONDONTWRITEBY
 ```
 
 The backend image has the embedding model and the Gemini client but not `langchain_text_splitters` (only the worker image has it), so the run mounts that pure-Python package from the host virtual environment; no image or dependency changes. The answers mode with the real model adds `--mode answers --llm gemini --allow-real-llm --max-calls 50 --ledger <ledger file, mounted writable>`: free tier, fictitious data only, never from CI. The ledger (`openspec/changes/archive/2026-12-18-rag-golden-set-evaluation/reports/real-request-ledger.json`) holds the total of real requests the owner authorised and what was spent. The run stops before its first call when it needs more than what is left, **reserves** its calls in the ledger before the first request (a killed process still leaves them spent) and settles the real number at the end; a ledger that cannot be written stops the run before any call. Mount the ledger's **directory** writable (a single bind-mounted file cannot be replaced atomically; the harness then writes it in place). Real runs are serial: the ledger is not locked (two processes started at the same time could both pass the check, so never start two real runs together; the rule "one authorisation, one run" assumes it). It guards against mistakes of the harness and the operator; it is not a security boundary (the file is in the repository), and only the owner raises `authorised_total`, at or above `spent` plus the requests planned. The harness builds the Gemini client with **one attempt per call** (the application's client retries on its own, which would turn one call into several requests), runs every call in one event loop, stops after two failures in a row and refuses a cap above 50 (the owner's authorisation); `--pause-seconds` (default 6) spaces the calls and `--only id1,id2` repeats only some cases. Do not run it at the same time as the integration suite: both use the same `_test` database, and `--create-schema` drops the schema it created. Reports (Markdown and JSON, with the golden set version, revision, embedder, model and settings) go to `--out`; secrets are scrubbed from everything written. Unanswerable questions that reach the model are listed with their answers for a person to read; nothing grades them automatically.
+
+**Retrieval regression (change `rag-regression-detection`).** Compares a retrieval report case by case with the committed reference `backend/tests/evaluation/retrieval_reference.json`. It reads files only: no database, no model provider. It is a manual check: CI runs its logic on synthetic reports, not the measurement, because it has no embedding model.
+
+```bash
+# 1. a report with the real embedder (the container command above, --mode retrieval --embedder local)
+# 2. compare, from backend/
+uv run python -m tests.evaluation.retrieval_regression compare --report <report .json>
+# only to replace the reference on purpose: two separate runs, each with its own --out directory
+uv run python -m tests.evaluation.retrieval_regression write-reference --report <run 1 .json> --report <run 2 .json> --replace
+```
+
+| exit | result | meaning |
+|---|---|---|
+| 0 | `ok` | nothing worse |
+| 1 | `regression` | a case lost its source, is newly refused, an unanswerable one passes, access changed or isolation failed. `(also incomplete)` when cases are missing too |
+| 2 | refused | another golden set or embedder kind, or not a retrieval report |
+| 3 | `review` | a source is still reached, at a worse rank |
+| 4 | `incomplete` | a case has no outcome and nothing observed is worse |
+| 5 | `uncalibrated` | the reference does not record two identical runs |
+
+Top-k, threshold and embedding model may differ: they are what is being tested and are listed as `differs`. A gain never offsets a loss. The reference records the behaviour of the code that produced it, including the cases it already misses; it is not a quality target. Replace it only in a reviewed pull request that says which cases changed and why.
 
 **Judged quality (change `rag-evaluation-framework`, experimental, fictitious data only).** Faithfulness, answer relevancy and reference answer coverage (not accuracy) of the **archived** answers, without generating them again, plus latency and token figures in every new harness report. Two stages: `export` runs in the backend environment with a disposable test database and no provider; `score.py` runs in the isolated project `backend/evaluation/` (own lock, never part of the product images) and needs only the exported file. Nothing here runs against the development stack or in CI. Judged figures are indicative (TD-118).
 
