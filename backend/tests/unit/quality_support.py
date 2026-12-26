@@ -58,7 +58,7 @@ def calibration(
         "metric": metric,
         "noise": noise,
         "mean_drop_threshold": threshold,
-        "run_ids": ["1" * 16, "2" * 16] if run_ids is None else run_ids,
+        "run_ids": ["1" * 16, "2" * 16, "3" * 16] if run_ids is None else run_ids,
     }
 
 
@@ -67,6 +67,7 @@ def write(
     runs: dict[str, Any],
     calibrations: list[Any] | None = None,
     baselines: set[str] | None = None,
+    expected: list[str] | None = None,
 ) -> Path:
     """`runs` maps a file name to its content (a dict, raw text, or None for a missing file)."""
     entries: list[dict[str, Any]] = []
@@ -76,6 +77,18 @@ def write(
         if content is not None:
             text = content if isinstance(content, str) else json.dumps(content)
             (folder / name).write_text(text, encoding="utf-8")
-    manifest = {"runs": entries, "calibrations": calibrations or []}
+    # By default the expected cases of each golden set are those of its first baseline.
+    golden: dict[str, list[str]] = {}
+    for entry in entries:
+        content = runs[entry["file"]]
+        if entry["baseline"] and isinstance(content, dict):
+            digest = str(content.get("golden_set", {}).get("digest", ""))
+            held = [case.get("case_id") for case in content.get("cases", [])]
+            golden.setdefault(digest, held if expected is None else expected)
+    manifest = {
+        "runs": entries,
+        "calibrations": calibrations or [],
+        "golden_sets": [{"digest": d, "judged_case_ids": ids} for d, ids in golden.items() if d],
+    }
     (folder / "index.json").write_text(json.dumps(manifest), encoding="utf-8")
     return folder

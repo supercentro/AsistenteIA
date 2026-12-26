@@ -518,7 +518,7 @@ Change `ai-quality-dashboard`, **off by default**, for an account with the role 
 To add an evaluation run, in a reviewed pull request. Runs of one engine are compared, and share a history, only when engine version, judge model, golden set, references, metric settings and endpoint are equal; otherwise the screen shows them as separate series.
 
 1. Copy its `quality-results/1` file, unchanged, into `backend/app/quality_data/` (plain lowercase name ending in `.json`, at most 2 MB). The file must come from the fictitious golden set and hold no text of a case.
-2. Add it to `index.json` with `baseline` and, only when the evidence of the run states them, `presentation` (`decision`, `retries`, `controls`, `label_agreement`). `baseline` marks the one reference run of its comparability series; with none, or two, the series has no reference. `calibrations` holds, per series and metric, `noise`, `mean_drop_threshold` and the `run_ids` of at least two measurement runs; it is empty, so no run can read as satisfactory. The first entry needs its measurement runs archived and a test that derives its figures (change `rag-regression-detection`).
+2. Add it to `index.json` with `baseline` and, only when the evidence of the run states them, `presentation` (`decision`, `retries`, `controls`, `label_agreement`). `baseline` marks the one reference run of its comparability series; with none, or two, the series has no reference. `calibrations` holds, per series and metric, `noise`, `mean_drop_threshold` and the `run_ids` of at least three measurement runs; it is empty, so no run can read as satisfactory. The first entry needs its measurement runs archived and a test that derives its figures (change `rag-regression-detection`).
 3. If cases could not have their errors classified, list them in `presentation.not_classified`; otherwise the screen reads «Ninguno» for them. Update the footer text of the screen (`strings.quality.summary.footer`), which names the two shipped evaluations.
 4. Run `tests/unit/test_quality_data.py`, `test_rag_quality_repository.py` and `test_rag_quality_service.py`, and add the archived source of the run to `SOURCES` and `TRACES`, a test that derives each of its `presentation` values and their names to `DERIVED`: the suite fails for a run or a value missing there, for a calibration entry and for a second baseline of a series. `test_the_manifest_lists_exactly_the_two_archived_runs` names the shipped set and is updated with it. Mark `baseline` on one run per series.
 
@@ -695,6 +695,36 @@ uv run python -m tests.evaluation.retrieval_regression write-reference --report 
 | 5 | `uncalibrated` | the reference does not record two identical runs |
 
 Top-k, threshold and embedding model may differ: they are what is being tested and are listed as `differs`. A gain never offsets a loss. The reference records the behaviour of the code that produced it, including the cases it already misses; it is not a quality target. Replace it only in a reviewed pull request that says which cases changed and why.
+
+**Full evaluation run (change `rag-evaluation-pipeline`, experimental, fictitious data only).** One command chains the retrieval check, the answers, the export, RAGAS, DeepEval (one pass) and the assessment. It runs on the host with the standard library only; each stage runs in its own image (backend, RAGAS, DeepEval) against a database and a network it creates for the run and removes at the end. It publishes no port, mounts no folder that holds an env file and touches no other container, volume or network. The three images must already exist; none is built or modified.
+
+```bash
+# from backend/, after `uv sync`. <run dir> is outside the repository.
+# 1. rehearsal: fake models, a network without internet, no key and no cost
+uv run python -m tests.evaluation.pipeline --rehearse --run-dir <run dir>
+#    a provider cut can be simulated: add --simulate answers:10 (or ragas:40, deepeval:5), then --resume
+# 2. what a real run would cost and whether it would start; sends nothing and writes nothing
+uv run python -m tests.evaluation.pipeline --plan --run-dir <run dir> --revision <commit> \
+  --allow-real-provider --max-requests <cap> --daily-limit <n> --used-today <n>
+# 3. a real run: ONLY with the owner's authorisation, GOOGLE_API_KEY in the environment
+#    the same command without --plan; add --resume to continue a partial run
+```
+
+- **Budget.** The worst case is 273 requests (49 answers, 160 RAGAS, 64 DeepEval), retries apart; the cap of a run is at most 300. The owner sets `authorised_total` in `backend/tests/evaluation/pipeline-ledger.json` (shipped at 0). The whole cap is reserved before the first request and settled at the end, so one authorisation covers one run and a resume needs its own. A killed process leaves the reservation spent. The free tier limit read on 2026-11-22 (500 requests a day) allows one full run a day; read it again in AI Studio and pass `--daily-limit` and `--used-today`.
+- **Retrieval first.** Anything other than `ok` or `review` stops the run before any request, unless `--accept-retrieval <result>` names it.
+- **Exit codes.** 0 complete, 1 partial, 2 refused.
+- **Problems in the answers** (repeated system prompt, forbidden text, failed isolation) stop the run before the judges, with no result file. They come from the stored answers, so resuming stops again: fix the cause and start a new run. Failed model calls are different: a resume asks them again.
+- **Ledger lock.** `pipeline-ledger.json.lock` exists only while the ledger is being written; delete it only if no run is in progress.
+- **Resume** continues in the same directory: finished stages are not repeated, stored answers and scores are not asked again. It is refused when the code, revision, models or images differ. Judges do not start while answers are missing.
+- **Outputs** in the run directory: `run.json`, `logs/`, `results/<engine>.json`, `assessment.json`. Publishing a result, a reference or a calibration is a separate reviewed pull request; the pipeline writes nothing into `app/quality_data`.
+- **Interrupting.** Ctrl+C removes the run's containers and network. A process killed by force cannot, and a stage that was running keeps running (and, in a real run, keeps sending up to its cap) until it is removed: remove them at once by name (`docker rm -f <name>`) (`docker ps -a --filter name=aeval-`, `docker network ls --filter name=aeval-`).
+- **Calibration.** At least three complete runs of the same configuration, on different days:
+
+```bash
+python -m tests.evaluation.judge calibrate --runs <run 1>/results/ragas.json <run 2>/results/ragas.json <run 3>/results/ragas.json
+```
+
+It prints, per metric, the noise (widest difference of one case between two runs) and the accepted drop of the mean, and lists the cases that changed between answered and abstained. It refuses runs that differ in series, revision, generator or configuration, stand-in runs and runs with absent cases or missing scores. It writes nothing: the entries and their runs are published by hand, and `test_quality_data.py` recomputes them.
 
 **Judged quality (change `rag-evaluation-framework`, experimental, fictitious data only).** Faithfulness, answer relevancy and reference answer coverage (not accuracy) of the **archived** answers, without generating them again, plus latency and token figures in every new harness report. Two stages: `export` runs in the backend environment with a disposable test database and no provider; `score.py` runs in the isolated project `backend/evaluation/` (own lock, never part of the product images) and needs only the exported file. Nothing here runs against the development stack or in CI. Judged figures are indicative (TD-118).
 

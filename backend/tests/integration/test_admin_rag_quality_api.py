@@ -46,6 +46,9 @@ def test_an_administrator_reads_the_stored_runs(api: TestClient, make_user: Make
     assert [run["assessment"]["status"] for run in listing["runs"]] == ["reference"] * 2
     assert not any(run["assessment"]["calibrated"] for run in listing["runs"])
     assert detail["assessment"]["status"] == "reference"
+    # The shipped references cover the golden set: nothing is absent.
+    assert detail["assessment"]["absent_reasons"] == []
+    assert detail["assessment"]["missing_cases"] == []
     assert len(detail["cases"]) == 32
     withheld = [c for c in detail["cases"] if c["abstention"]]
     assert len(withheld) == 4

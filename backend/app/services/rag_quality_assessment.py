@@ -7,7 +7,7 @@ is a gap, never a loss, and nothing is satisfactory with a gap or without calibr
 import hashlib
 import json
 
-from app.repositories.rag_quality_repository import Calibrations, StoredRun
+from app.repositories.rag_quality_repository import Calibrations, ExpectedCases, StoredRun
 from app.schemas.rag_quality import (
     AssessedMetric,
     Assessment,
@@ -82,6 +82,7 @@ def _empty(
         lost_answers=[],
         gained_answers=[],
         missing_cases=[],
+        absent_reasons=[],
         lost_scores=[],
         reference_missing_cases=[],
         reference_unscored=[],
@@ -105,7 +106,9 @@ def _without_reference(run: StoredRun, runs: list[StoredRun]) -> Assessment:
     return _empty("not_comparable", incompatible=incompatible_fields(newest.result, run.result))
 
 
-def assess(run: StoredRun, runs: list[StoredRun], calibrations: Calibrations) -> Assessment:
+def assess(
+    run: StoredRun, runs: list[StoredRun], calibrations: Calibrations, expected: ExpectedCases
+) -> Assessment:
     reference = _reference_of(run, runs)
     if reference is None:
         return _without_reference(run, runs)
@@ -117,18 +120,19 @@ def assess(run: StoredRun, runs: list[StoredRun], calibrations: Calibrations) ->
         return _empty("reference", base.run_id, calibrated=calibrated)
 
     after = {case.case_id: case for case in new.cases}
-    missing = [case.case_id for case in base.cases if case.case_id not in after]
+    why = {entry.case_id: entry for entry in new.absent}
+    # An answer the run never got because nothing was retrieved is lost, not a technical gap.
+    unretrieved = {name for name, entry in why.items() if entry.reason == "retrieved_nothing"}
+    missing: list[str] = []
     # The reference has to be whole too, or part of a run would go unchecked.
     held = {case.case_id for case in base.cases}
-    reference_missing = list(
-        dict.fromkeys(
-            case.case_id
-            for other in runs
-            if series(other.result) == own
-            for case in other.result.cases
-            if case.case_id not in held
-        )
-    )
+    wanted = expected.get(base.golden_set.digest)
+    seen = [
+        case.case_id for other in runs if series(other.result) == own for case in other.result.cases
+    ]
+    reference_missing = [
+        name for name in dict.fromkeys([*(wanted or []), *seen]) if name not in held
+    ]
     reference_unscored = [
         CaseScoreGap(case_id=case.case_id, metric=name)
         for name in names
@@ -141,6 +145,10 @@ def assess(run: StoredRun, runs: list[StoredRun], calibrations: Calibrations) ->
     for case in base.cases:
         other = after.get(case.case_id)
         if other is None:
+            if not case.abstention and case.case_id in unretrieved:
+                lost.append(case.case_id)
+            else:
+                missing.append(case.case_id)
             continue
         if case.abstention:
             if not other.abstention:
@@ -201,8 +209,11 @@ def assess(run: StoredRun, runs: list[StoredRun], calibrations: Calibrations) ->
         ):
             mean_regression = True
 
-    complete = bool(names) and not (
-        missing or gaps or unscored_reference or reference_missing or reference_unscored
+    # Without the expected cases of the golden set, a short reference would go unnoticed.
+    complete = (
+        bool(names)
+        and wanted is not None
+        and not (missing or gaps or unscored_reference or reference_missing or reference_unscored)
     )
     status: RegressionStatus
     # The mean threshold was calibrated over all the cases: a partial mean does not decide.
@@ -212,7 +223,7 @@ def assess(run: StoredRun, runs: list[StoredRun], calibrations: Calibrations) ->
         status = "incomplete"
     elif not calibrated:
         status = "uncalibrated"
-    elif drops:
+    elif drops or gained:
         status = "review"
     else:
         status = "ok"
@@ -225,6 +236,7 @@ def assess(run: StoredRun, runs: list[StoredRun], calibrations: Calibrations) ->
         lost_answers=lost,
         gained_answers=gained,
         missing_cases=missing,
+        absent_reasons=[why[name] for name in [*lost, *missing] if name in why],
         lost_scores=gaps,
         reference_missing_cases=reference_missing,
         reference_unscored=reference_unscored,

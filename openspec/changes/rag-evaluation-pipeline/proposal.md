@@ -34,6 +34,6 @@ Out of scope: running or uploading evaluations from the product, any provider ca
 - **Authorization and isolation:** no new operation, role or switch. The pipeline uses its own disposable database and network and never touches a running stack.
 - **Personal data:** none. Fictitious data only; result files hold figures and case identifiers.
 - **External services:** Gemini, only in a run the owner authorises in the ledger. No test, task or CI job of this change calls it. The content of the fictitious set is sent to the free tier, as today (TD-063).
-- **Contracts:** `docs/api-spec.yml` gains two fields of `assessment`; `quality-results/1` gains an optional `absent` list. `docs/data-model.md` does not change.
+- **Contracts:** `docs/api-spec.yml` gains two fields of `assessment`; `quality-results/1` gains the optional `absent` list and `configuration` digest. `docs/data-model.md` does not change.
 - **Code:** `backend/tests/evaluation/` (pipeline, answers checkpoint, calibration), `backend/evaluation_deepeval/score.py`, `backend/app` (quality schemas, repository, assessment), the quality page. No new dependency.
 - **Technical debt:** addresses TD-121 (2), (4), (7), (8) and (9), measures (3), and narrows (1). (5) and (6) stay.

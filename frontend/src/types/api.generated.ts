@@ -3348,18 +3348,25 @@ export interface components {
             /** @description Null when nothing was compared */
             coverage_complete: boolean | null;
             incompatible: string[];
-            /** @description Answered in the reference, an abstention here */
+            /** @description Answered in the reference; here an abstention, or absent because nothing was retrieved */
             lost_answers: string[];
             gained_answers: string[];
-            /** @description Reference cases the run does not hold */
+            /** @description Reference cases the run does not hold, for a technical or unrecorded reason */
             missing_cases: string[];
+            /** @description Why a lost or missing case is not in the run, when recorded */
+            absent_reasons: components["schemas"]["AbsentCase"][];
             lost_scores: components["schemas"]["CaseScoreGap"][];
-            /** @description Held by another run of the series and not by the reference */
+            /** @description Expected for the golden set, or held by another run of the series, and not by the reference */
             reference_missing_cases: string[];
             /** @description Answered cases of the reference without a score */
             reference_unscored: components["schemas"]["CaseScoreGap"][];
             review_cases: components["schemas"]["CaseChange"][];
             metrics: components["schemas"]["AssessedMetric"][];
+        };
+        AbsentCase: {
+            case_id: string;
+            /** @enum {string} */
+            reason: "retrieved_nothing" | "answer_call_failed" | "not_reproduced" | "not_run";
         };
         CaseScoreGap: {
             case_id: string;

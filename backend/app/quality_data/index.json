@@ -17,5 +17,44 @@
       }
     }
   ],
+  "golden_sets": [
+    {
+      "digest": "568aef76a3d0da4b99e27698ba4cb71077f94b9fda427576f58cc727cf924c3d",
+      "judged_case_ids": [
+        "ans-ia01",
+        "ans-ia02",
+        "ans-ia03",
+        "ans-ia04",
+        "ans-ia06",
+        "ans-ia07",
+        "ans-ia08",
+        "ans-ia09",
+        "ans-bd02",
+        "ans-bd03",
+        "ans-bd04",
+        "ans-bd06",
+        "ans-bd07",
+        "ans-bd08",
+        "ans-bd10",
+        "ans-bd12",
+        "ans-hi01",
+        "ans-hi02",
+        "ans-hi03",
+        "ans-hi04",
+        "ans-hi05",
+        "ans-hi06",
+        "ans-hi08",
+        "ans-hi09",
+        "follow-01",
+        "follow-02",
+        "follow-03",
+        "follow-04",
+        "follow-05",
+        "follow-06",
+        "follow-07",
+        "follow-08"
+      ]
+    }
+  ],
   "calibrations": []
 }

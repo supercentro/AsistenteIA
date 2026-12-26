@@ -19,6 +19,7 @@ export function assessment(changes: Partial<Schemas['Assessment']> = {}): Schema
     lost_answers: [],
     gained_answers: [],
     missing_cases: [],
+    absent_reasons: [],
     lost_scores: [],
     reference_missing_cases: [],
     reference_unscored: [],

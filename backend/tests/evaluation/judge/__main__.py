@@ -37,6 +37,18 @@ def _parser() -> argparse.ArgumentParser:
     r = sub.add_parser("export-results")
     r.add_argument("--report", type=Path, required=True)
     r.add_argument("--out", type=Path, required=True)
+    r.add_argument("--absent", type=Path, help="absent cases of a pipeline run (JSON)")
+    r.add_argument("--configuration", help="digest of what produced a pipeline run")
+    a = sub.add_parser("absent")
+    a.add_argument("--report", type=Path, required=True, help="answers report (JSON)")
+    a.add_argument("--input", type=Path, required=True, help="scoring input")
+    a.add_argument("--out", type=Path, required=True)
+    a.add_argument("--golden-set", type=Path, default=EVALUATION / "golden_set")
+    m = sub.add_parser("calibrate")
+    m.add_argument("--runs", type=Path, nargs="+", required=True, help="result files")
+    s = sub.add_parser("assess")
+    s.add_argument("--results", type=Path, nargs="+", required=True)
+    s.add_argument("--out", type=Path, required=True)
     k = sub.add_parser("contrast")
     k.add_argument("--report", type=Path, required=True)
     k.add_argument("--decisions", type=Path, required=True)
@@ -133,10 +145,49 @@ def _contrast(args: argparse.Namespace) -> int:
 
 
 def _results(args: argparse.Namespace) -> int:
-    result = convert(args.report.read_bytes())  # refused before anything is written
+    absent = None
+    if args.absent is not None:
+        absent = json.loads(args.absent.read_text(encoding="utf-8"))
+    # Refused before anything is written.
+    result = convert(args.report.read_bytes(), absent=absent, configuration=args.configuration)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"{result['engine']} run {result['run_id']}: {len(result['cases'])} cases")
+    return 0
+
+
+def _absent(args: argparse.Namespace) -> int:
+    from tests.evaluation.cases import load_golden_set
+    from tests.evaluation.judge.export import JUDGED_KINDS
+    from tests.evaluation.judge.pipeline_results import absent_cases
+
+    golden = load_golden_set(args.golden_set)
+    expected = [c.id for c in golden.cases if c.model and c.kind in JUDGED_KINDS]
+    found = absent_cases(
+        expected,
+        json.loads(args.report.read_text(encoding="utf-8")),
+        json.loads(args.input.read_text(encoding="utf-8")),
+    )
+    args.out.write_text(json.dumps(found, indent=2) + "\n", encoding="utf-8")
+    print(f"{len(found)} of {len(expected)} expected cases are absent")
+    return 0
+
+
+def _assess(args: argparse.Namespace) -> int:
+    from tests.evaluation.judge.pipeline_results import assess_new
+
+    found = assess_new(args.results)
+    args.out.write_text(json.dumps(found, indent=2) + "\n", encoding="utf-8")
+    for item in found:
+        print(f"{item['engine']} {item['run_id']}: {item['assessment']['status']}")
+    return 0
+
+
+def _calibrate(args: argparse.Namespace) -> int:
+    from tests.evaluation.judge.calibration import calibrate
+
+    found = calibrate(args.runs)
+    print(json.dumps(asdict(found), indent=2))
     return 0
 
 
@@ -149,6 +200,12 @@ def main(argv: Sequence[str] | None = None, environ: Mapping[str, str] | None = 
             return _export(args, env)
         if args.command == "export-results":
             return _results(args)
+        if args.command == "absent":
+            return _absent(args)
+        if args.command == "assess":
+            return _assess(args)
+        if args.command == "calibrate":
+            return _calibrate(args)
         return _compare(args) if args.command == "compare" else _contrast(args)
     except HarnessRefusedError as refusal:
         print(scrub(f"refused: {refusal}", secrets), file=sys.stderr)

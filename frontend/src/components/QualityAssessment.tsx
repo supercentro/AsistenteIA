@@ -31,10 +31,13 @@ function reasons({ assessment }: QualityRun): string[] {
     items.length ? [`${label}: ${items.join(', ')}`] : []
   const score = (value: number | null, metric: string) =>
     value === null ? text.notScored : formatScore(value, metric)
+  const why = new Map(assessment.absent_reasons.map((entry) => [entry.case_id, entry.reason]))
+  const explained = (items: readonly string[], otherwise: 'abstained' | 'unrecorded') =>
+    items.map((id) => `${id} (${labels.why[why.get(id) ?? otherwise]})`)
   return [
-    ...listed(labels.lostAnswers, assessment.lost_answers),
+    ...listed(labels.lostAnswers, explained(assessment.lost_answers, 'abstained')),
     ...listed(labels.gainedAnswers, assessment.gained_answers),
-    ...listed(labels.missingCases, assessment.missing_cases),
+    ...listed(labels.missingCases, explained(assessment.missing_cases, 'unrecorded')),
     ...listed(
       labels.lostScores,
       assessment.lost_scores.map((gap) => `${gap.case_id} (${metricName(gap.metric)})`),

@@ -236,3 +236,39 @@ describe('Gaps of the reference', () => {
     expect(screen.queryByText(text.assessment.missingCases)).not.toBeInTheDocument()
   })
 })
+
+describe('Why a case is missing', () => {
+  beforeEach(() => {
+    vi.stubEnv('VITE_AI_QUALITY_DASHBOARD_ENABLED', 'true')
+  })
+
+  it('tells apart an abstention, nothing retrieved, a failed call and no record', async () => {
+    const later = deepevalRun({
+      run_id: LATER_ID,
+      date: '2027-01-05',
+      is_baseline: false,
+      assessment: assessment({
+        status: 'regression',
+        coverage_complete: false,
+        lost_answers: ['ans-quiet', 'ans-empty'],
+        missing_cases: ['ans-failed', 'ans-unknown'],
+        absent_reasons: [
+          { case_id: 'ans-empty', reason: 'retrieved_nothing' },
+          { case_id: 'ans-failed', reason: 'answer_call_failed' },
+        ],
+      }),
+    })
+    open(withLater(later))
+    await runsTab()
+
+    const why = text.assessment.why
+    const listed = await panel(text.assessment.title)
+
+    expect(listed).toHaveTextContent(
+      `${text.assessment.lostAnswers}: ans-quiet (${why.abstained}), ans-empty (${why.retrieved_nothing})`,
+    )
+    expect(listed).toHaveTextContent(
+      `${text.assessment.missingCases}: ans-failed (${why.answer_call_failed}), ans-unknown (${why.unrecorded})`,
+    )
+  })
+})

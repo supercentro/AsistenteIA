@@ -105,6 +105,7 @@ const laterRuns = [
       status: 'incomplete',
       coverage_complete: false,
       missing_cases: ['ans-gone'],
+      absent_reasons: [],
     }),
   }),
 ]
@@ -133,7 +134,7 @@ test('the reference state, a regression and an incomplete run read in words', as
   await page.getByRole('tab', { name: 'Ejecuciones' }).click()
 
   const reasons = page.getByRole('region', { name: 'Evaluación frente a la referencia' })
-  await expect(reasons).toContainText('Respuestas perdidas: ans-lost')
+  await expect(reasons).toContainText('Respuestas perdidas: ans-lost (se abstuvo)')
   await expect(reasons).toContainText('Casos ausentes: ans-gone')
   await expect(
     page.getByRole('table', { name: 'Histórico: Corrección experimental' }),

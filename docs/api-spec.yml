@@ -1908,7 +1908,7 @@ components:
         A run against the one reference run of its comparability series. Only what a run records is
         observed: a case or score that is not there is a gap, never a loss. `ok` needs complete
         coverage and calibrated thresholds.
-      required: [status, reference_run_id, calibrated, coverage_complete, incompatible, lost_answers, gained_answers, missing_cases, lost_scores, reference_missing_cases, reference_unscored, review_cases, metrics]
+      required: [status, reference_run_id, calibrated, coverage_complete, incompatible, lost_answers, gained_answers, missing_cases, absent_reasons, lost_scores, reference_missing_cases, reference_unscored, review_cases, metrics]
       properties:
         status:
           type: string
@@ -1917,14 +1917,21 @@ components:
         calibrated: { type: boolean }
         coverage_complete: { type: boolean, nullable: true, description: "Null when nothing was compared" }
         incompatible: { type: array, items: { type: string } }
-        lost_answers: { type: array, items: { type: string }, description: "Answered in the reference, an abstention here" }
+        lost_answers: { type: array, items: { type: string }, description: "Answered in the reference; here an abstention, or absent because nothing was retrieved" }
         gained_answers: { type: array, items: { type: string } }
-        missing_cases: { type: array, items: { type: string }, description: "Reference cases the run does not hold" }
+        missing_cases: { type: array, items: { type: string }, description: "Reference cases the run does not hold, for a technical or unrecorded reason" }
+        absent_reasons: { type: array, items: { $ref: '#/components/schemas/AbsentCase' }, description: "Why a lost or missing case is not in the run, when recorded" }
         lost_scores: { type: array, items: { $ref: '#/components/schemas/CaseScoreGap' } }
-        reference_missing_cases: { type: array, items: { type: string }, description: "Held by another run of the series and not by the reference" }
+        reference_missing_cases: { type: array, items: { type: string }, description: "Expected for the golden set, or held by another run of the series, and not by the reference" }
         reference_unscored: { type: array, items: { $ref: '#/components/schemas/CaseScoreGap' }, description: "Answered cases of the reference without a score" }
         review_cases: { type: array, items: { $ref: '#/components/schemas/CaseChange' } }
         metrics: { type: array, items: { $ref: '#/components/schemas/AssessedMetric' } }
+    AbsentCase:
+      type: object
+      required: [case_id, reason]
+      properties:
+        case_id: { type: string }
+        reason: { type: string, enum: [retrieved_nothing, answer_call_failed, not_reproduced, not_run] }
     CaseScoreGap:
       type: object
       required: [case_id, metric]

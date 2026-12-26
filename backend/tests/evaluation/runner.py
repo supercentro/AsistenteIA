@@ -42,6 +42,7 @@ from tests.evaluation.attribution import (
 )
 from tests.evaluation.budget import load_ledger, require_budget, reserve_run, settle_run
 from tests.evaluation.cases import Case, GoldenDocument, GoldenSet, golden_set_digest, normalize
+from tests.evaluation.checkpoint import Checkpoint
 from tests.evaluation.guards import (
     CallCapExceededError,
     assert_isolated_database,
@@ -86,6 +87,7 @@ class RunSettings:
     # (column, value), to exercise the preferences-on path with the fake model. Empty: none stored.
     forced_preference: tuple[tuple[str, str], ...] = ()
     embedding_model: str = ""
+    checkpoint: Checkpoint | None = None  # answers kept one by one, so a resume pays once
 
 
 @dataclass
@@ -143,6 +145,11 @@ class _CountingLLM:
             reasoning_tokens=getattr(report, "reasoning_tokens", None),
         )
         return answer
+
+
+def _blocks(context: RetrievedContext | None) -> list[str]:
+    """What the model is shown: the identity of an answer."""
+    return [] if context is None else [chunk.content for chunk in context.chunks]
 
 
 def describe_preference(forced: tuple[tuple[str, str], ...]) -> str:
@@ -494,6 +501,9 @@ def _measure(
     review: list[ReviewItem] = []
     answers: list[AnswerRecord] = []
     notes: list[str] = []
+    unsent: list[str] = []
+    failed: list[str] = []
+    reused = 0
     if options.mode == "answers":
         asked = [
             case
@@ -507,14 +517,22 @@ def _measure(
                 f"{len(unsent)} cases marked for the model retrieved nothing and were not sent: "
                 + ", ".join(unsent)
             )
+        stored: dict[str, str] = {}
+        if options.checkpoint is not None:
+            for case in asked:
+                kept = options.checkpoint.get(case.id, _blocks(default_contexts[case.id]))
+                if kept is not None:
+                    stored[case.id] = kept
+        reused, pending = len(stored), len(asked) - len(stored)
         if announce is not None:
-            announce(f"{len(asked)} model calls will be made (cap {options.max_calls})")
-        plan_model_calls(needed=len(asked), cap=options.max_calls)
-        if options.ledger_path is not None:
-            require_budget(load_ledger(options.ledger_path), len(asked))
+            announce(f"{pending} model calls will be made (cap {options.max_calls})")
+        plan_model_calls(needed=pending, cap=options.max_calls)
+        # A run with nothing left to ask must not use up an authorisation.
+        if options.ledger_path is not None and pending:
+            require_budget(load_ledger(options.ledger_path), pending)
             reserve_run(
                 options.ledger_path,
-                calls=len(asked),
+                calls=pending,
                 date=datetime.now(UTC).date().isoformat(),
                 mode=options.mode,
                 revision=options.revision,
@@ -525,7 +543,7 @@ def _measure(
                     options.forced_preference,
                 ),
             )
-            created.reserved = len(asked)
+            created.reserved = pending
         errors_in_a_row = 0
         # One event loop for every call: the provider client keeps pooled connections that belong
         # to the loop they were created in, so a loop per call breaks every second request.
@@ -533,25 +551,35 @@ def _measure(
             for case in asked:
                 context = default_contexts[case.id]
                 assert context is not None
-                service = build_rag_service(
-                    db=factory(), settings=default, embedder=embedder, llm=counting
-                )
-                try:
-                    answer = runner.run(service.generate(context))
-                    errors_in_a_row = 0
-                except Exception as error:  # noqa: BLE001 - only the type is kept: text can echo input
-                    problems.append(f"{case.id}: the model call failed ({type(error).__name__})")
-                    errors_in_a_row += 1
+                answer = stored.get(case.id)
+                if answer is None:
                     if errors_in_a_row >= MAX_CONSECUTIVE_MODEL_ERRORS:
-                        problems.append("stopped after repeated model failures")
-                        break
-                    continue
-                finally:
-                    service._db.close()  # noqa: SLF001 - the session was opened for this call only
-                if counting.last is not None:
-                    timings[case.id] = replace(
-                        counting.last, case_id=case.id, retrieval_ms=timings[case.id].retrieval_ms
+                        continue  # stopped: the rest is not asked, the stored ones are still used
+                    service = build_rag_service(
+                        db=factory(), settings=default, embedder=embedder, llm=counting
                     )
+                    try:
+                        answer = runner.run(service.generate(context))
+                        errors_in_a_row = 0
+                    except Exception as error:  # noqa: BLE001 - only the type: text can echo input
+                        problems.append(
+                            f"{case.id}: the model call failed ({type(error).__name__})"
+                        )
+                        failed.append(case.id)
+                        errors_in_a_row += 1
+                        if errors_in_a_row >= MAX_CONSECUTIVE_MODEL_ERRORS:
+                            problems.append("stopped after repeated model failures")
+                        continue
+                    finally:
+                        service._db.close()  # noqa: SLF001 - the session was for this call only
+                    if options.checkpoint is not None:
+                        options.checkpoint.put(case.id, _blocks(context), answer)
+                    if counting.last is not None:
+                        timings[case.id] = replace(
+                            counting.last,
+                            case_id=case.id,
+                            retrieval_ms=timings[case.id].retrieval_ms,
+                        )
                 result = classify_answer(case, answer, context.chunks)
                 results.append(result)
                 answers.append(answer_record(case, answer, result, context.chunks))
@@ -591,6 +619,9 @@ def _measure(
         stale_cases=[r.case_id for r in results if r.stale_markers],
         notes=notes,
         answers=answers,
+        unsent_cases=unsent,
+        failed_cases=failed,
+        reused_cases=reused,
         performance=performance(list(timings.values())),
         outcomes=case_outcomes(
             # A leak is reported even when the rest of the measurement is not trusted.

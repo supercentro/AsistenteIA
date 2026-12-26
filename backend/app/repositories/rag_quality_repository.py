@@ -10,6 +10,7 @@ from pathlib import Path
 
 from app.schemas.rag_quality import (
     Calibration,
+    GoldenSetCases,
     Manifest,
     ManifestRun,
     Presentation,
@@ -33,6 +34,7 @@ class StoredRun:
 
 
 Calibrations = dict[tuple[str, str], Calibration]  # by (series, metric)
+ExpectedCases = dict[str, list[str]]  # judged case ids by golden set digest
 
 
 @dataclass(frozen=True)
@@ -40,6 +42,7 @@ class StoredQuality:
     runs: list[StoredRun]
     calibrations: Calibrations
     unreadable: int
+    expected: ExpectedCases
 
 
 class RagQualityRepository:
@@ -51,7 +54,7 @@ class RagQualityRepository:
             manifest = Manifest.model_validate_json(self._read(MANIFEST))
         except _UNREADABLE as error:
             logger.warning("quality manifest unreadable (%s)", type(error).__name__)
-            return StoredQuality(runs=[], calibrations={}, unreadable=1)
+            return StoredQuality(runs=[], calibrations={}, unreadable=1, expected={})
 
         runs: dict[str, StoredRun] = {}
         unreadable = 0
@@ -66,7 +69,8 @@ class RagQualityRepository:
                 continue
             runs[run.result.run_id] = run
         calibrations = self._calibrations(manifest.calibrations)
-        return StoredQuality(list(runs.values()), calibrations, unreadable)
+        expected = self._expected(manifest.golden_sets)
+        return StoredQuality(list(runs.values()), calibrations, unreadable, expected)
 
     def _calibrations(self, entries: list[object]) -> Calibrations:
         """A bad or repeated entry is ignored: its series reads as uncalibrated, the safe side."""
@@ -81,6 +85,18 @@ class RagQualityRepository:
                 continue
             found.setdefault((entry.series, entry.metric), []).append(entry)
         return {key: values[0] for key, values in found.items() if len(values) == 1}
+
+    def _expected(self, entries: list[object]) -> ExpectedCases:
+        """A bad or repeated list is ignored: its golden set is then unknown, the safe side."""
+        found: dict[str, list[list[str]]] = {}
+        for position, raw in enumerate(entries):
+            try:
+                entry = GoldenSetCases.model_validate_json(json.dumps(raw))
+            except _UNREADABLE as error:
+                logger.warning("golden set %d ignored (%s)", position, type(error).__name__)
+                continue
+            found.setdefault(entry.digest, []).append(entry.judged_case_ids)
+        return {digest: lists[0] for digest, lists in found.items() if len(lists) == 1}
 
     def _run(self, raw: object) -> StoredRun:
         entry = ManifestRun.model_validate_json(json.dumps(raw))

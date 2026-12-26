@@ -30,7 +30,12 @@ def trial_passed(body: dict[str, Any]) -> bool | None:
     return bool(gates) and all(gate.get("passed") is True for gate in gates.values())
 
 
-def convert(raw: bytes) -> dict[str, Any]:
+def convert(
+    raw: bytes,
+    *,
+    absent: list[dict[str, str]] | None = None,
+    configuration: str | None = None,
+) -> dict[str, Any]:
     """A scoring report of either engine, or the first pass of a correctness trial."""
     try:
         body = json.loads(raw)
@@ -61,7 +66,7 @@ def convert(raw: bytes) -> dict[str, Any]:
             }
             for case in report["cases"]
         ]
-        return {
+        result = {
             "schema_version": SCHEMA,
             "run_id": hashlib.sha256(raw).hexdigest()[:16],
             "date": head["date"],
@@ -86,5 +91,11 @@ def convert(raw: bytes) -> dict[str, Any]:
             "cases": cases,
             "aggregates": {f"{engine}.{name}": item for name, item in report["aggregates"].items()},
         }
+        # Only a pipeline run knows them: a result without them is what it was before.
+        if absent is not None:
+            result["absent"] = absent
+        if configuration is not None:
+            result["configuration"] = configuration
+        return result
     except (ValueError, KeyError, TypeError, AttributeError, IndexError) as error:
         raise HarnessRefusedError(f"not a readable scoring report: {error}"[:120]) from None
