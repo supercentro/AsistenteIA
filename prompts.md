@@ -2714,3 +2714,70 @@ Sin commit, push, merge ni archive hasta mi aprobación visual.
 
 - TD-120 abierta: reglas de comparación duplicadas, datos del manifiesto escritos a mano, una sola ejecución por motor y las limitaciones de TD-118 y TD-119.
 - Las correcciones a los menores de la segunda revisión no se volvieron a revisar.
+
+## 34. Detección de regresiones de calidad del RAG, fase 1 (`rag-regression-detection`, KAN-8)
+
+**Herramientas y modelos:** Claude Code con `claude-sonnet-5-6` (historia, planificación, implementación y cierre), un subagente de contexto limpio para la revisión adversarial, OpenSpec + SpecBoot, Playwright, Jira y GitHub. Sin llamadas a Gemini.
+
+### 34.1 Prompts y aprobaciones del usuario
+
+Se transcriben los 3 mensajes más representativos (máximo por sección); el resto se resume.
+
+**Prompt 1 (2026-12-25 21:42 UTC; mensaje textual):**
+
+```
+aprobado
+
+Priorizá la fase 1 y mantené separadas ambas fases en OpenSpec.
+
+Considerá especialmente que una disminución de respuestas contestadas no debe ocultar una regresión mediante mejores promedios. No declares resultados satisfactorios con cobertura insuficiente ni umbrales sin calibrar.
+
+Continuá con la propuesta OpenSpec de la fase 1, siguiendo el workflow oficial OpenSpec + SpecBoot.
+
+Sin implementar, modificar el workflow ni realizar llamadas a Gemini todavía.
+```
+
+**Prompt 2 (2026-12-25 21:50 UTC; mensaje textual):**
+
+```
+aprobado, Diferenciá las regresiones observadas de las ejecuciones incompletas por fallos técnicos.
+```
+
+**Prompt 3 (2026-12-25 23:44 UTC; mensaje textual):**
+
+```
+Alineá KAN-8 en Jira con el alcance implementado y adjuntá las evidencias visuales pendientes.
+
+Mantené TD-121 abierta y esperá los resultados de CI, siguiendo el workflow oficial OpenSpec + SpecBoot.
+```
+
+**Otras aprobaciones y pedidos (resumido, no textual):**
+
+- Enriquecer la historia KAN-8 e implementar con `/opsx:apply`.
+- Aprobar dos reglas nuevas tras la revisión adversarial: una referencia incompleta o una respuesta nueva sin puntuar dan «Ejecución incompleta».
+- Autorizar la fusión de los PR #170 y #171 y el archive.
+
+### 34.2 Cómo se usó el flujo
+
+- `enrich-us`, `/opsx:propose`, `/opsx:update` para separar regresiones de fallos técnicos, `/opsx:apply` con pruebas primero y `/opsx:archive`.
+- Dos pasadas de revisión adversarial con el mismo subagente.
+
+### 34.3 Ajustes humanos, correcciones y desviaciones
+
+- El dueño priorizó la fase 1, fijó que las medias no pueden ocultar respuestas perdidas y pidió distinguir las ejecuciones incompletas.
+- La primera revisión falló con 4 hallazgos mayores: un caso duplicado ocultaba una respuesta perdida, una referencia parcial o una respuesta nueva sin puntuar podían leerse como satisfactorias, y el Resumen podía ocultar una regresión. Se corrigieron y la segunda pasada no dejó mayores abiertos.
+- No se creó `GET /history`, previsto en la historia: la lista de ejecuciones ya es el histórico.
+- En Windows fallan 7 pruebas unitarias ajenas al cambio por límites del equipo; en Linux pasan todas.
+
+### 34.4 Resultados
+
+- PR #170 (implementación) y #171 (archive), fusionados con los checks del CI en verde.
+- Backend: 3.411 pruebas unitarias y 1.871 de integración (cobertura del 81 %). Frontend: 1.486 pruebas y 172 E2E.
+- Verificación de recuperación con una referencia de 76 casos, repetida en dos corridas idénticas con el embedder local.
+- KAN-8 alineada en Jira con cinco capturas; sigue en «To Do» porque falta la fase 2.
+
+### 34.5 Riesgos residuales
+
+- TD-121 abierta: verificación manual, sin umbrales calibrados y una respuesta nueva con puntuación baja puede leerse como satisfactoria una vez calibrado.
+- La referencia de recuperación registra el comportamiento actual, incluidos 5 casos sin su fuente; no es un objetivo de calidad.
+- Fase 2 (evaluación juzgada y calibración) sin proponer.
