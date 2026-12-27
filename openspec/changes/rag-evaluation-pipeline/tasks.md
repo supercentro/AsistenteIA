@@ -74,7 +74,7 @@ No task of groups 0 to 9, except 9.8, calls Gemini or changes `.github/`. Tests 
 
 ## 10. Format comparison (no Gemini call except 10.6; tests first, failing run recorded)
 
-- [ ] 10.1 Work on a new branch from `main`; keep `diagnostic-1` (inputs, report, trace, log, ledgers, launch log) in `reports/diagnostic-1/` with a SHA-256 list, extend the byte-for-byte rule of `.gitattributes` to it, and commit its entry of the pipeline ledger
+- [x] 10.1 Work on a new branch from `main`; keep `diagnostic-1` (inputs, report, trace, log, ledgers, launch log) in `reports/diagnostic-1/` with a SHA-256 list, extend the byte-for-byte rule of `.gitattributes` to it, and commit its entry of the pipeline ledger
 - [x] 10.2 Failing tests, then the schema format reachable from the diagnostic only; the body of a measurement run stays byte identical (`verify_offline.py`)
 - [x] 10.3 Failing tests, then the comparison command: arms, order, cap, ledger mode, stop rules, review sheet and key, reading
 - [x] 10.4 Offline rehearsal: request bodies of both arms compared field by field, unusable, empty and lost outputs; Docker resources before and after
