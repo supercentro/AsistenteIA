@@ -58,7 +58,31 @@ Over 71 distinct archived texts with a negation, the current rule recognises 46.
 
 Rejected: dropping the unscored case from the pairs (lets one noisy case leave the measurement), imputing a value, reusing a score of another run, retrying until a score appears.
 
+## Second pilot run and what it changes (2026-12-27)
+
+`run-2` (revision `d331c0f`) needed three attempts and 251 requests. It is pilot evidence, like `run-1`. It showed:
+
+- Answers: four `ReadTimeout` in 49 calls. The harness sends one attempt (client of 30 s, no retry) and the stage needs every answer, so one failure leaves the run partial and costs an authorisation.
+- Judges: nine passing failures (`ReadTimeout`, 503, 504), all recovered by the retry of the gate.
+- RAGAS: faithfulness of `follow-02` ended in `MAX_TOKENS` on both attempts, for a one-sentence answer. In `run-1`, faithfulness of `ans-hi04` came with `STOP` and no statement. The causes are not known: the text of a successful response is not kept.
+- DeepEval was whole. It scored 1.0 two abstentions, one of which the equivalent abstention of `run-1` had scored 0.0 (abstentions stay apart).
+
+The owner has seen the figures of `run-2`. The changes below come from completion failures; none reads a score.
+
+19. **One more attempt for a failed answer call.** Only when the call gave no answer for a passing reason: transport error or timeout, the deadline of the application, or status 429, 500, 502, 503 or 504. After the same wait as the judges (30 s). An obtained answer, whatever it says, is never asked again; a safety block or another status is not retried. At most one more attempt per case in each invocation: unlike an unusable score it is not final, a resume asks a failed case again as today. It uses only the margin of the reservation, never a request planned for another case or a later stage. A case counts as failed, and towards the two failures in a row that stop the stage, after its second attempt. The client keeps a single attempt, so every request stays counted. The harness run by hand is unchanged unless asked; the pipeline asks. Approved by the owner on 2026-12-27: a second attempt comes on top of the ceiling of 50 planned calls, and is reserved in the ledger.
+20. **Observability.** One record per provider request: case, stage or metric, attempt, start, duration, status or error type, finish reason and token counts when the provider gives them. When a judge output gives no score, the trace also keeps what the provider returned (text or function arguments), cut at 20 000 characters. Fictitious data; no key, header, prompt or SQL. Records stay in the run directory and in the committed evidence: result files, the application and `docs/api-spec.yml` do not change. The body sent to the provider stays byte identical.
+21. **RAGAS diagnostic before calibration.** It replays the faithfulness metric alone, with the archived input, on `follow-02` of `run-2` and `ans-hi04` of `run-1`, three times each, through the same adapter, settings and gate: 12 planned requests, cap 20 (passing retries included, no second attempt for an unusable output). Entry of mode `diagnostic` in the pipeline ledger, one authorisation. It writes no result file, enters no run record and changes no reference or calibration.
+    - Reading, fixed before running, per input: unusable in 2 or 3 of 3 is **reproducible**; in 1 of 3, **intermittent**; in none, **not reproduced**, which does not prove it is solved. An input with fewer than 2 unusable and an attempt that was not answered or never sent is **incomplete**. This fourth reading was approved by the owner on 2026-12-27.
+    - No measurement run starts until the owner has read the report and decided. Any change of model, format, token limit, prompt or rule that the report suggests needs another update of this change.
+
+Rejected: a full RAGAS pass as diagnostic (about 170 requests); repeating until a usable score appears; keeping every response of every request (not needed for the question).
+
 ## Risks / Trade-offs
+
+- [Twelve requests say little about how often an output is unusable] → it looks for the cause, not for a rate; a RAGAS run can still be not whole.
+- [Temperature 0.01 may repeat or not repeat the same output] → the three readings allow for both.
+- [Answer retries share the margin of 27 with the judges] → the cap stays at 300; without margin no retry is made and the run can be partial.
+- [A retried call may have been served and billed by the provider] → each attempt is counted.
 
 - [A second attempt is a second sample] → blind to the value, at most one, recorded; the owner can see how often it happens.
 - [A closed list will miss new wordings] → a missed one counts as answered and scores low, which shows; the list changes only with a new rule version.

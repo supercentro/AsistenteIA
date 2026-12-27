@@ -1,6 +1,6 @@
 # Tasks
 
-No task of groups 0 to 7 calls Gemini or changes `.github/`. Tests come first in every group (base-standards §9.2).
+No task of groups 0 to 9, except 9.8, calls Gemini or changes `.github/`. Tests come first in every group (base-standards §9.2).
 
 ## 0. Branch
 
@@ -59,11 +59,22 @@ No task of groups 0 to 7 calls Gemini or changes `.github/`. Tests come first in
 - [x] 8.9 Rerun the verification of group 6 (suites with database state, curl, browser) and reports
 - [x] 8.10 Independent adversarial review (classification leniency, retry, calibration selection); fix blockers and majors
 - [x] 8.11 `docs/development_guide.md`, `docs/technical-debt.md` (TD-121, TD-122); gates of base-standards §9; `openspec validate --strict`; Pull Request
-- [ ] 8.12 Tag the images of the new revision and show the plan and the request margin to the owner
+- [x] 8.12 Tag the images of the new revision and show the plan and the request margin to the owner
 
-## 9. Real measurement (each step needs the owner's authorisation; blocked until then)
+## 9. Reliability before the new calibration (no Gemini call except 9.8; tests first, failing run recorded)
 
-- [ ] 9.1 Read the current daily limit and show the plan to the owner
-- [ ] 9.2 Three whole runs of the new frozen revision, on separate days, one authorisation each (at most 300 requests each); the pilot does not count, and a run that is not whole is replaced only with a new authorisation
-- [ ] 9.3 `calibrate`; present noise, threshold, class changes, retries and every real run with its state; the owner decides what is published and which run is the reference
-- [ ] 9.4 Publish the approved files and entries in a reviewed Pull Request; update TD-121
+- [x] 9.1 Work on `feature/rag-eval-answer-retry`, created from `main`
+- [x] 9.2 Keep the second pilot: copy `run-2` (three attempts: reports, results, assessment, traces, ledgers, `run.json`, answers checkpoint, scoring input, launch logs) to `reports/pilot-run-2/` with a SHA-256 list and a summary, extend the byte-for-byte rule of `.gitattributes` to it, and commit the spent entries of the pipeline ledger and `pipeline-runs.json` with the authorisation back to the spent figure
+- [x] 9.3 Failing tests, then the single retry of a failed answer call (passing reasons only, obtained answers never, margin, stop rule, records, plan text)
+- [x] 9.4 Failing tests, then the request records and the kept unusable output, both engines and the answers; request bodies unchanged (`verify_offline.py` of both images)
+- [x] 9.5 Failing tests, then the RAGAS diagnostic command with its cap, ledger mode and report
+- [x] 9.6 Offline rehearsal with a failed answer once and twice and an unusable output; Docker resources before and after
+- [ ] 9.7 Gates of base-standards §9, independent adversarial review (budget, secrets in records, retry, diagnostic), documentation (`development_guide.md`, TD-118, TD-121, TD-122), `openspec validate --strict`, Pull Request
+- [ ] 9.8 With the owner's authorisation: tag the images of the merged revision, show the plan, run the diagnostic (at most 20 requests) and present its report; the owner decides whether calibration starts
+
+## 10. Real measurement (each step needs the owner's authorisation; blocked until 9.8 is decided)
+
+- [ ] 10.1 Read the current daily limit and show the plan to the owner
+- [ ] 10.2 Three whole runs per engine of the new frozen revision, on separate days, one authorisation each (at most 300 requests each); the pilots do not count, and a run that is not whole is replaced only with a new authorisation
+- [ ] 10.3 `calibrate`; present noise, threshold, class changes, retries and every real run with its state; the owner decides what is published and which run is the reference
+- [ ] 10.4 Publish the approved files and entries in a reviewed Pull Request; update TD-121

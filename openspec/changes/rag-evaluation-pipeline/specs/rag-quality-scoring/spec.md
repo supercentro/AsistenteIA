@@ -31,6 +31,17 @@ Each judged answer SHALL be classified without a request as answered, abstention
 - **WHEN** the rule reads the committed corpus of archived answers
 - **THEN** each text gets the class recorded and reviewed for it
 
+### Requirement: An unusable judge output is kept
+When a judge output gives no score, the trace of both engines SHALL keep what the provider returned, text or function arguments, cut at 20 000 characters and without secrets, with its finish reason and token counts. It SHALL NOT enter a result file, and a usable score is recorded as today.
+
+#### Scenario: Output cut by the token limit
+- **WHEN** a response ends by the token limit
+- **THEN** the trace holds its beginning and says it was cut
+
+#### Scenario: Empty list of statements
+- **WHEN** a response ends normally and gives nothing to judge
+- **THEN** the trace holds the response
+
 ### Requirement: Correctness can be scored once for regression detection
 A regression mode SHALL score every judged case once with the same profile and metric settings as the correctness trial, type the errors of a low score, and apply no control, label or adoption gate. It SHALL accept answers other than the ones of the trial, keeping the provenance checks of golden set and approved references and every budget and resume rule. The two-pass trial SHALL remain unchanged.
 
