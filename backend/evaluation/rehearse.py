@@ -8,6 +8,7 @@ import sys
 import threading
 from http.server import ThreadingHTTPServer
 
+import diagnose
 import score
 from verify_offline import STATUS, Stub
 
@@ -35,11 +36,14 @@ def main() -> int:
         at = arguments.index("--unusable")
         Limited.unusable = int(arguments[at + 1])
         del arguments[at : at + 2]
+    script, name = score, "score.py"
+    if arguments[:1] == ["diagnose"]:
+        script, name, arguments = diagnose, "diagnose.py", arguments[1:]
     server = ThreadingHTTPServer(("127.0.0.1", 0), Limited)
     threading.Thread(target=server.serve_forever, daemon=True).start()
-    sys.argv = ["score.py", *arguments, "--stub-url", f"http://127.0.0.1:{server.server_port}"]
+    sys.argv = [name, *arguments, "--stub-url", f"http://127.0.0.1:{server.server_port}"]
     try:
-        return int(score.main())
+        return int(script.main())
     finally:
         server.shutdown()
 
