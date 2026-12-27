@@ -1,5 +1,8 @@
 """The diagnostic inside the RAGAS judge image: faithfulness of the two inputs without a score.
 
+With `--compare-formats` each input is also asked with a JSON schema response, and the report
+is `comparison.json` with a sheet of statements to mark and its key apart.
+
 Same adapter, settings, model, format and token limit as `score.py`. It writes a report and the
 trace of its requests, never a result file. Exit codes: 0 read, 1 incomplete, 2 refused.
 """
@@ -12,9 +15,13 @@ import os
 import sys
 from datetime import UTC, datetime
 from pathlib import Path
+from random import SystemRandom
+from typing import Any
 
 from ragas_judge import RagasJudge
+from ragas_schema_judge import SchemaRagasJudge
 
+from tests.evaluation.judge import formats
 from tests.evaluation.judge.authorize import authorize, settle
 from tests.evaluation.judge.diagnostic import CAP, PLANNED, TARGETS, diagnose
 from tests.evaluation.judge.gate import RETRY_WAIT_SECONDS, RequestGate
@@ -36,7 +43,13 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument("--allow-real-judge", action="store_true")
     parser.add_argument("--ledger", type=Path)
     parser.add_argument("--stub-url")
+    parser.add_argument("--compare-formats", action="store_true")
     return parser
+
+
+def _write(out: Path, name: str, body: object, key: str) -> None:
+    text = json.dumps(body, indent=1, ensure_ascii=False) + "\n"
+    (out / f"{name}.json").write_text(scrub(text, [key]), encoding="utf-8")
 
 
 def main() -> int:
@@ -59,30 +72,43 @@ def main() -> int:
                 raise HarnessRefusedError(f"the input of run {run} has no case {case_id}")
             cases[(run, case_id)] = found[0]
             inputs[f"run-{run}"] = hashlib.sha256(path.read_bytes()).hexdigest()
+        compared = bool(args.compare_formats)
+        cap, planned = (formats.CAP, formats.PLANNED) if compared else (CAP, PLANNED)
         gate = RequestGate(
-            CAP,
+            cap,
             pause_seconds=0.0 if stub else PAUSE_SECONDS,
             retry_wait_seconds=0.0 if stub else RETRY_WAIT_SECONDS,
         )
-        judge = RagasJudge(model=args.model, api_key=key, gate=gate, stub_url=args.stub_url)
         args.out.mkdir(parents=True, exist_ok=True)
-        judge.trace_path = args.out / "trace.json"
-        judge.save_trace()
+        classes: dict[str, type[RagasJudge]] = {"tools": RagasJudge}
+        if compared:
+            classes["schema"] = SchemaRagasJudge
+        judges: dict[str, Any] = {}
+        for arm, build in classes.items():
+            judges[arm] = build(model=args.model, api_key=key, gate=gate, stub_url=args.stub_url)
+            name = f"trace-{arm}.json" if compared else "trace.json"
+            judges[arm].trace_path = args.out / name
+            judges[arm].save_trace()
+        judge = judges["tools"]
         authorize(
             base_url=args.stub_url,
             allow_real_judge=args.allow_real_judge,
             ledger=args.ledger,
-            max_requests=CAP,
+            max_requests=cap,
             date=date,
             revision=args.revision,
             note=f"diagnostic; {args.model}",
         )
         try:
-            result = asyncio.run(diagnose(cases, judge, gate))
+            if compared:
+                result = asyncio.run(formats.compare(cases, judges, gate))
+            else:
+                result = asyncio.run(diagnose(cases, judge, gate))
         finally:
-            judge.save_trace()
+            for each in judges.values():
+                each.save_trace()
             if not stub and args.ledger is not None:
-                settle(args.ledger, reserved=CAP, requests=gate.requests)
+                settle(args.ledger, reserved=cap, requests=gate.requests)
         report = {
             "kind": "diagnostic",
             "note": "Not a measurement: no score of it is used anywhere.",
@@ -93,12 +119,21 @@ def main() -> int:
             "metric_settings": judge.metric_settings,
             "endpoint": "stand-in" if stub else "provider",
             "inputs": inputs,
-            "planned_requests": PLANNED,
-            "cap": CAP,
+            "planned_requests": planned,
+            "cap": cap,
             **result,
         }
-        text = json.dumps(report, indent=1, ensure_ascii=False) + "\n"
-        (args.out / "diagnostic.json").write_text(scrub(text, [key]), encoding="utf-8")
+        if compared:
+            report["metric_settings"] = {arm: j.metric_settings for arm, j in judges.items()}
+            sheet, answers = formats.sheet(result, SystemRandom())
+            _write(args.out, "comparison", report, key)
+            _write(args.out, "sheet", sheet, key)
+            _write(args.out, "key", answers, key)
+            # Nothing per arm is printed: the sheet is marked before anyone sees it.
+            print(f"requests: {gate.requests}")
+            print("sheet: written; mark it before opening the key")
+            return int(any(a["outcome"] in ("lost", "not_sent") for a in result["attempts"]))
+        _write(args.out, "diagnostic", report, key)
         for target in result["targets"]:
             print(f"run-{target['run']} {target['case_id']}: {target['reading']}")
         print(f"requests: {gate.requests}")

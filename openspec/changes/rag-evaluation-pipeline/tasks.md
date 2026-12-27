@@ -70,11 +70,20 @@ No task of groups 0 to 9, except 9.8, calls Gemini or changes `.github/`. Tests 
 - [x] 9.5 Failing tests, then the RAGAS diagnostic command with its cap, ledger mode and report
 - [x] 9.6 Offline rehearsal with a failed answer once and twice and an unusable output; Docker resources before and after
 - [x] 9.7 Gates of base-standards §9, independent adversarial review (budget, secrets in records, retry, diagnostic), documentation (`development_guide.md`, TD-118, TD-121, TD-122), `openspec validate --strict`, Pull Request
-- [ ] 9.8 With the owner's authorisation: tag the images of the merged revision, show the plan, run the diagnostic (at most 20 requests) and present its report; the owner decides whether calibration starts
+- [x] 9.8 With the owner's authorisation: tag the images of the merged revision, show the plan, run the diagnostic (at most 20 requests) and present its report; the owner decides whether calibration starts (`diagnostic-1`, 2026-12-27, 8 requests, both `reproducible`; the owner asked for the comparison of group 10 first)
 
-## 10. Real measurement (each step needs the owner's authorisation; blocked until 9.8 is decided)
+## 10. Format comparison (no Gemini call except 10.6; tests first, failing run recorded)
 
-- [ ] 10.1 Read the current daily limit and show the plan to the owner
-- [ ] 10.2 Three whole runs per engine of the new frozen revision, on separate days, one authorisation each (at most 300 requests each); the pilots do not count, and a run that is not whole is replaced only with a new authorisation
-- [ ] 10.3 `calibrate`; present noise, threshold, class changes, retries and every real run with its state; the owner decides what is published and which run is the reference
-- [ ] 10.4 Publish the approved files and entries in a reviewed Pull Request; update TD-121
+- [x] 10.1 Work on a new branch from `main`; keep `diagnostic-1` (inputs, report, trace, log, ledgers, launch log) in `reports/diagnostic-1/` with a SHA-256 list, extend the byte-for-byte rule of `.gitattributes` to it, and commit its entry of the pipeline ledger
+- [x] 10.2 Failing tests, then the schema format reachable from the diagnostic only; the body of a measurement run stays byte identical (`verify_offline.py`)
+- [x] 10.3 Failing tests, then the comparison command: arms, order, cap, ledger mode, stop rules, review sheet and key, reading
+- [x] 10.4 Offline rehearsal: request bodies of both arms compared field by field, unusable, empty and lost outputs; Docker resources before and after
+- [x] 10.5 Gates of base-standards §9, independent adversarial review, documentation (`development_guide.md`, TD-118, TD-122), `openspec validate --strict`, Pull Request
+- [ ] 10.6 With the owner's authorisation: tag the images of the merged revision, show the plan, run the comparison once (at most 50 requests), present the sheet, then the reading; the owner decides
+
+## 11. Real measurement (each step needs the owner's authorisation; blocked until 10.6 is decided)
+
+- [ ] 11.1 Read the current daily limit and show the plan to the owner
+- [ ] 11.2 Three whole runs per engine of the new frozen revision, on separate days, one authorisation each (at most 300 requests each); the pilots do not count, and a run that is not whole is replaced only with a new authorisation
+- [ ] 11.3 `calibrate`; present noise, threshold, class changes, retries and every real run with its state; the owner decides what is published and which run is the reference
+- [ ] 11.4 Publish the approved files and entries in a reviewed Pull Request; update TD-121

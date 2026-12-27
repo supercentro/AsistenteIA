@@ -1,0 +1,7 @@
+{
+ "revision": "e7bd0db",
+ "code": "7f4ae31b24a6c1f028ede0ed7643db0922e433cdfcfcd88dbdbf2eb6a0941f4b",
+ "judge_model": "gemini-3.1-flash-lite",
+ "image_ragas": "sha256:27cced6d65f085c3919d7e7e7498a3648db7dd1edd6d91b02298bb2e4aeb09f2",
+ "endpoint": "provider"
+}

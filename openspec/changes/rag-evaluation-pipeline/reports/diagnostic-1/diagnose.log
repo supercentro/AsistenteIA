@@ -1,0 +1,8 @@
+run-2 follow-02: reproducible
+run-1 ans-hi04: reproducible
+requests: 8
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 8857.76it/s]
+
+exit 0

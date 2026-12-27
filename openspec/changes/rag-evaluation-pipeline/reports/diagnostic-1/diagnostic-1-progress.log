@@ -1,0 +1,5 @@
+[2026-12-27 15:29:46] start pid=49212 REAL RUN
+run-2 follow-02: reproducible
+run-1 ans-hi04: reproducible
+requests: 8
+[2026-12-27 15:32:41] end exit=0

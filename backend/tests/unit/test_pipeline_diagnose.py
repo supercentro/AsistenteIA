@@ -17,7 +17,8 @@ class DiagnosticDocker(FakeDocker):
 
     def _stage(self, stage: str, command: list[str]) -> Result:
         self.ran.append(stage)
-        out = self._host(command, "/run/diagnostic/diagnostic.json")
+        report = "comparison" if "--compare-formats" in command else "diagnostic"
+        out = self._host(command, f"/run/diagnostic/{report}.json")
         self._spend(command, self.requests)
         self._write(out, {"requests": self.requests, "targets": []})
         return Result(0, f"echo {KEY}")
@@ -125,3 +126,49 @@ def test_a_failed_container_says_where_to_look(
     shown = capsys.readouterr()
     assert f"exit {code}" in shown.err and "diagnose.log" in shown.err
     assert KEY not in shown.out + shown.err
+
+
+def test_the_comparison_reserves_its_own_cap_and_names_itself(tmp_path: Path) -> None:
+    path, docker = ledger(tmp_path, 50), DiagnosticDocker()
+
+    assert main(argv(tmp_path, "--compare-formats"), {"GOOGLE_API_KEY": KEY}, docker) == 0
+
+    body = json.loads(path.read_text("utf-8"))
+    assert body["spent"] == 12 and body["entries"][0]["mode"] == "diagnostic"
+    assert body["entries"][0]["note"].startswith("format comparison ")
+    staged = next(c for c in docker.commands if "diagnose.py" in c)
+    assert "--compare-formats" in staged
+
+
+@pytest.mark.parametrize(("authorised", "extra"), [(49, []), (50, ["--used-today", "451"])])
+def test_the_comparison_is_refused_without_room_for_its_cap(
+    tmp_path: Path, authorised: int, extra: list[str]
+) -> None:
+    ledger(tmp_path, authorised)
+    docker = DiagnosticDocker()
+
+    code = main(argv(tmp_path, "--compare-formats", *extra), {"GOOGLE_API_KEY": KEY}, docker)
+
+    assert code == 2 and not docker.ran
+
+
+def test_the_plan_of_the_comparison_shows_its_cost(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    ledger(tmp_path, 509, 497)
+
+    assert main(argv(tmp_path, "--compare-formats", "--plan"), {}, DiagnosticDocker()) == 0
+
+    shown = capsys.readouterr().out
+    assert "40 requests" in shown and "cap 50" in shown and "12 left of 509" in shown
+
+
+def test_a_rehearsal_can_cut_and_lose_answers(tmp_path: Path) -> None:
+    docker = DiagnosticDocker()
+    words = ["--compare-formats", "--rehearse", "--cut", "2", "--fail-after", "7"]
+
+    assert main(["--run-dir", str(tmp_path / "diag"), *words], {}, docker) == 0
+
+    staged = next(c for c in docker.commands if "rehearse.py" in c)
+    assert staged[staged.index("--cut") + 1] == "2"
+    assert staged[staged.index("--fail-after") + 1] == "7"

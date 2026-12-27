@@ -75,12 +75,48 @@ The owner has seen the figures of `run-2`. The changes below come from completio
     - Reading, fixed before running, per input: unusable in 2 or 3 of 3 is **reproducible**; in 1 of 3, **intermittent**; in none, **not reproduced**, which does not prove it is solved. An input with fewer than 2 unusable and an attempt that was not answered or never sent is **incomplete**. This fourth reading was approved by the owner on 2026-12-27.
     - No measurement run starts until the owner has read the report and decided. Any change of model, format, token limit, prompt or rule that the report suggests needs another update of this change.
 
+22. **Format comparison (after `diagnostic-1`).** `diagnostic-1` (`e7bd0db`, 8 requests): `follow-02` ran out of output tokens in 2 of 3 attempts (4092 of them; the attempt that worked used 66) and `ans-hi04` gave an empty statement list in 3 of 3. Both fail at the extraction of statements. Hypothesis, not proven: the function call contributes.
+    - Two arms, the same two inputs, five attempts each: **tools** (control, the format of a measurement run) and **schema** (the structured-output mode of the same library: `responseMimeType` `application/json` with `responseSchema`, the form the DeepEval judge already uses; not the separate `responseJsonSchema` field). The whole faithfulness metric runs in both.
+    - Same conditions: one session and container, same code, image, model, prompt, system instruction, temperature, top_p, token limit, safety settings, timeout and gate. Arms alternate, and the first arm swaps on each repetition. `diagnostic-1` is background, not an arm.
+    - Before any real request, offline against the stand-in: the two request bodies of each input differ only in `tools`/`toolConfig` versus `responseMimeType`/`responseSchema`, the schema names the same fields, and the tools body is byte identical to that of a measurement run. If anything else differs, the real run is not asked for.
+    - Only the diagnostic can select the schema format: no option of the pipeline or of a scorer reaches it.
+    - The stop after 4 unusable results in a row does not apply: it belongs to the scorer, which the diagnostic does not use. The cap and the stop after 3 failed calls stay.
+    - Budget: 40 planned requests (2 arms x 2 inputs x 5 x 2), cap 50, passing retries included. Own ledger entry and authorisation.
+    - Rejected: comparing with `diagnostic-1` alone (another day and moment); changing token limit or temperature in the same run (two causes at once); an LLM to check the statements (same model as the one checked, and more requests).
+23. **Statements are checked against a list fixed before running**, approved with these artifacts. The list is read from the answer as sent (footer removed; faithfulness receives the citation markers, TD-118 (11)), not from the fragments. The sheet carries that answer.
+
+    | Id | `ans-hi04`: claim of the answer of `run-1` |
+    |----|-------------------------------------------|
+    | H1 | Spain lost Cuba, Puerto Rico and the Philippines at the end of the nineteenth century |
+    | H2 | The loss followed the war with the United States |
+    | H3 | The defeat caused a deep moral crisis |
+    | H4 | The defeat gave rise to a generation of writers who reflected on the problem of Spain |
+    | H5 | The situation drove regeneracionismo |
+    | H6 | Regeneracionismo was a movement of intellectuals such as Joaquín Costa |
+    | H7 | They criticised caciquismo and the backwardness of the country |
+    | H8 | They proposed reforms in education, agriculture and administration |
+
+    | Id | `follow-02`: claim of the answer of `run-2` |
+    |----|---------------------------------------------|
+    | F1 | The context has no information on how the weights are adjusted during training |
+    | F2 | The context mentions that the learning rate controls the step size of gradient descent |
+
+    - **Equivalence is of meaning, not of wording** (owner, 2026-12-27): a paraphrase, another order, a split or a merge covers a claim when it says the same.
+    - **Complete:** every claim of the list is in at least one statement; one statement may hold several.
+    - **Correct:** every statement says something the answer says, with the same negation and qualifiers. Anything added, inverted or taken from the fragments or the history and not from the answer is wrong. A statement that is only hard to read is noted and does not fail. A citation marker is not a claim: one inside a statement is disregarded, and a statement only about which source is cited is noted and does not fail.
+    - **Review:** the report lists the statements of every attempt in a sheet shuffled, without arm or score, with the key in another file. The implementing session proposes the marks; the owner confirms them before the key is opened.
+24. **Reading of the comparison, fixed before running.** The schema arm **meets** the criteria when on both inputs all 5 attempts are: answered with `STOP` and parseable, not empty, complete, correct, with one verdict per statement; and on each input the tools arm was unusable at least twice. It **does not meet** them when one schema attempt fails any of these. Otherwise it is **inconclusive** when the tools arm was unusable fewer than twice on an input, or an attempt was lost or never sent. A failed schema attempt reads `does not meet` whatever the control did (precedence fixed while implementing, 2026-12-27). Scores are reported and do not decide.
+    - Meeting them adopts nothing. Adopting would change every RAGAS metric and the series, and needs another update of this change, including cases that work today.
+
 Rejected: a full RAGAS pass as diagnostic (about 170 requests); repeating until a usable score appears; keeping every response of every request (not needed for the question).
 
 ## Risks / Trade-offs
 
 - [Twelve requests say little about how often an output is unusable] → it looks for the cause, not for a rate; a RAGAS run can still be not whole.
 - [Temperature 0.01 may repeat or not repeat the same output] → the three readings allow for both.
+- [Ten schema attempts without a failure still allow a failure rate near one in four] → the comparison rejects or keeps a candidate; it does not certify it.
+- [Two inputs chosen because they fail] → says nothing about other cases; adoption needs its own check.
+- [Whoever proposes the marks knows the hypothesis] → list fixed before running, sheet without arm, owner confirms.
 - [Answer retries share the margin of 27 with the judges] → the cap stays at 300; without margin no retry is made and the run can be partial.
 - [A retried call may have been served and billed by the provider] → each attempt is counted.
 
