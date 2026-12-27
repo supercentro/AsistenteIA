@@ -73,6 +73,10 @@ function Cases({ run, filter }: { run: QualityRunDetail; filter: Filter }) {
                 <span className="rounded-control border border-warning-line px-2 py-0.5 text-xs font-semibold">
                   {text.cases.abstention}
                 </span>
+              ) : entry.partial_refusal ? (
+                <span className="rounded-control border border-warning-line px-2 py-0.5 text-xs font-semibold">
+                  {text.cases.partialRefusal}
+                </span>
               ) : (
                 text.cases.answered
               ),

@@ -1,0 +1,20 @@
+[
+ {
+  "run": "run-1",
+  "date": "2026-12-26",
+  "revision": "f0f8628",
+  "configuration": "ca9214fcb95aab864c6f4a4f161e719e68d7236e13b6fb05a058f64f6a83e8e7",
+  "status": "complete",
+  "note": "pilot evidence, earlier abstention rule; never a reference or calibration input",
+  "results": {
+   "ragas": {
+    "run_id": "694625221cc8903f",
+    "whole": false
+   },
+   "deepeval": {
+    "run_id": "51a4f88d46cde260",
+    "whole": true
+   }
+  }
+ }
+]

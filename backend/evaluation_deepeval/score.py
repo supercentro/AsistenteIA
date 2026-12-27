@@ -31,6 +31,7 @@ from tests.evaluation.judge.resume import (
     endpoint_of,
     fingerprint,
     load_earlier,
+    retried_of,
     scores_of,
     types_of,
     write_manifest,
@@ -168,6 +169,8 @@ def main() -> int:
                         profile=CORRECTNESS,
                         earlier=earlier,
                         earlier_types=earlier_types,
+                        earlier_retried=retried_of(reused),
+                        planned_requests=planned,
                     )
                 )
                 report.header["evaluation"] = EVALUATION[endpoint]

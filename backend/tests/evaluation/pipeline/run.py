@@ -7,8 +7,10 @@ the same input and no answer or score is asked twice.
 import json
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
+from uuid import uuid4
 
 from tests.evaluation.budget import settle_run
 from tests.evaluation.judge.resume import write_atomically
@@ -18,6 +20,7 @@ from tests.evaluation.pipeline.plan import (
     ANSWERS_CEILING,
     BACKEND,
     DEEPEVAL_CEILING,
+    DEEPEVAL_PER_CASE,
     RAGAS_CEILING,
     Cases,
 )
@@ -173,6 +176,44 @@ class Run:
         )
         return path
 
+    def record(self) -> None:
+        """One line per real run, kept beside the ledger: a calibration cannot leave one out."""
+        if self._options.ledger is None:
+            return
+        results: dict[str, Any] = {}
+        for engine in ENGINES:
+            body = self._json(self._latest("results", f"{engine}.json"))
+            if body is None:
+                continue
+            complete = all(
+                case["abstention"] or all(m["score"] is not None for m in case["metrics"])
+                for case in body.get("cases", [])
+            )
+            checked = self.state.get("retrieval") in ("ok", "review")
+            results[engine] = {
+                "run_id": body["run_id"],
+                "whole": checked and complete and not body.get("absent"),
+            }
+        path = self._options.ledger.with_name("pipeline-runs.json")
+        with ledger_lock(self._options.ledger):
+            held = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+            # A resume replaces its line; two directories of one name are two runs.
+            identity = self.state.setdefault("id", uuid4().hex)
+            self.save()
+            held = [item for item in held if item.get("id") != identity]
+            held.append(
+                {
+                    "id": identity,
+                    "run": self._options.directory.name,
+                    "date": datetime.now(UTC).date().isoformat(),
+                    "revision": self._options.revision,
+                    "configuration": self.state.get("configuration"),
+                    "status": self.state.get("status"),
+                    "results": results,
+                }
+            )
+            write_atomically(path, json.dumps(held, indent=1) + "\n")
+
     def settle(self) -> None:
         """Replace the reservation by what the stage ledgers record, a killed stage included."""
         if self._options.ledger is None:
@@ -265,7 +306,10 @@ class Run:
         if self._done(engine):
             return True
         folder = "evaluation" if engine == "ragas" else "evaluation_deepeval"
-        cap = max(0, min(ENGINES[engine], self._options.cap - self.used()))
+        left = self._options.cap - self.used()
+        if engine == "ragas" and not self._done("deepeval"):
+            left -= DEEPEVAL_PER_CASE * self._cases.judged  # planned: no retry may take them
+        cap = max(0, min(ENGINES[engine], left))
         script = "rehearse.py" if self._options.rehearse else "score.py"
         arguments = ["python", script, *(["full"] if engine == "ragas" else ["--regression"])]
         arguments += [

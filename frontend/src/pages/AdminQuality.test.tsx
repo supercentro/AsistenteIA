@@ -317,6 +317,28 @@ describe('Quality screen', () => {
     expect(screen.queryByRole('table', { name: text.compare.review })).not.toBeInTheDocument()
   })
 
+  it('marks a partial refusal apart from answers and abstentions, with its score', async () => {
+    const detail = runDetail(deepevalRun())
+    const [first, ...rest] = detail.cases
+    serve()
+    server.use(
+      http.get(`${BASE}/runs/${DEEPEVAL_ID}`, () =>
+        HttpResponse.json({ ...detail, cases: [{ ...first!, partial_refusal: true }, ...rest] }),
+      ),
+    )
+    open()
+    await loaded()
+    await userEvent.click(tab(text.tabs.cases))
+    await userEvent.selectOptions(
+      screen.getByRole('combobox', { name: text.cases.run }),
+      DEEPEVAL_ID,
+    )
+
+    const row = (await screen.findByRole('rowheader', { name: 'ans-ok' })).closest('tr')!
+    expect(row).toHaveTextContent(text.cases.partialRefusal)
+    expect(row).not.toHaveTextContent(text.cases.answered)
+  })
+
   it('shows the cases, withholds abstention scores and filters them', async () => {
     serve()
     open()

@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Any
 
 from tests.evaluation.judge.inputs import ScoringCase
-from tests.evaluation.judge.scoring import ERROR_TYPES, Profile
+from tests.evaluation.judge.scoring import ERROR_TYPES, SCORING_SETTINGS, Profile
 from tests.evaluation.safety import HarnessRefusedError
 
 ERROR_BELOW = 0.8  # approved by the owner on 2026-12-23, experimental
@@ -51,6 +51,9 @@ CORRECTNESS = Profile(
         "source_footer": "removed",
         "abstentions": "apart",
         "citation_markers": "removed",
+        # The same rules as the other engine: without them new runs would join the old series.
+        "abstention_rule": SCORING_SETTINGS["abstention_rule"],
+        "unusable_retries": SCORING_SETTINGS["unusable_retries"],
         "evaluation_steps": list(EVALUATION_STEPS),
         "classification_prompt": CLASSIFICATION_PROMPT,
         "error_below": ERROR_BELOW,

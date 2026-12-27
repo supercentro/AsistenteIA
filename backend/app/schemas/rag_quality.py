@@ -58,6 +58,15 @@ class StoredCase(_Stored):
     metrics: list[StoredMetric]
     error_types: list[Name]
     abstention: bool
+    # Says the material lacks it and then more: judged and in the means (rule `refusal-2`).
+    partial_refusal: bool = False
+    retried_metrics: list[Name] = []
+
+    @model_validator(mode="after")
+    def _one_class(self) -> "StoredCase":
+        if self.abstention and self.partial_refusal:
+            raise ValueError("an abstention is not a partial refusal")
+        return self
 
     @field_validator("metrics")
     @classmethod
@@ -218,6 +227,7 @@ class Assessment(BaseModel):
     coverage_complete: bool | None  # None: nothing was compared
     incompatible: list[str]
     lost_answers: list[str]
+    partial_refusals: list[str]  # the lost ones whose run answer is a partial refusal
     gained_answers: list[str]
     missing_cases: list[str]
     absent_reasons: list[AbsentCase]  # of lost and missing cases that record why
@@ -273,6 +283,7 @@ class CaseResult(BaseModel):
     case_id: str
     kind: str
     abstention: bool
+    partial_refusal: bool
     error_types: list[str]
     classification: Classification
     metrics: list[CaseMetric]

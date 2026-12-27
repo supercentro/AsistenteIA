@@ -1,12 +1,12 @@
 """Scoring of stored answers by a judge. A metric that cannot be obtained is never a number."""
 
 import math
-from collections.abc import Mapping
+from collections.abc import Collection, Mapping
 from dataclasses import dataclass, field, replace
 from typing import Any, Protocol, cast
 
 from tests.evaluation.judge.answers import (
-    is_abstention,
+    classify_refusal,
     strip_citation_markers,
     strip_source_footer,
 )
@@ -21,7 +21,12 @@ SCORING_SETTINGS = {
     "source_footer": "removed",
     "abstentions": "apart",
     "citation_markers": "removed for relevancy and coverage",
+    # Both change what a figure means, so they make another comparability series.
+    "abstention_rule": "refusal-2",
+    "unusable_retries": 1,
 }
+# The most requests one metric of one case costs: what a second attempt needs to be sent.
+METRIC_COST = {"faithfulness": 2, "answer_relevancy": 1, "reference_coverage": 2, "correctness": 1}
 ERROR_TYPES = ("contradiction", "unsupported_addition", "omission")
 ERROR_METRIC = "error_types"  # the trace entry of a classification, never a score
 # (run label, case id, metric) of an outcome the run being resumed already got: a score, or None
@@ -123,6 +128,8 @@ class CaseScores:
     requests: int = 0
     abstention: bool = False
     lost_to_provider: list[str] = field(default_factory=list)
+    partial_refusal: bool = False
+    retried: list[str] = field(default_factory=list)  # asked twice: the first gave no score
 
 
 @dataclass(frozen=True)
@@ -152,13 +159,14 @@ def _average(cases: list[CaseScores], metric: str) -> dict[str, Any]:
 
 async def _one(
     judge: Judge, gate: RequestGate, metric: str, case: ScoringCase, profile: Profile
-) -> tuple[float | None, str]:
+) -> tuple[float | None, str, bool]:
+    """The score, or why there is none, and whether that is because the output gave none."""
     if metric in profile.needs_reference and case.reference is None:
-        return None, "no approved reference"
+        return None, "no approved reference", False
     if metric == "answer_relevancy" and case.history and case.standalone is None:
-        return None, "no approved standalone question"
+        return None, "no approved standalone question", False
     if gate.closed is not None:
-        return None, gate.closed
+        return None, gate.closed, False
     failed, refused = gate.provider_failures, gate.refused
     error_kind = ""
     value = math.nan
@@ -171,7 +179,7 @@ async def _one(
     if not error_kind:
         judge.settled("scored")
         gate.judged(ok=True)
-        return float(value), ""
+        return float(value), "", False
     # Whose fault it was decides whether a resumed run may ask again (design D7).
     if gate.provider_failures > failed:
         judge.settled("lost")
@@ -179,8 +187,8 @@ async def _one(
         judge.settled("not_sent")
     else:
         judge.settled("unusable")
-        gate.judged(ok=False)
-    return None, gate.closed or error_kind
+        return None, error_kind, True  # the caller decides whether this was the last attempt
+    return None, gate.closed or error_kind, False
 
 
 async def _types(judge: Classifier, gate: RequestGate, case: ScoringCase) -> tuple[list[str], str]:
@@ -219,11 +227,14 @@ async def run_scoring(
     metrics: tuple[str, ...] | None = None,
     earlier: Earlier | None = None,
     earlier_types: EarlierTypes | None = None,
+    earlier_retried: Collection[tuple[str, str, str]] = (),
+    planned_requests: int | None = None,
 ) -> ScoringReport:
     metrics = metrics or profile.metrics
     errors: dict[str, dict[str, Any]] = {}
     cases: list[CaseScores] = []
     reused = carried = 0
+    dealt = 0  # planned requests of the metrics already dealt with
     for case in data.cases:
         scores: dict[str, float | None] = {}
         missing: dict[str, str] = {}
@@ -231,9 +242,12 @@ async def run_scoring(
         judged = replace(case, answer=strip_source_footer(case.answer))
         unmarked = replace(judged, answer=strip_citation_markers(judged.answer, len(judged.blocks)))
         lost: list[str] = []
+        retried: list[str] = []
         for metric in metrics:
             key = (judge.label, case.case_id, metric)
             if earlier is not None and key in earlier:
+                if key in earlier_retried:
+                    retried.append(metric)
                 scores[metric] = earlier[key]
                 if earlier[key] is None:
                     missing[metric] = UNUSABLE_EARLIER
@@ -243,14 +257,39 @@ async def run_scoring(
                 continue
             failed = gate.provider_failures
             sent = unmarked if metric in profile.without_markers else judged
-            value, reason = await _one(judge, gate, metric, sent, profile)
+            before_metric = gate.requests
+            value, reason, unusable = await _one(judge, gate, metric, sent, profile)
+            if unusable:
+                # Only an output without a score is asked again, once, and only from the margin
+                # that no planned request needs. A score is never asked again, whatever it is.
+                cost = METRIC_COST.get(metric, 1)
+                # What other metrics still have planned is not margin, retries of the gate
+                # included: they are already in `gate.requests`.
+                ahead = (
+                    None if planned_requests is None else max(0, planned_requests - dealt - cost)
+                )
+                if (
+                    ahead is not None
+                    and gate.closed is None
+                    and gate.requests + cost + ahead <= gate.cap
+                ):
+                    value, reason, unusable = await _one(judge, gate, metric, sent, profile)
+                    retried.append(metric)
+                if unusable:
+                    gate.judged(ok=False)
+                    reason = gate.closed or reason
+            if gate.requests > before_metric:
+                dealt += METRIC_COST.get(metric, 1)
             scores[metric] = value
             if value is None:
                 missing[metric] = reason
                 if gate.provider_failures > failed:
                     lost.append(metric)
-        abstention = is_abstention(judged.answer)
+        refusal = classify_refusal(judged.answer)
+        abstention = refusal == "abstention"
         if profile.typed in scores and case.reference is not None:
+            if earlier_types is None or (judge.label, case.case_id) not in earlier_types:
+                dealt += 1  # its classification is planned, asked or not
             score = scores[profile.typed]
             types, reason = [], ""
             if abstention:
@@ -266,7 +305,19 @@ async def run_scoring(
             if types or reason:
                 errors[case.case_id] = {"types": types, "not_classified": reason}
         spent = gate.requests - before
-        cases.append(CaseScores(case.case_id, case.kind, scores, missing, spent, abstention, lost))
+        cases.append(
+            CaseScores(
+                case.case_id,
+                case.kind,
+                scores,
+                missing,
+                spent,
+                abstention,
+                lost,
+                partial_refusal=refusal == "partial",
+                retried=retried,
+            )
+        )
     answered = [c for c in cases if not c.abstention]
     abstained = [c for c in cases if c.abstention]
     aggregates = {metric: _average(answered, metric) for metric in metrics}

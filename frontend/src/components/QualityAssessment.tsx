@@ -32,8 +32,12 @@ function reasons({ assessment }: QualityRun): string[] {
   const score = (value: number | null, metric: string) =>
     value === null ? text.notScored : formatScore(value, metric)
   const why = new Map(assessment.absent_reasons.map((entry) => [entry.case_id, entry.reason]))
+  const partial = new Set(assessment.partial_refusals)
   const explained = (items: readonly string[], otherwise: 'abstained' | 'unrecorded') =>
-    items.map((id) => `${id} (${labels.why[why.get(id) ?? otherwise]})`)
+    items.map((id) => {
+      const reason = partial.has(id) ? 'partial_refusal' : (why.get(id) ?? otherwise)
+      return `${id} (${labels.why[reason]})`
+    })
   return [
     ...listed(labels.lostAnswers, explained(assessment.lost_answers, 'abstained')),
     ...listed(labels.gainedAnswers, assessment.gained_answers),

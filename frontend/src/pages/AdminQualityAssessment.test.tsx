@@ -271,4 +271,24 @@ describe('Why a case is missing', () => {
       `${text.assessment.missingCases}: ans-failed (${why.answer_call_failed}), ans-unknown (${why.unrecorded})`,
     )
   })
+
+  it('names a lost answer that became a partial refusal', async () => {
+    const later = deepevalRun({
+      run_id: LATER_ID,
+      date: '2027-01-05',
+      is_baseline: false,
+      assessment: assessment({
+        status: 'regression',
+        coverage_complete: true,
+        lost_answers: ['ans-half'],
+        partial_refusals: ['ans-half'],
+      }),
+    })
+    open(withLater(later))
+    await runsTab()
+
+    expect(await panel(text.assessment.title)).toHaveTextContent(
+      `${text.assessment.lostAnswers}: ans-half (${text.assessment.why.partial_refusal})`,
+    )
+  })
 })

@@ -141,6 +141,7 @@ def _show(args: argparse.Namespace, plan: Mapping[str, int], refused: str | None
     for stage, count in plan.items():
         print(f"{stage} {count}")
     print(f"total {sum(plan.values())} requests in the worst case, retries apart")
+    print("a second attempt for an unusable score only uses what is left over")
     try:
         ledger = load_ledger(args.ledger)
         print(f"ledger: {remaining(ledger)} left of {ledger.authorised_total}")
@@ -246,6 +247,8 @@ def _execute(args: argparse.Namespace, env: Mapping[str, str], runner: Runner) -
             state["status"] = "complete" if complete else "partial"
             state.setdefault("requests", []).append(run.used())
             run.save()
+            if reserved:
+                run.record()
     print(f"run {state['status']}; {run.used()} requests; {directory}")
     return COMPLETE if complete else PARTIAL
 

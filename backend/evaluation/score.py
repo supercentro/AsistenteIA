@@ -25,6 +25,7 @@ from tests.evaluation.judge.resume import (
     endpoint_of,
     fingerprint,
     load_earlier,
+    retried_of,
     scores_of,
     write_manifest,
 )
@@ -153,7 +154,14 @@ def main() -> int:
             else:
                 report = asyncio.run(
                     run_scoring(
-                        data, judge, gate, date=date, revision=args.revision, earlier=earlier
+                        data,
+                        judge,
+                        gate,
+                        date=date,
+                        revision=args.revision,
+                        earlier=earlier,
+                        earlier_retried=retried_of(reused),
+                        planned_requests=planned,
                     )
                 )
                 report.header["evaluation"] = EVALUATION[endpoint]
