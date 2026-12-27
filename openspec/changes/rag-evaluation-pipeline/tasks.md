@@ -69,7 +69,7 @@ No task of groups 0 to 9, except 9.8, calls Gemini or changes `.github/`. Tests 
 - [x] 9.4 Failing tests, then the request records and the kept unusable output, both engines and the answers; request bodies unchanged (`verify_offline.py` of both images)
 - [x] 9.5 Failing tests, then the RAGAS diagnostic command with its cap, ledger mode and report
 - [x] 9.6 Offline rehearsal with a failed answer once and twice and an unusable output; Docker resources before and after
-- [ ] 9.7 Gates of base-standards §9, independent adversarial review (budget, secrets in records, retry, diagnostic), documentation (`development_guide.md`, TD-118, TD-121, TD-122), `openspec validate --strict`, Pull Request
+- [x] 9.7 Gates of base-standards §9, independent adversarial review (budget, secrets in records, retry, diagnostic), documentation (`development_guide.md`, TD-118, TD-121, TD-122), `openspec validate --strict`, Pull Request
 - [ ] 9.8 With the owner's authorisation: tag the images of the merged revision, show the plan, run the diagnostic (at most 20 requests) and present its report; the owner decides whether calibration starts
 
 ## 10. Real measurement (each step needs the owner's authorisation; blocked until 9.8 is decided)
