@@ -41,6 +41,8 @@ blob-report/
 
 # Logs
 *.log
+# Logs kept as evidence of a real run; their SHA256SUMS lists them.
+!**/reports/diagnostic-1/*.log
 
 # Claude Code local-only settings
 .claude/settings.local.json

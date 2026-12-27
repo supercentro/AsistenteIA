@@ -1,0 +1,80 @@
+{
+ "kind": "diagnostic",
+ "note": "Not a measurement: no score of it is used anywhere.",
+ "date": "2026-12-27",
+ "revision": "e7bd0db",
+ "judge_model": "gemini-3.1-flash-lite",
+ "tool_version": "0.4.4",
+ "metric_settings": {
+  "answer_relevancy_strictness": 1,
+  "reference_coverage_mode": "claims of the reference found in the answer",
+  "embeddings": "paraphrase-multilingual-MiniLM-L12-v2",
+  "max_output_tokens": 4096,
+  "temperature": 0.01,
+  "top_p": 0.1,
+  "safety_filters": "off",
+  "follow_up_relevancy": "approved standalone question"
+ },
+ "endpoint": "provider",
+ "inputs": {
+  "run-2": "9040bd2a1f34768d6b81e94f86a795bce880b754a7a12d669ea5194de35e3d4f",
+  "run-1": "4caf35e010e51983f3cfe379a69805f4de1beacc2b3497c4d2e91820c5bdd766"
+ },
+ "planned_requests": 12,
+ "cap": 20,
+ "requests": 8,
+ "targets": [
+  {
+   "run": 2,
+   "case_id": "follow-02",
+   "metric": "faithfulness",
+   "attempts": [
+    {
+     "outcome": "unusable",
+     "score": null,
+     "reason": "IncompleteOutputException",
+     "requests": 1
+    },
+    {
+     "outcome": "scored",
+     "score": 1.0,
+     "reason": "",
+     "requests": 2
+    },
+    {
+     "outcome": "unusable",
+     "score": null,
+     "reason": "IncompleteOutputException",
+     "requests": 1
+    }
+   ],
+   "reading": "reproducible"
+  },
+  {
+   "run": 1,
+   "case_id": "ans-hi04",
+   "metric": "faithfulness",
+   "attempts": [
+    {
+     "outcome": "unusable",
+     "score": null,
+     "reason": "UnusableOutputError",
+     "requests": 1
+    },
+    {
+     "outcome": "unusable",
+     "score": null,
+     "reason": "UnusableOutputError",
+     "requests": 1
+    },
+    {
+     "outcome": "unusable",
+     "score": null,
+     "reason": "UnusableOutputError",
+     "requests": 2
+    }
+   ],
+   "reading": "reproducible"
+  }
+ ]
+}

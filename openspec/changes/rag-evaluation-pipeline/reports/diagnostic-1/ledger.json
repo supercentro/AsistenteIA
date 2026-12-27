@@ -1,0 +1,14 @@
+{
+  "authorised_total": 20,
+  "spent": 8,
+  "entries": [
+    {
+      "date": "2026-12-27",
+      "mode": "judge",
+      "revision": "e7bd0db",
+      "calls": 8,
+      "authorised_total": 20,
+      "note": "diagnostic; gemini-3.1-flash-lite"
+    }
+  ]
+}

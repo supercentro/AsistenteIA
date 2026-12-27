@@ -1,6 +1,6 @@
 {
-  "authorised_total": 489,
-  "spent": 489,
+  "authorised_total": 509,
+  "spent": 497,
   "entries": [
     {
       "date": "2026-12-26",
@@ -33,6 +33,14 @@
       "calls": 204,
       "authorised_total": 585,
       "note": "pipeline run run-2; gemini-3.1-flash-lite"
+    },
+    {
+      "date": "2026-12-27",
+      "mode": "diagnostic",
+      "revision": "e7bd0db",
+      "calls": 8,
+      "authorised_total": 509,
+      "note": "RAGAS diagnostic diagnostic-1; gemini-3.1-flash-lite"
     }
   ]
 }

@@ -1,0 +1,7 @@
+[2026-12-27 15:29:42] start pid=51380 plan only
+faithfulness of follow-02 (input of pilot run 2), 3 times
+faithfulness of ans-hi04 (input of pilot run 1), 3 times
+12 requests planned, cap 20 with the passing retries
+ledger: 20 left of 509
+the run would be accepted
+[2026-12-27 15:29:42] end exit=0
