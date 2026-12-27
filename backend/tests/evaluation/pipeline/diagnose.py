@@ -2,7 +2,7 @@
 
 One container of the RAGAS judge image, its own authorisation in the pipeline ledger and its own
 report. No database, no run record and no result file. Exit codes: 0 read, 1 incomplete,
-2 refused.
+2 refused. With `--compare-formats`, the comparison of the two output formats instead.
 """
 
 import argparse
@@ -14,6 +14,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from tests.evaluation.budget import load_ledger, remaining, require_budget, reserve_run, settle_run
+from tests.evaluation.judge import formats
 from tests.evaluation.judge.diagnostic import CAP, PLANNED, TARGETS
 from tests.evaluation.pipeline.__main__ import IMAGES, LEDGER, REFUSED
 from tests.evaluation.pipeline.docker import Environment, Runner, run_command
@@ -27,7 +28,10 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument("--run-dir", type=Path, required=True, help="new, outside the repository")
     parser.add_argument("--plan", action="store_true", help="show the cost and send nothing")
     parser.add_argument("--rehearse", action="store_true", help="fake judge, no network")
-    parser.add_argument("--unusable", type=int, default=0, help="rehearsal: unusable outputs")
+    parser.add_argument("--unusable", type=int, default=0, help="rehearsal: empty outputs")
+    parser.add_argument("--cut", type=int, default=0, help="rehearsal: outputs cut short")
+    parser.add_argument("--fail-after", type=int, help="rehearsal: refuse requests after N")
+    parser.add_argument("--compare-formats", action="store_true", help="both output formats")
     parser.add_argument("--revision", default="rehearsal")
     parser.add_argument("--judge-model", default="gemini-3.1-flash-lite")
     parser.add_argument("--ragas-image", default=IMAGES["ragas"])
@@ -47,7 +51,13 @@ def _pilot_input(run: int) -> Path:
     return found[0]
 
 
+def _bounds(args: argparse.Namespace) -> tuple[int, int]:
+    """The cap and the planned requests of what was asked for."""
+    return (formats.CAP, formats.PLANNED) if args.compare_formats else (CAP, PLANNED)
+
+
 def _refusal(args: argparse.Namespace, key: str) -> str | None:
+    cap, _ = _bounds(args)
     if not args.allow_real_provider:
         return "a real run needs --allow-real-provider"
     if not key:
@@ -56,19 +66,21 @@ def _refusal(args: argparse.Namespace, key: str) -> str | None:
         return "a real run needs --revision"
     if args.daily_limit is None or args.used_today is None or args.used_today < 0:
         return "a real run needs --daily-limit and --used-today"
-    if args.used_today + CAP > args.daily_limit:
+    if args.used_today + cap > args.daily_limit:
         return "the cap does not fit in what is left of the daily limit"
     try:
-        require_budget(load_ledger(args.ledger), CAP)
+        require_budget(load_ledger(args.ledger), cap)
     except HarnessRefusedError as refusal:
         return str(refusal)
     return None
 
 
 def _show(args: argparse.Namespace, refused: str | None) -> None:
+    cap, planned = _bounds(args)
+    times = f"{formats.REPEATS} times per format" if args.compare_formats else "3 times"
     for run, case_id in TARGETS:
-        print(f"faithfulness of {case_id} (input of pilot run {run}), 3 times")
-    print(f"{PLANNED} requests planned, cap {CAP} with the passing retries")
+        print(f"faithfulness of {case_id} (input of pilot run {run}), {times}")
+    print(f"{planned} requests planned, cap {cap} with the passing retries")
     try:
         ledger = load_ledger(args.ledger)
         print(f"ledger: {remaining(ledger)} left of {ledger.authorised_total}")
@@ -82,8 +94,10 @@ def _execute(args: argparse.Namespace, env: Mapping[str, str], runner: Runner) -
     if directory == BACKEND.parent or BACKEND.parent in directory.parents:
         raise HarnessRefusedError("--run-dir must be outside the repository")
     rehearse = bool(args.rehearse)
-    if args.unusable and not rehearse:
-        raise HarnessRefusedError("--unusable is only for a rehearsal")
+    simulated = args.unusable or args.cut or args.fail_after is not None
+    if simulated and not rehearse:
+        raise HarnessRefusedError("--unusable, --cut and --fail-after are only for a rehearsal")
+    cap, _ = _bounds(args)
     key = "" if rehearse else env.get("GOOGLE_API_KEY", "")
     if args.plan:
         _show(args, _refusal(args, key))
@@ -113,12 +127,18 @@ def _execute(args: argparse.Namespace, env: Mapping[str, str], runner: Runner) -
     stage_ledger = directory / "ledger.json"
     if rehearse:
         arguments = ["python", "rehearse.py", "diagnose", "--unusable", str(args.unusable)]
+        arguments += ["--cut", str(args.cut)]
+        if args.fail_after is not None:
+            arguments += ["--fail-after", str(args.fail_after)]
     else:
         arguments = ["python", "diagnose.py", "--allow-real-judge", "--ledger", "/run/ledger.json"]
     arguments += [
         "--inputs", "/run/inputs", "--out", "/run/diagnostic",
         "--model", args.judge_model, "--revision", args.revision,
     ]  # fmt: skip
+    if args.compare_formats:
+        arguments.append("--compare-formats")
+    name = "format comparison" if args.compare_formats else "RAGAS diagnostic"
     variables = {"PYTHONPATH": "/b:/b/evaluation", "PYTHONDONTWRITEBYTECODE": "1"}
     if not rehearse:
         variables["GOOGLE_API_KEY"] = key
@@ -129,18 +149,18 @@ def _execute(args: argparse.Namespace, env: Mapping[str, str], runner: Runner) -
         if not rehearse:
             # Before the first request, so that a killed process leaves it spent.
             with ledger_lock(args.ledger):
-                require_budget(load_ledger(args.ledger), CAP)
+                require_budget(load_ledger(args.ledger), cap)
                 reserve_run(
                     args.ledger,
-                    calls=CAP,
+                    calls=cap,
                     date=datetime.now(UTC).date().isoformat(),
                     mode="diagnostic",
                     revision=args.revision,
-                    note=f"RAGAS diagnostic {directory.name}; {args.judge_model}",
+                    note=f"{name} {directory.name}; {args.judge_model}",
                 )
             reserved = True
             stage_ledger.write_text(
-                json.dumps({"authorised_total": CAP, "spent": 0, "entries": []}), encoding="utf-8"
+                json.dumps({"authorised_total": cap, "spent": 0, "entries": []}), encoding="utf-8"
             )
         result = environment.stage(
             "diagnose",
@@ -156,15 +176,16 @@ def _execute(args: argparse.Namespace, env: Mapping[str, str], runner: Runner) -
         )
         for line in output.splitlines():
             # Only its own lines: progress bars do not fit every console.
-            if line.startswith(("run-", "requests:", "refused:", "unexpected failure")):
+            if line.startswith(("run-", "requests:", "sheet:", "refused:", "unexpected failure")):
                 print(line.encode("ascii", "replace").decode("ascii"))
     finally:
         environment.remove()  # first: a container still running could keep spending
         if reserved:
             with ledger_lock(args.ledger):
                 spent = json.loads(stage_ledger.read_text(encoding="utf-8"))["spent"]
-                settle_run(args.ledger, reserved=CAP, calls=int(spent))
-    written = (directory / "diagnostic" / "diagnostic.json").exists()
+                settle_run(args.ledger, reserved=cap, calls=int(spent))
+    report = "comparison" if args.compare_formats else "diagnostic"
+    written = (directory / "diagnostic" / f"{report}.json").exists()
     if result.code != 0 or not written:
         # The output is not printed whole (see above): say that something is there to read.
         log = directory / "diagnose.log"

@@ -82,6 +82,14 @@ class Stub(BaseHTTPRequestHandler):
             part = {"functionCall": {"name": name, "args": arguments}}
         else:
             part = {"text": json.dumps(arguments)}
+        if STATUS["shape"] == "cut":  # the whole token limit spent and nothing returned
+            return self._send(
+                200,
+                {
+                    "candidates": [{"content": {}, "finishReason": "MAX_TOKENS"}],
+                    "usageMetadata": {"promptTokenCount": 10, "candidatesTokenCount": 4092},
+                },
+            )
         self._send(
             200,
             {

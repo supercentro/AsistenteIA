@@ -1,7 +1,8 @@
 """`score.py` against the loopback stand-in: the offline rehearsal of a pipeline run.
 
 No key, no cost, no network. `--fail-after N` makes the stand-in refuse every request after N;
-`--unusable N` makes its first N answers ones no score can be read from.
+`--unusable N` makes its first N answers ones no score can be read from (empty), and
+`--cut N` makes the first N end at the token limit with no content.
 """
 
 import sys
@@ -16,13 +17,17 @@ from verify_offline import STATUS, Stub
 class Limited(Stub):
     left: int | None = None
     unusable = 0
+    cut = 0
 
     def do_POST(self) -> None:  # noqa: N802 - name required by the standard library
         if Limited.left is not None:
             STATUS["code"] = 200 if Limited.left > 0 else 500
             Limited.left -= 1
-        STATUS["shape"] = "empty" if Limited.unusable > 0 else "good"
-        Limited.unusable -= 1
+        STATUS["shape"] = "cut" if Limited.cut > 0 else "good"
+        if Limited.cut <= 0 and Limited.unusable > 0:
+            STATUS["shape"] = "empty"
+            Limited.unusable -= 1
+        Limited.cut -= 1
         super().do_POST()
 
 
@@ -35,6 +40,10 @@ def main() -> int:
     if "--unusable" in arguments:
         at = arguments.index("--unusable")
         Limited.unusable = int(arguments[at + 1])
+        del arguments[at : at + 2]
+    if "--cut" in arguments:
+        at = arguments.index("--cut")
+        Limited.cut = int(arguments[at + 1])
         del arguments[at : at + 2]
     script, name = score, "score.py"
     if arguments[:1] == ["diagnose"]:
