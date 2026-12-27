@@ -1,0 +1,22 @@
+160 judge requests planned (cap 234)
+requests: 168
+report: /run/ragas/run-20261227T142657Z-full/2026-12-27-rag-quality-ragas-d331c0f.md
+report: /run/ragas/run-20261227T142657Z-full/2026-12-27-rag-quality-ragas-d331c0f.json
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 7766.22it/s]
+provider problem: 200 MAX_TOKENS
+provider problem: 503 {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again l
+provider problem: 504 {
+  "error": {
+    "code": 504,
+    "message": "Deadline expired before operation could complete.",
+    "status": "DEADLINE_EXCEEDED"
+  }
+}
+provider problem: ReadTimeout
+
+exit 0

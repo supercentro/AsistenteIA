@@ -1,0 +1,35 @@
+{
+ "fingerprint": {
+  "code": "58196384110bca0460386f430336cdebafc67498f11d1e56c0d474d3047333ea",
+  "revision": "d331c0f",
+  "generator_model": "gemini-3.1-flash-lite",
+  "judge_model": "gemini-3.1-flash-lite",
+  "embedder": "local",
+  "endpoint": "provider",
+  "chunker": "ba2bfaa6de8b57a261dc46afa4f48af9774365350683c1c60db0a8f64caf7693",
+  "image_backend": "sha256:e9b9db8c6c8926b68ac9631aa4fd87c92a1e0af1212bffb93ce5820d4671ec73",
+  "image_ragas": "sha256:27cced6d65f085c3919d7e7e7498a3648db7dd1edd6d91b02298bb2e4aeb09f2",
+  "image_deepeval": "sha256:8d2a65495c6a848891b8cfb869f4df2274c3740f28dba84349b04c989d08f45b",
+  "image_database": "sha256:47af0b65960b14f1c6945aa4ccae37836c632e9a6fe0eea9160936e616e5b2e9"
+ },
+ "configuration": "0d6ed6f4cc20e3dc65c206db9fa475fceb774fff4b4b318942f6b4c04b281777",
+ "endpoint": "provider",
+ "stages": {
+  "retrieval": "done",
+  "answers": "failed"
+ },
+ "reports": {},
+ "attempts": 1,
+ "retrieval": "ok",
+ "problems": [
+  "ans-hi04: the model call failed (LLMUnavailableError)",
+  "ans-hi05: the model call failed (LLMUnavailableError)",
+  "stopped after repeated model failures",
+  "model error kinds: {'ReadTimeout:None': 2}"
+ ],
+ "status": "partial",
+ "requests": [
+  21
+ ],
+ "id": "c567b1c7894545b181d9ed0c95efc3d1"
+}

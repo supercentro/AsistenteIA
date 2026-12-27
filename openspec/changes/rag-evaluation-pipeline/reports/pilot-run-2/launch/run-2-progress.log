@@ -1,0 +1,9 @@
+[2026-12-27 10:35:40] start pid=51896 REAL RUN
+retrieval: done
+problem: ans-hi04: the model call failed (LLMUnavailableError)
+problem: ans-hi05: the model call failed (LLMUnavailableError)
+problem: stopped after repeated model failures
+problem: model error kinds: {'ReadTimeout:None': 2}
+answers: failed
+run partial; 21 requests; C:\Trabajo\Cursos\Liders\kan8-runs\run-2
+[2026-12-27 10:45:39] end exit=1

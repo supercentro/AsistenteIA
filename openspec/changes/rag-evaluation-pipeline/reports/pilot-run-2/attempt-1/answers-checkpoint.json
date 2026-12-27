@@ -1,0 +1,89 @@
+{
+ "made_by": {
+  "golden_set_digest": "568aef76a3d0da4b99e27698ba4cb71077f94b9fda427576f58cc727cf924c3d",
+  "model": "gemini-3.1-flash-lite",
+  "embedder": "local",
+  "top_k": "5",
+  "threshold": "0.3",
+  "preference": "",
+  "revision": "d331c0f"
+ },
+ "answers": {
+  "ans-ia01": {
+   "context": "42e74a691bd6effc24673ff65dc1f2093deeb355ad3ddf2578ccc49fe018c5fc",
+   "answer": "Cuando se le dan al algoritmo ejemplos etiquetados (pares de entrada y salida esperada), este se encuentra en un esquema de **aprendizaje supervisado**. En este proceso, el modelo ajusta sus parámetros para aprender a predecir la etiqueta de datos nuevos. Un ejemplo común de esta metodología es la clasificación de correos electrónicos como spam o no spam.\n\nFuente: [ia-unidad-1.md], página 1 [2]."
+  },
+  "ans-ia02": {
+   "context": "d5a03d0fea1b3fe048f2b546c907866affd55d9705143274e0bce84be244f8fa",
+   "answer": "La técnica que sirve para encontrar grupos naturales en datos sin etiquetar es el agrupamiento o *clustering*, el cual forma parte del aprendizaje no supervisado. Su función es reunir observaciones parecidas para buscar estructuras ocultas en los datos [1]."
+  },
+  "ans-ia03": {
+   "context": "4c2f37cb2e26a6e31ec207344f63629c82511e216ca3817bef6930dabbf977b8",
+   "answer": "Un modelo puede funcionar perfecto con sus datos de entrenamiento y fallar con datos nuevos debido al **sobreajuste** (o *overfitting*). Este fenómeno ocurre cuando el modelo memoriza el ruido presente en el conjunto de entrenamiento, perdiendo así su capacidad de generalizar a nuevos datos.\n\nEsto se detecta cuando el error en los datos de entrenamiento es muy bajo, mientras que el error al utilizar datos de prueba es alto [1].\n\nFuente: [1] ia-unidad-1.md"
+  },
+  "ans-ia04": {
+   "context": "fa52799ca45c5ea18982d5012523e1dd607e7362655af3edd5ba9ff4b86febf5",
+   "answer": "Para estimar de forma fiable el rendimiento repartiendo los datos en varios bloques se utiliza la validación cruzada. Este método divide los datos en *k* partes: en cada ronda se entrena el modelo con *k* menos una de ellas y se evalúa con la restante, promediando finalmente los resultados para obtener una estimación más estable del rendimiento que la que se obtendría con una única partición [1].\n\nFuente: ia-unidad-1.md, página 1."
+  },
+  "ans-ia06": {
+   "context": "90e27d8e8de525c29072c53b00484c8a034dddd4aaf4b6b0f0e595575f67e00f",
+   "answer": "El material proporcionado no contiene información sobre cómo se calculan las correcciones que deben aplicarse a cada capa de una red neuronal durante su entrenamiento."
+  },
+  "ans-ia07": {
+   "context": "4bd26928081c7de7c957825d399cbadc47f2e87acdbcee321d16277b34a2f679",
+   "answer": "Si la tasa de aprendizaje (que controla el tamaño de cada paso en el descenso de gradiente) es demasiado grande, el entrenamiento oscila o diverge [1].\n\nFuente: ia-unidad-2.md, página 1."
+  },
+  "ans-ia08": {
+   "context": "08dbfb69df47f6031cafebf04f910baf376382631969eb085978aaec30b5b302",
+   "answer": "Para reconocer objetos en fotografías se emplean las redes convolucionales. Estas aplican filtros que recorren la imagen para detectar bordes, texturas y formas, reduciendo el número de parámetros al compartir pesos entre posiciones [ia-unidad-2.md, pág. 1]."
+  },
+  "ans-ia09": {
+   "context": "ed668d93ad397b4a594a296067c7a3d398c05fd587b9371f7c64835fdae74e1e",
+   "answer": "El mecanismo que permite que cada palabra pondere la importancia de las demás en una oración son los **mecanismos de atención**, los cuales sustituyen a la recurrencia en los transformadores [1].\n\nFuente: ia-unidad-2.md, página 1."
+  },
+  "ans-bd02": {
+   "context": "66b5dadae03045d0009cebd88d5ae90a65226d7a1e79f45ba665f0df748c7eb0",
+   "answer": "El campo que permite identificar de forma única cada fila de una tabla es la clave primaria. Esta no puede ser nula, no puede repetirse y puede estar formada por una sola columna o por varias (en cuyo caso se denomina clave compuesta) [1]."
+  },
+  "ans-bd03": {
+   "context": "06515e9e138b4c326c883eaaf28efa13de0623c317df6fa62c34db38dd1854f1",
+   "answer": "Cuando se utiliza borrado en cascada, al eliminar la fila principal, se eliminan también las filas que dependen de ella [3].\n\nFuente: bd-unidad-1.md, página 1."
+  },
+  "ans-bd04": {
+   "context": "6e2fc452e5695cfeef9c9fc84c8271786e1f2bdad56880626e09f3f79e657334",
+   "answer": "Para evitar la redundancia, se utiliza la **normalización**, proceso mediante el cual se descomponen las tablas. El cumplimiento de las formas normales garantiza lo siguiente:\n\n*   **Primera forma normal:** Cada celda guarda un valor atómico.\n*   **Segunda forma normal:** No existen dependencias parciales de la clave.\n*   **Tercera forma normal:** No existen dependencias entre atributos que no son clave.\n\nFuente: [bd-unidad-1.md], página 1."
+  },
+  "ans-bd06": {
+   "context": "48c03b2f29a8edb9f9bb194acb83a516b4837ba810e3032960fa250c911d74e3",
+   "answer": "La diferencia radica en el tipo de unión utilizada:\n\n*   **INNER JOIN**: Devuelve únicamente las filas que tienen correspondencia en ambas tablas [1].\n*   **LEFT JOIN**: Conserva todas las filas de la tabla izquierda, rellenando con valores nulos aquellas posiciones donde no existe una pareja en la tabla derecha [1].\n\nFuente: *bd-unidad-2.md*, pág. 1."
+  },
+  "ans-bd07": {
+   "context": "ef34647d452e7777a2458f3e41a0a22d1f8ac1752614b53dd6616b263d695027",
+   "answer": "La estructura que acelera las búsquedas por rangos es el **índice de árbol B**, el cual mantiene los valores ordenados. Esto tiene como contrapartida que ocupa espacio y ralentiza ligeramente las operaciones de inserción y actualización debido a la necesidad de mantener el índice al día [1]."
+  },
+  "ans-bd08": {
+   "context": "3da5e9e7c40b34fb58995dd866987817e805e9d0c323322944615c5e2cd039f3",
+   "answer": "La propiedad que garantiza que una operación compuesta se aplique completa o no se aplique en absoluto es la **atomicidad**, la cual forma parte de las propiedades ACID que deben cumplir las transacciones [1]."
+  },
+  "ans-bd10": {
+   "context": "14ba9ccf0b12916031d3960ce271ccdfe53f20a2adad1e491c5f82fc4f63fd37",
+   "answer": "Cuando dos transacciones se encuentran en una situación donde cada una espera un bloqueo que tiene la otra y ninguna puede avanzar, ocurre un interbloqueo. En este caso, el gestor detecta la situación, aborta una de las transacciones y permite que la otra continúe [1].\n\nFuente: [1] bd-unidad-2.md"
+  },
+  "ans-bd12": {
+   "context": "2ad6b4e6c3cc2420d913f4e6e9972a0b0ba3ef12ce6d6d437a5b2666ae99d3c5",
+   "answer": "Un sistema distribuido no puede garantizar a la vez consistencia, disponibilidad y tolerancia a particiones de red debido a lo que establece el teorema CAP. Ante una partición de red, el sistema debe elegir obligatoriamente entre responder con datos que podrían estar desactualizados o rechazar la petición [2].\n\nFuente: [2] bd-unidad-3.md"
+  },
+  "ans-hi01": {
+   "context": "d88e09239016f3edc879cdb4d06d102d1e4d8ff2f3c2634215939c6d4ebc908e",
+   "answer": "El levantamiento del pueblo de Madrid contra las tropas francesas de Napoleón en mayo de 1808 dio inicio a la Guerra de la Independencia [1].\n\nFuente: hist-unidad-1.md, página 1."
+  },
+  "ans-hi02": {
+   "context": "a06ea3277a76408e2f2605263fb3c2919f5de8a282a19b6cfb77b4dd6a82121a",
+   "answer": "El texto aprobado en Cádiz que proclamó la soberanía nacional es la Constitución de 1812 [1]."
+  },
+  "ans-hi03": {
+   "context": "991f59c09324b39bf8765bc38f5837e03006ba57f0ca1e37f054db5cba682c9d",
+   "answer": "A finales del siglo diecinueve, el régimen de la Restauración se apoyó en un \"turno pacífico\" entre el partido conservador y el partido liberal. Las elecciones eran manipuladas mediante el caciquismo, lo que permitía que el resultado se pactara de antemano [1].\n\nFuente: hist-unidad-1.md, página 1."
+  }
+ }
+}

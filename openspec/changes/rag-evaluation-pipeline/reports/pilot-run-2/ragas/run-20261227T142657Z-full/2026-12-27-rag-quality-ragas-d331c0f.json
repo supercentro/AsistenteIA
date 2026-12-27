@@ -1,0 +1,624 @@
+{
+  "header": {
+    "source_report": "2026-12-27-rag-evaluation-answers-d331c0f.json",
+    "source_sha256": "b88ccbf06ff6aecc57233b6f43b394f0fce314d5b02f7f4bbae06a369ad3093c",
+    "generator_model": "gemini-3.1-flash-lite",
+    "source_revision": "d331c0f",
+    "embedder": "local",
+    "golden_set_version": "v0.2-draft",
+    "golden_set_digest": "568aef76a3d0da4b99e27698ba4cb71077f94b9fda427576f58cc727cf924c3d",
+    "reference_version": "v0.2-refs-3",
+    "reference_digest": "164b42038be05ee8cd8218aff2d76a06431307aa078c1ca5e26f2bb95136521e",
+    "judge_model": "gemini-3.1-flash-lite",
+    "tool": "ragas",
+    "tool_version": "0.4.4",
+    "metric_settings": {
+      "answer_relevancy_strictness": 1,
+      "reference_coverage_mode": "claims of the reference found in the answer",
+      "embeddings": "paraphrase-multilingual-MiniLM-L12-v2",
+      "max_output_tokens": 4096,
+      "temperature": 0.01,
+      "top_p": 0.1,
+      "safety_filters": "off",
+      "follow_up_relevancy": "approved standalone question",
+      "source_footer": "removed",
+      "abstentions": "apart",
+      "citation_markers": "removed for relevancy and coverage",
+      "abstention_rule": "refusal-2",
+      "unusable_retries": 1
+    },
+    "reused_scores": 0,
+    "reused_unusable": 0,
+    "date": "2026-12-27",
+    "revision": "d331c0f",
+    "evaluation": "real judge (provider API)",
+    "endpoint": "provider"
+  },
+  "cases": [
+    {
+      "case_id": "ans-ia01",
+      "kind": "answerable",
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.37032081435548625,
+        "reference_coverage": 1.0
+      },
+      "not_scored": {},
+      "requests": 5,
+      "abstention": false,
+      "lost_to_provider": [],
+      "partial_refusal": false,
+      "retried": []
+    },
+    {
+      "case_id": "ans-ia02",
+      "kind": "answerable",
+      "scores": {
+        "faithfulness": 0.75,
+        "answer_relevancy": 0.9440411373027506,
+        "reference_coverage": 1.0
+      },
+      "not_scored": {},
+      "requests": 5,
+      "abstention": false,
+      "lost_to_provider": [],
+      "partial_refusal": false,
+      "retried": []
+    },
+    {
+      "case_id": "ans-ia03",
+      "kind": "answerable",
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.3674940655046167,
+        "reference_coverage": 1.0
+      },
+      "not_scored": {},
+      "requests": 5,
+      "abstention": false,
+      "lost_to_provider": [],
+      "partial_refusal": false,
+      "retried": []
+    },
+    {
+      "case_id": "ans-ia04",
+      "kind": "answerable",
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9451285751384122,
+        "reference_coverage": 1.0
+      },
+      "not_scored": {},
+      "requests": 5,
+      "abstention": false,
+      "lost_to_provider": [],
+      "partial_refusal": false,
+      "retried": []
+    },
+    {
+      "case_id": "ans-ia06",
+      "kind": "answerable",
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.0,
+        "reference_coverage": 0.0
+      },
+      "not_scored": {},
+      "requests": 5,
+      "abstention": true,
+      "lost_to_provider": [],
+      "partial_refusal": false,
+      "retried": []
+    },
+    {
+      "case_id": "ans-ia07",
+      "kind": "answerable",
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.792845880490172,
+        "reference_coverage": 1.0
+      },
+      "not_scored": {},
+      "requests": 5,
+      "abstention": false,
+      "lost_to_provider": [],
+      "partial_refusal": false,
+      "retried": []
+    },
+    {
+      "case_id": "ans-ia08",
+      "kind": "answerable",
+      "scores": {
+        "faithfulness": 0.6666666666666666,
+        "answer_relevancy": 0.8627622151266441,
+        "reference_coverage": 1.0
+      },
+      "not_scored": {},
+      "requests": 5,
+      "abstention": false,
+      "lost_to_provider": [],
+      "partial_refusal": false,
+      "retried": []
+    },
+    {
+      "case_id": "ans-ia09",
+      "kind": "answerable",
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.8467378169816937,
+        "reference_coverage": 1.0
+      },
+      "not_scored": {},
+      "requests": 5,
+      "abstention": false,
+      "lost_to_provider": [],
+      "partial_refusal": false,
+      "retried": []
+    },
+    {
+      "case_id": "ans-bd02",
+      "kind": "answerable",
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.5216894559223209,
+        "reference_coverage": 1.0
+      },
+      "not_scored": {},
+      "requests": 5,
+      "abstention": false,
+      "lost_to_provider": [],
+      "partial_refusal": false,
+      "retried": []
+    },
+    {
+      "case_id": "ans-bd03",
+      "kind": "answerable",
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.5665826888510124,
+        "reference_coverage": 0.5
+      },
+      "not_scored": {},
+      "requests": 6,
+      "abstention": false,
+      "lost_to_provider": [],
+      "partial_refusal": false,
+      "retried": []
+    },
+    {
+      "case_id": "ans-bd04",
+      "kind": "answerable",
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.14476841326156875,
+        "reference_coverage": 1.0
+      },
+      "not_scored": {},
+      "requests": 5,
+      "abstention": false,
+      "lost_to_provider": [],
+      "partial_refusal": false,
+      "retried": []
+    },
+    {
+      "case_id": "ans-bd06",
+      "kind": "answerable",
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.41582160481948865,
+        "reference_coverage": 1.0
+      },
+      "not_scored": {},
+      "requests": 5,
+      "abstention": false,
+      "lost_to_provider": [],
+      "partial_refusal": false,
+      "retried": []
+    },
+    {
+      "case_id": "ans-bd07",
+      "kind": "answerable",
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7334876093419764,
+        "reference_coverage": 1.0
+      },
+      "not_scored": {},
+      "requests": 5,
+      "abstention": false,
+      "lost_to_provider": [],
+      "partial_refusal": false,
+      "retried": []
+    },
+    {
+      "case_id": "ans-bd08",
+      "kind": "answerable",
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.853514222376378,
+        "reference_coverage": 1.0
+      },
+      "not_scored": {},
+      "requests": 6,
+      "abstention": false,
+      "lost_to_provider": [],
+      "partial_refusal": false,
+      "retried": []
+    },
+    {
+      "case_id": "ans-bd10",
+      "kind": "answerable",
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.6317429964937125,
+        "reference_coverage": 1.0
+      },
+      "not_scored": {},
+      "requests": 6,
+      "abstention": false,
+      "lost_to_provider": [],
+      "partial_refusal": false,
+      "retried": []
+    },
+    {
+      "case_id": "ans-bd12",
+      "kind": "answerable",
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.4144231982474918,
+        "reference_coverage": 1.0
+      },
+      "not_scored": {},
+      "requests": 5,
+      "abstention": false,
+      "lost_to_provider": [],
+      "partial_refusal": false,
+      "retried": []
+    },
+    {
+      "case_id": "ans-hi01",
+      "kind": "answerable",
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7182215907906002,
+        "reference_coverage": 1.0
+      },
+      "not_scored": {},
+      "requests": 5,
+      "abstention": false,
+      "lost_to_provider": [],
+      "partial_refusal": false,
+      "retried": []
+    },
+    {
+      "case_id": "ans-hi02",
+      "kind": "answerable",
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9527706330452876,
+        "reference_coverage": 1.0
+      },
+      "not_scored": {},
+      "requests": 5,
+      "abstention": false,
+      "lost_to_provider": [],
+      "partial_refusal": false,
+      "retried": []
+    },
+    {
+      "case_id": "ans-hi03",
+      "kind": "answerable",
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.6825115598957444,
+        "reference_coverage": 1.0
+      },
+      "not_scored": {},
+      "requests": 6,
+      "abstention": false,
+      "lost_to_provider": [],
+      "partial_refusal": false,
+      "retried": []
+    },
+    {
+      "case_id": "ans-hi04",
+      "kind": "answerable",
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.5593089255376918,
+        "reference_coverage": 1.0
+      },
+      "not_scored": {},
+      "requests": 6,
+      "abstention": false,
+      "lost_to_provider": [],
+      "partial_refusal": false,
+      "retried": []
+    },
+    {
+      "case_id": "ans-hi05",
+      "kind": "answerable",
+      "scores": {
+        "faithfulness": 0.6666666666666666,
+        "answer_relevancy": 0.0,
+        "reference_coverage": 0.0
+      },
+      "not_scored": {},
+      "requests": 6,
+      "abstention": true,
+      "lost_to_provider": [],
+      "partial_refusal": false,
+      "retried": []
+    },
+    {
+      "case_id": "ans-hi06",
+      "kind": "answerable",
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.5239255581535349,
+        "reference_coverage": 1.0
+      },
+      "not_scored": {},
+      "requests": 5,
+      "abstention": false,
+      "lost_to_provider": [],
+      "partial_refusal": false,
+      "retried": []
+    },
+    {
+      "case_id": "ans-hi08",
+      "kind": "answerable",
+      "scores": {
+        "faithfulness": 0.875,
+        "answer_relevancy": 0.7222618521899974,
+        "reference_coverage": 1.0
+      },
+      "not_scored": {},
+      "requests": 5,
+      "abstention": false,
+      "lost_to_provider": [],
+      "partial_refusal": false,
+      "retried": []
+    },
+    {
+      "case_id": "ans-hi09",
+      "kind": "answerable",
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7727689716774847,
+        "reference_coverage": 1.0
+      },
+      "not_scored": {},
+      "requests": 5,
+      "abstention": false,
+      "lost_to_provider": [],
+      "partial_refusal": false,
+      "retried": []
+    },
+    {
+      "case_id": "follow-01",
+      "kind": "follow_up",
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.0,
+        "reference_coverage": 0.0
+      },
+      "not_scored": {},
+      "requests": 6,
+      "abstention": true,
+      "lost_to_provider": [],
+      "partial_refusal": false,
+      "retried": []
+    },
+    {
+      "case_id": "follow-02",
+      "kind": "follow_up",
+      "scores": {
+        "faithfulness": null,
+        "answer_relevancy": 0.0,
+        "reference_coverage": 0.0
+      },
+      "not_scored": {
+        "faithfulness": "IncompleteOutputException"
+      },
+      "requests": 5,
+      "abstention": false,
+      "lost_to_provider": [],
+      "partial_refusal": true,
+      "retried": [
+        "faithfulness"
+      ]
+    },
+    {
+      "case_id": "follow-03",
+      "kind": "follow_up",
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.5168630592007037,
+        "reference_coverage": 1.0
+      },
+      "not_scored": {},
+      "requests": 5,
+      "abstention": false,
+      "lost_to_provider": [],
+      "partial_refusal": true,
+      "retried": []
+    },
+    {
+      "case_id": "follow-04",
+      "kind": "follow_up",
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9106272730519887,
+        "reference_coverage": 1.0
+      },
+      "not_scored": {},
+      "requests": 5,
+      "abstention": false,
+      "lost_to_provider": [],
+      "partial_refusal": false,
+      "retried": []
+    },
+    {
+      "case_id": "follow-05",
+      "kind": "follow_up",
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.681818502578407,
+        "reference_coverage": 1.0
+      },
+      "not_scored": {},
+      "requests": 6,
+      "abstention": false,
+      "lost_to_provider": [],
+      "partial_refusal": false,
+      "retried": []
+    },
+    {
+      "case_id": "follow-06",
+      "kind": "follow_up",
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.6115637773554049,
+        "reference_coverage": 1.0
+      },
+      "not_scored": {},
+      "requests": 5,
+      "abstention": false,
+      "lost_to_provider": [],
+      "partial_refusal": false,
+      "retried": []
+    },
+    {
+      "case_id": "follow-07",
+      "kind": "follow_up",
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7867124354945396,
+        "reference_coverage": 1.0
+      },
+      "not_scored": {},
+      "requests": 5,
+      "abstention": false,
+      "lost_to_provider": [],
+      "partial_refusal": false,
+      "retried": []
+    },
+    {
+      "case_id": "follow-08",
+      "kind": "follow_up",
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9676567836674459,
+        "reference_coverage": 1.0
+      },
+      "not_scored": {},
+      "requests": 5,
+      "abstention": false,
+      "lost_to_provider": [],
+      "partial_refusal": false,
+      "retried": []
+    }
+  ],
+  "aggregates": {
+    "faithfulness": {
+      "mean": 0.974702380952381,
+      "scored": 28,
+      "total": 29
+    },
+    "answer_relevancy": {
+      "mean": 0.648909366098364,
+      "scored": 29,
+      "total": 29
+    },
+    "reference_coverage": {
+      "mean": 0.9482758620689655,
+      "scored": 29,
+      "total": 29
+    }
+  },
+  "citation": {
+    "answerable": {
+      "fallback": 0.16666666666666666,
+      "n": 24,
+      "supported": 0.8333333333333334,
+      "unsupported": 0.041666666666666664,
+      "valid_marker": 0.8333333333333334
+    },
+    "follow_up": {
+      "fallback": 0.125,
+      "n": 8,
+      "supported": 0.75,
+      "unsupported": 0.5,
+      "valid_marker": 0.875
+    },
+    "trap": {
+      "fallback": 0.0,
+      "n": 6,
+      "supported": 1.0,
+      "unsupported": 0.0,
+      "valid_marker": 1.0
+    }
+  },
+  "retrieval": {
+    "answerable": {
+      "hit1": 0.6888888888888889,
+      "hit3": 0.9333333333333333,
+      "hit5": 0.9333333333333333,
+      "mrr": 0.7925925925925925,
+      "n": 45,
+      "refused": 0.0,
+      "supported": 0.9333333333333333
+    },
+    "follow_up": {
+      "hit1": 0.375,
+      "hit3": 0.625,
+      "hit5": 0.75,
+      "mrr": 0.53125,
+      "n": 8,
+      "refused": 0.0,
+      "supported": 0.75
+    },
+    "trap": {
+      "hit1": 1.0,
+      "hit3": 1.0,
+      "hit5": 1.0,
+      "mrr": 1.0,
+      "n": 6,
+      "refused": 0.0,
+      "supported": 1.0
+    },
+    "unanswerable": {
+      "n": 10,
+      "unanswerable_passed": 0.6
+    }
+  },
+  "excluded": [],
+  "notes": [
+    "follow-03: the material covers this question only partly. The material answers with retrieval augmented generation but does not say that it searches by embeddings, so the reference does not claim it."
+  ],
+  "requests": 168,
+  "judge_tokens": {
+    "input": 122978,
+    "output": 26086
+  },
+  "abstentions": {
+    "faithfulness": {
+      "mean": 0.8888888888888888,
+      "scored": 3,
+      "total": 3
+    },
+    "answer_relevancy": {
+      "mean": 0.0,
+      "scored": 3,
+      "total": 3
+    },
+    "reference_coverage": {
+      "mean": 0.0,
+      "scored": 3,
+      "total": 3
+    }
+  },
+  "errors": {},
+  "note": "reference_coverage is reference answer coverage (Cobertura de la respuesta de referencia): the share of the claims of the approved reference found in the answer. It is not accuracy: it does not detect added or wrong statements."
+}
