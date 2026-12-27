@@ -179,8 +179,60 @@ For each engine, the reference of a calibrated series SHALL be the earliest of i
 - **THEN** no reference can be shipped for that series
 
 ### Requirement: A pilot run is evidence only
-The pilot run SHALL be kept with the digests of its files and SHALL NOT be a reference, a calibration input or published quality data.
+Each pilot run, `run-1` and `run-2`, SHALL be kept with the digests of its files and SHALL NOT be a reference, a calibration input or published quality data, whole or not for an engine.
 
-#### Scenario: Calibration given the pilot
-- **WHEN** the pilot is given with runs of the new rules
-- **THEN** it is refused: it is of another series and configuration
+#### Scenario: Calibration given a pilot
+- **WHEN** a pilot is given with runs of a later revision
+- **THEN** it is refused: it is of another revision and configuration
+
+### Requirement: A failed answer call gets one more attempt
+In a pipeline run, when an answer call gives no answer for a passing reason (transport error, timeout, or status 429, 500, 502, 503 or 504), the same case SHALL be asked at most once more in that invocation, after a wait. An obtained answer SHALL never be asked again. The attempt SHALL be counted against the reservation and the daily limit, SHALL NOT use requests planned for another case or a later stage, and SHALL be recorded. A case SHALL count as failed only after its last attempt.
+
+#### Scenario: Timeout and then an answer
+- **WHEN** the first attempt times out and the second answers
+- **THEN** that answer is stored, the case is listed as retried and the stage can be complete
+
+#### Scenario: Failed twice
+- **WHEN** both attempts fail
+- **THEN** no third request is made in that invocation, the case is failed, no judge starts and a resume may ask it again
+
+#### Scenario: Obtained answer
+- **WHEN** a call gives an answer, an abstention included
+- **THEN** it is stored and not asked again
+
+#### Scenario: Failure that a retry would not fix
+- **WHEN** the call is blocked for safety or rejected with another status
+- **THEN** it is not retried
+
+#### Scenario: No margin
+- **WHEN** a second attempt would use planned requests or exceed the reservation
+- **THEN** it is not sent and the case is failed
+
+### Requirement: Each provider request is recorded
+A pipeline run SHALL record for every provider request its case, stage or metric, attempt, start, duration, outcome and, when given, finish reason and token counts. The records SHALL stay in the run directory and SHALL hold no key, header or prompt. Recording SHALL NOT change what is sent.
+
+#### Scenario: A timeout
+- **WHEN** a request times out
+- **THEN** its record holds the error type and the time it took
+
+#### Scenario: Same request
+- **WHEN** the body sent with recording is compared with the body without it
+- **THEN** they are identical
+
+### Requirement: Unusable outputs are diagnosed before calibration
+A diagnostic command SHALL replay, three times each, only the judged metric and archived input that gave no score (faithfulness of `follow-02` of `run-2` and of `ans-hi04` of `run-1`), with the model, format, settings and token limit of a measurement run, at most 20 requests, under its own authorisation.
+
+#### Scenario: Not authorised
+- **WHEN** the diagnostic is asked without a standing authorisation
+- **THEN** no request is made
+
+#### Scenario: Output gives no score
+- **WHEN** an attempt gives no score
+- **THEN** what the provider returned is kept, cut at 20 000 characters, and the input is not asked beyond its three attempts
+
+### Requirement: The diagnostic reports and the owner decides
+The diagnostic SHALL report each attempt and, per input, `reproducible` (two or three unusable), `intermittent` (one) or `not reproduced` (none), and `incomplete` when fewer than two are unusable and an attempt was not answered or never sent. It SHALL write no result file, run record, reference or calibration. No measurement run of the new series SHALL start before the owner has decided on its report.
+
+#### Scenario: Not reproduced
+- **WHEN** the three attempts of an input give a score
+- **THEN** the report says `not reproduced` and does not call the problem solved

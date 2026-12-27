@@ -6,3 +6,4 @@ backend/tests/evaluation/golden_set*/** text eol=crlf
 
 # Evidence of the pilot run: stored byte for byte, its SHA256SUMS must verify on every checkout.
 **/reports/pilot-run-1/** -text
+**/reports/pilot-run-2/** -text

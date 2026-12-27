@@ -1,0 +1,9 @@
+[2026-12-27 10:54:48] start pid=53196 plan only
+answers 30
+ragas 160
+deepeval 64
+total 254 requests in the worst case, retries apart
+a second attempt for an unusable score only uses what is left over
+ledger: 300 left of 559
+the run would be accepted
+[2026-12-27 10:54:48] end exit=0

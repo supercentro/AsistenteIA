@@ -1,0 +1,127 @@
+"""The host command of the diagnostic: one container, one authorisation, nothing else."""
+
+import io
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+from tests.evaluation.pipeline.diagnose import main
+from tests.evaluation.pipeline.docker import Result
+from tests.unit.test_pipeline import KEY, FakeDocker
+
+
+class DiagnosticDocker(FakeDocker):
+    requests = 12
+
+    def _stage(self, stage: str, command: list[str]) -> Result:
+        self.ran.append(stage)
+        out = self._host(command, "/run/diagnostic/diagnostic.json")
+        self._spend(command, self.requests)
+        self._write(out, {"requests": self.requests, "targets": []})
+        return Result(0, f"echo {KEY}")
+
+
+def ledger(tmp_path: Path, authorised: int = 20, spent: int = 0) -> Path:
+    path = tmp_path / "ledger.json"
+    body = {"authorised_total": authorised, "spent": spent, "entries": []}
+    path.write_text(json.dumps(body), encoding="utf-8")
+    return path
+
+
+def argv(tmp_path: Path, *extra: str) -> list[str]:
+    return [
+        "--run-dir", str(tmp_path / "diag"), "--revision", "abc", "--allow-real-provider",
+        "--ledger", str(tmp_path / "ledger.json"), "--daily-limit", "500", "--used-today", "0",
+        *extra,
+    ]  # fmt: skip
+
+
+def test_it_reserves_the_cap_records_its_mode_and_settles(tmp_path: Path) -> None:
+    path, docker = ledger(tmp_path), DiagnosticDocker()
+
+    assert main(argv(tmp_path), {"GOOGLE_API_KEY": KEY}, docker) == 0
+
+    body = json.loads(path.read_text("utf-8"))
+    assert body["spent"] == 12 and body["entries"][0]["mode"] == "diagnostic"
+    assert not (tmp_path / "pipeline-runs.json").exists()
+    assert not docker.alive and docker.ran == ["diagnose"]
+    assert not any(KEY in part for command in docker.commands for part in command)
+    for file in (tmp_path / "diag").rglob("*"):
+        assert not file.is_file() or KEY not in file.read_text("utf-8")
+
+
+@pytest.mark.parametrize(
+    ("authorised", "spent", "extra"),
+    [(489, 489, []), (19, 0, []), (20, 0, ["--used-today", "481"])],
+)
+def test_without_authorisation_or_room_nothing_is_created(
+    tmp_path: Path, authorised: int, spent: int, extra: list[str]
+) -> None:
+    ledger(tmp_path, authorised, spent)
+    docker = DiagnosticDocker()
+
+    assert main(argv(tmp_path, *extra), {"GOOGLE_API_KEY": KEY}, docker) == 2
+
+    assert not docker.ran and not any(c[1:3] == ["network", "create"] for c in docker.commands)
+
+
+def test_the_plan_sends_and_writes_nothing(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    path, docker = ledger(tmp_path, 489, 489), DiagnosticDocker()
+    before = path.read_text("utf-8")
+
+    assert main(argv(tmp_path, "--plan"), {}, docker) == 0
+
+    shown = capsys.readouterr().out
+    assert "12 requests" in shown and "cap 20" in shown and "would be refused" in shown
+    assert path.read_text("utf-8") == before and not (tmp_path / "diag").exists()
+    assert not docker.ran
+
+
+def test_a_rehearsal_needs_no_key_no_ledger_and_no_outside_network(tmp_path: Path) -> None:
+    docker = DiagnosticDocker()
+
+    code = main(["--run-dir", str(tmp_path / "diag"), "--rehearse"], {}, docker)
+
+    assert code == 0
+    created = next(c for c in docker.commands if c[1:3] == ["network", "create"])
+    assert "--internal" in created
+    assert any("rehearse.py" in command for command in docker.commands)
+
+
+def test_an_output_the_console_cannot_show_does_not_break_the_run(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    class Bars(DiagnosticDocker):
+        def _stage(self, stage: str, command: list[str]) -> Result:
+            done = super()._stage(stage, command)
+            return Result(done.code, "Loading \u2588\u2588\nrun-2 follow-02: not reproduced\n")
+
+    console = io.TextIOWrapper(io.BytesIO(), encoding="cp1252")
+    monkeypatch.setattr(sys, "stdout", console)
+    ledger(tmp_path)
+
+    code = main(argv(tmp_path), {"GOOGLE_API_KEY": KEY}, Bars())
+
+    console.flush()
+    assert code == 0 and b"follow-02: not reproduced" in console.buffer.getvalue()
+
+
+@pytest.mark.parametrize("code", [1, 125, 137])
+def test_a_failed_container_says_where_to_look(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], code: int
+) -> None:
+    class Dies(DiagnosticDocker):
+        def _stage(self, stage: str, command: list[str]) -> Result:
+            return Result(code, f"docker: Error response from daemon {KEY}")
+
+    ledger(tmp_path)
+
+    assert main(argv(tmp_path), {"GOOGLE_API_KEY": KEY}, Dies()) == 2
+
+    shown = capsys.readouterr()
+    assert f"exit {code}" in shown.err and "diagnose.log" in shown.err
+    assert KEY not in shown.out + shown.err

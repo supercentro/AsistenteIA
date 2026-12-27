@@ -50,7 +50,8 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument("--rehearse", action="store_true", help="fake models, no network")
     parser.add_argument(
         "--simulate", action="append", default=[], metavar="STAGE:CALLS",
-        help="rehearsal only: the provider of that stage fails after that many calls",
+        help="rehearsal only: STAGE:CALLS (the provider fails after them), answers-fail:3,7 "
+        "(those calls fail) or ragas-unusable:N, deepeval-unusable:N (unusable outputs)",
     )  # fmt: skip
     parser.add_argument("--revision", default="rehearsal")
     parser.add_argument("--judge-model", default="gemini-3.1-flash-lite")
@@ -79,13 +80,18 @@ def _splitters(given: Path | None) -> Path:
     return found[0].resolve()
 
 
-def _simulated(values: Sequence[str], rehearse: bool) -> dict[str, int]:
-    found: dict[str, int] = {}
+_SIMULATED = ("answers", "ragas", "deepeval", "ragas-unusable", "deepeval-unusable")
+
+
+def _simulated(values: Sequence[str], rehearse: bool) -> dict[str, str]:
+    found: dict[str, str] = {}
     for value in values:
-        stage, _, calls = value.partition(":")
-        if not rehearse or stage not in ("answers", "ragas", "deepeval") or not calls.isdigit():
+        name, _, calls = value.partition(":")
+        numbers = calls.split(",") if name == "answers-fail" else [calls]
+        known = name == "answers-fail" or name in _SIMULATED
+        if not (rehearse and known and all(number.isdigit() for number in numbers)):
             raise HarnessRefusedError("--simulate is STAGE:CALLS and only for a rehearsal")
-        found[stage] = int(calls)
+        found[name] = calls
     return found
 
 
@@ -141,7 +147,8 @@ def _show(args: argparse.Namespace, plan: Mapping[str, int], refused: str | None
     for stage, count in plan.items():
         print(f"{stage} {count}")
     print(f"total {sum(plan.values())} requests in the worst case, retries apart")
-    print("a second attempt for an unusable score only uses what is left over")
+    print("a second attempt, for an answer call that failed for a passing reason or for an")
+    print("unusable score, only uses what is left over")
     try:
         ledger = load_ledger(args.ledger)
         print(f"ledger: {remaining(ledger)} left of {ledger.authorised_total}")

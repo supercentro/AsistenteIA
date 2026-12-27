@@ -23,6 +23,7 @@ from tests.evaluation.pipeline.plan import (
     DEEPEVAL_PER_CASE,
     RAGAS_CEILING,
     Cases,
+    worst_case,
 )
 from tests.evaluation.safety import scrub
 
@@ -46,7 +47,7 @@ class Options:
     judge_model: str
     rehearse: bool
     accept_retrieval: str | None
-    simulate: Mapping[str, int]  # rehearsal only: stage -> calls before the provider fails
+    simulate: Mapping[str, str]  # rehearsal only: what the stand-in fails or gets wrong
     ledger: Path | None  # the pipeline ledger; None in a rehearsal
     cap: int
     key: str
@@ -248,6 +249,14 @@ class Run:
             print(f"retrieval is {result}: stopped before any request (see logs/compare.log)")
         return self._mark("retrieval", accepted)
 
+    def _retry_budget(self) -> int:
+        """Answer calls that may be sent twice: only what no planned request of any stage needs."""
+        checkpoint = self._json(self._options.directory / "answers-checkpoint.json")
+        held = 0 if checkpoint is None else len(checkpoint["answers"])
+        planned = sum(worst_case(self._cases, self.state["stages"], held).values())
+        margin = self._options.cap - self.used() - planned
+        return max(0, min(margin, ANSWERS_CEILING))  # what the harness accepts
+
     def answers(self) -> bool:
         if self._done("answers"):
             return True
@@ -257,11 +266,15 @@ class Run:
             "--create-schema", "--out", "/run/answers", "--revision", self._options.revision,
             "--checkpoint", "/run/answers-checkpoint.json",
             "--max-calls", str(ANSWERS_CEILING),
+            "--retry-failed", str(self._retry_budget()),
+            "--request-log", "/run/answers-requests.json",
         ]  # fmt: skip
         if self._options.rehearse:
             arguments += ["--llm", "fake"]
             if "answers" in self._options.simulate:
-                arguments += ["--fail-after", str(self._options.simulate["answers"])]
+                arguments += ["--fail-after", self._options.simulate["answers"]]
+            if "answers-fail" in self._options.simulate:
+                arguments += ["--fail-calls", self._options.simulate["answers-fail"]]
         else:
             arguments += [*real, "--ledger", self._inside(self._stage_ledger("answers"))]
         # A resume on the same day rewrites the file of the earlier attempt: compare its time too.
@@ -321,8 +334,9 @@ class Run:
         if earlier is not None:
             arguments += ["--resume", self._inside(earlier.parent)]
         if self._options.rehearse:
-            if engine in self._options.simulate:
-                arguments += ["--fail-after", str(self._options.simulate[engine])]
+            for name, flag in ((engine, "--fail-after"), (f"{engine}-unusable", "--unusable")):
+                if name in self._options.simulate:
+                    arguments += [flag, self._options.simulate[name]]
         else:
             ledger = self._inside(self._stage_ledger(engine))
             arguments += ["--allow-real-judge", "--ledger", ledger]

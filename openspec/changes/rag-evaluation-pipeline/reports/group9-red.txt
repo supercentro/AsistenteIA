@@ -1,0 +1,36 @@
+$ pytest tests/unit -k "evaluation or judge or pipeline or retrieval_regression"   (before the implementation of group 9; baseline 553 passed)
+ERROR tests/unit/test_evaluation_retry.py
+ERROR tests/unit/test_judge_diagnostic.py
+ERROR tests/unit/test_judge_records.py
+ERROR tests/unit/test_pipeline_diagnose.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 4 errors during collection !!!!!!!!!!!!!!!!!!!
+3155 deselected, 4 errors in 2.26s
+FAILED tests/unit/test_pipeline.py::test_answer_retries_may_use_only_what_no_planned_request_needs
+FAILED tests/unit/test_pipeline.py::test_a_rehearsal_can_fail_single_calls_and_give_unusable_outputs
+2 failed, 41 passed in 6.57s
+
+$ # second failing run: the two defects found by the offline rehearsal
+answers: failed
+FAILED tests/unit/test_pipeline.py::test_the_retry_allowance_stays_within_what_the_harness_accepts
+FAILED tests/unit/test_pipeline_diagnose.py::test_an_output_the_console_cannot_show_does_not_break_the_run
+2 failed, 49 passed in 7.20s
+
+$ # third failing run: findings of the adversarial review (m1, m2)
+FAILED tests/unit/test_evaluation_retry.py::test_a_record_that_cannot_be_written_does_not_lose_the_answer
+FAILED tests/unit/test_judge_diagnostic.py::test_a_failure_before_any_request_is_not_an_unusable_output
+2 failed, 27 passed in 1.28s
+
+$ # fourth failing run: focused re-review (N1); the N2 tests cover existing behaviour
+________________ test_a_failed_container_says_where_to_look[1] ________________
+tmp_path = WindowsPath('C:/Users/anico/AppData/Local/Temp/pytest-of-anico/pytest-202/test_a_failed_container_says_w0')
+    def test_a_failed_container_says_where_to_look(
+_______________ test_a_failed_container_says_where_to_look[125] _______________
+tmp_path = WindowsPath('C:/Users/anico/AppData/Local/Temp/pytest-of-anico/pytest-202/test_a_failed_container_says_w1')
+    def test_a_failed_container_says_where_to_look(
+_______________ test_a_failed_container_says_where_to_look[137] _______________
+tmp_path = WindowsPath('C:/Users/anico/AppData/Local/Temp/pytest-of-anico/pytest-202/test_a_failed_container_says_w2')
+    def test_a_failed_container_says_where_to_look(
+FAILED tests/unit/test_pipeline_diagnose.py::test_a_failed_container_says_where_to_look[1]
+FAILED tests/unit/test_pipeline_diagnose.py::test_a_failed_container_says_where_to_look[125]
+FAILED tests/unit/test_pipeline_diagnose.py::test_a_failed_container_says_where_to_look[137]
+3 failed, 29 passed in 2.31s

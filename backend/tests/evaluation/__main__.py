@@ -33,14 +33,21 @@ from tests.evaluation.cases import (
 )
 from tests.evaluation.checkpoint import Checkpoint
 from tests.evaluation.guards import (
+    MAX_REAL_REQUESTS,
     HarnessRefusedError,
     assert_isolated_database,
     require_cap_within_ceiling,
     require_real_model_permission,
     scrub,
 )
-from tests.evaluation.llm import CutLLMService, HarnessGeminiService, build_gemini_service
-from tests.evaluation.report import write_report
+from tests.evaluation.judge.gate import RETRY_WAIT_SECONDS
+from tests.evaluation.llm import (
+    CutLLMService,
+    FlakyLLMService,
+    HarnessGeminiService,
+    build_gemini_service,
+)
+from tests.evaluation.report import Report, write_report
 from tests.evaluation.runner import RunSettings, run_evaluation
 
 DEFAULT_SET = Path(__file__).resolve().parent / "golden_set"
@@ -91,6 +98,17 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--fail-after", type=int, help="fake model only: every call after this many fails"
     )
+    parser.add_argument(
+        "--retry-failed",
+        type=int,
+        default=0,
+        help="answers mode: calls that may be sent once more after a passing failure",
+    )
+    parser.add_argument(
+        "--retry-wait-seconds", type=float, default=RETRY_WAIT_SECONDS, help="real model only"
+    )
+    parser.add_argument("--request-log", type=Path, help="record of every model request")
+    parser.add_argument("--fail-calls", help="fake model only: these calls fail, e.g. 3,7,8")
     parser.add_argument(
         "--checkpoint",
         type=Path,
@@ -198,6 +216,23 @@ def _settings(environ: Mapping[str, str], url: str, args: argparse.Namespace) ->
     return Settings(**values)  # type: ignore[arg-type]
 
 
+def with_error_kinds(report: Report, kinds: dict[str, int]) -> Report:
+    """A problem only when a case failed: an error that its second attempt recovered is a note."""
+    line = f"model error kinds: {kinds}"
+    if report.failed_cases:
+        return replace(report, problems=[*report.problems, line])
+    return replace(report, notes=[*report.notes, line])
+
+
+def _numbers(raw: str | None) -> frozenset[int]:
+    if not raw:
+        return frozenset()
+    parts = raw.split(",")
+    if not all(part.isdigit() for part in parts):
+        raise HarnessRefusedError("--fail-calls takes call numbers separated by commas")
+    return frozenset(int(part) for part in parts)
+
+
 def main(argv: Sequence[str] | None = None, environ: Mapping[str, str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     for env_file in args.env_file:
@@ -221,6 +256,11 @@ def main(argv: Sequence[str] | None = None, environ: Mapping[str, str] | None = 
         if args.fail_after is not None and args.llm != "fake":
             raise HarnessRefusedError("--fail-after simulates a cut and needs the fake model")
         _forced(args.force_preference)  # a value outside the closed choices is refused first
+        if not 0 <= args.retry_failed <= MAX_REAL_REQUESTS:
+            raise HarnessRefusedError(f"--retry-failed must be between 0 and {MAX_REAL_REQUESTS}")
+        failing = _numbers(args.fail_calls)
+        if failing and args.llm != "fake":
+            raise HarnessRefusedError("--fail-calls simulates failures and needs the fake model")
         if args.llm == "gemini" and args.mode == "answers":
             if args.ledger is None:
                 raise HarnessRefusedError("--ledger is required with --llm gemini")
@@ -244,6 +284,8 @@ def main(argv: Sequence[str] | None = None, environ: Mapping[str, str] | None = 
         llm: LLMService = FakeLLMService() if args.llm == "fake" else build_gemini_service(settings)
         if args.fail_after is not None:
             llm = CutLLMService(args.fail_after)
+        if failing:
+            llm = FlakyLLMService(failing)
         created_schema = prepare_schema(url, create=args.create_schema)
         print(
             f"mode={args.mode} embedder={args.embedder} model="
@@ -285,6 +327,9 @@ def main(argv: Sequence[str] | None = None, environ: Mapping[str, str] | None = 
                 else None,
                 model_name=settings.chat_llm_model if args.llm == "gemini" else "fake",
                 forced_preference=_forced(args.force_preference),
+                retry_limit=args.retry_failed,
+                retry_wait_seconds=args.retry_wait_seconds if args.llm == "gemini" else 0.0,
+                request_log=args.request_log,
                 embedding_model="fake"
                 if args.embedder == "fake"
                 else settings.embedding_model_path.name,
@@ -292,8 +337,7 @@ def main(argv: Sequence[str] | None = None, environ: Mapping[str, str] | None = 
             announce=lambda message: print(message, flush=True),
         )
         if isinstance(llm, HarnessGeminiService) and llm.recorder.error_kinds:
-            kinds = dict(sorted(llm.recorder.error_kinds.items()))
-            report = replace(report, problems=[*report.problems, f"model error kinds: {kinds}"])
+            report = with_error_kinds(report, dict(sorted(llm.recorder.error_kinds.items())))
         markdown, structured = write_report(report, args.out, secrets)
         print(f"report: {markdown}\nreport: {structured}")
         for problem in report.problems:

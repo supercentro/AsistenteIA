@@ -1,0 +1,101 @@
+mode=answers embedder=local model=gemini-3.1-flash-lite set=v0.2-draft cases=76
+45 model calls will be made (cap 50)
+report: /run/answers/2026-12-27-rag-evaluation-answers-d331c0f.md
+report: /run/answers/2026-12-27-rag-evaluation-answers-d331c0f.json
+problem: ans-hi04: the model call failed (LLMUnavailableError)
+problem: ans-hi05: the model call failed (LLMUnavailableError)
+problem: stopped after repeated model failures
+problem: model error kinds: {'ReadTimeout:None': 2}
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 5083.14it/s]
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, Enable the pgvector extension.
+INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, Create users and the user_role type.
+INFO  [alembic.runtime.migration] Running upgrade 0002 -> 0003, Create subjects and enrollments.
+INFO  [alembic.runtime.migration] Running upgrade 0003 -> 0004, Create documents, document_chunks and the document_status type.
+INFO  [alembic.runtime.migration] Running upgrade 0004 -> 0005, Create ingestion_jobs and add documents.error_code.
+INFO  [alembic.runtime.migration] Running upgrade 0005 -> 0006, Give users.role a server default of 'student'.
+INFO  [alembic.runtime.migration] Running upgrade 0006 -> 0007, Create conversations, messages and message_sources.
+INFO  [alembic.runtime.migration] Running upgrade 0007 -> 0008, Add subjects.last_unenrolment_at, the marker of the last unenrolment.
+INFO  [alembic.runtime.migration] Running upgrade 0008 -> 0009, Create document_topic_sets and document_topics.
+INFO  [alembic.runtime.migration] Running upgrade 0009 -> 0010, Add users.consent_withdrawn_at and users.consent_withdrawn_version.
+INFO  [alembic.runtime.migration] Running upgrade 0010 -> 0011, Create student_subject_preferences.
+INFO  [alembic.runtime.migration] Running upgrade 0011 -> 0012, Create llm_usage_events.
+INFO  [alembic.runtime.migration] Running upgrade 0012 -> 0013, Add the value `admin` to `user_role`.
+INFO  [alembic.runtime.migration] Running upgrade 0013 -> 0014, Add `users.token_version` and `users.disabled_at`.
+INFO  [alembic.runtime.migration] Running upgrade 0014 -> 0015, Add the second-factor columns of `users`.
+INFO  [alembic.runtime.migration] Running upgrade 0015 -> 0016, Create `operator_audit_events`.
+INFO  [alembic.runtime.migration] Running upgrade 0016 -> 0017, Create the practice questions and the purpose of a metered model call.
+INFO  [alembic.runtime.migration] Running upgrade 0017 -> 0018, Create the saved practice of students.
+INFO  [alembic.runtime.migration] Running upgrade 0018 -> 0019, Create `student_metrics_eligibility`.
+WARNI [app.services.llm_service] llm unexpected error
+WARNI [app.services.llm_service] llm unexpected error
+
+exit 1
+mode=answers embedder=local model=gemini-3.1-flash-lite set=v0.2-draft cases=76
+26 model calls will be made (cap 50)
+report: /run/answers/2026-12-27-rag-evaluation-answers-d331c0f.md
+report: /run/answers/2026-12-27-rag-evaluation-answers-d331c0f.json
+problem: follow-02: the model call failed (LLMUnavailableError)
+problem: trap-hist-01: the model call failed (LLMUnavailableError)
+problem: model error kinds: {'ReadTimeout:None': 2}
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 9463.23it/s]
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, Enable the pgvector extension.
+INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, Create users and the user_role type.
+INFO  [alembic.runtime.migration] Running upgrade 0002 -> 0003, Create subjects and enrollments.
+INFO  [alembic.runtime.migration] Running upgrade 0003 -> 0004, Create documents, document_chunks and the document_status type.
+INFO  [alembic.runtime.migration] Running upgrade 0004 -> 0005, Create ingestion_jobs and add documents.error_code.
+INFO  [alembic.runtime.migration] Running upgrade 0005 -> 0006, Give users.role a server default of 'student'.
+INFO  [alembic.runtime.migration] Running upgrade 0006 -> 0007, Create conversations, messages and message_sources.
+INFO  [alembic.runtime.migration] Running upgrade 0007 -> 0008, Add subjects.last_unenrolment_at, the marker of the last unenrolment.
+INFO  [alembic.runtime.migration] Running upgrade 0008 -> 0009, Create document_topic_sets and document_topics.
+INFO  [alembic.runtime.migration] Running upgrade 0009 -> 0010, Add users.consent_withdrawn_at and users.consent_withdrawn_version.
+INFO  [alembic.runtime.migration] Running upgrade 0010 -> 0011, Create student_subject_preferences.
+INFO  [alembic.runtime.migration] Running upgrade 0011 -> 0012, Create llm_usage_events.
+INFO  [alembic.runtime.migration] Running upgrade 0012 -> 0013, Add the value `admin` to `user_role`.
+INFO  [alembic.runtime.migration] Running upgrade 0013 -> 0014, Add `users.token_version` and `users.disabled_at`.
+INFO  [alembic.runtime.migration] Running upgrade 0014 -> 0015, Add the second-factor columns of `users`.
+INFO  [alembic.runtime.migration] Running upgrade 0015 -> 0016, Create `operator_audit_events`.
+INFO  [alembic.runtime.migration] Running upgrade 0016 -> 0017, Create the practice questions and the purpose of a metered model call.
+INFO  [alembic.runtime.migration] Running upgrade 0017 -> 0018, Create the saved practice of students.
+INFO  [alembic.runtime.migration] Running upgrade 0018 -> 0019, Create `student_metrics_eligibility`.
+WARNI [app.services.llm_service] llm unexpected error
+WARNI [app.services.llm_service] llm unexpected error
+
+exit 1
+mode=answers embedder=local model=gemini-3.1-flash-lite set=v0.2-draft cases=76
+2 model calls will be made (cap 50)
+report: /run/answers/2026-12-27-rag-evaluation-answers-d331c0f.md
+report: /run/answers/2026-12-27-rag-evaluation-answers-d331c0f.json
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 11985.10it/s]
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, Enable the pgvector extension.
+INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, Create users and the user_role type.
+INFO  [alembic.runtime.migration] Running upgrade 0002 -> 0003, Create subjects and enrollments.
+INFO  [alembic.runtime.migration] Running upgrade 0003 -> 0004, Create documents, document_chunks and the document_status type.
+INFO  [alembic.runtime.migration] Running upgrade 0004 -> 0005, Create ingestion_jobs and add documents.error_code.
+INFO  [alembic.runtime.migration] Running upgrade 0005 -> 0006, Give users.role a server default of 'student'.
+INFO  [alembic.runtime.migration] Running upgrade 0006 -> 0007, Create conversations, messages and message_sources.
+INFO  [alembic.runtime.migration] Running upgrade 0007 -> 0008, Add subjects.last_unenrolment_at, the marker of the last unenrolment.
+INFO  [alembic.runtime.migration] Running upgrade 0008 -> 0009, Create document_topic_sets and document_topics.
+INFO  [alembic.runtime.migration] Running upgrade 0009 -> 0010, Add users.consent_withdrawn_at and users.consent_withdrawn_version.
+INFO  [alembic.runtime.migration] Running upgrade 0010 -> 0011, Create student_subject_preferences.
+INFO  [alembic.runtime.migration] Running upgrade 0011 -> 0012, Create llm_usage_events.
+INFO  [alembic.runtime.migration] Running upgrade 0012 -> 0013, Add the value `admin` to `user_role`.
+INFO  [alembic.runtime.migration] Running upgrade 0013 -> 0014, Add `users.token_version` and `users.disabled_at`.
+INFO  [alembic.runtime.migration] Running upgrade 0014 -> 0015, Add the second-factor columns of `users`.
+INFO  [alembic.runtime.migration] Running upgrade 0015 -> 0016, Create `operator_audit_events`.
+INFO  [alembic.runtime.migration] Running upgrade 0016 -> 0017, Create the practice questions and the purpose of a metered model call.
+INFO  [alembic.runtime.migration] Running upgrade 0017 -> 0018, Create the saved practice of students.
+INFO  [alembic.runtime.migration] Running upgrade 0018 -> 0019, Create `student_metrics_eligibility`.
+
+exit 0

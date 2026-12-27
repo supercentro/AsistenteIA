@@ -34,7 +34,11 @@ from tests.evaluation.judge.correctness import EVALUATION_STEPS, classification_
 from tests.evaluation.judge.gate import RequestGate  # noqa: E402
 from tests.evaluation.judge.inputs import ScoringCase  # noqa: E402
 from tests.evaluation.judge.resume import write_atomically  # noqa: E402
-from tests.evaluation.judge.transport import PROVIDER_HOST, GatedTransport  # noqa: E402
+from tests.evaluation.judge.transport import (  # noqa: E402
+    PROVIDER_HOST,
+    GatedTransport,
+    keep_unusable,
+)
 from tests.evaluation.safety import scrub  # noqa: E402
 
 MAX_OUTPUT_TOKENS = 4096
@@ -143,7 +147,7 @@ class DeepEvalJudge:
     def _open(self, metric: str, case: ScoringCase) -> dict[str, Any]:
         entry: dict[str, Any] = {"run": self.label, "case_id": case.case_id, "metric": metric}
         self.trace.append(entry)
-        self._transport.log = []
+        self._transport.start_metric()
         self._llm.outputs = []
         return entry
 
@@ -197,6 +201,7 @@ class DeepEvalJudge:
     def settled(self, outcome: str) -> None:
         """Saved as soon as it is known: an interrupted run keeps what it paid for."""
         self.trace[-1]["outcome"] = outcome
+        keep_unusable(self.trace[-1], outcome, self._transport)
         self.save_trace()
 
 

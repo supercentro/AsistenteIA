@@ -61,6 +61,7 @@ class Report:
     review: list[ReviewItem]
     problems: list[str] = field(default_factory=list)
     stale_cases: list[str] = field(default_factory=list)
+    retried_cases: list[str] = field(default_factory=list)  # asked twice after a failed call
     notes: list[str] = field(default_factory=list)
     # Judged cases without an answer: nothing retrieved, or the call failed.
     unsent_cases: list[str] = field(default_factory=list)
@@ -198,6 +199,11 @@ def render_markdown(report: Report) -> str:
             "",
             "Cases that repeated a wrong marker already present in the history or in a document: "
             + (", ".join(report.stale_cases) or "none"),
+        ]
+    if report.retried_cases:
+        lines += [
+            "",
+            "Cases asked a second time after a failed call: " + ", ".join(report.retried_cases),
         ]
     if report.review:
         lines += [

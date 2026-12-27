@@ -1,0 +1,48 @@
+[
+  {
+    "run_id": "50738938978020b1",
+    "engine": "ragas",
+    "assessment": {
+      "status": "not_comparable",
+      "reference_run_id": null,
+      "calibrated": false,
+      "coverage_complete": null,
+      "incompatible": [
+        "metric_settings"
+      ],
+      "lost_answers": [],
+      "partial_refusals": [],
+      "gained_answers": [],
+      "missing_cases": [],
+      "absent_reasons": [],
+      "lost_scores": [],
+      "reference_missing_cases": [],
+      "reference_unscored": [],
+      "review_cases": [],
+      "metrics": []
+    }
+  },
+  {
+    "run_id": "a6dcd110913bc9f5",
+    "engine": "deepeval",
+    "assessment": {
+      "status": "not_comparable",
+      "reference_run_id": null,
+      "calibrated": false,
+      "coverage_complete": null,
+      "incompatible": [
+        "metric_settings"
+      ],
+      "lost_answers": [],
+      "partial_refusals": [],
+      "gained_answers": [],
+      "missing_cases": [],
+      "absent_reasons": [],
+      "lost_scores": [],
+      "reference_missing_cases": [],
+      "reference_unscored": [],
+      "review_cases": [],
+      "metrics": []
+    }
+  }
+]

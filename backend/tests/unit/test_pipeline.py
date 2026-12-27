@@ -605,3 +605,70 @@ def test_two_runs_in_directories_of_the_same_name_keep_their_own_record(
     recorded = json.loads((tmp_path / "pipeline-runs.json").read_text(encoding="utf-8"))
     assert [found["run"] for found in recorded] == ["run", "run"]
     assert len({found["id"] for found in recorded}) == 2
+
+
+def answers_command(docker: FakeDocker) -> list[str]:
+    return next(c for c in docker.commands if "--checkpoint" in c)
+
+
+def retry_budget(command: list[str]) -> int:
+    return int(command[command.index("--retry-failed") + 1]) if "--retry-failed" in command else 0
+
+
+def test_answer_retries_may_use_only_what_no_planned_request_needs(
+    docker: FakeDocker, tmp_path: Path
+) -> None:
+    ledger(tmp_path)
+
+    run(docker, real(tmp_path))
+
+    command = answers_command(docker)
+    assert retry_budget(command) == 300 - MODEL_CASES - (5 + 2) * JUDGED  # 27
+    assert command[command.index("--request-log") + 1] == "/run/answers-requests.json"
+
+
+def test_no_margin_means_no_answer_retry(docker: FakeDocker, tmp_path: Path) -> None:
+    ledger(tmp_path)
+
+    run(docker, real(tmp_path, "--max-requests", "273"))
+
+    assert retry_budget(answers_command(docker)) == 0
+
+
+def test_a_rehearsal_can_fail_single_calls_and_give_unusable_outputs(
+    docker: FakeDocker, tmp_path: Path
+) -> None:
+    splitters = tmp_path / "langchain_text_splitters"
+    splitters.mkdir()
+
+    main(
+        [
+            "--run-dir", str(tmp_path / "run"), "--rehearse", "--splitters", str(splitters),
+            "--simulate", "answers-fail:3,7,8", "--simulate", "ragas-unusable:2",
+        ],
+        {},
+        docker,
+    )  # fmt: skip
+
+    answers = answers_command(docker)
+    assert answers[answers.index("--fail-calls") + 1] == "3,7,8"
+    ragas = next(c for c in docker.commands if "rehearse.py" in c and "full" in c)
+    assert ragas[ragas.index("--unusable") + 1] == "2"
+
+
+def test_the_retry_allowance_stays_within_what_the_harness_accepts(
+    docker: FakeDocker, tmp_path: Path
+) -> None:
+    ledger(tmp_path)
+    docker.fail["answers"] = "cut"
+    run(docker, real(tmp_path))
+    for total in (400, 500):  # each resume needs a new authorisation
+        authorise(tmp_path, total)
+        run(docker, real(tmp_path, "--resume"))
+    docker.fail.clear()
+    docker.commands.clear()
+    authorise(tmp_path, 700)
+
+    run(docker, real(tmp_path, "--resume"))
+
+    assert retry_budget(answers_command(docker)) == 50  # the margin is 300 - 19 - 224 = 57

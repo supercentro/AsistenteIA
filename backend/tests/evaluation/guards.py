@@ -20,7 +20,7 @@ class CallCapExceededError(HarnessRefusedError):
 
 
 # The owner authorised at most 50 real free-tier requests for the evaluation (2026-11-20).
-MAX_REAL_REQUESTS = 50
+MAX_REAL_REQUESTS = 50  # planned calls; `--retry-failed` adds second attempts on top
 
 
 def require_cap_within_ceiling(cap: int) -> None:

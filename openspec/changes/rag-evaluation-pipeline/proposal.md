@@ -17,6 +17,9 @@ Phase 1 decides whether a stored judged run got worse, but no new run can be pro
 - A newly answered case makes a calibrated run read `review`.
 - After the pilot run (2026-12-26): a versioned refusal rule with three classes (answered, abstention, partial refusal). A partial refusal is judged and stays in the means; against an answered reference it counts as a lost answer.
 - After the pilot run: one more attempt, blind to any value, for a score whose judge output is unusable. Calibration still requires whole runs.
+- After the second pilot run (2026-12-27): one more attempt for an answer call that fails for a passing reason, taken from the margin of the reservation.
+- After the second pilot run: every provider request records its duration and outcome, and an unusable judge output is kept in the trace.
+- Before the new calibration: a bounded RAGAS diagnostic on the two archived inputs that gave no score, with its own authorisation; the owner reads it before any measurement run. Model, evaluation format and token limits do not change.
 
 Out of scope: running or uploading evaluations from the product, any provider call from CI or a test, changes to the CI workflow, real conversations or real data, a new golden set, another judge or generator model, changing a reference or publishing a result automatically, a gate that blocks merges, any database change.
 
@@ -37,6 +40,6 @@ Out of scope: running or uploading evaluations from the product, any provider ca
 - **Personal data:** none. Fictitious data only; result files hold figures and case identifiers.
 - **External services:** Gemini, only in a run the owner authorises in the ledger. No test, task or CI job of this change calls it. The content of the fictitious set is sent to the free tier, as today (TD-063).
 - **Contracts:** `docs/api-spec.yml` gains two fields of `assessment`, the lost-answer reason `partial_refusal` and a case flag; `quality-results/1` gains the optional `absent` list, `configuration` digest and per-case `partial_refusal`.
-- **Comparability:** the refusal rule and the retry rule enter the metric settings, so new runs form a new series. The archived runs stay published and are not compared with new ones; the owner chooses a new reference. `docs/data-model.md` does not change.
+- **Comparability:** the refusal rule and the retry rule enter the metric settings, so new runs form a new series. The retry of answers and the diagnostics change the code, so the series of `run-2` ends too: both real runs are pilot evidence. The archived runs stay published and are not compared with new ones; the owner chooses a new reference. `docs/data-model.md` does not change.
 - **Code:** `backend/tests/evaluation/` (pipeline, answers checkpoint, calibration), `backend/evaluation_deepeval/score.py`, `backend/app` (quality schemas, repository, assessment), the quality page. No new dependency.
 - **Technical debt:** addresses TD-121 (2), (4), (7), (8) and (9), measures (3), and narrows (1). (5) and (6) stay.

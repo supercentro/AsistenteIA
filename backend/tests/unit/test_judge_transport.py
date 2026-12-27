@@ -31,7 +31,8 @@ def send(
 def test_a_request_is_counted_with_its_tokens() -> None:
     gate, transport, tokens = send([200])
     assert gate.requests == 1 and tokens == {"input": 7}
-    assert transport.log == [{"status": 200, "finish_reason": "STOP"}]
+    (entry,) = transport.log
+    assert (entry["status"], entry["finish_reason"]) == (200, "STOP")
 
 
 def test_a_transient_failure_is_sent_once_more_by_the_gate() -> None:

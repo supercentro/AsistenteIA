@@ -841,3 +841,62 @@ def test_a_complete_checkpoint_spends_nothing(
 
     assert (again.header.model_calls, again.reused_cases) == (0, 2)
     assert ledger.read_text(encoding="utf-8") == empty
+
+
+class Failing(FakeLLMService):
+    """Fails the calls of the given numbers; remembers what the ledger held at each call."""
+
+    def __init__(self, numbers: set[int], error: Exception, ledger: Path) -> None:
+        super().__init__()
+        self.numbers, self.error, self.ledger = numbers, error, ledger
+        self.spent_seen: list[int] = []
+
+    async def generate(self, *args: Any, **kwargs: Any) -> str:
+        self.spent_seen.append(json.loads(self.ledger.read_text(encoding="utf-8"))["spent"])
+        if len(self.spent_seen) in self.numbers:
+            raise self.error
+        return await super().generate(*args, **kwargs)
+
+
+@pytest.mark.parametrize(
+    ("numbers", "allowed", "calls", "reserved", "retried", "failed"),
+    [
+        ({1}, 1, 3, 3, ["a1"], []),  # a timeout and then an answer
+        ({1, 2}, 1, 3, 3, ["a1"], ["a1"]),  # failed twice; the next case is still asked
+        ({1, 2, 3, 4}, 9, 4, 4, ["a1", "f1"], ["a1", "f1"]),  # one case is one failure
+        ({1, 3}, 1, 3, 3, ["a1"], ["f1"]),  # the margin covers one retry
+        ({1}, 0, 2, 2, [], ["a1"]),  # no margin, no second attempt
+    ],
+)
+def test_a_failed_call_is_asked_once_more_within_what_was_reserved(
+    clean_db: str,
+    golden_dir: Path,
+    tmp_path: Path,
+    numbers: set[int],
+    allowed: int,
+    calls: int,
+    reserved: int,
+    retried: list[str],
+    failed: list[str],
+) -> None:
+    ledger_path = _ledger(tmp_path)
+    llm = Failing(numbers, TimeoutError("cut"), ledger_path)
+
+    report = run(clean_db, golden_dir, llm=llm, retry_limit=allowed, ledger_path=ledger_path)
+
+    assert llm.spent_seen == [reserved] * calls
+    assert json.loads(ledger_path.read_text(encoding="utf-8"))["spent"] == calls
+    assert report.header.model_calls == calls
+    assert (report.retried_cases, report.failed_cases) == (retried, failed)
+
+
+def test_a_failure_that_would_repeat_is_not_asked_again(
+    clean_db: str, golden_dir: Path, tmp_path: Path
+) -> None:
+    ledger_path = _ledger(tmp_path)
+    llm = Failing({1}, ValueError("no"), ledger_path)
+
+    report = run(clean_db, golden_dir, llm=llm, retry_limit=5, ledger_path=ledger_path)
+
+    assert len(llm.spent_seen) == 2
+    assert (report.retried_cases, report.failed_cases) == ([], ["a1"])

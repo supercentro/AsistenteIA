@@ -30,7 +30,11 @@ from tests.evaluation.judge.checks import OutputCheck, covered  # noqa: E402
 from tests.evaluation.judge.gate import RequestGate  # noqa: E402
 from tests.evaluation.judge.inputs import ScoringCase  # noqa: E402
 from tests.evaluation.judge.resume import write_atomically  # noqa: E402
-from tests.evaluation.judge.transport import PROVIDER_HOST, GatedTransport  # noqa: E402
+from tests.evaluation.judge.transport import (  # noqa: E402
+    PROVIDER_HOST,
+    GatedTransport,
+    keep_unusable,
+)
 from tests.evaluation.safety import scrub  # noqa: E402
 
 MAX_OUTPUT_TOKENS = 4096
@@ -138,7 +142,7 @@ class RagasJudge:
         """One metric, traced; `settled` saves it with its outcome."""
         entry: dict[str, Any] = {"run": self.label, "case_id": case.case_id, "metric": metric}
         self.trace.append(entry)
-        self._transport.log = []
+        self._transport.start_metric()
         try:
             value = await self._score(metric, case)
             entry["score"] = value
@@ -153,6 +157,7 @@ class RagasJudge:
     def settled(self, outcome: str) -> None:
         """Saved as soon as it is known: an interrupted run keeps what it paid for."""
         self.trace[-1]["outcome"] = outcome
+        keep_unusable(self.trace[-1], outcome, self._transport)
         self.save_trace()
 
     async def _score(self, metric: str, case: ScoringCase) -> float:

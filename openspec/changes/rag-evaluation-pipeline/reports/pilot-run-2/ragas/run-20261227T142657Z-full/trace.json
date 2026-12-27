@@ -1,0 +1,3556 @@
+[
+ {
+  "run": "",
+  "case_id": "ans-ia01",
+  "metric": "faithfulness",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "El proceso de proporcionar al algoritmo ejemplos etiquetados que consisten en pares de entrada y salida esperada se denomina aprendizaje supervisado.",
+     "El modelo ajusta los parámetros del modelo para aprender a predecir la etiqueta de datos nuevos.",
+     "La clasificación de correos electrónicos como spam o no spam es un ejemplo común de la metodología de aprendizaje supervisado."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "El proceso de proporcionar al algoritmo ejemplos etiquetados que consisten en pares de entrada y salida esperada se denomina aprendizaje supervisado.",
+      "reason": "El texto define el aprendizaje supervisado como aquel donde el algoritmo recibe ejemplos etiquetados, es decir, pares formados por una entrada y la salida esperada.",
+      "verdict": 1
+     },
+     {
+      "statement": "El modelo ajusta los parámetros del modelo para aprender a predecir la etiqueta de datos nuevos.",
+      "reason": "El texto indica explícitamente que en el aprendizaje supervisado el algoritmo ajusta sus parámetros para predecir la etiqueta de datos nuevos.",
+      "verdict": 1
+     },
+     {
+      "statement": "La clasificación de correos electrónicos como spam o no spam es un ejemplo común de la metodología de aprendizaje supervisado.",
+      "reason": "El texto menciona explícitamente que clasificar correos como spam o no spam es un caso típico de aprendizaje supervisado.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-ia01",
+  "metric": "answer_relevancy",
+  "score": 0.37032081435548625,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "question": "¿Qué es el aprendizaje supervisado?",
+    "noncommittal": 0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-ia01",
+  "metric": "reference_coverage",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "En el aprendizaje supervisado, el algoritmo recibe ejemplos etiquetados.",
+     "En el aprendizaje supervisado, el algoritmo ajusta sus parámetros para predecir la etiqueta de datos nuevos."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "En el aprendizaje supervisado, el algoritmo recibe ejemplos etiquetados.",
+      "reason": "El texto establece explícitamente que cuando se le dan al algoritmo ejemplos etiquetados, este se encuentra en un esquema de aprendizaje supervisado.",
+      "verdict": 1
+     },
+     {
+      "statement": "En el aprendizaje supervisado, el algoritmo ajusta sus parámetros para predecir la etiqueta de datos nuevos.",
+      "reason": "El texto menciona que en este proceso (aprendizaje supervisado), el modelo ajusta sus parámetros para aprender a predecir la etiqueta de datos nuevos.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-ia02",
+  "metric": "faithfulness",
+  "score": 0.75,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "El agrupamiento o clustering es la técnica que sirve para encontrar grupos naturales en datos sin etiquetar.",
+     "El agrupamiento o clustering forma parte del aprendizaje no supervisado.",
+     "La función del agrupamiento o clustering es reunir observaciones parecidas.",
+     "El agrupamiento o clustering busca estructuras ocultas en los datos."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "El agrupamiento o clustering es la técnica que sirve para encontrar grupos naturales en datos sin etiquetar.",
+      "reason": "El texto menciona que el agrupamiento o clustering reúne observaciones parecidas en el contexto del aprendizaje no supervisado, pero no utiliza explícitamente la frase \"encontrar grupos naturales\". Aunque es una interpretación correcta, no se infiere directamente de la redacción dada.",
+      "verdict": 0
+     },
+     {
+      "statement": "El agrupamiento o clustering forma parte del aprendizaje no supervisado.",
+      "reason": "El texto introduce el agrupamiento o clustering inmediatamente después de definir el aprendizaje no supervisado, implicando que es una de sus técnicas.",
+      "verdict": 1
+     },
+     {
+      "statement": "La función del agrupamiento o clustering es reunir observaciones parecidas.",
+      "reason": "El texto dice explícitamente: \\\"El agrupamiento o clustering reúne observaciones parecidas\\\".",
+      "verdict": 1
+     },
+     {
+      "statement": "El agrupamiento o clustering busca estructuras ocultas en los datos.",
+      "reason": "El texto dice que el aprendizaje no supervisado busca estructura oculta y luego menciona el agrupamiento como parte de este. Por lo tanto, el agrupamiento busca estructuras ocultas.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-ia02",
+  "metric": "answer_relevancy",
+  "score": 0.9440411373027506,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "question": "¿Qué técnica se utiliza para encontrar grupos naturales en datos sin etiquetar?",
+    "noncommittal": 0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-ia02",
+  "metric": "reference_coverage",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "La técnica mencionada es el agrupamiento o clustering."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "La técnica mencionada es el agrupamiento o clustering.",
+      "reason": "El contexto establece explícitamente que la técnica para encontrar grupos naturales en datos sin etiquetar es el agrupamiento o clustering.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-ia03",
+  "metric": "faithfulness",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "Un modelo puede funcionar perfectamente con los datos de entrenamiento y fallar con datos nuevos debido al sobreajuste o overfitting.",
+     "El sobreajuste ocurre cuando el modelo memoriza el ruido presente en el conjunto de entrenamiento.",
+     "El sobreajuste provoca que el modelo pierda la capacidad de generalizar a nuevos datos.",
+     "El sobreajuste se detecta cuando el error en los datos de entrenamiento es muy bajo.",
+     "El sobreajuste se detecta cuando el error al utilizar datos de prueba es alto."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "Un modelo puede funcionar perfectamente con los datos de entrenamiento y fallar con datos nuevos debido al sobreajuste o overfitting.",
+      "reason": "El texto indica que el sobreajuste ocurre cuando un modelo memoriza el ruido y deja de generalizar, lo que se manifiesta con un error bajo en entrenamiento y alto en prueba, lo cual es consistente con fallar en datos nuevos.",
+      "verdict": 1
+     },
+     {
+      "statement": "El sobreajuste ocurre cuando el modelo memoriza el ruido presente en el conjunto de entrenamiento.",
+      "reason": "El texto afirma explícitamente que hay sobreajuste cuando un modelo memoriza el ruido del conjunto de entrenamiento.",
+      "verdict": 1
+     },
+     {
+      "statement": "El sobreajuste provoca que el modelo pierda la capacidad de generalizar a nuevos datos.",
+      "reason": "El texto menciona explícitamente que cuando hay sobreajuste el modelo deja de generalizar.",
+      "verdict": 1
+     },
+     {
+      "statement": "El sobreajuste se detecta cuando el error en los datos de entrenamiento es muy bajo.",
+      "reason": "El texto indica que el sobreajuste se detecta porque el error en entrenamiento es muy bajo.",
+      "verdict": 1
+     },
+     {
+      "statement": "El sobreajuste se detecta cuando el error al utilizar datos de prueba es alto.",
+      "reason": "El texto indica que el sobreajuste se detecta porque el error en datos de prueba es alto.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-ia03",
+  "metric": "answer_relevancy",
+  "score": 0.3674940655046167,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "question": "¿Qué es el sobreajuste (overfitting) y cómo se detecta?",
+    "noncommittal": 0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-ia03",
+  "metric": "reference_coverage",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "El sobreajuste ocurre cuando el modelo memoriza el ruido del conjunto de entrenamiento.",
+     "El sobreajuste provoca que el modelo deje de generalizar."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "El sobreajuste ocurre cuando el modelo memoriza el ruido del conjunto de entrenamiento.",
+      "reason": "El texto afirma explícitamente que el sobreajuste ocurre cuando el modelo memoriza el ruido presente en el conjunto de entrenamiento.",
+      "verdict": 1
+     },
+     {
+      "statement": "El sobreajuste provoca que el modelo deje de generalizar.",
+      "reason": "El texto indica que al memorizar el ruido, el modelo pierde su capacidad de generalizar a nuevos datos, lo cual es equivalente a decir que deja de generalizar.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-ia04",
+  "metric": "faithfulness",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "La validación cruzada se utiliza para estimar de forma fiable el rendimiento al repartir los datos en varios bloques.",
+     "El método de validación cruzada divide los datos en k partes.",
+     "En cada ronda de validación cruzada, el modelo se entrena con k menos una de las partes.",
+     "En cada ronda de validación cruzada, el modelo se evalúa con la parte restante.",
+     "Los resultados de las rondas de validación cruzada se promedian para obtener una estimación del rendimiento más estable que la obtenida con una única partición."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "La validación cruzada se utiliza para estimar de forma fiable el rendimiento al repartir los datos en varios bloques.",
+      "reason": "El texto indica que promediar los resultados de la validación cruzada da una estimación más estable del rendimiento que una única partición, lo cual es consistente con la afirmación.",
+      "verdict": 1
+     },
+     {
+      "statement": "El método de validación cruzada divide los datos en k partes.",
+      "reason": "El texto afirma explícitamente que la validación cruzada divide los datos en k partes.",
+      "verdict": 1
+     },
+     {
+      "statement": "En cada ronda de validación cruzada, el modelo se entrena con k menos una de las partes.",
+      "reason": "El texto menciona que en cada ronda se entrena con k menos una de ellas.",
+      "verdict": 1
+     },
+     {
+      "statement": "En cada ronda de validación cruzada, el modelo se evalúa con la parte restante.",
+      "reason": "El texto menciona que en cada ronda se evalúa con la restante.",
+      "verdict": 1
+     },
+     {
+      "statement": "Los resultados de las rondas de validación cruzada se promedian para obtener una estimación del rendimiento más estable que la obtenida con una única partición.",
+      "reason": "El texto indica que promediar los resultados da una estimación más estable del rendimiento que una única partición.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-ia04",
+  "metric": "answer_relevancy",
+  "score": 0.9451285751384122,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "question": "¿Qué método se utiliza para estimar de forma fiable el rendimiento repartiendo los datos en varios bloques?",
+    "noncommittal": 0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-ia04",
+  "metric": "reference_coverage",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "En la validación cruzada, los datos se dividen en k partes.",
+     "En cada ronda de validación cruzada, el modelo se entrena con k-1 partes.",
+     "En cada ronda de validación cruzada, el modelo se evalúa con la parte restante.",
+     "Los resultados de las rondas de validación cruzada se promedian."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "En la validación cruzada, los datos se dividen en k partes.",
+      "reason": "El texto afirma explícitamente que este método divide los datos en k partes.",
+      "verdict": 1
+     },
+     {
+      "statement": "En cada ronda de validación cruzada, el modelo se entrena con k-1 partes.",
+      "reason": "El texto indica que en cada ronda se entrena el modelo con k menos una de ellas.",
+      "verdict": 1
+     },
+     {
+      "statement": "En cada ronda de validación cruzada, el modelo se evalúa con la parte restante.",
+      "reason": "El texto menciona que en cada ronda se evalúa con la restante.",
+      "verdict": 1
+     },
+     {
+      "statement": "Los resultados de las rondas de validación cruzada se promedian.",
+      "reason": "El texto señala que se promedian finalmente los resultados.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-ia06",
+  "metric": "faithfulness",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "El material proporcionado no contiene información sobre cómo se calculan las correcciones que deben aplicarse a cada capa de una red neuronal durante el entrenamiento de la red neuronal."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "El material proporcionado no contiene información sobre cómo se calculan las correcciones que deben aplicarse a cada capa de una red neuronal durante el entrenamiento de la red neuronal.",
+      "reason": "El texto proporcionado explica conceptos como el sesgo algorítmico, el aprendizaje por refuerzo, el sobreajuste, métricas de evaluación, validación cruzada, el algoritmo A* y sistemas expertos, pero no menciona redes neuronales ni el cálculo de correcciones por capa. Por lo tanto, es correcto afirmar que esa información no está presente.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-ia06",
+  "metric": "answer_relevancy",
+  "score": 0.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "question": "¿Cómo se calculan las correcciones que deben aplicarse a cada capa de una red neuronal durante su entrenamiento?",
+    "noncommittal": 1
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-ia06",
+  "metric": "reference_coverage",
+  "score": 0.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "La retropropagación calcula los gradientes capa por capa.",
+     "La retropropagación aplica la regla de la cadena desde la salida hacia la entrada."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "La retropropagación calcula los gradientes capa por capa.",
+      "reason": "El contexto indica explícitamente que no contiene información sobre cómo se calculan las correcciones (gradientes) en las capas de una red neuronal. Por lo tanto, no se puede inferir que la retropropagación los calcula capa por capa.",
+      "verdict": 0
+     },
+     {
+      "statement": "La retropropagación aplica la regla de la cadena desde la salida hacia la entrada.",
+      "reason": "El contexto indica explícitamente que no contiene información sobre cómo se calculan las correcciones en las capas de una red neuronal. Por lo tanto, no se puede inferir el uso de la regla de la cadena.",
+      "verdict": 0
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-ia07",
+  "metric": "faithfulness",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "La tasa de aprendizaje controla el tamaño de cada paso en el descenso de gradiente.",
+     "Si la tasa de aprendizaje es demasiado grande, el entrenamiento oscila.",
+     "Si la tasa de aprendizaje es demasiado grande, el entrenamiento diverge."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "La tasa de aprendizaje controla el tamaño de cada paso en el descenso de gradiente.",
+      "reason": "El texto afirma explícitamente que la tasa de aprendizaje controla el tamaño de cada paso del descenso de gradiente.",
+      "verdict": 1
+     },
+     {
+      "statement": "Si la tasa de aprendizaje es demasiado grande, el entrenamiento oscila.",
+      "reason": "El texto indica que si la tasa de aprendizaje es demasiado grande, el entrenamiento oscila.",
+      "verdict": 1
+     },
+     {
+      "statement": "Si la tasa de aprendizaje es demasiado grande, el entrenamiento diverge.",
+      "reason": "El texto indica que si la tasa de aprendizaje es demasiado grande, el entrenamiento diverge.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-ia07",
+  "metric": "answer_relevancy",
+  "score": 0.792845880490172,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "question": "¿Qué sucede si la tasa de aprendizaje es demasiado grande durante el entrenamiento con descenso de gradiente?",
+    "noncommittal": 0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-ia07",
+  "metric": "reference_coverage",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "Si la tasa de aprendizaje es demasiado grande, el entrenamiento oscila.",
+     "Si la tasa de aprendizaje es demasiado grande, el entrenamiento diverge."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "Si la tasa de aprendizaje es demasiado grande, el entrenamiento oscila.",
+      "reason": "El contexto establece explícitamente que si la tasa de aprendizaje es demasiado grande, el entrenamiento oscila.",
+      "verdict": 1
+     },
+     {
+      "statement": "Si la tasa de aprendizaje es demasiado grande, el entrenamiento diverge.",
+      "reason": "El contexto establece explícitamente que si la tasa de aprendizaje es demasiado grande, el entrenamiento diverge.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-ia08",
+  "metric": "faithfulness",
+  "score": 0.6666666666666666,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "Las redes convolucionales se emplean para reconocer objetos en fotografías.",
+     "Las redes convolucionales aplican filtros que recorren la imagen para detectar bordes, texturas y formas.",
+     "Las redes convolucionales reducen el número de parámetros al compartir pesos entre posiciones."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "Las redes convolucionales se emplean para reconocer objetos en fotografías.",
+      "reason": "El texto menciona que son la base de la mayoría de los sistemas de visión por computador, pero no especifica explícitamente que se empleen para reconocer objetos en fotografías.",
+      "verdict": 0
+     },
+     {
+      "statement": "Las redes convolucionales aplican filtros que recorren la imagen para detectar bordes, texturas y formas.",
+      "reason": "El texto afirma explícitamente que las redes convolucionales aplican filtros que recorren la imagen y detectan bordes, texturas y formas.",
+      "verdict": 1
+     },
+     {
+      "statement": "Las redes convolucionales reducen el número de parámetros al compartir pesos entre posiciones.",
+      "reason": "El texto indica explícitamente que al compartir pesos entre posiciones reducen el número de parámetros.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-ia08",
+  "metric": "answer_relevancy",
+  "score": 0.8627622151266441,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "question": "¿Qué tecnología se utiliza para reconocer objetos en fotografías y cómo funciona?",
+    "noncommittal": 0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-ia08",
+  "metric": "reference_coverage",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "Se emplean redes convolucionales."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "Se emplean redes convolucionales.",
+      "reason": "El texto menciona explícitamente que para reconocer objetos en fotografías se emplean las redes convolucionales.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-ia09",
+  "metric": "faithfulness",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "Los mecanismos de atención son el mecanismo que permite que cada palabra pondere la importancia de las demás palabras en una oración.",
+     "Los mecanismos de atención sustituyen a la recurrencia en los transformadores."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "Los mecanismos de atención son el mecanismo que permite que cada palabra pondere la importancia de las demás palabras en una oración.",
+      "reason": "El texto afirma explícitamente que los transformadores sustituyen la recurrencia por mecanismos de atención donde cada palabra pondera la importancia de las demás de la frase.",
+      "verdict": 1
+     },
+     {
+      "statement": "Los mecanismos de atención sustituyen a la recurrencia en los transformadores.",
+      "reason": "El texto indica explícitamente que los transformadores sustituyen la recurrencia por mecanismos de atención.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-ia09",
+  "metric": "answer_relevancy",
+  "score": 0.8467378169816937,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "question": "¿Qué mecanismo permite que cada palabra pondere la importancia de las demás en una oración dentro de los transformadores?",
+    "noncommittal": 0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-ia09",
+  "metric": "reference_coverage",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "El mecanismo mencionado es el mecanismo de atención de los transformadores."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "El mecanismo mencionado es el mecanismo de atención de los transformadores.",
+      "reason": "El texto establece explícitamente que los mecanismos de atención son los que sustituyen a la recurrencia en los transformadores, por lo que se puede inferir que es el mecanismo mencionado.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-bd02",
+  "metric": "faithfulness",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "La clave primaria es el campo que permite identificar de forma única cada fila de una tabla.",
+     "La clave primaria no puede ser nula.",
+     "La clave primaria no puede repetirse.",
+     "La clave primaria puede estar formada por una sola columna o por varias columnas.",
+     "La clave primaria formada por varias columnas se denomina clave compuesta."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "La clave primaria es el campo que permite identificar de forma única cada fila de una tabla.",
+      "reason": "El texto indica que la clave primaria identifica de forma única cada fila de una tabla.",
+      "verdict": 1
+     },
+     {
+      "statement": "La clave primaria no puede ser nula.",
+      "reason": "El texto establece explícitamente que la clave primaria no puede ser nula.",
+      "verdict": 1
+     },
+     {
+      "statement": "La clave primaria no puede repetirse.",
+      "reason": "El texto establece explícitamente que la clave primaria no puede repetirse.",
+      "verdict": 1
+     },
+     {
+      "statement": "La clave primaria puede estar formada por una sola columna o por varias columnas.",
+      "reason": "El texto menciona que puede estar formada por una sola columna o por varias.",
+      "verdict": 1
+     },
+     {
+      "statement": "La clave primaria formada por varias columnas se denomina clave compuesta.",
+      "reason": "El texto indica que si la clave primaria está formada por varias columnas, se llama clave compuesta.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-bd02",
+  "metric": "answer_relevancy",
+  "score": 0.5216894559223209,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "question": "¿Qué es la clave primaria en una tabla de base de datos?",
+    "noncommittal": 0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-bd02",
+  "metric": "reference_coverage",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "El campo es la clave primaria."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "El campo es la clave primaria.",
+      "reason": "El contexto establece que el campo que permite identificar de forma única cada fila de una tabla es la clave primaria, lo cual implica que dicho campo es la clave primaria.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-bd03",
+  "metric": "faithfulness",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "Cuando se utiliza borrado en cascada, al eliminar la fila principal, se eliminan también las filas que dependen de la fila principal."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "Cuando se utiliza borrado en cascada, al eliminar la fila principal, se eliminan también las filas que dependen de la fila principal.",
+      "reason": "El texto afirma explícitamente que con borrado en cascada, al eliminar la fila principal se eliminan también las filas que dependen de ella.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-bd03",
+  "metric": "answer_relevancy",
+  "score": 0.5665826888510124,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "question": "¿Qué sucede cuando se utiliza borrado en cascada al eliminar una fila principal?",
+    "noncommittal": 0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-bd03",
+  "metric": "reference_coverage",
+  "score": 0.5,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "error": "ReadTimeout"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "El borrado en cascada es una funcionalidad de bases de datos.",
+     "Al eliminar una fila principal, se eliminan automáticamente las filas que dependen de ella."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "El borrado en cascada es una funcionalidad de bases de datos.",
+      "reason": "Aunque el contexto describe el funcionamiento del borrado en cascada, no menciona explícitamente que sea una funcionalidad de bases de datos, aunque se infiere por el contexto técnico. Sin embargo, basándose estrictamente en el texto proporcionado, no se menciona el término bases de datos.",
+      "verdict": 0
+     },
+     {
+      "statement": "Al eliminar una fila principal, se eliminan automáticamente las filas que dependen de ella.",
+      "reason": "El contexto establece explícitamente que al eliminar la fila principal, se eliminan también las filas que dependen de ella cuando se utiliza borrado en cascada.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-bd04",
+  "metric": "faithfulness",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "La normalización es el proceso utilizado para evitar la redundancia de datos.",
+     "La normalización consiste en descomponer las tablas de una base de datos.",
+     "El cumplimiento de la primera forma normal garantiza que cada celda guarde un valor atómico.",
+     "El cumplimiento de la segunda forma normal garantiza que no existan dependencias parciales de la clave.",
+     "El cumplimiento de la tercera forma normal garantiza que no existan dependencias entre atributos que no son clave."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "La normalización es el proceso utilizado para evitar la redundancia de datos.",
+      "reason": "El texto indica explícitamente que la normalización reduce la redundancia descomponiendo las tablas.",
+      "verdict": 1
+     },
+     {
+      "statement": "La normalización consiste en descomponer las tablas de una base de datos.",
+      "reason": "El texto menciona explícitamente que la normalización reduce la redundancia descomponiendo las tablas.",
+      "verdict": 1
+     },
+     {
+      "statement": "El cumplimiento de la primera forma normal garantiza que cada celda guarde un valor atómico.",
+      "reason": "El texto afirma explícitamente que en la primera forma normal cada celda guarda un valor atómico.",
+      "verdict": 1
+     },
+     {
+      "statement": "El cumplimiento de la segunda forma normal garantiza que no existan dependencias parciales de la clave.",
+      "reason": "El texto afirma explícitamente que en la segunda forma normal no hay dependencias parciales de la clave.",
+      "verdict": 1
+     },
+     {
+      "statement": "El cumplimiento de la tercera forma normal garantiza que no existan dependencias entre atributos que no son clave.",
+      "reason": "El texto afirma explícitamente que en la tercera forma normal no hay dependencias entre atributos que no son clave.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-bd04",
+  "metric": "answer_relevancy",
+  "score": 0.14476841326156875,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "question": "¿Qué es la normalización y qué garantizan sus formas normales?",
+    "noncommittal": 0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-bd04",
+  "metric": "reference_coverage",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "La normalización evita el problema mencionado."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "La normalización evita el problema mencionado.",
+      "reason": "El contexto indica explícitamente que la normalización se utiliza para evitar la redundancia.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-bd06",
+  "metric": "faithfulness",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "La diferencia entre unir tablas conservando todas las filas de una de ellas y unir solo las coincidentes radica en el tipo de unión utilizada.",
+     "INNER JOIN devuelve únicamente las filas que tienen correspondencia en ambas tablas.",
+     "LEFT JOIN conserva todas las filas de la tabla izquierda.",
+     "LEFT JOIN rellena con valores nulos aquellas posiciones donde no existe una pareja en la tabla derecha."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "La diferencia entre unir tablas conservando todas las filas de una de ellas y unir solo las coincidentes radica en el tipo de unión utilizada.",
+      "reason": "El contexto explica que INNER JOIN devuelve solo las filas con correspondencia y LEFT JOIN conserva todas las filas de la tabla izquierda, lo que confirma que la diferencia radica en el tipo de unión.",
+      "verdict": 1
+     },
+     {
+      "statement": "INNER JOIN devuelve únicamente las filas que tienen correspondencia en ambas tablas.",
+      "reason": "El texto afirma explícitamente que una combinación INNER JOIN devuelve solo las filas que tienen correspondencia en ambas tablas.",
+      "verdict": 1
+     },
+     {
+      "statement": "LEFT JOIN conserva todas las filas de la tabla izquierda.",
+      "reason": "El texto indica explícitamente que LEFT JOIN conserva todas las filas de la tabla izquierda.",
+      "verdict": 1
+     },
+     {
+      "statement": "LEFT JOIN rellena con valores nulos aquellas posiciones donde no existe una pareja en la tabla derecha.",
+      "reason": "El texto menciona que LEFT JOIN rellena con valores nulos cuando no hay pareja a la derecha, lo cual es equivalente a lo que dice la afirmación.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-bd06",
+  "metric": "answer_relevancy",
+  "score": 0.41582160481948865,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "question": "¿Cuál es la diferencia entre un INNER JOIN y un LEFT JOIN?",
+    "noncommittal": 0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-bd06",
+  "metric": "reference_coverage",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "INNER JOIN devuelve solo las filas con correspondencia en ambas tablas.",
+     "LEFT JOIN conserva todas las filas de la tabla de la izquierda."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "INNER JOIN devuelve solo las filas con correspondencia en ambas tablas.",
+      "reason": "El contexto indica explícitamente que INNER JOIN devuelve únicamente las filas que tienen correspondencia en ambas tablas.",
+      "verdict": 1
+     },
+     {
+      "statement": "LEFT JOIN conserva todas las filas de la tabla de la izquierda.",
+      "reason": "El contexto indica explícitamente que LEFT JOIN conserva todas las filas de la tabla izquierda.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-bd07",
+  "metric": "faithfulness",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "El índice de árbol B es la estructura que acelera las búsquedas por rangos.",
+     "El índice de árbol B mantiene los valores ordenados.",
+     "El uso del índice de árbol B ocupa espacio.",
+     "El uso del índice de árbol B ralentiza ligeramente las operaciones de inserción.",
+     "El uso del índice de árbol B ralentiza ligeramente las operaciones de actualización.",
+     "La ralentización de las operaciones ocurre debido a la necesidad de mantener el índice de árbol B al día."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "El índice de árbol B es la estructura que acelera las búsquedas por rangos.",
+      "reason": "El texto indica que el índice de árbol B acelera las búsquedas por igualdad y por rango.",
+      "verdict": 1
+     },
+     {
+      "statement": "El índice de árbol B mantiene los valores ordenados.",
+      "reason": "El texto afirma explícitamente que el índice de árbol B mantiene los valores ordenados.",
+      "verdict": 1
+     },
+     {
+      "statement": "El uso del índice de árbol B ocupa espacio.",
+      "reason": "El texto menciona que el índice de árbol B ocupa espacio.",
+      "verdict": 1
+     },
+     {
+      "statement": "El uso del índice de árbol B ralentiza ligeramente las operaciones de inserción.",
+      "reason": "El texto indica que el índice de árbol B ralentiza ligeramente las inserciones.",
+      "verdict": 1
+     },
+     {
+      "statement": "El uso del índice de árbol B ralentiza ligeramente las operaciones de actualización.",
+      "reason": "El texto indica que el índice de árbol B ralentiza ligeramente las actualizaciones.",
+      "verdict": 1
+     },
+     {
+      "statement": "La ralentización de las operaciones ocurre debido a la necesidad de mantener el índice de árbol B al día.",
+      "reason": "El texto explica que las inserciones y actualizaciones se ralentizan porque deben mantener el índice al día.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-bd07",
+  "metric": "answer_relevancy",
+  "score": 0.7334876093419764,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "question": "¿Qué estructura acelera las búsquedas por rangos y cuáles son sus desventajas?",
+    "noncommittal": 0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-bd07",
+  "metric": "reference_coverage",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "La estructura es un índice de árbol B."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "La estructura es un índice de árbol B.",
+      "reason": "El contexto afirma explícitamente que la estructura que acelera las búsquedas por rangos es el índice de árbol B.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-bd08",
+  "metric": "faithfulness",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 503,
+    "error": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "La atomicidad es la propiedad que garantiza que una operación compuesta se aplique completa o no se aplique en absoluto.",
+     "La atomicidad forma parte de las propiedades ACID.",
+     "Las transacciones deben cumplir las propiedades ACID."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "La atomicidad es la propiedad que garantiza que una operación compuesta se aplique completa o no se aplique en absoluto.",
+      "reason": "El texto indica que la atomicidad es una propiedad ACID y que o se aplican todas las operaciones o ninguna, lo cual coincide con la definición de atomicidad.",
+      "verdict": 1
+     },
+     {
+      "statement": "La atomicidad forma parte de las propiedades ACID.",
+      "reason": "El texto menciona explícitamente que las transacciones cumplen las propiedades ACID: atomicidad, consistencia, aislamiento y durabilidad.",
+      "verdict": 1
+     },
+     {
+      "statement": "Las transacciones deben cumplir las propiedades ACID.",
+      "reason": "El texto comienza afirmando que las transacciones cumplen las propiedades ACID.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-bd08",
+  "metric": "answer_relevancy",
+  "score": 0.853514222376378,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "question": "¿Qué propiedad garantiza que una operación compuesta se aplique completa o no se aplique en absoluto?",
+    "noncommittal": 0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-bd08",
+  "metric": "reference_coverage",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "La atomicidad de las transacciones está garantizada."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "La atomicidad de las transacciones está garantizada.",
+      "reason": "El contexto establece que la atomicidad es la propiedad que garantiza que una operación compuesta se aplique completa o no se aplique en absoluto, y que forma parte de las propiedades ACID de las transacciones, lo cual implica que la atomicidad es una propiedad garantizada en las transacciones.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-bd10",
+  "metric": "faithfulness",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 504,
+    "error": "{\n  \"error\": {\n    \"code\": 504,\n    \"message\": \"Deadline expired before operation could complete.\",\n    \"status\": \"DEADLINE_EXCEEDED\"\n  }\n}\n"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "Cuando dos transacciones esperan un bloqueo que tiene la otra transacción y ninguna transacción puede avanzar, ocurre un interbloqueo.",
+     "El gestor detecta la situación de interbloqueo.",
+     "El gestor aborta una de las transacciones.",
+     "El gestor permite que la otra transacción continúe."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "Cuando dos transacciones esperan un bloqueo que tiene la otra transacción y ninguna transacción puede avanzar, ocurre un interbloqueo.",
+      "reason": "El texto afirma explícitamente que un interbloqueo ocurre cuando dos transacciones esperan cada una un bloqueo que tiene la otra y ninguna puede avanzar.",
+      "verdict": 1
+     },
+     {
+      "statement": "El gestor detecta la situación de interbloqueo.",
+      "reason": "El texto menciona que el gestor detecta el interbloqueo.",
+      "verdict": 1
+     },
+     {
+      "statement": "El gestor aborta una de las transacciones.",
+      "reason": "El texto indica que el gestor aborta una de las transacciones.",
+      "verdict": 1
+     },
+     {
+      "statement": "El gestor permite que la otra transacción continúe.",
+      "reason": "El texto indica que el gestor permite que la otra transacción continúe.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-bd10",
+  "metric": "answer_relevancy",
+  "score": 0.6317429964937125,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "question": "¿Qué sucede cuando dos transacciones se encuentran en una situación de interbloqueo?",
+    "noncommittal": 0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-bd10",
+  "metric": "reference_coverage",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "La situación descrita es un interbloqueo.",
+     "En un interbloqueo, ninguna transacción puede avanzar.",
+     "El gestor detecta el interbloqueo.",
+     "El gestor aborta una transacción.",
+     "La otra transacción continúa."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "La situación descrita es un interbloqueo.",
+      "reason": "El texto define explícitamente que la situación descrita es un interbloqueo.",
+      "verdict": 1
+     },
+     {
+      "statement": "En un interbloqueo, ninguna transacción puede avanzar.",
+      "reason": "El texto indica que en un interbloqueo, cada transacción espera un bloqueo que tiene la otra y ninguna puede avanzar.",
+      "verdict": 1
+     },
+     {
+      "statement": "El gestor detecta el interbloqueo.",
+      "reason": "El texto menciona que el gestor detecta la situación de interbloqueo.",
+      "verdict": 1
+     },
+     {
+      "statement": "El gestor aborta una transacción.",
+      "reason": "El texto afirma que el gestor aborta una de las transacciones.",
+      "verdict": 1
+     },
+     {
+      "statement": "La otra transacción continúa.",
+      "reason": "El texto indica que el gestor permite que la otra transacción continúe.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-bd12",
+  "metric": "faithfulness",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "Un sistema distribuido no puede garantizar simultáneamente consistencia, disponibilidad y tolerancia a particiones de red.",
+     "El teorema CAP establece la imposibilidad de garantizar simultáneamente consistencia, disponibilidad y tolerancia a particiones de red en un sistema distribuido.",
+     "Ante una partición de red, un sistema distribuido debe elegir entre responder con datos potencialmente desactualizados o rechazar la petición."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "Un sistema distribuido no puede garantizar simultáneamente consistencia, disponibilidad y tolerancia a particiones de red.",
+      "reason": "El texto afirma explícitamente que el teorema CAP establece que un sistema distribuido no puede garantizar a la vez consistencia, disponibilidad y tolerancia a particiones de red.",
+      "verdict": 1
+     },
+     {
+      "statement": "El teorema CAP establece la imposibilidad de garantizar simultáneamente consistencia, disponibilidad y tolerancia a particiones de red en un sistema distribuido.",
+      "reason": "El texto menciona que el teorema CAP afirma que un sistema distribuido no puede garantizar a la vez consistencia, disponibilidad y tolerancia a particiones de red.",
+      "verdict": 1
+     },
+     {
+      "statement": "Ante una partición de red, un sistema distribuido debe elegir entre responder con datos potencialmente desactualizados o rechazar la petición.",
+      "reason": "El texto indica explícitamente que ante una partición hay que elegir entre responder con datos posiblemente antiguos o rechazar la petición.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-bd12",
+  "metric": "answer_relevancy",
+  "score": 0.4144231982474918,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "question": "¿Qué establece el teorema CAP sobre los sistemas distribuidos?",
+    "noncommittal": 0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-bd12",
+  "metric": "reference_coverage",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "El teorema CAP establece que no se pueden garantizar simultáneamente la consistencia, la disponibilidad y la tolerancia a particiones en un sistema distribuido.",
+     "Ante una partición de red, un sistema debe elegir entre responder con datos potencialmente antiguos o rechazar la petición."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "El teorema CAP establece que no se pueden garantizar simultáneamente la consistencia, la disponibilidad y la tolerancia a particiones en un sistema distribuido.",
+      "reason": "El contexto afirma explícitamente que un sistema distribuido no puede garantizar a la vez consistencia, disponibilidad y tolerancia a particiones de red debido al teorema CAP.",
+      "verdict": 1
+     },
+     {
+      "statement": "Ante una partición de red, un sistema debe elegir entre responder con datos potencialmente antiguos o rechazar la petición.",
+      "reason": "El contexto menciona literalmente que ante una partición de red, el sistema debe elegir entre responder con datos que podrían estar desactualizados (potencialmente antiguos) o rechazar la petición.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-hi01",
+  "metric": "faithfulness",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "El levantamiento del pueblo de Madrid contra las tropas francesas de Napoleón en mayo de 1808 dio inicio a la Guerra de la Independencia."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "El levantamiento del pueblo de Madrid contra las tropas francesas de Napoleón en mayo de 1808 dio inicio a la Guerra de la Independencia.",
+      "reason": "El texto afirma explícitamente que la Guerra de la Independencia comenzó en mayo de 1808 con el levantamiento del pueblo de Madrid contra las tropas francesas de Napoleón.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-hi01",
+  "metric": "answer_relevancy",
+  "score": 0.7182215907906002,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "question": "¿Qué evento dio inicio a la Guerra de la Independencia en mayo de 1808?",
+    "noncommittal": 0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-hi01",
+  "metric": "reference_coverage",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "El levantamiento del pueblo de Madrid fue contra las tropas francesas de Napoleón."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "El levantamiento del pueblo de Madrid fue contra las tropas francesas de Napoleón.",
+      "reason": "El contexto afirma explícitamente que el levantamiento del pueblo de Madrid fue contra las tropas francesas de Napoleón.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-hi02",
+  "metric": "faithfulness",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "La Constitución de 1812 es el texto aprobado en Cádiz que proclamó la soberanía nacional."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "La Constitución de 1812 es el texto aprobado en Cádiz que proclamó la soberanía nacional.",
+      "reason": "El contexto afirma explícitamente que la Constitución de 1812 fue aprobada por las Cortes reunidas en Cádiz y proclamó la soberanía nacional.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-hi02",
+  "metric": "answer_relevancy",
+  "score": 0.9527706330452876,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "question": "¿Cuál es el texto aprobado en Cádiz que proclamó la soberanía nacional?",
+    "noncommittal": 0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-hi02",
+  "metric": "reference_coverage",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "El texto es la Constitución de 1812."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "El texto es la Constitución de 1812.",
+      "reason": "El contexto afirma explícitamente que el texto aprobado en Cádiz que proclamó la soberanía nacional es la Constitución de 1812.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-hi03",
+  "metric": "faithfulness",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "A finales del siglo diecinueve, el régimen de la Restauración se apoyó en un turno pacífico entre el partido conservador y el partido liberal.",
+     "Las elecciones eran manipuladas mediante el caciquismo.",
+     "El caciquismo permitía que el resultado de las elecciones se pactara de antemano."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "A finales del siglo diecinueve, el régimen de la Restauración se apoyó en un turno pacífico entre el partido conservador y el partido liberal.",
+      "reason": "El texto indica que el régimen de la Restauración se inició en 1874 y se apoyó en el turno pacífico de dos partidos, el conservador y el liberal, lo cual corresponde al final del siglo diecinueve.",
+      "verdict": 1
+     },
+     {
+      "statement": "Las elecciones eran manipuladas mediante el caciquismo.",
+      "reason": "El texto afirma explícitamente que las elecciones se manipulaban mediante el caciquismo.",
+      "verdict": 1
+     },
+     {
+      "statement": "El caciquismo permitía que el resultado de las elecciones se pactara de antemano.",
+      "reason": "El texto menciona que las elecciones se manipulaban mediante el caciquismo, de modo que el resultado se pactaba de antemano, lo que implica que el caciquismo permitía este pacto.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-hi03",
+  "metric": "answer_relevancy",
+  "score": 0.6825115598957444,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "question": "¿Cómo funcionaba el sistema político durante la Restauración a finales del siglo XIX?",
+    "noncommittal": 0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-hi03",
+  "metric": "reference_coverage",
+  "score": 1.0,
+  "requests": [
+   {
+    "error": "ReadTimeout"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "El partido conservador y el partido liberal se turnaban pacíficamente en el poder.",
+     "Las elecciones eran manipuladas mediante el caciquismo.",
+     "Los resultados de las elecciones se pactaban de antemano."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "El partido conservador y el partido liberal se turnaban pacíficamente en el poder.",
+      "reason": "El texto menciona que el régimen de la Restauración se apoyó en un \\\"turno pacífico\\\" entre el partido conservador y el partido liberal, lo cual implica que se turnaban en el poder.",
+      "verdict": 1
+     },
+     {
+      "statement": "Las elecciones eran manipuladas mediante el caciquismo.",
+      "reason": "El texto afirma explícitamente que las elecciones eran manipuladas mediante el caciquismo.",
+      "verdict": 1
+     },
+     {
+      "statement": "Los resultados de las elecciones se pactaban de antemano.",
+      "reason": "El texto indica que el caciquismo permitía que el resultado se pactara de antemano.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-hi04",
+  "metric": "faithfulness",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "Al terminar el siglo diecinueve, tras la guerra con Estados Unidos, España perdió los territorios de Cuba, Puerto Rico y las Filipinas.",
+     "La derrota en la guerra con Estados Unidos provocó una profunda crisis moral en España.",
+     "La derrota en la guerra con Estados Unidos dio lugar al surgimiento de una generación de escritores que reflexionaron sobre el problema de España.",
+     "El contexto de la derrota favoreció el surgimiento del regeneracionismo.",
+     "El regeneracionismo fue un movimiento de intelectuales como Joaquín Costa.",
+     "Joaquín Costa y otros intelectuales criticaban el atraso de España y el caciquismo.",
+     "Joaquín Costa y otros intelectuales propusieron reformas en la educación, la agricultura y la administración bajo el lema de la escuela y la despensa."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "Al terminar el siglo diecinueve, tras la guerra con Estados Unidos, España perdió los territorios de Cuba, Puerto Rico y las Filipinas.",
+      "reason": "El texto menciona que el desastre de 1898 supuso la pérdida de Cuba, Puerto Rico y Filipinas tras la guerra con Estados Unidos. 1898 es el final del siglo XIX.",
+      "verdict": 1
+     },
+     {
+      "statement": "La derrota en la guerra con Estados Unidos provocó una profunda crisis moral en España.",
+      "reason": "El texto afirma explícitamente que la derrota produjo una profunda crisis moral.",
+      "verdict": 1
+     },
+     {
+      "statement": "La derrota en la guerra con Estados Unidos dio lugar al surgimiento de una generación de escritores que reflexionaron sobre el problema de España.",
+      "reason": "El texto indica que la derrota dio origen a la generación de escritores que reflexionaron sobre el problema de España.",
+      "verdict": 1
+     },
+     {
+      "statement": "El contexto de la derrota favoreció el surgimiento del regeneracionismo.",
+      "reason": "El texto menciona que el regeneracionismo agrupó a intelectuales que criticaban el atraso del país tras 1898, lo cual está vinculado al contexto de la derrota.",
+      "verdict": 1
+     },
+     {
+      "statement": "El regeneracionismo fue un movimiento de intelectuales como Joaquín Costa.",
+      "reason": "El texto dice explícitamente que el regeneracionismo agrupó a intelectuales como Joaquín Costa.",
+      "verdict": 1
+     },
+     {
+      "statement": "Joaquín Costa y otros intelectuales criticaban el atraso de España y el caciquismo.",
+      "reason": "El texto afirma que el regeneracionismo agrupó a intelectuales como Joaquín Costa, que criticaban el caciquismo y el atraso del país.",
+      "verdict": 1
+     },
+     {
+      "statement": "Joaquín Costa y otros intelectuales propusieron reformas en la educación, la agricultura y la administración bajo el lema de la escuela y la despensa.",
+      "reason": "El texto menciona que proponían reformas en la educación, la agricultura y la administración, bajo el lema de la escuela y la despensa.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-hi04",
+  "metric": "answer_relevancy",
+  "score": 0.5593089255376918,
+  "requests": [
+   {
+    "status": 504,
+    "error": "{\n  \"error\": {\n    \"code\": 504,\n    \"message\": \"Deadline expired before operation could complete.\",\n    \"status\": \"DEADLINE_EXCEEDED\"\n  }\n}\n"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "question": "¿Qué consecuencias tuvo para España la derrota en la guerra con Estados Unidos al terminar el siglo XIX?",
+    "noncommittal": 0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-hi04",
+  "metric": "reference_coverage",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "España perdió Cuba, Puerto Rico y Filipinas.",
+     "La derrota causó una crisis moral en España.",
+     "La derrota dio origen a la generación de escritores que reflexionaron sobre el problema de España."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "España perdió Cuba, Puerto Rico y Filipinas.",
+      "reason": "El texto indica explícitamente que tras la guerra con Estados Unidos se perdieron los territorios de Cuba, Puerto Rico y las Filipinas.",
+      "verdict": 1
+     },
+     {
+      "statement": "La derrota causó una crisis moral en España.",
+      "reason": "El texto menciona que la derrota provocó una profunda crisis moral.",
+      "verdict": 1
+     },
+     {
+      "statement": "La derrota dio origen a la generación de escritores que reflexionaron sobre el problema de España.",
+      "reason": "El texto afirma que la derrota dio lugar al surgimiento de una generación de escritores que reflexionaron sobre el \\\"problema de España\\\".",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-hi05",
+  "metric": "faithfulness",
+  "score": 0.6666666666666666,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "The provided context does not contain information about who governed in the nineteen twenties.",
+     "The provided context does not contain information about the suspension of the Constitution in the nineteen twenties.",
+     "It is not possible to answer the question with the available information."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "The provided context does not contain information about who governed in the nineteen twenties.",
+      "reason": "The context covers the Constitution of 1812, the Restoration regime (1874), the Constitution of 1978, the 1981 coup attempt, and the transition after 1975. It does not mention the 1920s.",
+      "verdict": 1
+     },
+     {
+      "statement": "The provided context does not contain information about the suspension of the Constitution in the nineteen twenties.",
+      "reason": "The context does not mention the 1920s or any constitutional suspension during that decade.",
+      "verdict": 1
+     },
+     {
+      "statement": "It is not possible to answer the question with the available information.",
+      "reason": "The statements being evaluated are meta-statements about the content of the text itself, which can be verified by reading the text. Therefore, it is possible to answer whether the text contains that information. The statement is logically incoherent in this context.",
+      "verdict": 0
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-hi05",
+  "metric": "answer_relevancy",
+  "score": 0.0,
+  "requests": [
+   {
+    "status": 504,
+    "error": "{\n  \"error\": {\n    \"code\": 504,\n    \"message\": \"Deadline expired before operation could complete.\",\n    \"status\": \"DEADLINE_EXCEEDED\"\n  }\n}\n"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "question": "¿Quién gobernó en los años veinte y se suspendió la Constitución en ese periodo?",
+    "noncommittal": 1
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-hi05",
+  "metric": "reference_coverage",
+  "score": 0.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "Miguel Primo de Rivera fue un general.",
+     "Miguel Primo de Rivera gobernó."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "Miguel Primo de Rivera fue un general.",
+      "reason": "El contexto proporcionado indica explícitamente que no contiene información sobre quién gobernó en los años veinte, por lo que no se puede inferir nada sobre Miguel Primo de Rivera.",
+      "verdict": 0
+     },
+     {
+      "statement": "Miguel Primo de Rivera gobernó.",
+      "reason": "El contexto proporcionado indica explícitamente que no contiene información sobre quién gobernó en los años veinte, por lo que no se puede inferir nada sobre Miguel Primo de Rivera.",
+      "verdict": 0
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-hi06",
+  "metric": "faithfulness",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "La Segunda República se proclamó tras el triunfo de las candidaturas republicanas en las elecciones municipales de abril de 1931.",
+     "El triunfo de las candidaturas republicanas en las elecciones municipales de abril de 1931 provocó que Alfonso XIII abandonara España."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "La Segunda República se proclamó tras el triunfo de las candidaturas republicanas en las elecciones municipales de abril de 1931.",
+      "reason": "El texto afirma que la Segunda República se proclamó el 14 de abril de 1931 tras el triunfo de las candidaturas republicanas en las elecciones municipales.",
+      "verdict": 1
+     },
+     {
+      "statement": "El triunfo de las candidaturas republicanas en las elecciones municipales de abril de 1931 provocó que Alfonso XIII abandonara España.",
+      "reason": "El texto indica que tras el triunfo de las candidaturas republicanas en las elecciones municipales, Alfonso XIII abandonó el país.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-hi06",
+  "metric": "answer_relevancy",
+  "score": 0.5239255581535349,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "question": "¿Cómo se proclamó la Segunda República?",
+    "noncommittal": 0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-hi06",
+  "metric": "reference_coverage",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "El evento mencionado fueron las elecciones municipales."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "El evento mencionado fueron las elecciones municipales.",
+      "reason": "El contexto indica que la Segunda República se proclamó tras el triunfo de las candidaturas republicanas en las elecciones municipales de abril de 1931, lo cual confirma que las elecciones municipales fueron el evento mencionado.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-hi08",
+  "metric": "faithfulness",
+  "score": 0.875,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "Durante los primeros años del franquismo, el gobierno aplicó una política de autarquía.",
+     "La política de autarquía se caracterizó por el control estatal de la economía.",
+     "La política de autarquía se caracterizó por el racionamiento de alimentos.",
+     "La etapa de la posguerra estuvo marcada por el aislamiento internacional.",
+     "La etapa de la posguerra estuvo marcada por la escasez.",
+     "La escasez y el aislamiento internacional dieron lugar a una larga posguerra.",
+     "La larga posguerra se definió por el hambre.",
+     "La larga posguerra se definió por el estraperlo."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "Durante los primeros años del franquismo, el gobierno aplicó una política de autarquía.",
+      "reason": "El texto afirma explícitamente que durante los primeros años del franquismo se aplicó una política de autarquía.",
+      "verdict": 1
+     },
+     {
+      "statement": "La política de autarquía se caracterizó por el control estatal de la economía.",
+      "reason": "El texto menciona explícitamente que la autarquía incluía el control estatal de la economía.",
+      "verdict": 1
+     },
+     {
+      "statement": "La política de autarquía se caracterizó por el racionamiento de alimentos.",
+      "reason": "El texto menciona explícitamente que la autarquía incluía el racionamiento de alimentos.",
+      "verdict": 1
+     },
+     {
+      "statement": "La etapa de la posguerra estuvo marcada por el aislamiento internacional.",
+      "reason": "El texto indica que el aislamiento internacional marcó la larga posguerra.",
+      "verdict": 1
+     },
+     {
+      "statement": "La etapa de la posguerra estuvo marcada por la escasez.",
+      "reason": "El texto indica que la escasez marcó la larga posguerra.",
+      "verdict": 1
+     },
+     {
+      "statement": "La escasez y el aislamiento internacional dieron lugar a una larga posguerra.",
+      "reason": "El texto dice que el aislamiento internacional y la escasez marcaron la posguerra, no que estos factores dieron lugar a la posguerra. La posguerra es un periodo temporal posterior a una guerra.",
+      "verdict": 0
+     },
+     {
+      "statement": "La larga posguerra se definió por el hambre.",
+      "reason": "El texto menciona que la larga posguerra estuvo marcada por el hambre.",
+      "verdict": 1
+     },
+     {
+      "statement": "La larga posguerra se definió por el estraperlo.",
+      "reason": "El texto menciona que la larga posguerra estuvo marcada por el estraperlo.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-hi08",
+  "metric": "answer_relevancy",
+  "score": 0.7222618521899974,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "question": "¿Cómo fue la economía durante los primeros años del franquismo?",
+    "noncommittal": 0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-hi08",
+  "metric": "reference_coverage",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "La política económica fue de autarquía.",
+     "La economía estaba bajo control estatal.",
+     "Existía un sistema de racionamiento de alimentos.",
+     "La situación estaba marcada por la escasez.",
+     "La situación estaba marcada por el hambre.",
+     "La situación estaba marcada por el estraperlo."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "La política económica fue de autarquía.",
+      "reason": "El texto menciona explícitamente que durante los primeros años del franquismo se aplicó una política de autarquía.",
+      "verdict": 1
+     },
+     {
+      "statement": "La economía estaba bajo control estatal.",
+      "reason": "El texto indica que la autarquía se caracterizó por el control estatal de la economía.",
+      "verdict": 1
+     },
+     {
+      "statement": "Existía un sistema de racionamiento de alimentos.",
+      "reason": "El texto menciona explícitamente el racionamiento de alimentos como parte de la política de autarquía.",
+      "verdict": 1
+     },
+     {
+      "statement": "La situación estaba marcada por la escasez.",
+      "reason": "El texto afirma que esta etapa estuvo marcada por la escasez.",
+      "verdict": 1
+     },
+     {
+      "statement": "La situación estaba marcada por el hambre.",
+      "reason": "El texto define la larga posguerra por el hambre.",
+      "verdict": 1
+     },
+     {
+      "statement": "La situación estaba marcada por el estraperlo.",
+      "reason": "El texto define la larga posguerra por el estraperlo.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-hi09",
+  "metric": "faithfulness",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "El Plan de Estabilización de 1959 abrió la economía española al exterior y favoreció el turismo.",
+     "El Plan de Estabilización de 1959 liberalizó la economía española.",
+     "El Plan de Estabilización de 1959 devaluó la peseta.",
+     "El Plan de Estabilización de 1959 permitió la entrada de inversión extranjera en España."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "El Plan de Estabilización de 1959 abrió la economía española al exterior y favoreció el turismo.",
+      "reason": "El texto afirma que el Plan de Estabilización de 1959 liberalizó la economía, devaluó la peseta y abrió el país a la inversión extranjera y al turismo.",
+      "verdict": 1
+     },
+     {
+      "statement": "El Plan de Estabilización de 1959 liberalizó la economía española.",
+      "reason": "El texto menciona explícitamente que el Plan de Estabilización de 1959 liberalizó la economía.",
+      "verdict": 1
+     },
+     {
+      "statement": "El Plan de Estabilización de 1959 devaluó la peseta.",
+      "reason": "El texto menciona explícitamente que el Plan de Estabilización de 1959 devaluó la peseta.",
+      "verdict": 1
+     },
+     {
+      "statement": "El Plan de Estabilización de 1959 permitió la entrada de inversión extranjera en España.",
+      "reason": "El texto menciona explícitamente que el Plan de Estabilización de 1959 abrió el país a la inversión extranjera.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-hi09",
+  "metric": "answer_relevancy",
+  "score": 0.7727689716774847,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "question": "¿Qué medidas abrieron la economía española al exterior y favorecieron el turismo?",
+    "noncommittal": 0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "ans-hi09",
+  "metric": "reference_coverage",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "El Plan de Estabilización liberalizó la economía.",
+     "El Plan de Estabilización devaluó la peseta.",
+     "El Plan de Estabilización abrió el país a la inversión extranjera.",
+     "El Plan de Estabilización abrió el país al turismo."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "El Plan de Estabilización liberalizó la economía.",
+      "reason": "El texto afirma explícitamente que el Plan de Estabilización de 1959 liberalizó la economía.",
+      "verdict": 1
+     },
+     {
+      "statement": "El Plan de Estabilización devaluó la peseta.",
+      "reason": "El texto afirma explícitamente que el Plan de Estabilización de 1959 devaluó la peseta.",
+      "verdict": 1
+     },
+     {
+      "statement": "El Plan de Estabilización abrió el país a la inversión extranjera.",
+      "reason": "El texto afirma explícitamente que el Plan de Estabilización de 1959 permitió la entrada de inversión extranjera.",
+      "verdict": 1
+     },
+     {
+      "statement": "El Plan de Estabilización abrió el país al turismo.",
+      "reason": "El texto menciona que las medidas que abrieron la economía al exterior y favorecieron el turismo fueron el Plan de Estabilización de 1959.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "follow-01",
+  "metric": "faithfulness",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "El material proporcionado no contiene información sobre el aprendizaje que no utiliza etiquetas."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "El material proporcionado no contiene información sobre el aprendizaje que no utiliza etiquetas.",
+      "reason": "El texto proporcionado describe el aprendizaje supervisado (que utiliza etiquetas) y la tokenización, pero no menciona ni define el aprendizaje no supervisado o el aprendizaje que no utiliza etiquetas. Por lo tanto, es correcto afirmar que el material no contiene información sobre ese tema.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "follow-01",
+  "metric": "answer_relevancy",
+  "score": 0.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "question": "¿Qué información contiene el material proporcionado sobre el aprendizaje que no utiliza etiquetas?",
+    "noncommittal": 1
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "follow-01",
+  "metric": "reference_coverage",
+  "score": 0.0,
+  "requests": [
+   {
+    "status": 503,
+    "error": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "El aprendizaje no supervisado trabaja con datos sin etiquetar.",
+     "El aprendizaje no supervisado busca estructura oculta en los datos."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "El aprendizaje no supervisado trabaja con datos sin etiquetar.",
+      "reason": "El contexto proporcionado indica explícitamente que no contiene información sobre el aprendizaje que no utiliza etiquetas (aprendizaje no supervisado), por lo que no se puede inferir esta afirmación.",
+      "verdict": 0
+     },
+     {
+      "statement": "El aprendizaje no supervisado busca estructura oculta en los datos.",
+      "reason": "El contexto proporcionado indica explícitamente que no contiene información sobre el aprendizaje que no utiliza etiquetas (aprendizaje no supervisado), por lo que no se puede inferir esta afirmación.",
+      "verdict": 0
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "follow-02",
+  "metric": "faithfulness",
+  "failure": "IncompleteOutputException: The output is incomplete due to a max_tokens length limit.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "MAX_TOKENS"
+   }
+  ],
+  "outputs": [],
+  "outcome": "unusable"
+ },
+ {
+  "run": "",
+  "case_id": "follow-02",
+  "metric": "faithfulness",
+  "failure": "IncompleteOutputException: The output is incomplete due to a max_tokens length limit.",
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "MAX_TOKENS"
+   }
+  ],
+  "outputs": [],
+  "outcome": "unusable"
+ },
+ {
+  "run": "",
+  "case_id": "follow-02",
+  "metric": "answer_relevancy",
+  "score": 0.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "question": "¿Cómo se ajustan los pesos durante el entrenamiento?",
+    "noncommittal": 1
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "follow-02",
+  "metric": "reference_coverage",
+  "score": 0.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "El descenso de gradiente actualiza los pesos en dirección contraria al gradiente de la función de pérdida."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "El descenso de gradiente actualiza los pesos en dirección contraria al gradiente de la función de pérdida.",
+      "reason": "El contexto solo menciona que la tasa de aprendizaje controla el tamaño de los pasos en el descenso de gradiente, pero no explica el mecanismo de actualización de los pesos ni la dirección del gradiente.",
+      "verdict": 0
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "follow-03",
+  "metric": "faithfulness",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "La información proporcionada no contiene una definición sobre qué es un embedding.",
+     "La información proporcionada no contiene una explicación sobre cómo se utiliza técnicamente un embedding.",
+     "La generación aumentada por recuperación funciona buscando primero fragmentos relevantes en una base de conocimiento.",
+     "La generación aumentada por recuperación incluye los fragmentos relevantes en el contexto del modelo.",
+     "La respuesta del modelo se apoya en documentos concretos.",
+     "El uso de documentos concretos permite citar fuentes.",
+     "El uso de documentos concretos reduce las alucinaciones al pedirle al modelo que responda utilizando únicamente dichos documentos.",
+     "Las alucinaciones son afirmaciones falsas o inventadas."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "La información proporcionada no contiene una definición sobre qué es un embedding.",
+      "reason": "El texto no menciona en ningún momento el término embedding, por lo tanto, no contiene una definición sobre el mismo.",
+      "verdict": 1
+     },
+     {
+      "statement": "La información proporcionada no contiene una explicación sobre cómo se utiliza técnicamente un embedding.",
+      "reason": "El texto no menciona el término embedding, por lo tanto, no explica cómo se utiliza técnicamente.",
+      "verdict": 1
+     },
+     {
+      "statement": "La generación aumentada por recuperación funciona buscando primero fragmentos relevantes en una base de conocimiento.",
+      "reason": "El texto afirma explícitamente que RAG busca primero fragmentos relevantes en una base de conocimiento.",
+      "verdict": 1
+     },
+     {
+      "statement": "La generación aumentada por recuperación incluye los fragmentos relevantes en el contexto del modelo.",
+      "reason": "El texto indica que RAG incluye los fragmentos relevantes en el contexto del modelo.",
+      "verdict": 1
+     },
+     {
+      "statement": "La respuesta del modelo se apoya en documentos concretos.",
+      "reason": "El texto menciona que la respuesta se apoya en documentos concretos.",
+      "verdict": 1
+     },
+     {
+      "statement": "El uso de documentos concretos permite citar fuentes.",
+      "reason": "El texto señala que al apoyarse en documentos concretos, el modelo puede citar sus fuentes.",
+      "verdict": 1
+     },
+     {
+      "statement": "El uso de documentos concretos reduce las alucinaciones al pedirle al modelo que responda utilizando únicamente dichos documentos.",
+      "reason": "El texto explica que fundamentar la respuesta en documentos recuperados y pedir que responda solo con ellos reduce el problema de las alucinaciones.",
+      "verdict": 1
+     },
+     {
+      "statement": "Las alucinaciones son afirmaciones falsas o inventadas.",
+      "reason": "El texto define las alucinaciones como afirmaciones fluidas pero falsas o inventadas.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "follow-03",
+  "metric": "answer_relevancy",
+  "score": 0.5168630592007037,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "question": "¿Cómo funciona la generación aumentada por recuperación (RAG) para responder utilizando documentos propios?",
+    "noncommittal": 0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "follow-03",
+  "metric": "reference_coverage",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "En la generación aumentada por recuperación (RAG), se buscan primero fragmentos relevantes en una base de conocimiento.",
+     "En la generación aumentada por recuperación (RAG), los fragmentos relevantes se incluyen en el contexto del modelo."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "En la generación aumentada por recuperación (RAG), se buscan primero fragmentos relevantes en una base de conocimiento.",
+      "reason": "El texto afirma explícitamente que la generación aumentada por recuperación (RAG) funciona buscando primero fragmentos relevantes en una base de conocimiento.",
+      "verdict": 1
+     },
+     {
+      "statement": "En la generación aumentada por recuperación (RAG), los fragmentos relevantes se incluyen en el contexto del modelo.",
+      "reason": "El texto indica que los fragmentos relevantes se incluyen en el contexto del modelo.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "follow-04",
+  "metric": "faithfulness",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "Las tablas se relacionan mediante valores comunes.",
+     "Las tablas no se relacionan mediante punteros físicos.",
+     "Una clave foránea es una columna que referencia la clave primaria de otra tabla.",
+     "La clave foránea garantiza la integridad referencial."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "Las tablas se relacionan mediante valores comunes.",
+      "reason": "El texto indica explícitamente que las relaciones entre entidades se expresan mediante valores comunes.",
+      "verdict": 1
+     },
+     {
+      "statement": "Las tablas no se relacionan mediante punteros físicos.",
+      "reason": "El texto indica explícitamente que las relaciones no se expresan mediante punteros físicos.",
+      "verdict": 1
+     },
+     {
+      "statement": "Una clave foránea es una columna que referencia la clave primaria de otra tabla.",
+      "reason": "El texto define explícitamente que una clave foránea es una columna que referencia la clave primaria de otra tabla.",
+      "verdict": 1
+     },
+     {
+      "statement": "La clave foránea garantiza la integridad referencial.",
+      "reason": "El texto afirma explícitamente que la clave foránea garantiza la integridad referencial.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "follow-04",
+  "metric": "answer_relevancy",
+  "score": 0.9106272730519887,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "question": "¿Cómo se relacionan las tablas en una base de datos relacional y qué papel juega la clave foránea?",
+    "noncommittal": 0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "follow-04",
+  "metric": "reference_coverage",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "Una clave foránea es una columna que referencia la clave primaria de otra tabla."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "Una clave foránea es una columna que referencia la clave primaria de otra tabla.",
+      "reason": "El contexto establece explícitamente que una clave foránea es una columna que referencia la clave primaria de otra tabla.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "follow-05",
+  "metric": "faithfulness",
+  "score": 1.0,
+  "requests": [
+   {
+    "error": "ReadTimeout"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "Un interbloqueo ocurre cuando dos transacciones se bloquean mutuamente.",
+     "En una situación de interbloqueo, cada transacción espera un bloqueo que la otra transacción posee.",
+     "Ninguna transacción puede avanzar en una situación de interbloqueo.",
+     "El gestor de transacciones detecta el problema del interbloqueo.",
+     "El gestor de transacciones aborta una de las transacciones involucradas en el interbloqueo.",
+     "El gestor de transacciones permite que la otra transacción continúe."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "Un interbloqueo ocurre cuando dos transacciones se bloquean mutuamente.",
+      "reason": "El texto indica que un interbloqueo ocurre cuando dos transacciones esperan cada una un bloqueo que tiene la otra, lo cual equivale a decir que se bloquean mutuamente.",
+      "verdict": 1
+     },
+     {
+      "statement": "En una situación de interbloqueo, cada transacción espera un bloqueo que la otra transacción posee.",
+      "reason": "El texto afirma explícitamente que en un interbloqueo dos transacciones esperan cada una un bloqueo que tiene la otra.",
+      "verdict": 1
+     },
+     {
+      "statement": "Ninguna transacción puede avanzar en una situación de interbloqueo.",
+      "reason": "El texto menciona explícitamente que en un interbloqueo ninguna puede avanzar.",
+      "verdict": 1
+     },
+     {
+      "statement": "El gestor de transacciones detecta el problema del interbloqueo.",
+      "reason": "El texto menciona que el gestor detecta el interbloqueo.",
+      "verdict": 1
+     },
+     {
+      "statement": "El gestor de transacciones aborta una de las transacciones involucradas en el interbloqueo.",
+      "reason": "El texto indica que el gestor aborta una de ellas.",
+      "verdict": 1
+     },
+     {
+      "statement": "El gestor de transacciones permite que la otra transacción continúe.",
+      "reason": "El texto indica que el gestor permite que la otra continúe.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "follow-05",
+  "metric": "answer_relevancy",
+  "score": 0.681818502578407,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "question": "¿Qué es un interbloqueo en el contexto de las transacciones y cómo se resuelve?",
+    "noncommittal": 0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "follow-05",
+  "metric": "reference_coverage",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "Se produce un interbloqueo.",
+     "El gestor detecta el interbloqueo.",
+     "El gestor aborta una de las transacciones involucradas en el interbloqueo.",
+     "El gestor permite que la otra transacción continúe."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "Se produce un interbloqueo.",
+      "reason": "El contexto define explícitamente que cuando dos transacciones se bloquean mutuamente, ocurre un interbloqueo.",
+      "verdict": 1
+     },
+     {
+      "statement": "El gestor detecta el interbloqueo.",
+      "reason": "El texto afirma explícitamente que el gestor de transacciones detecta este problema (el interbloqueo).",
+      "verdict": 1
+     },
+     {
+      "statement": "El gestor aborta una de las transacciones involucradas en el interbloqueo.",
+      "reason": "El texto indica que el gestor aborta una de ellas (las transacciones involucradas).",
+      "verdict": 1
+     },
+     {
+      "statement": "El gestor permite que la otra transacción continúe.",
+      "reason": "El texto menciona que el gestor permite que la otra continúe.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "follow-06",
+  "metric": "faithfulness",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "El particionado se utiliza cuando una tabla es enorme.",
+     "El particionado divide la tabla en trozos más pequeños basándose en un criterio.",
+     "La fecha es un ejemplo de un criterio para dividir la tabla.",
+     "El particionado permite que las consultas que filtran por el criterio de particionado solo lean las particiones necesarias.",
+     "El particionado permite que las tareas de mantenimiento se realicen partición por partición."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "El particionado se utiliza cuando una tabla es enorme.",
+      "reason": "El texto menciona que el particionado divide una tabla enorme en trozos más pequeños, lo cual implica su uso en ese escenario.",
+      "verdict": 1
+     },
+     {
+      "statement": "El particionado divide la tabla en trozos más pequeños basándose en un criterio.",
+      "reason": "El texto indica explícitamente que el particionado divide una tabla enorme en trozos más pequeños según un criterio.",
+      "verdict": 1
+     },
+     {
+      "statement": "La fecha es un ejemplo de un criterio para dividir la tabla.",
+      "reason": "El texto menciona la fecha como un ejemplo de criterio para el particionado.",
+      "verdict": 1
+     },
+     {
+      "statement": "El particionado permite que las consultas que filtran por el criterio de particionado solo lean las particiones necesarias.",
+      "reason": "El texto afirma que las consultas que filtran por ese criterio solo leen las particiones necesarias.",
+      "verdict": 1
+     },
+     {
+      "statement": "El particionado permite que las tareas de mantenimiento se realicen partición por partición.",
+      "reason": "El texto indica que el mantenimiento se puede hacer partición a partición.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "follow-06",
+  "metric": "answer_relevancy",
+  "score": 0.6115637773554049,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "question": "¿Qué técnica se utiliza cuando una tabla es enorme y en qué consiste?",
+    "noncommittal": 0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "follow-06",
+  "metric": "reference_coverage",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "El particionado divide una tabla en trozos más pequeños.",
+     "El particionado utiliza un criterio para dividir la tabla.",
+     "La fecha es un ejemplo de criterio para el particionado."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "El particionado divide una tabla en trozos más pequeños.",
+      "reason": "El texto afirma explícitamente que el particionado divide la tabla en trozos más pequeños.",
+      "verdict": 1
+     },
+     {
+      "statement": "El particionado utiliza un criterio para dividir la tabla.",
+      "reason": "El texto menciona que el particionado divide la tabla basándose en un criterio.",
+      "verdict": 1
+     },
+     {
+      "statement": "La fecha es un ejemplo de criterio para el particionado.",
+      "reason": "El texto indica explícitamente que la fecha es un ejemplo de criterio para el particionado.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "follow-07",
+  "metric": "faithfulness",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "Durante los primeros años del franquismo se aplicó una política de autarquía.",
+     "La política de autarquía se caracterizó por el control estatal de la economía.",
+     "La política de autarquía se caracterizó por el racionamiento de alimentos.",
+     "A partir de 1959 se implementó el Plan de Estabilización en el régimen franquista.",
+     "El Plan de Estabilización liberalizó la economía.",
+     "El Plan de Estabilización devaluó la peseta.",
+     "El Plan de Estabilización permitió la apertura a la inversión extranjera.",
+     "El Plan de Estabilización permitió la apertura al turismo."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "Durante los primeros años del franquismo se aplicó una política de autarquía.",
+      "reason": "El texto afirma explícitamente que durante los primeros años del franquismo se aplicó una política de autarquía.",
+      "verdict": 1
+     },
+     {
+      "statement": "La política de autarquía se caracterizó por el control estatal de la economía.",
+      "reason": "El texto menciona que la autarquía incluía el control estatal de la economía.",
+      "verdict": 1
+     },
+     {
+      "statement": "La política de autarquía se caracterizó por el racionamiento de alimentos.",
+      "reason": "El texto menciona que la autarquía incluía el racionamiento de alimentos.",
+      "verdict": 1
+     },
+     {
+      "statement": "A partir de 1959 se implementó el Plan de Estabilización en el régimen franquista.",
+      "reason": "El texto sitúa el Plan de Estabilización en 1959, dentro del contexto histórico del franquismo descrito anteriormente.",
+      "verdict": 1
+     },
+     {
+      "statement": "El Plan de Estabilización liberalizó la economía.",
+      "reason": "El texto indica explícitamente que el Plan de Estabilización liberalizó la economía.",
+      "verdict": 1
+     },
+     {
+      "statement": "El Plan de Estabilización devaluó la peseta.",
+      "reason": "El texto indica explícitamente que el Plan de Estabilización devaluó la peseta.",
+      "verdict": 1
+     },
+     {
+      "statement": "El Plan de Estabilización permitió la apertura a la inversión extranjera.",
+      "reason": "El texto indica explícitamente que el Plan de Estabilización abrió el país a la inversión extranjera.",
+      "verdict": 1
+     },
+     {
+      "statement": "El Plan de Estabilización permitió la apertura al turismo.",
+      "reason": "El texto indica explícitamente que el Plan de Estabilización abrió el país al turismo.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "follow-07",
+  "metric": "answer_relevancy",
+  "score": 0.7867124354945396,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "question": "¿Cómo evolucionó la política económica durante el franquismo?",
+    "noncommittal": 0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "follow-07",
+  "metric": "reference_coverage",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "Después de la Guerra Civil, el franquismo aplicó la autarquía en sus primeros años.",
+     "El régimen franquista implementó control estatal en sus primeros años.",
+     "El régimen franquista implementó racionamiento en sus primeros años."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "Después de la Guerra Civil, el franquismo aplicó la autarquía en sus primeros años.",
+      "reason": "El contexto menciona que durante los primeros años del franquismo se aplicó una política de autarquía, lo cual es consistente con el periodo posterior a la Guerra Civil.",
+      "verdict": 1
+     },
+     {
+      "statement": "El régimen franquista implementó control estatal en sus primeros años.",
+      "reason": "El contexto indica explícitamente que la política de autarquía de los primeros años del franquismo se caracterizó por el control estatal de la economía.",
+      "verdict": 1
+     },
+     {
+      "statement": "El régimen franquista implementó racionamiento en sus primeros años.",
+      "reason": "El contexto indica explícitamente que la política de autarquía de los primeros años del franquismo se caracterizó por el racionamiento de alimentos.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "follow-08",
+  "metric": "faithfulness",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "La Constitución de 1978 fue ratificada en referéndum.",
+     "La Constitución de 1978 establece una monarquía parlamentaria.",
+     "La Constitución de 1978 establece un Estado social y democrático de derecho.",
+     "La Constitución de 1978 establece un sistema de comunidades autónomas.",
+     "La Constitución de 1978 reconoce derechos fundamentales.",
+     "La Constitución de 1978 reconoce la separación de poderes.",
+     "El contexto proporcionado no contiene información sobre la Constitución de 1812."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "La Constitución de 1978 fue ratificada en referéndum.",
+      "reason": "El texto afirma explícitamente que la Constitución de 1978 fue ratificada en referéndum.",
+      "verdict": 1
+     },
+     {
+      "statement": "La Constitución de 1978 establece una monarquía parlamentaria.",
+      "reason": "El texto afirma explícitamente que la Constitución de 1978 establece una monarquía parlamentaria.",
+      "verdict": 1
+     },
+     {
+      "statement": "La Constitución de 1978 establece un Estado social y democrático de derecho.",
+      "reason": "El texto afirma explícitamente que la Constitución de 1978 establece un Estado social y democrático de derecho.",
+      "verdict": 1
+     },
+     {
+      "statement": "La Constitución de 1978 establece un sistema de comunidades autónomas.",
+      "reason": "El texto afirma explícitamente que la Constitución de 1978 establece un sistema de comunidades autónomas.",
+      "verdict": 1
+     },
+     {
+      "statement": "La Constitución de 1978 reconoce derechos fundamentales.",
+      "reason": "El texto afirma explícitamente que la Constitución de 1978 reconoce derechos fundamentales.",
+      "verdict": 1
+     },
+     {
+      "statement": "La Constitución de 1978 reconoce la separación de poderes.",
+      "reason": "El texto afirma explícitamente que la Constitución de 1978 reconoce la separación de poderes.",
+      "verdict": 1
+     },
+     {
+      "statement": "El contexto proporcionado no contiene información sobre la Constitución de 1812.",
+      "reason": "El contexto no menciona en absoluto la Constitución de 1812, por lo tanto, es correcto afirmar que no contiene información sobre ella.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "follow-08",
+  "metric": "answer_relevancy",
+  "score": 0.9676567836674459,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "question": "¿Qué establece la Constitución de 1978?",
+    "noncommittal": 0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "",
+  "case_id": "follow-08",
+  "metric": "reference_coverage",
+  "score": 1.0,
+  "requests": [
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   },
+   {
+    "status": 200,
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "La Constitución española fue ratificada en referéndum.",
+     "La Constitución española establece una monarquía parlamentaria.",
+     "La Constitución española establece un Estado social y democrático de derecho.",
+     "La Constitución española establece las comunidades autónomas.",
+     "La Constitución española reconoce derechos fundamentales.",
+     "La Constitución española reconoce la separación de poderes."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "La Constitución española fue ratificada en referéndum.",
+      "reason": "El contexto menciona que la Constitución de 1978 fue ratificada en referéndum. Aunque no especifica explícitamente que es la española, el contexto se refiere a ella en el marco de la Constitución de 1978, que es la española.",
+      "verdict": 1
+     },
+     {
+      "statement": "La Constitución española establece una monarquía parlamentaria.",
+      "reason": "El contexto establece explícitamente que la Constitución de 1978 establece una monarquía parlamentaria.",
+      "verdict": 1
+     },
+     {
+      "statement": "La Constitución española establece un Estado social y democrático de derecho.",
+      "reason": "El contexto establece explícitamente que la Constitución de 1978 establece un Estado social y democrático de derecho.",
+      "verdict": 1
+     },
+     {
+      "statement": "La Constitución española establece las comunidades autónomas.",
+      "reason": "El contexto establece explícitamente que la Constitución de 1978 establece un sistema de comunidades autónomas.",
+      "verdict": 1
+     },
+     {
+      "statement": "La Constitución española reconoce derechos fundamentales.",
+      "reason": "El contexto establece explícitamente que la Constitución de 1978 reconoce derechos fundamentales.",
+      "verdict": 1
+     },
+     {
+      "statement": "La Constitución española reconoce la separación de poderes.",
+      "reason": "El contexto establece explícitamente que la Constitución de 1978 reconoce la separación de poderes.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ }
+]

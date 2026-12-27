@@ -16,5 +16,23 @@
     "whole": true
    }
   }
+ },
+ {
+  "id": "c567b1c7894545b181d9ed0c95efc3d1",
+  "run": "run-2",
+  "date": "2026-12-27",
+  "revision": "d331c0f",
+  "configuration": "0d6ed6f4cc20e3dc65c206db9fa475fceb774fff4b4b318942f6b4c04b281777",
+  "status": "complete",
+  "results": {
+   "ragas": {
+    "run_id": "50738938978020b1",
+    "whole": false
+   },
+   "deepeval": {
+    "run_id": "a6dcd110913bc9f5",
+    "whole": true
+   }
+  }
  }
 ]

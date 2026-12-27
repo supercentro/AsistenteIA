@@ -1,0 +1,9 @@
+Warning: DeepEval is configured for read only environment. Test runs will not be
+written to disk.
+at most 64 judge requests, retries apart (cap 130)
+requests: 34
+report: /run/deepeval/run-20261227T150130Z-regression/2026-12-27-rag-quality-deepeval-d331c0f.md
+report: /run/deepeval/run-20261227T150130Z-regression/2026-12-27-rag-quality-deepeval-d331c0f.json
+provider problem: ReadTimeout
+
+exit 0

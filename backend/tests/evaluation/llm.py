@@ -21,14 +21,23 @@ class RecordingModel:
         self._inner = inner
         self.requests = 0
         self.error_kinds: Counter[str] = Counter()
+        self.last_error: BaseException | None = None  # of the last request only
+        self.finish_reason: str | None = None
 
     async def ainvoke(self, messages: Any) -> Any:
         self.requests += 1
+        self.last_error = self.finish_reason = None
         try:
-            return await self._inner.ainvoke(messages)
-        except Exception as error:
-            self.error_kinds[f"{type(error).__name__}:{_status_code(error)}"] += 1
+            response = await self._inner.ainvoke(messages)
+        except BaseException as error:  # a cancelled call is the deadline of the application
+            self.last_error = error
+            if isinstance(error, Exception):
+                self.error_kinds[f"{type(error).__name__}:{_status_code(error)}"] += 1
             raise
+        metadata = getattr(response, "response_metadata", None)
+        reason = metadata.get("finish_reason") if isinstance(metadata, dict) else None
+        self.finish_reason = None if reason is None else str(reason)[:40]
+        return response
 
 
 class HarnessGeminiService(GeminiLLMService):
@@ -37,6 +46,15 @@ class HarnessGeminiService(GeminiLLMService):
     def __init__(self, model: RecordingModel, timeout_seconds: int) -> None:
         super().__init__(model=model, timeout_seconds=timeout_seconds)
         self.recorder = model
+
+    @property
+    def failure(self) -> BaseException | None:
+        """What the provider library raised, before the application wrapped it."""
+        return self.recorder.last_error
+
+    @property
+    def finish_reason(self) -> str | None:
+        return self.recorder.finish_reason
 
     async def generate(
         self,
@@ -47,6 +65,7 @@ class HarnessGeminiService(GeminiLLMService):
     ) -> str:
         # A new report per call: the production wrapper fills it with the provider's usage.
         self.report = CallReport()
+        self.recorder.last_error = self.recorder.finish_reason = None
         return await super().generate(system_prompt, user_messages, response_schema=response_schema)
 
 
@@ -79,4 +98,19 @@ class CutLLMService(FakeLLMService):
         if self._left <= 0:
             raise TimeoutError("simulated provider cut")
         self._left -= 1
+        return await super().generate(*args, **kwargs)
+
+
+class FlakyLLMService(FakeLLMService):
+    """The fake model failing some calls, by number: how a passing failure is rehearsed."""
+
+    def __init__(self, failing: frozenset[int]) -> None:
+        super().__init__()
+        self._failing = failing
+        self._made = 0
+
+    async def generate(self, *args: Any, **kwargs: Any) -> str:
+        self._made += 1
+        if self._made in self._failing:
+            raise TimeoutError("simulated passing failure")
         return await super().generate(*args, **kwargs)

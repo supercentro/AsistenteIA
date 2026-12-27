@@ -1,0 +1,14 @@
+{
+  "authorised_total": 300,
+  "spent": 26,
+  "entries": [
+    {
+      "date": "2026-12-27",
+      "mode": "answers",
+      "revision": "d331c0f",
+      "calls": 26,
+      "authorised_total": 300,
+      "note": "golden set v0.2-draft sha256:568aef76a3d0; gemini-3.1-flash-lite; preference none"
+    }
+  ]
+}

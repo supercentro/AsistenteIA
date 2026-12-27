@@ -67,7 +67,8 @@ class Environment:
             "APP_ENV": "test",
         }
 
-    def start(self, database_image: str) -> None:
+    def start(self, database_image: str | None) -> None:
+        """The network of the run and, for a stage that needs one, its database."""
         database = f"{self.name}-db"
         for listing, taken in (
             (["ps", "-aq", "--filter", f"name=^/{database}$"], database),
@@ -79,6 +80,8 @@ class Environment:
         if self.docker(["network", "create", *internal, self.name]).code != 0:
             raise HarnessRefusedError("the network of the run could not be created")
         self._network = True
+        if database_image is None:
+            return
         self._containers.append(database)  # recorded first: a partial start is removed too
         started = self.docker(
             [

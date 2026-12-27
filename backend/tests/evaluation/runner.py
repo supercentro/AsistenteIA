@@ -56,6 +56,7 @@ from tests.evaluation.metrics import (
     retrieval_rows,
 )
 from tests.evaluation.performance import CaseTiming, performance
+from tests.evaluation.records import Records, is_transient, outcome_of
 from tests.evaluation.report import AnswerRecord, Header, Report, ReviewItem
 from tests.sql_support import (
     insert_chunk,
@@ -88,6 +89,9 @@ class RunSettings:
     forced_preference: tuple[tuple[str, str], ...] = ()
     embedding_model: str = ""
     checkpoint: Checkpoint | None = None  # answers kept one by one, so a resume pays once
+    retry_limit: int = 0  # failed calls that may be sent once more, at most one per case
+    retry_wait_seconds: float = 0.0
+    request_log: Path | None = None
 
 
 @dataclass
@@ -109,9 +113,15 @@ class _CountingLLM:
         cap: int,
         pause_seconds: float = 0.0,
         sleep: Callable[[float], Awaitable[None]] = asyncio.sleep,
+        *,
+        retries: int = 0,
+        records: Records | None = None,
     ) -> None:
         self._inner = inner
-        self._cap = cap
+        self._cap = cap + retries  # a second attempt is not one of the planned calls
+        self._records = records
+        self._case, self._attempt = "", 1
+        self.failure: BaseException | None = None  # of the last call, as the library raised it
         self._pause = pause_seconds
         self._sleep = sleep
         self.calls = 0
@@ -131,11 +141,19 @@ class _CountingLLM:
             await self._sleep(self._pause)
         self.calls += 1
         self.last = None
+        self.failure = None
+        at = datetime.now(UTC).isoformat()
         started = time.perf_counter()
-        answer = await self._inner.generate(
-            system_prompt, user_messages, response_schema=response_schema
-        )
+        try:
+            answer = await self._inner.generate(
+                system_prompt, user_messages, response_schema=response_schema
+            )
+        except BaseException as error:
+            self.failure = getattr(self._inner, "failure", None) or error
+            self._record(at, started, outcome_of(self.failure))
+            raise
         elapsed = (time.perf_counter() - started) * 1000
+        self._record(at, started, "ok")
         report = getattr(self._inner, "report", None)
         self.last = CaseTiming(
             case_id="",
@@ -145,6 +163,32 @@ class _CountingLLM:
             reasoning_tokens=getattr(report, "reasoning_tokens", None),
         )
         return answer
+
+    def tag(self, case_id: str, attempt: int) -> None:
+        """Whose request the next one is."""
+        self._case, self._attempt = case_id, attempt
+
+    def _record(self, at: str, started: float, outcome: str) -> None:
+        if self._records is None:
+            return
+        report = getattr(self._inner, "report", None)
+        line = {
+            "stage": "answers",
+            "case_id": self._case,
+            "attempt": self._attempt,
+            "started_at": at,
+            "duration_ms": round((time.perf_counter() - started) * 1000, 1),
+            "outcome": outcome,
+            "finish_reason": getattr(self._inner, "finish_reason", None),
+            "input_tokens": getattr(report, "input_tokens", None),
+            "output_tokens": getattr(report, "output_tokens", None),
+            "reasoning_tokens": getattr(report, "reasoning_tokens", None),
+        }
+        try:
+            self._records.add(line)
+        except (OSError, ValueError):
+            # A record is not worth an answer that was paid for, nor hiding why a call failed.
+            print(f"{self._case}: the record of the request could not be written", file=sys.stderr)
 
 
 def _blocks(context: RetrievedContext | None) -> list[str]:
@@ -444,7 +488,13 @@ def _measure(
             "chat_relevance_threshold": options.default_threshold,
         }
     )
-    counting = _CountingLLM(llm, options.max_calls, options.pause_seconds)
+    counting = _CountingLLM(
+        llm,
+        options.max_calls,
+        options.pause_seconds,
+        retries=options.retry_limit,
+        records=None if options.request_log is None else Records(options.request_log),
+    )
     created.llm = counting
 
     def prepare(case: Case, configured: Settings) -> RetrievedContext | None:
@@ -504,6 +554,7 @@ def _measure(
     unsent: list[str] = []
     failed: list[str] = []
     reused = 0
+    retried: list[str] = []
     if options.mode == "answers":
         asked = [
             case
@@ -527,12 +578,13 @@ def _measure(
         if announce is not None:
             announce(f"{pending} model calls will be made (cap {options.max_calls})")
         plan_model_calls(needed=pending, cap=options.max_calls)
+        retries_left = min(options.retry_limit, pending)
         # A run with nothing left to ask must not use up an authorisation.
         if options.ledger_path is not None and pending:
-            require_budget(load_ledger(options.ledger_path), pending)
+            require_budget(load_ledger(options.ledger_path), pending + retries_left)
             reserve_run(
                 options.ledger_path,
-                calls=pending,
+                calls=pending + retries_left,
                 date=datetime.now(UTC).date().isoformat(),
                 mode=options.mode,
                 revision=options.revision,
@@ -543,7 +595,7 @@ def _measure(
                     options.forced_preference,
                 ),
             )
-            created.reserved = pending
+            created.reserved = pending + retries_left
         errors_in_a_row = 0
         # One event loop for every call: the provider client keeps pooled connections that belong
         # to the loop they were created in, so a loop per call breaks every second request.
@@ -559,7 +611,24 @@ def _measure(
                         db=factory(), settings=default, embedder=embedder, llm=counting
                     )
                     try:
-                        answer = runner.run(service.generate(context))
+                        for attempt in (1, 2):
+                            counting.tag(case.id, attempt)
+                            try:
+                                answer = runner.run(service.generate(context))
+                                break
+                            except Exception as error:
+                                # An obtained answer is never asked again: only a call that
+                                # failed for a passing reason, once, if something is left.
+                                if not (
+                                    attempt == 1
+                                    and retries_left
+                                    and is_transient(counting.failure or error)
+                                ):
+                                    raise
+                                retries_left -= 1
+                                retried.append(case.id)
+                                runner.run(asyncio.sleep(options.retry_wait_seconds))
+                        assert answer is not None  # noqa: S101 - a failure was raised
                         errors_in_a_row = 0
                     except Exception as error:  # noqa: BLE001 - only the type: text can echo input
                         problems.append(
@@ -622,6 +691,7 @@ def _measure(
         unsent_cases=unsent,
         failed_cases=failed,
         reused_cases=reused,
+        retried_cases=retried,
         performance=performance(list(timings.values())),
         outcomes=case_outcomes(
             # A leak is reported even when the rest of the measurement is not trusted.
