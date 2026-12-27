@@ -1,0 +1,8 @@
+Warning: DeepEval is configured for read only environment. Test runs will not be
+written to disk.
+at most 64 judge requests, retries apart (cap 96)
+requests: 34
+report: /run/deepeval/run-20261226T215322Z-regression/2026-12-26-rag-quality-deepeval-f0f8628.md
+report: /run/deepeval/run-20261226T215322Z-regression/2026-12-26-rag-quality-deepeval-f0f8628.json
+
+exit 0

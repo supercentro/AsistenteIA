@@ -1,7 +1,7 @@
 ## MODIFIED Requirements
 
 ### Requirement: A lost answered case is a regression
-A run SHALL read `regression` when a case answered in the reference is recorded in the run as an abstention, or as absent because retrieval returned nothing for it. The averages, the number of newly answered cases, the calibration state and other missing cases SHALL NOT change this.
+Classes rank answered above partial refusal above abstention. A run SHALL read `regression` when a case is recorded in the run in a lower class than in the reference, or, not abstained in the reference, as absent because retrieval returned nothing for it. The averages, the number of newly answered cases, the calibration state and other missing cases SHALL NOT change this.
 
 #### Scenario: Better means with fewer answers
 - **WHEN** a case that the reference answered becomes an abstention and every mean rises
@@ -10,6 +10,14 @@ A run SHALL read `regression` when a case answered in the reference is recorded 
 #### Scenario: Same number of answers, other cases
 - **WHEN** one answered case is lost and one abstention becomes an answer
 - **THEN** the run reads `regression` and lists both, the second as gained
+
+#### Scenario: Answer turned into a partial refusal
+- **WHEN** a case that the reference answered becomes a partial refusal, with good scores
+- **THEN** the run reads `regression` and lists the case with that reason
+
+#### Scenario: Partial refusal turned into an abstention
+- **WHEN** a case that the reference partly refused becomes an abstention
+- **THEN** the run reads `regression`
 
 #### Scenario: Nothing retrieved
 - **WHEN** a case that the reference answered is recorded as absent because nothing was retrieved
@@ -84,8 +92,12 @@ With complete coverage, no lost answer and calibration, a run SHALL read `regres
 - **THEN** the run reads `review` and lists the case
 
 #### Scenario: New answer
-- **WHEN** a case that the reference abstained on is answered and scored and nothing else is worse
+- **WHEN** a case that the reference abstained on or partly refused is answered and scored and nothing else is worse
 - **THEN** the run reads `review` and lists the case as gained
+
+#### Scenario: Paired means
+- **WHEN** a case is of one class in the reference and another in the run
+- **THEN** it is in no paired mean and is listed as lost or gained
 
 #### Scenario: Differences within the noise
 - **WHEN** no case drops more than the noise and no case is newly answered

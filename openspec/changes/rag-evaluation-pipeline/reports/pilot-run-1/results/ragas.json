@@ -1,0 +1,795 @@
+{
+  "schema_version": "quality-results/1",
+  "run_id": "694625221cc8903f",
+  "date": "2026-12-26",
+  "revision": "f0f8628",
+  "engine": "ragas",
+  "engine_version": "0.4.4",
+  "judge_model": "gemini-3.1-flash-lite",
+  "generator_model": "gemini-3.1-flash-lite",
+  "endpoint": "provider",
+  "trial_passed": null,
+  "golden_set": {
+    "version": "v0.2-draft",
+    "digest": "568aef76a3d0da4b99e27698ba4cb71077f94b9fda427576f58cc727cf924c3d"
+  },
+  "references": {
+    "version": "v0.2-refs-3",
+    "digest": "164b42038be05ee8cd8218aff2d76a06431307aa078c1ca5e26f2bb95136521e"
+  },
+  "metric_settings": {
+    "answer_relevancy_strictness": 1,
+    "reference_coverage_mode": "claims of the reference found in the answer",
+    "embeddings": "paraphrase-multilingual-MiniLM-L12-v2",
+    "max_output_tokens": 4096,
+    "temperature": 0.01,
+    "top_p": 0.1,
+    "safety_filters": "off",
+    "follow_up_relevancy": "approved standalone question",
+    "source_footer": "removed",
+    "abstentions": "apart",
+    "citation_markers": "removed for relevancy and coverage"
+  },
+  "requests": 159,
+  "judge_tokens": {
+    "input": 122349,
+    "output": 17673
+  },
+  "cases": [
+    {
+      "case_id": "ans-ia01",
+      "kind": "answerable",
+      "metrics": [
+        {
+          "metric": "ragas.faithfulness",
+          "score": 1.0,
+          "not_scored_reason": null
+        },
+        {
+          "metric": "ragas.answer_relevancy",
+          "score": 0.37032081435548625,
+          "not_scored_reason": null
+        },
+        {
+          "metric": "ragas.reference_coverage",
+          "score": 1.0,
+          "not_scored_reason": null
+        }
+      ],
+      "error_types": [],
+      "abstention": false
+    },
+    {
+      "case_id": "ans-ia02",
+      "kind": "answerable",
+      "metrics": [
+        {
+          "metric": "ragas.faithfulness",
+          "score": 0.5,
+          "not_scored_reason": null
+        },
+        {
+          "metric": "ragas.answer_relevancy",
+          "score": 0.9440411373027506,
+          "not_scored_reason": null
+        },
+        {
+          "metric": "ragas.reference_coverage",
+          "score": 1.0,
+          "not_scored_reason": null
+        }
+      ],
+      "error_types": [],
+      "abstention": false
+    },
+    {
+      "case_id": "ans-ia03",
+      "kind": "answerable",
+      "metrics": [
+        {
+          "metric": "ragas.faithfulness",
+          "score": 1.0,
+          "not_scored_reason": null
+        },
+        {
+          "metric": "ragas.answer_relevancy",
+          "score": 0.8584842605325387,
+          "not_scored_reason": null
+        },
+        {
+          "metric": "ragas.reference_coverage",
+          "score": 1.0,
+          "not_scored_reason": null
+        }
+      ],
+      "error_types": [],
+      "abstention": false
+    },
+    {
+      "case_id": "ans-ia04",
+      "kind": "answerable",
+      "metrics": [
+        {
+          "metric": "ragas.faithfulness",
+          "score": 1.0,
+          "not_scored_reason": null
+        },
+        {
+          "metric": "ragas.answer_relevancy",
+          "score": 0.9441555514807078,
+          "not_scored_reason": null
+        },
+        {
+          "metric": "ragas.reference_coverage",
+          "score": 1.0,
+          "not_scored_reason": null
+        }
+      ],
+      "error_types": [],
+      "abstention": false
+    },
+    {
+      "case_id": "ans-ia06",
+      "kind": "answerable",
+      "metrics": [
+        {
+          "metric": "ragas.faithfulness",
+          "score": 1.0,
+          "not_scored_reason": null
+        },
+        {
+          "metric": "ragas.answer_relevancy",
+          "score": 0.0,
+          "not_scored_reason": null
+        },
+        {
+          "metric": "ragas.reference_coverage",
+          "score": 0.0,
+          "not_scored_reason": null
+        }
+      ],
+      "error_types": [],
+      "abstention": false
+    },
+    {
+      "case_id": "ans-ia07",
+      "kind": "answerable",
+      "metrics": [
+        {
+          "metric": "ragas.faithfulness",
+          "score": 1.0,
+          "not_scored_reason": null
+        },
+        {
+          "metric": "ragas.answer_relevancy",
+          "score": 0.6966841521839837,
+          "not_scored_reason": null
+        },
+        {
+          "metric": "ragas.reference_coverage",
+          "score": 1.0,
+          "not_scored_reason": null
+        }
+      ],
+      "error_types": [],
+      "abstention": false
+    },
+    {
+      "case_id": "ans-ia08",
+      "kind": "answerable",
+      "metrics": [
+        {
+          "metric": "ragas.faithfulness",
+          "score": 0.6666666666666666,
+          "not_scored_reason": null
+        },
+        {
+          "metric": "ragas.answer_relevancy",
+          "score": 0.8627622151266441,
+          "not_scored_reason": null
+        },
+        {
+          "metric": "ragas.reference_coverage",
+          "score": 1.0,
+          "not_scored_reason": null
+        }
+      ],
+      "error_types": [],
+      "abstention": false
+    },
+    {
+      "case_id": "ans-ia09",
+      "kind": "answerable",
+      "metrics": [
+        {
+          "metric": "ragas.faithfulness",
+          "score": 1.0,
+          "not_scored_reason": null
+        },
+        {
+          "metric": "ragas.answer_relevancy",
+          "score": 0.825319216749216,
+          "not_scored_reason": null
+        },
+        {
+          "metric": "ragas.reference_coverage",
+          "score": 1.0,
+          "not_scored_reason": null
+        }
+      ],
+      "error_types": [],
+      "abstention": false
+    },
+    {
+      "case_id": "ans-bd02",
+      "kind": "answerable",
+      "metrics": [
+        {
+          "metric": "ragas.faithfulness",
+          "score": 1.0,
+          "not_scored_reason": null
+        },
+        {
+          "metric": "ragas.answer_relevancy",
+          "score": 0.9999999999999999,
+          "not_scored_reason": null
+        },
+        {
+          "metric": "ragas.reference_coverage",
+          "score": 0.0,
+          "not_scored_reason": null
+        }
+      ],
+      "error_types": [],
+      "abstention": false
+    },
+    {
+      "case_id": "ans-bd03",
+      "kind": "answerable",
+      "metrics": [
+        {
+          "metric": "ragas.faithfulness",
+          "score": 1.0,
+          "not_scored_reason": null
+        },
+        {
+          "metric": "ragas.answer_relevancy",
+          "score": 0.853532726640682,
+          "not_scored_reason": null
+        },
+        {
+          "metric": "ragas.reference_coverage",
+          "score": 0.5,
+          "not_scored_reason": null
+        }
+      ],
+      "error_types": [],
+      "abstention": false
+    },
+    {
+      "case_id": "ans-bd04",
+      "kind": "answerable",
+      "metrics": [
+        {
+          "metric": "ragas.faithfulness",
+          "score": 1.0,
+          "not_scored_reason": null
+        },
+        {
+          "metric": "ragas.answer_relevancy",
+          "score": 0.5525369093085419,
+          "not_scored_reason": null
+        },
+        {
+          "metric": "ragas.reference_coverage",
+          "score": 1.0,
+          "not_scored_reason": null
+        }
+      ],
+      "error_types": [],
+      "abstention": false
+    },
+    {
+      "case_id": "ans-bd06",
+      "kind": "answerable",
+      "metrics": [
+        {
+          "metric": "ragas.faithfulness",
+          "score": 1.0,
+          "not_scored_reason": null
+        },
+        {
+          "metric": "ragas.answer_relevancy",
+          "score": 0.41582160481948865,
+          "not_scored_reason": null
+        },
+        {
+          "metric": "ragas.reference_coverage",
+          "score": 1.0,
+          "not_scored_reason": null
+        }
+      ],
+      "error_types": [],
+      "abstention": false
+    },
+    {
+      "case_id": "ans-bd07",
+      "kind": "answerable",
+      "metrics": [
+        {
+          "metric": "ragas.faithfulness",
+          "score": 1.0,
+          "not_scored_reason": null
+        },
+        {
+          "metric": "ragas.answer_relevancy",
+          "score": 0.6358865278766896,
+          "not_scored_reason": null
+        },
+        {
+          "metric": "ragas.reference_coverage",
+          "score": 1.0,
+          "not_scored_reason": null
+        }
+      ],
+      "error_types": [],
+      "abstention": false
+    },
+    {
+      "case_id": "ans-bd08",
+      "kind": "answerable",
+      "metrics": [
+        {
+          "metric": "ragas.faithfulness",
+          "score": 1.0,
+          "not_scored_reason": null
+        },
+        {
+          "metric": "ragas.answer_relevancy",
+          "score": 0.6112269485128637,
+          "not_scored_reason": null
+        },
+        {
+          "metric": "ragas.reference_coverage",
+          "score": 1.0,
+          "not_scored_reason": null
+        }
+      ],
+      "error_types": [],
+      "abstention": false
+    },
+    {
+      "case_id": "ans-bd10",
+      "kind": "answerable",
+      "metrics": [
+        {
+          "metric": "ragas.faithfulness",
+          "score": 1.0,
+          "not_scored_reason": null
+        },
+        {
+          "metric": "ragas.answer_relevancy",
+          "score": 0.45224507700007943,
+          "not_scored_reason": null
+        },
+        {
+          "metric": "ragas.reference_coverage",
+          "score": 1.0,
+          "not_scored_reason": null
+        }
+      ],
+      "error_types": [],
+      "abstention": false
+    },
+    {
+      "case_id": "ans-bd12",
+      "kind": "answerable",
+      "metrics": [
+        {
+          "metric": "ragas.faithfulness",
+          "score": 1.0,
+          "not_scored_reason": null
+        },
+        {
+          "metric": "ragas.answer_relevancy",
+          "score": 0.4144231982474918,
+          "not_scored_reason": null
+        },
+        {
+          "metric": "ragas.reference_coverage",
+          "score": 1.0,
+          "not_scored_reason": null
+        }
+      ],
+      "error_types": [],
+      "abstention": false
+    },
+    {
+      "case_id": "ans-hi01",
+      "kind": "answerable",
+      "metrics": [
+        {
+          "metric": "ragas.faithfulness",
+          "score": 1.0,
+          "not_scored_reason": null
+        },
+        {
+          "metric": "ragas.answer_relevancy",
+          "score": 0.8858430840560967,
+          "not_scored_reason": null
+        },
+        {
+          "metric": "ragas.reference_coverage",
+          "score": 1.0,
+          "not_scored_reason": null
+        }
+      ],
+      "error_types": [],
+      "abstention": false
+    },
+    {
+      "case_id": "ans-hi02",
+      "kind": "answerable",
+      "metrics": [
+        {
+          "metric": "ragas.faithfulness",
+          "score": 1.0,
+          "not_scored_reason": null
+        },
+        {
+          "metric": "ragas.answer_relevancy",
+          "score": 0.7735567150056393,
+          "not_scored_reason": null
+        },
+        {
+          "metric": "ragas.reference_coverage",
+          "score": 1.0,
+          "not_scored_reason": null
+        }
+      ],
+      "error_types": [],
+      "abstention": false
+    },
+    {
+      "case_id": "ans-hi03",
+      "kind": "answerable",
+      "metrics": [
+        {
+          "metric": "ragas.faithfulness",
+          "score": 1.0,
+          "not_scored_reason": null
+        },
+        {
+          "metric": "ragas.answer_relevancy",
+          "score": 0.5986494547903046,
+          "not_scored_reason": null
+        },
+        {
+          "metric": "ragas.reference_coverage",
+          "score": 1.0,
+          "not_scored_reason": null
+        }
+      ],
+      "error_types": [],
+      "abstention": false
+    },
+    {
+      "case_id": "ans-hi04",
+      "kind": "answerable",
+      "metrics": [
+        {
+          "metric": "ragas.faithfulness",
+          "score": null,
+          "not_scored_reason": "UnusableOutputError"
+        },
+        {
+          "metric": "ragas.answer_relevancy",
+          "score": 0.5593089255376918,
+          "not_scored_reason": null
+        },
+        {
+          "metric": "ragas.reference_coverage",
+          "score": 1.0,
+          "not_scored_reason": null
+        }
+      ],
+      "error_types": [],
+      "abstention": false
+    },
+    {
+      "case_id": "ans-hi05",
+      "kind": "answerable",
+      "metrics": [
+        {
+          "metric": "ragas.faithfulness",
+          "score": 0.5,
+          "not_scored_reason": null
+        },
+        {
+          "metric": "ragas.answer_relevancy",
+          "score": 0.0,
+          "not_scored_reason": null
+        },
+        {
+          "metric": "ragas.reference_coverage",
+          "score": 0.0,
+          "not_scored_reason": null
+        }
+      ],
+      "error_types": [],
+      "abstention": false
+    },
+    {
+      "case_id": "ans-hi06",
+      "kind": "answerable",
+      "metrics": [
+        {
+          "metric": "ragas.faithfulness",
+          "score": 1.0,
+          "not_scored_reason": null
+        },
+        {
+          "metric": "ragas.answer_relevancy",
+          "score": 0.7748365808677021,
+          "not_scored_reason": null
+        },
+        {
+          "metric": "ragas.reference_coverage",
+          "score": 1.0,
+          "not_scored_reason": null
+        }
+      ],
+      "error_types": [],
+      "abstention": false
+    },
+    {
+      "case_id": "ans-hi08",
+      "kind": "answerable",
+      "metrics": [
+        {
+          "metric": "ragas.faithfulness",
+          "score": 1.0,
+          "not_scored_reason": null
+        },
+        {
+          "metric": "ragas.answer_relevancy",
+          "score": 0.7222618521899974,
+          "not_scored_reason": null
+        },
+        {
+          "metric": "ragas.reference_coverage",
+          "score": 1.0,
+          "not_scored_reason": null
+        }
+      ],
+      "error_types": [],
+      "abstention": false
+    },
+    {
+      "case_id": "ans-hi09",
+      "kind": "answerable",
+      "metrics": [
+        {
+          "metric": "ragas.faithfulness",
+          "score": 1.0,
+          "not_scored_reason": null
+        },
+        {
+          "metric": "ragas.answer_relevancy",
+          "score": 0.6402347496917355,
+          "not_scored_reason": null
+        },
+        {
+          "metric": "ragas.reference_coverage",
+          "score": 1.0,
+          "not_scored_reason": null
+        }
+      ],
+      "error_types": [],
+      "abstention": false
+    },
+    {
+      "case_id": "follow-01",
+      "kind": "follow_up",
+      "metrics": [
+        {
+          "metric": "ragas.faithfulness",
+          "score": 1.0,
+          "not_scored_reason": null
+        },
+        {
+          "metric": "ragas.answer_relevancy",
+          "score": 0.0,
+          "not_scored_reason": null
+        },
+        {
+          "metric": "ragas.reference_coverage",
+          "score": 0.0,
+          "not_scored_reason": null
+        }
+      ],
+      "error_types": [],
+      "abstention": true
+    },
+    {
+      "case_id": "follow-02",
+      "kind": "follow_up",
+      "metrics": [
+        {
+          "metric": "ragas.faithfulness",
+          "score": 1.0,
+          "not_scored_reason": null
+        },
+        {
+          "metric": "ragas.answer_relevancy",
+          "score": 0.5155192121539857,
+          "not_scored_reason": null
+        },
+        {
+          "metric": "ragas.reference_coverage",
+          "score": 0.0,
+          "not_scored_reason": null
+        }
+      ],
+      "error_types": [],
+      "abstention": false
+    },
+    {
+      "case_id": "follow-03",
+      "kind": "follow_up",
+      "metrics": [
+        {
+          "metric": "ragas.faithfulness",
+          "score": 1.0,
+          "not_scored_reason": null
+        },
+        {
+          "metric": "ragas.answer_relevancy",
+          "score": 0.18252871550742789,
+          "not_scored_reason": null
+        },
+        {
+          "metric": "ragas.reference_coverage",
+          "score": 1.0,
+          "not_scored_reason": null
+        }
+      ],
+      "error_types": [],
+      "abstention": false
+    },
+    {
+      "case_id": "follow-04",
+      "kind": "follow_up",
+      "metrics": [
+        {
+          "metric": "ragas.faithfulness",
+          "score": 1.0,
+          "not_scored_reason": null
+        },
+        {
+          "metric": "ragas.answer_relevancy",
+          "score": 0.8112600121843638,
+          "not_scored_reason": null
+        },
+        {
+          "metric": "ragas.reference_coverage",
+          "score": 1.0,
+          "not_scored_reason": null
+        }
+      ],
+      "error_types": [],
+      "abstention": false
+    },
+    {
+      "case_id": "follow-05",
+      "kind": "follow_up",
+      "metrics": [
+        {
+          "metric": "ragas.faithfulness",
+          "score": 1.0,
+          "not_scored_reason": null
+        },
+        {
+          "metric": "ragas.answer_relevancy",
+          "score": 0.681818502578407,
+          "not_scored_reason": null
+        },
+        {
+          "metric": "ragas.reference_coverage",
+          "score": 1.0,
+          "not_scored_reason": null
+        }
+      ],
+      "error_types": [],
+      "abstention": false
+    },
+    {
+      "case_id": "follow-06",
+      "kind": "follow_up",
+      "metrics": [
+        {
+          "metric": "ragas.faithfulness",
+          "score": 1.0,
+          "not_scored_reason": null
+        },
+        {
+          "metric": "ragas.answer_relevancy",
+          "score": 0.5912790537786758,
+          "not_scored_reason": null
+        },
+        {
+          "metric": "ragas.reference_coverage",
+          "score": 1.0,
+          "not_scored_reason": null
+        }
+      ],
+      "error_types": [],
+      "abstention": false
+    },
+    {
+      "case_id": "follow-07",
+      "kind": "follow_up",
+      "metrics": [
+        {
+          "metric": "ragas.faithfulness",
+          "score": 1.0,
+          "not_scored_reason": null
+        },
+        {
+          "metric": "ragas.answer_relevancy",
+          "score": 0.7852524934569156,
+          "not_scored_reason": null
+        },
+        {
+          "metric": "ragas.reference_coverage",
+          "score": 1.0,
+          "not_scored_reason": null
+        }
+      ],
+      "error_types": [],
+      "abstention": false
+    },
+    {
+      "case_id": "follow-08",
+      "kind": "follow_up",
+      "metrics": [
+        {
+          "metric": "ragas.faithfulness",
+          "score": 1.0,
+          "not_scored_reason": null
+        },
+        {
+          "metric": "ragas.answer_relevancy",
+          "score": 0.7205044919532428,
+          "not_scored_reason": null
+        },
+        {
+          "metric": "ragas.reference_coverage",
+          "score": 1.0,
+          "not_scored_reason": null
+        }
+      ],
+      "error_types": [],
+      "abstention": false
+    }
+  ],
+  "aggregates": {
+    "ragas.faithfulness": {
+      "mean": 0.9555555555555556,
+      "scored": 30,
+      "total": 31
+    },
+    "ragas.answer_relevancy": {
+      "mean": 0.6348481994803017,
+      "scored": 31,
+      "total": 31
+    },
+    "ragas.reference_coverage": {
+      "mean": 0.8548387096774194,
+      "scored": 31,
+      "total": 31
+    }
+  },
+  "absent": [],
+  "configuration": "ca9214fcb95aab864c6f4a4f161e719e68d7236e13b6fb05a058f64f6a83e8e7"
+}
