@@ -54,6 +54,13 @@ def _scores(case: StoredCase) -> dict[str, float]:
     return {found.metric: found.score for found in case.metrics if found.score is not None}
 
 
+def _rank(case: StoredCase) -> int:
+    """Answered over partial refusal over abstention."""
+    if case.abstention:
+        return 0
+    return 1 if case.partial_refusal else 2
+
+
 def _metric_names(result: StoredResult) -> list[str]:
     names = [found.metric for case in result.cases for found in case.metrics]
     return list(dict.fromkeys([*result.aggregates, *names]))
@@ -80,6 +87,7 @@ def _empty(
         coverage_complete=None,
         incompatible=incompatible or [],
         lost_answers=[],
+        partial_refusals=[],
         gained_answers=[],
         missing_cases=[],
         absent_reasons=[],
@@ -150,12 +158,11 @@ def assess(
             else:
                 missing.append(case.case_id)
             continue
-        if case.abstention:
-            if not other.abstention:
-                gained.append(case.case_id)
-        elif other.abstention:
+        if _rank(other) > _rank(case):
+            gained.append(case.case_id)
+        elif _rank(other) < _rank(case):
             lost.append(case.case_id)
-        else:
+        elif not case.abstention:
             answered.append((case, other))
 
     gaps: list[CaseScoreGap] = []
@@ -234,6 +241,7 @@ def assess(
         coverage_complete=complete,
         incompatible=[],
         lost_answers=lost,
+        partial_refusals=[n for n in lost if n in after and after[n].partial_refusal],
         gained_answers=gained,
         missing_cases=missing,
         absent_reasons=[why[name] for name in [*lost, *missing] if name in why],

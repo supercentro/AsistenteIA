@@ -18,6 +18,8 @@ def test_the_ragas_header_metrics_and_requests_do_not_change() -> None:
         "source_footer": "removed",
         "abstentions": "apart",
         "citation_markers": "removed for relevancy and coverage",
+        "abstention_rule": "refusal-2",
+        "unusable_retries": 1,
     }
     assert list(report.header) == [
         "source_report", "source_sha256", "generator_model", "source_revision", "embedder",

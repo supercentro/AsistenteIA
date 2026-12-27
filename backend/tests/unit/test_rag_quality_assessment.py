@@ -385,3 +385,39 @@ def test_a_contradictory_absence_record_is_not_served(
     write(tmp_path, {"a.json": body(A, REFERENCE, absent=wrong)})
 
     assert RagQualityService(RagQualityRepository(tmp_path)).list_runs().unreadable_count == 1
+
+
+def classed(folder: Path, reference: str, run: str, score: float = 0.9) -> Assessment:
+    """One case moved from a class to another; `one` answered in both."""
+
+    def built(run_id: str, kind: str, value: float) -> dict[str, Any]:
+        held = body(run_id, {"one": 0.9, "two": "abstains" if kind == "abstention" else value})
+        if kind == "partial":
+            held["cases"][1]["partial_refusal"] = True
+        return held
+
+    base = built(A, reference, 0.9)
+    write(folder, {"a.json": base, "b.json": built(B, run, score)}, [calibration(base)])
+    service = RagQualityService(RagQualityRepository(folder))
+    return next(r.assessment for r in service.list_runs().runs if r.run_id == B)
+
+
+@pytest.mark.parametrize(
+    ("reference", "run", "status", "lost", "gained"),
+    [
+        ("answered", "partial", "regression", ["two"], []),
+        ("answered", "abstention", "regression", ["two"], []),
+        ("partial", "abstention", "regression", ["two"], []),
+        ("abstention", "partial", "review", [], ["two"]),
+        ("partial", "answered", "review", [], ["two"]),
+        ("partial", "partial", "ok", [], []),
+    ],
+)
+def test_classes_rank_answered_over_partial_over_abstention(
+    tmp_path: Path, reference: str, run: str, status: str, lost: list[str], gained: list[str]
+) -> None:
+    found = classed(tmp_path, reference, run)
+
+    assert (found.status, found.lost_answers, found.gained_answers) == (status, lost, gained)
+    assert found.partial_refusals == (["two"] if lost and run == "partial" else [])
+    assert found.metrics[0].paired_cases == (2 if reference == run == "partial" else 1)

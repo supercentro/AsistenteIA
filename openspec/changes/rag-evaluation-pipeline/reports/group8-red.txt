@@ -1,0 +1,58 @@
+
+=================================== ERRORS ====================================
+______________ ERROR collecting tests/unit/test_refusal_rule.py _______________
+ImportError while importing test module 'C:\Trabajo\Cursos\Liders\New folder\Proyecto_Final_entrega1\Proyecto_Final\AsistenteIA-kan8-f2-wt\backend\tests\unit\test_refusal_rule.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\<user>\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\importlib\__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\unit\test_refusal_rule.py:11: in <module>
+    from tests.evaluation.judge.answers import classify_refusal, is_abstention
+E   ImportError: cannot import name 'classify_refusal' from 'tests.evaluation.judge.answers' (C:\Trabajo\Cursos\Liders\New folder\Proyecto_Final_entrega1\Proyecto_Final\AsistenteIA-kan8-f2-wt\backend\tests\evaluation\judge\answers.py)
+_______________ ERROR collecting tests/unit/test_judge_retry.py _______________
+ImportError while importing test module 'C:\Trabajo\Cursos\Liders\New folder\Proyecto_Final_entrega1\Proyecto_Final\AsistenteIA-kan8-f2-wt\backend\tests\unit\test_judge_retry.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\<user>\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\importlib\__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\unit\test_judge_retry.py:10: in <module>
+    from tests.evaluation.judge.resume import retried_of, scores_of
+E   ImportError: cannot import name 'retried_of' from 'tests.evaluation.judge.resume' (C:\Trabajo\Cursos\Liders\New folder\Proyecto_Final_entrega1\Proyecto_Final\AsistenteIA-kan8-f2-wt\backend\tests\evaluation\judge\resume.py)
+=========================== short test summary info ===========================
+ERROR tests/unit/test_refusal_rule.py
+ERROR tests/unit/test_judge_retry.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!
+2 errors in 0.55s
+ragas: failed
+FAILED tests/unit/test_calibration.py::test_a_case_of_another_class_does_not_widen_the_noise
+FAILED tests/unit/test_calibration.py::test_the_reference_of_a_calibrated_series_is_its_earliest_run[a-later-one-s1.json-dates1-True]
+FAILED tests/unit/test_calibration.py::test_the_reference_of_a_calibrated_series_is_its_earliest_run[unordered-s0.json-dates2-True]
+FAILED tests/unit/test_rag_quality_assessment.py::test_classes_rank_answered_over_partial_over_abstention[answered-partial-regression-lost0-gained0]
+FAILED tests/unit/test_rag_quality_assessment.py::test_classes_rank_answered_over_partial_over_abstention[answered-abstention-regression-lost1-gained1]
+FAILED tests/unit/test_rag_quality_assessment.py::test_classes_rank_answered_over_partial_over_abstention[partial-abstention-regression-lost2-gained2]
+FAILED tests/unit/test_rag_quality_assessment.py::test_classes_rank_answered_over_partial_over_abstention[abstention-partial-review-lost3-gained3]
+FAILED tests/unit/test_rag_quality_assessment.py::test_classes_rank_answered_over_partial_over_abstention[partial-answered-review-lost4-gained4]
+FAILED tests/unit/test_rag_quality_assessment.py::test_classes_rank_answered_over_partial_over_abstention[partial-partial-ok-lost5-gained5]
+FAILED tests/unit/test_pipeline.py::test_a_stage_that_crashes_keeps_its_reservation_out_of_the_next_one
+FAILED tests/unit/test_pipeline.py::test_the_first_engine_cannot_use_what_the_second_has_planned
+11 failed, 96 passed in 7.13s
+     × names a lost answer that became a partial refusal 112ms
+     × marks a partial refusal apart from answers and abstentions, with its score 193ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/pages/AdminQuality.test.tsx > Quality screen > marks a partial refusal apart from answers and abstentions, with its score
+Error: [2mexpect([22m[31melement[39m[2m).toHaveTextContent()[22m
+ FAIL  src/pages/AdminQualityAssessment.test.tsx > Why a case is missing > names a lost answer that became a partial refusal
+Error: [2mexpect([22m[31melement[39m[2m).toHaveTextContent()[22m
+      Tests  2 failed | 36 passed (38)
+FAILED tests/unit/test_refusal_rule.py::test_short_content_behind_a_refusal_wording_is_not_an_abstention[El material no contiene informaci\xf3n sobre el puerto de HTTPS (
+FAILED tests/unit/test_refusal_rule.py::test_short_content_behind_a_refusal_wording_is_not_an_abstention[El material no contiene informaci\xf3n sobre el puerto\u2014es el
+FAILED tests/unit/test_refusal_rule.py::test_short_content_behind_a_refusal_wording_is_not_an_abstention[El material no contiene informaci\xf3n sobre el puerto de HTTPS e
+FAILED tests/unit/test_refusal_rule.py::test_a_plain_refusal_in_other_words_is_an_abstention[El material no especifica cu\xe1ndo se public\xf3 la norma.]
+FAILED tests/unit/test_refusal_rule.py::test_a_plain_refusal_in_other_words_is_an_abstention[El material no indica d\xf3nde se almacena la clave.]
+FAILED tests/unit/test_refusal_rule.py::test_a_plain_refusal_in_other_words_is_an_abstention[El material no contiene nada sobre ese protocolo.]
+FAILED tests/unit/test_refusal_rule.py::test_a_plain_refusal_in_other_words_is_an_abstention[El material no contiene la definici\xf3n de grafo.]
+FAILED tests/unit/test_refusal_rule.py::test_a_plain_refusal_in_other_words_is_an_abstention[Los documentos no contienen informaci\xf3n sobre ese tema, por lo que no pued
+FAILED tests/unit/test_pipeline.py::test_two_runs_in_directories_of_the_same_name_keep_their_own_record
+9 failed, 181 passed in 6.02s

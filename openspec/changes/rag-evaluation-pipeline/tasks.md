@@ -46,9 +46,24 @@ No task of groups 0 to 7 calls Gemini or changes `.github/`. Tests come first in
 - [x] 7.1 Step N+4: `docs/development_guide.md`, `docs/technical-debt.md` (TD-121 and the new limits)
 - [x] 7.2 Final gates of base-standards §9, `openspec validate --strict`, Pull Request
 
-## 8. Real measurement (each step needs the owner's authorisation; blocked until then)
+## 8. Integrity after the pilot run (no Gemini call; tests first, failing run recorded)
 
-- [ ] 8.1 Read the current daily limit and show the plan to the owner
-- [ ] 8.2 Three runs of one frozen revision, on separate days, one authorisation each (at most 300 requests each)
-- [ ] 8.3 `calibrate`; present noise, threshold and answer changes; the owner decides what is published and which run is the reference
-- [ ] 8.4 Publish the approved files and entries in a reviewed Pull Request; update TD-121
+- [x] 8.1 Work on `feature/rag-eval-calibration-integrity`, created from `main`
+- [x] 8.2 Keep the pilot: copy `run-1` (reports, results, assessment, traces, ledgers, `run.json`) to `reports/pilot-run-1/` with a SHA-256 list and a summary, and commit the spent entry of the pipeline ledger with the authorisation back to the spent figure
+- [x] 8.3 Fixture corpus from the archived and pilot answers with the class of each text, labelled by reading before the rule is written; present the classes to the owner before the Pull Request
+- [x] 8.4 Failing tests, then rule `refusal-2`, the case flag and the metric setting in export, both engines and result files
+- [x] 8.5 Failing tests, then the single retry of an unusable score (value-blind, margin, resume, records, plan text) in both engines
+- [x] 8.6 Failing tests, then `calibrate` pairing by class and reporting changes, and the reference-by-order check
+- [x] 8.7 Failing tests, then the application: stored flag, lost and gained rules, paired means, `docs/api-spec.yml`, case mark in the screen; archived results unchanged
+- [x] 8.8 Offline rehearsal with a stand-in that returns an unusable output once and twice; Docker resources before and after
+- [x] 8.9 Rerun the verification of group 6 (suites with database state, curl, browser) and reports
+- [x] 8.10 Independent adversarial review (classification leniency, retry, calibration selection); fix blockers and majors
+- [x] 8.11 `docs/development_guide.md`, `docs/technical-debt.md` (TD-121, TD-122); gates of base-standards §9; `openspec validate --strict`; Pull Request
+- [ ] 8.12 Tag the images of the new revision and show the plan and the request margin to the owner
+
+## 9. Real measurement (each step needs the owner's authorisation; blocked until then)
+
+- [ ] 9.1 Read the current daily limit and show the plan to the owner
+- [ ] 9.2 Three whole runs of the new frozen revision, on separate days, one authorisation each (at most 300 requests each); the pilot does not count, and a run that is not whole is replaced only with a new authorisation
+- [ ] 9.3 `calibrate`; present noise, threshold, class changes, retries and every real run with its state; the owner decides what is published and which run is the reference
+- [ ] 9.4 Publish the approved files and entries in a reviewed Pull Request; update TD-121

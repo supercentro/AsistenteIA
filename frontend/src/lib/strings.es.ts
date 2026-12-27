@@ -122,6 +122,7 @@ export const strings = {
       drops: 'Casos con caída',
       why: {
         abstained: 'se abstuvo',
+        partial_refusal: 'negativa parcial',
         unrecorded: 'sin motivo registrado',
         retrieved_nothing: 'no recuperó material',
         answer_call_failed: 'falló la llamada',
@@ -198,6 +199,7 @@ export const strings = {
       kinds: { answerable: 'Directa', follow_up: 'Seguimiento' } as Record<string, string>,
       errorTypes: 'Tipos de error',
       abstention: 'Abstención',
+      partialRefusal: 'Negativa parcial',
       answered: 'Contestada',
       answer: 'Respuesta',
       none: 'Ninguno',

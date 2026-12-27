@@ -1836,11 +1836,12 @@ components:
         withheld: { type: string, nullable: true, enum: [abstention] }
     CaseResult:
       type: object
-      required: [case_id, kind, abstention, error_types, classification, metrics]
+      required: [case_id, kind, abstention, partial_refusal, error_types, classification, metrics]
       properties:
         case_id: { type: string }
         kind: { type: string }
         abstention: { type: boolean }
+        partial_refusal: { type: boolean, description: "Says the material lacks it and then more; judged and in the means. False for results recorded without the flag" }
         error_types: { type: array, items: { type: string } }
         classification:
           type: string
@@ -1908,7 +1909,7 @@ components:
         A run against the one reference run of its comparability series. Only what a run records is
         observed: a case or score that is not there is a gap, never a loss. `ok` needs complete
         coverage and calibrated thresholds.
-      required: [status, reference_run_id, calibrated, coverage_complete, incompatible, lost_answers, gained_answers, missing_cases, absent_reasons, lost_scores, reference_missing_cases, reference_unscored, review_cases, metrics]
+      required: [status, reference_run_id, calibrated, coverage_complete, incompatible, lost_answers, partial_refusals, gained_answers, missing_cases, absent_reasons, lost_scores, reference_missing_cases, reference_unscored, review_cases, metrics]
       properties:
         status:
           type: string
@@ -1917,7 +1918,8 @@ components:
         calibrated: { type: boolean }
         coverage_complete: { type: boolean, nullable: true, description: "Null when nothing was compared" }
         incompatible: { type: array, items: { type: string } }
-        lost_answers: { type: array, items: { type: string }, description: "Answered in the reference; here an abstention, or absent because nothing was retrieved" }
+        lost_answers: { type: array, items: { type: string }, description: "Recorded in a lower class than in the reference (answered, then partial refusal, then abstention), or not abstained there and absent because nothing was retrieved" }
+        partial_refusals: { type: array, items: { type: string }, description: "The lost answers whose class in this run is partial refusal" }
         gained_answers: { type: array, items: { type: string } }
         missing_cases: { type: array, items: { type: string }, description: "Reference cases the run does not hold, for a technical or unrecorded reason" }
         absent_reasons: { type: array, items: { $ref: '#/components/schemas/AbsentCase' }, description: "Why a lost or missing case is not in the run, when recorded" }

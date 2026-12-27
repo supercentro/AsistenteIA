@@ -3,3 +3,6 @@
 # The RAG judge pins the SHA-256 of the golden set v0.2 over the bytes of the checkout, approved on a CRLF
 # working copy, and v0.3 must hold the same corpus bytes: every checkout must hold the same bytes.
 backend/tests/evaluation/golden_set*/** text eol=crlf
+
+# Evidence of the pilot run: stored byte for byte, its SHA256SUMS must verify on every checkout.
+**/reports/pilot-run-1/** -text

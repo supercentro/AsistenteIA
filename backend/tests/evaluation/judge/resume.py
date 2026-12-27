@@ -89,8 +89,15 @@ def load_earlier(directory: Path, made_by: Mapping[str, str]) -> list[dict[str, 
         recorded = json.loads((directory / MANIFEST).read_text(encoding="utf-8"))
         trace = json.loads((directory / TRACE).read_text(encoding="utf-8"))
         different = sorted(key for key, value in made_by.items() if recorded.get(key) != value)
+        # An unusable output followed by anything else was a second attempt, even a lost one.
+        again = retried_of([e for e in trace if {"run", "case_id", "metric", "outcome"} <= set(e)])
         entries = [
             {"reused_from": directory.name, **entry}
+            | (
+                {"retried": True}
+                if (entry["run"], entry["case_id"], entry["metric"]) in again
+                else {}
+            )
             for entry in trace
             if {"run", "case_id", "metric"} <= set(entry) and _final(entry)
         ]
@@ -112,6 +119,21 @@ def scores_of(entries: list[dict[str, Any]]) -> dict[tuple[str, str, str], float
         for e in entries
         if e["metric"] != ERROR_METRIC
     }
+
+
+def retried_of(entries: list[dict[str, Any]]) -> set[tuple[str, str, str]]:
+    """The metrics that already had their second attempt: an unusable output and then another."""
+    seen: set[tuple[str, str, str]] = set()
+    twice: set[tuple[str, str, str]] = set()
+    for entry in entries:
+        key = (entry["run"], entry["case_id"], entry["metric"])
+        if entry["metric"] == ERROR_METRIC:
+            continue
+        if key in seen or entry.get("retried"):
+            twice.add(key)
+        elif entry["outcome"] == "unusable":
+            seen.add(key)
+    return twice
 
 
 def types_of(entries: list[dict[str, Any]]) -> dict[tuple[str, str], list[str]]:

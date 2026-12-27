@@ -1,6 +1,7 @@
 """`score.py` against the loopback stand-in: the offline rehearsal of a pipeline run.
 
-No key, no cost, no network. `--fail-after N` makes the stand-in refuse every request after N.
+No key, no cost, no network. `--fail-after N` makes the stand-in refuse every request after N;
+`--unusable N` makes its first N answers ones no score can be read from.
 """
 
 import sys
@@ -13,11 +14,14 @@ from verify_offline import STATUS, Stub
 
 class Limited(Stub):
     left: int | None = None
+    unusable = 0
 
     def do_POST(self) -> None:  # noqa: N802 - name required by the standard library
         if Limited.left is not None:
             STATUS["code"] = 200 if Limited.left > 0 else 500
             Limited.left -= 1
+        STATUS["shape"] = "out of range" if Limited.unusable > 0 else "good"
+        Limited.unusable -= 1
         super().do_POST()
 
 
@@ -26,6 +30,10 @@ def main() -> int:
     if "--fail-after" in arguments:
         at = arguments.index("--fail-after")
         Limited.left = int(arguments[at + 1])
+        del arguments[at : at + 2]
+    if "--unusable" in arguments:
+        at = arguments.index("--unusable")
+        Limited.unusable = int(arguments[at + 1])
         del arguments[at : at + 2]
     server = ThreadingHTTPServer(("127.0.0.1", 0), Limited)
     threading.Thread(target=server.serve_forever, daemon=True).start()

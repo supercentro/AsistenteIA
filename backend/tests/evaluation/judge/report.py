@@ -57,6 +57,13 @@ def render_markdown(report: ScoringReport) -> str:
             for n in names
         )
         lines.append(f"| {case.case_id} | {case.kind} | {cells} |")
+    twice = [f"{case.case_id}: {', '.join(case.retried)}" for case in report.cases if case.retried]
+    if twice:
+        lines += ["", "## Asked a second time (the first output gave no score)", ""]
+        lines += [f"- {item}" for item in twice]
+    partial = [case.case_id for case in report.cases if case.partial_refusal]
+    if partial:
+        lines += ["", "## Partial refusals (judged, in the means)", "", ", ".join(partial)]
     if report.errors:
         lines += ["", "## Errors", ""]
         lines += [

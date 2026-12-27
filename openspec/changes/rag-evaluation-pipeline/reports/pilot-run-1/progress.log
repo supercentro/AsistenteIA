@@ -1,0 +1,11 @@
+[2026-12-26 18:17:29] start pid=30308 REAL RUN
+retrieval: done
+answers: done
+export: done
+ragas: done
+deepeval: done
+ragasresult: done
+deepevalresult: done
+assess: done
+run complete; 238 requests; C:\Trabajo\Cursos\Liders\kan8-runs\run-1
+[2026-12-26 18:58:13] end exit=0

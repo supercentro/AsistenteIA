@@ -3279,6 +3279,8 @@ export interface components {
             case_id: string;
             kind: string;
             abstention: boolean;
+            /** @description Says the material lacks it and then more; judged and in the means. False for results recorded without the flag */
+            partial_refusal: boolean;
             error_types: string[];
             /**
              * @description An empty error_types means no error only when recorded.
@@ -3348,8 +3350,10 @@ export interface components {
             /** @description Null when nothing was compared */
             coverage_complete: boolean | null;
             incompatible: string[];
-            /** @description Answered in the reference; here an abstention, or absent because nothing was retrieved */
+            /** @description Recorded in a lower class than in the reference (answered, then partial refusal, then abstention), or not abstained there and absent because nothing was retrieved */
             lost_answers: string[];
+            /** @description The lost answers whose class in this run is partial refusal */
+            partial_refusals: string[];
             gained_answers: string[];
             /** @description Reference cases the run does not hold, for a technical or unrecorded reason */
             missing_cases: string[];

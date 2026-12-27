@@ -70,7 +70,7 @@ A real run SHALL require an explicit flag, a pipeline ledger with an unused owne
 - **THEN** no provider request is made
 
 ### Requirement: A cut run is resumed without paying twice
-A run SHALL be resumable in its directory, keeping its finished stages and their files, with a new authorisation, only when golden set, references, models, settings, tool versions, code revision and kind of endpoint are unchanged. Obtained answers, abstentions included, and obtained or unusable scores SHALL NOT be requested again.
+A run SHALL be resumable in its directory, keeping its finished stages and their files, with a new authorisation, only when golden set, references, models, settings, tool versions, code revision and kind of endpoint are unchanged. Obtained answers, abstentions included, and obtained scores or scores that stayed unusable after their second attempt SHALL NOT be requested again.
 
 #### Scenario: Resume after a provider cut
 - **WHEN** a run cut during the answers is resumed
@@ -87,6 +87,29 @@ A run SHALL be resumable in its directory, keeping its finished stages and their
 #### Scenario: Damaged checkpoint
 - **WHEN** the checkpoint cannot be read
 - **THEN** the resume is refused; it never starts again silently
+
+### Requirement: An unusable score gets one more attempt
+When a judge output gives no score, the same metric of the same case SHALL be asked at most once more. A score SHALL never be asked again, whatever its value. The attempt SHALL be counted against the reservation, SHALL NOT use requests planned for another case or a later stage, and SHALL be recorded in the report and in the result file. No value SHALL be assumed for a score that stays missing.
+
+#### Scenario: Unusable and then scored
+- **WHEN** the first output of a metric is unusable and the second gives a score
+- **THEN** that score is stored and the case and metric are listed as retried
+
+#### Scenario: Unusable twice
+- **WHEN** both outputs are unusable
+- **THEN** the score stays missing, no further request is made for it, and a resume makes none
+
+#### Scenario: Second attempt lost to the provider
+- **WHEN** the second request fails before giving an output
+- **THEN** the attempt is still recorded and no third request is made, resumes included
+
+#### Scenario: Low score
+- **WHEN** a metric gives a usable score of zero
+- **THEN** it is stored and not asked again
+
+#### Scenario: No margin
+- **WHEN** a second attempt would use requests planned for a later stage or exceed the reservation
+- **THEN** it is not sent and the score stays missing
 
 ### Requirement: Retrieval is checked before paying
 The retrieval check SHALL run before the first provider request. A result other than `ok` or `review` SHALL stop the run unless the operator names that result as accepted.
@@ -118,7 +141,7 @@ A rehearsal SHALL run every stage with a fake generator and a loopback judge, wi
 - **THEN** it reads `not_comparable`, and it is not accepted as published data
 
 ### Requirement: Calibration is derived from repeated runs
-A command SHALL derive, per series and metric, the noise and the mean threshold from at least three result files of the same series, revision, generator model and recorded configuration, and SHALL report the cases that changed between answered and abstained. It SHALL call no provider and change no published file.
+A command SHALL derive, per series and metric, the noise and the mean threshold from at least three whole result files of the same series, revision, generator model and recorded configuration. A case SHALL be paired between two runs only when it is of the same class in both, answered or partial refusal; the command SHALL report every case whose class differs between runs. It SHALL call no provider and change no published file.
 
 #### Scenario: Enough comparable runs
 - **WHEN** three compatible runs are given
@@ -135,3 +158,29 @@ A command SHALL derive, per series and metric, the noise and the mean threshold 
 #### Scenario: Partial run
 - **WHEN** one of the runs has absent cases or lost scores
 - **THEN** it refuses: noise is measured only over whole runs
+
+#### Scenario: Behaviour changes between runs
+- **WHEN** a case is answered in one run and a partial refusal in another
+- **THEN** that pair does not widen the noise or the mean threshold and the case is reported
+
+#### Scenario: A whole run left out
+- **WHEN** a shipped calibration omits a whole run of its configuration that the run record lists
+- **THEN** the publication is not acceptable
+
+### Requirement: The reference is chosen by order, never by figures
+For each engine, the reference of a calibrated series SHALL be the earliest of its measurement runs, by date. Every measurement run is whole, of the provider and of the same configuration. No score, mean, count of answers or verdict SHALL take part. A run SHALL be left out only for a reason that does not depend on its figures: not whole, answer problems, retrieval check not `ok`, or interrupted. Two measurement runs of the same date SHALL be refused.
+
+#### Scenario: A later run scores higher
+- **WHEN** a shipped reference of a calibrated series is not its earliest measurement run
+- **THEN** the automated suite fails
+
+#### Scenario: Unordered runs
+- **WHEN** the earliest date is shared by two measurement runs
+- **THEN** no reference can be shipped for that series
+
+### Requirement: A pilot run is evidence only
+The pilot run SHALL be kept with the digests of its files and SHALL NOT be a reference, a calibration input or published quality data.
+
+#### Scenario: Calibration given the pilot
+- **WHEN** the pilot is given with runs of the new rules
+- **THEN** it is refused: it is of another series and configuration

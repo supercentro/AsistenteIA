@@ -1,0 +1,9 @@
+160 judge requests planned (cap 250)
+requests: 159
+report: /run/ragas/run-20261226T213222Z-full/2026-12-26-rag-quality-ragas-f0f8628.md
+report: /run/ragas/run-20261226T213222Z-full/2026-12-26-rag-quality-ragas-f0f8628.json
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 9842.65it/s]
+
+exit 0

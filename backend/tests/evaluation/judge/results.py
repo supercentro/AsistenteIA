@@ -63,6 +63,13 @@ def convert(
                 ],
                 "error_types": errors.get(case["case_id"], {}).get("types", []),
                 "abstention": case["abstention"],
+                # Written only when there is something to say: older reports convert as before.
+                **({"partial_refusal": True} if case.get("partial_refusal") else {}),
+                **(
+                    {"retried_metrics": [f"{engine}.{name}" for name in case["retried"]]}
+                    if case.get("retried")
+                    else {}
+                ),
             }
             for case in report["cases"]
         ]
@@ -87,7 +94,9 @@ def convert(
             },
             "metric_settings": head["metric_settings"],
             "requests": body["requests"],
-            "judge_tokens": body["judge_tokens"],
+            # A resume that reused everything sent nothing: that is zero tokens, not unknown ones.
+            "judge_tokens": body["judge_tokens"]
+            or ({"input": 0, "output": 0} if body["requests"] == 0 else {}),
             "cases": cases,
             "aggregates": {f"{engine}.{name}": item for name, item in report["aggregates"].items()},
         }

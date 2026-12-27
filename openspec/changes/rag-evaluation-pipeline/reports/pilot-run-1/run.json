@@ -1,0 +1,38 @@
+{
+ "fingerprint": {
+  "code": "1b438289f0ac1f933b54fbb97eb807342b263dc97d7e3f568e1a7d4b6e5d05d2",
+  "revision": "f0f8628",
+  "generator_model": "gemini-3.1-flash-lite",
+  "judge_model": "gemini-3.1-flash-lite",
+  "embedder": "local",
+  "endpoint": "provider",
+  "chunker": "ba2bfaa6de8b57a261dc46afa4f48af9774365350683c1c60db0a8f64caf7693",
+  "image_backend": "sha256:e9b9db8c6c8926b68ac9631aa4fd87c92a1e0af1212bffb93ce5820d4671ec73",
+  "image_ragas": "sha256:27cced6d65f085c3919d7e7e7498a3648db7dd1edd6d91b02298bb2e4aeb09f2",
+  "image_deepeval": "sha256:8d2a65495c6a848891b8cfb869f4df2274c3740f28dba84349b04c989d08f45b",
+  "image_database": "sha256:47af0b65960b14f1c6945aa4ccae37836c632e9a6fe0eea9160936e616e5b2e9"
+ },
+ "configuration": "ca9214fcb95aab864c6f4a4f161e719e68d7236e13b6fb05a058f64f6a83e8e7",
+ "endpoint": "provider",
+ "stages": {
+  "retrieval": "done",
+  "answers": "done",
+  "export": "done",
+  "ragas": "done",
+  "deepeval": "done",
+  "ragasresult": "done",
+  "deepevalresult": "done",
+  "assess": "done"
+ },
+ "reports": {
+  "ragas": "/run/ragas/run-20261226T213222Z-full/2026-12-26-rag-quality-ragas-f0f8628.json",
+  "deepeval": "/run/deepeval/run-20261226T215322Z-regression/2026-12-26-rag-quality-deepeval-f0f8628.json"
+ },
+ "attempts": 1,
+ "retrieval": "ok",
+ "problems": [],
+ "status": "complete",
+ "requests": [
+  238
+ ]
+}

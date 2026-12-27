@@ -165,6 +165,7 @@ class RagQualityService:
                     case_id=case.case_id,
                     kind=case.kind,
                     abstention=case.abstention,
+                    partial_refusal=case.partial_refusal,
                     error_types=case.error_types,
                     classification=_classification(run, case),
                     metrics=[_metric(m, _withheld(result, case)) for m in case.metrics],

@@ -374,7 +374,7 @@ def test_a_killed_stage_leaves_its_reservation_spent_and_removes_only_its_own(
     with pytest.raises(KeyboardInterrupt):
         run(docker, real(tmp_path))
 
-    assert spent(tmp_path) == MODEL_CASES + 250
+    assert spent(tmp_path) == 300 - 64  # the first engine never holds what the second planned
     assert docker.alive == set()
     removed = [c for c in docker.commands if c[1] == "rm" or c[1:3] == ["network", "rm"]]
     assert removed and all("aeval-" in command[-1] for command in removed)
@@ -459,7 +459,7 @@ def test_a_stage_that_crashes_keeps_its_reservation_out_of_the_next_one(
     assert run(docker, real(tmp_path)) == 1
 
     deepeval = next(c for c in docker.commands if "--regression" in c)
-    left = 300 - MODEL_CASES - 250
+    left = 2 * 32  # the judged cases of the golden set, never used by the engine before
     assert int(deepeval[deepeval.index("--max-requests") + 1]) == left
     assert spent(tmp_path) <= 300
 
@@ -568,3 +568,40 @@ def test_a_docker_warning_does_not_become_part_of_the_image_id() -> None:
         return Result(0, "sha256:abc\nWARNING: something on stderr\n")
 
     assert Environment(warns, {}, internal=False).image_id("x") == "sha256:abc"
+
+
+def test_the_first_engine_cannot_use_what_the_second_has_planned(
+    docker: FakeDocker, tmp_path: Path
+) -> None:
+    ledger(tmp_path)
+
+    assert run(docker, real(tmp_path)) == 0
+
+    ragas = next(c for c in docker.commands if "full" in c)
+    assert int(ragas[ragas.index("--max-requests") + 1]) == 300 - MODEL_CASES - 64
+
+
+def test_every_real_run_is_recorded_next_to_the_ledger(docker: FakeDocker, tmp_path: Path) -> None:
+    ledger(tmp_path)
+
+    assert run(docker, real(tmp_path)) == 0
+
+    (found,) = json.loads((tmp_path / "pipeline-runs.json").read_text(encoding="utf-8"))
+    assert found["run"] == "run" and found["status"] == "complete"
+    assert set(found["results"]) <= {"ragas", "deepeval"} and found["configuration"]
+
+
+def test_two_runs_in_directories_of_the_same_name_keep_their_own_record(
+    docker: FakeDocker, tmp_path: Path
+) -> None:
+    path = ledger(tmp_path)
+    for day in ("monday", "tuesday"):
+        (tmp_path / day).mkdir()
+        body = json.loads(path.read_text(encoding="utf-8"))
+        body["authorised_total"] = body["spent"] + 300
+        path.write_text(json.dumps(body), encoding="utf-8")
+        assert run(docker, real(tmp_path, "--run-dir", str(tmp_path / day / "run"))) == 0
+
+    recorded = json.loads((tmp_path / "pipeline-runs.json").read_text(encoding="utf-8"))
+    assert [found["run"] for found in recorded] == ["run", "run"]
+    assert len({found["id"] for found in recorded}) == 2
