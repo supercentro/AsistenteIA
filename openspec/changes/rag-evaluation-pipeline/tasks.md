@@ -58,7 +58,7 @@ No task of groups 0 to 7 calls Gemini or changes `.github/`. Tests come first in
 - [x] 8.8 Offline rehearsal with a stand-in that returns an unusable output once and twice; Docker resources before and after
 - [x] 8.9 Rerun the verification of group 6 (suites with database state, curl, browser) and reports
 - [x] 8.10 Independent adversarial review (classification leniency, retry, calibration selection); fix blockers and majors
-- [ ] 8.11 `docs/development_guide.md`, `docs/technical-debt.md` (TD-121, TD-122); gates of base-standards §9; `openspec validate --strict`; Pull Request
+- [x] 8.11 `docs/development_guide.md`, `docs/technical-debt.md` (TD-121, TD-122); gates of base-standards §9; `openspec validate --strict`; Pull Request
 - [ ] 8.12 Tag the images of the new revision and show the plan and the request margin to the owner
 
 ## 9. Real measurement (each step needs the owner's authorisation; blocked until then)
