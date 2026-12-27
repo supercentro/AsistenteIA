@@ -236,3 +236,52 @@ The diagnostic SHALL report each attempt and, per input, `reproducible` (two or 
 #### Scenario: Not reproduced
 - **WHEN** the three attempts of an input give a score
 - **THEN** the report says `not reproduced` and does not call the problem solved
+
+### Requirement: Output formats are compared under the same conditions
+A comparison command SHALL replay faithfulness of the two archived inputs five times with the function call of a measurement run and five times with a JSON schema response, alternating, at most 50 requests, under its own authorisation. Model, prompt, settings, token limit and code SHALL be the same in both.
+
+#### Scenario: Nothing is adopted
+- **WHEN** the comparison ends
+- **THEN** the format, model and token limit of the pipeline are unchanged, and no result file, run record, reference or calibration was written
+
+#### Scenario: Requests differ only in the format
+- **WHEN** the two bodies of an input are compared offline
+- **THEN** only the fields that declare the output format differ, and the control body is that of a measurement run
+
+#### Scenario: Pipeline unchanged
+- **WHEN** a pipeline run or a scorer is asked for after this change
+- **THEN** it sends the function call and offers no way to choose the other format
+
+#### Scenario: Expected failures do not stop it
+- **WHEN** four attempts in a row give no score
+- **THEN** the comparison continues within its cap
+
+#### Scenario: Not authorised
+- **WHEN** the comparison is asked without a standing authorisation
+- **THEN** no request is made
+
+### Requirement: Extracted statements are checked against a fixed list
+The comparison SHALL report the statements of every attempt in a sheet that shows no format or score, with the key apart. A format SHALL meet the criteria only when every attempt on both inputs is complete, parseable, not empty, covers every claim of the list fixed before running, states nothing the answer does not say and gives one verdict per statement. Claims SHALL be matched by meaning, not by wording. The marks SHALL be confirmed by the owner.
+
+#### Scenario: Another wording
+- **WHEN** a statement says a claim of the list in other words
+- **THEN** the claim is covered
+
+#### Scenario: A claim is missing
+- **WHEN** an attempt leaves out one claim of the list
+- **THEN** the format does not meet the criteria
+
+#### Scenario: A statement is added or inverted
+- **WHEN** a statement says something the answer does not say
+- **THEN** the format does not meet the criteria
+
+#### Scenario: A score is not proof
+- **WHEN** an attempt gives a score from incomplete statements
+- **THEN** the format does not meet the criteria
+
+### Requirement: The comparison reads by rules fixed beforehand
+The comparison SHALL read `does not meet` when an answered attempt of the schema format fails a criterion; otherwise `inconclusive` when the control gave no score fewer than two times on an input or an attempt was not answered or never sent; otherwise `meets`. No measurement run SHALL start before the owner has decided on its report.
+
+#### Scenario: Control does not fail
+- **WHEN** the function call gives a score in four or five attempts of an input
+- **THEN** the comparison reads `inconclusive`

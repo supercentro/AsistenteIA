@@ -20,6 +20,7 @@ Phase 1 decides whether a stored judged run got worse, but no new run can be pro
 - After the second pilot run (2026-12-27): one more attempt for an answer call that fails for a passing reason, taken from the margin of the reservation.
 - After the second pilot run: every provider request records its duration and outcome, and an unusable judge output is kept in the trace.
 - Before the new calibration: a bounded RAGAS diagnostic on the two archived inputs that gave no score, with its own authorisation; the owner reads it before any measurement run. Model, evaluation format and token limits do not change.
+- After `diagnostic-1` (2026-12-27, both inputs `reproducible`): a second diagnostic compares, on the same two inputs, the function call of today with a JSON schema response, and checks the extracted statements against a list fixed beforehand. It adopts nothing: the pipeline keeps its format, model and token limit.
 
 Out of scope: running or uploading evaluations from the product, any provider call from CI or a test, changes to the CI workflow, real conversations or real data, a new golden set, another judge or generator model, changing a reference or publishing a result automatically, a gate that blocks merges, any database change.
 
