@@ -78,7 +78,7 @@ No task of groups 0 to 9, except 9.8, calls Gemini or changes `.github/`. Tests 
 - [x] 10.2 Failing tests, then the schema format reachable from the diagnostic only; the body of a measurement run stays byte identical (`verify_offline.py`)
 - [x] 10.3 Failing tests, then the comparison command: arms, order, cap, ledger mode, stop rules, review sheet and key, reading
 - [x] 10.4 Offline rehearsal: request bodies of both arms compared field by field, unusable, empty and lost outputs; Docker resources before and after
-- [ ] 10.5 Gates of base-standards §9, independent adversarial review, documentation (`development_guide.md`, TD-118, TD-122), `openspec validate --strict`, Pull Request
+- [x] 10.5 Gates of base-standards §9, independent adversarial review, documentation (`development_guide.md`, TD-118, TD-122), `openspec validate --strict`, Pull Request
 - [ ] 10.6 With the owner's authorisation: tag the images of the merged revision, show the plan, run the comparison once (at most 50 requests), present the sheet, then the reading; the owner decides
 
 ## 11. Real measurement (each step needs the owner's authorisation; blocked until 10.6 is decided)
