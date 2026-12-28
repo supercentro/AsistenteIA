@@ -1,0 +1,70 @@
+{
+ "reading": "meets",
+ "control_without_output": {
+  "follow-02": 5,
+  "ans-hi04": 5
+ },
+ "unanswered": 0,
+ "faults": [
+  {
+   "arm": "tools",
+   "case_id": "follow-02",
+   "repeat": 1,
+   "fault": "no usable output"
+  },
+  {
+   "arm": "tools",
+   "case_id": "ans-hi04",
+   "repeat": 1,
+   "fault": "no usable output"
+  },
+  {
+   "arm": "tools",
+   "case_id": "follow-02",
+   "repeat": 2,
+   "fault": "no usable output"
+  },
+  {
+   "arm": "tools",
+   "case_id": "ans-hi04",
+   "repeat": 2,
+   "fault": "no usable output"
+  },
+  {
+   "arm": "tools",
+   "case_id": "follow-02",
+   "repeat": 3,
+   "fault": "no usable output"
+  },
+  {
+   "arm": "tools",
+   "case_id": "ans-hi04",
+   "repeat": 3,
+   "fault": "no usable output"
+  },
+  {
+   "arm": "tools",
+   "case_id": "follow-02",
+   "repeat": 4,
+   "fault": "no usable output"
+  },
+  {
+   "arm": "tools",
+   "case_id": "ans-hi04",
+   "repeat": 4,
+   "fault": "no usable output"
+  },
+  {
+   "arm": "tools",
+   "case_id": "follow-02",
+   "repeat": 5,
+   "fault": "no usable output"
+  },
+  {
+   "arm": "tools",
+   "case_id": "ans-hi04",
+   "repeat": 5,
+   "fault": "no usable output"
+  }
+ ]
+}

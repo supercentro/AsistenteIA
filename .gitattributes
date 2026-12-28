@@ -8,3 +8,4 @@ backend/tests/evaluation/golden_set*/** text eol=crlf
 **/reports/pilot-run-1/** -text
 **/reports/pilot-run-2/** -text
 **/reports/diagnostic-1/** -text
+**/reports/comparison-1/** -text

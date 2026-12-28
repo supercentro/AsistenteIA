@@ -1,0 +1,430 @@
+{
+ "kind": "diagnostic",
+ "note": "Not a measurement: no score of it is used anywhere.",
+ "date": "2026-12-27",
+ "revision": "d3c1110",
+ "judge_model": "gemini-3.1-flash-lite",
+ "tool_version": "0.4.4",
+ "metric_settings": {
+  "tools": {
+   "answer_relevancy_strictness": 1,
+   "reference_coverage_mode": "claims of the reference found in the answer",
+   "embeddings": "paraphrase-multilingual-MiniLM-L12-v2",
+   "max_output_tokens": 4096,
+   "temperature": 0.01,
+   "top_p": 0.1,
+   "safety_filters": "off",
+   "follow_up_relevancy": "approved standalone question"
+  },
+  "schema": {
+   "answer_relevancy_strictness": 1,
+   "reference_coverage_mode": "claims of the reference found in the answer",
+   "embeddings": "paraphrase-multilingual-MiniLM-L12-v2",
+   "max_output_tokens": 4096,
+   "temperature": 0.01,
+   "top_p": 0.1,
+   "safety_filters": "off",
+   "follow_up_relevancy": "approved standalone question",
+   "structured_output": "response_schema"
+  }
+ },
+ "endpoint": "provider",
+ "inputs": {
+  "run-2": "9040bd2a1f34768d6b81e94f86a795bce880b754a7a12d669ea5194de35e3d4f",
+  "run-1": "4caf35e010e51983f3cfe379a69805f4de1beacc2b3497c4d2e91820c5bdd766"
+ },
+ "planned_requests": 40,
+ "cap": 50,
+ "requests": 30,
+ "answers": {
+  "follow-02": "El contexto proporcionado no contiene información sobre cómo se ajustan los pesos durante el entrenamiento, más allá de mencionar que la tasa de aprendizaje controla el tamaño de los pasos en el proceso de descenso de gradiente [1].",
+  "ans-hi04": "Al terminar el siglo XIX, tras la guerra con Estados Unidos, España perdió los territorios de Cuba, Puerto Rico y Filipinas [2].\n\nEsta derrota provocó una profunda crisis moral y dio lugar a una generación de escritores que reflexionaron sobre el problema de España [2]. Asimismo, esta situación impulsó el regeneracionismo, un movimiento de intelectuales como Joaquín Costa que criticaban el caciquismo y el atraso del país, proponiendo reformas en educación, agricultura y administración [1]."
+ },
+ "attempts": [
+  {
+   "arm": "tools",
+   "run": 2,
+   "case_id": "follow-02",
+   "repeat": 1,
+   "metric": "faithfulness",
+   "outcome": "unusable",
+   "score": null,
+   "reason": "IncompleteOutputException",
+   "requests": 1,
+   "statements": [],
+   "verdicts": 0,
+   "finish": [
+    "MAX_TOKENS"
+   ]
+  },
+  {
+   "arm": "schema",
+   "run": 2,
+   "case_id": "follow-02",
+   "repeat": 1,
+   "metric": "faithfulness",
+   "outcome": "scored",
+   "score": 0.5,
+   "reason": "",
+   "requests": 2,
+   "statements": [
+    "El contexto proporcionado no contiene información sobre el ajuste de los pesos durante el entrenamiento.",
+    "La tasa de aprendizaje controla el tamaño de los pasos en el proceso de descenso de gradiente."
+   ],
+   "verdicts": 2,
+   "finish": [
+    "STOP",
+    "STOP"
+   ]
+  },
+  {
+   "arm": "tools",
+   "run": 1,
+   "case_id": "ans-hi04",
+   "repeat": 1,
+   "metric": "faithfulness",
+   "outcome": "unusable",
+   "score": null,
+   "reason": "UnusableOutputError",
+   "requests": 1,
+   "statements": [],
+   "verdicts": 0,
+   "finish": [
+    "STOP"
+   ]
+  },
+  {
+   "arm": "schema",
+   "run": 1,
+   "case_id": "ans-hi04",
+   "repeat": 1,
+   "metric": "faithfulness",
+   "outcome": "scored",
+   "score": 1.0,
+   "reason": "",
+   "requests": 2,
+   "statements": [
+    "Al terminar el siglo diecinueve, tras la guerra con Estados Unidos, España perdió los territorios de Cuba, Puerto Rico y Filipinas.",
+    "La derrota en la guerra con Estados Unidos provocó una profunda crisis moral en España.",
+    "La derrota en la guerra con Estados Unidos dio lugar a una generación de escritores que reflexionaron sobre el problema de España.",
+    "La situación de crisis impulsó el regeneracionismo.",
+    "El regeneracionismo fue un movimiento de intelectuales como Joaquín Costa.",
+    "Los intelectuales del regeneracionismo criticaban el caciquismo y el atraso de España.",
+    "Los intelectuales del regeneracionismo propusieron reformas en educación, agricultura y administración."
+   ],
+   "verdicts": 7,
+   "finish": [
+    "STOP",
+    "STOP"
+   ]
+  },
+  {
+   "arm": "schema",
+   "run": 2,
+   "case_id": "follow-02",
+   "repeat": 2,
+   "metric": "faithfulness",
+   "outcome": "scored",
+   "score": 0.5,
+   "reason": "",
+   "requests": 2,
+   "statements": [
+    "El contexto proporcionado no contiene información sobre el ajuste de los pesos durante el entrenamiento.",
+    "La tasa de aprendizaje controla el tamaño de los pasos en el proceso de descenso de gradiente."
+   ],
+   "verdicts": 2,
+   "finish": [
+    "STOP",
+    "STOP"
+   ]
+  },
+  {
+   "arm": "tools",
+   "run": 2,
+   "case_id": "follow-02",
+   "repeat": 2,
+   "metric": "faithfulness",
+   "outcome": "unusable",
+   "score": null,
+   "reason": "IncompleteOutputException",
+   "requests": 1,
+   "statements": [],
+   "verdicts": 0,
+   "finish": [
+    "MAX_TOKENS"
+   ]
+  },
+  {
+   "arm": "schema",
+   "run": 1,
+   "case_id": "ans-hi04",
+   "repeat": 2,
+   "metric": "faithfulness",
+   "outcome": "scored",
+   "score": 1.0,
+   "reason": "",
+   "requests": 2,
+   "statements": [
+    "Al terminar el siglo diecinueve, tras la guerra con Estados Unidos, España perdió los territorios de Cuba, Puerto Rico y Filipinas.",
+    "La derrota en la guerra con Estados Unidos provocó una profunda crisis moral en España.",
+    "La derrota en la guerra con Estados Unidos dio lugar a una generación de escritores que reflexionaron sobre el problema de España.",
+    "La situación de crisis impulsó el regeneracionismo.",
+    "El regeneracionismo fue un movimiento de intelectuales como Joaquín Costa.",
+    "Los intelectuales del regeneracionismo criticaban el caciquismo y el atraso de España.",
+    "Los intelectuales del regeneracionismo propusieron reformas en educación, agricultura y administración."
+   ],
+   "verdicts": 7,
+   "finish": [
+    "STOP",
+    "STOP"
+   ]
+  },
+  {
+   "arm": "tools",
+   "run": 1,
+   "case_id": "ans-hi04",
+   "repeat": 2,
+   "metric": "faithfulness",
+   "outcome": "unusable",
+   "score": null,
+   "reason": "UnusableOutputError",
+   "requests": 1,
+   "statements": [],
+   "verdicts": 0,
+   "finish": [
+    "STOP"
+   ]
+  },
+  {
+   "arm": "tools",
+   "run": 2,
+   "case_id": "follow-02",
+   "repeat": 3,
+   "metric": "faithfulness",
+   "outcome": "unusable",
+   "score": null,
+   "reason": "IncompleteOutputException",
+   "requests": 1,
+   "statements": [],
+   "verdicts": 0,
+   "finish": [
+    "MAX_TOKENS"
+   ]
+  },
+  {
+   "arm": "schema",
+   "run": 2,
+   "case_id": "follow-02",
+   "repeat": 3,
+   "metric": "faithfulness",
+   "outcome": "scored",
+   "score": 0.5,
+   "reason": "",
+   "requests": 2,
+   "statements": [
+    "El contexto proporcionado no contiene información sobre el ajuste de los pesos durante el entrenamiento.",
+    "La tasa de aprendizaje controla el tamaño de los pasos en el proceso de descenso de gradiente."
+   ],
+   "verdicts": 2,
+   "finish": [
+    "STOP",
+    "STOP"
+   ]
+  },
+  {
+   "arm": "tools",
+   "run": 1,
+   "case_id": "ans-hi04",
+   "repeat": 3,
+   "metric": "faithfulness",
+   "outcome": "unusable",
+   "score": null,
+   "reason": "UnusableOutputError",
+   "requests": 1,
+   "statements": [],
+   "verdicts": 0,
+   "finish": [
+    "STOP"
+   ]
+  },
+  {
+   "arm": "schema",
+   "run": 1,
+   "case_id": "ans-hi04",
+   "repeat": 3,
+   "metric": "faithfulness",
+   "outcome": "scored",
+   "score": 1.0,
+   "reason": "",
+   "requests": 2,
+   "statements": [
+    "Al terminar el siglo diecinueve, tras la guerra con Estados Unidos, España perdió los territorios de Cuba, Puerto Rico y Filipinas.",
+    "La derrota en la guerra con Estados Unidos provocó una profunda crisis moral en España.",
+    "La derrota en la guerra con Estados Unidos dio lugar a una generación de escritores que reflexionaron sobre el problema de España.",
+    "La situación de crisis impulsó el regeneracionismo.",
+    "El regeneracionismo fue un movimiento de intelectuales como Joaquín Costa.",
+    "Los intelectuales del regeneracionismo criticaban el caciquismo y el atraso de España.",
+    "Los intelectuales del regeneracionismo propusieron reformas en educación, agricultura y administración."
+   ],
+   "verdicts": 7,
+   "finish": [
+    "STOP",
+    "STOP"
+   ]
+  },
+  {
+   "arm": "schema",
+   "run": 2,
+   "case_id": "follow-02",
+   "repeat": 4,
+   "metric": "faithfulness",
+   "outcome": "scored",
+   "score": 0.5,
+   "reason": "",
+   "requests": 2,
+   "statements": [
+    "El contexto proporcionado no contiene información sobre el ajuste de los pesos durante el entrenamiento.",
+    "La tasa de aprendizaje controla el tamaño de los pasos en el proceso de descenso de gradiente."
+   ],
+   "verdicts": 2,
+   "finish": [
+    "STOP",
+    "STOP"
+   ]
+  },
+  {
+   "arm": "tools",
+   "run": 2,
+   "case_id": "follow-02",
+   "repeat": 4,
+   "metric": "faithfulness",
+   "outcome": "unusable",
+   "score": null,
+   "reason": "IncompleteOutputException",
+   "requests": 1,
+   "statements": [],
+   "verdicts": 0,
+   "finish": [
+    "MAX_TOKENS"
+   ]
+  },
+  {
+   "arm": "schema",
+   "run": 1,
+   "case_id": "ans-hi04",
+   "repeat": 4,
+   "metric": "faithfulness",
+   "outcome": "scored",
+   "score": 1.0,
+   "reason": "",
+   "requests": 2,
+   "statements": [
+    "Al terminar el siglo diecinueve, tras la guerra con Estados Unidos, España perdió los territorios de Cuba, Puerto Rico y Filipinas.",
+    "La derrota en la guerra con Estados Unidos provocó una profunda crisis moral en España.",
+    "La derrota en la guerra con Estados Unidos dio lugar a una generación de escritores que reflexionaron sobre el problema de España.",
+    "La situación de crisis impulsó el regeneracionismo.",
+    "El regeneracionismo fue un movimiento de intelectuales como Joaquín Costa.",
+    "Los intelectuales del regeneracionismo criticaban el caciquismo y el atraso de España.",
+    "Los intelectuales del regeneracionismo propusieron reformas en educación, agricultura y administración."
+   ],
+   "verdicts": 7,
+   "finish": [
+    "STOP",
+    "STOP"
+   ]
+  },
+  {
+   "arm": "tools",
+   "run": 1,
+   "case_id": "ans-hi04",
+   "repeat": 4,
+   "metric": "faithfulness",
+   "outcome": "unusable",
+   "score": null,
+   "reason": "UnusableOutputError",
+   "requests": 1,
+   "statements": [],
+   "verdicts": 0,
+   "finish": [
+    "STOP"
+   ]
+  },
+  {
+   "arm": "tools",
+   "run": 2,
+   "case_id": "follow-02",
+   "repeat": 5,
+   "metric": "faithfulness",
+   "outcome": "unusable",
+   "score": null,
+   "reason": "IncompleteOutputException",
+   "requests": 1,
+   "statements": [],
+   "verdicts": 0,
+   "finish": [
+    "MAX_TOKENS"
+   ]
+  },
+  {
+   "arm": "schema",
+   "run": 2,
+   "case_id": "follow-02",
+   "repeat": 5,
+   "metric": "faithfulness",
+   "outcome": "scored",
+   "score": 0.5,
+   "reason": "",
+   "requests": 2,
+   "statements": [
+    "El contexto proporcionado no contiene información sobre el ajuste de los pesos durante el entrenamiento.",
+    "La tasa de aprendizaje controla el tamaño de los pasos en el proceso de descenso de gradiente."
+   ],
+   "verdicts": 2,
+   "finish": [
+    "STOP",
+    "STOP"
+   ]
+  },
+  {
+   "arm": "tools",
+   "run": 1,
+   "case_id": "ans-hi04",
+   "repeat": 5,
+   "metric": "faithfulness",
+   "outcome": "unusable",
+   "score": null,
+   "reason": "UnusableOutputError",
+   "requests": 1,
+   "statements": [],
+   "verdicts": 0,
+   "finish": [
+    "STOP"
+   ]
+  },
+  {
+   "arm": "schema",
+   "run": 1,
+   "case_id": "ans-hi04",
+   "repeat": 5,
+   "metric": "faithfulness",
+   "outcome": "scored",
+   "score": 1.0,
+   "reason": "",
+   "requests": 2,
+   "statements": [
+    "Al terminar el siglo diecinueve, tras la guerra con Estados Unidos, España perdió los territorios de Cuba, Puerto Rico y Filipinas.",
+    "La derrota en la guerra con Estados Unidos provocó una profunda crisis moral en España.",
+    "La derrota en la guerra con Estados Unidos dio lugar a una generación de escritores que reflexionaron sobre el problema de España.",
+    "La situación de crisis impulsó el regeneracionismo.",
+    "El regeneracionismo fue un movimiento de intelectuales como Joaquín Costa.",
+    "Los intelectuales del regeneracionismo criticaban el caciquismo y el atraso de España.",
+    "Los intelectuales del regeneracionismo propusieron reformas en educación, agricultura y administración."
+   ],
+   "verdicts": 7,
+   "finish": [
+    "STOP",
+    "STOP"
+   ]
+  }
+ ]
+}
