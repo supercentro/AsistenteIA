@@ -18,6 +18,7 @@ class DiagnosticDocker(FakeDocker):
     def _stage(self, stage: str, command: list[str]) -> Result:
         self.ran.append(stage)
         report = "comparison" if "--compare-formats" in command else "diagnostic"
+        report = "validation" if "--validate-format" in command else report
         out = self._host(command, f"/run/diagnostic/{report}.json")
         self._spend(command, self.requests)
         self._write(out, {"requests": self.requests, "targets": []})
@@ -172,3 +173,70 @@ def test_a_rehearsal_can_cut_and_lose_answers(tmp_path: Path) -> None:
     staged = next(c for c in docker.commands if "rehearse.py" in c)
     assert staged[staged.index("--cut") + 1] == "2"
     assert staged[staged.index("--fail-after") + 1] == "7"
+
+
+def test_the_validation_reserves_its_own_cap_and_takes_only_pilot_run_two(tmp_path: Path) -> None:
+    path, docker = ledger(tmp_path, 160), DiagnosticDocker()
+
+    assert main(argv(tmp_path, "--validate-format"), {"GOOGLE_API_KEY": KEY}, docker) == 0
+
+    body = json.loads(path.read_text("utf-8"))
+    assert body["spent"] == 12 and body["entries"][0]["mode"] == "diagnostic"
+    assert body["entries"][0]["note"].startswith("format validation ")
+    staged = next(c for c in docker.commands if "diagnose.py" in c)
+    assert "--validate-format" in staged
+    assert [p.name for p in (tmp_path / "diag" / "inputs").iterdir()] == ["run-2.json"]
+
+
+@pytest.mark.parametrize(("authorised", "extra"), [(159, []), (160, ["--used-today", "341"])])
+def test_the_validation_is_refused_without_room_for_its_cap(
+    tmp_path: Path, authorised: int, extra: list[str]
+) -> None:
+    ledger(tmp_path, authorised)
+    docker = DiagnosticDocker()
+
+    code = main(argv(tmp_path, "--validate-format", *extra), {"GOOGLE_API_KEY": KEY}, docker)
+
+    assert code == 2 and not docker.ran
+
+
+def test_the_plan_of_the_validation_shows_its_cost(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    ledger(tmp_path, 547, 527)
+
+    assert main(argv(tmp_path, "--validate-format", "--plan"), {}, DiagnosticDocker()) == 0
+
+    shown = capsys.readouterr().out
+    assert "136 requests" in shown and "cap 160" in shown and "20 left of 547" in shown
+    assert "ans-ia06" in shown and "C2" in shown and "would be refused" in shown
+
+
+def test_only_one_of_the_two_formats_commands_at_a_time(tmp_path: Path) -> None:
+    ledger(tmp_path, 547)
+    docker = DiagnosticDocker()
+
+    words = argv(tmp_path, "--validate-format", "--compare-formats")
+
+    assert main(words, {"GOOGLE_API_KEY": KEY}, docker) == 2 and not docker.ran
+
+
+@pytest.mark.parametrize("oracle", ["expected", "accepting"])
+def test_a_rehearsal_of_the_validation_can_choose_what_the_stand_in_answers(
+    tmp_path: Path, oracle: str
+) -> None:
+    docker = DiagnosticDocker()
+    words = ["--validate-format", "--rehearse", "--oracle", oracle]
+
+    assert main(["--run-dir", str(tmp_path / "diag"), *words], {}, docker) == 0
+
+    staged = next(c for c in docker.commands if "rehearse.py" in c)
+    assert staged[staged.index("--oracle") + 1] == oracle
+
+
+def test_the_stand_in_answers_are_only_for_a_rehearsal(tmp_path: Path) -> None:
+    ledger(tmp_path, 547)
+    docker = DiagnosticDocker()
+    words = argv(tmp_path, "--validate-format", "--oracle", "expected")
+
+    assert main(words, {"GOOGLE_API_KEY": KEY}, docker) == 2 and not docker.ran

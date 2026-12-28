@@ -70,7 +70,7 @@ class Stub(BaseHTTPRequestHandler):
         schema = json.dumps(
             [request.get("tools"), request.get("generationConfig", {}).get("responseSchema")]
         )
-        arguments = _arguments(schema)
+        arguments = self.answer(request, schema)
         if STATUS["shape"] == "empty":
             arguments = {
                 k: (0 if k == "noncommittal" else [] if k != "question" else "") for k in arguments
@@ -99,6 +99,9 @@ class Stub(BaseHTTPRequestHandler):
                 "usageMetadata": {"promptTokenCount": 10, "candidatesTokenCount": 5},
             },
         )
+
+    def answer(self, request: dict[str, Any], schema: str) -> dict[str, Any]:
+        return _arguments(schema)
 
     def _send(self, code: int, body: dict[str, Any]) -> None:
         data = json.dumps(body).encode("utf-8")

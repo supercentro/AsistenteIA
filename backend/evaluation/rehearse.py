@@ -2,22 +2,41 @@
 
 No key, no cost, no network. `--fail-after N` makes the stand-in refuse every request after N;
 `--unusable N` makes its first N answers ones no score can be read from (empty), and
-`--cut N` makes the first N end at the token limit with no content.
+`--cut N` makes the first N end at the token limit with no content. `--oracle expected|accepting`
+(format validation only) answers the listed claims of each case, see `rehearse_validation.py`.
 """
 
 import sys
 import threading
 from http.server import ThreadingHTTPServer
+from pathlib import Path
+from typing import Any
 
 import diagnose
+import rehearse_validation
 import score
 from verify_offline import STATUS, Stub
+
+from tests.evaluation.judge.inputs import ScoringCase, load_input
+from tests.evaluation.judge.validation_cases import build_cases
 
 
 class Limited(Stub):
     left: int | None = None
     unusable = 0
     cut = 0
+    oracle: str | None = None
+    cases: dict[str, ScoringCase] = {}
+
+    def answer(self, request: dict[str, Any], schema: str) -> dict[str, Any]:
+        if Limited.oracle is None:
+            return super().answer(request, schema)
+        text = "".join(
+            part.get("text", "")
+            for content in request.get("contents", [])
+            for part in content.get("parts", [])
+        )
+        return rehearse_validation.answer(text, schema, Limited.cases, Limited.oracle)
 
     def do_POST(self) -> None:  # noqa: N802 - name required by the standard library
         if Limited.left is not None:
@@ -45,6 +64,12 @@ def main() -> int:
         at = arguments.index("--cut")
         Limited.cut = int(arguments[at + 1])
         del arguments[at : at + 2]
+    if "--oracle" in arguments:
+        at = arguments.index("--oracle")
+        Limited.oracle = arguments[at + 1]
+        del arguments[at : at + 2]
+        inputs = Path(arguments[arguments.index("--inputs") + 1])
+        Limited.cases = build_cases(load_input(inputs / "run-2.json"))
     script, name = score, "score.py"
     if arguments[:1] == ["diagnose"]:
         script, name, arguments = diagnose, "diagnose.py", arguments[1:]
