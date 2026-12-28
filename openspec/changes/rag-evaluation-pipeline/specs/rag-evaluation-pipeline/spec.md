@@ -285,3 +285,68 @@ The comparison SHALL read `does not meet` when an answered attempt of the schema
 #### Scenario: Control does not fail
 - **WHEN** the function call gives a score in four or five attempts of an input
 - **THEN** the comparison reads `inconclusive`
+
+### Requirement: A format is validated on working cases before adoption
+Before a new output format is adopted, a validation command SHALL run the three RAGAS metrics of the fixed cases and the two constructed controls in the current and the new format, twice each, at most 160 requests, under its own authorisation. It SHALL NOT change the pipeline nor write a result, reference or calibration.
+
+#### Scenario: Not authorised
+- **WHEN** the validation is asked without a standing authorisation
+- **THEN** no request is made
+
+#### Scenario: Nothing is adopted
+- **WHEN** the validation reads `meets`
+- **THEN** the pipeline still sends the current format
+
+### Requirement: Verdicts are checked against expectations fixed beforehand
+The expected verdicts SHALL be fixed before running. The sheet to mark SHALL show statements and generated questions without verdicts, format or score. Claims SHALL be matched by meaning, and the marks SHALL be confirmed by the owner before the key is opened.
+
+#### Scenario: A judge that accepts everything
+- **WHEN** the added sentence of a control is judged supported
+- **THEN** the format does not meet the validation
+
+#### Scenario: Verdicts hidden while marking
+- **WHEN** the sheet is produced
+- **THEN** it holds no verdict, format or score
+
+### Requirement: The validation reads by rules fixed beforehand
+The validation SHALL read `does not meet` when the new format breaks an absolute rule (no score, a control not exercised or misjudged, a non-committal answer missed, fewer than 90 % of verdicts right), invents more statements than the current format, judges wrong twice what it judged right twice, or fails an extraction or question rule that it met in both repetitions. Otherwise it SHALL read `inconclusive` when an attempt was not answered or never sent, else `meets`.
+
+#### Scenario: Worse than the current format
+- **WHEN** an item is judged right twice by the current format and wrong twice by the new one
+- **THEN** the validation reads `does not meet`
+
+#### Scenario: Both formats lose the same claim
+- **WHEN** a claim is missing from the current format in a repetition and from the new format
+- **THEN** it is listed and does not decide
+
+#### Scenario: Only the new format loses a claim
+- **WHEN** the current format extracts a claim in both repetitions and the new one misses it once
+- **THEN** the validation reads `does not meet`
+
+#### Scenario: A control not exercised
+- **WHEN** the new format extracts no absent claim of a control in a repetition
+- **THEN** the validation reads `does not meet`
+
+#### Scenario: A verdict about another statement
+- **WHEN** the verdicts repeat or replace one of the statements
+- **THEN** the attempt has not one verdict per statement
+
+#### Scenario: One verdict flipped once
+- **WHEN** the new format judges one item wrong in one repetition and at least 90 % of its verdicts are right
+- **THEN** that alone does not make it read `does not meet`
+
+#### Scenario: More inventions than the current format
+- **WHEN** an attempt of the new format invents more statements than the current format did in either repetition
+- **THEN** the validation reads `does not meet`
+
+#### Scenario: An undecided question
+- **WHEN** the current format also asked another question for that case
+- **THEN** the question of the new format is listed as unjudged
+
+#### Scenario: A claim without an expected verdict
+- **WHEN** a statement holds the claim that has no expected verdict
+- **THEN** its verdict enters no count
+
+#### Scenario: A lost attempt
+- **WHEN** an attempt is not answered and the new format failed no rule
+- **THEN** the validation reads `inconclusive`

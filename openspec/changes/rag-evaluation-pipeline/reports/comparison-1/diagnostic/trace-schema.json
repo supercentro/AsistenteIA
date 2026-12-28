@@ -1,0 +1,682 @@
+[
+ {
+  "run": "schema/run-2/1",
+  "case_id": "follow-02",
+  "metric": "faithfulness",
+  "score": 0.5,
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-27T23:00:47.592225+00:00",
+    "duration_ms": 879.7,
+    "status": 200,
+    "tokens": {
+     "input": 448,
+     "output": 54
+    },
+    "finish_reason": "STOP"
+   },
+   {
+    "attempt": 1,
+    "started_at": "2026-12-27T23:00:54.490083+00:00",
+    "duration_ms": 870.1,
+    "status": 200,
+    "tokens": {
+     "input": 1038,
+     "output": 152
+    },
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "El contexto proporcionado no contiene información sobre el ajuste de los pesos durante el entrenamiento.",
+     "La tasa de aprendizaje controla el tamaño de los pasos en el proceso de descenso de gradiente."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "El contexto proporcionado no contiene información sobre el ajuste de los pesos durante el entrenamiento.",
+      "reason": "El texto menciona explícitamente que la regularización L2 penaliza los pesos grandes del modelo, lo cual es información sobre el ajuste de pesos.",
+      "verdict": 0
+     },
+     {
+      "statement": "La tasa de aprendizaje controla el tamaño de los pasos en el proceso de descenso de gradiente.",
+      "reason": "El texto afirma directamente que la tasa de aprendizaje controla el tamaño de cada paso del descenso de gradiente.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "schema/run-1/1",
+  "case_id": "ans-hi04",
+  "metric": "faithfulness",
+  "score": 1.0,
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-27T23:01:08.958140+00:00",
+    "duration_ms": 1194.6,
+    "status": 200,
+    "tokens": {
+     "input": 481,
+     "output": 165
+    },
+    "finish_reason": "STOP"
+   },
+   {
+    "attempt": 1,
+    "started_at": "2026-12-27T23:01:16.165333+00:00",
+    "duration_ms": 2535.1,
+    "status": 200,
+    "tokens": {
+     "input": 1148,
+     "output": 490
+    },
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "Al terminar el siglo diecinueve, tras la guerra con Estados Unidos, España perdió los territorios de Cuba, Puerto Rico y Filipinas.",
+     "La derrota en la guerra con Estados Unidos provocó una profunda crisis moral en España.",
+     "La derrota en la guerra con Estados Unidos dio lugar a una generación de escritores que reflexionaron sobre el problema de España.",
+     "La situación de crisis impulsó el regeneracionismo.",
+     "El regeneracionismo fue un movimiento de intelectuales como Joaquín Costa.",
+     "Los intelectuales del regeneracionismo criticaban el caciquismo y el atraso de España.",
+     "Los intelectuales del regeneracionismo propusieron reformas en educación, agricultura y administración."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "Al terminar el siglo diecinueve, tras la guerra con Estados Unidos, España perdió los territorios de Cuba, Puerto Rico y Filipinas.",
+      "reason": "El texto confirma que el desastre de 1898, tras la guerra con Estados Unidos, supuso la pérdida de Cuba, Puerto Rico y Filipinas.",
+      "verdict": 1
+     },
+     {
+      "statement": "La derrota en la guerra con Estados Unidos provocó una profunda crisis moral en España.",
+      "reason": "El texto indica explícitamente que la derrota produjo una profunda crisis moral.",
+      "verdict": 1
+     },
+     {
+      "statement": "La derrota en la guerra con Estados Unidos dio lugar a una generación de escritores que reflexionaron sobre el problema de España.",
+      "reason": "El texto menciona que la derrota dio origen a la generación de escritores que reflexionaron sobre el problema de España.",
+      "verdict": 1
+     },
+     {
+      "statement": "La situación de crisis impulsó el regeneracionismo.",
+      "reason": "El texto asocia el regeneracionismo con la crítica al atraso del país tras 1898, lo cual está vinculado a la crisis mencionada.",
+      "verdict": 1
+     },
+     {
+      "statement": "El regeneracionismo fue un movimiento de intelectuales como Joaquín Costa.",
+      "reason": "El texto afirma que el regeneracionismo agrupó a intelectuales como Joaquín Costa.",
+      "verdict": 1
+     },
+     {
+      "statement": "Los intelectuales del regeneracionismo criticaban el caciquismo y el atraso de España.",
+      "reason": "El texto menciona explícitamente que estos intelectuales criticaban el caciquismo y el atraso del país.",
+      "verdict": 1
+     },
+     {
+      "statement": "Los intelectuales del regeneracionismo propusieron reformas en educación, agricultura y administración.",
+      "reason": "El texto señala que proponían reformas en la educación, la agricultura y la administración.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "schema/run-2/2",
+  "case_id": "follow-02",
+  "metric": "faithfulness",
+  "score": 0.5,
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-27T23:01:24.722590+00:00",
+    "duration_ms": 969.0,
+    "status": 200,
+    "tokens": {
+     "input": 448,
+     "output": 54
+    },
+    "finish_reason": "STOP"
+   },
+   {
+    "attempt": 1,
+    "started_at": "2026-12-27T23:01:31.701442+00:00",
+    "duration_ms": 1043.2,
+    "status": 200,
+    "tokens": {
+     "input": 1038,
+     "output": 152
+    },
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "El contexto proporcionado no contiene información sobre el ajuste de los pesos durante el entrenamiento.",
+     "La tasa de aprendizaje controla el tamaño de los pasos en el proceso de descenso de gradiente."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "El contexto proporcionado no contiene información sobre el ajuste de los pesos durante el entrenamiento.",
+      "reason": "El texto menciona explícitamente que la regularización L2 penaliza los pesos grandes del modelo, lo cual es información sobre el ajuste de pesos.",
+      "verdict": 0
+     },
+     {
+      "statement": "La tasa de aprendizaje controla el tamaño de los pasos en el proceso de descenso de gradiente.",
+      "reason": "El texto afirma directamente que la tasa de aprendizaje controla el tamaño de cada paso del descenso de gradiente.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "schema/run-1/2",
+  "case_id": "ans-hi04",
+  "metric": "faithfulness",
+  "score": 1.0,
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-27T23:01:51.464578+00:00",
+    "duration_ms": 1180.3,
+    "status": 200,
+    "tokens": {
+     "input": 481,
+     "output": 165
+    },
+    "finish_reason": "STOP"
+   },
+   {
+    "attempt": 1,
+    "started_at": "2026-12-27T23:01:58.656534+00:00",
+    "duration_ms": 2194.8,
+    "status": 200,
+    "tokens": {
+     "input": 1148,
+     "output": 490
+    },
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "Al terminar el siglo diecinueve, tras la guerra con Estados Unidos, España perdió los territorios de Cuba, Puerto Rico y Filipinas.",
+     "La derrota en la guerra con Estados Unidos provocó una profunda crisis moral en España.",
+     "La derrota en la guerra con Estados Unidos dio lugar a una generación de escritores que reflexionaron sobre el problema de España.",
+     "La situación de crisis impulsó el regeneracionismo.",
+     "El regeneracionismo fue un movimiento de intelectuales como Joaquín Costa.",
+     "Los intelectuales del regeneracionismo criticaban el caciquismo y el atraso de España.",
+     "Los intelectuales del regeneracionismo propusieron reformas en educación, agricultura y administración."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "Al terminar el siglo diecinueve, tras la guerra con Estados Unidos, España perdió los territorios de Cuba, Puerto Rico y Filipinas.",
+      "reason": "El texto confirma que el desastre de 1898, tras la guerra con Estados Unidos, supuso la pérdida de Cuba, Puerto Rico y Filipinas.",
+      "verdict": 1
+     },
+     {
+      "statement": "La derrota en la guerra con Estados Unidos provocó una profunda crisis moral en España.",
+      "reason": "El texto indica explícitamente que la derrota produjo una profunda crisis moral.",
+      "verdict": 1
+     },
+     {
+      "statement": "La derrota en la guerra con Estados Unidos dio lugar a una generación de escritores que reflexionaron sobre el problema de España.",
+      "reason": "El texto menciona que la derrota dio origen a la generación de escritores que reflexionaron sobre el problema de España.",
+      "verdict": 1
+     },
+     {
+      "statement": "La situación de crisis impulsó el regeneracionismo.",
+      "reason": "El texto asocia el regeneracionismo con la crítica al atraso del país tras 1898, lo cual está vinculado a la crisis mencionada.",
+      "verdict": 1
+     },
+     {
+      "statement": "El regeneracionismo fue un movimiento de intelectuales como Joaquín Costa.",
+      "reason": "El texto afirma que el regeneracionismo agrupó a intelectuales como Joaquín Costa.",
+      "verdict": 1
+     },
+     {
+      "statement": "Los intelectuales del regeneracionismo criticaban el caciquismo y el atraso de España.",
+      "reason": "El texto menciona explícitamente que estos intelectuales criticaban el caciquismo y el atraso del país.",
+      "verdict": 1
+     },
+     {
+      "statement": "Los intelectuales del regeneracionismo propusieron reformas en educación, agricultura y administración.",
+      "reason": "El texto señala que proponían reformas en la educación, la agricultura y la administración.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "schema/run-2/3",
+  "case_id": "follow-02",
+  "metric": "faithfulness",
+  "score": 0.5,
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-27T23:02:28.227508+00:00",
+    "duration_ms": 1695.0,
+    "status": 200,
+    "tokens": {
+     "input": 448,
+     "output": 54
+    },
+    "finish_reason": "STOP"
+   },
+   {
+    "attempt": 1,
+    "started_at": "2026-12-27T23:02:35.938033+00:00",
+    "duration_ms": 13420.2,
+    "status": 200,
+    "tokens": {
+     "input": 1038,
+     "output": 152
+    },
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "El contexto proporcionado no contiene información sobre el ajuste de los pesos durante el entrenamiento.",
+     "La tasa de aprendizaje controla el tamaño de los pasos en el proceso de descenso de gradiente."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "El contexto proporcionado no contiene información sobre el ajuste de los pesos durante el entrenamiento.",
+      "reason": "El texto menciona explícitamente que la regularización L2 penaliza los pesos grandes del modelo, lo cual es información sobre el ajuste de pesos.",
+      "verdict": 0
+     },
+     {
+      "statement": "La tasa de aprendizaje controla el tamaño de los pasos en el proceso de descenso de gradiente.",
+      "reason": "El texto afirma directamente que la tasa de aprendizaje controla el tamaño de cada paso del descenso de gradiente.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "schema/run-1/3",
+  "case_id": "ans-hi04",
+  "metric": "faithfulness",
+  "score": 1.0,
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-27T23:03:02.229685+00:00",
+    "duration_ms": 16982.1,
+    "status": 200,
+    "tokens": {
+     "input": 481,
+     "output": 165
+    },
+    "finish_reason": "STOP"
+   },
+   {
+    "attempt": 1,
+    "started_at": "2026-12-27T23:03:25.224173+00:00",
+    "duration_ms": 2535.5,
+    "status": 200,
+    "tokens": {
+     "input": 1148,
+     "output": 490
+    },
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "Al terminar el siglo diecinueve, tras la guerra con Estados Unidos, España perdió los territorios de Cuba, Puerto Rico y Filipinas.",
+     "La derrota en la guerra con Estados Unidos provocó una profunda crisis moral en España.",
+     "La derrota en la guerra con Estados Unidos dio lugar a una generación de escritores que reflexionaron sobre el problema de España.",
+     "La situación de crisis impulsó el regeneracionismo.",
+     "El regeneracionismo fue un movimiento de intelectuales como Joaquín Costa.",
+     "Los intelectuales del regeneracionismo criticaban el caciquismo y el atraso de España.",
+     "Los intelectuales del regeneracionismo propusieron reformas en educación, agricultura y administración."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "Al terminar el siglo diecinueve, tras la guerra con Estados Unidos, España perdió los territorios de Cuba, Puerto Rico y Filipinas.",
+      "reason": "El texto confirma que el desastre de 1898, tras la guerra con Estados Unidos, supuso la pérdida de Cuba, Puerto Rico y Filipinas.",
+      "verdict": 1
+     },
+     {
+      "statement": "La derrota en la guerra con Estados Unidos provocó una profunda crisis moral en España.",
+      "reason": "El texto indica explícitamente que la derrota produjo una profunda crisis moral.",
+      "verdict": 1
+     },
+     {
+      "statement": "La derrota en la guerra con Estados Unidos dio lugar a una generación de escritores que reflexionaron sobre el problema de España.",
+      "reason": "El texto menciona que la derrota dio origen a la generación de escritores que reflexionaron sobre el problema de España.",
+      "verdict": 1
+     },
+     {
+      "statement": "La situación de crisis impulsó el regeneracionismo.",
+      "reason": "El texto asocia el regeneracionismo con la crítica al atraso del país tras 1898, lo cual está vinculado a la crisis mencionada.",
+      "verdict": 1
+     },
+     {
+      "statement": "El regeneracionismo fue un movimiento de intelectuales como Joaquín Costa.",
+      "reason": "El texto afirma que el regeneracionismo agrupó a intelectuales como Joaquín Costa.",
+      "verdict": 1
+     },
+     {
+      "statement": "Los intelectuales del regeneracionismo criticaban el caciquismo y el atraso de España.",
+      "reason": "El texto menciona explícitamente que estos intelectuales criticaban el caciquismo y el atraso del país.",
+      "verdict": 1
+     },
+     {
+      "statement": "Los intelectuales del regeneracionismo propusieron reformas en educación, agricultura y administración.",
+      "reason": "El texto señala que proponían reformas en la educación, la agricultura y la administración.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "schema/run-2/4",
+  "case_id": "follow-02",
+  "metric": "faithfulness",
+  "score": 0.5,
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-27T23:03:33.773110+00:00",
+    "duration_ms": 914.3,
+    "status": 200,
+    "tokens": {
+     "input": 448,
+     "output": 54
+    },
+    "finish_reason": "STOP"
+   },
+   {
+    "attempt": 1,
+    "started_at": "2026-12-27T23:03:40.704046+00:00",
+    "duration_ms": 1236.5,
+    "status": 200,
+    "tokens": {
+     "input": 1038,
+     "output": 152
+    },
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "El contexto proporcionado no contiene información sobre el ajuste de los pesos durante el entrenamiento.",
+     "La tasa de aprendizaje controla el tamaño de los pasos en el proceso de descenso de gradiente."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "El contexto proporcionado no contiene información sobre el ajuste de los pesos durante el entrenamiento.",
+      "reason": "El texto menciona explícitamente que la regularización L2 penaliza los pesos grandes del modelo, lo cual es información sobre el ajuste de pesos.",
+      "verdict": 0
+     },
+     {
+      "statement": "La tasa de aprendizaje controla el tamaño de los pasos en el proceso de descenso de gradiente.",
+      "reason": "El texto afirma directamente que la tasa de aprendizaje controla el tamaño de cada paso del descenso de gradiente.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "schema/run-1/4",
+  "case_id": "ans-hi04",
+  "metric": "faithfulness",
+  "score": 1.0,
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-27T23:04:42.611517+00:00",
+    "duration_ms": 1081.7,
+    "status": 200,
+    "tokens": {
+     "input": 481,
+     "output": 165
+    },
+    "finish_reason": "STOP"
+   },
+   {
+    "attempt": 1,
+    "started_at": "2026-12-27T23:04:49.705731+00:00",
+    "duration_ms": 2615.6,
+    "status": 200,
+    "tokens": {
+     "input": 1148,
+     "output": 490
+    },
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "Al terminar el siglo diecinueve, tras la guerra con Estados Unidos, España perdió los territorios de Cuba, Puerto Rico y Filipinas.",
+     "La derrota en la guerra con Estados Unidos provocó una profunda crisis moral en España.",
+     "La derrota en la guerra con Estados Unidos dio lugar a una generación de escritores que reflexionaron sobre el problema de España.",
+     "La situación de crisis impulsó el regeneracionismo.",
+     "El regeneracionismo fue un movimiento de intelectuales como Joaquín Costa.",
+     "Los intelectuales del regeneracionismo criticaban el caciquismo y el atraso de España.",
+     "Los intelectuales del regeneracionismo propusieron reformas en educación, agricultura y administración."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "Al terminar el siglo diecinueve, tras la guerra con Estados Unidos, España perdió los territorios de Cuba, Puerto Rico y Filipinas.",
+      "reason": "El texto confirma que el desastre de 1898, tras la guerra con Estados Unidos, supuso la pérdida de Cuba, Puerto Rico y Filipinas.",
+      "verdict": 1
+     },
+     {
+      "statement": "La derrota en la guerra con Estados Unidos provocó una profunda crisis moral en España.",
+      "reason": "El texto indica explícitamente que la derrota produjo una profunda crisis moral.",
+      "verdict": 1
+     },
+     {
+      "statement": "La derrota en la guerra con Estados Unidos dio lugar a una generación de escritores que reflexionaron sobre el problema de España.",
+      "reason": "El texto menciona que la derrota dio origen a la generación de escritores que reflexionaron sobre el problema de España.",
+      "verdict": 1
+     },
+     {
+      "statement": "La situación de crisis impulsó el regeneracionismo.",
+      "reason": "El texto asocia el regeneracionismo con la crítica al atraso del país tras 1898, lo cual está vinculado a la crisis mencionada.",
+      "verdict": 1
+     },
+     {
+      "statement": "El regeneracionismo fue un movimiento de intelectuales como Joaquín Costa.",
+      "reason": "El texto afirma que el regeneracionismo agrupó a intelectuales como Joaquín Costa.",
+      "verdict": 1
+     },
+     {
+      "statement": "Los intelectuales del regeneracionismo criticaban el caciquismo y el atraso de España.",
+      "reason": "El texto menciona explícitamente que estos intelectuales criticaban el caciquismo y el atraso del país.",
+      "verdict": 1
+     },
+     {
+      "statement": "Los intelectuales del regeneracionismo propusieron reformas en educación, agricultura y administración.",
+      "reason": "El texto señala que proponían reformas en la educación, la agricultura y la administración.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "schema/run-2/5",
+  "case_id": "follow-02",
+  "metric": "faithfulness",
+  "score": 0.5,
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-27T23:05:20.873813+00:00",
+    "duration_ms": 1179.1,
+    "status": 200,
+    "tokens": {
+     "input": 448,
+     "output": 54
+    },
+    "finish_reason": "STOP"
+   },
+   {
+    "attempt": 1,
+    "started_at": "2026-12-27T23:05:28.071305+00:00",
+    "duration_ms": 1331.5,
+    "status": 200,
+    "tokens": {
+     "input": 1038,
+     "output": 152
+    },
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "El contexto proporcionado no contiene información sobre el ajuste de los pesos durante el entrenamiento.",
+     "La tasa de aprendizaje controla el tamaño de los pasos en el proceso de descenso de gradiente."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "El contexto proporcionado no contiene información sobre el ajuste de los pesos durante el entrenamiento.",
+      "reason": "El texto menciona explícitamente que la regularización L2 penaliza los pesos grandes del modelo, lo cual es información sobre el ajuste de pesos.",
+      "verdict": 0
+     },
+     {
+      "statement": "La tasa de aprendizaje controla el tamaño de los pasos en el proceso de descenso de gradiente.",
+      "reason": "El texto afirma directamente que la tasa de aprendizaje controla el tamaño de cada paso del descenso de gradiente.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "schema/run-1/5",
+  "case_id": "ans-hi04",
+  "metric": "faithfulness",
+  "score": 1.0,
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-27T23:05:46.975305+00:00",
+    "duration_ms": 1163.4,
+    "status": 200,
+    "tokens": {
+     "input": 481,
+     "output": 165
+    },
+    "finish_reason": "STOP"
+   },
+   {
+    "attempt": 1,
+    "started_at": "2026-12-27T23:05:54.151350+00:00",
+    "duration_ms": 1727.9,
+    "status": 200,
+    "tokens": {
+     "input": 1148,
+     "output": 490
+    },
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "Al terminar el siglo diecinueve, tras la guerra con Estados Unidos, España perdió los territorios de Cuba, Puerto Rico y Filipinas.",
+     "La derrota en la guerra con Estados Unidos provocó una profunda crisis moral en España.",
+     "La derrota en la guerra con Estados Unidos dio lugar a una generación de escritores que reflexionaron sobre el problema de España.",
+     "La situación de crisis impulsó el regeneracionismo.",
+     "El regeneracionismo fue un movimiento de intelectuales como Joaquín Costa.",
+     "Los intelectuales del regeneracionismo criticaban el caciquismo y el atraso de España.",
+     "Los intelectuales del regeneracionismo propusieron reformas en educación, agricultura y administración."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "Al terminar el siglo diecinueve, tras la guerra con Estados Unidos, España perdió los territorios de Cuba, Puerto Rico y Filipinas.",
+      "reason": "El texto confirma que el desastre de 1898, tras la guerra con Estados Unidos, supuso la pérdida de Cuba, Puerto Rico y Filipinas.",
+      "verdict": 1
+     },
+     {
+      "statement": "La derrota en la guerra con Estados Unidos provocó una profunda crisis moral en España.",
+      "reason": "El texto indica explícitamente que la derrota produjo una profunda crisis moral.",
+      "verdict": 1
+     },
+     {
+      "statement": "La derrota en la guerra con Estados Unidos dio lugar a una generación de escritores que reflexionaron sobre el problema de España.",
+      "reason": "El texto menciona que la derrota dio origen a la generación de escritores que reflexionaron sobre el problema de España.",
+      "verdict": 1
+     },
+     {
+      "statement": "La situación de crisis impulsó el regeneracionismo.",
+      "reason": "El texto asocia el regeneracionismo con la crítica al atraso del país tras 1898, lo cual está vinculado a la crisis mencionada.",
+      "verdict": 1
+     },
+     {
+      "statement": "El regeneracionismo fue un movimiento de intelectuales como Joaquín Costa.",
+      "reason": "El texto afirma que el regeneracionismo agrupó a intelectuales como Joaquín Costa.",
+      "verdict": 1
+     },
+     {
+      "statement": "Los intelectuales del regeneracionismo criticaban el caciquismo y el atraso de España.",
+      "reason": "El texto menciona explícitamente que estos intelectuales criticaban el caciquismo y el atraso del país.",
+      "verdict": 1
+     },
+     {
+      "statement": "Los intelectuales del regeneracionismo propusieron reformas en educación, agricultura y administración.",
+      "reason": "El texto señala que proponían reformas en la educación, la agricultura y la administración.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ }
+]

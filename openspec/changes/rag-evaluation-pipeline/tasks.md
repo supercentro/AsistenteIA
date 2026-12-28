@@ -79,11 +79,20 @@ No task of groups 0 to 9, except 9.8, calls Gemini or changes `.github/`. Tests 
 - [x] 10.3 Failing tests, then the comparison command: arms, order, cap, ledger mode, stop rules, review sheet and key, reading
 - [x] 10.4 Offline rehearsal: request bodies of both arms compared field by field, unusable, empty and lost outputs; Docker resources before and after
 - [x] 10.5 Gates of base-standards §9, independent adversarial review, documentation (`development_guide.md`, TD-118, TD-122), `openspec validate --strict`, Pull Request
-- [ ] 10.6 With the owner's authorisation: tag the images of the merged revision, show the plan, run the comparison once (at most 50 requests), present the sheet, then the reading; the owner decides
+- [x] 10.6 With the owner's authorisation: tag the images of the merged revision, show the plan, run the comparison once (at most 50 requests), present the sheet, then the reading; the owner decides (`comparison-1`, 2026-12-27, 30 requests, `meets`; the owner asked for the validation of group 11 before adopting)
 
-## 11. Real measurement (each step needs the owner's authorisation; blocked until 10.6 is decided)
+## 11. Validation before adopting a format (no Gemini call except 11.6; tests first, failing run recorded)
 
-- [ ] 11.1 Read the current daily limit and show the plan to the owner
-- [ ] 11.2 Three whole runs per engine of the new frozen revision, on separate days, one authorisation each (at most 300 requests each); the pilots do not count, and a run that is not whole is replaced only with a new authorisation
-- [ ] 11.3 `calibrate`; present noise, threshold, class changes, retries and every real run with its state; the owner decides what is published and which run is the reference
-- [ ] 11.4 Publish the approved files and entries in a reviewed Pull Request; update TD-121
+- [x] 11.1 Work on a new branch from `main`; commit `reports/comparison-1/` (byte-for-byte rule in `.gitattributes`, its logs not ignored) and its ledger entry
+- [x] 11.2 Failing tests, then the fixed cases, controls and expected verdicts (none for «natural groups» of `ans-ia02`), with a check that the inputs still hold the text they were written from
+- [x] 11.3 Failing tests, then the validation command: order, cap, ledger, sheet without verdicts, key, reading by the absolute and relative criteria of decision 28
+- [x] 11.4 Offline check of the request bodies of the three metrics and rehearsal with unusable, lost and always-accepting outputs; Docker resources before and after
+- [x] 11.5 Gates of base-standards §9, independent adversarial review (the first one, 2026-12-28, failed: decision 29; review again), documentation (`development_guide.md`, TD-118, TD-122), `openspec validate --strict`, Pull Request
+- [ ] 11.6 With the owner's authorisation: tag the images, show the plan, run the validation once (at most 160 requests) as an independent process, present the blind sheet, then the reading; the owner decides on adoption
+
+## 12. Real measurement (each step needs the owner's authorisation; blocked until the owner decides on the format after 11.6)
+
+- [ ] 12.1 Read the current daily limit and show the plan to the owner
+- [ ] 12.2 Three whole runs per engine of the new frozen revision, on separate days, one authorisation each (at most 300 requests each); the pilots do not count, and a run that is not whole is replaced only with a new authorisation
+- [ ] 12.3 `calibrate`; present noise, threshold, class changes, retries and every real run with its state; the owner decides what is published and which run is the reference
+- [ ] 12.4 Publish the approved files and entries in a reviewed Pull Request; update TD-121

@@ -31,18 +31,20 @@ def reading(outcomes: Sequence[str]) -> str:
     return "intermittent" if unusable else "not reproduced"
 
 
-def as_sent(case: ScoringCase) -> ScoringCase:
-    """The case as the scorer sends it to faithfulness."""
+def as_sent(case: ScoringCase, metric: str = METRIC) -> ScoringCase:
+    """The case as the scorer sends it to a metric."""
     sent = replace(case, answer=strip_source_footer(case.answer))
-    if METRIC in RAGAS.without_markers:
+    if metric in RAGAS.without_markers:
         sent = replace(sent, answer=strip_citation_markers(sent.answer, len(sent.blocks)))
     return sent
 
 
-async def attempt(sent: ScoringCase, judge: Judge, gate: RequestGate) -> dict[str, Any]:
+async def attempt(
+    sent: ScoringCase, judge: Judge, gate: RequestGate, metric: str = METRIC
+) -> dict[str, Any]:
     """One asking of the metric and how it ended."""
     failed, before = gate.provider_failures, gate.requests
-    value, reason, unusable = await _one(judge, gate, METRIC, sent, RAGAS)
+    value, reason, unusable = await _one(judge, gate, metric, sent, RAGAS)
     if gate.requests == before:
         outcome = "not_sent"  # nothing was asked, so nothing was answered
     elif unusable:

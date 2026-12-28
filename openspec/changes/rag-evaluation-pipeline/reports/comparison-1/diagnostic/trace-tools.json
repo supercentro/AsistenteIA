@@ -1,0 +1,292 @@
+[
+ {
+  "run": "tools/run-2/1",
+  "case_id": "follow-02",
+  "metric": "faithfulness",
+  "failure": "IncompleteOutputException: The output is incomplete due to a max_tokens length limit.",
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-27T23:00:16.036066+00:00",
+    "duration_ms": 25468.5,
+    "status": 200,
+    "tokens": {
+     "input": 521,
+     "output": 4092
+    },
+    "finish_reason": "MAX_TOKENS"
+   }
+  ],
+  "outputs": [],
+  "outcome": "unusable",
+  "provider_output": [
+   {
+    "body": "{\n  \"candidates\": [\n    {\n      \"content\": {},\n      \"finishReason\": \"MAX_TOKENS\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 521,\n    \"candidatesTokenCount\": 4092,\n    \"totalTokenCount\": 4613,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 521\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"gZgxa4emNeik5NoP56vegQg\"\n}\n",
+    "cut": false
+   }
+  ]
+ },
+ {
+  "run": "tools/run-1/1",
+  "case_id": "ans-hi04",
+  "metric": "faithfulness",
+  "failure": "UnusableOutputError: nothing to judge or no verdicts",
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-27T23:01:01.378540+00:00",
+    "duration_ms": 1553.8,
+    "status": 200,
+    "tokens": {
+     "input": 554,
+     "output": 13
+    },
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": []
+   }
+  ],
+  "outcome": "unusable",
+  "provider_output": [
+   {
+    "body": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"functionCall\": {\n              \"name\": \"StatementGeneratorOutput\",\n              \"args\": {\n                \"statements\": []\n              },\n              \"id\": \"call_6454867348615560785\"\n            },\n            \"thoughtSignature\": \"ErYBCrMBAVjVB3sSRTXRzWYzB4gOnFfo6aIG2bLjN0jN8cAz/uVfb4ad1WTL0D+VrFGaHYfUhs6ji3392sQq1yVkyyFXgPZS3t2FgVXjgNuywG2tvRJqZ8oASlhl4eMo9bKaGKT7R5epe9eY9s7aP+OiEdRA3IWzjOLG8JpV4VxEt5bg7TdWfPRX6g3gv44w6up36Fsfs6mX4PQmL2Y0XeREWvrZr9FCHbO0WFdqXQYDZmdJXCRxAu0=\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0,\n      \"finishMessage\": \"Model generated function call(s).\"\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 554,\n    \"candidatesTokenCount\": 13,\n    \"totalTokenCount\": 567,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 554\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"r5gxa7WZAfbdytMPkerWqAk\"\n}\n",
+    "cut": false
+   }
+  ]
+ },
+ {
+  "run": "tools/run-2/2",
+  "case_id": "follow-02",
+  "metric": "faithfulness",
+  "failure": "IncompleteOutputException: The output is incomplete due to a max_tokens length limit.",
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-27T23:01:38.760496+00:00",
+    "duration_ms": 6681.0,
+    "status": 200,
+    "tokens": {
+     "input": 521,
+     "output": 4092
+    },
+    "finish_reason": "MAX_TOKENS"
+   }
+  ],
+  "outputs": [],
+  "outcome": "unusable",
+  "provider_output": [
+   {
+    "body": "{\n  \"candidates\": [\n    {\n      \"content\": {},\n      \"finishReason\": \"MAX_TOKENS\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 521,\n    \"candidatesTokenCount\": 4092,\n    \"totalTokenCount\": 4613,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 521\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"05gxa8mSKPejo_UPlKSQoQk\"\n}\n",
+    "cut": false
+   }
+  ]
+ },
+ {
+  "run": "tools/run-1/2",
+  "case_id": "ans-hi04",
+  "metric": "faithfulness",
+  "failure": "UnusableOutputError: nothing to judge or no verdicts",
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-27T23:02:06.877546+00:00",
+    "duration_ms": 707.9,
+    "status": 200,
+    "tokens": {
+     "input": 554,
+     "output": 13
+    },
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": []
+   }
+  ],
+  "outcome": "unusable",
+  "provider_output": [
+   {
+    "body": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"functionCall\": {\n              \"name\": \"StatementGeneratorOutput\",\n              \"args\": {\n                \"statements\": []\n              },\n              \"id\": \"call_3151569257610692181\"\n            },\n            \"thoughtSignature\": \"ErcBCrQBAVjVB3v5GCHkCf89BedbGzeVQC36KOxODCgykq6r4x+c8g71qe0EWJuHkBRBL7cz1u03VDf/+/rDdzbHqSUKyO8DivwmyTiMvjhpwy0KkeD6tevuxT+g+K9fDcn3yrrHadYIxTsH6dNdGJ9N0uzEUM6vbVFzJPvvJdk4/qDN+U4XkxNN3+fPHSzkSSwz9tTk2lKTPVXn83YDe3DC/T+0NJ4dvc1Ms8ohUiihtgGaaX89YjeS\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0,\n      \"finishMessage\": \"Model generated function call(s).\"\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 554,\n    \"candidatesTokenCount\": 13,\n    \"totalTokenCount\": 567,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 554\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"75gxa_mVL6yrytMPgvPDoQE\"\n}\n",
+    "cut": false
+   }
+  ]
+ },
+ {
+  "run": "tools/run-2/3",
+  "case_id": "follow-02",
+  "metric": "faithfulness",
+  "failure": "IncompleteOutputException: The output is incomplete due to a max_tokens length limit.",
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-27T23:02:13.602032+00:00",
+    "duration_ms": 8610.0,
+    "status": 200,
+    "tokens": {
+     "input": 521,
+     "output": 4092
+    },
+    "finish_reason": "MAX_TOKENS"
+   }
+  ],
+  "outputs": [],
+  "outcome": "unusable",
+  "provider_output": [
+   {
+    "body": "{\n  \"candidates\": [\n    {\n      \"content\": {},\n      \"finishReason\": \"MAX_TOKENS\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 521,\n    \"candidatesTokenCount\": 4092,\n    \"totalTokenCount\": 4613,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 521\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"95gxa73uDL2jo_UPx8Kq-AM\"\n}\n",
+    "cut": false
+   }
+  ]
+ },
+ {
+  "run": "tools/run-1/3",
+  "case_id": "ans-hi04",
+  "metric": "faithfulness",
+  "failure": "UnusableOutputError: nothing to judge or no verdicts",
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-27T23:02:55.381585+00:00",
+    "duration_ms": 833.3,
+    "status": 200,
+    "tokens": {
+     "input": 554,
+     "output": 13
+    },
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": []
+   }
+  ],
+  "outcome": "unusable",
+  "provider_output": [
+   {
+    "body": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"functionCall\": {\n              \"name\": \"StatementGeneratorOutput\",\n              \"args\": {\n                \"statements\": []\n              },\n              \"id\": \"call_13789058177614483474\"\n            },\n            \"thoughtSignature\": \"ErcBCrQBAVjVB3uxEAlltxVF31QIm6NJfheuqyu5I43XvH+KqBfalm4ZH4+SFAaiNVOliJy25SdoIwxs3goP4CINa7/YDj75mfNQiSkkqawVEIyUrlpwFX6+AMzHjlqAX0fKlvKPvVAQ2WQvxyGdC47mmXiLVVQGvGT53sCWGli6rEgkjwtVWzaMD7eUMfa08Rn6Pm+mYNKmAI9b6xFsJcORFO3mbz/Xnt9N2q+5KzjPQlVuZRNtn+0Q\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0,\n      \"finishMessage\": \"Model generated function call(s).\"\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 554,\n    \"candidatesTokenCount\": 13,\n    \"totalTokenCount\": 567,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 554\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"IJkxa57oE8Kj5NoPidn6iAc\"\n}\n",
+    "cut": false
+   }
+  ]
+ },
+ {
+  "run": "tools/run-2/4",
+  "case_id": "follow-02",
+  "metric": "faithfulness",
+  "failure": "IncompleteOutputException: The output is incomplete due to a max_tokens length limit.",
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-27T23:03:47.960116+00:00",
+    "duration_ms": 48629.2,
+    "status": 200,
+    "tokens": {
+     "input": 521,
+     "output": 4092
+    },
+    "finish_reason": "MAX_TOKENS"
+   }
+  ],
+  "outputs": [],
+  "outcome": "unusable",
+  "provider_output": [
+   {
+    "body": "{\n  \"candidates\": [\n    {\n      \"content\": {},\n      \"finishReason\": \"MAX_TOKENS\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 521,\n    \"candidatesTokenCount\": 4092,\n    \"totalTokenCount\": 4613,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 521\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"VJkxa4TVNrel5NoP5Jyx8As\"\n}\n",
+    "cut": false
+   }
+  ]
+ },
+ {
+  "run": "tools/run-1/4",
+  "case_id": "ans-hi04",
+  "metric": "faithfulness",
+  "failure": "UnusableOutputError: nothing to judge or no verdicts",
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-27T23:04:58.342607+00:00",
+    "duration_ms": 804.9,
+    "status": 200,
+    "tokens": {
+     "input": 554,
+     "output": 13
+    },
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": []
+   }
+  ],
+  "outcome": "unusable",
+  "provider_output": [
+   {
+    "body": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"functionCall\": {\n              \"name\": \"StatementGeneratorOutput\",\n              \"args\": {\n                \"statements\": []\n              },\n              \"id\": \"call_15000851911534330568\"\n            },\n            \"thoughtSignature\": \"ErcBCrQBAVjVB3tvEJ37Bbr9LR8YR0Xikv858Swtfv6menTTE4N2aPrTjVXa64xoLJ2twmLXb8aEpYGbsqXb1dmXaOUh9L/dVvk3b5cAnRUuPLpbInH6oE1hbAZOoQvz/lLNX0HJVyATMlc9smHQJku7xBT8U7dqutLmq/JbNvcO6TtacrJYZHA7dwvu4YSscP6TPHZmIPjKju9sCJx3C2l2p/b4Ay4AmHIuyjl0O/mc2kGPgjA+GGsA\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0,\n      \"finishMessage\": \"Model generated function call(s).\"\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 554,\n    \"candidatesTokenCount\": 13,\n    \"totalTokenCount\": 567,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 554\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"m5kxa6r6D9yjo_UPxpLI8AU\"\n}\n",
+    "cut": false
+   }
+  ]
+ },
+ {
+  "run": "tools/run-2/5",
+  "case_id": "follow-02",
+  "metric": "faithfulness",
+  "failure": "IncompleteOutputException: The output is incomplete due to a max_tokens length limit.",
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-27T23:05:05.161797+00:00",
+    "duration_ms": 9694.0,
+    "status": 200,
+    "tokens": {
+     "input": 521,
+     "output": 4092
+    },
+    "finish_reason": "MAX_TOKENS"
+   }
+  ],
+  "outputs": [],
+  "outcome": "unusable",
+  "provider_output": [
+   {
+    "body": "{\n  \"candidates\": [\n    {\n      \"content\": {},\n      \"finishReason\": \"MAX_TOKENS\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 521,\n    \"candidatesTokenCount\": 4092,\n    \"totalTokenCount\": 4613,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 521\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"opkxa-K_Avago_UPx7W7kQI\"\n}\n",
+    "cut": false
+   }
+  ]
+ },
+ {
+  "run": "tools/run-1/5",
+  "case_id": "ans-hi04",
+  "metric": "faithfulness",
+  "failure": "UnusableOutputError: nothing to judge or no verdicts",
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-27T23:05:35.427837+00:00",
+    "duration_ms": 5525.0,
+    "status": 200,
+    "tokens": {
+     "input": 554,
+     "output": 13
+    },
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": []
+   }
+  ],
+  "outcome": "unusable",
+  "provider_output": [
+   {
+    "body": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"functionCall\": {\n              \"name\": \"StatementGeneratorOutput\",\n              \"args\": {\n                \"statements\": []\n              },\n              \"id\": \"call_1828795474235306290\"\n            },\n            \"thoughtSignature\": \"ErcBCrQBAVjVB3ul7IwTGe7aZ5XPzAwGr7Unau8GTh9UZ9nQF6ShCDwdu5TvmeD5aDACmP1ypy58CCmM8wqGJNlji1L+ZUAn1nmB/OYfttZJe+fvCBxwOMFMauK9SkRD1fkPR8LFRDKq7LHqoGTz83YQ8HXdZWdMJR9J9mb8DUKTu9gt890uzj7aMTRgcUckUVjijVBu/QVDj2jl0cHn6WfYX6e7PyWUlXAFogkc1Wm0d+h2RvmKCLhF\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0,\n      \"finishMessage\": \"Model generated function call(s).\"\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 554,\n    \"candidatesTokenCount\": 13,\n    \"totalTokenCount\": 567,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 554\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"wJkxa4rDEoLhytMPw8SrqQg\"\n}\n",
+    "cut": false
+   }
+  ]
+ }
+]

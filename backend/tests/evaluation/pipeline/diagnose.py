@@ -2,7 +2,8 @@
 
 One container of the RAGAS judge image, its own authorisation in the pipeline ledger and its own
 report. No database, no run record and no result file. Exit codes: 0 read, 1 incomplete,
-2 refused. With `--compare-formats`, the comparison of the two output formats instead.
+2 refused. With `--compare-formats`, the comparison of the two output formats instead; with
+`--validate-format`, the validation of the new format on cases that work today.
 """
 
 import argparse
@@ -10,12 +11,14 @@ import json
 import os
 import sys
 from collections.abc import Mapping, Sequence
+from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
 from tests.evaluation.budget import load_ledger, remaining, require_budget, reserve_run, settle_run
-from tests.evaluation.judge import formats
+from tests.evaluation.judge import formats, validation
 from tests.evaluation.judge.diagnostic import CAP, PLANNED, TARGETS
+from tests.evaluation.judge.validation_cases import UNITS
 from tests.evaluation.pipeline.__main__ import IMAGES, LEDGER, REFUSED
 from tests.evaluation.pipeline.docker import Environment, Runner, run_command
 from tests.evaluation.pipeline.lock import ledger_lock
@@ -31,7 +34,10 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument("--unusable", type=int, default=0, help="rehearsal: empty outputs")
     parser.add_argument("--cut", type=int, default=0, help="rehearsal: outputs cut short")
     parser.add_argument("--fail-after", type=int, help="rehearsal: refuse requests after N")
-    parser.add_argument("--compare-formats", action="store_true", help="both output formats")
+    parser.add_argument("--oracle", choices=("expected", "accepting"), help="rehearsal only")
+    asked = parser.add_mutually_exclusive_group()
+    asked.add_argument("--compare-formats", action="store_true", help="both output formats")
+    asked.add_argument("--validate-format", action="store_true", help="working cases")
     parser.add_argument("--revision", default="rehearsal")
     parser.add_argument("--judge-model", default="gemini-3.1-flash-lite")
     parser.add_argument("--ragas-image", default=IMAGES["ragas"])
@@ -51,13 +57,31 @@ def _pilot_input(run: int) -> Path:
     return found[0]
 
 
-def _bounds(args: argparse.Namespace) -> tuple[int, int]:
-    """The cap and the planned requests of what was asked for."""
-    return (formats.CAP, formats.PLANNED) if args.compare_formats else (CAP, PLANNED)
+@dataclass(frozen=True)
+class Asked:
+    """One of the three things the command does."""
+
+    name: str  # of its ledger entry
+    report: str
+    cap: int
+    planned: int
+    runs: tuple[int, ...]  # the pilot runs it reads
+    flags: tuple[str, ...]
+
+
+def _asked(args: argparse.Namespace) -> Asked:
+    runs = tuple(sorted({run for run, _ in TARGETS}))
+    if args.compare_formats:
+        flags = ("--compare-formats",)
+        return Asked("format comparison", "comparison", formats.CAP, formats.PLANNED, runs, flags)
+    if args.validate_format:
+        cap, planned = validation.CAP, validation.PLANNED
+        return Asked("format validation", "validation", cap, planned, (2,), ("--validate-format",))
+    return Asked("RAGAS diagnostic", "diagnostic", CAP, PLANNED, runs, ())
 
 
 def _refusal(args: argparse.Namespace, key: str) -> str | None:
-    cap, _ = _bounds(args)
+    cap = _asked(args).cap
     if not args.allow_real_provider:
         return "a real run needs --allow-real-provider"
     if not key:
@@ -76,11 +100,16 @@ def _refusal(args: argparse.Namespace, key: str) -> str | None:
 
 
 def _show(args: argparse.Namespace, refused: str | None) -> None:
-    cap, planned = _bounds(args)
-    times = f"{formats.REPEATS} times per format" if args.compare_formats else "3 times"
-    for run, case_id in TARGETS:
-        print(f"faithfulness of {case_id} (input of pilot run {run}), {times}")
-    print(f"{planned} requests planned, cap {cap} with the passing retries")
+    asked = _asked(args)
+    if args.validate_format:
+        cases = ", ".join(dict.fromkeys(case_id for case_id, _ in UNITS))
+        print(f"three metrics of {cases} (input of pilot run 2; C1 and C2 are controls)")
+        print(f"{validation.REPEATS} times per format")
+    else:
+        times = f"{formats.REPEATS} times per format" if args.compare_formats else "3 times"
+        for run, case_id in TARGETS:
+            print(f"faithfulness of {case_id} (input of pilot run {run}), {times}")
+    print(f"{asked.planned} requests planned, cap {asked.cap} with the passing retries")
     try:
         ledger = load_ledger(args.ledger)
         print(f"ledger: {remaining(ledger)} left of {ledger.authorised_total}")
@@ -94,10 +123,14 @@ def _execute(args: argparse.Namespace, env: Mapping[str, str], runner: Runner) -
     if directory == BACKEND.parent or BACKEND.parent in directory.parents:
         raise HarnessRefusedError("--run-dir must be outside the repository")
     rehearse = bool(args.rehearse)
-    simulated = args.unusable or args.cut or args.fail_after is not None
+    simulated = args.unusable or args.cut or args.fail_after is not None or args.oracle
     if simulated and not rehearse:
-        raise HarnessRefusedError("--unusable, --cut and --fail-after are only for a rehearsal")
-    cap, _ = _bounds(args)
+        words = "--unusable, --cut, --fail-after and --oracle"
+        raise HarnessRefusedError(f"{words} are only for a rehearsal")
+    if args.oracle and not args.validate_format:
+        raise HarnessRefusedError("--oracle is only for --validate-format")
+    asked = _asked(args)
+    cap = asked.cap
     key = "" if rehearse else env.get("GOOGLE_API_KEY", "")
     if args.plan:
         _show(args, _refusal(args, key))
@@ -106,7 +139,7 @@ def _execute(args: argparse.Namespace, env: Mapping[str, str], runner: Runner) -
         raise HarnessRefusedError(refused)
     if directory.exists() and any(directory.iterdir()):
         raise HarnessRefusedError("--run-dir is not empty: a diagnostic is never resumed")
-    inputs = {run: _pilot_input(run).read_bytes() for run, _ in TARGETS}
+    inputs = {run: _pilot_input(run).read_bytes() for run in asked.runs}
     environment = Environment(
         runner, {k: v for k, v in env.items() if k != "GOOGLE_API_KEY"}, internal=rehearse
     )
@@ -130,15 +163,16 @@ def _execute(args: argparse.Namespace, env: Mapping[str, str], runner: Runner) -
         arguments += ["--cut", str(args.cut)]
         if args.fail_after is not None:
             arguments += ["--fail-after", str(args.fail_after)]
+        if args.oracle:
+            arguments += ["--oracle", args.oracle]
     else:
         arguments = ["python", "diagnose.py", "--allow-real-judge", "--ledger", "/run/ledger.json"]
     arguments += [
         "--inputs", "/run/inputs", "--out", "/run/diagnostic",
         "--model", args.judge_model, "--revision", args.revision,
     ]  # fmt: skip
-    if args.compare_formats:
-        arguments.append("--compare-formats")
-    name = "format comparison" if args.compare_formats else "RAGAS diagnostic"
+    arguments += asked.flags
+    name = asked.name
     variables = {"PYTHONPATH": "/b:/b/evaluation", "PYTHONDONTWRITEBYTECODE": "1"}
     if not rehearse:
         variables["GOOGLE_API_KEY"] = key
@@ -184,7 +218,7 @@ def _execute(args: argparse.Namespace, env: Mapping[str, str], runner: Runner) -
             with ledger_lock(args.ledger):
                 spent = json.loads(stage_ledger.read_text(encoding="utf-8"))["spent"]
                 settle_run(args.ledger, reserved=cap, calls=int(spent))
-    report = "comparison" if args.compare_formats else "diagnostic"
+    report = asked.report
     written = (directory / "diagnostic" / f"{report}.json").exists()
     if result.code != 0 or not written:
         # The output is not printed whole (see above): say that something is there to read.
@@ -200,7 +234,10 @@ def main(
     environ: Mapping[str, str] | None = None,
     runner: Runner = run_command,
 ) -> int:
-    args = _parser().parse_args(argv)
+    try:
+        args = _parser().parse_args(argv)
+    except SystemExit as refused:  # argparse has already said why
+        return REFUSED if refused.code else 0
     env: Mapping[str, str] = os.environ if environ is None else environ
     try:
         return _execute(args, env, runner)
