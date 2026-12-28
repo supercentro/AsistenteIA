@@ -1,0 +1,47 @@
+=================================== ERRORS ====================================
+____________ ERROR collecting tests/unit/test_judge_validation.py _____________
+ImportError while importing test module 'C:\Trabajo\Cursos\Liders\New folder\Proyecto_Final_entrega1\Proyecto_Final\AsistenteIA-kan8-f2-wt\backend\tests\unit\test_judge_validation.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\anico\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\importlib\__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\unit\test_judge_validation.py:18: in <module>
+    from tests.evaluation.judge.validation import (
+E   ModuleNotFoundError: No module named 'tests.evaluation.judge.validation'
+=========================== short test summary info ===========================
+ERROR tests/unit/test_judge_validation.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.74s
+E       KeyError: 'wrong_verdicts'
+tests\unit\test_judge_validation.py:328: KeyError
+1 failed, 19 deselected in 0.27s
+FAILED tests/unit/test_pipeline_diagnose.py::test_the_validation_reserves_its_own_cap_and_takes_only_pilot_run_two
+FAILED tests/unit/test_pipeline_diagnose.py::test_the_validation_is_refused_without_room_for_its_cap[159-extra0]
+FAILED tests/unit/test_pipeline_diagnose.py::test_the_validation_is_refused_without_room_for_its_cap[160-extra1]
+FAILED tests/unit/test_pipeline_diagnose.py::test_the_plan_of_the_validation_shows_its_cost
+FAILED tests/unit/test_pipeline_diagnose.py::test_only_one_of_the_two_formats_commands_at_a_time
+FAILED tests/unit/test_pipeline_diagnose.py::test_a_rehearsal_of_the_validation_can_choose_what_the_stand_in_answers[expected]
+FAILED tests/unit/test_pipeline_diagnose.py::test_a_rehearsal_of_the_validation_can_choose_what_the_stand_in_answers[accepting]
+FAILED tests/unit/test_pipeline_diagnose.py::test_the_stand_in_answers_are_only_for_a_rehearsal
+8 failed, 15 passed in 3.38s
+E           TypeError: compare() got an unexpected keyword argument 'save'
+1 failed, 20 deselected in 0.29s
+--- 2026-12-28, criteria of decisions 28-29 (tests first)
+FAILED tests/unit/test_judge_validation.py::test_only_natural_groups_has_no_expected_verdict
+FAILED tests/unit/test_judge_validation.py::test_a_claim_the_control_also_loses_is_listed_and_does_not_decide[1]
+FAILED tests/unit/test_judge_validation.py::test_a_claim_the_control_also_loses_is_listed_and_does_not_decide[2]
+FAILED tests/unit/test_judge_validation.py::test_a_claim_only_schema_loses_once_does_not_meet
+FAILED tests/unit/test_judge_validation.py::test_wrong_statements_and_questions_are_relative_to_the_control[wrong statements-schema0]
+FAILED tests/unit/test_judge_validation.py::test_wrong_statements_and_questions_are_relative_to_the_control[the generated question asks some
+FAILED tests/unit/test_judge_validation.py::test_without_control_output_an_extraction_failure_does_not_decide
+FAILED tests/unit/test_judge_validation.py::test_the_added_sentence_has_to_be_extracted_even_if_the_control_lost_it
+FAILED tests/unit/test_judge_validation.py::test_coverage_controls_need_one_of_their_absent_claims[lost0-meets]
+FAILED tests/unit/test_judge_validation.py::test_the_verdict_on_natural_groups_enters_no_count
+10 failed, 22 passed in 0.53s
+--- 2026-12-28, decision 30 (tests first)
+FAILED tests/unit/test_judge_validation.py::test_one_verdict_flipped_in_one_repetition_still_meets
+FAILED tests/unit/test_judge_validation.py::test_invented_statements_are_counted_against_the_control[tools2-schema2-does not meet]
+FAILED tests/unit/test_judge_validation.py::test_an_undecided_question_is_listed_as_unjudged
+FAILED tests/unit/test_judge_validation.py::test_the_sheet_carries_the_marking_rule_of_the_added_sentence
+4 failed, 36 passed in 0.50s

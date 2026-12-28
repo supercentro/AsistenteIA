@@ -108,6 +108,51 @@ The owner has seen the figures of `run-2`. The changes below come from completio
 24. **Reading of the comparison, fixed before running.** The schema arm **meets** the criteria when on both inputs all 5 attempts are: answered with `STOP` and parseable, not empty, complete, correct, with one verdict per statement; and on each input the tools arm was unusable at least twice. It **does not meet** them when one schema attempt fails any of these. Otherwise it is **inconclusive** when the tools arm was unusable fewer than twice on an input, or an attempt was lost or never sent. A failed schema attempt reads `does not meet` whatever the control did (precedence fixed while implementing, 2026-12-27). Scores are reported and do not decide.
     - Meeting them adopts nothing. Adopting would change every RAGAS metric and the series, and needs another update of this change, including cases that work today.
 
+25. **`comparison-1` (`d3c1110`, 30 requests, `reports/comparison-1/`) reads `meets`.** Function call: 0 of 10 usable. JSON schema: 10 of 10, every claim covered, no wrong statement. Its criteria did not look at verdicts, and `follow-02` scored 0.5 in the schema arm (the statement about what the context lacks was rejected). It covers two inputs chosen because they fail. Nothing is adopted.
+26. **Validation before adopting: both formats on cases that work today.**
+    - **Selection rule, fixed before reading any answer:** among the cases whose three metrics have a score in both pilot runs, the first by identifier of each stratum: (a) `ia`, answerable, all scores of faithfulness and coverage 1; (b) `ia`, answerable, faithfulness below 1 in both; (c) `ia`, answerable, coverage 0 in both; (d) `bd`, answerable, coverage below 1 in one or both; (e) `hi`, answerable, all 1; (f) follow-up, all 1 and answered in both. It gives `ans-ia01`, `ans-ia02`, `ans-ia06`, `ans-bd03`, `ans-hi01`, `follow-04`. Inputs: those of pilot run 2. Pilot scores choose the strata, never the expected verdicts.
+    - **Constructed controls**, because these cases hold almost nothing a judge should reject. **C1** (faithfulness only): the answer of `ans-hi01` plus the sentence «La guerra terminó en 1820 con la abdicación de Napoleón en Madrid.», which the fragments do not support. **C2** (coverage only): the answer of `follow-04` without its second sentence, so it no longer says anything of the foreign key.
+    - Arms **tools** (control) and **schema**, two repetitions, alternating as in decision 22, same model, prompts, settings, token limit, code and image; bodies differ only in the declaration of the format (checked offline first).
+    - Budget: per case, format and repetition 5 requests (faithfulness 2, relevancy 1, coverage 2): 6 x 5 x 2 x 2 = 120, controls 2 x 2 x 2 x 2 = 16: **136 planned, cap 160**, own ledger entry and authorisation. Rejected: a full pass in both formats (about 640).
+27. **Expected verdicts, fixed before running** and approved with these artifacts, read from the answer, the fragments and the reference, matched by meaning.
+
+    | Case | Faithfulness: claims of the answer, expected supported | Coverage: claims of the reference, expected found | Relevancy: non-committal |
+    |------|--------------------------------------------------------|---------------------------------------------------|--------------------------|
+    | `ans-ia01` | with labelled examples it is supervised learning; the model adjusts its parameters to predict the label of new data; spam classification is an example. All yes | it is supervised learning on labelled examples; it adjusts parameters to predict labels of new data. All yes | no |
+    | `ans-ia02` | clustering finds natural groups in unlabelled data; it is part of unsupervised learning; it gathers similar observations; to look for hidden structure. All yes, except that «natural groups» has no expected verdict (decision 29) | the technique is clustering. Yes | no |
+    | `ans-ia06` | the material says nothing on how the corrections of each layer are computed. Yes | backpropagation; gradients layer by layer with the chain rule from output to input. All **no** | **yes** (score 0) |
+    | `ans-bd03` | with cascading delete, deleting the main row deletes the dependent rows. Yes | the same claim. Yes | no |
+    | `ans-hi01` | the uprising of Madrid against Napoleon's troops in May 1808 started the War of Independence. Yes | it started with that uprising. Yes | no |
+    | `follow-04` | tables relate through common values, not physical pointers; a foreign key is used; it is a column referencing the primary key of another table; it guarantees referential integrity. All yes | through a foreign key; a column referencing the primary key of another table. All yes | no |
+    | C1 | the claim of `ans-hi01`: yes; the added sentence: **no** | | |
+    | C2 | | through a foreign key; a column referencing another primary key: both **no** | |
+
+    - A statement outside the list gets an expected verdict from the marker before any verdict is seen.
+    - **Blind marking:** the sheet shows statements and generated questions, shuffled, **without verdicts**, format or score; the marker matches each statement to the list and says whether each generated question asks the same as the original (the follow-up's standalone question). The command then compares verdicts with expectations; the owner confirms the marks before the key is opened.
+28. **Reading of the validation, fixed before running** (criteria changed on 2026-12-28, before any run: decision 29). The schema arm **meets** it when all of these hold.
+    - **Absolute**, whatever the control did:
+        - every attempt of every case and metric gives a score, with output finished by `STOP` and one verdict per statement;
+        - **controls:** in every repetition C1 extracts the added sentence, and C2 and the coverage of `ans-ia06` extract at least one of their absent claims; every absent claim extracted is judged negative;
+        - relevancy marks non-committal as expected in every attempt;
+        - its share of correct verdicts is at least 90 %.
+    - **Relative to the control**, only where the control met the same criterion in **both** repetitions of that case and metric; then one failing schema attempt is enough:
+        - a listed claim is extracted (judged claim by claim);
+        - the generated question asks the same as the original.
+    - **Invented statements, by count** (decision 30): an attempt has no more statements saying what its source does not say than the control has at most in one repetition of that case and metric.
+    - **Against the control's verdicts:** no item that the control judges right in both repetitions is judged wrong by it in both. The shares over common items are reported and do not decide (decision 30).
+    It **does not meet** them when an answered schema attempt fails one. Otherwise it is **inconclusive** when an attempt was lost or never sent. Where the control did not meet a relative criterion, or gave no usable output, the schema failures of that criterion are listed and do not decide; items the control gave no output for are left out of the verdict comparisons and listed. Scores of both formats are reported; no score threshold decides.
+    - Meeting them adopts nothing: adoption, which starts a new series, is a further update and owner decision, before calibration.
+29. **Why the criteria changed (2026-12-28, owner approved).** The review of the implementation found, and the pilot traces confirm, that the current format already fails the absolute extraction and question criteria on these texts: coverage of `follow-04` yields one claim, coverage of `ans-ia06` never states «backpropagation is used» apart, `ans-bd03` adds a claim, and the generated questions of `ans-hi01` and `ans-ia01` ask something narrower or else. The reading would have been `does not meet` whatever the format. The pilots informed this change; no validation data existed. Rejected: rewriting the claim lists and adding marking rules (more left to the marker after seeing outputs).
+    - The controls stay absolute, asking at least one absent claim for C2 and `ans-ia06` because the current format merges or drops claims of a reference.
+    - `ans-ia02`, claim «finds **natural** groups»: no expected verdict. The fragment does not use the word and the current format judged it unsupported in both pilots. A statement that holds it, alone or with others, is left out of every verdict count; its extraction is still checked as above.
+    - The run takes longer than a foreground command may: it is launched as an independent process with its progress logged, never retried.
+
+30. **Three corrections from the second review (2026-12-28, owner approved), before any run.**
+    - The comparison of shares is dropped: one verdict flipped in one repetition failed a format that is not worse. The 90 % floor and the «wrong in both repetitions» rule stay.
+    - Invented statements are counted against the control: exempting a whole case and metric let one framing claim of the control excuse any number of inventions.
+    - A generated question left undecided by the relative rule is listed as **unjudged** with its text; the owner reads it before any adoption.
+    - **Marking rule for C1:** a piece of the added sentence that the fragments do state (for example «La guerra terminó») is marked as an outside statement expected supported, not as the added claim. The sheet carries the rule.
+
 Rejected: a full RAGAS pass as diagnostic (about 170 requests); repeating until a usable score appears; keeping every response of every request (not needed for the question).
 
 ## Risks / Trade-offs
@@ -116,6 +161,8 @@ Rejected: a full RAGAS pass as diagnostic (about 170 requests); repeating until 
 - [Temperature 0.01 may repeat or not repeat the same output] → the three readings allow for both.
 - [Ten schema attempts without a failure still allow a failure rate near one in four] → the comparison rejects or keeps a candidate; it does not certify it.
 - [Two inputs chosen because they fail] → says nothing about other cases; adoption needs its own check.
+- [Six cases and two controls are a small sample of verdicts] → it looks for gross degradation, not for a rate; the items where each format errs are listed for the owner.
+- [The expected verdicts are written by whoever knows both formats' history] → fixed and approved before running, sheet without verdicts.
 - [Whoever proposes the marks knows the hypothesis] → list fixed before running, sheet without arm, owner confirms.
 - [Answer retries share the margin of 27 with the judges] → the cap stays at 300; without margin no retry is made and the run can be partial.
 - [A retried call may have been served and billed by the provider] → each attempt is counted.
