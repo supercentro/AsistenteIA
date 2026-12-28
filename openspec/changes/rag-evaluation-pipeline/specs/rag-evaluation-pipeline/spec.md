@@ -392,7 +392,15 @@ A candidate of another provider SHALL be run only after the same-provider candid
 - **THEN** the run stops and reports it
 
 ### Requirement: Models are read by the criteria already fixed
-The stages SHALL read by the rules of the format comparison and of the format validation, with the candidate model in the place of the new format and no criterion added, removed or relaxed. Meeting them SHALL adopt nothing.
+The stages SHALL read by the rules of the format comparison and of the format validation, with the candidate model in the place of the new format and no criterion added, removed or relaxed. The report SHALL list technical failures (no usable output) apart from semantic breaches (a usable output that breaks a rule), by arm and stage. Meeting the criteria SHALL adopt nothing.
+
+#### Scenario: Unusable output on a working case
+- **WHEN** a candidate that met the first stage gives an unusable output in the second
+- **THEN** it is reported as a technical failure and not as worse judging
+
+#### Scenario: Usable output that breaks a rule
+- **WHEN** every output of a candidate is usable and one leaves out a claim it had to extract
+- **THEN** it is reported as a semantic breach
 
 #### Scenario: A candidate meets both stages
 - **WHEN** the candidate meets both stages

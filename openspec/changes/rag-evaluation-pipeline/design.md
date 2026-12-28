@@ -189,16 +189,25 @@ The owner has seen the figures of `run-2`. The changes below come from completio
 36. **Criteria, unchanged.** Where decisions 23 to 31 say the schema format, read the candidate model.
     - Stage 1 reads by decisions 23 and 24: the candidate meets it when all 5 attempts on both inputs are complete, correct, not empty, parseable, finished by `STOP`, with one verdict per statement, and the control was unusable at least twice on each. A failed candidate attempt reads `does not meet` whatever the control did; otherwise a control that fails fewer than twice, or a lost or unsent attempt, reads `inconclusive`. Verdicts are listed and do not decide, as before.
     - Stage 2 reads by decisions 27 to 31: absolute rules, rules relative to the control, invented statements by count, blind sheet, marks confirmed by the owner before the key.
+    - **Two kinds of failure, told apart in every report** (review of PR #179, 2026-12-28, before any run). Both count for `does not meet` exactly as decisions 23 to 31 say; the kind only decides how the result reads.
+        - *Technical*: an answered attempt whose output cannot be used: empty, unparseable, not finished by `STOP`, without a score or without one verdict per statement under its text.
+        - *Semantic*: a usable output that breaks another rule: a claim missing or added, a control missed or misjudged, a non-committal answer missed, another question, or the verdict rules.
+        - An attempt that was not answered or never sent is neither: it reads `inconclusive`, as before.
+        - A candidate with both kinds is read as technical, and both are listed.
     - Reading of the experiment, fixed before running:
 
     | Result | Reading |
     |--------|---------|
     | B meets both stages | The block depends on the model; B is a candidate judge |
-    | B meets stage 1, not stage 2 | No unusable outputs, but it judges worse: not adopted |
-    | B does not meet, C meets | The Gemini models cannot be told apart from Google's function call path |
-    | B and C do not meet | Points at prompts, format or inputs, not at the model |
+    | B meets stage 1; technical failure in stage 2 | It still gives unusable outputs on cases that work today: not adopted |
+    | B meets stage 1; only semantic breaches in stage 2 | Its outputs are usable, but it judges worse: not adopted |
+    | B has only semantic breaches in stage 1 | It removes the unusable outputs of the known inputs, but judges them worse: not adopted |
+    | B has a technical failure in stage 1, C meets both stages | The Gemini models cannot be told apart from Google's function call path |
+    | B and C have a technical failure in stage 1 | Points at prompts, format or inputs, not at the model |
+    | B has a technical failure in stage 1, C has only semantic breaches | The known inputs can give a usable output with another judge, which judges them worse; the cause stays open |
     | `inconclusive` | Nothing is concluded and C is not run |
 
+    - In any other combination the failures of each arm are reported by kind and stage, and no cause is claimed.
     - Meeting them adopts nothing. Another judge model starts a new series and needs another update and owner decision, DeepEval's judge included (out of this experiment). Group 12 is not started by it.
 
 Rejected: a full RAGAS pass as diagnostic (about 170 requests); repeating until a usable score appears; keeping every response of every request (not needed for the question).
