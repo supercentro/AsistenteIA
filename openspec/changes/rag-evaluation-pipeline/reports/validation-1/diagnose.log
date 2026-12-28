@@ -1,0 +1,12 @@
+requests: 153
+sheet: written; mark it before opening the key
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 11004.90it/s]
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 9317.35it/s]
+API call failed on attempt 1 (ServerError)
+Max retries exceeded. Total attempts: 1 (ServerError)
+
+exit 1

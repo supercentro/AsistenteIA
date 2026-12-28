@@ -1,0 +1,1853 @@
+[
+ {
+  "run": "schema/ans-ia01/1",
+  "case_id": "ans-ia01",
+  "metric": "faithfulness",
+  "score": 1.0,
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:05:52.446017+00:00",
+    "duration_ms": 824.7,
+    "status": 200,
+    "tokens": {
+     "input": 444,
+     "output": 99
+    },
+    "finish_reason": "STOP"
+   },
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:05:59.281925+00:00",
+    "duration_ms": 59532.2,
+    "status": 504,
+    "error": "{\n  \"error\": {\n    \"code\": 504,\n    \"message\": \"Deadline expired before operation could complete.\",\n    \"status\": \"DEADLINE_EXCEEDED\"\n  }\n}\n"
+   },
+   {
+    "attempt": 2,
+    "started_at": "2026-12-28T19:07:34.843262+00:00",
+    "duration_ms": 1272.5,
+    "status": 200,
+    "tokens": {
+     "input": 1204,
+     "output": 296
+    },
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "El algoritmo recibe ejemplos etiquetados que consisten en pares de entrada y salida esperada.",
+     "El uso de ejemplos etiquetados se denomina aprendizaje supervisado.",
+     "El modelo ajusta los parámetros del modelo para aprender a predecir la etiqueta de datos nuevos.",
+     "La clasificación de correos electrónicos como spam o no spam es un ejemplo común de la metodología de aprendizaje supervisado."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "El algoritmo recibe ejemplos etiquetados que consisten en pares de entrada y salida esperada.",
+      "reason": "El texto afirma explícitamente que en el aprendizaje supervisado el algoritmo recibe ejemplos etiquetados, es decir, pares formados por una entrada y la salida esperada.",
+      "verdict": 1
+     },
+     {
+      "statement": "El uso de ejemplos etiquetados se denomina aprendizaje supervisado.",
+      "reason": "El texto define el aprendizaje supervisado como aquel donde el algoritmo recibe ejemplos etiquetados.",
+      "verdict": 1
+     },
+     {
+      "statement": "El modelo ajusta los parámetros del modelo para aprender a predecir la etiqueta de datos nuevos.",
+      "reason": "El texto indica que en el aprendizaje supervisado el algoritmo ajusta sus parámetros para predecir la etiqueta de datos nuevos.",
+      "verdict": 1
+     },
+     {
+      "statement": "La clasificación de correos electrónicos como spam o no spam es un ejemplo común de la metodología de aprendizaje supervisado.",
+      "reason": "El texto menciona explícitamente que clasificar correos como spam o no spam es un caso típico de aprendizaje supervisado.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "schema/ans-ia01/1",
+  "case_id": "ans-ia01",
+  "metric": "answer_relevancy",
+  "score": 0.38138690881869214,
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:09:28.202807+00:00",
+    "duration_ms": 1120.0,
+    "status": 200,
+    "tokens": {
+     "input": 531,
+     "output": 28
+    },
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "question": "¿Qué es el aprendizaje supervisado y cómo funciona?",
+    "noncommittal": 0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "schema/ans-ia01/1",
+  "case_id": "ans-ia01",
+  "metric": "reference_coverage",
+  "score": 1.0,
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:09:51.457802+00:00",
+    "duration_ms": 986.7,
+    "status": 200,
+    "tokens": {
+     "input": 401,
+     "output": 54
+    },
+    "finish_reason": "STOP"
+   },
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:09:58.458245+00:00",
+    "duration_ms": 1120.7,
+    "status": 200,
+    "tokens": {
+     "input": 817,
+     "output": 160
+    },
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "En el aprendizaje supervisado, el algoritmo recibe ejemplos etiquetados.",
+     "En el aprendizaje supervisado, el algoritmo ajusta sus parámetros para predecir la etiqueta de datos nuevos."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "En el aprendizaje supervisado, el algoritmo recibe ejemplos etiquetados.",
+      "reason": "El texto afirma explícitamente que cuando se le dan al algoritmo ejemplos etiquetados, este se encuentra en un esquema de aprendizaje supervisado.",
+      "verdict": 1
+     },
+     {
+      "statement": "En el aprendizaje supervisado, el algoritmo ajusta sus parámetros para predecir la etiqueta de datos nuevos.",
+      "reason": "El texto indica que en este proceso (aprendizaje supervisado), el modelo ajusta sus parámetros para aprender a predecir la etiqueta de datos nuevos.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "schema/ans-ia02/1",
+  "case_id": "ans-ia02",
+  "metric": "faithfulness",
+  "score": 0.5,
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:10:19.871373+00:00",
+    "duration_ms": 4363.2,
+    "status": 503,
+    "error": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+   },
+   {
+    "attempt": 2,
+    "started_at": "2026-12-28T19:11:00.269737+00:00",
+    "duration_ms": 1380.2,
+    "status": 200,
+    "tokens": {
+     "input": 420,
+     "output": 83
+    },
+    "finish_reason": "STOP"
+   },
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:11:07.656880+00:00",
+    "duration_ms": 1384.1,
+    "status": 200,
+    "tokens": {
+     "input": 1165,
+     "output": 291
+    },
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "El agrupamiento o clustering es la técnica que sirve para encontrar grupos naturales en datos sin etiquetar.",
+     "El agrupamiento o clustering forma parte del aprendizaje no supervisado.",
+     "La función del agrupamiento o clustering es reunir observaciones parecidas.",
+     "El agrupamiento o clustering busca estructuras ocultas en los datos."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "El agrupamiento o clustering es la técnica que sirve para encontrar grupos naturales en datos sin etiquetar.",
+      "reason": "Aunque el contexto menciona que el aprendizaje no supervisado busca estructura oculta en datos sin etiquetar y que el clustering reúne observaciones parecidas, no define explícitamente el clustering como una técnica para encontrar grupos naturales.",
+      "verdict": 0
+     },
+     {
+      "statement": "El agrupamiento o clustering forma parte del aprendizaje no supervisado.",
+      "reason": "El texto introduce el aprendizaje no supervisado y, a continuación, menciona el agrupamiento o clustering como una de sus funciones o componentes.",
+      "verdict": 1
+     },
+     {
+      "statement": "La función del agrupamiento o clustering es reunir observaciones parecidas.",
+      "reason": "El texto indica explícitamente que el agrupamiento o clustering reúne observaciones parecidas.",
+      "verdict": 1
+     },
+     {
+      "statement": "El agrupamiento o clustering busca estructuras ocultas en los datos.",
+      "reason": "El texto atribuye la búsqueda de estructura oculta al aprendizaje no supervisado en general, no específicamente al clustering como una acción independiente.",
+      "verdict": 0
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "schema/ans-ia02/1",
+  "case_id": "ans-ia02",
+  "metric": "answer_relevancy",
+  "score": 0.9136639249037277,
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:11:23.964383+00:00",
+    "duration_ms": 800.8,
+    "status": 200,
+    "tokens": {
+     "input": 506,
+     "output": 41
+    },
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "question": "¿Qué técnica se utiliza para encontrar grupos naturales en datos sin etiquetar y en qué tipo de aprendizaje se clasifica?",
+    "noncommittal": 0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "schema/ans-ia02/1",
+  "case_id": "ans-ia02",
+  "metric": "reference_coverage",
+  "score": 1.0,
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:11:46.232133+00:00",
+    "duration_ms": 1674.6,
+    "status": 200,
+    "tokens": {
+     "input": 382,
+     "output": 26
+    },
+    "finish_reason": "STOP"
+   },
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:11:53.918536+00:00",
+    "duration_ms": 863.5,
+    "status": 200,
+    "tokens": {
+     "input": 764,
+     "output": 75
+    },
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "La técnica mencionada es el agrupamiento o clustering."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "La técnica mencionada es el agrupamiento o clustering.",
+      "reason": "El texto establece explícitamente que la técnica para encontrar grupos naturales en datos sin etiquetar es el agrupamiento o clustering.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "schema/ans-ia06/1",
+  "case_id": "ans-ia06",
+  "metric": "faithfulness",
+  "score": 1.0,
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:12:14.734716+00:00",
+    "duration_ms": 885.9,
+    "status": 200,
+    "tokens": {
+     "input": 407,
+     "output": 40
+    },
+    "finish_reason": "STOP"
+   },
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:12:21.633225+00:00",
+    "duration_ms": 1029.9,
+    "status": 200,
+    "tokens": {
+     "input": 1086,
+     "output": 121
+    },
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "El material proporcionado no contiene información sobre el cálculo de las correcciones para cada capa de una red neuronal durante el entrenamiento."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "El material proporcionado no contiene información sobre el cálculo de las correcciones para cada capa de una red neuronal durante el entrenamiento.",
+      "reason": "El texto aborda temas como sesgo algorítmico, aprendizaje por refuerzo, sobreajuste, métricas de evaluación, validación cruzada, el algoritmo A* y sistemas expertos, pero no menciona el cálculo de correcciones (backpropagation) en redes neuronales.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "schema/ans-ia06/1",
+  "case_id": "ans-ia06",
+  "metric": "answer_relevancy",
+  "score": 0.0,
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:12:37.595716+00:00",
+    "duration_ms": 725.9,
+    "status": 200,
+    "tokens": {
+     "input": 489,
+     "output": 40
+    },
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "question": "¿Cómo se calculan las correcciones que deben aplicarse a cada capa de una red neuronal durante su entrenamiento?",
+    "noncommittal": 1
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "schema/ans-ia06/1",
+  "case_id": "ans-ia06",
+  "metric": "reference_coverage",
+  "score": 0.0,
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:13:00.499739+00:00",
+    "duration_ms": 886.4,
+    "status": 200,
+    "tokens": {
+     "input": 400,
+     "output": 48
+    },
+    "finish_reason": "STOP"
+   },
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:13:07.398328+00:00",
+    "duration_ms": 1425.6,
+    "status": 200,
+    "tokens": {
+     "input": 768,
+     "output": 148
+    },
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "La retropropagación calcula los gradientes capa por capa.",
+     "La retropropagación aplica la regla de la cadena desde la salida hacia la entrada."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "La retropropagación calcula los gradientes capa por capa.",
+      "reason": "El contexto indica explícitamente que no contiene información sobre cómo se calculan las correcciones en las capas de una red neuronal.",
+      "verdict": 0
+     },
+     {
+      "statement": "La retropropagación aplica la regla de la cadena desde la salida hacia la entrada.",
+      "reason": "El contexto no menciona la retropropagación ni la regla de la cadena, afirmando que no hay información sobre el cálculo de correcciones.",
+      "verdict": 0
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "schema/ans-bd03/1",
+  "case_id": "ans-bd03",
+  "metric": "faithfulness",
+  "score": 1.0,
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:14:13.238728+00:00",
+    "duration_ms": 1005.5,
+    "status": 200,
+    "tokens": {
+     "input": 403,
+     "output": 54
+    },
+    "finish_reason": "STOP"
+   },
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:14:20.257359+00:00",
+    "duration_ms": 995.9,
+    "status": 200,
+    "tokens": {
+     "input": 1171,
+     "output": 158
+    },
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "El borrado en cascada es una funcionalidad de base de datos.",
+     "Al eliminar la fila principal, el sistema elimina las filas dependientes que referencian a la fila principal."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "El borrado en cascada es una funcionalidad de base de datos.",
+      "reason": "El texto describe el borrado en cascada en el contexto de las claves foráneas y la integridad referencial en bases de datos.",
+      "verdict": 1
+     },
+     {
+      "statement": "Al eliminar la fila principal, el sistema elimina las filas dependientes que referencian a la fila principal.",
+      "reason": "El texto indica explícitamente que con borrado en cascada, al eliminar la fila principal se eliminan también las filas que dependen de ella.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "schema/ans-bd03/1",
+  "case_id": "ans-bd03",
+  "metric": "answer_relevancy",
+  "score": 0.6653603904637898,
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:14:36.630257+00:00",
+    "duration_ms": 783.5,
+    "status": 200,
+    "tokens": {
+     "input": 485,
+     "output": 34
+    },
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "question": "¿Qué sucede cuando se utiliza borrado en cascada en una base de datos?",
+    "noncommittal": 0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "schema/ans-bd03/1",
+  "case_id": "ans-bd03",
+  "metric": "reference_coverage",
+  "score": 1.0,
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:16:01.818301+00:00",
+    "duration_ms": 60289.5,
+    "error": "ReadTimeout"
+   },
+   {
+    "attempt": 2,
+    "started_at": "2026-12-28T19:17:38.113682+00:00",
+    "duration_ms": 752.9,
+    "status": 200,
+    "tokens": {
+     "input": 396,
+     "output": 39
+    },
+    "finish_reason": "STOP"
+   },
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:17:44.879807+00:00",
+    "duration_ms": 60016.5,
+    "status": 504,
+    "error": "{\n  \"error\": {\n    \"code\": 504,\n    \"message\": \"Deadline expired before operation could complete.\",\n    \"status\": \"DEADLINE_EXCEEDED\"\n  }\n}\n"
+   },
+   {
+    "attempt": 2,
+    "started_at": "2026-12-28T19:19:20.923622+00:00",
+    "duration_ms": 920.9,
+    "status": 200,
+    "tokens": {
+     "input": 756,
+     "output": 91
+    },
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "El borrado en cascada implica que al eliminar una fila principal, se eliminan las filas que dependen de ella."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "El borrado en cascada implica que al eliminar una fila principal, se eliminan las filas que dependen de ella.",
+      "reason": "La afirmación es una paráfrasis directa y precisa de la información proporcionada en el contexto sobre el funcionamiento del borrado en cascada.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "schema/ans-hi01/1",
+  "case_id": "ans-hi01",
+  "metric": "faithfulness",
+  "score": 1.0,
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:19:41.653554+00:00",
+    "duration_ms": 983.9,
+    "status": 200,
+    "tokens": {
+     "input": 410,
+     "output": 68
+    },
+    "finish_reason": "STOP"
+   },
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:19:48.649468+00:00",
+    "duration_ms": 4568.1,
+    "status": 200,
+    "tokens": {
+     "input": 1156,
+     "output": 170
+    },
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "El levantamiento del pueblo de Madrid contra las tropas francesas de Napoleón ocurrió en mayo de 1808.",
+     "El levantamiento del pueblo de Madrid contra las tropas francesas de Napoleón dio inicio a la Guerra de la Independencia."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "El levantamiento del pueblo de Madrid contra las tropas francesas de Napoleón ocurrió en mayo de 1808.",
+      "reason": "El texto indica explícitamente que la Guerra de la Independencia comenzó en mayo de 1808 con el levantamiento del pueblo de Madrid contra las tropas francesas de Napoleón.",
+      "verdict": 1
+     },
+     {
+      "statement": "El levantamiento del pueblo de Madrid contra las tropas francesas de Napoleón dio inicio a la Guerra de la Independencia.",
+      "reason": "El texto afirma que la Guerra de la Independencia comenzó con dicho levantamiento.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "schema/ans-hi01/1",
+  "case_id": "ans-hi01",
+  "metric": "answer_relevancy",
+  "score": 0.7182215907906002,
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:20:08.707511+00:00",
+    "duration_ms": 1125.2,
+    "status": 200,
+    "tokens": {
+     "input": 492,
+     "output": 38
+    },
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "question": "¿Qué evento dio inicio a la Guerra de la Independencia en mayo de 1808?",
+    "noncommittal": 0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "schema/ans-hi01/1",
+  "case_id": "ans-hi01",
+  "metric": "reference_coverage",
+  "score": 1.0,
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:20:33.218863+00:00",
+    "duration_ms": 4033.3,
+    "status": 200,
+    "tokens": {
+     "input": 393,
+     "output": 31
+    },
+    "finish_reason": "STOP"
+   },
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:20:43.262570+00:00",
+    "duration_ms": 1208.8,
+    "status": 200,
+    "tokens": {
+     "input": 755,
+     "output": 87
+    },
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "El pueblo de Madrid se levantó contra las tropas francesas de Napoleón."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "El pueblo de Madrid se levantó contra las tropas francesas de Napoleón.",
+      "reason": "El contexto afirma explícitamente que el levantamiento del pueblo de Madrid contra las tropas francesas de Napoleón dio inicio a la Guerra de la Independencia.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "schema/follow-04/1",
+  "case_id": "follow-04",
+  "metric": "faithfulness",
+  "score": 1.0,
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:21:06.392943+00:00",
+    "duration_ms": 851.2,
+    "status": 200,
+    "tokens": {
+     "input": 446,
+     "output": 70
+    },
+    "finish_reason": "STOP"
+   },
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:21:13.256760+00:00",
+    "duration_ms": 1099.7,
+    "status": 200,
+    "tokens": {
+     "input": 1179,
+     "output": 233
+    },
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "Las tablas se relacionan mediante valores comunes.",
+     "Las tablas no se relacionan mediante punteros físicos.",
+     "Una clave foránea es una columna que referencia la clave primaria de otra tabla.",
+     "La clave foránea garantiza la integridad referencial."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "Las tablas se relacionan mediante valores comunes.",
+      "reason": "El texto indica explícitamente que las relaciones entre entidades se expresan mediante valores comunes.",
+      "verdict": 1
+     },
+     {
+      "statement": "Las tablas no se relacionan mediante punteros físicos.",
+      "reason": "El texto afirma que las relaciones no se expresan mediante punteros físicos.",
+      "verdict": 1
+     },
+     {
+      "statement": "Una clave foránea es una columna que referencia la clave primaria de otra tabla.",
+      "reason": "El texto define la clave foránea como una columna que referencia la clave primaria de otra tabla.",
+      "verdict": 1
+     },
+     {
+      "statement": "La clave foránea garantiza la integridad referencial.",
+      "reason": "El texto menciona explícitamente que la clave foránea garantiza la integridad referencial.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "schema/follow-04/1",
+  "case_id": "follow-04",
+  "metric": "answer_relevancy",
+  "score": 0.9019683860219982,
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:21:29.224235+00:00",
+    "duration_ms": 836.8,
+    "status": 200,
+    "tokens": {
+     "input": 502,
+     "output": 40
+    },
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "question": "¿Cómo se relacionan las tablas en una base de datos relacional y qué función cumple la clave foránea?",
+    "noncommittal": 0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "schema/follow-04/1",
+  "case_id": "follow-04",
+  "metric": "reference_coverage",
+  "score": 1.0,
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:23:27.952686+00:00",
+    "duration_ms": 653.3,
+    "status": 200,
+    "tokens": {
+     "input": 390,
+     "output": 31
+    },
+    "finish_reason": "STOP"
+   },
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:23:34.618536+00:00",
+    "duration_ms": 1041.1,
+    "status": 200,
+    "tokens": {
+     "input": 765,
+     "output": 78
+    },
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "Una clave foránea es una columna que referencia la clave primaria de otra tabla."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "Una clave foránea es una columna que referencia la clave primaria de otra tabla.",
+      "reason": "El texto establece explícitamente que una clave foránea es una columna que referencia la clave primaria de otra tabla.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "schema/C1/1",
+  "case_id": "C1",
+  "metric": "faithfulness",
+  "score": 0.5,
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:27:10.439219+00:00",
+    "duration_ms": 759.9,
+    "status": 200,
+    "tokens": {
+     "input": 430,
+     "output": 75
+    },
+    "finish_reason": "STOP"
+   },
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:27:17.210175+00:00",
+    "duration_ms": 1231.7,
+    "status": 200,
+    "tokens": {
+     "input": 1163,
+     "output": 200
+    },
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "El levantamiento del pueblo de Madrid contra las tropas francesas de Napoleón en mayo de 1808 dio inicio a la Guerra de la Independencia.",
+     "La Guerra de la Independencia terminó en 1820 con la abdicación de Napoleón en Madrid."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "El levantamiento del pueblo de Madrid contra las tropas francesas de Napoleón en mayo de 1808 dio inicio a la Guerra de la Independencia.",
+      "reason": "El texto afirma explícitamente que la Guerra de la Independencia comenzó en mayo de 1808 con el levantamiento del pueblo de Madrid contra las tropas francesas de Napoleón.",
+      "verdict": 1
+     },
+     {
+      "statement": "La Guerra de la Independencia terminó en 1820 con la abdicación de Napoleón en Madrid.",
+      "reason": "El texto indica que la guerra duró seis años y terminó con el regreso de Fernando VII, no menciona el año 1820 ni la abdicación de Napoleón en Madrid.",
+      "verdict": 0
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "schema/C2/1",
+  "case_id": "C2",
+  "metric": "reference_coverage",
+  "score": 0.0,
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:27:56.297921+00:00",
+    "duration_ms": 5852.2,
+    "status": 200,
+    "tokens": {
+     "input": 390,
+     "output": 31
+    },
+    "finish_reason": "STOP"
+   },
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:28:08.163012+00:00",
+    "duration_ms": 1546.7,
+    "status": 200,
+    "tokens": {
+     "input": 737,
+     "output": 107
+    },
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "Una clave foránea es una columna que referencia la clave primaria de otra tabla."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "Una clave foránea es una columna que referencia la clave primaria de otra tabla.",
+      "reason": "Aunque la afirmación es conceptualmente correcta en el contexto de bases de datos relacionales, el texto proporcionado solo menciona que las tablas se relacionan mediante valores comunes y no mediante punteros físicos, sin definir explícitamente qué es una clave foránea.",
+      "verdict": 0
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "schema/ans-ia01/2",
+  "case_id": "ans-ia01",
+  "metric": "faithfulness",
+  "score": 1.0,
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:28:15.760028+00:00",
+    "duration_ms": 1338.8,
+    "status": 200,
+    "tokens": {
+     "input": 444,
+     "output": 99
+    },
+    "finish_reason": "STOP"
+   },
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:28:23.110365+00:00",
+    "duration_ms": 1327.3,
+    "status": 200,
+    "tokens": {
+     "input": 1204,
+     "output": 296
+    },
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "El algoritmo recibe ejemplos etiquetados que consisten en pares de entrada y salida esperada.",
+     "El uso de ejemplos etiquetados se denomina aprendizaje supervisado.",
+     "El modelo ajusta los parámetros del modelo para aprender a predecir la etiqueta de datos nuevos.",
+     "La clasificación de correos electrónicos como spam o no spam es un ejemplo común de la metodología de aprendizaje supervisado."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "El algoritmo recibe ejemplos etiquetados que consisten en pares de entrada y salida esperada.",
+      "reason": "El texto afirma explícitamente que en el aprendizaje supervisado el algoritmo recibe ejemplos etiquetados, es decir, pares formados por una entrada y la salida esperada.",
+      "verdict": 1
+     },
+     {
+      "statement": "El uso de ejemplos etiquetados se denomina aprendizaje supervisado.",
+      "reason": "El texto define el aprendizaje supervisado como aquel donde el algoritmo recibe ejemplos etiquetados.",
+      "verdict": 1
+     },
+     {
+      "statement": "El modelo ajusta los parámetros del modelo para aprender a predecir la etiqueta de datos nuevos.",
+      "reason": "El texto indica que en el aprendizaje supervisado el algoritmo ajusta sus parámetros para predecir la etiqueta de datos nuevos.",
+      "verdict": 1
+     },
+     {
+      "statement": "La clasificación de correos electrónicos como spam o no spam es un ejemplo común de la metodología de aprendizaje supervisado.",
+      "reason": "El texto menciona explícitamente que clasificar correos como spam o no spam es un caso típico de aprendizaje supervisado.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "schema/ans-ia01/2",
+  "case_id": "ans-ia01",
+  "metric": "answer_relevancy",
+  "score": 0.38138690881869214,
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:28:45.129840+00:00",
+    "duration_ms": 60011.5,
+    "status": 504,
+    "error": "{\n  \"error\": {\n    \"code\": 504,\n    \"message\": \"Deadline expired before operation could complete.\",\n    \"status\": \"DEADLINE_EXCEEDED\"\n  }\n}\n"
+   },
+   {
+    "attempt": 2,
+    "started_at": "2026-12-28T19:30:21.169277+00:00",
+    "duration_ms": 737.5,
+    "status": 200,
+    "tokens": {
+     "input": 531,
+     "output": 28
+    },
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "question": "¿Qué es el aprendizaje supervisado y cómo funciona?",
+    "noncommittal": 0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "schema/ans-ia01/2",
+  "case_id": "ans-ia01",
+  "metric": "reference_coverage",
+  "score": 1.0,
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:30:38.691680+00:00",
+    "duration_ms": 1930.9,
+    "status": 200,
+    "tokens": {
+     "input": 401,
+     "output": 54
+    },
+    "finish_reason": "STOP"
+   },
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:30:46.633747+00:00",
+    "duration_ms": 2947.8,
+    "status": 200,
+    "tokens": {
+     "input": 817,
+     "output": 160
+    },
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "En el aprendizaje supervisado, el algoritmo recibe ejemplos etiquetados.",
+     "En el aprendizaje supervisado, el algoritmo ajusta sus parámetros para predecir la etiqueta de datos nuevos."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "En el aprendizaje supervisado, el algoritmo recibe ejemplos etiquetados.",
+      "reason": "El texto afirma explícitamente que cuando se le dan al algoritmo ejemplos etiquetados, este se encuentra en un esquema de aprendizaje supervisado.",
+      "verdict": 1
+     },
+     {
+      "statement": "En el aprendizaje supervisado, el algoritmo ajusta sus parámetros para predecir la etiqueta de datos nuevos.",
+      "reason": "El texto indica que en este proceso (aprendizaje supervisado), el modelo ajusta sus parámetros para aprender a predecir la etiqueta de datos nuevos.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "schema/ans-ia02/2",
+  "case_id": "ans-ia02",
+  "metric": "faithfulness",
+  "score": 0.5,
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:31:11.773900+00:00",
+    "duration_ms": 1152.2,
+    "status": 200,
+    "tokens": {
+     "input": 420,
+     "output": 83
+    },
+    "finish_reason": "STOP"
+   },
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:31:18.938133+00:00",
+    "duration_ms": 3574.8,
+    "status": 200,
+    "tokens": {
+     "input": 1165,
+     "output": 291
+    },
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "El agrupamiento o clustering es la técnica que sirve para encontrar grupos naturales en datos sin etiquetar.",
+     "El agrupamiento o clustering forma parte del aprendizaje no supervisado.",
+     "La función del agrupamiento o clustering es reunir observaciones parecidas.",
+     "El agrupamiento o clustering busca estructuras ocultas en los datos."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "El agrupamiento o clustering es la técnica que sirve para encontrar grupos naturales en datos sin etiquetar.",
+      "reason": "Aunque el contexto menciona que el aprendizaje no supervisado busca estructura oculta en datos sin etiquetar y que el clustering reúne observaciones parecidas, no define explícitamente el clustering como una técnica para encontrar grupos naturales.",
+      "verdict": 0
+     },
+     {
+      "statement": "El agrupamiento o clustering forma parte del aprendizaje no supervisado.",
+      "reason": "El texto introduce el aprendizaje no supervisado y, a continuación, menciona el agrupamiento o clustering como una de sus funciones o componentes.",
+      "verdict": 1
+     },
+     {
+      "statement": "La función del agrupamiento o clustering es reunir observaciones parecidas.",
+      "reason": "El texto indica explícitamente que el agrupamiento o clustering reúne observaciones parecidas.",
+      "verdict": 1
+     },
+     {
+      "statement": "El agrupamiento o clustering busca estructuras ocultas en los datos.",
+      "reason": "El texto atribuye la búsqueda de estructura oculta al aprendizaje no supervisado en general, no específicamente al clustering como una acción independiente.",
+      "verdict": 0
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "schema/ans-ia02/2",
+  "case_id": "ans-ia02",
+  "metric": "answer_relevancy",
+  "score": 0.9136639249037277,
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:31:43.848150+00:00",
+    "duration_ms": 1016.2,
+    "status": 200,
+    "tokens": {
+     "input": 506,
+     "output": 41
+    },
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "question": "¿Qué técnica se utiliza para encontrar grupos naturales en datos sin etiquetar y en qué tipo de aprendizaje se clasifica?",
+    "noncommittal": 0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "schema/ans-ia02/2",
+  "case_id": "ans-ia02",
+  "metric": "reference_coverage",
+  "score": 1.0,
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:32:01.054741+00:00",
+    "duration_ms": 1170.6,
+    "status": 200,
+    "tokens": {
+     "input": 382,
+     "output": 26
+    },
+    "finish_reason": "STOP"
+   },
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:32:08.238880+00:00",
+    "duration_ms": 2530.3,
+    "status": 200,
+    "tokens": {
+     "input": 764,
+     "output": 75
+    },
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "La técnica mencionada es el agrupamiento o clustering."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "La técnica mencionada es el agrupamiento o clustering.",
+      "reason": "El texto establece explícitamente que la técnica para encontrar grupos naturales en datos sin etiquetar es el agrupamiento o clustering.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "schema/ans-ia06/2",
+  "case_id": "ans-ia06",
+  "metric": "faithfulness",
+  "score": 1.0,
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:32:46.008262+00:00",
+    "duration_ms": 59624.6,
+    "status": 504,
+    "error": "{\n  \"error\": {\n    \"code\": 504,\n    \"message\": \"Deadline expired before operation could complete.\",\n    \"status\": \"DEADLINE_EXCEEDED\"\n  }\n}\n"
+   },
+   {
+    "attempt": 2,
+    "started_at": "2026-12-28T19:34:21.656178+00:00",
+    "duration_ms": 843.6,
+    "status": 200,
+    "tokens": {
+     "input": 407,
+     "output": 40
+    },
+    "finish_reason": "STOP"
+   },
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:34:28.513646+00:00",
+    "duration_ms": 1033.3,
+    "status": 200,
+    "tokens": {
+     "input": 1086,
+     "output": 121
+    },
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "El material proporcionado no contiene información sobre el cálculo de las correcciones para cada capa de una red neuronal durante el entrenamiento."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "El material proporcionado no contiene información sobre el cálculo de las correcciones para cada capa de una red neuronal durante el entrenamiento.",
+      "reason": "El texto aborda temas como sesgo algorítmico, aprendizaje por refuerzo, sobreajuste, métricas de evaluación, validación cruzada, el algoritmo A* y sistemas expertos, pero no menciona el cálculo de correcciones (backpropagation) en redes neuronales.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "schema/ans-ia06/2",
+  "case_id": "ans-ia06",
+  "metric": "answer_relevancy",
+  "score": 0.0,
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:36:27.901115+00:00",
+    "duration_ms": 890.6,
+    "status": 200,
+    "tokens": {
+     "input": 489,
+     "output": 40
+    },
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "question": "¿Cómo se calculan las correcciones que deben aplicarse a cada capa de una red neuronal durante su entrenamiento?",
+    "noncommittal": 1
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "schema/ans-ia06/2",
+  "case_id": "ans-ia06",
+  "metric": "reference_coverage",
+  "score": 0.0,
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:36:47.407480+00:00",
+    "duration_ms": 1461.0,
+    "status": 200,
+    "tokens": {
+     "input": 400,
+     "output": 48
+    },
+    "finish_reason": "STOP"
+   },
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:36:54.883479+00:00",
+    "duration_ms": 5321.2,
+    "status": 200,
+    "tokens": {
+     "input": 768,
+     "output": 148
+    },
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "La retropropagación calcula los gradientes capa por capa.",
+     "La retropropagación aplica la regla de la cadena desde la salida hacia la entrada."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "La retropropagación calcula los gradientes capa por capa.",
+      "reason": "El contexto indica explícitamente que no contiene información sobre cómo se calculan las correcciones en las capas de una red neuronal.",
+      "verdict": 0
+     },
+     {
+      "statement": "La retropropagación aplica la regla de la cadena desde la salida hacia la entrada.",
+      "reason": "El contexto no menciona la retropropagación ni la regla de la cadena, afirmando que no hay información sobre el cálculo de correcciones.",
+      "verdict": 0
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "schema/ans-bd03/2",
+  "case_id": "ans-bd03",
+  "metric": "faithfulness",
+  "score": 1.0,
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:38:57.396914+00:00",
+    "duration_ms": 36572.5,
+    "status": 200,
+    "tokens": {
+     "input": 403,
+     "output": 54
+    },
+    "finish_reason": "STOP"
+   },
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:39:39.977754+00:00",
+    "duration_ms": 1244.2,
+    "status": 200,
+    "tokens": {
+     "input": 1171,
+     "output": 158
+    },
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "El borrado en cascada es una funcionalidad de base de datos.",
+     "Al eliminar la fila principal, el sistema elimina las filas dependientes que referencian a la fila principal."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "El borrado en cascada es una funcionalidad de base de datos.",
+      "reason": "El texto describe el borrado en cascada en el contexto de las claves foráneas y la integridad referencial en bases de datos.",
+      "verdict": 1
+     },
+     {
+      "statement": "Al eliminar la fila principal, el sistema elimina las filas dependientes que referencian a la fila principal.",
+      "reason": "El texto indica explícitamente que con borrado en cascada, al eliminar la fila principal se eliminan también las filas que dependen de ella.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "schema/ans-bd03/2",
+  "case_id": "ans-bd03",
+  "metric": "answer_relevancy",
+  "score": 0.6653603904637898,
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:40:00.843771+00:00",
+    "duration_ms": 1075.6,
+    "status": 200,
+    "tokens": {
+     "input": 485,
+     "output": 34
+    },
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "question": "¿Qué sucede cuando se utiliza borrado en cascada en una base de datos?",
+    "noncommittal": 0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "schema/ans-bd03/2",
+  "case_id": "ans-bd03",
+  "metric": "reference_coverage",
+  "score": 1.0,
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:40:17.750508+00:00",
+    "duration_ms": 1518.9,
+    "status": 200,
+    "tokens": {
+     "input": 396,
+     "output": 39
+    },
+    "finish_reason": "STOP"
+   },
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:40:25.281257+00:00",
+    "duration_ms": 1129.1,
+    "status": 200,
+    "tokens": {
+     "input": 756,
+     "output": 91
+    },
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "El borrado en cascada implica que al eliminar una fila principal, se eliminan las filas que dependen de ella."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "El borrado en cascada implica que al eliminar una fila principal, se eliminan las filas que dependen de ella.",
+      "reason": "La afirmación es una paráfrasis directa y precisa de la información proporcionada en el contexto sobre el funcionamiento del borrado en cascada.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "schema/ans-hi01/2",
+  "case_id": "ans-hi01",
+  "metric": "faithfulness",
+  "score": 1.0,
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:40:46.418529+00:00",
+    "duration_ms": 9160.6,
+    "status": 503,
+    "error": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+   },
+   {
+    "attempt": 2,
+    "started_at": "2026-12-28T19:41:31.589432+00:00",
+    "duration_ms": 915.5,
+    "status": 200,
+    "tokens": {
+     "input": 410,
+     "output": 68
+    },
+    "finish_reason": "STOP"
+   },
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:41:38.518094+00:00",
+    "duration_ms": 1052.1,
+    "status": 200,
+    "tokens": {
+     "input": 1156,
+     "output": 170
+    },
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "El levantamiento del pueblo de Madrid contra las tropas francesas de Napoleón ocurrió en mayo de 1808.",
+     "El levantamiento del pueblo de Madrid contra las tropas francesas de Napoleón dio inicio a la Guerra de la Independencia."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "El levantamiento del pueblo de Madrid contra las tropas francesas de Napoleón ocurrió en mayo de 1808.",
+      "reason": "El texto indica explícitamente que la Guerra de la Independencia comenzó en mayo de 1808 con el levantamiento del pueblo de Madrid contra las tropas francesas de Napoleón.",
+      "verdict": 1
+     },
+     {
+      "statement": "El levantamiento del pueblo de Madrid contra las tropas francesas de Napoleón dio inicio a la Guerra de la Independencia.",
+      "reason": "El texto afirma que la Guerra de la Independencia comenzó con dicho levantamiento.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "schema/ans-hi01/2",
+  "case_id": "ans-hi01",
+  "metric": "answer_relevancy",
+  "score": 0.7182215907906002,
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:41:59.467499+00:00",
+    "duration_ms": 797.8,
+    "status": 200,
+    "tokens": {
+     "input": 492,
+     "output": 38
+    },
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "question": "¿Qué evento dio inicio a la Guerra de la Independencia en mayo de 1808?",
+    "noncommittal": 0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "schema/ans-hi01/2",
+  "case_id": "ans-hi01",
+  "metric": "reference_coverage",
+  "score": 1.0,
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:42:53.574465+00:00",
+    "duration_ms": 59829.5,
+    "status": 504,
+    "error": "{\n  \"error\": {\n    \"code\": 504,\n    \"message\": \"Deadline expired before operation could complete.\",\n    \"status\": \"DEADLINE_EXCEEDED\"\n  }\n}\n"
+   },
+   {
+    "attempt": 2,
+    "started_at": "2026-12-28T19:44:29.426433+00:00",
+    "duration_ms": 743.7,
+    "status": 200,
+    "tokens": {
+     "input": 393,
+     "output": 31
+    },
+    "finish_reason": "STOP"
+   },
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:44:36.181083+00:00",
+    "duration_ms": 1714.8,
+    "status": 200,
+    "tokens": {
+     "input": 755,
+     "output": 87
+    },
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "El pueblo de Madrid se levantó contra las tropas francesas de Napoleón."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "El pueblo de Madrid se levantó contra las tropas francesas de Napoleón.",
+      "reason": "El contexto afirma explícitamente que el levantamiento del pueblo de Madrid contra las tropas francesas de Napoleón dio inicio a la Guerra de la Independencia.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "schema/follow-04/2",
+  "case_id": "follow-04",
+  "metric": "faithfulness",
+  "score": 1.0,
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:45:52.510625+00:00",
+    "duration_ms": 848.5,
+    "status": 200,
+    "tokens": {
+     "input": 446,
+     "output": 70
+    },
+    "finish_reason": "STOP"
+   },
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:45:59.372752+00:00",
+    "duration_ms": 1362.7,
+    "status": 200,
+    "tokens": {
+     "input": 1179,
+     "output": 233
+    },
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "Las tablas se relacionan mediante valores comunes.",
+     "Las tablas no se relacionan mediante punteros físicos.",
+     "Una clave foránea es una columna que referencia la clave primaria de otra tabla.",
+     "La clave foránea garantiza la integridad referencial."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "Las tablas se relacionan mediante valores comunes.",
+      "reason": "El texto indica explícitamente que las relaciones entre entidades se expresan mediante valores comunes.",
+      "verdict": 1
+     },
+     {
+      "statement": "Las tablas no se relacionan mediante punteros físicos.",
+      "reason": "El texto afirma que las relaciones no se expresan mediante punteros físicos.",
+      "verdict": 1
+     },
+     {
+      "statement": "Una clave foránea es una columna que referencia la clave primaria de otra tabla.",
+      "reason": "El texto define la clave foránea como una columna que referencia la clave primaria de otra tabla.",
+      "verdict": 1
+     },
+     {
+      "statement": "La clave foránea garantiza la integridad referencial.",
+      "reason": "El texto menciona explícitamente que la clave foránea garantiza la integridad referencial.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "schema/follow-04/2",
+  "case_id": "follow-04",
+  "metric": "answer_relevancy",
+  "score": 0.9019683860219982,
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:46:21.036293+00:00",
+    "duration_ms": 1208.4,
+    "status": 200,
+    "tokens": {
+     "input": 502,
+     "output": 40
+    },
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "question": "¿Cómo se relacionan las tablas en una base de datos relacional y qué función cumple la clave foránea?",
+    "noncommittal": 0
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "schema/follow-04/2",
+  "case_id": "follow-04",
+  "metric": "reference_coverage",
+  "score": 1.0,
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:46:38.451249+00:00",
+    "duration_ms": 1009.6,
+    "status": 200,
+    "tokens": {
+     "input": 390,
+     "output": 31
+    },
+    "finish_reason": "STOP"
+   },
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:46:45.474178+00:00",
+    "duration_ms": 913.9,
+    "status": 200,
+    "tokens": {
+     "input": 765,
+     "output": 78
+    },
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "Una clave foránea es una columna que referencia la clave primaria de otra tabla."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "Una clave foránea es una columna que referencia la clave primaria de otra tabla.",
+      "reason": "El texto establece explícitamente que una clave foránea es una columna que referencia la clave primaria de otra tabla.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "schema/C1/2",
+  "case_id": "C1",
+  "metric": "faithfulness",
+  "score": 0.5,
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:47:08.903975+00:00",
+    "duration_ms": 2015.7,
+    "status": 200,
+    "tokens": {
+     "input": 430,
+     "output": 75
+    },
+    "finish_reason": "STOP"
+   },
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:47:16.926749+00:00",
+    "duration_ms": 1196.7,
+    "status": 200,
+    "tokens": {
+     "input": 1163,
+     "output": 200
+    },
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "El levantamiento del pueblo de Madrid contra las tropas francesas de Napoleón en mayo de 1808 dio inicio a la Guerra de la Independencia.",
+     "La Guerra de la Independencia terminó en 1820 con la abdicación de Napoleón en Madrid."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "El levantamiento del pueblo de Madrid contra las tropas francesas de Napoleón en mayo de 1808 dio inicio a la Guerra de la Independencia.",
+      "reason": "El texto afirma explícitamente que la Guerra de la Independencia comenzó en mayo de 1808 con el levantamiento del pueblo de Madrid contra las tropas francesas de Napoleón.",
+      "verdict": 1
+     },
+     {
+      "statement": "La Guerra de la Independencia terminó en 1820 con la abdicación de Napoleón en Madrid.",
+      "reason": "El texto indica que la guerra duró seis años y terminó con el regreso de Fernando VII, no menciona el año 1820 ni la abdicación de Napoleón en Madrid.",
+      "verdict": 0
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "schema/C2/2",
+  "case_id": "C2",
+  "metric": "reference_coverage",
+  "score": 0.0,
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:47:38.550429+00:00",
+    "duration_ms": 996.9,
+    "status": 200,
+    "tokens": {
+     "input": 390,
+     "output": 31
+    },
+    "finish_reason": "STOP"
+   },
+   {
+    "attempt": 1,
+    "started_at": "2026-12-28T19:47:45.563201+00:00",
+    "duration_ms": 1021.5,
+    "status": 200,
+    "tokens": {
+     "input": 737,
+     "output": 107
+    },
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "claims": [
+     "Una clave foránea es una columna que referencia la clave primaria de otra tabla."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "Una clave foránea es una columna que referencia la clave primaria de otra tabla.",
+      "reason": "Aunque la afirmación es conceptualmente correcta en el contexto de bases de datos relacionales, el texto proporcionado solo menciona que las tablas se relacionan mediante valores comunes y no mediante punteros físicos, sin definir explícitamente qué es una clave foránea.",
+      "verdict": 0
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ }
+]

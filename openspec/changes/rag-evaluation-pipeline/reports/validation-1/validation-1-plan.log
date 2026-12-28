@@ -1,0 +1,27 @@
+three metrics of ans-ia01, ans-ia02, ans-ia06, ans-bd03, ans-hi01, follow-04, C1, C2 (input of pilot run 2; C1 and C2 are controls)
+2 times per format
+136 requests planned, cap 160 with the passing retries
+ledger: 20 left of 547
+would be refused: budget: the authorisation of 547 real requests was already used by the run of 2026-12-27; each run needs a new authorisation (a different authorised_total set by the owner), even when requests are left
+exit 0
+[2026-12-28 15:53:34] start pid=4848 plan only
+three metrics of ans-ia01, ans-ia02, ans-ia06, ans-bd03, ans-hi01, follow-04, C1, C2 (input of pilot run 2; C1 and C2 are controls)
+2 times per format
+136 requests planned, cap 160 with the passing retries
+ledger: 20 left of 547
+would be refused: budget: the authorisation of 547 real requests was already used by the run of 2026-12-27; each run needs a new authorisation (a different authorised_total set by the owner), even when requests are left
+[2026-12-28 15:53:34] end exit=0
+[2026-12-28 16:05:09] start pid=6604 plan only
+three metrics of ans-ia01, ans-ia02, ans-ia06, ans-bd03, ans-hi01, follow-04, C1, C2 (input of pilot run 2; C1 and C2 are controls)
+2 times per format
+136 requests planned, cap 160 with the passing retries
+ledger: 160 left of 687
+would be refused: budget: the authorisation of 687 real requests was already used by the run of 2026-12-27; each run needs a new authorisation (a different authorised_total set by the owner), even when requests are left
+[2026-12-28 16:05:09] end exit=0
+[2026-12-28 16:05:14] start pid=4736 plan only
+three metrics of ans-ia01, ans-ia02, ans-ia06, ans-bd03, ans-hi01, follow-04, C1, C2 (input of pilot run 2; C1 and C2 are controls)
+2 times per format
+136 requests planned, cap 160 with the passing retries
+ledger: 160 left of 687
+the run would be accepted
+[2026-12-28 16:05:14] end exit=0
