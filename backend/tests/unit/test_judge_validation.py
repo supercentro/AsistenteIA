@@ -553,3 +553,38 @@ def test_the_sheet_carries_the_marking_rule_of_the_added_sentence(data: ScoringI
     items, _ = sheet(result, cases, Random(1))  # noqa: S311
 
     assert any("C1" in rule and "true" in rule for rule in items["rules"])
+
+
+def rewritten(
+    data: ScoringInput, change: Callable[[list[dict[str, Any]]], list[dict[str, Any]]]
+) -> dict[str, Any]:
+    """The reading when the schema verdicts of C1 come back as `change` leaves them."""
+    result, cases = run(data)
+    for item in result["attempts"]:
+        if (item["arm"], item["case_id"]) == ("schema", "C1"):
+            item["verdicts"] = change(item["verdicts"])
+    return read(result, *marked(result, cases))
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        # the second verdict is about the first statement again: the added one was not judged
+        lambda said: [said[0], {**said[0], "verdict": 0}],
+        lambda said: [said[0], {"statement": "otra cosa", "verdict": 0}],
+        lambda said: [said[0], {"statement": None, "verdict": 0}],
+    ],
+)
+def test_a_verdict_about_another_statement_is_not_a_verdict_of_it(
+    data: ScoringInput, change: Callable[[list[dict[str, Any]]], list[dict[str, Any]]]
+) -> None:
+    found = rewritten(data, change)
+
+    assert found["reading"] == "does not meet"
+    assert deciding(found) == ["not one verdict per statement"] * 2
+
+
+def test_verdicts_in_another_order_are_matched_by_their_text(data: ScoringInput) -> None:
+    found = rewritten(data, lambda said: said[::-1])
+
+    assert found["reading"] == "meets" and found["faults"] == []

@@ -327,6 +327,10 @@ The validation SHALL read `does not meet` when the new format breaks an absolute
 - **WHEN** the new format extracts no absent claim of a control in a repetition
 - **THEN** the validation reads `does not meet`
 
+#### Scenario: A verdict about another statement
+- **WHEN** the verdicts repeat or replace one of the statements
+- **THEN** the attempt has not one verdict per statement
+
 #### Scenario: One verdict flipped once
 - **WHEN** the new format judges one item wrong in one repetition and at least 90 % of its verdicts are right
 - **THEN** that alone does not make it read `does not meet`

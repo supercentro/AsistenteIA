@@ -45,3 +45,8 @@ FAILED tests/unit/test_judge_validation.py::test_invented_statements_are_counted
 FAILED tests/unit/test_judge_validation.py::test_an_undecided_question_is_listed_as_unjudged
 FAILED tests/unit/test_judge_validation.py::test_the_sheet_carries_the_marking_rule_of_the_added_sentence
 4 failed, 36 passed in 0.50s
+--- 2026-12-28, verdicts about another statement (Codex, PR #177; test first)
+FAILED tests/unit/test_judge_validation.py::test_a_verdict_about_another_statement_is_not_a_verdict_of_it[<lambda>0]
+FAILED tests/unit/test_judge_validation.py::test_a_verdict_about_another_statement_is_not_a_verdict_of_it[<lambda>1]
+FAILED tests/unit/test_judge_validation.py::test_a_verdict_about_another_statement_is_not_a_verdict_of_it[<lambda>2]
+3 failed, 41 passed in 0.61s

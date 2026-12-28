@@ -28,3 +28,7 @@ Not verified by the reviewer: library source, Docker rehearsal, `verify_formats.
 ## Third pass, after decision 30 (same reviewer)
 
 **Verdict: PASS.** N1, N2, n1, n2 and n3 closed; replays of the pilot decompositions (C1, C2 and marks simulated) read `meets`, the same flip twice and invented claims read `does not meet`. Left, none blocking: TD-122 point 16 (updated after this pass); report, sheet and key are written one by one, so a kill between them makes the reading refuse, not misread. Not verified by the reviewer: Docker rehearsal, `verify_formats.py`, the provider.
+
+## Review of PR #177 (Codex, on 3eebc44)
+
+**P2, confirmed: verdicts assigned by position** when their texts did not match the statements, so an unjudged statement could count as judged. Fixed test first (decision 31, `group11-red.txt`). The three passes above did not find it. The fix was not re-reviewed by the subagent.

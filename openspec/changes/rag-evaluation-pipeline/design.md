@@ -131,7 +131,7 @@ The owner has seen the figures of `run-2`. The changes below come from completio
     - **Blind marking:** the sheet shows statements and generated questions, shuffled, **without verdicts**, format or score; the marker matches each statement to the list and says whether each generated question asks the same as the original (the follow-up's standalone question). The command then compares verdicts with expectations; the owner confirms the marks before the key is opened.
 28. **Reading of the validation, fixed before running** (criteria changed on 2026-12-28, before any run: decision 29). The schema arm **meets** it when all of these hold.
     - **Absolute**, whatever the control did:
-        - every attempt of every case and metric gives a score, with output finished by `STOP` and one verdict per statement;
+        - every attempt of every case and metric gives a score, with output finished by `STOP` and one verdict per statement, under that statement's text (any order; decision 31);
         - **controls:** in every repetition C1 extracts the added sentence, and C2 and the coverage of `ans-ia06` extract at least one of their absent claims; every absent claim extracted is judged negative;
         - relevancy marks non-committal as expected in every attempt;
         - its share of correct verdicts is at least 90 %.
@@ -152,6 +152,8 @@ The owner has seen the figures of `run-2`. The changes below come from completio
     - Invented statements are counted against the control: exempting a whole case and metric let one framing claim of the control excuse any number of inventions.
     - A generated question left undecided by the relative rule is listed as **unjudged** with its text; the owner reads it before any adoption.
     - **Marking rule for C1:** a piece of the added sentence that the fragments do state (for example «La guerra terminó») is marked as an outside statement expected supported, not as the added claim. The sheet carries the rule.
+
+31. **Verdicts are matched by text only (2026-12-28, owner approved, before any run; review of PR #177).** A list of the right length that repeats or replaces a statement left one unjudged, and its positional verdict could count the added sentence of C1 as rejected. Such an output is «not one verdict per statement». Texts came back identical in the 97 distinct outputs of the archived traces; a harmless rewording would fail the run, which is the strict side.
 
 Rejected: a full RAGAS pass as diagnostic (about 170 requests); repeating until a usable score appears; keeping every response of every request (not needed for the question).
 

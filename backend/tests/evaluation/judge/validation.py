@@ -205,14 +205,13 @@ def _marked(
 
 
 def _verdicts(item: Mapping[str, Any]) -> list[int] | None:
-    """One verdict per statement, matched by its text where the judge reordered them."""
+    """One verdict per statement, under its text: nothing where the judge gave another list."""
     statements, given = item["statements"], item["verdicts"]
-    if len(given) != len(statements):
-        return None
+    if [entry["statement"] for entry in given] == statements:
+        return [int(entry["verdict"]) for entry in given]
     by_text = {entry["statement"]: entry["verdict"] for entry in given}
-    if len(by_text) == len(statements) and set(by_text) == set(statements):
-        return [int(by_text[text]) for text in statements]
-    return [int(entry["verdict"]) for entry in given]
+    reordered = len(given) == len(statements) == len(by_text) and set(by_text) == set(statements)
+    return [int(by_text[text]) for text in statements] if reordered else None
 
 
 INVENTED = "invented"  # statements that say what their source does not say
