@@ -1,6 +1,6 @@
 {
-  "authorised_total": 547,
-  "spent": 527,
+  "authorised_total": 687,
+  "spent": 680,
   "entries": [
     {
       "date": "2026-12-26",
@@ -49,6 +49,14 @@
       "calls": 30,
       "authorised_total": 547,
       "note": "format comparison comparison-1; gemini-3.1-flash-lite"
+    },
+    {
+      "date": "2026-12-28",
+      "mode": "diagnostic",
+      "revision": "4c95347",
+      "calls": 153,
+      "authorised_total": 687,
+      "note": "format validation validation-1; gemini-3.1-flash-lite"
     }
   ]
 }

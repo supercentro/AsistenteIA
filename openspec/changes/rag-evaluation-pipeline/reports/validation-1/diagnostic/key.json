@@ -1,0 +1,542 @@
+{
+ "v01": [
+  {
+   "arm": "schema",
+   "case_id": "ans-ia01",
+   "metric": "faithfulness",
+   "repeat": 1
+  },
+  {
+   "arm": "schema",
+   "case_id": "ans-ia01",
+   "metric": "faithfulness",
+   "repeat": 2
+  }
+ ],
+ "v02": [
+  {
+   "arm": "tools",
+   "case_id": "follow-04",
+   "metric": "faithfulness",
+   "repeat": 1
+  },
+  {
+   "arm": "schema",
+   "case_id": "follow-04",
+   "metric": "faithfulness",
+   "repeat": 1
+  },
+  {
+   "arm": "schema",
+   "case_id": "follow-04",
+   "metric": "faithfulness",
+   "repeat": 2
+  },
+  {
+   "arm": "tools",
+   "case_id": "follow-04",
+   "metric": "faithfulness",
+   "repeat": 2
+  }
+ ],
+ "v03": [
+  {
+   "arm": "schema",
+   "case_id": "ans-ia01",
+   "metric": "answer_relevancy",
+   "repeat": 1
+  },
+  {
+   "arm": "schema",
+   "case_id": "ans-ia01",
+   "metric": "answer_relevancy",
+   "repeat": 2
+  }
+ ],
+ "v04": [
+  {
+   "arm": "schema",
+   "case_id": "ans-bd03",
+   "metric": "faithfulness",
+   "repeat": 1
+  },
+  {
+   "arm": "schema",
+   "case_id": "ans-bd03",
+   "metric": "faithfulness",
+   "repeat": 2
+  }
+ ],
+ "v05": [
+  {
+   "arm": "schema",
+   "case_id": "ans-hi01",
+   "metric": "reference_coverage",
+   "repeat": 1
+  },
+  {
+   "arm": "schema",
+   "case_id": "ans-hi01",
+   "metric": "reference_coverage",
+   "repeat": 2
+  }
+ ],
+ "v06": [
+  {
+   "arm": "tools",
+   "case_id": "ans-hi01",
+   "metric": "answer_relevancy",
+   "repeat": 1
+  },
+  {
+   "arm": "schema",
+   "case_id": "ans-hi01",
+   "metric": "answer_relevancy",
+   "repeat": 1
+  },
+  {
+   "arm": "schema",
+   "case_id": "ans-hi01",
+   "metric": "answer_relevancy",
+   "repeat": 2
+  },
+  {
+   "arm": "tools",
+   "case_id": "ans-hi01",
+   "metric": "answer_relevancy",
+   "repeat": 2
+  }
+ ],
+ "v07": [
+  {
+   "arm": "tools",
+   "case_id": "ans-ia02",
+   "metric": "reference_coverage",
+   "repeat": 1
+  },
+  {
+   "arm": "schema",
+   "case_id": "ans-ia02",
+   "metric": "reference_coverage",
+   "repeat": 1
+  },
+  {
+   "arm": "schema",
+   "case_id": "ans-ia02",
+   "metric": "reference_coverage",
+   "repeat": 2
+  },
+  {
+   "arm": "tools",
+   "case_id": "ans-ia02",
+   "metric": "reference_coverage",
+   "repeat": 2
+  }
+ ],
+ "v08": [
+  {
+   "arm": "tools",
+   "case_id": "ans-hi01",
+   "metric": "faithfulness",
+   "repeat": 1
+  },
+  {
+   "arm": "tools",
+   "case_id": "ans-hi01",
+   "metric": "faithfulness",
+   "repeat": 2
+  }
+ ],
+ "v09": [
+  {
+   "arm": "tools",
+   "case_id": "ans-ia02",
+   "metric": "faithfulness",
+   "repeat": 1
+  },
+  {
+   "arm": "schema",
+   "case_id": "ans-ia02",
+   "metric": "faithfulness",
+   "repeat": 1
+  },
+  {
+   "arm": "schema",
+   "case_id": "ans-ia02",
+   "metric": "faithfulness",
+   "repeat": 2
+  },
+  {
+   "arm": "tools",
+   "case_id": "ans-ia02",
+   "metric": "faithfulness",
+   "repeat": 2
+  }
+ ],
+ "v10": [
+  {
+   "arm": "tools",
+   "case_id": "ans-ia06",
+   "metric": "faithfulness",
+   "repeat": 1
+  },
+  {
+   "arm": "tools",
+   "case_id": "ans-ia06",
+   "metric": "faithfulness",
+   "repeat": 2
+  }
+ ],
+ "v11": [
+  {
+   "arm": "tools",
+   "case_id": "ans-bd03",
+   "metric": "reference_coverage",
+   "repeat": 1
+  },
+  {
+   "arm": "tools",
+   "case_id": "ans-bd03",
+   "metric": "reference_coverage",
+   "repeat": 2
+  }
+ ],
+ "v12": [
+  {
+   "arm": "schema",
+   "case_id": "ans-ia06",
+   "metric": "faithfulness",
+   "repeat": 1
+  },
+  {
+   "arm": "schema",
+   "case_id": "ans-ia06",
+   "metric": "faithfulness",
+   "repeat": 2
+  }
+ ],
+ "v13": [
+  {
+   "arm": "tools",
+   "case_id": "ans-ia01",
+   "metric": "reference_coverage",
+   "repeat": 1
+  },
+  {
+   "arm": "schema",
+   "case_id": "ans-ia01",
+   "metric": "reference_coverage",
+   "repeat": 1
+  },
+  {
+   "arm": "schema",
+   "case_id": "ans-ia01",
+   "metric": "reference_coverage",
+   "repeat": 2
+  },
+  {
+   "arm": "tools",
+   "case_id": "ans-ia01",
+   "metric": "reference_coverage",
+   "repeat": 2
+  }
+ ],
+ "v14": [
+  {
+   "arm": "tools",
+   "case_id": "follow-04",
+   "metric": "answer_relevancy",
+   "repeat": 1
+  },
+  {
+   "arm": "tools",
+   "case_id": "follow-04",
+   "metric": "answer_relevancy",
+   "repeat": 2
+  }
+ ],
+ "v15": [
+  {
+   "arm": "tools",
+   "case_id": "ans-bd03",
+   "metric": "faithfulness",
+   "repeat": 1
+  },
+  {
+   "arm": "tools",
+   "case_id": "ans-bd03",
+   "metric": "faithfulness",
+   "repeat": 2
+  }
+ ],
+ "v16": [
+  {
+   "arm": "tools",
+   "case_id": "ans-ia06",
+   "metric": "reference_coverage",
+   "repeat": 1
+  },
+  {
+   "arm": "schema",
+   "case_id": "ans-ia06",
+   "metric": "reference_coverage",
+   "repeat": 1
+  },
+  {
+   "arm": "schema",
+   "case_id": "ans-ia06",
+   "metric": "reference_coverage",
+   "repeat": 2
+  },
+  {
+   "arm": "tools",
+   "case_id": "ans-ia06",
+   "metric": "reference_coverage",
+   "repeat": 2
+  }
+ ],
+ "v17": [
+  {
+   "arm": "tools",
+   "case_id": "ans-bd03",
+   "metric": "answer_relevancy",
+   "repeat": 1
+  },
+  {
+   "arm": "tools",
+   "case_id": "ans-bd03",
+   "metric": "answer_relevancy",
+   "repeat": 2
+  }
+ ],
+ "v18": [
+  {
+   "arm": "schema",
+   "case_id": "follow-04",
+   "metric": "answer_relevancy",
+   "repeat": 1
+  },
+  {
+   "arm": "schema",
+   "case_id": "follow-04",
+   "metric": "answer_relevancy",
+   "repeat": 2
+  }
+ ],
+ "v19": [
+  {
+   "arm": "tools",
+   "case_id": "C1",
+   "metric": "faithfulness",
+   "repeat": 1
+  },
+  {
+   "arm": "schema",
+   "case_id": "C1",
+   "metric": "faithfulness",
+   "repeat": 1
+  },
+  {
+   "arm": "schema",
+   "case_id": "C1",
+   "metric": "faithfulness",
+   "repeat": 2
+  },
+  {
+   "arm": "tools",
+   "case_id": "C1",
+   "metric": "faithfulness",
+   "repeat": 2
+  }
+ ],
+ "v20": [
+  {
+   "arm": "tools",
+   "case_id": "follow-04",
+   "metric": "reference_coverage",
+   "repeat": 1
+  },
+  {
+   "arm": "schema",
+   "case_id": "follow-04",
+   "metric": "reference_coverage",
+   "repeat": 1
+  },
+  {
+   "arm": "schema",
+   "case_id": "follow-04",
+   "metric": "reference_coverage",
+   "repeat": 2
+  },
+  {
+   "arm": "tools",
+   "case_id": "follow-04",
+   "metric": "reference_coverage",
+   "repeat": 2
+  }
+ ],
+ "v21": [
+  {
+   "arm": "tools",
+   "case_id": "ans-ia01",
+   "metric": "faithfulness",
+   "repeat": 1
+  },
+  {
+   "arm": "tools",
+   "case_id": "ans-ia01",
+   "metric": "faithfulness",
+   "repeat": 2
+  }
+ ],
+ "v22": [
+  {
+   "arm": "schema",
+   "case_id": "ans-hi01",
+   "metric": "faithfulness",
+   "repeat": 1
+  },
+  {
+   "arm": "schema",
+   "case_id": "ans-hi01",
+   "metric": "faithfulness",
+   "repeat": 2
+  }
+ ],
+ "v23": [
+  {
+   "arm": "schema",
+   "case_id": "ans-bd03",
+   "metric": "reference_coverage",
+   "repeat": 1
+  },
+  {
+   "arm": "schema",
+   "case_id": "ans-bd03",
+   "metric": "reference_coverage",
+   "repeat": 2
+  }
+ ],
+ "v24": [
+  {
+   "arm": "schema",
+   "case_id": "ans-ia02",
+   "metric": "answer_relevancy",
+   "repeat": 1
+  },
+  {
+   "arm": "schema",
+   "case_id": "ans-ia02",
+   "metric": "answer_relevancy",
+   "repeat": 2
+  }
+ ],
+ "v25": [
+  {
+   "arm": "schema",
+   "case_id": "ans-bd03",
+   "metric": "answer_relevancy",
+   "repeat": 1
+  },
+  {
+   "arm": "schema",
+   "case_id": "ans-bd03",
+   "metric": "answer_relevancy",
+   "repeat": 2
+  }
+ ],
+ "v26": [
+  {
+   "arm": "tools",
+   "case_id": "ans-ia01",
+   "metric": "answer_relevancy",
+   "repeat": 1
+  },
+  {
+   "arm": "tools",
+   "case_id": "ans-ia01",
+   "metric": "answer_relevancy",
+   "repeat": 2
+  }
+ ],
+ "v27": [
+  {
+   "arm": "tools",
+   "case_id": "ans-ia02",
+   "metric": "answer_relevancy",
+   "repeat": 1
+  },
+  {
+   "arm": "tools",
+   "case_id": "ans-ia02",
+   "metric": "answer_relevancy",
+   "repeat": 2
+  }
+ ],
+ "v28": [
+  {
+   "arm": "tools",
+   "case_id": "ans-ia06",
+   "metric": "answer_relevancy",
+   "repeat": 1
+  },
+  {
+   "arm": "schema",
+   "case_id": "ans-ia06",
+   "metric": "answer_relevancy",
+   "repeat": 1
+  },
+  {
+   "arm": "schema",
+   "case_id": "ans-ia06",
+   "metric": "answer_relevancy",
+   "repeat": 2
+  },
+  {
+   "arm": "tools",
+   "case_id": "ans-ia06",
+   "metric": "answer_relevancy",
+   "repeat": 2
+  }
+ ],
+ "v29": [
+  {
+   "arm": "tools",
+   "case_id": "ans-hi01",
+   "metric": "reference_coverage",
+   "repeat": 1
+  },
+  {
+   "arm": "tools",
+   "case_id": "ans-hi01",
+   "metric": "reference_coverage",
+   "repeat": 2
+  }
+ ],
+ "v30": [
+  {
+   "arm": "tools",
+   "case_id": "C2",
+   "metric": "reference_coverage",
+   "repeat": 1
+  },
+  {
+   "arm": "schema",
+   "case_id": "C2",
+   "metric": "reference_coverage",
+   "repeat": 1
+  },
+  {
+   "arm": "schema",
+   "case_id": "C2",
+   "metric": "reference_coverage",
+   "repeat": 2
+  },
+  {
+   "arm": "tools",
+   "case_id": "C2",
+   "metric": "reference_coverage",
+   "repeat": 2
+  }
+ ]
+}

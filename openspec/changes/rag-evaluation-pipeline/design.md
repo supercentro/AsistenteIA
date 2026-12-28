@@ -155,6 +155,8 @@ The owner has seen the figures of `run-2`. The changes below come from completio
 
 31. **Verdicts are matched by text only (2026-12-28, owner approved, before any run; review of PR #177).** A list of the right length that repeats or replaces a statement left one unjudged, and its positional verdict could count the added sentence of C1 as rejected. Such an output is «not one verdict per statement». Texts came back identical in the 97 distinct outputs of the archived traces; a harmless rewording would fail the run, which is the strict side.
 
+32. **`validation-1` reads `does not meet`; JSON schema is not adopted (2026-12-28, owner).** `reports/validation-1/`. The schema format rejected twice a statement of `ans-ia02` that the function call accepted in the same words, added a claim and changed a question in `ans-bd03`. The pipeline keeps the function call; no series changes and the criteria stay as they were. The failure of the current format on some inputs (`diagnostic-1`) is still open, and whether calibration goes ahead with it is a separate owner decision. Not repeated.
+
 Rejected: a full RAGAS pass as diagnostic (about 170 requests); repeating until a usable score appears; keeping every response of every request (not needed for the question).
 
 ## Risks / Trade-offs

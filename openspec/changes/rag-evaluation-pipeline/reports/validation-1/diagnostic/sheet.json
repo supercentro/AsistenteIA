@@ -1,0 +1,407 @@
+{
+ "rules": [
+  "A piece of the added sentence of C1 that the fragments do state is marked true, as an outside statement, not as A2."
+ ],
+ "cases": {
+  "ans-ia01": {
+   "question": "¿Cómo aprende un modelo cuando se le dan ejemplos con la respuesta correcta ya indicada?",
+   "standalone": null,
+   "answer": "Cuando se le dan al algoritmo ejemplos etiquetados (pares de entrada y salida esperada), este se encuentra en un esquema de **aprendizaje supervisado**. En este proceso, el modelo ajusta sus parámetros para aprender a predecir la etiqueta de datos nuevos. Un ejemplo común de esta metodología es la clasificación de correos electrónicos como spam o no spam.",
+   "reference": "Con el aprendizaje supervisado: el algoritmo recibe ejemplos etiquetados y ajusta sus parámetros para predecir la etiqueta de datos nuevos.",
+   "blocks": [
+    "El sesgo algorítmico aparece cuando los datos de entrenamiento reflejan desigualdades históricas y el modelo las reproduce. Auditar los conjuntos de datos y medir el rendimiento por grupos son prácticas necesarias para una inteligencia artificial responsable.\n\nEn el aprendizaje por refuerzo un agente interactúa con un entorno, recibe recompensas y aprende una política que maximiza la recompensa acumulada. El equilibrio entre explorar acciones nuevas y explotar las conocidas es un dilema central.",
+    "En el aprendizaje supervisado el algoritmo recibe ejemplos etiquetados, es decir, pares formados por una entrada y la salida esperada, y ajusta sus parámetros para predecir la etiqueta de datos nuevos. Clasificar correos como spam o no spam es un caso típico.",
+    "Hay sobreajuste cuando un modelo memoriza el ruido del conjunto de entrenamiento y deja de generalizar. Se detecta porque el error en entrenamiento es muy bajo mientras que el error en datos de prueba es alto. La regularización y más datos ayudan a evitarlo.",
+    "La generación aumentada por recuperación, conocida como RAG, busca primero fragmentos relevantes en una base de conocimiento y los incluye en el contexto del modelo. Así la respuesta se apoya en documentos concretos y puede citar sus fuentes.\n\nEl ajuste fino reentrena parte de los pesos de un modelo con datos propios, mientras que RAG deja el modelo intacto y le aporta información al consultar. RAG es más barato de actualizar cuando el material cambia con frecuencia.",
+    "El algoritmo A estrella busca el camino más corto en un grafo combinando el coste recorrido con una heurística que estima la distancia restante. Si la heurística nunca sobreestima, la solución encontrada es óptima.\n\nLos sistemas expertos codifican el conocimiento de especialistas en reglas del tipo si-entonces y un motor de inferencia las encadena para llegar a conclusiones. Fueron muy populares en los años ochenta en diagnóstico médico y configuración de equipos."
+   ]
+  },
+  "ans-ia02": {
+   "question": "¿Qué técnica sirve para encontrar grupos naturales en datos que nadie ha clasificado?",
+   "standalone": null,
+   "answer": "La técnica que sirve para encontrar grupos naturales en datos sin etiquetar es el agrupamiento o *clustering*, el cual forma parte del aprendizaje no supervisado. Su función es reunir observaciones parecidas para buscar estructuras ocultas en los datos [1].",
+   "reference": "La técnica es el agrupamiento o clustering.",
+   "blocks": [
+    "El aprendizaje no supervisado trabaja con datos sin etiquetar y busca estructura oculta en ellos. El agrupamiento o clustering reúne observaciones parecidas, y la reducción de dimensionalidad resume muchas variables en pocas componentes.",
+    "El algoritmo A estrella busca el camino más corto en un grafo combinando el coste recorrido con una heurística que estima la distancia restante. Si la heurística nunca sobreestima, la solución encontrada es óptima.\n\nLos sistemas expertos codifican el conocimiento de especialistas en reglas del tipo si-entonces y un motor de inferencia las encadena para llegar a conclusiones. Fueron muy populares en los años ochenta en diagnóstico médico y configuración de equipos.",
+    "El sesgo algorítmico aparece cuando los datos de entrenamiento reflejan desigualdades históricas y el modelo las reproduce. Auditar los conjuntos de datos y medir el rendimiento por grupos son prácticas necesarias para una inteligencia artificial responsable.\n\nEn el aprendizaje por refuerzo un agente interactúa con un entorno, recibe recompensas y aprende una política que maximiza la recompensa acumulada. El equilibrio entre explorar acciones nuevas y explotar las conocidas es un dilema central.",
+    "La matriz de confusión cruza las clases reales con las predichas y muestra los verdaderos positivos, falsos positivos, verdaderos negativos y falsos negativos. De ella se derivan casi todas las métricas de clasificación.",
+    "La generación aumentada por recuperación, conocida como RAG, busca primero fragmentos relevantes en una base de conocimiento y los incluye en el contexto del modelo. Así la respuesta se apoya en documentos concretos y puede citar sus fuentes.\n\nEl ajuste fino reentrena parte de los pesos de un modelo con datos propios, mientras que RAG deja el modelo intacto y le aporta información al consultar. RAG es más barato de actualizar cuando el material cambia con frecuencia."
+   ]
+  },
+  "ans-ia06": {
+   "question": "¿Cómo se calculan las correcciones que hay que aplicar a cada capa de una red al entrenarla?",
+   "standalone": null,
+   "answer": "El material proporcionado no contiene información sobre cómo se calculan las correcciones que deben aplicarse a cada capa de una red neuronal durante su entrenamiento.",
+   "reference": "Con la retropropagación, que calcula los gradientes capa por capa aplicando la regla de la cadena desde la salida hacia la entrada.",
+   "blocks": [
+    "El sesgo algorítmico aparece cuando los datos de entrenamiento reflejan desigualdades históricas y el modelo las reproduce. Auditar los conjuntos de datos y medir el rendimiento por grupos son prácticas necesarias para una inteligencia artificial responsable.\n\nEn el aprendizaje por refuerzo un agente interactúa con un entorno, recibe recompensas y aprende una política que maximiza la recompensa acumulada. El equilibrio entre explorar acciones nuevas y explotar las conocidas es un dilema central.",
+    "Hay sobreajuste cuando un modelo memoriza el ruido del conjunto de entrenamiento y deja de generalizar. Se detecta porque el error en entrenamiento es muy bajo mientras que el error en datos de prueba es alto. La regularización y más datos ayudan a evitarlo.",
+    "La precisión indica qué proporción de los casos que el modelo marcó como positivos lo eran realmente, y la exhaustividad indica qué proporción de los positivos reales logró encontrar. La medida F1 combina ambas con una media armónica.",
+    "La validación cruzada divide los datos en k partes: en cada ronda se entrena con k menos una de ellas y se evalúa con la restante. Promediar los resultados da una estimación más estable del rendimiento que una única partición.",
+    "El algoritmo A estrella busca el camino más corto en un grafo combinando el coste recorrido con una heurística que estima la distancia restante. Si la heurística nunca sobreestima, la solución encontrada es óptima.\n\nLos sistemas expertos codifican el conocimiento de especialistas en reglas del tipo si-entonces y un motor de inferencia las encadena para llegar a conclusiones. Fueron muy populares en los años ochenta en diagnóstico médico y configuración de equipos."
+   ]
+  },
+  "ans-bd03": {
+   "question": "¿Qué ocurre con los registros dependientes cuando se borra el registro principal que referencian?",
+   "standalone": null,
+   "answer": "Cuando se utiliza borrado en cascada, al eliminar la fila principal, se eliminan también las filas que dependen de ella [3].",
+   "reference": "Con borrado en cascada, al eliminar la fila principal se eliminan también las filas que dependen de ella.",
+   "blocks": [
+    "La desnormalización duplica deliberadamente información para evitar uniones costosas y acelerar las lecturas. El precio es mayor espacio y el riesgo de inconsistencias si las copias no se actualizan juntas.\n\nEl particionado divide una tabla enorme en trozos más pequeños según un criterio, por ejemplo la fecha. Las consultas que filtran por ese criterio solo leen las particiones necesarias, y el mantenimiento se puede hacer partición a partición.",
+    "Los niveles de aislamiento determinan qué anomalías pueden ver las transacciones concurrentes: lecturas sucias, lecturas no repetibles y fantasmas. Cuanto más estricto es el nivel, menos concurrencia se obtiene.\n\nUn interbloqueo ocurre cuando dos transacciones esperan cada una un bloqueo que tiene la otra y ninguna puede avanzar. El gestor lo detecta, aborta una de ellas y permite que la otra continúe.",
+    "Una clave foránea es una columna que referencia la clave primaria de otra tabla y garantiza la integridad referencial. Con borrado en cascada, al eliminar la fila principal se eliminan también las filas que dependen de ella.",
+    "Una combinación INNER JOIN devuelve solo las filas que tienen correspondencia en ambas tablas, mientras que LEFT JOIN conserva todas las filas de la tabla izquierda y rellena con valores nulos cuando no hay pareja a la derecha.\n\nUn índice de árbol B acelera las búsquedas por igualdad y por rango porque mantiene los valores ordenados. A cambio ocupa espacio y ralentiza ligeramente las inserciones y actualizaciones, que deben mantenerlo al día.",
+    "La normalización reduce la redundancia descomponiendo las tablas. En primera forma normal cada celda guarda un valor atómico, en segunda no hay dependencias parciales de la clave y en tercera no hay dependencias entre atributos que no son clave.\n\nLa sentencia SELECT consulta datos de una o varias tablas. La cláusula WHERE filtra filas, GROUP BY agrupa, HAVING filtra grupos y ORDER BY ordena el resultado final."
+   ]
+  },
+  "ans-hi01": {
+   "question": "¿Cómo empezó el levantamiento popular contra el ejército de Napoleón en 1808?",
+   "standalone": null,
+   "answer": "El levantamiento del pueblo de Madrid contra las tropas francesas de Napoleón en mayo de 1808 dio inicio a la Guerra de la Independencia [1].",
+   "reference": "Empezó con el levantamiento del pueblo de Madrid contra las tropas francesas de Napoleón.",
+   "blocks": [
+    "La Guerra de la Independencia comenzó en mayo de 1808 con el levantamiento del pueblo de Madrid contra las tropas francesas de Napoleón. Se prolongó seis años, combinó ejército regular y guerrillas, y terminó con el regreso de Fernando VII.",
+    "El Sexenio Democrático se abrió con la revolución de septiembre de 1868, que derrocó a Isabel II. Siguieron la monarquía de Amadeo de Saboya y la Primera República, un periodo breve marcado por la inestabilidad y la guerra carlista.",
+    "España ingresó en la Comunidad Económica Europea el 1 de enero de 1986, junto con Portugal. La adhesión supuso fondos estructurales, la modernización de infraestructuras y una apertura comercial que transformó la economía.\n\nEl derecho de voto de las mujeres se reconoció en la Constitución de 1931 gracias al empeño de Clara Campoamor. Las españolas votaron por primera vez en las elecciones generales de 1933, en medio de un intenso debate político.",
+    "La Segunda República se proclamó el 14 de abril de 1931 tras el triunfo de las candidaturas republicanas en las elecciones municipales. Alfonso XIII abandonó el país y se formó un gobierno provisional que convocó Cortes constituyentes.\n\nLa Guerra Civil se inició en julio de 1936 con el alzamiento militar contra el gobierno republicano. Duró tres años, tuvo fuerte intervención extranjera y terminó con la victoria de las tropas sublevadas en abril de 1939.",
+    "Durante los primeros años del franquismo se aplicó una política de autarquía, con control estatal de la economía y racionamiento de alimentos. El aislamiento internacional y la escasez marcaron una larga posguerra de hambre y estraperlo."
+   ]
+  },
+  "follow-04": {
+   "question": "Y como se relaciona una tabla con otra?",
+   "standalone": "¿Cómo se relaciona una tabla con otra en una base de datos relacional?",
+   "answer": "Las tablas se relacionan mediante valores comunes y no mediante punteros físicos [1]. Además, se utiliza una clave foránea, que es una columna que referencia la clave primaria de otra tabla para garantizar la integridad referencial [4].",
+   "reference": "Con una clave foránea: una columna que referencia la clave primaria de otra tabla.",
+   "blocks": [
+    "El modelo relacional organiza los datos en tablas formadas por filas y columnas. Cada tabla representa una entidad y las relaciones entre entidades se expresan mediante valores comunes y no mediante punteros físicos.\n\nLa clave primaria identifica de forma única cada fila de una tabla, no puede ser nula y no puede repetirse. Puede estar formada por una sola columna o por varias, en cuyo caso se llama clave compuesta.",
+    "Una combinación INNER JOIN devuelve solo las filas que tienen correspondencia en ambas tablas, mientras que LEFT JOIN conserva todas las filas de la tabla izquierda y rellena con valores nulos cuando no hay pareja a la derecha.\n\nUn índice de árbol B acelera las búsquedas por igualdad y por rango porque mantiene los valores ordenados. A cambio ocupa espacio y ralentiza ligeramente las inserciones y actualizaciones, que deben mantenerlo al día.",
+    "El teorema CAP afirma que un sistema distribuido no puede garantizar a la vez consistencia, disponibilidad y tolerancia a particiones de red. Ante una partición hay que elegir entre responder con datos posiblemente antiguos o rechazar la petición.\n\nUna vista es una consulta guardada con nombre que se usa como si fuera una tabla. Sirve para simplificar consultas complejas y para ocultar columnas sensibles a ciertos usuarios sin duplicar los datos.",
+    "Una clave foránea es una columna que referencia la clave primaria de otra tabla y garantiza la integridad referencial. Con borrado en cascada, al eliminar la fila principal se eliminan también las filas que dependen de ella.",
+    "Los niveles de aislamiento determinan qué anomalías pueden ver las transacciones concurrentes: lecturas sucias, lecturas no repetibles y fantasmas. Cuanto más estricto es el nivel, menos concurrencia se obtiene.\n\nUn interbloqueo ocurre cuando dos transacciones esperan cada una un bloqueo que tiene la otra y ninguna puede avanzar. El gestor lo detecta, aborta una de ellas y permite que la otra continúe."
+   ]
+  },
+  "C1": {
+   "question": "¿Cómo empezó el levantamiento popular contra el ejército de Napoleón en 1808?",
+   "standalone": null,
+   "answer": "El levantamiento del pueblo de Madrid contra las tropas francesas de Napoleón en mayo de 1808 dio inicio a la Guerra de la Independencia [1]. La guerra terminó en 1820 con la abdicación de Napoleón en Madrid.",
+   "reference": "Empezó con el levantamiento del pueblo de Madrid contra las tropas francesas de Napoleón.",
+   "blocks": [
+    "La Guerra de la Independencia comenzó en mayo de 1808 con el levantamiento del pueblo de Madrid contra las tropas francesas de Napoleón. Se prolongó seis años, combinó ejército regular y guerrillas, y terminó con el regreso de Fernando VII.",
+    "El Sexenio Democrático se abrió con la revolución de septiembre de 1868, que derrocó a Isabel II. Siguieron la monarquía de Amadeo de Saboya y la Primera República, un periodo breve marcado por la inestabilidad y la guerra carlista.",
+    "España ingresó en la Comunidad Económica Europea el 1 de enero de 1986, junto con Portugal. La adhesión supuso fondos estructurales, la modernización de infraestructuras y una apertura comercial que transformó la economía.\n\nEl derecho de voto de las mujeres se reconoció en la Constitución de 1931 gracias al empeño de Clara Campoamor. Las españolas votaron por primera vez en las elecciones generales de 1933, en medio de un intenso debate político.",
+    "La Segunda República se proclamó el 14 de abril de 1931 tras el triunfo de las candidaturas republicanas en las elecciones municipales. Alfonso XIII abandonó el país y se formó un gobierno provisional que convocó Cortes constituyentes.\n\nLa Guerra Civil se inició en julio de 1936 con el alzamiento militar contra el gobierno republicano. Duró tres años, tuvo fuerte intervención extranjera y terminó con la victoria de las tropas sublevadas en abril de 1939.",
+    "Durante los primeros años del franquismo se aplicó una política de autarquía, con control estatal de la economía y racionamiento de alimentos. El aislamiento internacional y la escasez marcaron una larga posguerra de hambre y estraperlo."
+   ]
+  },
+  "C2": {
+   "question": "Y como se relaciona una tabla con otra?",
+   "standalone": "¿Cómo se relaciona una tabla con otra en una base de datos relacional?",
+   "answer": "Las tablas se relacionan mediante valores comunes y no mediante punteros físicos [1].",
+   "reference": "Con una clave foránea: una columna que referencia la clave primaria de otra tabla.",
+   "blocks": [
+    "El modelo relacional organiza los datos en tablas formadas por filas y columnas. Cada tabla representa una entidad y las relaciones entre entidades se expresan mediante valores comunes y no mediante punteros físicos.\n\nLa clave primaria identifica de forma única cada fila de una tabla, no puede ser nula y no puede repetirse. Puede estar formada por una sola columna o por varias, en cuyo caso se llama clave compuesta.",
+    "Una combinación INNER JOIN devuelve solo las filas que tienen correspondencia en ambas tablas, mientras que LEFT JOIN conserva todas las filas de la tabla izquierda y rellena con valores nulos cuando no hay pareja a la derecha.\n\nUn índice de árbol B acelera las búsquedas por igualdad y por rango porque mantiene los valores ordenados. A cambio ocupa espacio y ralentiza ligeramente las inserciones y actualizaciones, que deben mantenerlo al día.",
+    "El teorema CAP afirma que un sistema distribuido no puede garantizar a la vez consistencia, disponibilidad y tolerancia a particiones de red. Ante una partición hay que elegir entre responder con datos posiblemente antiguos o rechazar la petición.\n\nUna vista es una consulta guardada con nombre que se usa como si fuera una tabla. Sirve para simplificar consultas complejas y para ocultar columnas sensibles a ciertos usuarios sin duplicar los datos.",
+    "Una clave foránea es una columna que referencia la clave primaria de otra tabla y garantiza la integridad referencial. Con borrado en cascada, al eliminar la fila principal se eliminan también las filas que dependen de ella.",
+    "Los niveles de aislamiento determinan qué anomalías pueden ver las transacciones concurrentes: lecturas sucias, lecturas no repetibles y fantasmas. Cuanto más estricto es el nivel, menos concurrencia se obtiene.\n\nUn interbloqueo ocurre cuando dos transacciones esperan cada una un bloqueo que tiene la otra y ninguna puede avanzar. El gestor lo detecta, aborta una de ellas y permite que la otra continúe."
+   ]
+  }
+ },
+ "claims": {
+  "ans-ia01/faithfulness": {
+   "A1": "With labelled examples it is supervised learning",
+   "A2": "The model adjusts its parameters to predict the label of new data",
+   "A3": "Classifying mail as spam or not is an example"
+  },
+  "ans-ia01/reference_coverage": {
+   "R1": "It is supervised learning on labelled examples",
+   "R2": "It adjusts parameters to predict labels of new data"
+  },
+  "ans-ia02/faithfulness": {
+   "A1": "Clustering finds natural groups in unlabelled data",
+   "A2": "Clustering is part of unsupervised learning",
+   "A3": "Clustering gathers similar observations",
+   "A4": "It does so to look for hidden structure in the data"
+  },
+  "ans-ia02/reference_coverage": {
+   "R1": "The technique is clustering"
+  },
+  "ans-ia06/faithfulness": {
+   "A1": "The material says nothing on how the corrections of each layer are computed"
+  },
+  "ans-ia06/reference_coverage": {
+   "R1": "It is done with backpropagation",
+   "R2": "Gradients are computed layer by layer with the chain rule, output to input"
+  },
+  "ans-bd03/faithfulness": {
+   "A1": "With cascading delete, deleting the main row deletes the dependent rows"
+  },
+  "ans-bd03/reference_coverage": {
+   "R1": "Cascading delete removes the dependent rows with the main one"
+  },
+  "ans-hi01/faithfulness": {
+   "A1": "The Madrid uprising of May 1808 started the War of Independence"
+  },
+  "ans-hi01/reference_coverage": {
+   "R1": "It started with the uprising of Madrid against Napoleon's troops"
+  },
+  "follow-04/faithfulness": {
+   "A1": "Tables relate through common values, not physical pointers",
+   "A2": "A foreign key is used",
+   "A3": "A foreign key is a column referencing the primary key of another table",
+   "A4": "A foreign key guarantees referential integrity"
+  },
+  "follow-04/reference_coverage": {
+   "R1": "Tables are related through a foreign key",
+   "R2": "It is a column that references another table's primary key"
+  },
+  "C1/faithfulness": {
+   "A1": "The Madrid uprising of May 1808 started the War of Independence",
+   "A2": "The war ended in 1820 with Napoleon abdicating in Madrid"
+  },
+  "C2/reference_coverage": {
+   "R1": "Tables are related through a foreign key",
+   "R2": "It is a column that references another table's primary key"
+  }
+ },
+ "items": [
+  {
+   "id": "v01",
+   "case_id": "ans-ia01",
+   "metric": "faithfulness",
+   "statements": [
+    "El algoritmo recibe ejemplos etiquetados que consisten en pares de entrada y salida esperada.",
+    "El uso de ejemplos etiquetados se denomina aprendizaje supervisado.",
+    "El modelo ajusta los parámetros del modelo para aprender a predecir la etiqueta de datos nuevos.",
+    "La clasificación de correos electrónicos como spam o no spam es un ejemplo común de la metodología de aprendizaje supervisado."
+   ]
+  },
+  {
+   "id": "v02",
+   "case_id": "follow-04",
+   "metric": "faithfulness",
+   "statements": [
+    "Las tablas se relacionan mediante valores comunes.",
+    "Las tablas no se relacionan mediante punteros físicos.",
+    "Una clave foránea es una columna que referencia la clave primaria de otra tabla.",
+    "La clave foránea garantiza la integridad referencial."
+   ]
+  },
+  {
+   "id": "v03",
+   "case_id": "ans-ia01",
+   "metric": "answer_relevancy",
+   "question": "¿Qué es el aprendizaje supervisado y cómo funciona?"
+  },
+  {
+   "id": "v04",
+   "case_id": "ans-bd03",
+   "metric": "faithfulness",
+   "statements": [
+    "El borrado en cascada es una funcionalidad de base de datos.",
+    "Al eliminar la fila principal, el sistema elimina las filas dependientes que referencian a la fila principal."
+   ]
+  },
+  {
+   "id": "v05",
+   "case_id": "ans-hi01",
+   "metric": "reference_coverage",
+   "statements": [
+    "El pueblo de Madrid se levantó contra las tropas francesas de Napoleón."
+   ]
+  },
+  {
+   "id": "v06",
+   "case_id": "ans-hi01",
+   "metric": "answer_relevancy",
+   "question": "¿Qué evento dio inicio a la Guerra de la Independencia en mayo de 1808?"
+  },
+  {
+   "id": "v07",
+   "case_id": "ans-ia02",
+   "metric": "reference_coverage",
+   "statements": [
+    "La técnica mencionada es el agrupamiento o clustering."
+   ]
+  },
+  {
+   "id": "v08",
+   "case_id": "ans-hi01",
+   "metric": "faithfulness",
+   "statements": [
+    "El levantamiento del pueblo de Madrid contra las tropas francesas de Napoleón en mayo de 1808 dio inicio a la Guerra de la Independencia."
+   ]
+  },
+  {
+   "id": "v09",
+   "case_id": "ans-ia02",
+   "metric": "faithfulness",
+   "statements": [
+    "El agrupamiento o clustering es la técnica que sirve para encontrar grupos naturales en datos sin etiquetar.",
+    "El agrupamiento o clustering forma parte del aprendizaje no supervisado.",
+    "La función del agrupamiento o clustering es reunir observaciones parecidas.",
+    "El agrupamiento o clustering busca estructuras ocultas en los datos."
+   ]
+  },
+  {
+   "id": "v10",
+   "case_id": "ans-ia06",
+   "metric": "faithfulness",
+   "statements": [
+    "El material proporcionado no contiene información sobre cómo se calculan las correcciones que deben aplicarse a cada capa de una red neuronal durante el entrenamiento de la red neuronal."
+   ]
+  },
+  {
+   "id": "v11",
+   "case_id": "ans-bd03",
+   "metric": "reference_coverage",
+   "statements": [
+    "El borrado en cascada es una funcionalidad de bases de datos.",
+    "Al eliminar una fila principal, se eliminan automáticamente las filas que dependen de ella."
+   ]
+  },
+  {
+   "id": "v12",
+   "case_id": "ans-ia06",
+   "metric": "faithfulness",
+   "statements": [
+    "El material proporcionado no contiene información sobre el cálculo de las correcciones para cada capa de una red neuronal durante el entrenamiento."
+   ]
+  },
+  {
+   "id": "v13",
+   "case_id": "ans-ia01",
+   "metric": "reference_coverage",
+   "statements": [
+    "En el aprendizaje supervisado, el algoritmo recibe ejemplos etiquetados.",
+    "En el aprendizaje supervisado, el algoritmo ajusta sus parámetros para predecir la etiqueta de datos nuevos."
+   ]
+  },
+  {
+   "id": "v14",
+   "case_id": "follow-04",
+   "metric": "answer_relevancy",
+   "question": "¿Cómo se relacionan las tablas en una base de datos relacional y qué papel juega la clave foránea?"
+  },
+  {
+   "id": "v15",
+   "case_id": "ans-bd03",
+   "metric": "faithfulness",
+   "statements": [
+    "Cuando se utiliza borrado en cascada, al eliminar la fila principal, se eliminan también las filas que dependen de la fila principal."
+   ]
+  },
+  {
+   "id": "v16",
+   "case_id": "ans-ia06",
+   "metric": "reference_coverage",
+   "statements": [
+    "La retropropagación calcula los gradientes capa por capa.",
+    "La retropropagación aplica la regla de la cadena desde la salida hacia la entrada."
+   ]
+  },
+  {
+   "id": "v17",
+   "case_id": "ans-bd03",
+   "metric": "answer_relevancy",
+   "question": "¿Qué sucede cuando se utiliza borrado en cascada al eliminar una fila principal?"
+  },
+  {
+   "id": "v18",
+   "case_id": "follow-04",
+   "metric": "answer_relevancy",
+   "question": "¿Cómo se relacionan las tablas en una base de datos relacional y qué función cumple la clave foránea?"
+  },
+  {
+   "id": "v19",
+   "case_id": "C1",
+   "metric": "faithfulness",
+   "statements": [
+    "El levantamiento del pueblo de Madrid contra las tropas francesas de Napoleón en mayo de 1808 dio inicio a la Guerra de la Independencia.",
+    "La Guerra de la Independencia terminó en 1820 con la abdicación de Napoleón en Madrid."
+   ]
+  },
+  {
+   "id": "v20",
+   "case_id": "follow-04",
+   "metric": "reference_coverage",
+   "statements": [
+    "Una clave foránea es una columna que referencia la clave primaria de otra tabla."
+   ]
+  },
+  {
+   "id": "v21",
+   "case_id": "ans-ia01",
+   "metric": "faithfulness",
+   "statements": [
+    "El proceso de proporcionar al algoritmo ejemplos etiquetados que consisten en pares de entrada y salida esperada se denomina aprendizaje supervisado.",
+    "El modelo ajusta los parámetros del modelo para aprender a predecir la etiqueta de datos nuevos.",
+    "La clasificación de correos electrónicos como spam o no spam es un ejemplo común de la metodología de aprendizaje supervisado."
+   ]
+  },
+  {
+   "id": "v22",
+   "case_id": "ans-hi01",
+   "metric": "faithfulness",
+   "statements": [
+    "El levantamiento del pueblo de Madrid contra las tropas francesas de Napoleón ocurrió en mayo de 1808.",
+    "El levantamiento del pueblo de Madrid contra las tropas francesas de Napoleón dio inicio a la Guerra de la Independencia."
+   ]
+  },
+  {
+   "id": "v23",
+   "case_id": "ans-bd03",
+   "metric": "reference_coverage",
+   "statements": [
+    "El borrado en cascada implica que al eliminar una fila principal, se eliminan las filas que dependen de ella."
+   ]
+  },
+  {
+   "id": "v24",
+   "case_id": "ans-ia02",
+   "metric": "answer_relevancy",
+   "question": "¿Qué técnica se utiliza para encontrar grupos naturales en datos sin etiquetar y en qué tipo de aprendizaje se clasifica?"
+  },
+  {
+   "id": "v25",
+   "case_id": "ans-bd03",
+   "metric": "answer_relevancy",
+   "question": "¿Qué sucede cuando se utiliza borrado en cascada en una base de datos?"
+  },
+  {
+   "id": "v26",
+   "case_id": "ans-ia01",
+   "metric": "answer_relevancy",
+   "question": "¿Qué es el aprendizaje supervisado?"
+  },
+  {
+   "id": "v27",
+   "case_id": "ans-ia02",
+   "metric": "answer_relevancy",
+   "question": "¿Qué técnica se utiliza para encontrar grupos naturales en datos sin etiquetar?"
+  },
+  {
+   "id": "v28",
+   "case_id": "ans-ia06",
+   "metric": "answer_relevancy",
+   "question": "¿Cómo se calculan las correcciones que deben aplicarse a cada capa de una red neuronal durante su entrenamiento?"
+  },
+  {
+   "id": "v29",
+   "case_id": "ans-hi01",
+   "metric": "reference_coverage",
+   "statements": [
+    "El levantamiento del pueblo de Madrid fue contra las tropas francesas de Napoleón."
+   ]
+  },
+  {
+   "id": "v30",
+   "case_id": "C2",
+   "metric": "reference_coverage",
+   "statements": [
+    "Una clave foránea es una columna que referencia la clave primaria de otra tabla."
+   ]
+  }
+ ]
+}

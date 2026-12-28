@@ -1,0 +1,5 @@
+[2026-12-28 16:05:19] start pid=36408 REAL RUN
+requests: 153
+sheet: written; mark it before opening the key
+diagnostic container ended with exit 1: see C:\Trabajo\Cursos\Liders\kan8-runs\validation-1\diagnose.log
+[2026-12-28 16:48:06] end exit=1

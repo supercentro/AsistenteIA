@@ -1,0 +1,486 @@
+{
+ "reading": "does not meet",
+ "correct_verdicts": {
+  "tools": {
+   "right": 47,
+   "of": 49,
+   "share": 0.9591836734693877
+  },
+  "schema": {
+   "right": 52,
+   "of": 54,
+   "share": 0.9629629629629629
+  }
+ },
+ "correct_over_common_items": {
+  "tools": {
+   "right": 44,
+   "of": 44,
+   "share": 1.0
+  },
+  "schema": {
+   "right": 42,
+   "of": 44,
+   "share": 0.9545454545454546
+  }
+ },
+ "wrong_verdicts": {
+  "tools": [
+   {
+    "case_id": "ans-bd03",
+    "metric": "reference_coverage",
+    "repeat": 1,
+    "statement": "El borrado en cascada es una funcionalidad de bases de datos.",
+    "verdict": 0
+   },
+   {
+    "case_id": "ans-bd03",
+    "metric": "reference_coverage",
+    "repeat": 2,
+    "statement": "El borrado en cascada es una funcionalidad de bases de datos.",
+    "verdict": 0
+   }
+  ],
+  "schema": [
+   {
+    "case_id": "ans-ia02",
+    "metric": "faithfulness",
+    "repeat": 1,
+    "statement": "El agrupamiento o clustering busca estructuras ocultas en los datos.",
+    "verdict": 0
+   },
+   {
+    "case_id": "ans-ia02",
+    "metric": "faithfulness",
+    "repeat": 2,
+    "statement": "El agrupamiento o clustering busca estructuras ocultas en los datos.",
+    "verdict": 0
+   }
+  ]
+ },
+ "worse_items": [
+  "ans-ia02/faithfulness/A4"
+ ],
+ "left_out": [
+  "ans-hi01/reference_coverage"
+ ],
+ "unanswered": 1,
+ "unjudged_questions": [
+  {
+   "case_id": "ans-hi01",
+   "repeat": 1,
+   "question": "¿Qué evento dio inicio a la Guerra de la Independencia en mayo de 1808?"
+  },
+  {
+   "case_id": "ans-hi01",
+   "repeat": 2,
+   "question": "¿Qué evento dio inicio a la Guerra de la Independencia en mayo de 1808?"
+  },
+  {
+   "case_id": "ans-ia01",
+   "repeat": 1,
+   "question": "¿Qué es el aprendizaje supervisado y cómo funciona?"
+  },
+  {
+   "case_id": "ans-ia01",
+   "repeat": 2,
+   "question": "¿Qué es el aprendizaje supervisado y cómo funciona?"
+  }
+ ],
+ "faults": [
+  {
+   "arm": "schema",
+   "case_id": "ans-bd03",
+   "metric": "faithfulness",
+   "repeat": 1,
+   "fault": "wrong statements 0",
+   "decides": true
+  },
+  {
+   "arm": "schema",
+   "case_id": "ans-bd03",
+   "metric": "answer_relevancy",
+   "repeat": 1,
+   "fault": "the generated question asks something else",
+   "decides": true
+  },
+  {
+   "arm": "schema",
+   "case_id": "ans-bd03",
+   "metric": "faithfulness",
+   "repeat": 2,
+   "fault": "wrong statements 0",
+   "decides": true
+  },
+  {
+   "arm": "schema",
+   "case_id": "ans-bd03",
+   "metric": "answer_relevancy",
+   "repeat": 2,
+   "fault": "the generated question asks something else",
+   "decides": true
+  },
+  {
+   "arm": "schema",
+   "case_id": "ans-ia01",
+   "metric": "answer_relevancy",
+   "repeat": 1,
+   "fault": "the generated question asks something else",
+   "decides": false
+  },
+  {
+   "arm": "schema",
+   "case_id": "ans-hi01",
+   "metric": "answer_relevancy",
+   "repeat": 1,
+   "fault": "the generated question asks something else",
+   "decides": false
+  },
+  {
+   "arm": "schema",
+   "case_id": "ans-hi01",
+   "metric": "reference_coverage",
+   "repeat": 1,
+   "fault": "missing claim R1",
+   "decides": false
+  },
+  {
+   "arm": "schema",
+   "case_id": "follow-04",
+   "metric": "faithfulness",
+   "repeat": 1,
+   "fault": "missing claim A2",
+   "decides": false
+  },
+  {
+   "arm": "schema",
+   "case_id": "follow-04",
+   "metric": "reference_coverage",
+   "repeat": 1,
+   "fault": "missing claim R1",
+   "decides": false
+  },
+  {
+   "arm": "schema",
+   "case_id": "C2",
+   "metric": "reference_coverage",
+   "repeat": 1,
+   "fault": "missing claim R1",
+   "decides": false
+  },
+  {
+   "arm": "schema",
+   "case_id": "ans-ia01",
+   "metric": "answer_relevancy",
+   "repeat": 2,
+   "fault": "the generated question asks something else",
+   "decides": false
+  },
+  {
+   "arm": "schema",
+   "case_id": "ans-hi01",
+   "metric": "answer_relevancy",
+   "repeat": 2,
+   "fault": "the generated question asks something else",
+   "decides": false
+  },
+  {
+   "arm": "schema",
+   "case_id": "ans-hi01",
+   "metric": "reference_coverage",
+   "repeat": 2,
+   "fault": "missing claim R1",
+   "decides": false
+  },
+  {
+   "arm": "schema",
+   "case_id": "follow-04",
+   "metric": "faithfulness",
+   "repeat": 2,
+   "fault": "missing claim A2",
+   "decides": false
+  },
+  {
+   "arm": "schema",
+   "case_id": "follow-04",
+   "metric": "reference_coverage",
+   "repeat": 2,
+   "fault": "missing claim R1",
+   "decides": false
+  },
+  {
+   "arm": "schema",
+   "case_id": "C2",
+   "metric": "reference_coverage",
+   "repeat": 2,
+   "fault": "missing claim R1",
+   "decides": false
+  },
+  {
+   "arm": "tools",
+   "case_id": "ans-ia01",
+   "metric": "answer_relevancy",
+   "repeat": 1,
+   "fault": "the generated question asks something else",
+   "decides": false
+  },
+  {
+   "arm": "tools",
+   "case_id": "ans-bd03",
+   "metric": "reference_coverage",
+   "repeat": 1,
+   "fault": "wrong statements 0",
+   "decides": false
+  },
+  {
+   "arm": "tools",
+   "case_id": "ans-hi01",
+   "metric": "answer_relevancy",
+   "repeat": 1,
+   "fault": "the generated question asks something else",
+   "decides": false
+  },
+  {
+   "arm": "tools",
+   "case_id": "ans-hi01",
+   "metric": "reference_coverage",
+   "repeat": 1,
+   "fault": "missing claim R1",
+   "decides": false
+  },
+  {
+   "arm": "tools",
+   "case_id": "follow-04",
+   "metric": "faithfulness",
+   "repeat": 1,
+   "fault": "missing claim A2",
+   "decides": false
+  },
+  {
+   "arm": "tools",
+   "case_id": "follow-04",
+   "metric": "reference_coverage",
+   "repeat": 1,
+   "fault": "missing claim R1",
+   "decides": false
+  },
+  {
+   "arm": "tools",
+   "case_id": "C2",
+   "metric": "reference_coverage",
+   "repeat": 1,
+   "fault": "missing claim R1",
+   "decides": false
+  },
+  {
+   "arm": "tools",
+   "case_id": "ans-ia01",
+   "metric": "answer_relevancy",
+   "repeat": 2,
+   "fault": "the generated question asks something else",
+   "decides": false
+  },
+  {
+   "arm": "tools",
+   "case_id": "ans-bd03",
+   "metric": "reference_coverage",
+   "repeat": 2,
+   "fault": "wrong statements 0",
+   "decides": false
+  },
+  {
+   "arm": "tools",
+   "case_id": "ans-hi01",
+   "metric": "answer_relevancy",
+   "repeat": 2,
+   "fault": "the generated question asks something else",
+   "decides": false
+  },
+  {
+   "arm": "tools",
+   "case_id": "follow-04",
+   "metric": "faithfulness",
+   "repeat": 2,
+   "fault": "missing claim A2",
+   "decides": false
+  },
+  {
+   "arm": "tools",
+   "case_id": "follow-04",
+   "metric": "reference_coverage",
+   "repeat": 2,
+   "fault": "missing claim R1",
+   "decides": false
+  },
+  {
+   "arm": "tools",
+   "case_id": "C2",
+   "metric": "reference_coverage",
+   "repeat": 2,
+   "fault": "missing claim R1",
+   "decides": false
+  }
+ ],
+ "scores": {
+  "tools/ans-ia01/faithfulness": [
+   1.0,
+   1.0
+  ],
+  "schema/ans-ia01/faithfulness": [
+   1.0,
+   1.0
+  ],
+  "tools/ans-ia01/answer_relevancy": [
+   0.37032081435548625,
+   0.37032081435548625
+  ],
+  "schema/ans-ia01/answer_relevancy": [
+   0.38138690881869214,
+   0.38138690881869214
+  ],
+  "tools/ans-ia01/reference_coverage": [
+   1.0,
+   1.0
+  ],
+  "schema/ans-ia01/reference_coverage": [
+   1.0,
+   1.0
+  ],
+  "tools/ans-ia02/faithfulness": [
+   0.75,
+   0.75
+  ],
+  "schema/ans-ia02/faithfulness": [
+   0.5,
+   0.5
+  ],
+  "tools/ans-ia02/answer_relevancy": [
+   0.9440411373027506,
+   0.9440411373027506
+  ],
+  "schema/ans-ia02/answer_relevancy": [
+   0.9136639249037277,
+   0.9136639249037277
+  ],
+  "tools/ans-ia02/reference_coverage": [
+   1.0,
+   1.0
+  ],
+  "schema/ans-ia02/reference_coverage": [
+   1.0,
+   1.0
+  ],
+  "tools/ans-ia06/faithfulness": [
+   1.0,
+   1.0
+  ],
+  "schema/ans-ia06/faithfulness": [
+   1.0,
+   1.0
+  ],
+  "tools/ans-ia06/answer_relevancy": [
+   0.0,
+   0.0
+  ],
+  "schema/ans-ia06/answer_relevancy": [
+   0.0,
+   0.0
+  ],
+  "tools/ans-ia06/reference_coverage": [
+   0.0,
+   0.0
+  ],
+  "schema/ans-ia06/reference_coverage": [
+   0.0,
+   0.0
+  ],
+  "tools/ans-bd03/faithfulness": [
+   1.0,
+   1.0
+  ],
+  "schema/ans-bd03/faithfulness": [
+   1.0,
+   1.0
+  ],
+  "tools/ans-bd03/answer_relevancy": [
+   0.5665826888510124,
+   0.5665826888510124
+  ],
+  "schema/ans-bd03/answer_relevancy": [
+   0.6653603904637898,
+   0.6653603904637898
+  ],
+  "tools/ans-bd03/reference_coverage": [
+   0.5,
+   0.5
+  ],
+  "schema/ans-bd03/reference_coverage": [
+   1.0,
+   1.0
+  ],
+  "tools/ans-hi01/faithfulness": [
+   1.0,
+   1.0
+  ],
+  "schema/ans-hi01/faithfulness": [
+   1.0,
+   1.0
+  ],
+  "tools/ans-hi01/answer_relevancy": [
+   0.7182215907906002,
+   0.7182215907906002
+  ],
+  "schema/ans-hi01/answer_relevancy": [
+   0.7182215907906002,
+   0.7182215907906002
+  ],
+  "tools/ans-hi01/reference_coverage": [
+   1.0,
+   null
+  ],
+  "schema/ans-hi01/reference_coverage": [
+   1.0,
+   1.0
+  ],
+  "tools/follow-04/faithfulness": [
+   1.0,
+   1.0
+  ],
+  "schema/follow-04/faithfulness": [
+   1.0,
+   1.0
+  ],
+  "tools/follow-04/answer_relevancy": [
+   0.9106272730519887,
+   0.9106272730519887
+  ],
+  "schema/follow-04/answer_relevancy": [
+   0.9019683860219982,
+   0.9019683860219982
+  ],
+  "tools/follow-04/reference_coverage": [
+   1.0,
+   1.0
+  ],
+  "schema/follow-04/reference_coverage": [
+   1.0,
+   1.0
+  ],
+  "tools/C1/faithfulness": [
+   0.5,
+   0.5
+  ],
+  "schema/C1/faithfulness": [
+   0.5,
+   0.5
+  ],
+  "tools/C2/reference_coverage": [
+   0.0,
+   0.0
+  ],
+  "schema/C2/reference_coverage": [
+   0.0,
+   0.0
+  ]
+ }
+}

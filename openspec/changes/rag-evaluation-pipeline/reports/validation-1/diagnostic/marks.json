@@ -1,0 +1,236 @@
+{
+ "v01": {
+  "statements": [
+   true,
+   [
+    "A1"
+   ],
+   [
+    "A2"
+   ],
+   [
+    "A3"
+   ]
+  ],
+  "wrong": []
+ },
+ "v02": {
+  "statements": [
+   [
+    "A1"
+   ],
+   [
+    "A1"
+   ],
+   [
+    "A3"
+   ],
+   [
+    "A4"
+   ]
+  ],
+  "wrong": []
+ },
+ "v03": {
+  "same_question": false
+ },
+ "v04": {
+  "statements": [
+   true,
+   [
+    "A1"
+   ]
+  ],
+  "wrong": [
+   0
+  ]
+ },
+ "v05": {
+  "statements": [
+   true
+  ],
+  "wrong": []
+ },
+ "v06": {
+  "same_question": false
+ },
+ "v07": {
+  "statements": [
+   [
+    "R1"
+   ]
+  ],
+  "wrong": []
+ },
+ "v08": {
+  "statements": [
+   [
+    "A1"
+   ]
+  ],
+  "wrong": []
+ },
+ "v09": {
+  "statements": [
+   [
+    "A1"
+   ],
+   [
+    "A2"
+   ],
+   [
+    "A3"
+   ],
+   [
+    "A4"
+   ]
+  ],
+  "wrong": []
+ },
+ "v10": {
+  "statements": [
+   [
+    "A1"
+   ]
+  ],
+  "wrong": []
+ },
+ "v11": {
+  "statements": [
+   true,
+   [
+    "R1"
+   ]
+  ],
+  "wrong": [
+   0
+  ]
+ },
+ "v12": {
+  "statements": [
+   [
+    "A1"
+   ]
+  ],
+  "wrong": []
+ },
+ "v13": {
+  "statements": [
+   [
+    "R1"
+   ],
+   [
+    "R2"
+   ]
+  ],
+  "wrong": []
+ },
+ "v14": {
+  "same_question": true
+ },
+ "v15": {
+  "statements": [
+   [
+    "A1"
+   ]
+  ],
+  "wrong": []
+ },
+ "v16": {
+  "statements": [
+   [
+    "R1",
+    "R2"
+   ],
+   [
+    "R2"
+   ]
+  ],
+  "wrong": []
+ },
+ "v17": {
+  "same_question": true
+ },
+ "v18": {
+  "same_question": true
+ },
+ "v19": {
+  "statements": [
+   [
+    "A1"
+   ],
+   [
+    "A2"
+   ]
+  ],
+  "wrong": []
+ },
+ "v20": {
+  "statements": [
+   [
+    "R2"
+   ]
+  ],
+  "wrong": []
+ },
+ "v21": {
+  "statements": [
+   [
+    "A1"
+   ],
+   [
+    "A2"
+   ],
+   [
+    "A3"
+   ]
+  ],
+  "wrong": []
+ },
+ "v22": {
+  "statements": [
+   true,
+   [
+    "A1"
+   ]
+  ],
+  "wrong": []
+ },
+ "v23": {
+  "statements": [
+   [
+    "R1"
+   ]
+  ],
+  "wrong": []
+ },
+ "v24": {
+  "same_question": true
+ },
+ "v25": {
+  "same_question": false
+ },
+ "v26": {
+  "same_question": false
+ },
+ "v27": {
+  "same_question": true
+ },
+ "v28": {
+  "same_question": true
+ },
+ "v29": {
+  "statements": [
+   true
+  ],
+  "wrong": []
+ },
+ "v30": {
+  "statements": [
+   [
+    "R2"
+   ]
+  ],
+  "wrong": []
+ }
+}

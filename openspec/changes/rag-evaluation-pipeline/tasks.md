@@ -88,9 +88,9 @@ No task of groups 0 to 9, except 9.8, calls Gemini or changes `.github/`. Tests 
 - [x] 11.3 Failing tests, then the validation command: order, cap, ledger, sheet without verdicts, key, reading by the absolute and relative criteria of decision 28
 - [x] 11.4 Offline check of the request bodies of the three metrics and rehearsal with unusable, lost and always-accepting outputs; Docker resources before and after
 - [x] 11.5 Gates of base-standards §9, independent adversarial review (the first one, 2026-12-28, failed: decision 29; review again), documentation (`development_guide.md`, TD-118, TD-122), `openspec validate --strict`, Pull Request
-- [ ] 11.6 With the owner's authorisation: tag the images, show the plan, run the validation once (at most 160 requests) as an independent process, present the blind sheet, then the reading; the owner decides on adoption
+- [x] 11.6 With the owner's authorisation: tag the images, show the plan, run the validation once (at most 160 requests) as an independent process, present the blind sheet, then the reading; the owner decides on adoption. Done 2026-12-28: `does not meet`, **not adopted** (decision 32, `reports/validation-1/`)
 
-## 12. Real measurement (each step needs the owner's authorisation; blocked until the owner decides on the format after 11.6)
+## 12. Real measurement (each step needs the owner's authorisation; the format stays the function call; starting needs its own owner decision, the unusable outputs of `diagnostic-1` being unsolved)
 
 - [ ] 12.1 Read the current daily limit and show the plan to the owner
 - [ ] 12.2 Three whole runs per engine of the new frozen revision, on separate days, one authorisation each (at most 300 requests each); the pilots do not count, and a run that is not whole is replaced only with a new authorisation
