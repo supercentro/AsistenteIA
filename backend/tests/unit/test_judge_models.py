@@ -301,7 +301,7 @@ def test_the_reading_of_the_experiment(
 ) -> None:
     found = experiment(one, two)
 
-    assert row in found["row"] and found["note"] is None
+    assert row in str(found["row"]) and found["note"] is None
 
 
 @pytest.mark.parametrize(
@@ -327,7 +327,7 @@ def test_a_second_stage_after_a_first_one_not_met_is_refused() -> None:
 def test_a_control_that_did_not_reproduce_is_said_beside_the_row() -> None:
     one = stage("does not meet", "semantic", control_without_output={"ans-hi04": 0, "b": 5})
 
-    assert "did not reproduce" in experiment(one, None)["note"]
+    assert "did not reproduce" in str(experiment(one, None)["note"])
 
 
 def failed(arm: str, **where: Any) -> dict[str, Any]:

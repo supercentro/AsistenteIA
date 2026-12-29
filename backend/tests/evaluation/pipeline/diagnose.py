@@ -83,8 +83,8 @@ def _asked(args: argparse.Namespace) -> Asked:
         planned, cap = STAGES[args.stage]
         name = f"model comparison stage {args.stage}"
         read = runs if args.stage == 1 else (2,)
-        flags = ("--compare-models", str(args.stage))
-        return Asked(name, "models", cap, planned, read, flags)
+        stage_flags = ("--compare-models", str(args.stage))
+        return Asked(name, "models", cap, planned, read, stage_flags)
     if args.compare_formats:
         flags = ("--compare-formats",)
         return Asked("format comparison", "comparison", formats.CAP, formats.PLANNED, runs, flags)
