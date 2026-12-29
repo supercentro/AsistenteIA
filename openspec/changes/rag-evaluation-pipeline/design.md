@@ -198,15 +198,20 @@ The owner has seen the figures of `run-2`. The changes below come from completio
 
     | Result | Reading |
     |--------|---------|
-    | B meets both stages | The block depends on the model; B is a candidate judge |
-    | B meets stage 1; technical failure in stage 2 | It still gives unusable outputs on cases that work today: not adopted |
-    | B meets stage 1; only semantic breaches in stage 2 | Its outputs are usable, but it judges worse: not adopted |
-    | B has only semantic breaches in stage 1 | It removes the unusable outputs of the known inputs, but judges them worse: not adopted |
-    | B has a technical failure in stage 1, C meets both stages | The Gemini models cannot be told apart from Google's function call path |
-    | B and C have a technical failure in stage 1 | Points at prompts, format or inputs, not at the model |
-    | B has a technical failure in stage 1, C has only semantic breaches | The known inputs can give a usable output with another judge, which judges them worse; the cause stays open |
+    | B meets both stages | B meets the fixed rules on the known inputs, where A gave unusable output, and on the validation cases and controls; B is a candidate judge |
+    | B meets stage 1; stage 2 not run | Stage 2 is pending: nothing is concluded yet |
+    | B meets stage 1; technical failure in stage 2 | B gave an unusable output on a validation case or control: not adopted |
+    | B meets stage 1; only semantic breaches in stage 2 | B's answered outputs are usable but break the fixed rules on validation cases or controls: not adopted |
+    | B has only semantic breaches in stage 1, A was unusable at least twice on each input and every B attempt was answered | B gave usable output in every attempt on the known inputs but broke the fixed rules: not adopted |
+    | B has only semantic breaches in stage 1, otherwise | B's answered outputs break the fixed rules: not adopted; nothing is claimed about removing the failure |
+    | B has a technical failure in stage 1, C not run | A technical failure on the known inputs: the other provider was not run, so no cause is claimed |
+    | B has a technical failure in stage 1, C meets both stages | C, with another provider, client and parameters, meets the rules where B gave an unusable output; the cause of B's failure is not identified |
+    | B and C have a technical failure in stage 1 | Neither candidate gave usable output in every attempt; a cause in prompts, format or inputs is not ruled out, and none is identified |
+    | B has a technical failure in stage 1, C has only semantic breaches | C's answered outputs are usable but break the fixed rules; the cause of B's failure stays open |
     | `inconclusive` | Nothing is concluded and C is not run |
 
+    - **Rows reworded** (owner, 2026-12-29, review of task 13.3, before any run): a row claims no more than the stages showed. No acceptance criterion, stage, cap or budget changed.
+    - Where A broke the same rule, or attempts were lost or never sent, the report says so beside the row.
     - In any other combination the failures of each arm are reported by kind and stage, and no cause is claimed.
     - Meeting them adopts nothing. Another judge model starts a new series and needs another update and owner decision, DeepEval's judge included (out of this experiment). Group 12 is not started by it.
 

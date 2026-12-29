@@ -2,7 +2,9 @@
 
 `expected` answers the listed claims of the case it is asked about with the expected verdicts;
 `accepting` answers the same claims and finds every one supported. Offline only. Run on a
-rehearsed directory, `python rehearse_validation.py <directory>` writes the marks of its sheet.
+rehearsed directory, `python rehearse_validation.py <directory>` writes the marks of its sheet,
+also for a rehearsed stage of the model comparison (in stage 1 every claim is marked covered:
+the stand-in states none of them, so only the outcomes are rehearsed).
 """
 
 import json
@@ -11,6 +13,7 @@ from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
 
+from tests.evaluation.judge import formats
 from tests.evaluation.judge.answers import strip_citation_markers, strip_source_footer
 from tests.evaluation.judge.inputs import ScoringCase
 from tests.evaluation.judge.validation_cases import ADDED_SENTENCE, CLAIMS, NONCOMMITTAL
@@ -84,12 +87,22 @@ def marks(sheet: dict[str, Any]) -> dict[str, Any]:
 
 def main(argv: Sequence[str]) -> int:
     directory = Path(argv[0])
-    report = json.loads((directory / "validation.json").read_text(encoding="utf-8"))
+    path = directory / "models.json"
+    path = path if path.is_file() else directory / "validation.json"
+    report = json.loads(path.read_text(encoding="utf-8"))
     if report.get("endpoint") != "stand-in":
         print("refused: only the marks of a rehearsal are written", file=sys.stderr)
         return 2
     sheet = json.loads((directory / "sheet.json").read_text(encoding="utf-8"))
-    text = json.dumps(marks(sheet), indent=1, ensure_ascii=False) + "\n"
+    if report.get("stage") == 1:
+        found = {
+            item["id"]: {"covered": list(formats.CLAIMS[item["case_id"]]), "wrong": []}
+            for item in sheet["items"]
+            if item["statements"]
+        }
+    else:
+        found = marks(sheet)
+    text = json.dumps(found, indent=1, ensure_ascii=False) + "\n"
     (directory / "marks.json").write_text(text, encoding="utf-8")
     return 0
 

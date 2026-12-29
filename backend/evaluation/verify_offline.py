@@ -37,6 +37,7 @@ from tests.evaluation.judge.scoring import METRICS, run_scoring  # noqa: E402
 STATUS = {"code": 200, "shape": "good", "failures": 0}
 HITS = {"count": 0}
 SENT: list[tuple[str, dict[str, Any]]] = []
+RAW: list[tuple[str, bytes]] = []  # the address and the exact bytes of each request
 
 
 def _arguments(request: str) -> dict[str, Any]:
@@ -56,7 +57,8 @@ def _arguments(request: str) -> dict[str, Any]:
 
 class Stub(BaseHTTPRequestHandler):
     def do_POST(self) -> None:  # noqa: N802 - name required by the standard library
-        body = self.rfile.read(int(self.headers["Content-Length"])).decode("utf-8")
+        raw = self.rfile.read(int(self.headers["Content-Length"]))
+        body = raw.decode("utf-8")
         HITS["count"] += 1
         if STATUS["shape"] == "slow":
             time.sleep(3)
@@ -67,6 +69,7 @@ class Stub(BaseHTTPRequestHandler):
             return self._send(STATUS["code"], {"error": {"code": STATUS["code"], "message": "no"}})
         request = json.loads(body)
         SENT.append((self.path, request))
+        RAW.append((self.path, raw))
         schema = json.dumps(
             [request.get("tools"), request.get("generationConfig", {}).get("responseSchema")]
         )

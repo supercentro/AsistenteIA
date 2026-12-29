@@ -391,6 +391,17 @@ A candidate of another provider SHALL be run only after the same-provider candid
 - **WHEN** the provider refuses a sampling parameter
 - **THEN** the run stops and reports it
 
+### Requirement: A reading of the experiment claims no more than was shown
+The row of the experiment SHALL say that the candidate removed the unusable outputs only when the current model was unusable at least twice on each input and every candidate attempt was answered. Where the current model broke the same rule, or attempts were lost or never sent, the report SHALL say so beside the row.
+
+#### Scenario: The control did not reproduce the failure
+- **WHEN** the candidate breaks a rule in the first stage and the current model was unusable fewer than twice on an input
+- **THEN** nothing is claimed about removing the failure
+
+#### Scenario: Both models break the same rule
+- **WHEN** the current and the candidate model fail the same item in the second stage
+- **THEN** the report says so beside the row
+
 ### Requirement: Models are read by the criteria already fixed
 The stages SHALL read by the rules of the format comparison and of the format validation, with the candidate model in the place of the new format and no criterion added, removed or relaxed. The report SHALL list technical failures (no usable output) apart from semantic breaches (a usable output that breaks a rule), by arm and stage. Meeting the criteria SHALL adopt nothing.
 

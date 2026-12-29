@@ -3,7 +3,8 @@
 One container of the RAGAS judge image, its own authorisation in the pipeline ledger and its own
 report. No database, no run record and no result file. Exit codes: 0 read, 1 incomplete,
 2 refused. With `--compare-formats`, the comparison of the two output formats instead; with
-`--validate-format`, the validation of the new format on cases that work today.
+`--validate-format`, the validation of the new format on cases that work today; with
+`--compare-models --stage 1|2`, the comparison of two judge models, one run per stage.
 """
 
 import argparse
@@ -18,6 +19,7 @@ from pathlib import Path
 from tests.evaluation.budget import load_ledger, remaining, require_budget, reserve_run, settle_run
 from tests.evaluation.judge import formats, validation
 from tests.evaluation.judge.diagnostic import CAP, PLANNED, TARGETS
+from tests.evaluation.judge.models import CANDIDATE, CURRENT, STAGES, first_stage
 from tests.evaluation.judge.validation_cases import UNITS
 from tests.evaluation.pipeline.__main__ import IMAGES, LEDGER, REFUSED
 from tests.evaluation.pipeline.docker import Environment, Runner, run_command
@@ -38,6 +40,10 @@ def _parser() -> argparse.ArgumentParser:
     asked = parser.add_mutually_exclusive_group()
     asked.add_argument("--compare-formats", action="store_true", help="both output formats")
     asked.add_argument("--validate-format", action="store_true", help="working cases")
+    asked.add_argument("--compare-models", action="store_true", help="two judge models")
+    parser.add_argument("--stage", type=int, choices=tuple(STAGES), help="of --compare-models")
+    parser.add_argument("--first-stage", type=Path, help="stage 2: the marked directory of stage 1")
+    parser.add_argument("--cut-current", action="store_true", help="rehearsal: current model cut")
     parser.add_argument("--revision", default="rehearsal")
     parser.add_argument("--judge-model", default="gemini-3.1-flash-lite")
     parser.add_argument("--ragas-image", default=IMAGES["ragas"])
@@ -45,6 +51,8 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument("--ledger", type=Path, default=LEDGER)
     parser.add_argument("--daily-limit", type=int, help="read in AI Studio")
     parser.add_argument("--used-today", type=int, help="read in AI Studio")
+    parser.add_argument("--candidate-daily-limit", type=int, help="of the candidate model")
+    parser.add_argument("--candidate-used-today", type=int, help="of the candidate model")
     return parser
 
 
@@ -59,7 +67,7 @@ def _pilot_input(run: int) -> Path:
 
 @dataclass(frozen=True)
 class Asked:
-    """One of the three things the command does."""
+    """One of the things the command does."""
 
     name: str  # of its ledger entry
     report: str
@@ -71,6 +79,12 @@ class Asked:
 
 def _asked(args: argparse.Namespace) -> Asked:
     runs = tuple(sorted({run for run, _ in TARGETS}))
+    if args.compare_models:
+        planned, cap = STAGES[args.stage]
+        name = f"model comparison stage {args.stage}"
+        read = runs if args.stage == 1 else (2,)
+        flags = ("--compare-models", str(args.stage))
+        return Asked(name, "models", cap, planned, read, flags)
     if args.compare_formats:
         flags = ("--compare-formats",)
         return Asked("format comparison", "comparison", formats.CAP, formats.PLANNED, runs, flags)
@@ -78,6 +92,57 @@ def _asked(args: argparse.Namespace) -> Asked:
         cap, planned = validation.CAP, validation.PLANNED
         return Asked("format validation", "validation", cap, planned, (2,), ("--validate-format",))
     return Asked("RAGAS diagnostic", "diagnostic", CAP, PLANNED, runs, ())
+
+
+def _check_options(args: argparse.Namespace) -> None:
+    """Options that only mean something together."""
+    if args.compare_models != (args.stage is not None):
+        raise HarnessRefusedError("--compare-models and --stage go together")
+    if args.first_stage is not None and args.stage != 2:
+        raise HarnessRefusedError("--first-stage is only for stage 2")
+    if args.compare_models and args.judge_model != CURRENT:
+        raise HarnessRefusedError(f"the control of the comparison is {CURRENT}")
+    if args.cut_current and not args.compare_models:
+        raise HarnessRefusedError("--cut-current is only for --compare-models")
+    simulated = args.unusable or args.cut or args.fail_after is not None or args.oracle
+    if (simulated or args.cut_current) and not args.rehearse:
+        words = "--unusable, --cut, --cut-current, --fail-after and --oracle"
+        raise HarnessRefusedError(f"{words} are only for a rehearsal")
+    if args.oracle and not (args.validate_format or args.stage == 2):
+        raise HarnessRefusedError("--oracle is only for --validate-format and for stage 2")
+
+
+def _judged(args: argparse.Namespace) -> str:
+    """The model or models a run asks, for its record and its ledger entry."""
+    return f"{CURRENT} and {CANDIDATE}" if args.compare_models else args.judge_model
+
+
+def _sent_before(path: Path, name: str) -> bool:
+    """Whether the ledger holds a run of this stage that sent, or may have sent, a request."""
+    entries = json.loads(path.read_text(encoding="utf-8")).get("entries", [])
+    return any(
+        str(e.get("note", "")).startswith(f"{name} ") and e.get("calls", 0) > 0 for e in entries
+    )
+
+
+def _models_refusal(args: argparse.Namespace, cap: int) -> str | None:
+    """What only the model comparison asks: the candidate's quota, one run and the order."""
+    limit, used = args.candidate_daily_limit, args.candidate_used_today
+    if limit is None or used is None or used < 0:
+        return "a real run needs --candidate-daily-limit and --candidate-used-today"
+    if used + cap > limit:
+        return "the cap does not fit in what is left of the candidate's daily limit"
+    name = _asked(args).name
+    if _sent_before(args.ledger, name):
+        return f"the {name} was already run: it is not retried"
+    if args.stage == 2:
+        if args.first_stage is None:
+            return "stage 2 needs --first-stage, the marked directory of stage 1"
+        try:
+            first_stage(args.first_stage)
+        except (HarnessRefusedError, ValueError) as refusal:
+            return str(refusal)
+    return None
 
 
 def _refusal(args: argparse.Namespace, key: str) -> str | None:
@@ -96,17 +161,20 @@ def _refusal(args: argparse.Namespace, key: str) -> str | None:
         require_budget(load_ledger(args.ledger), cap)
     except HarnessRefusedError as refusal:
         return str(refusal)
-    return None
+    return _models_refusal(args, cap) if args.compare_models else None
 
 
 def _show(args: argparse.Namespace, refused: str | None) -> None:
     asked = _asked(args)
-    if args.validate_format:
+    if args.compare_models:
+        print(f"judge models {CURRENT} (control) and {CANDIDATE}, function call")
+    if args.validate_format or args.stage == 2:
         cases = ", ".join(dict.fromkeys(case_id for case_id, _ in UNITS))
         print(f"three metrics of {cases} (input of pilot run 2; C1 and C2 are controls)")
-        print(f"{validation.REPEATS} times per format")
+        print(f"{validation.REPEATS} times per {'model' if args.compare_models else 'format'}")
     else:
         times = f"{formats.REPEATS} times per format" if args.compare_formats else "3 times"
+        times = f"{formats.REPEATS} times per model" if args.compare_models else times
         for run, case_id in TARGETS:
             print(f"faithfulness of {case_id} (input of pilot run {run}), {times}")
     print(f"{asked.planned} requests planned, cap {asked.cap} with the passing retries")
@@ -123,12 +191,7 @@ def _execute(args: argparse.Namespace, env: Mapping[str, str], runner: Runner) -
     if directory == BACKEND.parent or BACKEND.parent in directory.parents:
         raise HarnessRefusedError("--run-dir must be outside the repository")
     rehearse = bool(args.rehearse)
-    simulated = args.unusable or args.cut or args.fail_after is not None or args.oracle
-    if simulated and not rehearse:
-        words = "--unusable, --cut, --fail-after and --oracle"
-        raise HarnessRefusedError(f"{words} are only for a rehearsal")
-    if args.oracle and not args.validate_format:
-        raise HarnessRefusedError("--oracle is only for --validate-format")
+    _check_options(args)
     asked = _asked(args)
     cap = asked.cap
     key = "" if rehearse else env.get("GOOGLE_API_KEY", "")
@@ -150,7 +213,7 @@ def _execute(args: argparse.Namespace, env: Mapping[str, str], runner: Runner) -
     record = {
         "revision": args.revision,
         "code": code_digest(),
-        "judge_model": args.judge_model,
+        "judge_model": _judged(args),
         "image_ragas": image,
         "endpoint": "stand-in" if rehearse else "provider",
     }
@@ -165,6 +228,8 @@ def _execute(args: argparse.Namespace, env: Mapping[str, str], runner: Runner) -
             arguments += ["--fail-after", str(args.fail_after)]
         if args.oracle:
             arguments += ["--oracle", args.oracle]
+        if args.cut_current:
+            arguments += ["--cut-model", CURRENT]
     else:
         arguments = ["python", "diagnose.py", "--allow-real-judge", "--ledger", "/run/ledger.json"]
     arguments += [
@@ -190,7 +255,7 @@ def _execute(args: argparse.Namespace, env: Mapping[str, str], runner: Runner) -
                     date=datetime.now(UTC).date().isoformat(),
                     mode="diagnostic",
                     revision=args.revision,
-                    note=f"{name} {directory.name}; {args.judge_model}",
+                    note=f"{name} {directory.name}; {_judged(args)}",
                 )
             reserved = True
             stage_ledger.write_text(

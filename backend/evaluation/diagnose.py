@@ -3,7 +3,9 @@
 With `--compare-formats` each input is also asked with a JSON schema response, and the report
 is `comparison.json` with a sheet of statements to mark and its key apart. With
 `--validate-format` the three metrics of the fixed working cases and controls are asked in both
-formats; the report is `validation.json`, with its own sheet and key.
+formats; the report is `validation.json`, with its own sheet and key. With `--compare-models`
+one stage of the comparison of two judge models: the same calls, both with the function call; the
+report is `models.json`, with its own sheet and key.
 
 Same adapter, settings, model, format and token limit as `score.py`. It writes a report and the
 trace of its requests, never a result file. Exit codes: 0 read, 1 incomplete, 2 refused.
@@ -23,7 +25,7 @@ from typing import Any
 from ragas_judge import RagasJudge
 from ragas_schema_judge import SchemaRagasJudge
 
-from tests.evaluation.judge import formats, validation
+from tests.evaluation.judge import formats, models, validation
 from tests.evaluation.judge.authorize import authorize, settle
 from tests.evaluation.judge.diagnostic import CAP, PLANNED, TARGETS, diagnose
 from tests.evaluation.judge.gate import RETRY_WAIT_SECONDS, RequestGate
@@ -50,6 +52,7 @@ def _parser() -> argparse.ArgumentParser:
     asked = parser.add_mutually_exclusive_group()
     asked.add_argument("--compare-formats", action="store_true")
     asked.add_argument("--validate-format", action="store_true")
+    asked.add_argument("--compare-models", type=int, choices=tuple(models.STAGES), metavar="STAGE")
     return parser
 
 
@@ -78,7 +81,11 @@ def main() -> int:
         cases: dict[tuple[int, str], ScoringCase] = {}
         fixed: dict[str, ScoringCase] = {}  # of the validation
         inputs: dict[str, str] = {}
-        compared, validated = bool(args.compare_formats), bool(args.validate_format)
+        stage = args.compare_models
+        if stage is not None and args.model != models.CURRENT:
+            raise HarnessRefusedError(f"the control of the comparison is {models.CURRENT}")
+        compared = bool(args.compare_formats) or stage == 1
+        validated = bool(args.validate_format) or stage == 2
         if validated:
             data, inputs["run-2"] = _read(args.inputs / "run-2.json", stub)
             fixed = build_cases(data)
@@ -99,16 +106,20 @@ def main() -> int:
             retry_wait_seconds=0.0 if stub else RETRY_WAIT_SECONDS,
         )
         args.out.mkdir(parents=True, exist_ok=True)
-        classes: dict[str, type[RagasJudge]] = {"tools": RagasJudge}
+        # arm -> (adapter, model): two formats of one model, or one format of two models.
+        arms: dict[str, tuple[type[RagasJudge], str]] = {"tools": (RagasJudge, args.model)}
         if both:
-            classes["schema"] = SchemaRagasJudge
+            arms["schema"] = (SchemaRagasJudge, args.model)
+        if stage is not None:
+            arms = {arm: (RagasJudge, model) for arm, model in models.MODELS.items()}
         judges: dict[str, Any] = {}
-        for arm, build in classes.items():
-            judges[arm] = build(model=args.model, api_key=key, gate=gate, stub_url=args.stub_url)
+        for arm, (build, model) in arms.items():
+            judges[arm] = build(model=model, api_key=key, gate=gate, stub_url=args.stub_url)
             name = f"trace-{arm}.json" if both else "trace.json"
             judges[arm].trace_path = args.out / name
             judges[arm].save_trace()
-        judge = judges["tools"]
+        judge = next(iter(judges.values()))  # the control
+        asked_of = " and ".join(dict.fromkeys(model for _, model in arms.values()))
         authorize(
             base_url=args.stub_url,
             allow_real_judge=args.allow_real_judge,
@@ -116,7 +127,7 @@ def main() -> int:
             max_requests=cap,
             date=date,
             revision=args.revision,
-            note=f"diagnostic; {args.model}",
+            note=f"diagnostic; {asked_of}",
         )
         header = {
             "kind": "diagnostic",
@@ -133,6 +144,9 @@ def main() -> int:
         }
         if both:
             header["metric_settings"] = {arm: j.metric_settings for arm, j in judges.items()}
+        if stage is not None:
+            header |= {"judge_model": models.MODELS, "stage": stage}
+        report_name = "models" if stage is not None else "validation"
 
         def keep(partial: dict[str, Any]) -> None:
             """After each attempt: a report that cannot be written does not stop a paid run."""
@@ -142,13 +156,20 @@ def main() -> int:
                 print(f"report not saved yet: {type(failure).__name__}", file=sys.stderr)
 
         def save(partial: dict[str, Any]) -> None:
-            sheet, answers = validation.sheet(partial, fixed, SystemRandom())
-            _write(args.out, "validation", header | partial, key)
+            if stage is not None:
+                sheet, answers = models.sheet(stage, partial, fixed, SystemRandom())
+            else:
+                sheet, answers = validation.sheet(partial, fixed, SystemRandom())
+            _write(args.out, report_name, header | partial, key)
             _write(args.out, "sheet", sheet, key)
             _write(args.out, "key", answers, key)
 
         try:
-            if validated:
+            if stage is not None:
+                asked_cases: dict[Any, ScoringCase] = fixed if validated else cases
+                run = models.compare(stage, asked_cases, judges, gate, save=keep)
+                result = asyncio.run(run)
+            elif validated:
                 result = asyncio.run(validation.compare(fixed, judges, gate, save=keep))
             elif compared:
                 result = asyncio.run(formats.compare(cases, judges, gate))
@@ -160,7 +181,7 @@ def main() -> int:
             if not stub and args.ledger is not None:
                 settle(args.ledger, reserved=cap, requests=gate.requests)
         report = header | result
-        if validated:
+        if validated or stage is not None:
             save(result)
         elif compared:
             sheet, answers = formats.sheet(result, SystemRandom())
