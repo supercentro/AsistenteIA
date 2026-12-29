@@ -101,7 +101,7 @@ No task of groups 0 to 9, except 9.8, calls Gemini or changes `.github/`. Tests 
 
 - [x] 13.1 Work on a branch from `main`
 - [x] 13.2 Failing tests, then the diagnostic of arms A and B: model by arm, order, caps, ledger, thinking tokens recorded apart, sheets without model or score, readings of decision 36 with technical and semantic failures apart
-- [ ] 13.3 Offline check that the bodies of A and B are identical and rehearsal of both stages; gates of base-standards §9, independent adversarial review, documentation, `openspec validate --strict`, Pull Request
+- [x] 13.3 Offline check that the bodies of A and B are identical and rehearsal of both stages; gates of base-standards §9, independent adversarial review, documentation, `openspec validate --strict`, Pull Request
 - [ ] 13.4 The owner reads the daily limit of both models; with authorisation, stage 1 once (cap 50), blind sheet, reading
 - [ ] 13.5 Only if B meets stage 1: with another authorisation, stage 2 once (cap 160), blind sheet, reading
 - [ ] 13.6 Only if B does not meet and the owner approves OpenAI: plan its client with another update of the tasks, then A and C by the same stages
