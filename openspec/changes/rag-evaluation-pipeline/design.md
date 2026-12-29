@@ -157,6 +157,59 @@ The owner has seen the figures of `run-2`. The changes below come from completio
 
 32. **`validation-1` reads `does not meet`; JSON schema is not adopted (2026-12-28, owner).** `reports/validation-1/`. The schema format rejected twice a statement of `ans-ia02` that the function call accepted in the same words, added a claim and changed a question in `ans-bd03`. The pipeline keeps the function call; no series changes and the criteria stay as they were. The failure of the current format on some inputs (`diagnostic-1`) is still open, and whether calibration goes ahead with it is a separate owner decision. Not repeated.
 
+33. **Judge model experiment: the question (approved by the owner as a plan on 2026-12-28).** `diagnostic-1` and `comparison-1` show that `gemini-3.1-flash-lite` gives no usable output on two inputs **with a function call**, and 10 of 10 with a JSON schema. So the failure is seen in the combination of that model and that format, not in the model alone.
+    - Hypothesis: with the same RAGAS prompts, format, parameters and inputs, another model gives usable output where the current one does not. Null hypothesis: the failure stays.
+    - A positive result shows that changing the model unblocks. It does not show that the pipeline has no part in the failure.
+34. **Arms.**
+
+    | Arm | Model | What it isolates |
+    |-----|-------|------------------|
+    | A, control | `gemini-3.1-flash-lite` | Reference of the same session |
+    | B | `gemini-3.5-flash-lite` | The model only |
+    | C, contingency | `gpt-6-luna` | Nothing alone: an external reference |
+
+    - All arms use the function call, the RAGAS 0.4.4 prompts, at most 4096 output tokens, the same code, image and gate. Arms alternate and the first one swaps on each repetition.
+    - B is checked offline before any request: the body it sends is byte identical to that of A; only the model named in the address differs. Otherwise the real run is not asked for.
+    - C changes provider, client, parameter names and reasoning (`none`, required for function calls in Chat Completions). Offline, its prompts and field schema equal those of A and every other difference is listed. Finish reasons `stop` and `tool_calls` count as `STOP` and `length` as `MAX_TOKENS`. A refused parameter is not dropped in silence: the run stops and the owner is asked.
+    - C runs only when B reads `does not meet` in either stage, and only after its own owner decision (a new provider receives the fictitious texts; a paid key; code to add). It is run beside A again, because the criteria compare with a control of the same session.
+    - Facts read from the providers' pages on 2026-12-28: `gemini-3.5-flash-lite` is stable and has a free tier; both Gemini models think at level `minimal` by default and thinking counts against the output limit; `gpt-6-luna` costs 0.10 and 0.50 US dollars per million input and output tokens and its page states nothing on `temperature` or `top_p`; `gpt-5.4-nano` is marked deprecated. No page read gives a daily limit: the owner reads it for each model in AI Studio.
+35. **Stages and budget.** Each stage is one session with its own ledger entry and authorisation, run as an independent process, never retried.
+
+    | Stage | Content | Planned | Cap |
+    |-------|---------|---------|-----|
+    | 0 | Offline checks and rehearsal; the owner reads the quota of each model | 0 | 0 |
+    | 1 | `follow-02` of `run-2` and `ans-hi04` of `run-1`, faithfulness, 5 attempts per input and arm, A and B | 40 | 50 |
+    | 2, only if B meets stage 1 | The six cases and two controls of decision 26, three metrics, 2 repetitions, A and B | 136 | 160 |
+    | C | Stages 1 and 2 again with arms A and C, the second only if C meets the first | 40 to 176 | 50 to 210 |
+
+    - Gemini requests: at most 210 for A and B; the control of C adds at most 105 (in the sessions of C each arm is capped at 25 in stage 1 and 80 in stage 2). Ledger: the authorised total of each stage is what is spent then plus its cap (stage 1: 680 + 50 = 730).
+    - OpenAI requests: at most 105, in a ledger entry apart from the Gemini totals; under 0.25 US dollars even if every request used all its output tokens.
+    - Archived inputs, claim lists, expected verdicts and controls are reused. Archived results are background only and do not replace the control.
+    - The diagnostic records thinking tokens apart when the provider reports them, without changing any request: the records of today do not say whether thinking explains the cut of `follow-02`.
+36. **Criteria, unchanged.** Where decisions 23 to 31 say the schema format, read the candidate model.
+    - Stage 1 reads by decisions 23 and 24: the candidate meets it when all 5 attempts on both inputs are complete, correct, not empty, parseable, finished by `STOP`, with one verdict per statement, and the control was unusable at least twice on each. A failed candidate attempt reads `does not meet` whatever the control did; otherwise a control that fails fewer than twice, or a lost or unsent attempt, reads `inconclusive`. Verdicts are listed and do not decide, as before.
+    - Stage 2 reads by decisions 27 to 31: absolute rules, rules relative to the control, invented statements by count, blind sheet, marks confirmed by the owner before the key.
+    - **Two kinds of failure, told apart in every report** (review of PR #179, 2026-12-28, before any run). Both count for `does not meet` exactly as decisions 23 to 31 say; the kind only decides how the result reads.
+        - *Technical*: an answered attempt whose output cannot be used: empty, unparseable, not finished by `STOP`, without a score or without one verdict per statement under its text.
+        - *Semantic*: a usable output that breaks another rule: a claim missing or added, a control missed or misjudged, a non-committal answer missed, another question, or the verdict rules.
+        - An attempt that was not answered or never sent is neither: it reads `inconclusive`, as before.
+        - A candidate with both kinds is read as technical, and both are listed.
+    - Reading of the experiment, fixed before running:
+
+    | Result | Reading |
+    |--------|---------|
+    | B meets both stages | The block depends on the model; B is a candidate judge |
+    | B meets stage 1; technical failure in stage 2 | It still gives unusable outputs on cases that work today: not adopted |
+    | B meets stage 1; only semantic breaches in stage 2 | Its outputs are usable, but it judges worse: not adopted |
+    | B has only semantic breaches in stage 1 | It removes the unusable outputs of the known inputs, but judges them worse: not adopted |
+    | B has a technical failure in stage 1, C meets both stages | The Gemini models cannot be told apart from Google's function call path |
+    | B and C have a technical failure in stage 1 | Points at prompts, format or inputs, not at the model |
+    | B has a technical failure in stage 1, C has only semantic breaches | The known inputs can give a usable output with another judge, which judges them worse; the cause stays open |
+    | `inconclusive` | Nothing is concluded and C is not run |
+
+    - In any other combination the failures of each arm are reported by kind and stage, and no cause is claimed.
+    - Meeting them adopts nothing. Another judge model starts a new series and needs another update and owner decision, DeepEval's judge included (out of this experiment). Group 12 is not started by it.
+
 Rejected: a full RAGAS pass as diagnostic (about 170 requests); repeating until a usable score appears; keeping every response of every request (not needed for the question).
 
 ## Risks / Trade-offs
@@ -166,6 +219,9 @@ Rejected: a full RAGAS pass as diagnostic (about 170 requests); repeating until 
 - [Ten schema attempts without a failure still allow a failure rate near one in four] → the comparison rejects or keeps a candidate; it does not certify it.
 - [Two inputs chosen because they fail] → says nothing about other cases; adoption needs its own check.
 - [Six cases and two controls are a small sample of verdicts] → it looks for gross degradation, not for a rate; the items where each format errs are listed for the owner.
+- [Ten attempts without a failure still allow a failure rate near 26 % per attempt (95 % confidence)] → the experiment says whether the model removes the known failures, not that a run will be whole.
+- [Arm C changes more than the model] → read only as an external reference; never as proof on its own.
+- [The free tier uses content to improve the provider's products] → fictitious data only, as today (TD-063).
 - [The expected verdicts are written by whoever knows both formats' history] → fixed and approved before running, sheet without verdicts.
 - [Whoever proposes the marks knows the hypothesis] → list fixed before running, sheet without arm, owner confirms.
 - [Answer retries share the margin of 27 with the judges] → the cap stays at 300; without margin no retry is made and the run can be partial.

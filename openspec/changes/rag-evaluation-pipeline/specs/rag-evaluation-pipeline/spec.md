@@ -350,3 +350,58 @@ The validation SHALL read `does not meet` when the new format breaks an absolute
 #### Scenario: A lost attempt
 - **WHEN** an attempt is not answered and the new format failed no rule
 - **THEN** the validation reads `inconclusive`
+
+### Requirement: Judge models are compared changing only the model
+A judge model diagnostic SHALL compare a candidate model with the current one, in the same session, with the function call, prompts, parameters, inputs and output limit of a measurement run. For a candidate of the same provider the request body SHALL be byte identical and only the model named in the address SHALL differ, checked offline before any real request.
+
+#### Scenario: Another difference in the request
+- **WHEN** the offline check finds that the body for a candidate of the same provider differs
+- **THEN** the real run is not asked for
+
+#### Scenario: Measurement keeps its model
+- **WHEN** a measurement run starts after the experiment
+- **THEN** its judge is the model it used before
+
+### Requirement: A model diagnostic changes nothing that is measured
+No option of the pipeline or of a scorer SHALL be added to reach a candidate model, and the diagnostic SHALL NOT write a result, reference or calibration.
+
+#### Scenario: After the experiment
+- **WHEN** the diagnostic has run
+- **THEN** no result, reference or calibration was written
+
+### Requirement: The model experiment runs in authorised stages
+The experiment SHALL run the two archived failing inputs first (40 planned requests, cap 50) and the validation cases and controls only when the candidate meets that stage (136 planned, cap 160). Each stage SHALL have its own authorisation and ledger entry and SHALL NOT be retried.
+
+#### Scenario: Not authorised
+- **WHEN** a stage is asked without a standing authorisation
+- **THEN** no request is made
+
+#### Scenario: First stage not met
+- **WHEN** the candidate reads `does not meet` or `inconclusive` on the failing inputs
+- **THEN** the second stage of that candidate is not run
+
+### Requirement: Another provider is a contingency with its own decision
+A candidate of another provider SHALL be run only after the same-provider candidate reads `does not meet` and after its own owner decision, beside the current model in the same session. Its differences from the request of the current model SHALL be listed before running, its requests SHALL be counted in an entry apart, and a refused parameter SHALL stop the run instead of being removed.
+
+#### Scenario: Not approved
+- **WHEN** the owner has not approved the other provider
+- **THEN** nothing is sent to it
+
+#### Scenario: A parameter is refused
+- **WHEN** the provider refuses a sampling parameter
+- **THEN** the run stops and reports it
+
+### Requirement: Models are read by the criteria already fixed
+The stages SHALL read by the rules of the format comparison and of the format validation, with the candidate model in the place of the new format and no criterion added, removed or relaxed. The report SHALL list technical failures (no usable output) apart from semantic breaches (a usable output that breaks a rule), by arm and stage. Meeting the criteria SHALL adopt nothing.
+
+#### Scenario: Unusable output on a working case
+- **WHEN** a candidate that met the first stage gives an unusable output in the second
+- **THEN** it is reported as a technical failure and not as worse judging
+
+#### Scenario: Usable output that breaks a rule
+- **WHEN** every output of a candidate is usable and one leaves out a claim it had to extract
+- **THEN** it is reported as a semantic breach
+
+#### Scenario: A candidate meets both stages
+- **WHEN** the candidate meets both stages
+- **THEN** the pipeline still uses the current judge until a further owner decision

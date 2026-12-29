@@ -90,9 +90,19 @@ No task of groups 0 to 9, except 9.8, calls Gemini or changes `.github/`. Tests 
 - [x] 11.5 Gates of base-standards §9, independent adversarial review (the first one, 2026-12-28, failed: decision 29; review again), documentation (`development_guide.md`, TD-118, TD-122), `openspec validate --strict`, Pull Request
 - [x] 11.6 With the owner's authorisation: tag the images, show the plan, run the validation once (at most 160 requests) as an independent process, present the blind sheet, then the reading; the owner decides on adoption. Done 2026-12-28: `does not meet`, **not adopted** (decision 32, `reports/validation-1/`)
 
-## 12. Real measurement (each step needs the owner's authorisation; the format stays the function call; starting needs its own owner decision, the unusable outputs of `diagnostic-1` being unsolved)
+## 12. Real measurement (each step needs the owner's authorisation; the format stays the function call; starting needs its own owner decision, the unusable outputs of `diagnostic-1` being unsolved; group 13 is meant to run first)
 
 - [ ] 12.1 Read the current daily limit and show the plan to the owner
 - [ ] 12.2 Three whole runs per engine of the new frozen revision, on separate days, one authorisation each (at most 300 requests each); the pilots do not count, and a run that is not whole is replaced only with a new authorisation
 - [ ] 12.3 `calibrate`; present noise, threshold, class changes, retries and every real run with its state; the owner decides what is published and which run is the reference
 - [ ] 12.4 Publish the approved files and entries in a reviewed Pull Request; update TD-121
+
+## 13. Judge model experiment (before group 12; no provider call except 13.4, 13.5 and 13.6; tests first, failing run recorded)
+
+- [ ] 13.1 Work on a branch from `main`
+- [ ] 13.2 Failing tests, then the diagnostic of arms A and B: model by arm, order, caps, ledger, thinking tokens recorded apart, sheets without model or score, readings of decision 36 with technical and semantic failures apart
+- [ ] 13.3 Offline check that the bodies of A and B are identical and rehearsal of both stages; gates of base-standards §9, independent adversarial review, documentation, `openspec validate --strict`, Pull Request
+- [ ] 13.4 The owner reads the daily limit of both models; with authorisation, stage 1 once (cap 50), blind sheet, reading
+- [ ] 13.5 Only if B meets stage 1: with another authorisation, stage 2 once (cap 160), blind sheet, reading
+- [ ] 13.6 Only if B does not meet and the owner approves OpenAI: plan its client with another update of the tasks, then A and C by the same stages
+- [ ] 13.7 Record the reading and the owner's decision; no model is adopted by this group
