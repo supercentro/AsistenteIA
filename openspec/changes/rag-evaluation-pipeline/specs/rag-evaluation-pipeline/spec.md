@@ -380,6 +380,17 @@ The experiment SHALL run the two archived failing inputs first (40 planned reque
 - **WHEN** the candidate reads `does not meet` or `inconclusive` on the failing inputs
 - **THEN** the second stage of that candidate is not run
 
+### Requirement: The second stage runs on the ground of the first
+The second stage SHALL run only when its revision, code, judge image and the input files of the first stage are those the first stage recorded. It SHALL be checked before anything is reserved and again when both stages are read together.
+
+#### Scenario: Something changed between the stages
+- **WHEN** the revision, code, image or an input differs from the record of the first stage
+- **THEN** nothing is reserved or sent and the difference is named
+
+#### Scenario: No record of the first stage
+- **WHEN** the run record of the first stage cannot be read
+- **THEN** the second stage is refused
+
 ### Requirement: Another provider is a contingency with its own decision
 A candidate of another provider SHALL be run only after the same-provider candidate reads `does not meet` and after its own owner decision, beside the current model in the same session. Its differences from the request of the current model SHALL be listed before running, its requests SHALL be counted in an entry apart, and a refused parameter SHALL stop the run instead of being removed.
 

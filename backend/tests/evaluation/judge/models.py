@@ -230,6 +230,53 @@ def first_stage(directory: Path) -> dict[str, Any]:
     return found
 
 
+def _record(path: Path) -> Mapping[str, Any]:
+    """A JSON object of a run, the only thing the comparison of two stages reads."""
+    try:
+        record = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as fault:
+        raise HarnessRefusedError(f"the run record {path} cannot be read") from fault
+    if not isinstance(record, dict):
+        raise HarnessRefusedError(f"the run record {path} cannot be read")
+    return record
+
+
+def _ground(directory: Path) -> tuple[Mapping[str, Any], Mapping[str, Any]]:
+    """What the host command recorded beside a diagnostic directory, and what its report says."""
+    record = _record(directory.resolve().parent / "diagnostic-run.json")
+    return record, _record(directory / "models.json")
+
+
+def check_same_ground(
+    first: Path, *, revision: str, code: str, image: str, inputs: Mapping[str, str]
+) -> None:
+    """Stage 2 runs on what stage 1 ran on. `inputs` are the digests stage 2 uses, by file: each
+    has to be the one stage 1 recorded. `revision` is only a name, so the code is compared too."""
+    record, report = _ground(first)
+    ran = report.get("inputs") or {}
+    same = {
+        "revision": record.get("revision") == report.get("revision") == revision,
+        "code": record.get("code") == code,
+        "image": record.get("image_ragas") == image,
+        "inputs": bool(inputs) and all(ran.get(name) == found for name, found in inputs.items()),
+    }
+    differs = [name for name, holds in same.items() if not holds]
+    if differs:
+        raise HarnessRefusedError(f"stage 1 did not run on the same {', '.join(differs)}")
+
+
+def _check_both(first: Path, second: Path) -> None:
+    """The two stages read together ran on the same ground, by their own records."""
+    record, report = _ground(second)
+    check_same_ground(
+        first,
+        revision=str(report.get("revision")),
+        code=str(record.get("code")),
+        image=str(record.get("image_ragas")),
+        inputs=report.get("inputs") or {},
+    )
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m tests.evaluation.judge.models")
     parser.add_argument("directory", type=Path, help="with models, sheet, key and marks")
@@ -240,7 +287,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         if found["stage"] == 1:
             found["experiment"] = experiment(found, None)
         elif args.first_stage is not None:
-            found["experiment"] = experiment(first_stage(args.first_stage), found)
+            first = first_stage(args.first_stage)
+            _check_both(args.first_stage, args.directory)
+            found["experiment"] = experiment(first, found)
     except (HarnessRefusedError, ValueError) as refusal:
         print(f"refused: {refusal}", file=sys.stderr)
         return 2

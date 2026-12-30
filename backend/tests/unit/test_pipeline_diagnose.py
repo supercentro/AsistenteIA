@@ -1,5 +1,6 @@
 """The host command of the diagnostic: one container, one authorisation, nothing else."""
 
+import hashlib
 import io
 import json
 import sys
@@ -8,8 +9,10 @@ from pathlib import Path
 import pytest
 
 from tests.evaluation.pipeline import diagnose as command
+from tests.evaluation.pipeline.__main__ import IMAGES
 from tests.evaluation.pipeline.diagnose import main
 from tests.evaluation.pipeline.docker import Result
+from tests.evaluation.pipeline.plan import code_digest
 from tests.unit.test_pipeline import KEY, FakeDocker
 
 
@@ -244,6 +247,27 @@ def test_the_stand_in_answers_are_only_for_a_rehearsal(tmp_path: Path) -> None:
     assert main(words, {"GOOGLE_API_KEY": KEY}, docker) == 2 and not docker.ran
 
 
+def stage_one(tmp_path: Path, **changes: str) -> Path:
+    """The files of a first stage that ran on what this run would use."""
+    runs = {
+        f"run-{n}": hashlib.sha256(command._pilot_input(n).read_bytes()).hexdigest() for n in (1, 2)
+    }
+    record = {
+        "revision": "abc",
+        "code": code_digest(),
+        "image_ragas": "sha256:" + str(len(IMAGES["ragas"])) * 8,  # as `FakeDocker` answers
+    }
+    record |= {k: v for k, v in changes.items() if k in record}
+    inputs = runs | {k: v for k, v in changes.items() if k in runs}
+    directory = tmp_path / "one" / "diagnostic"
+    directory.mkdir(parents=True)
+    report = {"revision": record["revision"], "inputs": inputs}
+    (directory / "models.json").write_text(json.dumps(report), encoding="utf-8")
+    path = directory.parent / "diagnostic-run.json"
+    path.write_text(json.dumps(record), encoding="utf-8")
+    return directory
+
+
 def stage_argv(tmp_path: Path, stage: str, *extra: str) -> list[str]:
     quota = ["--candidate-daily-limit", "500", "--candidate-used-today", "0"]
     return argv(tmp_path, "--compare-models", "--stage", stage, *quota, *extra)
@@ -318,14 +342,49 @@ def test_the_second_stage_needs_the_first_one(tmp_path: Path) -> None:
 
 def test_the_second_stage_reserves_its_own_cap(tmp_path: Path, met: list[Path]) -> None:
     path, docker = ledger(tmp_path, 160), DiagnosticDocker()
-    words = stage_argv(tmp_path, "2", "--first-stage", str(tmp_path / "one"))
+    one = stage_one(tmp_path)
+    words = stage_argv(tmp_path, "2", "--first-stage", str(one))
 
     assert main(words, {"GOOGLE_API_KEY": KEY}, docker) == 0
 
-    assert met == [tmp_path / "one"]
+    assert met == [one]
     body = json.loads(path.read_text("utf-8"))
     assert body["entries"][0]["note"].startswith("model comparison stage 2 ")
     assert [p.name for p in (tmp_path / "diag" / "inputs").iterdir()] == ["run-2.json"]
+
+
+@pytest.mark.parametrize(
+    "change",
+    [{"revision": "abd"}, {"code": "c2"}, {"image_ragas": "sha256:i2"}, {"run-2": "other"}],
+)
+def test_the_second_stage_is_refused_on_another_ground(
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+    met: list[Path],
+    change: dict[str, str],
+) -> None:
+    path, docker = ledger(tmp_path, 160), DiagnosticDocker()
+    before = path.read_text("utf-8")
+    words = stage_argv(tmp_path, "2", "--first-stage", str(stage_one(tmp_path, **change)))
+
+    assert main(words, {"GOOGLE_API_KEY": KEY}, docker) == 2
+
+    assert "did not run on the same" in capsys.readouterr().err
+    assert path.read_text("utf-8") == before and not docker.ran
+    assert not (tmp_path / "diag").exists()
+    assert not any(c[1:3] == ["network", "create"] for c in docker.commands)
+
+
+def test_the_plan_of_stage_two_names_another_ground(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], met: list[Path]
+) -> None:
+    ledger(tmp_path, 160)
+    one = stage_one(tmp_path, image_ragas="sha256:i2")
+    words = stage_argv(tmp_path, "2", "--plan", "--first-stage", str(one))
+
+    assert main(words, {"GOOGLE_API_KEY": KEY}, DiagnosticDocker()) == 0
+
+    assert "did not run on the same image" in capsys.readouterr().out
 
 
 @pytest.mark.parametrize(("calls", "code"), [(5, 2), (0, 0)])

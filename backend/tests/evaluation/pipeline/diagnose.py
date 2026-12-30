@@ -8,18 +8,26 @@ report. No database, no run record and no result file. Exit codes: 0 read, 1 inc
 """
 
 import argparse
+import hashlib
 import json
 import os
 import sys
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
+from functools import cache, partial
 from pathlib import Path
 
 from tests.evaluation.budget import load_ledger, remaining, require_budget, reserve_run, settle_run
 from tests.evaluation.judge import formats, validation
 from tests.evaluation.judge.diagnostic import CAP, PLANNED, TARGETS
-from tests.evaluation.judge.models import CANDIDATE, CURRENT, STAGES, first_stage
+from tests.evaluation.judge.models import (
+    CANDIDATE,
+    CURRENT,
+    STAGES,
+    check_same_ground,
+    first_stage,
+)
 from tests.evaluation.judge.validation_cases import UNITS
 from tests.evaluation.pipeline.__main__ import IMAGES, LEDGER, REFUSED
 from tests.evaluation.pipeline.docker import Environment, Runner, run_command
@@ -125,7 +133,22 @@ def _sent_before(path: Path, name: str) -> bool:
     )
 
 
-def _models_refusal(args: argparse.Namespace, cap: int) -> str | None:
+def _check_ground(args: argparse.Namespace, image_of: Callable[[], str]) -> None:
+    """Stage 2 only on the revision, code, image and input files of stage 1."""
+    inputs = {
+        f"run-{run}": hashlib.sha256(_pilot_input(run).read_bytes()).hexdigest()
+        for run, _ in TARGETS
+    }
+    check_same_ground(
+        args.first_stage,
+        revision=args.revision,
+        code=code_digest(),
+        image=image_of(),
+        inputs=inputs,
+    )
+
+
+def _models_refusal(args: argparse.Namespace, cap: int, image_of: Callable[[], str]) -> str | None:
     """What only the model comparison asks: the candidate's quota, one run and the order."""
     limit, used = args.candidate_daily_limit, args.candidate_used_today
     if limit is None or used is None or used < 0:
@@ -140,12 +163,13 @@ def _models_refusal(args: argparse.Namespace, cap: int) -> str | None:
             return "stage 2 needs --first-stage, the marked directory of stage 1"
         try:
             first_stage(args.first_stage)
+            _check_ground(args, image_of)
         except (HarnessRefusedError, ValueError) as refusal:
             return str(refusal)
     return None
 
 
-def _refusal(args: argparse.Namespace, key: str) -> str | None:
+def _refusal(args: argparse.Namespace, key: str, image_of: Callable[[], str]) -> str | None:
     cap = _asked(args).cap
     if not args.allow_real_provider:
         return "a real run needs --allow-real-provider"
@@ -161,7 +185,7 @@ def _refusal(args: argparse.Namespace, key: str) -> str | None:
         require_budget(load_ledger(args.ledger), cap)
     except HarnessRefusedError as refusal:
         return str(refusal)
-    return _models_refusal(args, cap) if args.compare_models else None
+    return _models_refusal(args, cap, image_of) if args.compare_models else None
 
 
 def _show(args: argparse.Namespace, refused: str | None) -> None:
@@ -195,18 +219,20 @@ def _execute(args: argparse.Namespace, env: Mapping[str, str], runner: Runner) -
     asked = _asked(args)
     cap = asked.cap
     key = "" if rehearse else env.get("GOOGLE_API_KEY", "")
+    environment = Environment(
+        runner, {k: v for k, v in env.items() if k != "GOOGLE_API_KEY"}, internal=rehearse
+    )
+    # Looked up once: the image that is checked against stage 1 is the one that runs.
+    image_of = cache(partial(environment.image_id, args.ragas_image))
     if args.plan:
-        _show(args, _refusal(args, key))
+        _show(args, _refusal(args, key, image_of))
         return 0
-    if not rehearse and (refused := _refusal(args, key)) is not None:
+    if not rehearse and (refused := _refusal(args, key, image_of)) is not None:
         raise HarnessRefusedError(refused)
     if directory.exists() and any(directory.iterdir()):
         raise HarnessRefusedError("--run-dir is not empty: a diagnostic is never resumed")
     inputs = {run: _pilot_input(run).read_bytes() for run in asked.runs}
-    environment = Environment(
-        runner, {k: v for k, v in env.items() if k != "GOOGLE_API_KEY"}, internal=rehearse
-    )
-    image = environment.image_id(args.ragas_image)
+    image = image_of()
     (directory / "inputs").mkdir(parents=True, exist_ok=True)
     for run, content in inputs.items():
         (directory / "inputs" / f"run-{run}.json").write_bytes(content)

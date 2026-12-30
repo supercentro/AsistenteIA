@@ -47,3 +47,17 @@ FAILED tests/unit/test_judge_models.py::test_removing_the_failure_is_claimed_onl
 FAILED tests/unit/test_judge_models.py::test_removing_the_failure_is_claimed_only_when_it_was_shown[shown1]
 FAILED tests/unit/test_judge_models.py::test_an_unsent_candidate_attempt_is_counted_apart
 7 failed, 39 passed in 1.50s
+
+## Red run of the stage 2 ground (task 13.8, 2026-12-30)
+
+$ uv run pytest tests/unit/test_judge_models.py -q
+E   ImportError: cannot import name 'check_same_ground'
+1 error in 0.38s
+
+$ uv run pytest tests/unit/test_pipeline_diagnose.py -q
+FAILED tests/unit/test_pipeline_diagnose.py::test_the_second_stage_is_refused_on_another_ground[change0]
+FAILED tests/unit/test_pipeline_diagnose.py::test_the_second_stage_is_refused_on_another_ground[change1]
+FAILED tests/unit/test_pipeline_diagnose.py::test_the_second_stage_is_refused_on_another_ground[change2]
+FAILED tests/unit/test_pipeline_diagnose.py::test_the_second_stage_is_refused_on_another_ground[change3]
+FAILED tests/unit/test_pipeline_diagnose.py::test_the_plan_of_stage_two_names_another_ground
+5 failed, 39 passed in 4.60s

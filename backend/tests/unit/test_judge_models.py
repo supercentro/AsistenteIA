@@ -19,6 +19,7 @@ from tests.evaluation.judge.models import (
     CURRENT,
     MODELS,
     STAGES,
+    check_same_ground,
     compare,
     experiment,
     first_stage,
@@ -369,6 +370,67 @@ def test_a_current_model_under_the_share_too_is_said_in_the_second_stage() -> No
     assert note is not None and "90 %" in note
 
 
+def record(directory: Path, **changes: str) -> None:
+    """The run record the host command leaves beside the diagnostic directory."""
+    body = {"revision": "abc", "code": "c1", "image_ragas": "sha256:i1"} | changes
+    path = directory.parent / "diagnostic-run.json"
+    path.write_text(json.dumps(body), encoding="utf-8")
+
+
+GROUND = {"revision": "abc", "code": "c1", "image": "sha256:i1"}
+INPUTS = {"run-1": "d1", "run-2": "d2"}
+
+
+def test_the_same_ground_is_accepted(tmp_path: Path) -> None:
+    directory = written(tmp_path / "one" / "diagnostic")
+
+    check_same_ground(directory, inputs=INPUTS, **GROUND)
+    check_same_ground(directory, inputs={"run-2": "d2"}, **GROUND)  # what stage 2 reads
+
+
+@pytest.mark.parametrize(
+    ("changed", "inputs", "named"),
+    [
+        ({"revision": "abd"}, INPUTS, "revision"),
+        ({"code": "c2"}, INPUTS, "code"),
+        ({"image": "sha256:i2"}, INPUTS, "image"),
+        ({}, {"run-1": "d1", "run-2": "other"}, "inputs"),
+        ({}, {"run-3": "d3"}, "inputs"),
+        ({}, {}, "inputs"),
+        ({"revision": "abd", "image": "sha256:i2"}, INPUTS, "revision, image"),
+    ],
+)
+def test_another_ground_is_refused_and_named(
+    tmp_path: Path, changed: dict[str, str], inputs: dict[str, str], named: str
+) -> None:
+    directory = written(tmp_path / "one" / "diagnostic")
+
+    with pytest.raises(HarnessRefusedError, match=f"same {named}$"):
+        check_same_ground(directory, inputs=inputs, **(GROUND | changed))
+
+
+def test_a_report_of_another_revision_than_its_record_is_refused(tmp_path: Path) -> None:
+    directory = written(tmp_path / "one" / "diagnostic", revision="abd")
+
+    with pytest.raises(HarnessRefusedError, match="revision"):
+        check_same_ground(directory, inputs=INPUTS, **GROUND)
+
+
+@pytest.mark.parametrize("content", [None, "not json", "[]"])
+def test_a_first_stage_without_a_readable_record_is_refused(
+    tmp_path: Path, content: str | None
+) -> None:
+    directory = written(tmp_path / "one" / "diagnostic")
+    path = directory.parent / "diagnostic-run.json"
+    if content is None:
+        path.unlink()
+    else:
+        path.write_text(content, encoding="utf-8")
+
+    with pytest.raises(HarnessRefusedError, match="record"):
+        check_same_ground(directory, inputs=INPUTS, **GROUND)
+
+
 def written(
     directory: Path,
     result: dict[str, Any] | None = None,
@@ -379,7 +441,9 @@ def written(
     result = result or first()
     items, key, marks = first_marks(result, missing)
     base = {"stage": 1, "endpoint": "provider", "judge_model": MODELS}
-    directory.mkdir()
+    base |= {"revision": "abc", "inputs": {"run-1": "d1", "run-2": "d2"}}
+    directory.mkdir(parents=True)
+    record(directory)
     for name, body in (
         ("models", base | header | result),
         ("sheet", items),
@@ -402,11 +466,13 @@ def test_the_command_writes_the_reading(tmp_path: Path, capsys: pytest.CaptureFi
 
 
 def test_the_command_reads_both_stages(data: ScoringInput, tmp_path: Path) -> None:
-    one = written(tmp_path / "one")
-    two = tmp_path / "two"
+    one = written(tmp_path / "one" / "diagnostic")
+    two = tmp_path / "two" / "diagnostic"
     result, items, key, marks = second_files(data)
-    two.mkdir()
+    two.mkdir(parents=True)
+    record(two)
     header = {"stage": 2, "endpoint": "provider", "judge_model": MODELS}
+    header |= {"revision": "abc", "inputs": {"run-2": "d2"}}
     for name, body in (
         ("models", header | result),
         ("sheet", items),
@@ -419,6 +485,12 @@ def test_the_command_reads_both_stages(data: ScoringInput, tmp_path: Path) -> No
 
     found = json.loads((two / "reading.json").read_text("utf-8"))
     assert found["stage"] == 2 and "it is a candidate judge" in found["experiment"]["row"]
+
+    (two / "reading.json").unlink()
+    record(two, image_ragas="sha256:other")
+
+    assert main([str(two), "--first-stage", str(one)]) == 2
+    assert not (two / "reading.json").exists()
 
 
 def test_the_command_refuses_marks_of_another_sheet(tmp_path: Path) -> None:

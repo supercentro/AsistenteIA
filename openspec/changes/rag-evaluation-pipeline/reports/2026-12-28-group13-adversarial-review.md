@@ -48,3 +48,11 @@ Remaining gaps, neither blocking stage 1:
 
 - Minor 2: `first_stage` does not check revision, inputs, image or the stage 1 ledger entry. Fix or record it before asking for stage 2.
 - Stage 1 notes only the semantic breaches of the current model, not its technical ones (those are what the stage expects of the control; they are listed per arm in `reading.json`).
+
+## Incremental round (2026-12-30): PASS, stage 1 GO once merged
+
+Commit `0391e38` (types under `mypy --strict`, found by CI after the earlier rounds) and task 13.8, the stage 2 ground (minor 2, narrowed by the owner to revision, inputs and image; the code digest is compared too, `--revision` being only a name). No new finding. The stage 1 ledger entry is deliberately not checked.
+
+Verified by the implementing session: the gate with real Docker and a scratch ledger (same ground accepted; other revision, image, absent image and other code refused; `--plan` only, nothing sent), the joint reading of two rehearsed stages accepted and refused, `pytest tests/unit` 3769 passed with the known host limits (3 failed, 4 errors), the three offline container checks, Ruff and `openspec validate --strict`. The test data of the gate was a rehearsal marked as a provider run in a temporary folder only.
+
+Notes for running: keep the same checkout and pass `--ragas-image` with the frozen tag in both stages; a change to any digested file blocks stage 2 and stage 1 is not repeated.
