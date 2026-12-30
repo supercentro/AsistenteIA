@@ -9,7 +9,7 @@ a measurement: no score of it is used anywhere.
 import argparse
 import json
 import sys
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from pathlib import Path
 from random import Random
 from typing import Any, Protocol
@@ -51,13 +51,16 @@ class TracedJudge(Judge, Protocol):
     trace: list[dict[str, Any]]
 
 
-def order() -> list[tuple[int, tuple[int, str], str]]:
-    """(repeat, target, arm): the arms alternate and the first one swaps on each repetition."""
+def order(arms: tuple[str, str] = ARMS) -> list[tuple[int, tuple[int, str], str]]:
+    """(repeat, target, arm): the arms alternate and the first one swaps on each repetition.
+
+    Here and in `read`, the first arm is the control and the second the candidate.
+    """
     return [
         (repeat, target, arm)
         for repeat in range(1, REPEATS + 1)
         for target in TARGETS
-        for arm in (ARMS if repeat % 2 else ARMS[::-1])
+        for arm in (arms if repeat % 2 else arms[::-1])
     ]
 
 
@@ -66,35 +69,52 @@ def _extracted(entry: Mapping[str, Any]) -> dict[str, Any]:
     outputs = entry.get("outputs") or []
     statements = outputs[0].get("statements", []) if outputs else []
     verdicts = outputs[1].get("statements", []) if len(outputs) > 1 else []
-    finish = [
-        request.get("finish_reason")
-        for request in entry.get("requests", [])
-        if request.get("status", 500) < 400
-    ]
-    return {"statements": list(statements), "verdicts": len(verdicts), "finish": finish}
+    answered = [r for r in entry.get("requests", []) if r.get("status", 500) < 400]
+    return {
+        "statements": list(statements),
+        "verdicts": len(verdicts),
+        "judged": [item.get("statement") for item in verdicts],  # the statement of each verdict
+        "finish": [request.get("finish_reason") for request in answered],
+        # As the provider reports them, thinking apart: nothing is added to a request.
+        "tokens": [request.get("tokens", {}) for request in answered],
+    }
+
+
+def _where(repeat: int, target: tuple[int, str], arm: str) -> dict[str, Any]:
+    run, case_id = target
+    return {"arm": arm, "run": run, "case_id": case_id, "repeat": repeat, "metric": METRIC}
+
+
+def _pending(repeat: int, target: tuple[int, str], arm: str) -> dict[str, Any]:
+    nothing = {"outcome": "not_sent", "score": None, "reason": "not reached", "requests": 0}
+    return _where(repeat, target, arm) | nothing | _extracted({})
 
 
 async def compare(
     cases: Mapping[tuple[int, str], ScoringCase],
     judges: Mapping[str, TracedJudge],
     gate: RequestGate,
+    *,
+    arms: tuple[str, str] = ARMS,
+    save: Callable[[dict[str, Any]], None] | None = None,
 ) -> dict[str, Any]:
-    attempts: list[dict[str, Any]] = []
+    """`save` gets the whole report after each attempt, the ones not made yet as `not_sent`: a
+    run is never resumed, so an interrupted one has to leave something to mark and read."""
+    attempts = [_pending(*step) for step in order(arms)]
     # What each attempt is checked against: the answer as sent, the same in both formats.
     answers = {case_id: as_sent(cases[(run, case_id)]).answer for run, case_id in TARGETS}
     # The stop after unusable results in a row is the scorer's: nothing here reports them to the
     # gate, so they close nothing. Its cap and its stop after failed requests apply.
-    for repeat, (run, case_id), arm in order():
+    for number, (repeat, (run, case_id), arm) in enumerate(order(arms)):
         judge = judges[arm]
         judge.label = f"{arm}/run-{run}/{repeat}"
         traced = len(judge.trace)
         found = await attempt(as_sent(cases[(run, case_id)]), judge, gate)
         entry = judge.trace[-1] if len(judge.trace) > traced else {}
-        attempts.append(
-            {"arm": arm, "run": run, "case_id": case_id, "repeat": repeat, "metric": METRIC}
-            | found
-            | _extracted(entry)
-        )
+        attempts[number] = _where(repeat, (run, case_id), arm) | found | _extracted(entry)
+        if save is not None:
+            partial = {"requests": gate.requests, "answers": answers}
+            save(partial | {"attempts": list(attempts)})
     return {"requests": gate.requests, "answers": answers, "attempts": attempts}
 
 
@@ -122,13 +142,22 @@ def _manual_fault(item: Mapping[str, Any], mark: Mapping[str, Any]) -> str | Non
     return None
 
 
-def _fault(item: Mapping[str, Any], mark: Mapping[str, Any] | None) -> str | None:
+def _one_each(item: Mapping[str, Any], by_text: bool) -> bool:
+    """One verdict per statement: by count, or `by_text`, each under its statement's text."""
+    if item["verdicts"] != len(item["statements"]):
+        return False
+    return not by_text or sorted(map(str, item["judged"])) == sorted(item["statements"])
+
+
+def _fault(
+    item: Mapping[str, Any], mark: Mapping[str, Any] | None, by_text: bool = False
+) -> str | None:
     """Why an answered attempt does not meet the criteria, or nothing."""
     if item["outcome"] != "scored":
         return "no usable output"
     if not item["statements"]:
         return "no statement"
-    if item["verdicts"] != len(item["statements"]):
+    if not _one_each(item, by_text):
         return "not one verdict per statement"
     if any(reason != "STOP" for reason in item["finish"]):
         return "an answer did not finish with STOP"
@@ -150,10 +179,12 @@ def _well_formed(mark: object) -> bool:
 
 
 def _attempts(
-    result: Mapping[str, Any], key: Mapping[str, Mapping[str, Any]]
+    result: Mapping[str, Any],
+    key: Mapping[str, Mapping[str, Any]],
+    arms: tuple[str, str] = ARMS,
 ) -> dict[tuple[str, str, int], Mapping[str, Any]]:
     """Every attempt of the comparison, once, and each of them named by the key."""
-    expected = {(arm, case_id, repeat) for repeat, (_, case_id), arm in order()}
+    expected = {(arm, case_id, repeat) for repeat, (_, case_id), arm in order(arms)}
     found = {(a["arm"], a["case_id"], a["repeat"]): a for a in result["attempts"]}
     if set(found) != expected or len(result["attempts"]) != len(expected):
         raise HarnessRefusedError("the comparison does not hold every attempt exactly once")
@@ -190,9 +221,13 @@ def read(
     result: Mapping[str, Any],
     key: Mapping[str, Mapping[str, Any]],
     marks: Mapping[str, Any],
+    arms: tuple[str, str] = ARMS,
+    *,
+    by_text: bool = False,
 ) -> dict[str, Any]:
     """`meets`, `does not meet` or `inconclusive`, by the rules fixed before running."""
-    attempts = _attempts(result, key)
+    control_arm, candidate = arms
+    attempts = _attempts(result, key, arms)
     marked = _checked(attempts, key, marks)
     faults: list[dict[str, Any]] = []
     unanswered = 0
@@ -202,18 +237,18 @@ def read(
         if item["outcome"] in ("lost", "not_sent"):
             unanswered += 1
             continue
-        if arm == "tools":
+        if arm == control_arm:
             control[case_id] += item["outcome"] == "unusable"
-        fault = _fault(item, marked.get(place))
+        fault = _fault(item, marked.get(place), by_text)
         if fault is not None:
             faults.append({"arm": arm, "case_id": case_id, "repeat": repeat, "fault": fault})
-    if any(item["arm"] == "schema" for item in faults):
+    if any(item["arm"] == candidate for item in faults):
         reading = "does not meet"
     elif unanswered or min(control.values()) < CONTROL_FAILURES:
         reading = "inconclusive"
     else:
         reading = "meets"
-    faults.sort(key=lambda item: item["arm"] != "schema")
+    faults.sort(key=lambda item: item["arm"] != candidate)
     return {
         "reading": reading,
         "control_without_output": control,
@@ -222,9 +257,9 @@ def read(
     }
 
 
-def _same_sheet(files: Mapping[str, Any]) -> None:
+def _same_sheet(files: Mapping[str, Any], arms: tuple[str, str] = ARMS) -> None:
     """The marks are of the sheet: it has to be the one this key was made for."""
-    attempts = _attempts(files["comparison"], files["key"])
+    attempts = _attempts(files["comparison"], files["key"], arms)
     shown = {item["id"]: item for item in files["sheet"]["items"]}
     for name, where in files["key"].items():
         item = attempts[(where["arm"], where["case_id"], where["repeat"])]

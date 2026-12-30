@@ -380,6 +380,17 @@ The experiment SHALL run the two archived failing inputs first (40 planned reque
 - **WHEN** the candidate reads `does not meet` or `inconclusive` on the failing inputs
 - **THEN** the second stage of that candidate is not run
 
+### Requirement: The second stage runs on the ground of the first
+The second stage SHALL run only when its revision, code, judge image and the input files of the first stage are those the first stage recorded. It SHALL be checked before anything is reserved and again when both stages are read together.
+
+#### Scenario: Something changed between the stages
+- **WHEN** the revision, code, image or an input differs from the record of the first stage
+- **THEN** nothing is reserved or sent and the difference is named
+
+#### Scenario: No record of the first stage
+- **WHEN** the run record of the first stage cannot be read
+- **THEN** the second stage is refused
+
 ### Requirement: Another provider is a contingency with its own decision
 A candidate of another provider SHALL be run only after the same-provider candidate reads `does not meet` and after its own owner decision, beside the current model in the same session. Its differences from the request of the current model SHALL be listed before running, its requests SHALL be counted in an entry apart, and a refused parameter SHALL stop the run instead of being removed.
 
@@ -390,6 +401,17 @@ A candidate of another provider SHALL be run only after the same-provider candid
 #### Scenario: A parameter is refused
 - **WHEN** the provider refuses a sampling parameter
 - **THEN** the run stops and reports it
+
+### Requirement: A reading of the experiment claims no more than was shown
+The row of the experiment SHALL say that the candidate removed the unusable outputs only when the current model was unusable at least twice on each input and every candidate attempt was answered. Where the current model broke the same rule, or attempts were lost or never sent, the report SHALL say so beside the row.
+
+#### Scenario: The control did not reproduce the failure
+- **WHEN** the candidate breaks a rule in the first stage and the current model was unusable fewer than twice on an input
+- **THEN** nothing is claimed about removing the failure
+
+#### Scenario: Both models break the same rule
+- **WHEN** the current and the candidate model fail the same item in the second stage
+- **THEN** the report says so beside the row
 
 ### Requirement: Models are read by the criteria already fixed
 The stages SHALL read by the rules of the format comparison and of the format validation, with the candidate model in the place of the new format and no criterion added, removed or relaxed. The report SHALL list technical failures (no usable output) apart from semantic breaches (a usable output that breaks a rule), by arm and stage. Meeting the criteria SHALL adopt nothing.

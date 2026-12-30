@@ -35,13 +35,16 @@ Place = tuple[str, str, str, int]  # arm, case, metric, repeat
 _PLACE = ("arm", "case_id", "metric", "repeat")
 
 
-def order() -> list[tuple[int, str, str, str]]:
-    """(repeat, case, metric, arm): the arms alternate and the first one swaps on the second."""
+def order(arms: tuple[str, str] = ARMS) -> list[tuple[int, str, str, str]]:
+    """(repeat, case, metric, arm): the arms alternate and the first one swaps on the second.
+
+    Here and in `read`, the first arm is the control and the second the candidate.
+    """
     return [
         (repeat, case_id, metric, arm)
         for repeat in range(1, REPEATS + 1)
         for case_id, metric in UNITS
-        for arm in (ARMS if repeat % 2 else ARMS[::-1])
+        for arm in (arms if repeat % 2 else arms[::-1])
     ]
 
 
@@ -51,6 +54,7 @@ def _extracted(metric: str, entry: Mapping[str, Any]) -> dict[str, Any]:
     first = outputs[0] if outputs else {}
     second = outputs[1] if len(outputs) > 1 else {}
     listed = "claims" if metric == "reference_coverage" else "statements"
+    answered = [r for r in entry.get("requests", []) if r.get("status", 500) < 400]
     return {
         "statements": list(first.get(listed, [])),
         "verdicts": [
@@ -59,11 +63,9 @@ def _extracted(metric: str, entry: Mapping[str, Any]) -> dict[str, Any]:
         ],
         "question": first.get("question"),
         "noncommittal": first.get("noncommittal"),
-        "finish": [
-            request.get("finish_reason")
-            for request in entry.get("requests", [])
-            if request.get("status", 500) < 400
-        ],
+        "finish": [request.get("finish_reason") for request in answered],
+        # As the provider reports them, thinking apart: nothing is added to a request.
+        "tokens": [request.get("tokens", {}) for request in answered],
     }
 
 
@@ -78,14 +80,15 @@ async def compare(
     judges: Mapping[str, TracedJudge],
     gate: RequestGate,
     *,
+    arms: tuple[str, str] = ARMS,
     save: Callable[[dict[str, Any]], None] | None = None,
 ) -> dict[str, Any]:
     """`save` gets the whole report after each attempt, the ones not made yet as `not_sent`: a
     run is never resumed, so an interrupted one has to leave something to mark and read."""
-    attempts = [_pending(*step) for step in order()]
+    attempts = [_pending(*step) for step in order(arms)]
     # Unusable results are not reported to the gate, so every attempt is made; its cap and its
     # stop after failed requests apply.
-    for number, (repeat, case_id, metric, arm) in enumerate(order()):
+    for number, (repeat, case_id, metric, arm) in enumerate(order(arms)):
         judge = judges[arm]
         judge.label = f"{arm}/{case_id}/{repeat}"
         traced = len(judge.trace)
@@ -143,9 +146,11 @@ def sheet(
     return marked, key
 
 
-def _attempts(result: Mapping[str, Any]) -> dict[Place, Mapping[str, Any]]:
+def _attempts(
+    result: Mapping[str, Any], arms: tuple[str, str] = ARMS
+) -> dict[Place, Mapping[str, Any]]:
     """Every attempt of the validation, exactly once."""
-    expected = {(arm, case_id, metric, repeat) for repeat, case_id, metric, arm in order()}
+    expected = {(arm, case_id, metric, repeat) for repeat, case_id, metric, arm in order(arms)}
     found = {(a["arm"], a["case_id"], a["metric"], a["repeat"]): a for a in result["attempts"]}
     if set(found) != expected or len(result["attempts"]) != len(expected):
         raise HarnessRefusedError("the validation does not hold every attempt exactly once")
@@ -291,9 +296,10 @@ def _control(
     attempts: Mapping[Place, Mapping[str, Any]],
     case_id: str,
     metric: str,
+    arm: str,
 ) -> list[Judged] | None:
-    """What the current format did, or nothing unless every repetition gave a usable output."""
-    places = [("tools", case_id, metric, repeat) for repeat in range(1, REPEATS + 1)]
+    """What the control did, or nothing unless every repetition gave a usable output."""
+    places = [(arm, case_id, metric, repeat) for repeat in range(1, REPEATS + 1)]
     if not all(p in judged and attempts[p]["outcome"] == "scored" for p in places):
         return None
     return [judged[place] for place in places]
@@ -322,9 +328,11 @@ def read(
     result: Mapping[str, Any],
     key: Mapping[str, Sequence[Mapping[str, Any]]],
     marks: Mapping[str, Any],
+    arms: tuple[str, str] = ARMS,
 ) -> dict[str, Any]:
     """`meets`, `does not meet` or `inconclusive`, by the rules fixed before running."""
-    attempts = _attempts(result)
+    control_arm, candidate = arms
+    attempts = _attempts(result, arms)
     marked = _marked(attempts, key, marks)
     unanswered = 0
     judged: dict[Place, Judged] = {}
@@ -338,9 +346,9 @@ def read(
             judged[place] = _attempt(item, marked.get(place))
     faults: list[dict[str, Any]] = []
     unjudged: list[dict[str, Any]] = []
-    verdicts: dict[str, list[bool]] = {arm: [] for arm in ARMS}
-    erred: dict[str, list[dict[str, Any]]] = {arm: [] for arm in ARMS}
-    claims: dict[str, dict[tuple[str, str, str, int], bool]] = {arm: {} for arm in ARMS}
+    verdicts: dict[str, list[bool]] = {arm: [] for arm in arms}
+    erred: dict[str, list[dict[str, Any]]] = {arm: [] for arm in arms}
+    claims: dict[str, dict[tuple[str, str, str, int], bool]] = {arm: {} for arm in arms}
     for (arm, case_id, metric, repeat), found in judged.items():
         where = {"case_id": case_id, "metric": metric, "repeat": repeat}
         for statement, verdict, right in found.counted:
@@ -349,22 +357,22 @@ def read(
                 erred[arm].append(where | {"statement": statement, "verdict": verdict})
         for claim, value in found.claims.items():
             claims[arm][(case_id, metric, claim, repeat)] = value
-        control = _control(judged, attempts, case_id, metric)
+        control = _control(judged, attempts, case_id, metric, control_arm)
         for criterion, fault in found.faults:
-            decides = arm == "schema" and _decides(criterion, found, control)
-            if arm == "schema" and criterion == "question" and not decides:
+            decides = arm == candidate and _decides(criterion, found, control)
+            if arm == candidate and criterion == "question" and not decides:
                 question = attempts[(arm, case_id, metric, repeat)]["question"]
                 unjudged.append({"case_id": case_id, "repeat": repeat, "question": question})
             faults.append({"arm": arm} | where | {"fault": fault, "decides": decides})
-    both = sorted(claims["tools"].keys() & claims["schema"].keys())
-    common = {arm: _share([claims[arm][item] for item in both]) for arm in ARMS}
+    both = sorted(claims[control_arm].keys() & claims[candidate].keys())
+    common = {arm: _share([claims[arm][item] for item in both]) for arm in arms}
     items = sorted({item[:3] for item in both})
     worse = [
         "/".join(item)
         for item in items
         if all(
-            claims["tools"].get((*item, repeat)) is True
-            and claims["schema"].get((*item, repeat)) is False
+            claims[control_arm].get((*item, repeat)) is True
+            and claims[candidate].get((*item, repeat)) is False
             for repeat in range(1, REPEATS + 1)
         )
     ]
@@ -372,18 +380,18 @@ def read(
         {
             f"{case_id}/{metric}"
             for (arm, case_id, metric, _), item in attempts.items()
-            if arm == "tools" and metric != RELEVANCY and item["outcome"] != "scored"
+            if arm == control_arm and metric != RELEVANCY and item["outcome"] != "scored"
         }
     )
-    totals = {arm: _share(verdicts[arm]) for arm in ARMS}
-    share = totals["schema"]["share"]
+    totals = {arm: _share(verdicts[arm]) for arm in arms}
+    share = totals[candidate]["share"]
     failed = (
         any(fault["decides"] for fault in faults)
         or (share is not None and share < MIN_SHARE)
         or bool(worse)
     )
     reading = "does not meet" if failed else "inconclusive" if unanswered else "meets"
-    faults.sort(key=lambda fault: (not fault["decides"], fault["arm"] != "schema"))
+    faults.sort(key=lambda fault: (not fault["decides"], fault["arm"] != candidate))
     return {
         "reading": reading,
         "correct_verdicts": totals,
@@ -398,9 +406,9 @@ def read(
     }
 
 
-def _same_sheet(files: Mapping[str, Any]) -> None:
+def _same_sheet(files: Mapping[str, Any], arms: tuple[str, str] = ARMS) -> None:
     """The marks are of the sheet: it has to be the one this key was made for."""
-    attempts = _attempts(files["validation"])
+    attempts = _attempts(files["validation"], arms)
     shown = {item["id"]: item for item in files["sheet"]["items"]}
     for name, places in files["key"].items():
         seen = shown.get(name, {})

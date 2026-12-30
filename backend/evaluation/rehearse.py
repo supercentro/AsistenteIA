@@ -3,7 +3,8 @@
 No key, no cost, no network. `--fail-after N` makes the stand-in refuse every request after N;
 `--unusable N` makes its first N answers ones no score can be read from (empty), and
 `--cut N` makes the first N end at the token limit with no content. `--oracle expected|accepting`
-(format validation only) answers the listed claims of each case, see `rehearse_validation.py`.
+(format validation and stage 2 of the model comparison) answers the listed claims of each case,
+see `rehearse_validation.py`. `--cut-model NAME` cuts every answer asked of that model.
 """
 
 import sys
@@ -26,6 +27,7 @@ class Limited(Stub):
     unusable = 0
     cut = 0
     oracle: str | None = None
+    cut_model: str | None = None
     cases: dict[str, ScoringCase] = {}
 
     def answer(self, request: dict[str, Any], schema: str) -> dict[str, Any]:
@@ -47,6 +49,8 @@ class Limited(Stub):
             STATUS["shape"] = "empty"
             Limited.unusable -= 1
         Limited.cut -= 1
+        if Limited.cut_model and f"/{Limited.cut_model}:" in self.path:
+            STATUS["shape"] = "cut"
         super().do_POST()
 
 
@@ -63,6 +67,10 @@ def main() -> int:
     if "--cut" in arguments:
         at = arguments.index("--cut")
         Limited.cut = int(arguments[at + 1])
+        del arguments[at : at + 2]
+    if "--cut-model" in arguments:
+        at = arguments.index("--cut-model")
+        Limited.cut_model = arguments[at + 1]
         del arguments[at : at + 2]
     if "--oracle" in arguments:
         at = arguments.index("--oracle")

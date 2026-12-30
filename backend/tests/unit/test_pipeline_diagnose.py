@@ -1,5 +1,6 @@
 """The host command of the diagnostic: one container, one authorisation, nothing else."""
 
+import hashlib
 import io
 import json
 import sys
@@ -7,8 +8,11 @@ from pathlib import Path
 
 import pytest
 
+from tests.evaluation.pipeline import diagnose as command
+from tests.evaluation.pipeline.__main__ import IMAGES
 from tests.evaluation.pipeline.diagnose import main
 from tests.evaluation.pipeline.docker import Result
+from tests.evaluation.pipeline.plan import code_digest
 from tests.unit.test_pipeline import KEY, FakeDocker
 
 
@@ -19,6 +23,7 @@ class DiagnosticDocker(FakeDocker):
         self.ran.append(stage)
         report = "comparison" if "--compare-formats" in command else "diagnostic"
         report = "validation" if "--validate-format" in command else report
+        report = "models" if "--compare-models" in command else report
         out = self._host(command, f"/run/diagnostic/{report}.json")
         self._spend(command, self.requests)
         self._write(out, {"requests": self.requests, "targets": []})
@@ -240,3 +245,183 @@ def test_the_stand_in_answers_are_only_for_a_rehearsal(tmp_path: Path) -> None:
     words = argv(tmp_path, "--validate-format", "--oracle", "expected")
 
     assert main(words, {"GOOGLE_API_KEY": KEY}, docker) == 2 and not docker.ran
+
+
+def stage_one(tmp_path: Path, **changes: str) -> Path:
+    """The files of a first stage that ran on what this run would use."""
+    runs = {
+        f"run-{n}": hashlib.sha256(command._pilot_input(n).read_bytes()).hexdigest() for n in (1, 2)
+    }
+    record = {
+        "revision": "abc",
+        "code": code_digest(),
+        "image_ragas": "sha256:" + str(len(IMAGES["ragas"])) * 8,  # as `FakeDocker` answers
+    }
+    record |= {k: v for k, v in changes.items() if k in record}
+    inputs = runs | {k: v for k, v in changes.items() if k in runs}
+    directory = tmp_path / "one" / "diagnostic"
+    directory.mkdir(parents=True)
+    report = {"revision": record["revision"], "inputs": inputs}
+    (directory / "models.json").write_text(json.dumps(report), encoding="utf-8")
+    path = directory.parent / "diagnostic-run.json"
+    path.write_text(json.dumps(record), encoding="utf-8")
+    return directory
+
+
+def stage_argv(tmp_path: Path, stage: str, *extra: str) -> list[str]:
+    quota = ["--candidate-daily-limit", "500", "--candidate-used-today", "0"]
+    return argv(tmp_path, "--compare-models", "--stage", stage, *quota, *extra)
+
+
+@pytest.fixture()
+def met(monkeypatch: pytest.MonkeyPatch) -> list[Path]:
+    """The first stage reads `meets`; the directories asked are kept."""
+    asked: list[Path] = []
+    monkeypatch.setattr(command, "first_stage", lambda path: asked.append(path))
+    return asked
+
+
+def test_the_first_stage_of_the_models_reserves_its_cap_and_names_itself(tmp_path: Path) -> None:
+    path, docker = ledger(tmp_path, 50), DiagnosticDocker()
+
+    assert main(stage_argv(tmp_path, "1"), {"GOOGLE_API_KEY": KEY}, docker) == 0
+
+    body = json.loads(path.read_text("utf-8"))
+    assert body["spent"] == 12
+    assert body["entries"][0]["note"].startswith("model comparison stage 1 ")
+    staged = next(c for c in docker.commands if "diagnose.py" in c)
+    assert staged[staged.index("--compare-models") + 1] == "1"
+    assert staged[staged.index("--model") + 1] == "gemini-3.1-flash-lite"
+    record = json.loads((tmp_path / "diag" / "diagnostic-run.json").read_text("utf-8"))
+    assert record["judge_model"] == "gemini-3.1-flash-lite and gemini-3.5-flash-lite"
+
+
+@pytest.mark.parametrize(
+    "words",
+    [
+        ["--compare-models"],
+        ["--stage", "1"],
+        ["--compare-models", "--stage", "1", "--judge-model", "gemini-3.5-flash-lite"],
+        ["--compare-models", "--stage", "1", "--first-stage", "x"],
+        ["--compare-models", "--stage", "1", "--compare-formats"],
+        ["--compare-formats", "--cut-current"],
+    ],
+)
+def test_the_options_of_the_models_are_checked(tmp_path: Path, words: list[str]) -> None:
+    ledger(tmp_path, 160)
+    docker = DiagnosticDocker()
+
+    assert main(argv(tmp_path, *words), {"GOOGLE_API_KEY": KEY}, docker) == 2
+
+    assert not docker.ran
+
+
+@pytest.mark.parametrize(
+    "extra", [[], ["--candidate-daily-limit", "500", "--candidate-used-today", "451"]]
+)
+def test_a_stage_needs_the_quota_of_the_candidate(tmp_path: Path, extra: list[str]) -> None:
+    ledger(tmp_path, 50)
+    docker = DiagnosticDocker()
+    words = argv(tmp_path, "--compare-models", "--stage", "1", *extra)
+
+    assert main(words, {"GOOGLE_API_KEY": KEY}, docker) == 2
+
+    assert not docker.ran
+
+
+def test_the_second_stage_needs_the_first_one(tmp_path: Path) -> None:
+    ledger(tmp_path, 160)
+    docker = DiagnosticDocker()
+
+    assert main(stage_argv(tmp_path, "2"), {"GOOGLE_API_KEY": KEY}, docker) == 2
+    other = stage_argv(tmp_path, "2", "--first-stage", str(tmp_path / "absent"))
+    assert main(other, {"GOOGLE_API_KEY": KEY}, docker) == 2
+
+    assert not docker.ran
+
+
+def test_the_second_stage_reserves_its_own_cap(tmp_path: Path, met: list[Path]) -> None:
+    path, docker = ledger(tmp_path, 160), DiagnosticDocker()
+    one = stage_one(tmp_path)
+    words = stage_argv(tmp_path, "2", "--first-stage", str(one))
+
+    assert main(words, {"GOOGLE_API_KEY": KEY}, docker) == 0
+
+    assert met == [one]
+    body = json.loads(path.read_text("utf-8"))
+    assert body["entries"][0]["note"].startswith("model comparison stage 2 ")
+    assert [p.name for p in (tmp_path / "diag" / "inputs").iterdir()] == ["run-2.json"]
+
+
+@pytest.mark.parametrize(
+    "change",
+    [{"revision": "abd"}, {"code": "c2"}, {"image_ragas": "sha256:i2"}, {"run-2": "other"}],
+)
+def test_the_second_stage_is_refused_on_another_ground(
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+    met: list[Path],
+    change: dict[str, str],
+) -> None:
+    path, docker = ledger(tmp_path, 160), DiagnosticDocker()
+    before = path.read_text("utf-8")
+    words = stage_argv(tmp_path, "2", "--first-stage", str(stage_one(tmp_path, **change)))
+
+    assert main(words, {"GOOGLE_API_KEY": KEY}, docker) == 2
+
+    assert "did not run on the same" in capsys.readouterr().err
+    assert path.read_text("utf-8") == before and not docker.ran
+    assert not (tmp_path / "diag").exists()
+    assert not any(c[1:3] == ["network", "create"] for c in docker.commands)
+
+
+def test_the_plan_of_stage_two_names_another_ground(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], met: list[Path]
+) -> None:
+    ledger(tmp_path, 160)
+    one = stage_one(tmp_path, image_ragas="sha256:i2")
+    words = stage_argv(tmp_path, "2", "--plan", "--first-stage", str(one))
+
+    assert main(words, {"GOOGLE_API_KEY": KEY}, DiagnosticDocker()) == 0
+
+    assert "did not run on the same image" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize(("calls", "code"), [(5, 2), (0, 0)])
+def test_a_stage_that_sent_requests_is_not_run_again(tmp_path: Path, calls: int, code: int) -> None:
+    path = ledger(tmp_path, 100, 0)
+    body = json.loads(path.read_text("utf-8"))
+    note = "model comparison stage 1 other; gemini-3.1-flash-lite"
+    body["entries"] = [{"calls": calls, "note": note}]
+    path.write_text(json.dumps(body), encoding="utf-8")
+    docker = DiagnosticDocker()
+
+    assert main(stage_argv(tmp_path, "1"), {"GOOGLE_API_KEY": KEY}, docker) == code
+
+    assert bool(docker.ran) is (code == 0)
+
+
+@pytest.mark.parametrize(
+    ("stage", "cost", "cap"), [("1", "40 requests", "cap 50"), ("2", "136 requests", "cap 160")]
+)
+def test_the_plan_of_a_stage_shows_its_models_and_cost(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], stage: str, cost: str, cap: str
+) -> None:
+    ledger(tmp_path, 687, 680)
+
+    assert main(stage_argv(tmp_path, stage, "--plan"), {}, DiagnosticDocker()) == 0
+
+    shown = capsys.readouterr().out
+    assert cost in shown and cap in shown and "7 left of 687" in shown
+    assert "gemini-3.1-flash-lite" in shown and "gemini-3.5-flash-lite" in shown
+    assert "would be refused" in shown
+
+
+def test_a_stage_can_be_rehearsed_with_a_current_model_that_fails(tmp_path: Path) -> None:
+    docker = DiagnosticDocker()
+    words = ["--compare-models", "--stage", "1", "--rehearse", "--cut-current"]
+
+    assert main(["--run-dir", str(tmp_path / "diag"), *words], {}, docker) == 0
+
+    staged = next(c for c in docker.commands if "rehearse.py" in c)
+    assert staged[staged.index("--cut-model") + 1] == "gemini-3.1-flash-lite"

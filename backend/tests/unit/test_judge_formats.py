@@ -47,13 +47,14 @@ class Traced(FakeJudge):
         shape = self.shapes.pop(0) if self.shapes else "good"
         statements = [] if shape == "empty" else STATEMENTS
         outputs: list[dict[str, Any]] = [] if shape == "cut" else [{"statements": statements}]
-        if shape == "good":
-            outputs.append({"statements": [{"verdict": 1}] * len(statements)})
+        if shape in ("good", "repeated"):
+            judged = statements[:1] * len(statements) if shape == "repeated" else statements
+            outputs.append({"statements": [{"statement": t, "verdict": 1} for t in judged]})
         finish = "MAX_TOKENS" if shape == "cut" else "STOP"
         self.trace.append(
             {"outputs": outputs, "requests": [{"status": 200, "finish_reason": finish}]}
         )
-        return 1.0 if shape == "good" else math.nan
+        return 1.0 if shape in ("good", "repeated") else math.nan
 
 
 def run(tools: list[str], schema: list[str]) -> tuple[dict[str, Any], dict[str, Traced]]:
