@@ -4,7 +4,8 @@ One container of the RAGAS judge image, its own authorisation in the pipeline le
 report. No database, no run record and no result file. Exit codes: 0 read, 1 incomplete,
 2 refused. With `--compare-formats`, the comparison of the two output formats instead; with
 `--validate-format`, the validation of the new format on cases that work today; with
-`--compare-models --stage 1|2`, the comparison of two judge models, one run per stage.
+`--compare-models --stage 1|2`, the comparison of two judge models, one run per stage; with
+`--first-session`, the one second session of stage 1.
 """
 
 import argparse
@@ -26,6 +27,8 @@ from tests.evaluation.judge.models import (
     CURRENT,
     STAGES,
     check_same_ground,
+    check_same_material,
+    first_session,
     first_stage,
 )
 from tests.evaluation.judge.validation_cases import UNITS
@@ -51,6 +54,7 @@ def _parser() -> argparse.ArgumentParser:
     asked.add_argument("--compare-models", action="store_true", help="two judge models")
     parser.add_argument("--stage", type=int, choices=tuple(STAGES), help="of --compare-models")
     parser.add_argument("--first-stage", type=Path, help="stage 2: the marked directory of stage 1")
+    parser.add_argument("--first-session", type=Path, help="stage 1 again: the first one's files")
     parser.add_argument("--cut-current", action="store_true", help="rehearsal: current model cut")
     parser.add_argument("--revision", default="rehearsal")
     parser.add_argument("--judge-model", default="gemini-3.1-flash-lite")
@@ -73,6 +77,49 @@ def _pilot_input(run: int) -> Path:
     return found[0]
 
 
+def _first_evidence() -> Path:
+    """The committed files of the first session of stage 1, also after the change is archived."""
+    pattern = "**/reports/models-stage1"
+    found = sorted((BACKEND.parent / "openspec" / "changes").glob(pattern))
+    if len(found) != 1:
+        raise HarnessRefusedError("the evidence of the first session was not found")
+    return found[0]
+
+
+def _first_session_recorded() -> bool:
+    try:
+        return _first_evidence().is_dir()
+    except HarnessRefusedError:
+        return False
+
+
+def _claim() -> Path:
+    """Left by a second session in the Git directory every worktree of this clone shares."""
+    git = BACKEND.parent / ".git"
+    if git.is_file():  # a worktree: a pointer to its own directory, which names the shared one
+        own = BACKEND.parent / git.read_text(encoding="utf-8").removeprefix("gitdir:").strip()
+        git = own / (own / "commondir").read_text(encoding="utf-8").strip()
+    if not git.is_dir():
+        raise HarnessRefusedError("there is no Git directory to claim the second session in")
+    return git / "rag-judge-second-session.claim"
+
+
+def _check_committed(directory: Path) -> None:
+    """The first session is the committed one, byte for byte, wherever it is read from."""
+    manifest = (_first_evidence() / "SHA256SUMS").read_text(encoding="utf-8")
+    for line in manifest.splitlines():
+        digest, name = line.split(maxsplit=1)
+        name = name.removeprefix("*")
+        if name == "diagnostic-run.json":
+            path = directory.resolve().parent / name
+        elif name.startswith("diagnostic/"):
+            path = directory / name.removeprefix("diagnostic/")
+        else:
+            continue
+        if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+            raise HarnessRefusedError(f"{name} of --first-session is not the committed evidence")
+
+
 @dataclass(frozen=True)
 class Asked:
     """One of the things the command does."""
@@ -91,7 +138,9 @@ def _asked(args: argparse.Namespace) -> Asked:
         planned, cap = STAGES[args.stage]
         name = f"model comparison stage {args.stage}"
         read = runs if args.stage == 1 else (2,)
-        stage_flags = ("--compare-models", str(args.stage))
+        stage_flags: tuple[str, ...] = ("--compare-models", str(args.stage))
+        if args.first_session is not None:
+            name, stage_flags = f"{name} second session", (*stage_flags, "--second-session")
         return Asked(name, "models", cap, planned, read, stage_flags)
     if args.compare_formats:
         flags = ("--compare-formats",)
@@ -108,6 +157,8 @@ def _check_options(args: argparse.Namespace) -> None:
         raise HarnessRefusedError("--compare-models and --stage go together")
     if args.first_stage is not None and args.stage != 2:
         raise HarnessRefusedError("--first-stage is only for stage 2")
+    if args.first_session is not None and args.stage != 1:
+        raise HarnessRefusedError("--first-session is only for stage 1")
     if args.compare_models and args.judge_model != CURRENT:
         raise HarnessRefusedError(f"the control of the comparison is {CURRENT}")
     if args.cut_current and not args.compare_models:
@@ -133,18 +184,47 @@ def _sent_before(path: Path, name: str) -> bool:
     )
 
 
-def _check_ground(args: argparse.Namespace, image_of: Callable[[], str]) -> None:
-    """Stage 2 only on the revision, code, image and input files of stage 1."""
-    inputs = {
+def _digests() -> dict[str, str]:
+    """The digest of each input file of stage 1, as its report records them."""
+    return {
         f"run-{run}": hashlib.sha256(_pilot_input(run).read_bytes()).hexdigest()
         for run, _ in TARGETS
     }
+
+
+def _check_second_session(args: argparse.Namespace, image_of: Callable[[], str]) -> None:
+    """Decision 37: the first session allows it, the ledger holds that run of stage 1 and no
+    other, and it asks on the same image and inputs."""
+    if args.ledger.resolve() != LEDGER.resolve():
+        raise HarnessRefusedError("a second session takes only the committed ledger")
+    if _claim().exists():
+        raise HarnessRefusedError(
+            f"a second session was already started here ({_claim()}): there is no third"
+        )
+    _check_committed(args.first_session)
+    first = first_session(args.first_session)
+    entries = json.loads(args.ledger.read_text(encoding="utf-8")).get("entries", [])
+    stage_one = f"{_asked(args).name.removesuffix(' second session')} "
+    ran = [
+        (e.get("revision"), e.get("calls"))
+        for e in entries
+        if str(e.get("note", "")).startswith(stage_one) and e.get("calls", 0) > 0
+    ]
+    if ran != [(first["revision"], first["requests"])]:
+        raise HarnessRefusedError(
+            "the ledger has to hold one run of stage 1, that of --first-session: there is no third"
+        )
+    check_same_material(args.first_session, image=image_of(), inputs=_digests())
+
+
+def _check_ground(args: argparse.Namespace, image_of: Callable[[], str]) -> None:
+    """Stage 2 only on the revision, code, image and input files of stage 1."""
     check_same_ground(
         args.first_stage,
         revision=args.revision,
         code=code_digest(),
         image=image_of(),
-        inputs=inputs,
+        inputs=_digests(),
     )
 
 
@@ -158,6 +238,14 @@ def _models_refusal(args: argparse.Namespace, cap: int, image_of: Callable[[], s
     name = _asked(args).name
     if _sent_before(args.ledger, name):
         return f"the {name} was already run: it is not retried"
+    # Whatever the ledger says: an older copy of it does not know of the first session.
+    if args.stage == 1 and args.first_session is None and _first_session_recorded():
+        return "stage 1 already has a committed first session: only --first-session can ask again"
+    if args.first_session is not None:
+        try:
+            _check_second_session(args, image_of)
+        except (HarnessRefusedError, ValueError) as refusal:
+            return str(refusal)
     if args.stage == 2:
         if args.first_stage is None:
             return "stage 2 needs --first-stage, the marked directory of stage 1"
@@ -192,6 +280,8 @@ def _show(args: argparse.Namespace, refused: str | None) -> None:
     asked = _asked(args)
     if args.compare_models:
         print(f"judge models {CURRENT} (control) and {CANDIDATE}, function call")
+    if args.first_session is not None:
+        print("second session of stage 1, read on its own beside the first; there is no third")
     if args.validate_format or args.stage == 2:
         cases = ", ".join(dict.fromkeys(case_id for case_id, _ in UNITS))
         print(f"three metrics of {cases} (input of pilot run 2; C1 and C2 are controls)")
@@ -275,14 +365,30 @@ def _execute(args: argparse.Namespace, env: Mapping[str, str], runner: Runner) -
             # Before the first request, so that a killed process leaves it spent.
             with ledger_lock(args.ledger):
                 require_budget(load_ledger(args.ledger), cap)
-                reserve_run(
-                    args.ledger,
-                    calls=cap,
-                    date=datetime.now(UTC).date().isoformat(),
-                    mode="diagnostic",
-                    revision=args.revision,
-                    note=f"{name} {directory.name}; {_judged(args)}",
-                )
+                # Again under the lock: two commands may both have passed the checks above.
+                if args.compare_models and _sent_before(args.ledger, name):
+                    raise HarnessRefusedError(f"the {name} was already run: it is not retried")
+                if args.first_session is not None:
+                    claim = _claim()
+                    try:  # exclusive: of two worktrees at once, one gets it
+                        claim.open("x", encoding="utf-8").close()
+                    except FileExistsError as taken:
+                        raise HarnessRefusedError(
+                            f"a second session was already started here ({claim})"
+                        ) from taken
+                try:
+                    reserve_run(
+                        args.ledger,
+                        calls=cap,
+                        date=datetime.now(UTC).date().isoformat(),
+                        mode="diagnostic",
+                        revision=args.revision,
+                        note=f"{name} {directory.name}; {_judged(args)}",
+                    )
+                except BaseException:
+                    if args.first_session is not None:
+                        _claim().unlink()  # nothing was reserved, so nothing will be sent
+                    raise
             reserved = True
             stage_ledger.write_text(
                 json.dumps({"authorised_total": cap, "spent": 0, "entries": []}), encoding="utf-8"
@@ -309,6 +415,8 @@ def _execute(args: argparse.Namespace, env: Mapping[str, str], runner: Runner) -
             with ledger_lock(args.ledger):
                 spent = json.loads(stage_ledger.read_text(encoding="utf-8"))["spent"]
                 settle_run(args.ledger, reserved=cap, calls=int(spent))
+            if args.first_session is not None and int(spent) == 0:
+                _claim().unlink()  # nothing was sent: it can be asked again
     report = asked.report
     written = (directory / "diagnostic" / f"{report}.json").exists()
     if result.code != 0 or not written:

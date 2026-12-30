@@ -61,3 +61,46 @@ FAILED tests/unit/test_pipeline_diagnose.py::test_the_second_stage_is_refused_on
 FAILED tests/unit/test_pipeline_diagnose.py::test_the_second_stage_is_refused_on_another_ground[change3]
 FAILED tests/unit/test_pipeline_diagnose.py::test_the_plan_of_stage_two_names_another_ground
 5 failed, 39 passed in 4.60s
+
+## Red run of the second session (task 13.10, 2026-12-30)
+
+$ uv run pytest tests/unit/test_judge_models.py -q
+E   ImportError: cannot import name 'first_session'
+1 error in 0.33s
+
+$ uv run pytest tests/unit/test_pipeline_diagnose.py -q
+E   ImportError: cannot import name 'first_session'
+1 error in 0.33s
+
+$ uv run pytest tests/unit/test_pipeline_diagnose.py -q   # reading implemented, command not yet
+FAILED tests/unit/test_pipeline_diagnose.py::test_the_second_session_reserves_its_cap_under_its_own_name
+FAILED tests/unit/test_pipeline_diagnose.py::test_a_second_session_that_sent_nothing_can_be_asked_again
+FAILED tests/unit/test_pipeline_diagnose.py::test_the_second_session_needs_the_image_and_inputs_of_the_first[change0]
+FAILED tests/unit/test_pipeline_diagnose.py::test_the_second_session_needs_the_image_and_inputs_of_the_first[change1]
+FAILED tests/unit/test_pipeline_diagnose.py::test_the_plan_of_a_second_session_says_whether_it_would_run
+FAILED tests/unit/test_pipeline_diagnose.py::test_a_second_session_can_be_rehearsed
+6 failed, 52 passed in 6.81s
+
+## Red run after the review of task 13.10 (M2 and minors, 2026-12-30)
+
+$ uv run pytest tests/unit/test_judge_models.py tests/unit/test_pipeline_diagnose.py -q
+_______ ERROR at setup of test_a_failed_container_says_where_to_look[1] _______
+tmp_path = WindowsPath('C:/Users/anico/AppData/Local/Temp/pytest-of-anico/pytest-265/test_a_failed_container_says_w0')
+______ ERROR at setup of test_a_failed_container_says_where_to_look[125] ______
+tmp_path = WindowsPath('C:/Users/anico/AppData/Local/Temp/pytest-of-anico/pytest-265/test_a_failed_container_says_w1')
+______ ERROR at setup of test_a_failed_container_says_where_to_look[137] ______
+tmp_path = WindowsPath('C:/Users/anico/AppData/Local/Temp/pytest-of-anico/pytest-265/test_a_failed_container_says_w2')
+ERROR tests/unit/test_pipeline_diagnose.py::test_it_reserves_the_cap_records_its_mode_and_settles
+ERROR tests/unit/test_pipeline_diagnose.py::test_without_authorisation_or_room_nothing_is_created[489-489-extra0]
+2 failed, 71 passed, 63 errors in 2.42s
+
+## Red run of the plain stage 1 route (re-review of task 13.10, 2026-12-30)
+
+$ uv run pytest tests/unit/test_pipeline_diagnose.py -q
+________________ test_a_failed_reservation_releases_the_claim _________________
+tmp_path = WindowsPath('C:/Users/anico/AppData/Local/Temp/pytest-of-anico/pytest-269/test_a_failed_reservation_rele0')
+    def test_a_failed_reservation_releases_the_claim(
+E        +    where exists = (WindowsPath('C:/Users/anico/AppData/Local/Temp/pytest-of-anico/pytest-269/test_a_failed_reservation_rele0') / 'claim').exists
+FAILED tests/unit/test_pipeline_diagnose.py::test_stage_one_cannot_be_asked_as_if_it_had_never_run
+FAILED tests/unit/test_pipeline_diagnose.py::test_a_failed_reservation_releases_the_claim
+2 failed, 63 passed in 9.86s

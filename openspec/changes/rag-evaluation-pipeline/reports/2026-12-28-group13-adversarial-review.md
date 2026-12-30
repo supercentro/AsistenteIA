@@ -56,3 +56,13 @@ Commit `0391e38` (types under `mypy --strict`, found by CI after the earlier rou
 Verified by the implementing session: the gate with real Docker and a scratch ledger (same ground accepted; other revision, image, absent image and other code refused; `--plan` only, nothing sent), the joint reading of two rehearsed stages accepted and refused, `pytest tests/unit` 3769 passed with the known host limits (3 failed, 4 errors), the three offline container checks, Ruff and `openspec validate --strict`. The test data of the gate was a rehearsal marked as a provider run in a temporary folder only.
 
 Notes for running: keep the same checkout and pass `--ragas-image` with the frozen tag in both stages; a change to any digested file blocks stage 2 and stage 1 is not repeated.
+
+## Task 13.10, the second session (2026-12-30)
+
+Three rounds by the same independent reviewer, on the uncommitted diff.
+
+1. **FAIL.** M1: a tuple type that `mypy --strict` would reject. M2: another copy of the ledger allowed a third run. Minor: any directory with the same revision and request count passed as the first session; its verdicts were listed without statements. All fixed.
+2. **FAIL.** Rest of M2: a plain stage 1, without `--first-session`, still ran on an older ledger. Minor: a failed reservation kept the claim; decision 37 called the clone limit accepted. All fixed.
+3. **PASS.** Merge GO (mypy read by eye only; CI confirms). Second session GO to ask for authorisation after the merge, once the owner accepts the separate-clone limit.
+
+Offline evidence: the 38 request bodies of both stages byte identical to those of `35ab40f`, and a second session sends the requests of the first; rehearsal of the second session with the committed first one, read beside it; `--plan` refusals with scratch ledgers; unit 3805 passed with the known host limits (3 failed, 4 errors); ledger and evidence unchanged; no claim file left; no provider call. Red runs in `group13-red.txt`.

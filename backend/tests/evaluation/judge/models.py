@@ -230,6 +230,47 @@ def first_stage(directory: Path) -> dict[str, Any]:
     return found
 
 
+def _verdicts(directory: Path) -> dict[str, list[dict[str, Any]]]:
+    """Each statement of a stage 1 with its verdict, by attempt: listed, they decide nothing."""
+    found: dict[str, list[dict[str, Any]]] = {}
+    try:
+        for arm in ARMS:
+            path = directory / f"trace-{arm}.json"
+            for entry in json.loads(path.read_text(encoding="utf-8")):
+                if len(outputs := entry.get("outputs") or []) > 1:
+                    judged = outputs[1].get("statements", [])
+                    found[entry["run"]] = [
+                        {"statement": item.get("statement"), "verdict": item.get("verdict")}
+                        for item in judged
+                    ]
+    except (OSError, ValueError, KeyError, AttributeError) as fault:
+        raise HarnessRefusedError(f"the trace of {directory.name} is not whole") from fault
+    return found
+
+
+def first_session(directory: Path) -> dict[str, Any]:
+    """The first session of stage 1 that allows the one second session (decision 37): real,
+    `inconclusive` for lost or unsent attempts alone. It is only read."""
+    report, found = _read(directory)
+    if (report.get("stage"), report.get("endpoint")) != (1, "provider"):
+        raise HarnessRefusedError("the first session has to be a stage 1 run against the provider")
+    if report.get("judge_model") != MODELS:
+        raise HarnessRefusedError("the first session compared other models")
+    if report.get("session") is not None:
+        raise HarnessRefusedError("a second session is not the first of another: there is no third")
+    if found["reading"] != "inconclusive":
+        reading = found["reading"]
+        raise HarnessRefusedError(f"the first session reads `{reading}`: no second session")
+    if not found["unanswered"]:
+        raise HarnessRefusedError("no attempt of the first session was lost or never sent")
+    if min(found["control_without_output"].values()) < formats.CONTROL_FAILURES:
+        raise HarnessRefusedError("the current model did not reproduce the failure on every input")
+    if any(found["breaches"]["candidate"].values()):
+        raise HarnessRefusedError("the candidate broke a rule in the first session")
+    ran = {"revision": report.get("revision"), "requests": report.get("requests")}
+    return found | ran | {"verdicts": _verdicts(directory)}
+
+
 def _record(path: Path) -> Mapping[str, Any]:
     """A JSON object of a run, the only thing the comparison of two stages reads."""
     try:
@@ -265,6 +306,54 @@ def check_same_ground(
         raise HarnessRefusedError(f"stage 1 did not run on the same {', '.join(differs)}")
 
 
+def check_same_material(first: Path, *, image: str, inputs: Mapping[str, str]) -> None:
+    """A second session asks on the judge image and the input files of the first: its code, and
+    so its revision, is new."""
+    record, report = _ground(first)
+    ran = report.get("inputs") or {}
+    same = {
+        "image": record.get("image_ragas") == image,
+        "inputs": bool(inputs) and dict(ran) == dict(inputs),
+    }
+    differs = [name for name, holds in same.items() if not holds]
+    if differs:
+        raise HarnessRefusedError(f"the first session did not run on the same {', '.join(differs)}")
+
+
+def _session(directory: Path) -> object:
+    """2 for a second session of stage 1, nothing for any other run."""
+    return _record(directory / "models.json").get("session")
+
+
+def _beside(second: Path, first: Path | None) -> dict[str, Any]:
+    """The first session, reported beside a second one that is read on its own."""
+    if first is None:
+        raise HarnessRefusedError("a second session is read with --first-session")
+    found = first_session(first)
+    record, report = _ground(second)
+    check_same_material(
+        first, image=str(record.get("image_ragas")), inputs=report.get("inputs") or {}
+    )
+    return found
+
+
+def _decided_after(first: Mapping[str, Any]) -> str:
+    return (
+        "This is the second session of stage 1, decided after the first was seen: two sessions "
+        "give the candidate two chances to be read without losses. The first (revision "
+        f"{first['revision']}) stays `inconclusive`, with {first['unanswered']} attempts lost or "
+        "never sent."
+    )
+
+
+def _show_first(first: Mapping[str, Any]) -> None:
+    print(f"first session: {first['reading']}, {first['unanswered']} attempts lost or never sent")
+    for arm, kinds in first["breaches"].items():
+        print(f"  {arm}: {', '.join(f'{len(found)} {kind}' for kind, found in kinds.items())}")
+    for label, judged in first["verdicts"].items():
+        print(f"  {label}: {' '.join(str(item['verdict']) for item in judged)}")
+
+
 def _check_both(first: Path, second: Path) -> None:
     """The two stages read together ran on the same ground, by their own records."""
     record, report = _ground(second)
@@ -281,15 +370,27 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m tests.evaluation.judge.models")
     parser.add_argument("directory", type=Path, help="with models, sheet, key and marks")
     parser.add_argument("--first-stage", type=Path, help="of a stage 2: the directory of stage 1")
+    parser.add_argument("--first-session", type=Path, help="with a second session of stage 1")
     args = parser.parse_args(argv)
     try:
         _, found = _read(args.directory)
+        # The stage 1 this reading is about: its own, or the one a stage 2 follows.
+        opening = args.directory if found["stage"] == 1 else args.first_stage
+        earlier = None
+        if opening is not None and _session(opening) is not None:
+            earlier = _beside(opening, args.first_session)
+        elif args.first_session is not None:
+            raise HarnessRefusedError("--first-session is only for a second session of stage 1")
         if found["stage"] == 1:
             found["experiment"] = experiment(found, None)
         elif args.first_stage is not None:
             first = first_stage(args.first_stage)
             _check_both(args.first_stage, args.directory)
             found["experiment"] = experiment(first, found)
+        if earlier is not None:
+            found["first_session"] = earlier
+            said = found["experiment"]["note"]
+            found["experiment"]["note"] = " ".join(filter(None, [_decided_after(earlier), said]))
     except (HarnessRefusedError, ValueError) as refusal:
         print(f"refused: {refusal}", file=sys.stderr)
         return 2
@@ -303,6 +404,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(f"experiment: {found['experiment']['row']}")
         if found["experiment"]["note"]:
             print(f"note: {found['experiment']['note']}")
+        if earlier is not None:
+            _show_first(earlier)
     else:
         print("experiment: give --first-stage for the reading of both stages")
     return 0
