@@ -10,3 +10,4 @@ backend/tests/evaluation/golden_set*/** text eol=crlf
 **/reports/diagnostic-1/** -text
 **/reports/comparison-1/** -text
 **/reports/validation-1/** -text
+**/reports/models-stage1/** -text

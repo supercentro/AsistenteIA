@@ -173,7 +173,7 @@ The owner has seen the figures of `run-2`. The changes below come from completio
     - C changes provider, client, parameter names and reasoning (`none`, required for function calls in Chat Completions). Offline, its prompts and field schema equal those of A and every other difference is listed. Finish reasons `stop` and `tool_calls` count as `STOP` and `length` as `MAX_TOKENS`. A refused parameter is not dropped in silence: the run stops and the owner is asked.
     - C runs only when B reads `does not meet` in either stage, and only after its own owner decision (a new provider receives the fictitious texts; a paid key; code to add). It is run beside A again, because the criteria compare with a control of the same session.
     - Facts read from the providers' pages on 2026-12-28: `gemini-3.5-flash-lite` is stable and has a free tier; both Gemini models think at level `minimal` by default and thinking counts against the output limit; `gpt-6-luna` costs 0.10 and 0.50 US dollars per million input and output tokens and its page states nothing on `temperature` or `top_p`; `gpt-5.4-nano` is marked deprecated. No page read gives a daily limit: the owner reads it for each model in AI Studio.
-35. **Stages and budget.** Each stage is one session with its own ledger entry and authorisation, run as an independent process, never retried.
+35. **Stages and budget.** Each stage is one session with its own ledger entry and authorisation, run as an independent process, never retried (decision 37 adds one second session of stage 1).
 
     | Stage | Content | Planned | Cap |
     |-------|---------|---------|-----|
@@ -217,6 +217,16 @@ The owner has seen the figures of `run-2`. The changes below come from completio
     - Meeting them adopts nothing. Another judge model starts a new series and needs another update and owner decision, DeepEval's judge included (out of this experiment). Group 12 is not started by it.
 
 Rejected: a full RAGAS pass as diagnostic (about 170 requests); repeating until a usable score appears; keeping every response of every request (not needed for the question).
+
+37. **Result of stage 1 and one second session** (proposed 2026-12-30, after the result was seen; approved by the owner on 2026-12-30).
+    - First session (2026-12-30, revision `35ab40f`, 33 requests, `reports/models-stage1/`): **`inconclusive`**. A, 10 attempts: 9 unusable (`follow-02` 4 cut at 4092 output tokens; `ans-hi04` 5 empty lists), 1 scored. B: 8 scored with no breach, 2 attempts of `ans-hi04` lost to HTTP 503 on the verdict request. Stage 2 is refused.
+    - **One second session of stage 1**, only because the first reads `inconclusive` for attempts lost or never sent alone: B broke no rule, technical or semantic, and A was unusable at least twice on each input. A candidate that breaks a rule gets no second session.
+    - The same stage in full: both arms, both inputs, 5 attempts each, 40 planned, cap 50, same criteria, same requests, same retries. Only what was lost is **not** run apart, and attempts of the two sessions are never pooled.
+    - It is read on its own. The first session stays `inconclusive` and is reported beside it, breaches, losses and verdicts included, with the statement that the second was decided after seeing the first: two sessions give the candidate two chances to be read without losses.
+    - There is no third session. Another `inconclusive` closes the experiment with nothing concluded.
+    - Stage 2 opens only if the second session meets; the ground of decision 35 is then the record of the second session, and the reading table applies to it.
+    - A new revision is needed, since the harness refuses a stage that already sent requests: an explicit option that names the first session's directory and checks the conditions above from its files. The judge image and the input files are those of the first session and the request bodies are checked offline to be unchanged.
+    - Ledger: its own entry and authorisation; authorised total 713 + 50 = 763. The daily limit of both models is read again.
 
 ## Risks / Trade-offs
 

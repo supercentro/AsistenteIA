@@ -370,7 +370,7 @@ No option of the pipeline or of a scorer SHALL be added to reach a candidate mod
 - **THEN** no result, reference or calibration was written
 
 ### Requirement: The model experiment runs in authorised stages
-The experiment SHALL run the two archived failing inputs first (40 planned requests, cap 50) and the validation cases and controls only when the candidate meets that stage (136 planned, cap 160). Each stage SHALL have its own authorisation and ledger entry and SHALL NOT be retried.
+The experiment SHALL run the two archived failing inputs first (40 planned requests, cap 50) and the validation cases and controls only when the candidate meets that stage (136 planned, cap 160). Each stage SHALL have its own authorisation and ledger entry and SHALL NOT be retried, save the one second session of the first stage.
 
 #### Scenario: Not authorised
 - **WHEN** a stage is asked without a standing authorisation
@@ -379,6 +379,25 @@ The experiment SHALL run the two archived failing inputs first (40 planned reque
 #### Scenario: First stage not met
 - **WHEN** the candidate reads `does not meet` or `inconclusive` on the failing inputs
 - **THEN** the second stage of that candidate is not run
+
+### Requirement: The first stage has at most one second session
+It SHALL run only when the first reads `inconclusive` for lost or unsent attempts alone, the candidate broke no rule and the current model was unusable at least twice on each input. It SHALL be the whole stage, separately authorised and recorded, read without pooling and reported beside the first. There SHALL be no third.
+
+#### Scenario: The candidate broke a rule
+- **WHEN** a second session is asked after the candidate broke a rule in the first
+- **THEN** it is refused and nothing is sent
+
+#### Scenario: Another reading of the first
+- **WHEN** the first session meets, does not meet, or its control did not reproduce the failure
+- **THEN** a second session is refused
+
+#### Scenario: A third session
+- **WHEN** a second session already sent a request
+- **THEN** another one is refused
+
+#### Scenario: The second stage after a second session
+- **WHEN** the second session meets
+- **THEN** the second stage runs on the ground of the second session
 
 ### Requirement: The second stage runs on the ground of the first
 The second stage SHALL run only when its revision, code, judge image and the input files of the first stage are those the first stage recorded. It SHALL be checked before anything is reserved and again when both stages are read together.

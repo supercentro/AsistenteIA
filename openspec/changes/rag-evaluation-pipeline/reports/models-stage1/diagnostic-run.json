@@ -1,0 +1,7 @@
+{
+ "revision": "35ab40f",
+ "code": "6190c40eae27b7bde95b0e1e4ba1b3b4fdfbedcd196be5076391d49cd90a92b4",
+ "judge_model": "gemini-3.1-flash-lite and gemini-3.5-flash-lite",
+ "image_ragas": "sha256:27cced6d65f085c3919d7e7e7498a3648db7dd1edd6d91b02298bb2e4aeb09f2",
+ "endpoint": "provider"
+}

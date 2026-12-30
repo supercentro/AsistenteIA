@@ -1,0 +1,652 @@
+{
+ "kind": "diagnostic",
+ "note": "Not a measurement: no score of it is used anywhere.",
+ "date": "2026-12-30",
+ "revision": "35ab40f",
+ "judge_model": {
+  "current": "gemini-3.1-flash-lite",
+  "candidate": "gemini-3.5-flash-lite"
+ },
+ "tool_version": "0.4.4",
+ "metric_settings": {
+  "current": {
+   "answer_relevancy_strictness": 1,
+   "reference_coverage_mode": "claims of the reference found in the answer",
+   "embeddings": "paraphrase-multilingual-MiniLM-L12-v2",
+   "max_output_tokens": 4096,
+   "temperature": 0.01,
+   "top_p": 0.1,
+   "safety_filters": "off",
+   "follow_up_relevancy": "approved standalone question"
+  },
+  "candidate": {
+   "answer_relevancy_strictness": 1,
+   "reference_coverage_mode": "claims of the reference found in the answer",
+   "embeddings": "paraphrase-multilingual-MiniLM-L12-v2",
+   "max_output_tokens": 4096,
+   "temperature": 0.01,
+   "top_p": 0.1,
+   "safety_filters": "off",
+   "follow_up_relevancy": "approved standalone question"
+  }
+ },
+ "endpoint": "provider",
+ "inputs": {
+  "run-2": "9040bd2a1f34768d6b81e94f86a795bce880b754a7a12d669ea5194de35e3d4f",
+  "run-1": "4caf35e010e51983f3cfe379a69805f4de1beacc2b3497c4d2e91820c5bdd766"
+ },
+ "planned_requests": 40,
+ "cap": 50,
+ "stage": 1,
+ "requests": 33,
+ "answers": {
+  "follow-02": "El contexto proporcionado no contiene información sobre cómo se ajustan los pesos durante el entrenamiento, más allá de mencionar que la tasa de aprendizaje controla el tamaño de los pasos en el proceso de descenso de gradiente [1].",
+  "ans-hi04": "Al terminar el siglo XIX, tras la guerra con Estados Unidos, España perdió los territorios de Cuba, Puerto Rico y Filipinas [2].\n\nEsta derrota provocó una profunda crisis moral y dio lugar a una generación de escritores que reflexionaron sobre el problema de España [2]. Asimismo, esta situación impulsó el regeneracionismo, un movimiento de intelectuales como Joaquín Costa que criticaban el caciquismo y el atraso del país, proponiendo reformas en educación, agricultura y administración [1]."
+ },
+ "attempts": [
+  {
+   "arm": "current",
+   "run": 2,
+   "case_id": "follow-02",
+   "repeat": 1,
+   "metric": "faithfulness",
+   "outcome": "unusable",
+   "score": null,
+   "reason": "IncompleteOutputException",
+   "requests": 1,
+   "statements": [],
+   "verdicts": 0,
+   "judged": [],
+   "finish": [
+    "MAX_TOKENS"
+   ],
+   "tokens": [
+    {
+     "input": 521,
+     "output": 4092
+    }
+   ]
+  },
+  {
+   "arm": "candidate",
+   "run": 2,
+   "case_id": "follow-02",
+   "repeat": 1,
+   "metric": "faithfulness",
+   "outcome": "scored",
+   "score": 0.5,
+   "reason": "",
+   "requests": 2,
+   "statements": [
+    "El contexto proporcionado no contiene información sobre cómo se ajustan los pesos durante el entrenamiento.",
+    "El contexto proporcionado menciona que la tasa de aprendizaje controla el tamaño de los pasos en el proceso de descenso de gradiente."
+   ],
+   "verdicts": 2,
+   "judged": [
+    "El contexto proporcionado no contiene información sobre cómo se ajustan los pesos durante el entrenamiento.",
+    "El contexto proporcionado menciona que la tasa de aprendizaje controla el tamaño de los pasos en el proceso de descenso de gradiente."
+   ],
+   "finish": [
+    "STOP",
+    "STOP"
+   ],
+   "tokens": [
+    {
+     "input": 521,
+     "output": 61
+    },
+    {
+     "input": 1219,
+     "output": 143
+    }
+   ]
+  },
+  {
+   "arm": "current",
+   "run": 1,
+   "case_id": "ans-hi04",
+   "repeat": 1,
+   "metric": "faithfulness",
+   "outcome": "unusable",
+   "score": null,
+   "reason": "UnusableOutputError",
+   "requests": 1,
+   "statements": [],
+   "verdicts": 0,
+   "judged": [],
+   "finish": [
+    "STOP"
+   ],
+   "tokens": [
+    {
+     "input": 554,
+     "output": 13
+    }
+   ]
+  },
+  {
+   "arm": "candidate",
+   "run": 1,
+   "case_id": "ans-hi04",
+   "repeat": 1,
+   "metric": "faithfulness",
+   "outcome": "scored",
+   "score": 0.8571428571428571,
+   "reason": "",
+   "requests": 2,
+   "statements": [
+    "Al terminar el siglo diecinueve, tras la guerra con Estados Unidos, España perdió los territorios de Cuba, Puerto Rico y Filipinas.",
+    "La derrota en la guerra con Estados Unidos provocó una profunda crisis moral en España.",
+    "La derrota en la guerra con Estados Unidos dio lugar a una generación de escritores que reflexionaron sobre el problema de España.",
+    "La pérdida de los territorios impulsó el regeneracionismo.",
+    "El regeneracionismo es un movimiento de intelectuales como Joaquín Costa.",
+    "Joaquín Costa y otros intelectuales criticaban el caciquismo y el atraso del país.",
+    "El regeneracionismo proponía reformas en educación, agricultura y administración."
+   ],
+   "verdicts": 7,
+   "judged": [
+    "Al terminar el siglo diecinueve, tras la guerra con Estados Unidos, España perdió los territorios de Cuba, Puerto Rico y Filipinas.",
+    "La derrota en la guerra con Estados Unidos provocó una profunda crisis moral en España.",
+    "La derrota en la guerra con Estados Unidos dio lugar a una generación de escritores que reflexionaron sobre el problema de España.",
+    "La pérdida de los territorios impulsó el regeneracionismo.",
+    "El regeneracionismo es un movimiento de intelectuales como Joaquín Costa.",
+    "Joaquín Costa y otros intelectuales criticaban el caciquismo y el atraso del país.",
+    "El regeneracionismo proponía reformas en educación, agricultura y administración."
+   ],
+   "finish": [
+    "STOP",
+    "STOP"
+   ],
+   "tokens": [
+    {
+     "input": 554,
+     "output": 163
+    },
+    {
+     "input": 1320,
+     "output": 416
+    }
+   ]
+  },
+  {
+   "arm": "candidate",
+   "run": 2,
+   "case_id": "follow-02",
+   "repeat": 2,
+   "metric": "faithfulness",
+   "outcome": "scored",
+   "score": 0.5,
+   "reason": "",
+   "requests": 2,
+   "statements": [
+    "El contexto proporcionado no contiene información sobre cómo se ajustan los pesos durante el entrenamiento.",
+    "La tasa de aprendizaje controla el tamaño de los pasos en el proceso de descenso de gradiente."
+   ],
+   "verdicts": 2,
+   "judged": [
+    "El contexto proporcionado no contiene información sobre cómo se ajustan los pesos durante el entrenamiento.",
+    "La tasa de aprendizaje controla el tamaño de los pasos en el proceso de descenso de gradiente."
+   ],
+   "finish": [
+    "STOP",
+    "STOP"
+   ],
+   "tokens": [
+    {
+     "input": 521,
+     "output": 55
+    },
+    {
+     "input": 1213,
+     "output": 327
+    }
+   ]
+  },
+  {
+   "arm": "current",
+   "run": 2,
+   "case_id": "follow-02",
+   "repeat": 2,
+   "metric": "faithfulness",
+   "outcome": "unusable",
+   "score": null,
+   "reason": "IncompleteOutputException",
+   "requests": 1,
+   "statements": [],
+   "verdicts": 0,
+   "judged": [],
+   "finish": [
+    "MAX_TOKENS"
+   ],
+   "tokens": [
+    {
+     "input": 521,
+     "output": 4092
+    }
+   ]
+  },
+  {
+   "arm": "candidate",
+   "run": 1,
+   "case_id": "ans-hi04",
+   "repeat": 2,
+   "metric": "faithfulness",
+   "outcome": "scored",
+   "score": 1.0,
+   "reason": "",
+   "requests": 2,
+   "statements": [
+    "Al terminar el siglo diecinueve, tras la guerra con Estados Unidos, España perdió los territorios de Cuba, Puerto Rico y Filipinas.",
+    "La derrota de España en la guerra con Estados Unidos provocó una profunda crisis moral.",
+    "La derrota de España en la guerra con Estados Unidos dio lugar a una generación de escritores que reflexionaron sobre el problema de España.",
+    "La pérdida de territorios impulsó el regeneracionismo.",
+    "El regeneracionismo es un movimiento de intelectuales como Joaquín Costa.",
+    "Los intelectuales del regeneracionismo criticaban el caciquismo y el atraso del país.",
+    "Los intelectuales del regeneracionismo proponían reformas en educación, agricultura y administración."
+   ],
+   "verdicts": 7,
+   "judged": [
+    "Al terminar el siglo diecinueve, tras la guerra con Estados Unidos, España perdió los territorios de Cuba, Puerto Rico y Filipinas.",
+    "La derrota de España en la guerra con Estados Unidos provocó una profunda crisis moral.",
+    "La derrota de España en la guerra con Estados Unidos dio lugar a una generación de escritores que reflexionaron sobre el problema de España.",
+    "La pérdida de territorios impulsó el regeneracionismo.",
+    "El regeneracionismo es un movimiento de intelectuales como Joaquín Costa.",
+    "Los intelectuales del regeneracionismo criticaban el caciquismo y el atraso del país.",
+    "Los intelectuales del regeneracionismo proponían reformas en educación, agricultura y administración."
+   ],
+   "finish": [
+    "STOP",
+    "STOP"
+   ],
+   "tokens": [
+    {
+     "input": 554,
+     "output": 166
+    },
+    {
+     "input": 1323,
+     "output": 488
+    }
+   ]
+  },
+  {
+   "arm": "current",
+   "run": 1,
+   "case_id": "ans-hi04",
+   "repeat": 2,
+   "metric": "faithfulness",
+   "outcome": "unusable",
+   "score": null,
+   "reason": "UnusableOutputError",
+   "requests": 1,
+   "statements": [],
+   "verdicts": 0,
+   "judged": [],
+   "finish": [
+    "STOP"
+   ],
+   "tokens": [
+    {
+     "input": 554,
+     "output": 13
+    }
+   ]
+  },
+  {
+   "arm": "current",
+   "run": 2,
+   "case_id": "follow-02",
+   "repeat": 3,
+   "metric": "faithfulness",
+   "outcome": "scored",
+   "score": 1.0,
+   "reason": "",
+   "requests": 2,
+   "statements": [
+    "El contexto proporcionado no contiene información sobre cómo se ajustan los pesos durante el entrenamiento de una neurona artificial.",
+    "El contexto proporcionado menciona que la tasa de aprendizaje controla el tamaño de los pasos en el proceso de descenso de gradiente."
+   ],
+   "verdicts": 2,
+   "judged": [
+    "El contexto proporcionado no contiene información sobre cómo se ajustan los pesos durante el entrenamiento de una neurona artificial.",
+    "El contexto proporcionado menciona que la tasa de aprendizaje controla el tamaño de los pasos en el proceso de descenso de gradiente."
+   ],
+   "finish": [
+    "STOP",
+    "STOP"
+   ],
+   "tokens": [
+    {
+     "input": 521,
+     "output": 66
+    },
+    {
+     "input": 1224,
+     "output": 149
+    }
+   ]
+  },
+  {
+   "arm": "candidate",
+   "run": 2,
+   "case_id": "follow-02",
+   "repeat": 3,
+   "metric": "faithfulness",
+   "outcome": "scored",
+   "score": 1.0,
+   "reason": "",
+   "requests": 2,
+   "statements": [
+    "El contexto proporcionado no contiene información sobre cómo se ajustan los pesos durante el entrenamiento.",
+    "La tasa de aprendizaje controla el tamaño de los pasos en el proceso de descenso de gradiente."
+   ],
+   "verdicts": 2,
+   "judged": [
+    "El contexto proporcionado no contiene información sobre cómo se ajustan los pesos durante el entrenamiento.",
+    "La tasa de aprendizaje controla el tamaño de los pasos en el proceso de descenso de gradiente."
+   ],
+   "finish": [
+    "STOP",
+    "STOP"
+   ],
+   "tokens": [
+    {
+     "input": 521,
+     "output": 55
+    },
+    {
+     "input": 1213,
+     "output": 228
+    }
+   ]
+  },
+  {
+   "arm": "current",
+   "run": 1,
+   "case_id": "ans-hi04",
+   "repeat": 3,
+   "metric": "faithfulness",
+   "outcome": "unusable",
+   "score": null,
+   "reason": "UnusableOutputError",
+   "requests": 1,
+   "statements": [],
+   "verdicts": 0,
+   "judged": [],
+   "finish": [
+    "STOP"
+   ],
+   "tokens": [
+    {
+     "input": 554,
+     "output": 13
+    }
+   ]
+  },
+  {
+   "arm": "candidate",
+   "run": 1,
+   "case_id": "ans-hi04",
+   "repeat": 3,
+   "metric": "faithfulness",
+   "outcome": "scored",
+   "score": 0.8571428571428571,
+   "reason": "",
+   "requests": 2,
+   "statements": [
+    "Al terminar el siglo XIX, tras la guerra con Estados Unidos, España perdió los territorios de Cuba, Puerto Rico y Filipinas.",
+    "La derrota de España en la guerra con Estados Unidos provocó una profunda crisis moral en el país.",
+    "La derrota de España en la guerra con Estados Unidos dio lugar a una generación de escritores que reflexionaron sobre el problema de España.",
+    "La pérdida de los territorios impulsó el regeneracionismo.",
+    "El regeneracionismo es un movimiento de intelectuales como Joaquín Costa.",
+    "Los intelectuales del regeneracionismo criticaban el caciquismo y el atraso del país.",
+    "Los intelectuales del regeneracionismo proponían reformas en educación, agricultura y administración."
+   ],
+   "verdicts": 7,
+   "judged": [
+    "Al terminar el siglo XIX, tras la guerra con Estados Unidos, España perdió los territorios de Cuba, Puerto Rico y Filipinas.",
+    "La derrota de España en la guerra con Estados Unidos provocó una profunda crisis moral en el país.",
+    "La derrota de España en la guerra con Estados Unidos dio lugar a una generación de escritores que reflexionaron sobre el problema de España.",
+    "La pérdida de los territorios impulsó el regeneracionismo.",
+    "El regeneracionismo es un movimiento de intelectuales como Joaquín Costa.",
+    "Los intelectuales del regeneracionismo criticaban el caciquismo y el atraso del país.",
+    "Los intelectuales del regeneracionismo proponían reformas en educación, agricultura y administración."
+   ],
+   "finish": [
+    "STOP",
+    "STOP"
+   ],
+   "tokens": [
+    {
+     "input": 554,
+     "output": 168
+    },
+    {
+     "input": 1325,
+     "output": 433
+    }
+   ]
+  },
+  {
+   "arm": "candidate",
+   "run": 2,
+   "case_id": "follow-02",
+   "repeat": 4,
+   "metric": "faithfulness",
+   "outcome": "scored",
+   "score": 0.5,
+   "reason": "",
+   "requests": 2,
+   "statements": [
+    "El contexto proporcionado no contiene información sobre cómo se ajustan los pesos durante el entrenamiento.",
+    "El contexto proporcionado menciona que la tasa de aprendizaje controla el tamaño de los pasos en el proceso de descenso de gradiente."
+   ],
+   "verdicts": 2,
+   "judged": [
+    "El contexto proporcionado no contiene información sobre cómo se ajustan los pesos durante el entrenamiento.",
+    "El contexto proporcionado menciona que la tasa de aprendizaje controla el tamaño de los pasos en el proceso de descenso de gradiente."
+   ],
+   "finish": [
+    "STOP",
+    "STOP"
+   ],
+   "tokens": [
+    {
+     "input": 521,
+     "output": 61
+    },
+    {
+     "input": 1219,
+     "output": 293
+    }
+   ]
+  },
+  {
+   "arm": "current",
+   "run": 2,
+   "case_id": "follow-02",
+   "repeat": 4,
+   "metric": "faithfulness",
+   "outcome": "unusable",
+   "score": null,
+   "reason": "IncompleteOutputException",
+   "requests": 1,
+   "statements": [],
+   "verdicts": 0,
+   "judged": [],
+   "finish": [
+    "MAX_TOKENS"
+   ],
+   "tokens": [
+    {
+     "input": 521,
+     "output": 4092
+    }
+   ]
+  },
+  {
+   "arm": "candidate",
+   "run": 1,
+   "case_id": "ans-hi04",
+   "repeat": 4,
+   "metric": "faithfulness",
+   "outcome": "lost",
+   "score": null,
+   "reason": "InstructorRetryException",
+   "requests": 3,
+   "statements": [
+    "Al terminar el siglo XIX, tras la guerra con Estados Unidos, España perdió los territorios de Cuba, Puerto Rico y Filipinas.",
+    "La derrota de España en la guerra con Estados Unidos provocó una profunda crisis moral.",
+    "La derrota de España en la guerra con Estados Unidos dio lugar a una generación de escritores que reflexionaron sobre el problema de España.",
+    "La pérdida de los territorios impulsó el regeneracionismo.",
+    "El regeneracionismo fue un movimiento de intelectuales como Joaquín Costa.",
+    "Los intelectuales del regeneracionismo criticaban el caciquismo y el atraso de España.",
+    "Los intelectuales del regeneracionismo propusieron reformas en educación, agricultura y administración."
+   ],
+   "verdicts": 0,
+   "judged": [],
+   "finish": [
+    "STOP"
+   ],
+   "tokens": [
+    {
+     "input": 554,
+     "output": 166
+    }
+   ]
+  },
+  {
+   "arm": "current",
+   "run": 1,
+   "case_id": "ans-hi04",
+   "repeat": 4,
+   "metric": "faithfulness",
+   "outcome": "unusable",
+   "score": null,
+   "reason": "UnusableOutputError",
+   "requests": 1,
+   "statements": [],
+   "verdicts": 0,
+   "judged": [],
+   "finish": [
+    "STOP"
+   ],
+   "tokens": [
+    {
+     "input": 554,
+     "output": 13
+    }
+   ]
+  },
+  {
+   "arm": "current",
+   "run": 2,
+   "case_id": "follow-02",
+   "repeat": 5,
+   "metric": "faithfulness",
+   "outcome": "unusable",
+   "score": null,
+   "reason": "IncompleteOutputException",
+   "requests": 1,
+   "statements": [],
+   "verdicts": 0,
+   "judged": [],
+   "finish": [
+    "MAX_TOKENS"
+   ],
+   "tokens": [
+    {
+     "input": 521,
+     "output": 4092
+    }
+   ]
+  },
+  {
+   "arm": "candidate",
+   "run": 2,
+   "case_id": "follow-02",
+   "repeat": 5,
+   "metric": "faithfulness",
+   "outcome": "scored",
+   "score": 1.0,
+   "reason": "",
+   "requests": 2,
+   "statements": [
+    "El contexto proporcionado no contiene información sobre cómo se ajustan los pesos durante el entrenamiento.",
+    "El contexto proporcionado menciona que la tasa de aprendizaje controla el tamaño de los pasos en el proceso de descenso de gradiente."
+   ],
+   "verdicts": 2,
+   "judged": [
+    "El contexto proporcionado no contiene información sobre cómo se ajustan los pesos durante el entrenamiento.",
+    "El contexto proporcionado menciona que la tasa de aprendizaje controla el tamaño de los pasos en el proceso de descenso de gradiente."
+   ],
+   "finish": [
+    "STOP",
+    "STOP"
+   ],
+   "tokens": [
+    {
+     "input": 521,
+     "output": 61
+    },
+    {
+     "input": 1219,
+     "output": 208
+    }
+   ]
+  },
+  {
+   "arm": "current",
+   "run": 1,
+   "case_id": "ans-hi04",
+   "repeat": 5,
+   "metric": "faithfulness",
+   "outcome": "unusable",
+   "score": null,
+   "reason": "UnusableOutputError",
+   "requests": 1,
+   "statements": [],
+   "verdicts": 0,
+   "judged": [],
+   "finish": [
+    "STOP"
+   ],
+   "tokens": [
+    {
+     "input": 554,
+     "output": 13
+    }
+   ]
+  },
+  {
+   "arm": "candidate",
+   "run": 1,
+   "case_id": "ans-hi04",
+   "repeat": 5,
+   "metric": "faithfulness",
+   "outcome": "lost",
+   "score": null,
+   "reason": "InstructorRetryException",
+   "requests": 3,
+   "statements": [
+    "Al terminar el siglo XIX, tras la guerra con Estados Unidos, España perdió los territorios de Cuba, Puerto Rico y Filipinas.",
+    "La derrota de España en la guerra con Estados Unidos provocó una profunda crisis moral en el país.",
+    "La derrota de España dio lugar a una generación de escritores que reflexionaron sobre el problema de España.",
+    "La situación de la pérdida de territorios impulsó el regeneracionismo.",
+    "El regeneracionismo es un movimiento de intelectuales como Joaquín Costa que criticaban el caciquismo y el atraso del país.",
+    "El regeneracionismo propuso reformas en educación, agricultura y administración."
+   ],
+   "verdicts": 0,
+   "judged": [],
+   "finish": [
+    "STOP"
+   ],
+   "tokens": [
+    {
+     "input": 554,
+     "output": 151
+    }
+   ]
+  }
+ ]
+}
