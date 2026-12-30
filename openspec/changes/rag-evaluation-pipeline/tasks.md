@@ -105,7 +105,7 @@ No task of groups 0 to 9, except 9.8, calls Gemini or changes `.github/`. Tests 
 - [x] 13.8 Stage 2 on the ground of stage 1: revision, code, image and inputs checked before reserving and when reading both stages; failing test first, incremental review (before 13.4)
 - [x] 13.4 The owner reads the daily limit of both models; with authorisation, stage 1 once (cap 50), blind sheet, reading
 - [ ] 13.9 Record the first session (`inconclusive`) and its evidence, ledger 730/713, by Pull Request
-- [ ] 13.10 Once decision 37 is approved: failing tests, then the second session option and its conditions; offline check that the request bodies are unchanged, rehearsal, gates, independent review, Pull Request
+- [x] 13.10 Once decision 37 is approved: failing tests, then the second session option and its conditions; offline check that the request bodies are unchanged, rehearsal, gates, independent review, Pull Request
 - [ ] 13.11 With another authorisation (ledger 763) and the daily limits read again: second session once (cap 50), blind sheet, reading beside the first
 - [ ] 13.5 Only if B meets stage 1: with another authorisation, stage 2 once (cap 160), blind sheet, reading
 - [ ] 13.6 Only if B does not meet and the owner approves OpenAI: plan its client with another update of the tasks, then A and C by the same stages
