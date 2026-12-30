@@ -1,0 +1,136 @@
+{
+ "stage": 1,
+ "reading": "inconclusive",
+ "control_without_output": {
+  "follow-02": 4,
+  "ans-hi04": 5
+ },
+ "unanswered": 2,
+ "faults": [
+  {
+   "arm": "current",
+   "case_id": "follow-02",
+   "repeat": 1,
+   "fault": "no usable output"
+  },
+  {
+   "arm": "current",
+   "case_id": "ans-hi04",
+   "repeat": 1,
+   "fault": "no usable output"
+  },
+  {
+   "arm": "current",
+   "case_id": "follow-02",
+   "repeat": 2,
+   "fault": "no usable output"
+  },
+  {
+   "arm": "current",
+   "case_id": "ans-hi04",
+   "repeat": 2,
+   "fault": "no usable output"
+  },
+  {
+   "arm": "current",
+   "case_id": "ans-hi04",
+   "repeat": 3,
+   "fault": "no usable output"
+  },
+  {
+   "arm": "current",
+   "case_id": "follow-02",
+   "repeat": 4,
+   "fault": "no usable output"
+  },
+  {
+   "arm": "current",
+   "case_id": "ans-hi04",
+   "repeat": 4,
+   "fault": "no usable output"
+  },
+  {
+   "arm": "current",
+   "case_id": "follow-02",
+   "repeat": 5,
+   "fault": "no usable output"
+  },
+  {
+   "arm": "current",
+   "case_id": "ans-hi04",
+   "repeat": 5,
+   "fault": "no usable output"
+  }
+ ],
+ "candidate_unanswered": 2,
+ "kind": null,
+ "breaches": {
+  "current": {
+   "technical": [
+    {
+     "arm": "current",
+     "case_id": "follow-02",
+     "repeat": 1,
+     "fault": "no usable output"
+    },
+    {
+     "arm": "current",
+     "case_id": "ans-hi04",
+     "repeat": 1,
+     "fault": "no usable output"
+    },
+    {
+     "arm": "current",
+     "case_id": "follow-02",
+     "repeat": 2,
+     "fault": "no usable output"
+    },
+    {
+     "arm": "current",
+     "case_id": "ans-hi04",
+     "repeat": 2,
+     "fault": "no usable output"
+    },
+    {
+     "arm": "current",
+     "case_id": "ans-hi04",
+     "repeat": 3,
+     "fault": "no usable output"
+    },
+    {
+     "arm": "current",
+     "case_id": "follow-02",
+     "repeat": 4,
+     "fault": "no usable output"
+    },
+    {
+     "arm": "current",
+     "case_id": "ans-hi04",
+     "repeat": 4,
+     "fault": "no usable output"
+    },
+    {
+     "arm": "current",
+     "case_id": "follow-02",
+     "repeat": 5,
+     "fault": "no usable output"
+    },
+    {
+     "arm": "current",
+     "case_id": "ans-hi04",
+     "repeat": 5,
+     "fault": "no usable output"
+    }
+   ],
+   "semantic": []
+  },
+  "candidate": {
+   "technical": [],
+   "semantic": []
+  }
+ },
+ "experiment": {
+  "row": "Nothing is concluded and the other provider is not run",
+  "note": null
+ }
+}

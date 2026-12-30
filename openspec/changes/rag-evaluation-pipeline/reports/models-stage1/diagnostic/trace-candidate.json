@@ -1,0 +1,609 @@
+[
+ {
+  "run": "candidate/run-2/1",
+  "case_id": "follow-02",
+  "metric": "faithfulness",
+  "score": 0.5,
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-30T20:45:01.691564+00:00",
+    "duration_ms": 1500.6,
+    "status": 200,
+    "tokens": {
+     "input": 521,
+     "output": 61
+    },
+    "finish_reason": "STOP"
+   },
+   {
+    "attempt": 1,
+    "started_at": "2026-12-30T20:45:09.207536+00:00",
+    "duration_ms": 3073.6,
+    "status": 200,
+    "tokens": {
+     "input": 1219,
+     "output": 143
+    },
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "El contexto proporcionado no contiene información sobre cómo se ajustan los pesos durante el entrenamiento.",
+     "El contexto proporcionado menciona que la tasa de aprendizaje controla el tamaño de los pasos en el proceso de descenso de gradiente."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "El contexto proporcionado no contiene información sobre cómo se ajustan los pesos durante el entrenamiento.",
+      "reason": "El contexto no proporciona información sobre cómo se ajustan los pesos durante el entrenamiento, más allá de mencionar que la regularización L2 penaliza los pesos grandes.",
+      "verdict": 0
+     },
+     {
+      "statement": "El contexto proporcionado menciona que la tasa de aprendizaje controla el tamaño de los pasos en el proceso de descenso de gradiente.",
+      "reason": "El contexto dice explícitamente que la tasa de aprendizaje controla el tamaño de cada paso del descenso de gradiente.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "candidate/run-1/1",
+  "case_id": "ans-hi04",
+  "metric": "faithfulness",
+  "score": 0.8571428571428571,
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-30T20:45:25.243869+00:00",
+    "duration_ms": 1575.5,
+    "status": 200,
+    "tokens": {
+     "input": 554,
+     "output": 163
+    },
+    "finish_reason": "STOP"
+   },
+   {
+    "attempt": 1,
+    "started_at": "2026-12-30T20:45:32.829350+00:00",
+    "duration_ms": 3863.6,
+    "status": 200,
+    "tokens": {
+     "input": 1320,
+     "output": 416
+    },
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "Al terminar el siglo diecinueve, tras la guerra con Estados Unidos, España perdió los territorios de Cuba, Puerto Rico y Filipinas.",
+     "La derrota en la guerra con Estados Unidos provocó una profunda crisis moral en España.",
+     "La derrota en la guerra con Estados Unidos dio lugar a una generación de escritores que reflexionaron sobre el problema de España.",
+     "La pérdida de los territorios impulsó el regeneracionismo.",
+     "El regeneracionismo es un movimiento de intelectuales como Joaquín Costa.",
+     "Joaquín Costa y otros intelectuales criticaban el caciquismo y el atraso del país.",
+     "El regeneracionismo proponía reformas en educación, agricultura y administración."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "Al terminar el siglo diecinueve, tras la guerra con Estados Unidos, España perdió los territorios de Cuba, Puerto Rico y Filipinas.",
+      "reason": "El texto indica que el desastre de 1898 supuso la pérdida de Cuba, Puerto Rico y Filipinas tras la guerra con Estados Unidos.",
+      "verdict": 1
+     },
+     {
+      "statement": "La derrota en la guerra con Estados Unidos provocó una profunda crisis moral en España.",
+      "reason": "El texto afirma directamente que la derrota produjo una profunda crisis moral.",
+      "verdict": 1
+     },
+     {
+      "statement": "La derrota en la guerra con Estados Unidos dio lugar a una generación de escritores que reflexionaron sobre el problema de España.",
+      "reason": "El texto dice que la derrota dio origen a la generación de escritores que reflexionaron sobre el problema de España.",
+      "verdict": 1
+     },
+     {
+      "statement": "La pérdida de los territorios impulsó el regeneracionismo.",
+      "reason": "El texto menciona que el regeneracionismo criticaba el atraso del país tras 1898, pero no establece explícitamente que la pérdida de los territorios haya impulsado el regeneracionismo.",
+      "verdict": 0
+     },
+     {
+      "statement": "El regeneracionismo es un movimiento de intelectuales como Joaquín Costa.",
+      "reason": "El texto dice que el regeneracionismo agrupó a intelectuales como Joaquín Costa.",
+      "verdict": 1
+     },
+     {
+      "statement": "Joaquín Costa y otros intelectuales criticaban el caciquismo y el atraso del país.",
+      "reason": "El texto menciona que Joaquín Costa y otros intelectuales criticaban el caciquismo y el atraso del país.",
+      "verdict": 1
+     },
+     {
+      "statement": "El regeneracionismo proponía reformas en educación, agricultura y administración.",
+      "reason": "El texto afirma que proponían reformas en la educación, la agricultura y la administración.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "candidate/run-2/2",
+  "case_id": "follow-02",
+  "metric": "faithfulness",
+  "score": 0.5,
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-30T20:45:42.732791+00:00",
+    "duration_ms": 4379.2,
+    "status": 200,
+    "tokens": {
+     "input": 521,
+     "output": 55
+    },
+    "finish_reason": "STOP"
+   },
+   {
+    "attempt": 1,
+    "started_at": "2026-12-30T20:45:53.120870+00:00",
+    "duration_ms": 4957.3,
+    "status": 200,
+    "tokens": {
+     "input": 1213,
+     "output": 327
+    },
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "El contexto proporcionado no contiene información sobre cómo se ajustan los pesos durante el entrenamiento.",
+     "La tasa de aprendizaje controla el tamaño de los pasos en el proceso de descenso de gradiente."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "El contexto proporcionado no contiene información sobre cómo se ajustan los pesos durante el entrenamiento.",
+      "reason": "El contexto menciona que la regularización L2 penaliza los pesos grandes del modelo, pero no detalla cómo se ajustan los pesos durante todo el entrenamiento. Sin embargo, dado que el contexto sí menciona el ajuste mediante penalización de pesos grandes, la afirmación sobre la ausencia total de información puede ser debatible, pero examinando estrictamente: el contexto menciona la regularización L2 que penaliza los pesos grandes, por lo que sí hay cierta mención sobre los pesos. No obstante, el enunciado dice que no contiene información sobre cómo se ajustan los pesos, lo cual es verdadero ya que solo dice que se penalizan los pesos grandes, no cómo se ajustan. Espera, el contexto dice que la tasa de aprendizaje controla el tamaño del paso del descenso de gradiente (lo cual ajusta los pesos). Por tanto, la afirmación de que el contexto no contiene información sobre cómo se ajustan los pesos es falsa, porque el descenso de gradiente es el método de ajuste y la tasa de aprendizaje controla sus pasos. Por ende, la sentencia es falsa (verdict 0).",
+      "verdict": 0
+     },
+     {
+      "statement": "La tasa de aprendizaje controla el tamaño de los pasos en el proceso de descenso de gradiente.",
+      "reason": "El texto afirma explícitamente que la tasa de aprendizaje controla el tamaño de cada paso del descenso de gradiente.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "candidate/run-1/2",
+  "case_id": "ans-hi04",
+  "metric": "faithfulness",
+  "score": 1.0,
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-30T20:46:24.495075+00:00",
+    "duration_ms": 4147.3,
+    "status": 200,
+    "tokens": {
+     "input": 554,
+     "output": 166
+    },
+    "finish_reason": "STOP"
+   },
+   {
+    "attempt": 1,
+    "started_at": "2026-12-30T20:46:34.655962+00:00",
+    "duration_ms": 3589.0,
+    "status": 200,
+    "tokens": {
+     "input": 1323,
+     "output": 488
+    },
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "Al terminar el siglo diecinueve, tras la guerra con Estados Unidos, España perdió los territorios de Cuba, Puerto Rico y Filipinas.",
+     "La derrota de España en la guerra con Estados Unidos provocó una profunda crisis moral.",
+     "La derrota de España en la guerra con Estados Unidos dio lugar a una generación de escritores que reflexionaron sobre el problema de España.",
+     "La pérdida de territorios impulsó el regeneracionismo.",
+     "El regeneracionismo es un movimiento de intelectuales como Joaquín Costa.",
+     "Los intelectuales del regeneracionismo criticaban el caciquismo y el atraso del país.",
+     "Los intelectuales del regeneracionismo proponían reformas en educación, agricultura y administración."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "Al terminar el siglo diecinueve, tras la guerra con Estados Unidos, España perdió los territorios de Cuba, Puerto Rico y Filipinas.",
+      "reason": "El contexto indica que el desastre de 1898 supuso la pérdida de Cuba, Puerto Rico y Filipinas tras la guerra con Estados Unidos.",
+      "verdict": 1
+     },
+     {
+      "statement": "La derrota de España en la guerra con Estados Unidos provocó una profunda crisis moral.",
+      "reason": "El contexto menciona explícitamente que la derrota produjo una profunda crisis moral.",
+      "verdict": 1
+     },
+     {
+      "statement": "La derrota de España en la guerra con Estados Unidos dio lugar a una generación de escritores que reflexionaron sobre el problema de España.",
+      "reason": "El texto afirma directamente que la derrota dio origen a la generación de escritores que reflexionaron sobre el problema de España.",
+      "verdict": 1
+     },
+     {
+      "statement": "La pérdida de territorios impulsó el regeneracionismo.",
+      "reason": "El contexto señala que el regeneracionismo agrupó a intelectuales que criticaban el atraso del país tras 1898, conectando la pérdida y el atraso con este movimiento, pero no dice explícitamente que la pérdida de territorios lo impulsó, aunque se puede inferir del contexto temporal y temático. Espera, el texto dice que el regeneracionismo agrupó a intelectuales que criticaban el atraso del país tras 1898. Por lo tanto, se puede inferir directamente.",
+      "verdict": 1
+     },
+     {
+      "statement": "El regeneracionismo es un movimiento de intelectuales como Joaquín Costa.",
+      "reason": "El texto dice literalmente que el regeneracionismo agrupó a intelectuales como Joaquín Costa.",
+      "verdict": 1
+     },
+     {
+      "statement": "Los intelectuales del regeneracionismo criticaban el caciquismo y el atraso del país.",
+      "reason": "El texto indica explícitamente que criticaban el caciquismo y el atraso del país.",
+      "verdict": 1
+     },
+     {
+      "statement": "Los intelectuales del regeneracionismo proponían reformas en educación, agricultura y administración.",
+      "reason": "El contexto señala que proponían reformas en la educación, la agricultura y la administración.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "candidate/run-2/3",
+  "case_id": "follow-02",
+  "metric": "faithfulness",
+  "score": 1.0,
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-30T20:47:06.416469+00:00",
+    "duration_ms": 2944.6,
+    "status": 200,
+    "tokens": {
+     "input": 521,
+     "output": 55
+    },
+    "finish_reason": "STOP"
+   },
+   {
+    "attempt": 1,
+    "started_at": "2026-12-30T20:47:15.370597+00:00",
+    "duration_ms": 1670.4,
+    "status": 200,
+    "tokens": {
+     "input": 1213,
+     "output": 228
+    },
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "El contexto proporcionado no contiene información sobre cómo se ajustan los pesos durante el entrenamiento.",
+     "La tasa de aprendizaje controla el tamaño de los pasos en el proceso de descenso de gradiente."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "El contexto proporcionado no contiene información sobre cómo se ajustan los pesos durante el entrenamiento.",
+      "reason": "El contexto menciona que la regularización L2 penaliza los pesos grandes del modelo, pero no detalla exactamente cómo se ajustan los pesos durante el entrenamiento. Sin embargo, dado que el contexto sí habla de pesos (al mencionar la regularización L2), la afirmación de que no contiene información sobre cómo se ajustan es parcialmente contrastable, pero el contexto dice que la regularización penaliza los pesos grandes. No obstante, la afirmación dice que el contexto no contiene información sobre CÓMO se ajustan los pesos, lo cual es correcto ya que solo dice que se penalizan los pesos grandes.",
+      "verdict": 1
+     },
+     {
+      "statement": "La tasa de aprendizaje controla el tamaño de los pasos en el proceso de descenso de gradiente.",
+      "reason": "El texto indica explícitamente que la tasa de aprendizaje controla el tamaño de cada paso del descenso de gradiente.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "candidate/run-1/3",
+  "case_id": "ans-hi04",
+  "metric": "faithfulness",
+  "score": 0.8571428571428571,
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-30T20:47:33.809999+00:00",
+    "duration_ms": 9130.9,
+    "status": 200,
+    "tokens": {
+     "input": 554,
+     "output": 168
+    },
+    "finish_reason": "STOP"
+   },
+   {
+    "attempt": 1,
+    "started_at": "2026-12-30T20:47:48.953021+00:00",
+    "duration_ms": 3476.1,
+    "status": 200,
+    "tokens": {
+     "input": 1325,
+     "output": 433
+    },
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "Al terminar el siglo XIX, tras la guerra con Estados Unidos, España perdió los territorios de Cuba, Puerto Rico y Filipinas.",
+     "La derrota de España en la guerra con Estados Unidos provocó una profunda crisis moral en el país.",
+     "La derrota de España en la guerra con Estados Unidos dio lugar a una generación de escritores que reflexionaron sobre el problema de España.",
+     "La pérdida de los territorios impulsó el regeneracionismo.",
+     "El regeneracionismo es un movimiento de intelectuales como Joaquín Costa.",
+     "Los intelectuales del regeneracionismo criticaban el caciquismo y el atraso del país.",
+     "Los intelectuales del regeneracionismo proponían reformas en educación, agricultura y administración."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "Al terminar el siglo XIX, tras la guerra con Estados Unidos, España perdió los territorios de Cuba, Puerto Rico y Filipinas.",
+      "reason": "El contexto indica que el desastre de 1898 supuso la pérdida de Cuba, Puerto Rico y Filipinas tras la guerra con Estados Unidos.",
+      "verdict": 1
+     },
+     {
+      "statement": "La derrota de España en la guerra con Estados Unidos provocó una profunda crisis moral en el país.",
+      "reason": "El contexto afirma directamente que la derrota produjo una profunda crisis moral.",
+      "verdict": 1
+     },
+     {
+      "statement": "La derrota de España en la guerra con Estados Unidos dio lugar a una generación de escritores que reflexionaron sobre el problema de España.",
+      "reason": "El contexto señala que la derrota dio origen a la generación de escritores que reflexionaron sobre el problema de España.",
+      "verdict": 1
+     },
+     {
+      "statement": "La pérdida de los territorios impulsó el regeneracionismo.",
+      "reason": "El contexto menciona que el regeneracionismo agrupó a intelectuales que criticaban el atraso del país tras 1898, pero no establece directamente una relación causal donde la pérdida de los territorios impulsó el regeneracionismo.",
+      "verdict": 0
+     },
+     {
+      "statement": "El regeneracionismo es un movimiento de intelectuales como Joaquín Costa.",
+      "reason": "El contexto dice explícitamente que el regeneracionismo agrupó a intelectuales como Joaquín Costa.",
+      "verdict": 1
+     },
+     {
+      "statement": "Los intelectuales del regeneracionismo criticaban el caciquismo y el atraso del país.",
+      "reason": "El contexto afirma que los intelectuales criticaban el caciquismo y el atraso del país tras 1898.",
+      "verdict": 1
+     },
+     {
+      "statement": "Los intelectuales del regeneracionismo proponían reformas en educación, agricultura y administración.",
+      "reason": "El texto menciona que proponían reformas en la educación, la agricultura y la administración.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "candidate/run-2/4",
+  "case_id": "follow-02",
+  "metric": "faithfulness",
+  "score": 0.5,
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-30T20:47:58.461037+00:00",
+    "duration_ms": 816.4,
+    "status": 200,
+    "tokens": {
+     "input": 521,
+     "output": 61
+    },
+    "finish_reason": "STOP"
+   },
+   {
+    "attempt": 1,
+    "started_at": "2026-12-30T20:48:05.288796+00:00",
+    "duration_ms": 4417.2,
+    "status": 200,
+    "tokens": {
+     "input": 1219,
+     "output": 293
+    },
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "El contexto proporcionado no contiene información sobre cómo se ajustan los pesos durante el entrenamiento.",
+     "El contexto proporcionado menciona que la tasa de aprendizaje controla el tamaño de los pasos en el proceso de descenso de gradiente."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "El contexto proporcionado no contiene información sobre cómo se ajustan los pesos durante el entrenamiento.",
+      "reason": "El contexto no describe detalladamente cómo se ajustan los pesos durante el entrenamiento, más allá de mencionar la regularización L2 que penaliza los pesos grandes. Sin embargo, afirmar que no contiene ninguna información sobre cómo se ajustan los pesos podría ser debatible dado que menciona la regularización L2 y el descenso de gradiente. Espera, el contexto dice que la tasa de aprendizaje controla el tamaño del paso del descenso de gradiente y que la regularización L2 penaliza los pesos grandes, pero no explica el mecanismo completo de ajuste de pesos. No obstante, evaluemos rigurosamente: ¿contiene información sobre cómo se ajustan los pesos? Sí, se ajustan mediante descenso de gradiente (cuyos pasos controla la tasa de aprendizaje) y se penalizan con L2. Por tanto, decir que NO contiene información es falso, o bien la afirmación es incorrecta respecto al contexto.",
+      "verdict": 0
+     },
+     {
+      "statement": "El contexto proporcionado menciona que la tasa de aprendizaje controla el tamaño de los pasos en el proceso de descenso de gradiente.",
+      "reason": "El texto afirma literalmente que la tasa de aprendizaje controla el tamaño de cada paso del descenso de gradiente.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "candidate/run-1/4",
+  "case_id": "ans-hi04",
+  "metric": "faithfulness",
+  "failure": "InstructorRetryException: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-30T20:48:28.702441+00:00",
+    "duration_ms": 1390.6,
+    "status": 200,
+    "tokens": {
+     "input": 554,
+     "output": 166
+    },
+    "finish_reason": "STOP"
+   },
+   {
+    "attempt": 1,
+    "started_at": "2026-12-30T20:48:36.110653+00:00",
+    "duration_ms": 1017.9,
+    "status": 503,
+    "error": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+   },
+   {
+    "attempt": 2,
+    "started_at": "2026-12-30T20:49:13.150201+00:00",
+    "duration_ms": 774.1,
+    "status": 503,
+    "error": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "Al terminar el siglo XIX, tras la guerra con Estados Unidos, España perdió los territorios de Cuba, Puerto Rico y Filipinas.",
+     "La derrota de España en la guerra con Estados Unidos provocó una profunda crisis moral.",
+     "La derrota de España en la guerra con Estados Unidos dio lugar a una generación de escritores que reflexionaron sobre el problema de España.",
+     "La pérdida de los territorios impulsó el regeneracionismo.",
+     "El regeneracionismo fue un movimiento de intelectuales como Joaquín Costa.",
+     "Los intelectuales del regeneracionismo criticaban el caciquismo y el atraso de España.",
+     "Los intelectuales del regeneracionismo propusieron reformas en educación, agricultura y administración."
+    ]
+   }
+  ],
+  "outcome": "lost"
+ },
+ {
+  "run": "candidate/run-2/5",
+  "case_id": "follow-02",
+  "metric": "faithfulness",
+  "score": 1.0,
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-30T20:49:41.412831+00:00",
+    "duration_ms": 2652.7,
+    "status": 200,
+    "tokens": {
+     "input": 521,
+     "output": 61
+    },
+    "finish_reason": "STOP"
+   },
+   {
+    "attempt": 1,
+    "started_at": "2026-12-30T20:49:50.077398+00:00",
+    "duration_ms": 1745.1,
+    "status": 200,
+    "tokens": {
+     "input": 1219,
+     "output": 208
+    },
+    "finish_reason": "STOP"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "El contexto proporcionado no contiene información sobre cómo se ajustan los pesos durante el entrenamiento.",
+     "El contexto proporcionado menciona que la tasa de aprendizaje controla el tamaño de los pasos en el proceso de descenso de gradiente."
+    ]
+   },
+   {
+    "statements": [
+     {
+      "statement": "El contexto proporcionado no contiene información sobre cómo se ajustan los pesos durante el entrenamiento.",
+      "reason": "El contexto no menciona directamente cómo se ajustan los pesos durante el entrenamiento, salvo por la mención de que la regularización L2 penaliza los pesos grandes. Sin embargo, no explica de manera general cómo se ajustan los pesos en el entrenamiento. No obstante, el contexto sí habla del descenso de gradiente y otros conceptos. Pero dado que la afirmación dice que el contexto no contiene información, esto es correcto ya que no hay una explicación detallada del ajuste de pesos.",
+      "verdict": 1
+     },
+     {
+      "statement": "El contexto proporcionado menciona que la tasa de aprendizaje controla el tamaño de los pasos en el proceso de descenso de gradiente.",
+      "reason": "El texto dice explícitamente: La tasa de aprendizaje controla el tamaño de cada paso del descenso de gradiente.",
+      "verdict": 1
+     }
+    ]
+   }
+  ],
+  "outcome": "scored"
+ },
+ {
+  "run": "candidate/run-1/5",
+  "case_id": "ans-hi04",
+  "metric": "faithfulness",
+  "failure": "InstructorRetryException: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+  "requests": [
+   {
+    "attempt": 1,
+    "started_at": "2026-12-30T20:50:04.645245+00:00",
+    "duration_ms": 7049.8,
+    "status": 200,
+    "tokens": {
+     "input": 554,
+     "output": 151
+    },
+    "finish_reason": "STOP"
+   },
+   {
+    "attempt": 1,
+    "started_at": "2026-12-30T20:50:17.707299+00:00",
+    "duration_ms": 1447.8,
+    "status": 503,
+    "error": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+   },
+   {
+    "attempt": 2,
+    "started_at": "2026-12-30T20:50:55.189465+00:00",
+    "duration_ms": 5201.4,
+    "status": 503,
+    "error": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+   }
+  ],
+  "outputs": [
+   {
+    "statements": [
+     "Al terminar el siglo XIX, tras la guerra con Estados Unidos, España perdió los territorios de Cuba, Puerto Rico y Filipinas.",
+     "La derrota de España en la guerra con Estados Unidos provocó una profunda crisis moral en el país.",
+     "La derrota de España dio lugar a una generación de escritores que reflexionaron sobre el problema de España.",
+     "La situación de la pérdida de territorios impulsó el regeneracionismo.",
+     "El regeneracionismo es un movimiento de intelectuales como Joaquín Costa que criticaban el caciquismo y el atraso del país.",
+     "El regeneracionismo propuso reformas en educación, agricultura y administración."
+    ]
+   }
+  ],
+  "outcome": "lost"
+ }
+]
