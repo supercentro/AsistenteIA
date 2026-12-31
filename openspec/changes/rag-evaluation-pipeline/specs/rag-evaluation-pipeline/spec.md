@@ -395,6 +395,14 @@ It SHALL run only when the first reads `inconclusive` for lost or unsent attempt
 - **WHEN** a second session already sent a request
 - **THEN** another one is refused
 
+#### Scenario: Another ledger, another copy or another worktree
+- **WHEN** a second session is asked with a ledger other than the committed one, with first session files that differ from the committed evidence, or after one was started from any worktree
+- **THEN** it is refused
+
+#### Scenario: The first stage asked as if it had never run
+- **WHEN** a real first stage is asked without naming the first session and its evidence is committed
+- **THEN** it is refused, whatever the ledger holds
+
 #### Scenario: The second stage after a second session
 - **WHEN** the second session meets
 - **THEN** the second stage runs on the ground of the second session

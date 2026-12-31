@@ -4,7 +4,7 @@ No key, no cost. Run with `--network none` and the two archived inputs:
 `python verify_models.py <directory with run-1.json and run-2.json>`.
 It passes only when, for every request of both stages of the experiment, the body is byte identical
 with both models and only the model named in the address differs, and when `diagnose.py` sends each
-attempt to the model of its arm.
+attempt to the model of its arm; and when a second session of stage 1 sends the same requests.
 """
 
 import asyncio
@@ -61,7 +61,9 @@ def _differences(url: str, name: str, metric: str, case: ScoringCase) -> list[st
     return found
 
 
-def _wiring(url: str, inputs: Path, stage: int, expected: list[str]) -> list[str]:
+def _wiring(
+    url: str, inputs: Path, stage: int, expected: list[str], *, second: bool = False
+) -> list[str]:
     """The command itself, against the stand-in: which model each of its requests went to."""
     RAW.clear()
     with tempfile.TemporaryDirectory() as out:
@@ -69,6 +71,7 @@ def _wiring(url: str, inputs: Path, stage: int, expected: list[str]) -> list[str
             "diagnose.py", "--compare-models", str(stage), "--inputs", str(inputs), "--out", out,
             "--model", MODELS[ARMS[0]], "--stub-url", url,
         ]  # fmt: skip
+        sys.argv += ["--second-session"] if second else []
         code = diagnose.main()
         report = json.loads((Path(out) / "models.json").read_text(encoding="utf-8"))
         sheet = (Path(out) / "sheet.json").read_text(encoding="utf-8")
@@ -80,6 +83,8 @@ def _wiring(url: str, inputs: Path, stage: int, expected: list[str]) -> list[str
         found.append(f"diagnose.py stage {stage}: the model asked is not the one of the arm")
     if report["judge_model"] != MODELS or report["stage"] != stage:
         found.append(f"diagnose.py stage {stage}: the report declares {report['judge_model']}")
+    if report.get("session") != (2 if second else None):
+        found.append(f"diagnose.py stage {stage}: the report does not say which session it is")
     if "gemini" in sheet:
         found.append(f"diagnose.py stage {stage}: the sheet names a model")
     return found
@@ -101,6 +106,11 @@ def main() -> int:
         failures += _differences(url, case_id, metric, as_sent(fixed[case_id], metric))
     expected = [arm for _, _, arm in formats.order(ARMS) for _ in range(2)]
     failures += _wiring(url, inputs, 1, expected)
+    once = list(RAW)
+    failures += _wiring(url, inputs, 1, expected, second=True)
+    print(f"== second session: the same requests as the first: {list(RAW) == once}")
+    if list(RAW) != once:
+        failures.append("the second session does not send the requests of the first")
     expected = [
         arm for _, _, metric, arm in validation.order(ARMS) for _ in range(METRIC_COST[metric])
     ]

@@ -22,6 +22,7 @@ from tests.evaluation.judge.models import (
     check_same_ground,
     compare,
     experiment,
+    first_session,
     first_stage,
     main,
     read_stage,
@@ -451,7 +452,142 @@ def written(
         ("marks", marks),
     ):
         (directory / f"{name}.json").write_text(json.dumps(body), encoding="utf-8")
+    for arm in ("current", "candidate"):
+        said = [{"statement": "one", "verdict": 1}, {"statement": "two", "verdict": 0}]
+        judged = [{"statements": []}, {"statements": said}]
+        entry = {"run": f"{arm}/run-2/1", "outputs": judged}
+        (directory / f"trace-{arm}.json").write_text(json.dumps([entry]), encoding="utf-8")
     return directory
+
+
+def lost() -> dict[str, Any]:
+    """A first session with attempts never sent, no breach of the candidate, a failing control."""
+    return first(cap=19)
+
+
+def whole(directory: Path) -> dict[str, bytes]:
+    return {path.name: path.read_bytes() for path in sorted(directory.iterdir())}
+
+
+def test_a_session_that_only_lost_attempts_allows_a_second(tmp_path: Path) -> None:
+    directory = written(tmp_path / "one" / "diagnostic", lost(), requests=19)
+    before = whole(directory)
+
+    found = first_session(directory)
+
+    assert (found["reading"], found["revision"], found["requests"]) == ("inconclusive", "abc", 19)
+    assert found["unanswered"]
+    assert found["verdicts"]["candidate/run-2/1"] == [
+        {"statement": "one", "verdict": 1},
+        {"statement": "two", "verdict": 0},
+    ]
+    assert whole(directory) == before
+
+
+@pytest.mark.parametrize(
+    ("result", "header", "named"),
+    [
+        (lambda: first(), {}, "meets"),
+        (lambda: first(candidate=["cut"]), {}, "does not meet"),
+        (lambda: first(current=["cut"]), {}, "lost or never sent"),
+        (lambda: first(current=["cut"], cap=19), {}, "did not reproduce"),
+        (lost, {"endpoint": "stand-in"}, "provider"),
+        (lost, {"judge_model": {"current": "a", "candidate": "b"}}, "other models"),
+        (lost, {"session": 2}, "no third"),
+    ],
+)
+def test_no_other_first_session_allows_a_second(
+    tmp_path: Path, result: Any, header: dict[str, Any], named: str
+) -> None:
+    directory = written(tmp_path / "one" / "diagnostic", result(), **header)
+
+    with pytest.raises(HarnessRefusedError, match=named):
+        first_session(directory)
+
+
+def test_the_committed_first_session_allows_a_second() -> None:
+    root = Path(__file__).resolve().parents[3] / "openspec" / "changes"
+    (directory,) = root.glob("**/reports/models-stage1/diagnostic")
+    before = whole(directory)
+
+    found = first_session(directory)
+
+    assert (found["revision"], found["requests"], found["unanswered"]) == ("35ab40f", 33, 2)
+    assert whole(directory) == before
+
+
+def both_sessions(tmp_path: Path) -> tuple[Path, Path]:
+    one = written(tmp_path / "one" / "diagnostic", lost(), requests=19)
+    return one, written(tmp_path / "again" / "diagnostic", session=2)
+
+
+def test_a_second_session_is_read_beside_the_first(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    one, two = both_sessions(tmp_path)
+    before = whole(one)
+
+    assert main([str(two), "--first-session", str(one)]) == 0
+
+    shown = capsys.readouterr().out
+    assert "first session: inconclusive" in shown and "candidate/run-2/1: 1 0" in shown
+    found = json.loads((two / "reading.json").read_text("utf-8"))
+    assert found["reading"] == "meets" and found["first_session"]["reading"] == "inconclusive"
+    assert found["first_session"]["verdicts"]
+    assert "decided after the first was seen" in found["experiment"]["note"]
+    assert whole(one) == before
+
+
+def test_a_second_session_is_not_read_alone(tmp_path: Path) -> None:
+    _, two = both_sessions(tmp_path)
+
+    assert main([str(two)]) == 2
+    assert not (two / "reading.json").exists()
+
+
+@pytest.mark.parametrize("changed", [{"image_ragas": "sha256:other"}, None])
+def test_a_second_session_on_other_material_is_not_read(
+    tmp_path: Path, changed: dict[str, str] | None
+) -> None:
+    one, two = both_sessions(tmp_path)
+    if changed:
+        record(two, **changed)
+    else:
+        report = json.loads((two / "models.json").read_text("utf-8"))
+        report["inputs"]["run-1"] = "other"
+        (two / "models.json").write_text(json.dumps(report), encoding="utf-8")
+
+    assert main([str(two), "--first-session", str(one)]) == 2
+    assert not (two / "reading.json").exists()
+
+
+def test_only_a_second_session_takes_a_first_one(tmp_path: Path) -> None:
+    one, _ = both_sessions(tmp_path)
+    other = written(tmp_path / "other" / "diagnostic")
+
+    assert main([str(other), "--first-session", str(one)]) == 2
+
+
+def test_stage_two_after_a_second_session_names_the_first(
+    data: ScoringInput, tmp_path: Path
+) -> None:
+    one, again = both_sessions(tmp_path)
+    two = tmp_path / "two" / "diagnostic"
+    result, items, key, marks = second_files(data)
+    two.mkdir(parents=True)
+    record(two)
+    header = {"stage": 2, "endpoint": "provider", "judge_model": MODELS}
+    header |= {"revision": "abc", "inputs": {"run-2": "d2"}}
+    for name, body in (("models", header | result), ("sheet", items), ("key", key)):
+        (two / f"{name}.json").write_text(json.dumps(body), encoding="utf-8")
+    (two / "marks.json").write_text(json.dumps(marks), encoding="utf-8")
+
+    assert main([str(two), "--first-stage", str(again)]) == 2
+    assert main([str(two), "--first-stage", str(again), "--first-session", str(one)]) == 0
+
+    found = json.loads((two / "reading.json").read_text("utf-8"))
+    assert found["first_session"]["reading"] == "inconclusive"
+    assert "decided after the first was seen" in found["experiment"]["note"]
 
 
 def test_the_command_writes_the_reading(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:

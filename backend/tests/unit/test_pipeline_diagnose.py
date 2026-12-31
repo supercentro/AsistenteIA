@@ -13,6 +13,8 @@ from tests.evaluation.pipeline.__main__ import IMAGES
 from tests.evaluation.pipeline.diagnose import main
 from tests.evaluation.pipeline.docker import Result
 from tests.evaluation.pipeline.plan import code_digest
+from tests.evaluation.safety import HarnessRefusedError
+from tests.unit.test_judge_models import lost, written
 from tests.unit.test_pipeline import KEY, FakeDocker
 
 
@@ -425,3 +427,265 @@ def test_a_stage_can_be_rehearsed_with_a_current_model_that_fails(tmp_path: Path
 
     staged = next(c for c in docker.commands if "rehearse.py" in c)
     assert staged[staged.index("--cut-model") + 1] == "gemini-3.1-flash-lite"
+
+
+SECOND = "model comparison stage 1 second session"
+
+
+def session_one(tmp_path: Path, **changes: str) -> Path:
+    """A first session that lost attempts, on the image and inputs this run would use."""
+    runs = {
+        f"run-{n}": hashlib.sha256(command._pilot_input(n).read_bytes()).hexdigest() for n in (1, 2)
+    }
+    runs |= {k: v for k, v in changes.items() if k in runs}
+    directory = written(tmp_path / "one" / "diagnostic", lost(), requests=19, inputs=runs)
+    image = "sha256:" + str(len(IMAGES["ragas"])) * 8
+    record = {"revision": "abc", "code": "old", "image_ragas": image} | {
+        k: v for k, v in changes.items() if k == "image_ragas"
+    }
+    path = directory.parent / "diagnostic-run.json"
+    path.write_text(json.dumps(record), encoding="utf-8")
+    pin(tmp_path / "evidence", directory)
+    return directory
+
+
+def pin(evidence: Path, directory: Path) -> None:
+    """The committed manifest of the first session, here that of the fabricated one."""
+    listed = [directory.parent / "diagnostic-run.json", *sorted(directory.iterdir())]
+    names = [f.relative_to(directory.parent).as_posix() for f in listed]
+    lines = [
+        f"{hashlib.sha256(f.read_bytes()).hexdigest()} *{name}"
+        for f, name in zip(listed, names, strict=True)
+    ]
+    evidence.mkdir(exist_ok=True)
+    (evidence / "SHA256SUMS").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+@pytest.fixture(autouse=True)
+def here(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    """The committed ledger, evidence and claim of a second session, all of the test."""
+    monkeypatch.setattr(command, "LEDGER", tmp_path / "ledger.json")
+    monkeypatch.setattr(command, "_first_evidence", lambda: tmp_path / "evidence")
+    monkeypatch.setattr(command, "_claim", lambda: tmp_path / "claim")
+
+
+def entry(name: str, calls: int = 19, revision: str = "abc") -> dict[str, object]:
+    return {"calls": calls, "revision": revision, "note": f"{name} dir; models"}
+
+
+def holding(tmp_path: Path, *entries: dict[str, object]) -> Path:
+    path = ledger(tmp_path, 100)
+    body = json.loads(path.read_text("utf-8"))
+    body["entries"] = list(entries)
+    path.write_text(json.dumps(body), encoding="utf-8")
+    return path
+
+
+FIRST = entry("model comparison stage 1")
+
+
+def again(tmp_path: Path, one: Path, *extra: str) -> list[str]:
+    return stage_argv(tmp_path, "1", "--first-session", str(one), *extra)
+
+
+def test_the_second_session_reserves_its_cap_under_its_own_name(tmp_path: Path) -> None:
+    path, docker = holding(tmp_path, FIRST), DiagnosticDocker()
+    one = session_one(tmp_path)
+
+    assert main(again(tmp_path, one), {"GOOGLE_API_KEY": KEY}, docker) == 0
+
+    body = json.loads(path.read_text("utf-8"))
+    assert body["spent"] == 12 and body["entries"][0] == FIRST
+    assert body["entries"][1]["note"].startswith(f"{SECOND} ")
+    staged = next(c for c in docker.commands if "diagnose.py" in c)
+    assert staged[staged.index("--compare-models") + 1] == "1"
+    assert "--second-session" in staged
+
+
+def refused(tmp_path: Path, words: list[str], path: Path) -> None:
+    docker = DiagnosticDocker()
+    before = path.read_text("utf-8")
+    assert main(words, {"GOOGLE_API_KEY": KEY}, docker) == 2
+    assert path.read_text("utf-8") == before and not docker.ran
+    assert not (tmp_path / "diag").exists()
+    assert not any(c[1:3] == ["network", "create"] for c in docker.commands)
+
+
+@pytest.mark.parametrize(
+    "entries",
+    [
+        [],  # another ledger, or an emptied one
+        [entry("model comparison stage 1", calls=18)],
+        [entry("model comparison stage 1", revision="other")],
+        [FIRST, entry(SECOND, calls=1)],  # a third
+        [FIRST, entry("model comparison stage 1")],
+    ],
+)
+def test_the_ledger_has_to_hold_the_first_session_alone(
+    tmp_path: Path, entries: list[dict[str, object]]
+) -> None:
+    path = holding(tmp_path, *entries)
+
+    refused(tmp_path, again(tmp_path, session_one(tmp_path)), path)
+
+
+def test_a_second_session_that_sent_nothing_can_be_asked_again(tmp_path: Path) -> None:
+    holding(tmp_path, FIRST, entry(SECOND, calls=0))
+    words = again(tmp_path, session_one(tmp_path))
+
+    assert main(words, {"GOOGLE_API_KEY": KEY}, DiagnosticDocker()) == 0
+
+
+@pytest.mark.parametrize("change", [{"image_ragas": "sha256:other"}, {"run-1": "other"}])
+def test_the_second_session_needs_the_image_and_inputs_of_the_first(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], change: dict[str, str]
+) -> None:
+    path = holding(tmp_path, FIRST)
+
+    refused(tmp_path, again(tmp_path, session_one(tmp_path, **change)), path)
+
+    assert "did not run on the same" in capsys.readouterr().err
+
+
+def test_a_third_session_is_refused_inside_the_ledger_lock(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Two commands can pass the checks at once: the reservation looks again."""
+    path, docker = holding(tmp_path, FIRST, entry(SECOND)), DiagnosticDocker()
+    monkeypatch.setattr(command, "_refusal", lambda *_: None)
+    before = path.read_text("utf-8")
+
+    assert main(again(tmp_path, session_one(tmp_path)), {"GOOGLE_API_KEY": KEY}, docker) == 2
+
+    assert path.read_text("utf-8") == before and not docker.ran
+
+
+def test_the_plan_of_a_second_session_says_whether_it_would_run(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    holding(tmp_path, FIRST)
+    words = again(tmp_path, session_one(tmp_path), "--plan")
+
+    assert main(words, {"GOOGLE_API_KEY": KEY}, DiagnosticDocker()) == 0
+
+    shown = capsys.readouterr().out
+    assert "second session of stage 1" in shown and "the run would be accepted" in shown
+
+
+@pytest.mark.parametrize(
+    "words",
+    [
+        ["--first-session", "x"],
+        ["--compare-models", "--stage", "2", "--first-session", "x"],
+    ],
+)
+def test_the_first_session_option_is_only_for_stage_one(tmp_path: Path, words: list[str]) -> None:
+    docker = DiagnosticDocker()
+
+    assert main(["--run-dir", str(tmp_path / "diag"), "--rehearse", *words], {}, docker) == 2
+
+    assert not docker.ran
+
+
+def test_a_second_session_can_be_rehearsed(tmp_path: Path) -> None:
+    docker = DiagnosticDocker()
+    words = ["--compare-models", "--stage", "1", "--rehearse", "--first-session", "x"]
+
+    assert main(["--run-dir", str(tmp_path / "diag"), *words], {}, docker) == 0
+
+    staged = next(c for c in docker.commands if "rehearse.py" in c)
+    assert "--second-session" in staged
+
+
+def test_a_second_session_takes_only_the_committed_ledger(tmp_path: Path) -> None:
+    holding(tmp_path, FIRST)
+    other = tmp_path / "copy.json"
+    other.write_text((tmp_path / "ledger.json").read_text("utf-8"), encoding="utf-8")
+    words = again(tmp_path, session_one(tmp_path), "--ledger", str(other))
+
+    refused(tmp_path, words, other)
+
+
+def test_an_edited_copy_of_the_first_session_is_refused(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    path = holding(tmp_path, FIRST)
+    one = session_one(tmp_path)
+    marks = one / "marks.json"
+    marks.write_text(marks.read_text("utf-8") + "\n", encoding="utf-8")
+
+    refused(tmp_path, again(tmp_path, one), path)
+
+    assert "committed evidence" in capsys.readouterr().err
+
+
+def test_a_started_session_is_not_started_from_another_worktree(tmp_path: Path) -> None:
+    """Another worktree has its own ledger, without the second entry: the claim is shared."""
+    path = holding(tmp_path, FIRST)
+    one = session_one(tmp_path)
+    before = path.read_text("utf-8")
+    assert main(again(tmp_path, one), {"GOOGLE_API_KEY": KEY}, DiagnosticDocker()) == 0
+    assert (tmp_path / "claim").exists()
+
+    path.write_text(before, encoding="utf-8")  # the ledger of that other worktree
+    words = again(tmp_path, one)
+    words[words.index("--run-dir") + 1] = str(tmp_path / "other")
+    docker = DiagnosticDocker()
+
+    assert main(words, {"GOOGLE_API_KEY": KEY}, docker) == 2
+    assert path.read_text("utf-8") == before and not docker.ran
+
+
+def test_a_session_that_sent_nothing_releases_its_claim(tmp_path: Path) -> None:
+    class Silent(DiagnosticDocker):
+        requests = 0
+
+    holding(tmp_path, FIRST)
+    words = again(tmp_path, session_one(tmp_path))
+
+    assert main(words, {"GOOGLE_API_KEY": KEY}, Silent()) == 0
+
+    assert not (tmp_path / "claim").exists()
+
+
+def test_the_claim_is_in_the_git_directory_all_worktrees_share(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.undo()
+    main_git = tmp_path / "main" / ".git"
+    (main_git / "worktrees" / "f2").mkdir(parents=True)
+    (main_git / "worktrees" / "f2" / "commondir").write_text("../..\n", encoding="utf-8")
+    (tmp_path / "wt").mkdir()
+    pointer = f"gitdir: {main_git / 'worktrees' / 'f2'}\n"
+    (tmp_path / "wt" / ".git").write_text(pointer, encoding="utf-8")
+
+    for root in ("main", "wt"):
+        monkeypatch.setattr(command, "BACKEND", tmp_path / root / "backend")
+        assert command._claim().parent.resolve() == main_git.resolve()
+
+
+def test_stage_one_cannot_be_asked_as_if_it_had_never_run(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """A ledger from before the first session, with room, would not know of it."""
+    path = holding(tmp_path)
+    session_one(tmp_path)  # leaves the committed evidence
+
+    refused(tmp_path, stage_argv(tmp_path, "1"), path)
+
+    assert "--first-session" in capsys.readouterr().err
+
+
+def test_a_failed_reservation_releases_the_claim(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def fails(*_: object, **__: object) -> None:
+        raise HarnessRefusedError("the ledger cannot be written")
+
+    holding(tmp_path, FIRST)
+    monkeypatch.setattr(command, "reserve_run", fails)
+    words = again(tmp_path, session_one(tmp_path))
+
+    assert main(words, {"GOOGLE_API_KEY": KEY}, DiagnosticDocker()) == 2
+
+    assert not (tmp_path / "claim").exists()

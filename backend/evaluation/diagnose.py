@@ -53,6 +53,7 @@ def _parser() -> argparse.ArgumentParser:
     asked.add_argument("--compare-formats", action="store_true")
     asked.add_argument("--validate-format", action="store_true")
     asked.add_argument("--compare-models", type=int, choices=tuple(models.STAGES), metavar="STAGE")
+    parser.add_argument("--second-session", action="store_true", help="of --compare-models 1")
     return parser
 
 
@@ -82,6 +83,8 @@ def main() -> int:
         fixed: dict[str, ScoringCase] = {}  # of the validation
         inputs: dict[str, str] = {}
         stage = args.compare_models
+        if args.second_session and stage != 1:
+            raise HarnessRefusedError("--second-session is only for --compare-models 1")
         if stage is not None and args.model != models.CURRENT:
             raise HarnessRefusedError(f"the control of the comparison is {models.CURRENT}")
         compared = bool(args.compare_formats) or stage == 1
@@ -146,6 +149,8 @@ def main() -> int:
             header["metric_settings"] = {arm: j.metric_settings for arm, j in judges.items()}
         if stage is not None:
             header |= {"judge_model": models.MODELS, "stage": stage}
+        if args.second_session:
+            header["session"] = 2
         report_name = "models" if stage is not None else "validation"
 
         def keep(partial: dict[str, Any]) -> None:
